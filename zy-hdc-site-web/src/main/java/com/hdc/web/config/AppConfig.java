@@ -1,0 +1,25 @@
+package com.hdc.web.config;
+
+import lombok.Data;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Configuration;
+
+@Data
+@Configuration
+public class AppConfig {
+    @Value("${hdc.serverurl}")
+    private String serverUrl;
+    @Value("${hdc.cookie.MaxAge}")
+    private int cookieMaxAge;
+    @Value("${hdc.cookie.Secure}")
+    private boolean cookieSecure;
+    @Value("${hdc.cityInfo.id}")
+    private int cityInfoId;
+    @Value("${hdc.cityInfo.shortEname}")
+    private String shortEnName;
+    @Value("${hdc.cityInfo.ename}")
+    private String enName;
+    @Value("${hdc.cityInfo.cname}")
+    private String cnName;
+
+}

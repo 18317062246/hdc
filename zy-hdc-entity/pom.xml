@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<artifactId>zy-hdc-entity</artifactId>
+	<dependencies>
+		<dependency>
+			<groupId>io.swagger</groupId>
+			<artifactId>swagger-annotations</artifactId>
+			<version>1.5.20</version>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-annotations</artifactId>
+		</dependency>
+	</dependencies>
+	<groupId>com.zy</groupId>
+	<version>0.0.1</version>
+	<name>zy-hdc-entity</name>
+	<packaging>jar</packaging>
+	<parent>
+		<artifactId>zy-base-parent</artifactId>
+		<groupId>com.zy</groupId>
+		<version>0.0.1</version>
+		<relativePath></relativePath> <!-- lookup parent from repository -->
+	</parent>
+</project>
