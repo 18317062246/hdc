@@ -1,7 +1,7 @@
 package com.hdc.web.controller;
 
 import com.hdc.entity.dto.DataResult;
-import com.hdc.entity.dto.request.AuthorizeUserLoginRequest;
+import com.hdc.entity.dto.request.AuthorizedUser.AuthorizeUserLoginRequest;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.web.config.AppConfig;
 import com.hdc.web.service.AuthorizedUserService;

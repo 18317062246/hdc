@@ -32,6 +32,6 @@ public class AuthorizedUserDao implements IBaseDao<AuthorizedUserPo, String> {
 
     @Override
     public AuthorizedUserPo GetById(AuthorizedUserPo id) {
-        return authorizedUserMapper.GetById(id.staffNo);
+        return authorizedUserMapper.GetById(id.getUserNo());
     }
 }

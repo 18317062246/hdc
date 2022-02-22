@@ -15,11 +15,6 @@
     <packaging>jar</packaging>
     <description>hdc web project for Spring Boot</description>
 
-    <properties>
-        <java.version>1.8</java.version>
-        <!-- poi版本号 -->
-        <poi.version>3.17</poi.version>
-    </properties>
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>

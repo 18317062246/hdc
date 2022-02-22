@@ -21,7 +21,7 @@ public class CommonController {
     public DataResult<HeadView> GetHead() {
         HeadView view = new HeadView();
         try {
-            view.loginUserName = authUserUtils.getCurrentUserInfo().userName;
+            view.loginUserName = authUserUtils.getCurrentUserInfo().getUserName();
             return DataResult.Success(view);
         } catch (Exception ex) {
             throw new RuntimeException(ResultCode.Fail.getCode().toString());

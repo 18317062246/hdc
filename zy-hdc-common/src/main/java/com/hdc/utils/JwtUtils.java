@@ -23,8 +23,8 @@ public class JwtUtils {
      */
     public static String generateToken(AuthorizedUserPo userInfo, PrivateKey privateKey, int expireMinutes) throws Exception {
         return Jwts.builder()
-                .claim(JwtConstants.JWT_KEY_USER_NAME, userInfo.userName)
-                .claim(JwtConstants.JWT_KEY_USER_NO, userInfo.staffNo)
+                .claim(JwtConstants.JWT_KEY_USER_NAME, userInfo.getUserName())
+                .claim(JwtConstants.JWT_KEY_USER_NO, userInfo.getUserNo())
                 .setExpiration(DateTime.now().plusMinutes(expireMinutes).toDate())
                 .signWith(SignatureAlgorithm.RS256, privateKey)
                 .compact();
@@ -41,8 +41,8 @@ public class JwtUtils {
      */
     public static String generateToken(AuthorizedUserPo userInfo, byte[] privateKey, int expireMinutes) throws Exception {
         return Jwts.builder()
-                .claim(JwtConstants.JWT_KEY_USER_NAME, userInfo.userName)
-                .claim(JwtConstants.JWT_KEY_USER_NO, userInfo.staffNo)
+                .claim(JwtConstants.JWT_KEY_USER_NAME, userInfo.getUserName())
+                .claim(JwtConstants.JWT_KEY_USER_NO, userInfo.getUserNo())
                 .setExpiration(DateTime.now().plusMinutes(expireMinutes).toDate())
                 .signWith(SignatureAlgorithm.RS256, RsaUtils.getPrivateKey(privateKey))
                 .compact();
