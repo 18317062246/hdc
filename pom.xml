@@ -23,7 +23,7 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter</artifactId>
-            <version>${spring-cloud-version}</version>
+            <version>${spring-boot-version}</version>
         </dependency>
         <dependency>
             <groupId>com.alibaba</groupId>
@@ -58,6 +58,5 @@
         <module>zy-hdc-entity</module>
         <module>zy-hdc-service</module>
         <module>zy-hdc-site-web</module>
-        <module>zy-hdc-site-wap</module>
     </modules>
 </project>
