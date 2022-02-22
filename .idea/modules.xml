@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/zy-hdc.iml" filepath="$PROJECT_DIR$/zy-hdc.iml" />
+      <module fileurl="file://$PROJECT_DIR$/zy-hdc-common/zy-hdc-common.iml" filepath="$PROJECT_DIR$/zy-hdc-common/zy-hdc-common.iml" />
+      <module fileurl="file://$PROJECT_DIR$/zy-hdc-entity/zy-hdc-entity.iml" filepath="$PROJECT_DIR$/zy-hdc-entity/zy-hdc-entity.iml" />
+      <module fileurl="file://$PROJECT_DIR$/zy-hdc-service/zy-hdc-service.iml" filepath="$PROJECT_DIR$/zy-hdc-service/zy-hdc-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/zy-hdc-site-wap/zy-hdc-site-wap.iml" filepath="$PROJECT_DIR$/zy-hdc-site-wap/zy-hdc-site-wap.iml" />
+      <module fileurl="file://$PROJECT_DIR$/zy-hdc-site-web/zy-hdc-site-web.iml" filepath="$PROJECT_DIR$/zy-hdc-site-web/zy-hdc-site-web.iml" />
+      <module fileurl="file://$PROJECT_DIR$/zy-hdc-sqlserver/zy-hdc-sqlserver.iml" filepath="$PROJECT_DIR$/zy-hdc-sqlserver/zy-hdc-sqlserver.iml" />
+    </modules>
+  </component>
+</project>
