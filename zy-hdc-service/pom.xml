@@ -8,7 +8,7 @@
 		<version>0.0.1</version>
 		<relativePath></relativePath> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.zy</groupId>
+	<groupId>com.hdc</groupId>
 	<artifactId>zy-hdc-service</artifactId>
 	<version>0.0.1</version>
 	<name>zy-hdc-service</name>
@@ -35,19 +35,19 @@
 			<version>2.9.2</version>
 		</dependency>
 		<dependency>
-			<groupId>com.zy</groupId>
+			<groupId>com.hdc</groupId>
 			<artifactId>zy-hdc-entity</artifactId>
 			<version>0.0.1</version>
 			<scope>compile</scope>
 		</dependency>
 		<dependency>
-			<groupId>com.zy</groupId>
+			<groupId>com.hdc</groupId>
 			<artifactId>zy-hdc-sqlserver</artifactId>
 			<version>0.0.1</version>
 			<scope>compile</scope>
 		</dependency>
 		<dependency>
-			<groupId>com.zy</groupId>
+			<groupId>com.hdc</groupId>
 			<artifactId>zy-hdc-common</artifactId>
 			<version>0.0.1</version>
 			<scope>compile</scope>

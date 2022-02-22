@@ -4,7 +4,7 @@
 		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<artifactId>zy-hdc-common</artifactId>
-	<groupId>com.zy</groupId>
+	<groupId>com.hdc</groupId>
 	<version>0.0.1</version>
 	<name>zy-hdc-common</name>
 	<packaging>jar</packaging>
@@ -15,7 +15,7 @@
 			<version>0.9.0</version>
 		</dependency>
 		<dependency>
-			<groupId>com.zy</groupId>
+			<groupId>com.hdc</groupId>
 			<artifactId>zy-hdc-entity</artifactId>
 			<version>0.0.1</version>
 			<scope>compile</scope>

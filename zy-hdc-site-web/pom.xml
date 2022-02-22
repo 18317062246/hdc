@@ -26,7 +26,7 @@
             <artifactId>tomcat-embed-jasper</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.zy</groupId>
+            <groupId>com.hdc</groupId>
             <artifactId>zy-hdc-common</artifactId>
             <version>0.0.1</version>
             <scope>compile</scope>
