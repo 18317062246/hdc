@@ -27,11 +27,11 @@ public class AuthorizedUserService {
     @Autowired
     private AuthUserUtils authUserUtils;
 
-    public AuthorizedUserResponse Get(GetAuthorizeUserByIdRequest request) {
+    public AuthorizedUserResponse getAuthorizeUserById(GetAuthorizeUserByIdRequest request) {
         AuthorizedUserResponse response = new AuthorizedUserResponse();
         AuthorizedUserPo po = new AuthorizedUserPo();
         BeanUtils.copyProperties(request, po);
-        AuthorizedUserPo data = authorizedUserDao.GetById(po);
+        AuthorizedUserPo data = authorizedUserDao.getById(po);
         if (data == null) {
             return null;
         }
@@ -40,14 +40,14 @@ public class AuthorizedUserService {
         return response;
     }
 
-    public String Login(AuthorizeUserLoginRequest request) {
+    public String login(AuthorizeUserLoginRequest request) {
         AuthorizedUserPo po = new AuthorizedUserPo();
         BeanUtils.copyProperties(request, po);
         if(StringUtils.isEmpty(po.getUserNo()))
         {
             throw new RuntimeException(ResultCode.UserDoesNotExist.getCode().toString());
         }
-        AuthorizedUserPo data = authorizedUserDao.GetById(po);
+        AuthorizedUserPo data = authorizedUserDao.getById(po);
         if (data == null) {
             throw new RuntimeException(ResultCode.UserDoesNotExist.getCode().toString());
         }

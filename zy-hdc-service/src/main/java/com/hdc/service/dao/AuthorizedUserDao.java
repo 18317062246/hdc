@@ -16,22 +16,22 @@ public class AuthorizedUserDao implements IBaseDao<AuthorizedUserPo, String> {
     private AuthorizedUserMapper authorizedUserMapper;
 
     @Override
-    public AuthorizedUserPo Insert(AuthorizedUserPo t) {
+    public AuthorizedUserPo insert(AuthorizedUserPo t) {
         return null;
     }
 
     @Override
-    public int MarkForDelete(AuthorizedUserPo id) {
+    public int markForDelete(AuthorizedUserPo id) {
         return 0;
     }
 
     @Override
-    public int UpdateById(String id, AuthorizedUserPo t) {
+    public int updateById(String id, AuthorizedUserPo t) {
         return 0;
     }
 
     @Override
-    public AuthorizedUserPo GetById(AuthorizedUserPo id) {
-        return authorizedUserMapper.GetById(id.getUserNo());
+    public AuthorizedUserPo getById(AuthorizedUserPo id) {
+        return authorizedUserMapper.getById(id.getUserNo());
     }
 }

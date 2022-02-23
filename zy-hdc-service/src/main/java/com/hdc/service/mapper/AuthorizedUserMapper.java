@@ -6,5 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface AuthorizedUserMapper {
-    AuthorizedUserPo GetById(@Param("UserNo") String UserNo);
+    AuthorizedUserPo getById(@Param("userNo") String userNo);
 }

@@ -27,15 +27,15 @@ public class AuthorizedUserController {
     @ApiOperation(value = "根据UserNo获取用户信息")
     @PostMapping("GetAuthorizeUserById")
     @ResponseBody
-    public DataResult<AuthorizedUserResponse> Get(GetAuthorizeUserByIdRequest request) {
-        return DataResult.Success(authorizedUserService.Get(request));
+    public DataResult<AuthorizedUserResponse> getAuthorizeUserById(GetAuthorizeUserByIdRequest request) {
+        return DataResult.Success(authorizedUserService.getAuthorizeUserById(request));
     }
 
     @ApiOperation(value = "用户登录，返回token")
     @PostMapping("Login")
     @ResponseBody
-    public DataResult<String> Login(@RequestBody AuthorizeUserLoginRequest request) {
-        String token = authorizedUserService.Login(request);
+    public DataResult<String> login(@RequestBody AuthorizeUserLoginRequest request) {
+        String token = authorizedUserService.login(request);
         if (StringUtils.isNotEmpty(token)) {
             return DataResult.Success(token);
         }
