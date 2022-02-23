@@ -13,34 +13,30 @@ public  class DataResult<T> implements Serializable {
     /// 其他值 查看具体约定<see cref="ResultCode"/>
     /// </summary>
     /// <value></value>
-    @JsonProperty(value = "ResultNo")
-    private Integer ResultNo;
+    private Integer resultNo;
 
     /// <summary>
     /// 返回类型
     /// </summary>
-    @JsonProperty(value = "Result")
-    private T Result;
+    private T result;
 
     /// <summary>
     /// 描述
     /// </summary>
-    @JsonProperty(value = "Message")
-    private String Message;
+    private String message;
 
     /// <summary>
     /// 总记录数
     /// </summary>
-    @JsonProperty(value = "Total")
-    public int Total;
+    public int total;
 
     public DataResult() {
     }
 
     public DataResult(Integer code, String message, T result) {
-        this.ResultNo = code;
-        this.Message = message;
-        this.Result = result;
+        this.resultNo = code;
+        this.message = message;
+        this.result = result;
     }
 
     /// <summary>

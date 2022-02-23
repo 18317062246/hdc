@@ -2,7 +2,7 @@ package com.hdc.web.service;
 
 import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
-import com.hdc.entity.dto.request.AuthorizeUserLoginRequest;
+import com.hdc.entity.dto.request.AuthorizedUser.AuthorizeUserLoginRequest;
 import com.hdc.web.utils.RestTemplateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

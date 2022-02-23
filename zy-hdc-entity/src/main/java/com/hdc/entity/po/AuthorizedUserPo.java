@@ -7,11 +7,10 @@ import lombok.Data;
 /// </summary>
 @Data
 public class AuthorizedUserPo {
-
     /// <summary>
     /// 工号
     /// </summary>
-    public String staffNo;
+    public String userNo;
 
     /// <summary>
     /// 姓名
@@ -23,8 +22,8 @@ public class AuthorizedUserPo {
     /// </summary>
     public String passWord ;
 
-    public AuthorizedUserPo( String userName,String staffNo) {
-        this.staffNo = staffNo;
+    public AuthorizedUserPo( String userName,String userNo) {
+        this.userNo = userNo;
         this.userName = userName;
     }
 

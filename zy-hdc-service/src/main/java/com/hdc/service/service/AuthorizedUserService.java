@@ -3,8 +3,8 @@ package com.hdc.service.service;
 import com.hdc.auth.AuthUserUtils;
 import com.hdc.config.JwtInitProperties;
 import com.hdc.entity.dto.ResultCode;
-import com.hdc.entity.dto.request.AuthorizeUserLoginRequest;
-import com.hdc.entity.dto.request.GetAuthorizeUserByIdRequest;
+import com.hdc.entity.dto.request.AuthorizedUser.AuthorizeUserLoginRequest;
+import com.hdc.entity.dto.request.AuthorizedUser.GetAuthorizeUserByIdRequest;
 import com.hdc.entity.dto.response.AuthorizedUserResponse;
 import com.hdc.entity.po.AuthorizedUserPo;
 import com.hdc.service.dao.AuthorizedUserDao;
@@ -28,8 +28,6 @@ public class AuthorizedUserService {
     private AuthUserUtils authUserUtils;
 
     public AuthorizedUserResponse Get(GetAuthorizeUserByIdRequest request) {
-
-
         AuthorizedUserResponse response = new AuthorizedUserResponse();
         AuthorizedUserPo po = new AuthorizedUserPo();
         BeanUtils.copyProperties(request, po);
@@ -37,6 +35,7 @@ public class AuthorizedUserService {
         if (data == null) {
             return null;
         }
+        data.passWord=null;
         BeanUtils.copyProperties(data, response);
         return response;
     }
@@ -44,7 +43,7 @@ public class AuthorizedUserService {
     public String Login(AuthorizeUserLoginRequest request) {
         AuthorizedUserPo po = new AuthorizedUserPo();
         BeanUtils.copyProperties(request, po);
-        if(StringUtils.isEmpty(po.staffNo))
+        if(StringUtils.isEmpty(po.getUserNo()))
         {
             throw new RuntimeException(ResultCode.UserDoesNotExist.getCode().toString());
         }

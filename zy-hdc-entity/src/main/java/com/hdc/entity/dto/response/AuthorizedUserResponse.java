@@ -17,9 +17,4 @@ public class AuthorizedUserResponse {
     /// 姓名
     /// </summary>
     public String userName;
-
-    /// <summary>
-    /// 密码
-    /// </summary>
-    public String passWord ;
 }

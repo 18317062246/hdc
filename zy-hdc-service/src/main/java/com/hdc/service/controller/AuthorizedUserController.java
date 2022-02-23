@@ -2,8 +2,8 @@ package com.hdc.service.controller;
 
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.ResultCode;
-import com.hdc.entity.dto.request.AuthorizeUserLoginRequest;
-import com.hdc.entity.dto.request.GetAuthorizeUserByIdRequest;
+import com.hdc.entity.dto.request.AuthorizedUser.AuthorizeUserLoginRequest;
+import com.hdc.entity.dto.request.AuthorizedUser.GetAuthorizeUserByIdRequest;
 import com.hdc.entity.dto.response.AuthorizedUserResponse;
 import com.hdc.service.service.AuthorizedUserService;
 import io.swagger.annotations.ApiOperation;
@@ -25,13 +25,13 @@ public class AuthorizedUserController {
     private AuthorizedUserService authorizedUserService;
 
     @ApiOperation(value = "根据UserNo获取用户信息")
-    @GetMapping("GetAuthorizeUserById")
+    @PostMapping("GetAuthorizeUserById")
     @ResponseBody
     public DataResult<AuthorizedUserResponse> Get(GetAuthorizeUserByIdRequest request) {
         return DataResult.Success(authorizedUserService.Get(request));
     }
 
-    @ApiOperation(value = "根据UserNo获取用户信息")
+    @ApiOperation(value = "用户登录，返回token")
     @PostMapping("Login")
     @ResponseBody
     public DataResult<String> Login(@RequestBody AuthorizeUserLoginRequest request) {

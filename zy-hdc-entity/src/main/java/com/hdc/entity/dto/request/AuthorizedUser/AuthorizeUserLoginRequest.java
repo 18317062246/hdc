@@ -1,4 +1,4 @@
-package com.hdc.entity.dto.request;
+package com.hdc.entity.dto.request.AuthorizedUser;
 
 import com.hdc.entity.dto.RequestBase;
 import lombok.Data;
@@ -14,7 +14,7 @@ public class AuthorizeUserLoginRequest {
     /// <summary>
     /// 城市Id
     /// </summary>
-    public Integer cityId;
+    public String cityId;
     /// <summary>
     /// 密码
     /// </summary>
@@ -23,5 +23,5 @@ public class AuthorizeUserLoginRequest {
     /// <summary>
     /// 用户工号
     /// </summary>
-    public String staffNo;
+    public String userNo;
 }

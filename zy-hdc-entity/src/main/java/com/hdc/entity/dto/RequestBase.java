@@ -11,7 +11,7 @@ public class RequestBase {
     /// <summary>
     /// 城市Id
     /// </summary>
-    public Integer cityId;
+    public String cityId;
 
     /// <summary>
     /// 用户工号
