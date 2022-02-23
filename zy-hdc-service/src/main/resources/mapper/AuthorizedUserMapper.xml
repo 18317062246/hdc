@@ -5,4 +5,9 @@
         SELECT UserNo,UserName,PassWord FROM [dbo].[CFG_AuthorizedUser]
         WHERE UserNo = #{userNo} AND IsDelete = 0
     </select>
+    <update id="updateUserInfoById"  parameterType="com.hdc.entity.po.AuthorizedUserPo">
+        UPDATE [dbo].[CFG_AuthorizedUser]
+        SET Password = #{passWord}
+        WHERE UserNo = #{userNo} AND IsDelete = 0
+    </update>
 </mapper>

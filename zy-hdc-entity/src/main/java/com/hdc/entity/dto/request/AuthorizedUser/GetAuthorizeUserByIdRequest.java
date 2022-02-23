@@ -1,13 +1,12 @@
 package com.hdc.entity.dto.request.AuthorizedUser;
 
-import com.hdc.entity.dto.RequestBase;
 import lombok.Data;
 
-/// <summary>
-/// 根据用户信息查找用户
-/// </summary>
+/*
+ * 根据用户信息查找用户
+ *  */
 @Data
-public class GetAuthorizeUserByIdRequest  extends RequestBase {
+public class GetAuthorizeUserByIdRequest{
 
     /// <summary>
     /// 用户工号

@@ -1,20 +1,18 @@
 package com.hdc.entity.dto.response;
 
 import lombok.Data;
-
-/// <summary>
-/// 登录员工信息
-/// </summary>
+/*
+ * 登录员工信息
+ *  */
 @Data
 public class AuthorizedUserResponse {
-
-    /// <summary>
-    /// 工号
-    /// </summary>
+    /*
+     * 工号
+     *  */
     public String userNo;
 
-    /// <summary>
-    /// 姓名
-    /// </summary>
+    /*
+     * 姓名
+     *  */
     public String userName;
 }

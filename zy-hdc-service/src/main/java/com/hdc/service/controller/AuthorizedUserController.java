@@ -4,6 +4,7 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.AuthorizedUser.AuthorizeUserLoginRequest;
 import com.hdc.entity.dto.request.AuthorizedUser.GetAuthorizeUserByIdRequest;
+import com.hdc.entity.dto.request.AuthorizedUser.UpdateUserInfoByIdRequest;
 import com.hdc.entity.dto.response.AuthorizedUserResponse;
 import com.hdc.service.service.AuthorizedUserService;
 import io.swagger.annotations.ApiOperation;
@@ -13,9 +14,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
-/// <summary>
-/// 用户Service
-/// </summary>
+/*
+* 用户Service
+* */
 @Slf4j
 @Controller
 @RequestMapping("AuthorizedUser")
@@ -40,5 +41,12 @@ public class AuthorizedUserController {
             return DataResult.Success(token);
         }
         return DataResult.Fail(ResultCode.WrongUserMameAndPassword, ResultCode.WrongUserMameAndPassword.getMessage());
+    }
+
+    @ApiOperation(value = "修改用户信息")
+    @PostMapping("UpdateUserInfoById")
+    @ResponseBody
+    public DataResult<Boolean> updateUserInfoById(@RequestBody UpdateUserInfoByIdRequest request) {
+        return DataResult.Success(authorizedUserService.updateUserInfoById(request));
     }
 }

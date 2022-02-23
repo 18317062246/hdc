@@ -1,20 +1,13 @@
 package com.hdc.entity.dto.request.AuthorizedUser;
 
-import com.hdc.entity.dto.RequestBase;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
-import java.io.Serializable;
-
-/// <summary>
-/// 根据用户信息查找用户
-/// </summary>
+/*
+* 根据用户信息查找用户
+*  */
 @Data
 public class AuthorizeUserLoginRequest {
-
-    /// <summary>
-    /// 城市Id
-    /// </summary>
-    public String cityId;
     /// <summary>
     /// 密码
     /// </summary>

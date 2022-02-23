@@ -32,6 +32,10 @@ public enum ResultCode {
     /// </summary>
     CityIsNull(102, "cityid is null"),
 
+    /// <summary>
+    /// 用户不存在
+    /// </summary>
+    ParameterVerificationFailed(103, "参数校验失败"),
 
     /// <summary>
     /// 用户不存在
@@ -45,6 +49,9 @@ public enum ResultCode {
     /// 创建认证失败
     /// </summary>
     UserTokenCreateFail(203, "创建认证失败");
+
+
+
     private Integer code;
     private String message;
 

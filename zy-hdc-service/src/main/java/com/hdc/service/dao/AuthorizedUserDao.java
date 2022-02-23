@@ -27,7 +27,7 @@ public class AuthorizedUserDao implements IBaseDao<AuthorizedUserPo, String> {
 
     @Override
     public int updateById(String id, AuthorizedUserPo t) {
-        return 0;
+         return authorizedUserMapper.updateUserInfoById(t);
     }
 
     @Override
