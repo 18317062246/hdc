@@ -1,6 +1,5 @@
 
-
---–¬‘ˆΩ÷µ¿±Ì
+--Êñ∞Â¢ûË°óÈÅìË°®
 CREATE TABLE [dbo].[GEO_Street](
 	[StreetID] [int] IDENTITY(1,1) NOT NULL,
 	[StreetCode] [nvarchar] (20) NOT NULL,
@@ -26,7 +25,7 @@ CREATE TABLE [dbo].[GEO_Street](
 
 GO
 
--- –¬‘ˆ¬•≈Ã∂∞◊˘∫ÕΩ÷µ¿πÿœµ±Ì
+-- Êñ∞Â¢ûÊ•ºÁõòÊ†ãÂ∫ßÂíåË°óÈÅìÂÖ≥Á≥ªË°®
 CREATE TABLE [dbo].[ORM_Building_Street](
 	[ID] [int] IDENTITY(1,1) NOT NULL,
 	[EstateID] [int] NOT NULL,
@@ -51,18 +50,18 @@ CREATE TABLE [dbo].[ORM_Building_Street](
 ) ON [PRIMARY]
 
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ω÷µ¿∫≈¥”' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'ORM_Building_Street', @level2type=N'COLUMN',@level2name=N'StreetNoFrom'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ë°óÈÅìÂè∑‰ªé' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'ORM_Building_Street', @level2type=N'COLUMN',@level2name=N'StreetNoFrom'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ω÷µ¿∫≈µΩ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'ORM_Building_Street', @level2type=N'COLUMN',@level2name=N'StreetNoTo'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ë°óÈÅìÂè∑Âà∞' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'ORM_Building_Street', @level2type=N'COLUMN',@level2name=N'StreetNoTo'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ω÷µ¿∫≈£® ˝◊÷£©¥”' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'ORM_Building_Street', @level2type=N'COLUMN',@level2name=N'StreetNoNumFrom'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ë°óÈÅìÂè∑ÔºàÊï∞Â≠óÔºâ‰ªé' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'ORM_Building_Street', @level2type=N'COLUMN',@level2name=N'StreetNoNumFrom'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ω÷µ¿∫≈£® ˝◊÷£©µΩ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'ORM_Building_Street', @level2type=N'COLUMN',@level2name=N'StreetNoNumTo'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ë°óÈÅìÂè∑ÔºàÊï∞Â≠óÔºâÂà∞' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'ORM_Building_Street', @level2type=N'COLUMN',@level2name=N'StreetNoNumTo'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ω÷µ¿∫≈∆Ê≈º' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'ORM_Building_Street', @level2type=N'COLUMN',@level2name=N'StreetNoIsOddOrEvenNum'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ë°óÈÅìÂè∑Â•áÂÅ∂' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'ORM_Building_Street', @level2type=N'COLUMN',@level2name=N'StreetNoIsOddOrEvenNum'
 GO
 
--- –¬‘ˆ∂∞◊˘¬•≤„±Ì
+-- Êñ∞Â¢ûÊ†ãÂ∫ßÊ•ºÂ±ÇË°®
 CREATE TABLE [dbo].[EST_BuildingFloor](
 	[FloorID] [int] IDENTITY(1,1) NOT NULL,
 	[BuildingID] [bigint] NOT NULL,
@@ -98,45 +97,45 @@ CREATE TABLE [dbo].[EST_BuildingFloor](
 
 GO
 
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'∂∞◊˘ID' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'BuildingID'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ê†ãÂ∫ßID' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'BuildingID'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'¬•≤„√˚≥∆' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'FloorName'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ê•ºÂ±ÇÂêçÁß∞' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'FloorName'
 GO
 EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'MappingFloorID' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'Est_BuildingFloor', @level2type=N'COLUMN',@level2name=N'MappingFloorID'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'≤„∏ﬂ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'FloorHight'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Â±ÇÈ´ò' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'FloorHight'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'¬•≤„√Êª˝' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'FloorArea'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ê•ºÂ±ÇÈù¢ÁßØ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'FloorArea'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ŒÔ“µ”√Õæ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'PropertyUsage'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Áâ©‰∏öÁî®ÈÄî' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'PropertyUsage'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'∑ø∫≈πÊ‘Ú' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'RoomNoRule'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÊàøÂè∑ËßÑÂàô' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'RoomNoRule'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'≤˙»®ƒÍœﬁ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'PropertyRightYears'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'‰∫ßÊùÉÂπ¥Èôê' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'PropertyRightYears'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'”√µÁ¿‡–Õ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'ElectricityType'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Áî®ÁîµÁ±ªÂûã' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'ElectricityType'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'”√ÀÆ¿‡–Õ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'WaterType'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Áî®Ê∞¥Á±ªÂûã' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'WaterType'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ŒÔ“µπ‹¿Ì∑—' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'PropertyManagementFeeDesc'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Áâ©‰∏öÁÆ°ÁêÜË¥π' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'PropertyManagementFeeDesc'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ã› ˝' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'ElevatorNumber'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ê¢ØÊï∞' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'ElevatorNumber'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ã›ªß ˝' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'ElevatorRoomNumber'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ê¢ØÊà∑Êï∞' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'ElevatorRoomNumber'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ø’µ˜ø™∑≈ ±º‰' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'AirConditioningOpenTime'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Á©∫Ë∞ÉÂºÄÊîæÊó∂Èó¥' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'AirConditioningOpenTime'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ø’µ˜∑—' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'AirFeeDesc'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Á©∫Ë∞ÉË¥π' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'AirFeeDesc'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'¬•≤„√Ë ˆ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'FloorDESC'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ê•ºÂ±ÇÊèèËø∞' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'FloorDESC'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'÷ª◊‚≤ª €' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'IsOnlyRent'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Âè™Áßü‰∏çÂîÆ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'IsOnlyRent'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ω˚÷π∑≈≈Ã' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'NoPublic'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Á¶ÅÊ≠¢ÊîæÁõò' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'NoPublic'
 GO
 
 
--- –¬‘ˆ¬•≤„◊÷µ‰±Ì
+-- Êñ∞Â¢ûÊ•ºÂ±ÇÂ≠óÂÖ∏Ë°®
 CREATE TABLE [dbo].[EST_MappingFloor](
 	[MappingFloorID] [bigint] IDENTITY(1,1) NOT NULL,
 	[MappingFloorCode] [varchar](36)  NULL,
@@ -157,10 +156,10 @@ CREATE TABLE [dbo].[EST_MappingFloor](
 
 GO
 
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'¬•≤„√˚≥∆' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_MappingFloor', @level2type=N'COLUMN',@level2name=N'FloorName'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ê•ºÂ±ÇÂêçÁß∞' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_MappingFloor', @level2type=N'COLUMN',@level2name=N'FloorName'
 GO
 
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ºÏÀ˜¬•≤„' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_MappingFloor', @level2type=N'COLUMN',@level2name=N'SearchFloor'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ê£ÄÁ¥¢Ê•ºÂ±Ç' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_MappingFloor', @level2type=N'COLUMN',@level2name=N'SearchFloor'
 GO
 
 
@@ -168,8 +167,8 @@ GO
 
 
 
---¬•≈Ã±Ì∏Ωº”π§…Ã–¥◊÷¬•–≈œ¢
--- –¬‘ˆ¬•≤„±Ì
+--Ê•ºÁõòË°®ÈôÑÂä†Â∑•ÂïÜÂÜôÂ≠óÊ•º‰ø°ÊÅØ
+-- Êñ∞Â¢ûÊ•ºÂ±ÇË°®
 CREATE TABLE [dbo].[EST_EstateUplinkInfo](
 	[EstateID] [int]  NOT NULL,
 	[TotalFloors] [int] NULL,
@@ -201,61 +200,61 @@ CREATE TABLE [dbo].[EST_EstateUplinkInfo](
 
 GO
 
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'◊‹≤„' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'TotalFloors'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÊÄªÂ±Ç' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'TotalFloors'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'◊ÓµÕ¬•≤„' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'LowestMappingFloorID'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÊúÄ‰ΩéÊ•ºÂ±Ç' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'LowestMappingFloorID'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'◊Ó∏ﬂ¬•≤„' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'HighestMappingFloorID'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÊúÄÈ´òÊ•ºÂ±Ç' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'HighestMappingFloorID'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ŒÔ“µµ»º∂' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'PropertyLevel'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Áâ©‰∏öÁ≠âÁ∫ß' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'PropertyLevel'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'…Ã“µ◊‹≤„' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'BusinessFloorAll'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÂïÜ‰∏öÊÄªÂ±Ç' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'BusinessFloorAll'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'±Í◊º≤„∏ﬂ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'FloorHight'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ê†áÂáÜÂ±ÇÈ´ò' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'FloorHight'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'±Í◊º≤„√Êª˝' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'FloorArea'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ê†áÂáÜÂ±ÇÈù¢ÁßØ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'FloorArea'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N' µ”√¬ ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'AreaNetRate'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÂÆûÁî®Áéá' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'AreaNetRate'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'¥Ûœ√≤ºæ÷' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'Layout'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Â§ßÂé¶Â∏ÉÂ±Ä' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'Layout'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Õ‚«Ω' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'WallOut'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Â§ñÂ¢ô' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'WallOut'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'µÁÃ›∆∑≈∆' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'ElevatorBrand'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÁîµÊ¢ØÂìÅÁâå' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'ElevatorBrand'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ø’µ˜œµÕ≥' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'AirConditioning'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Á©∫Ë∞ÉÁ≥ªÁªü' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'AirConditioning'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ø’µ˜∑—' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'AirFeeDesc'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Á©∫Ë∞ÉË¥π' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'AirFeeDesc'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Õ¯¬Á' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'Network'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÁΩëÁªú' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'Network'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ø…◊¢≤·π´Àæ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'IsRegisterCompany'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÂèØÊ≥®ÂÜåÂÖ¨Âè∏' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'IsRegisterCompany'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'÷™√˚π´Àæ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'WellKnownCompany'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Áü•ÂêçÂÖ¨Âè∏' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'WellKnownCompany'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'∞≤∑¿œµÕ≥' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'SecuritySystems'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÂÆâÈò≤Á≥ªÁªü' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'SecuritySystems'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ø’µ˜¿‡–Õ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'AirConditioningType'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Á©∫Ë∞ÉÁ±ªÂûã' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'AirConditioningType'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ø’µ˜º∆∑—∑Ω Ω' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'AirFeeType'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Á©∫Ë∞ÉËÆ°Ë¥πÊñπÂºè' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'AirFeeType'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ø’µ˜ø™∑≈ ±º‰' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'AirConditioningOpenTime'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Á©∫Ë∞ÉÂºÄÊîæÊó∂Èó¥' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_EstateUplinkInfo', @level2type=N'COLUMN',@level2name=N'AirConditioningOpenTime'
 GO
 
 
--- √≈µÍ±Ì‘ˆº”◊÷∂Œ
---√≈µÍ√˚≥∆»´∆¥
+-- Èó®Â∫óË°®Â¢ûÂä†Â≠óÊÆµ
+--Èó®Â∫óÂêçÁß∞ÂÖ®Êãº
 ALTER TABLE [dbo].[BIZ_Store] ADD StoreNameFullPY [nvarchar](100)  NULL
 
 
--- ¬•≈Ã±Ì‘ˆº”◊÷∂Œ
---œ˙ €π´Àæ
+-- Ê•ºÁõòË°®Â¢ûÂä†Â≠óÊÆµ
+--ÈîÄÂîÆÂÖ¨Âè∏
 ALTER TABLE [dbo].[EST_Estate] ADD SaleCompany  [nvarchar](100)  NULL
 
---π‹¿Ì∑—£®Œƒ±æ£©
+--ÁÆ°ÁêÜË¥πÔºàÊñáÊú¨Ôºâ
 ALTER TABLE [dbo].[EST_Estate] ADD PropertyManagementFeeDesc [nvarchar](100)  NULL
 
---¬•≈Ã∏Ωº”–≈œ¢±Ì‘ˆº”◊÷∂Œ
+--Ê•ºÁõòÈôÑÂä†‰ø°ÊÅØË°®Â¢ûÂä†Â≠óÊÆµ
 ALTER TABLE [dbo].[EST_Estate_AdditionInfo] ADD ShoppingDesc [nvarchar](max)  NULL
 ALTER TABLE [dbo].[EST_Estate_AdditionInfo] ADD BankDesc [nvarchar](max)  NULL
 ALTER TABLE [dbo].[EST_Estate_AdditionInfo] ADD CateringDesc [nvarchar](max)  NULL
@@ -265,15 +264,15 @@ ALTER TABLE [dbo].[EST_Estate_AdditionInfo] ADD Infrastructure [nvarchar](max)  
 
 
 
---∂∞◊˘±Ì‘ˆº”◊÷∂Œ
+--Ê†ãÂ∫ßË°®Â¢ûÂä†Â≠óÊÆµ
 ALTER TABLE [dbo].[EST_Building] ADD BuildingNameFullPY [varchar](100)  NULL
 ALTER TABLE [dbo].[EST_Building] ADD BuildingNameFirstPY [varchar](50) NULL
 ALTER TABLE [dbo].[EST_Building] ADD CertNameFirstPY [varchar](50) NULL
 ALTER TABLE [dbo].[EST_Building] ADD BuildingArea [int] NULL DEFAULT ((0))
 ALTER TABLE [dbo].[EST_Building] ADD PropertyManagementFeeDesc [nvarchar](100)  NULL
 
---¬•≈Ã±Ì∏Ωº”π§…Ã–¥◊÷¬•–≈œ¢
--- –¬‘ˆ¬•≤„±Ì
+--Ê•ºÁõòË°®ÈôÑÂä†Â∑•ÂïÜÂÜôÂ≠óÊ•º‰ø°ÊÅØ
+-- Êñ∞Â¢ûÊ•ºÂ±ÇË°®
 CREATE TABLE [dbo].[EST_BuildingUplinkInfo](
 	[BuildingID] [bigint]  NOT NULL,
 	[LowestMappingFloorID] [int] NULL,
@@ -315,70 +314,70 @@ CREATE TABLE [dbo].[EST_BuildingUplinkInfo](
 
 GO
 
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'◊ÓµÕ¬•≤„' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'LowestMappingFloorID'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÊúÄ‰ΩéÊ•ºÂ±Ç' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'LowestMappingFloorID'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'◊Ó∏ﬂ¬•≤„' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'HighestMappingFloorID'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÊúÄÈ´òÊ•ºÂ±Ç' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'HighestMappingFloorID'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ŒÔ“µµ»º∂' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'PropertyLevel'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Áâ©‰∏öÁ≠âÁ∫ß' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'PropertyLevel'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'±Í◊º≤„∏ﬂ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'FloorHight'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ê†áÂáÜÂ±ÇÈ´ò' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'FloorHight'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'±Í◊º≤„√Êª˝' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'FloorArea'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ê†áÂáÜÂ±ÇÈù¢ÁßØ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'FloorArea'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N' µ”√¬ ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'AreaNetRate'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÂÆûÁî®Áéá' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'AreaNetRate'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'¥Ûœ√≤ºæ÷' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'Layout'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Â§ßÂé¶Â∏ÉÂ±Ä' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'Layout'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Õ‚«Ω' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'WallOut'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Â§ñÂ¢ô' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'WallOut'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'µÁÃ›∆∑≈∆' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'ElevatorBrand'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÁîµÊ¢ØÂìÅÁâå' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'ElevatorBrand'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ø’µ˜œµÕ≥' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'AirConditioning'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Á©∫Ë∞ÉÁ≥ªÁªü' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'AirConditioning'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ø’µ˜∑—' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'AirFeeDesc'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Á©∫Ë∞ÉË¥π' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'AirFeeDesc'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Õ¯¬Á' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'Network'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÁΩëÁªú' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'Network'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ø…◊¢≤·π´Àæ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'IsRegisterCompany'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÂèØÊ≥®ÂÜåÂÖ¨Âè∏' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'IsRegisterCompany'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'÷™√˚π´Àæ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'WellKnownCompany'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Áü•ÂêçÂÖ¨Âè∏' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'WellKnownCompany'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'◊¢≤·µÿ÷∑' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'RegisterAddress'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Ê≥®ÂÜåÂú∞ÂùÄ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'RegisterAddress'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'µÁÃ›◊‹ ˝¡ø' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'ElevatorTotal'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÁîµÊ¢ØÊÄªÊï∞Èáè' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'ElevatorTotal'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Õ£≥µŒª' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'Parking'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÂÅúËΩ¶‰Ωç' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'Parking'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ø™∑¢…Ã' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'Developer'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÂºÄÂèëÂïÜ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'Developer'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ŒÔ“µπ´Àæ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'PropertyCompany'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Áâ©‰∏öÂÖ¨Âè∏' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'PropertyCompany'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'µÿ÷∑' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'Address'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Âú∞ÂùÄ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'Address'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Õ£≥µ∑—' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'ParkingFee'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÂÅúËΩ¶Ë¥π' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'ParkingFee'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ª˘¥°…Ë ©' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'Infrastructure'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Âü∫Á°ÄËÆæÊñΩ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'Infrastructure'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'≈‰Ã◊…Ë ©' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'SupportingFacilities'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÈÖçÂ•óËÆæÊñΩ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'SupportingFacilities'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'∞≤∑¿œµÕ≥' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'SecuritySystems'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÂÆâÈò≤Á≥ªÁªü' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'SecuritySystems'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ŒÔ“µµÁª∞' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'PropertyCompanyTel'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Áâ©‰∏öÁîµËØù' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'PropertyCompanyTel'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'œ˙ €π´Àæ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'SaleCompany'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÈîÄÂîÆÂÖ¨Âè∏' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'SaleCompany'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'œ˙ €µÁª∞' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'SaleTEL'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÈîÄÂîÆÁîµËØù' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'SaleTEL'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ø’µ˜¿‡–Õ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'AirConditioningType'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Á©∫Ë∞ÉÁ±ªÂûã' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'AirConditioningType'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ø’µ˜º∆∑—∑Ω Ω' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'AirFeeType'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Á©∫Ë∞ÉËÆ°Ë¥πÊñπÂºè' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'AirFeeType'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ø’µ˜ø™∑≈ ±º‰' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'AirConditioningOpenTime'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Á©∫Ë∞ÉÂºÄÊîæÊó∂Èó¥' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'AirConditioningOpenTime'
 GO
 
 
 																																					
---–¬‘ˆ¬•≈ÃŒÔ“µ”√Õæ±Ì£®“ª∏ˆ¬•≈Ã∂‡∏ˆŒÔ“µ”√Õæ£©
+--Êñ∞Â¢ûÊ•ºÁõòÁâ©‰∏öÁî®ÈÄîË°®Ôºà‰∏Ä‰∏™Ê•ºÁõòÂ§ö‰∏™Áâ©‰∏öÁî®ÈÄîÔºâ
 CREATE TABLE [dbo].[EST_EstatePropertyUsage](
 	[EstateID] [int]  NOT NULL,
 	[PropertyUsage] [int]  NOT NULL,
@@ -393,7 +392,7 @@ CREATE TABLE [dbo].[EST_EstatePropertyUsage](
 GO		
 
 																																					
---–¬‘ˆ¬•≈ÃŒÔ“µ”√Õæ±Ì£®“ª∏ˆ¬•≈Ã∂‡∏ˆŒÔ“µ”√Õæ£©
+--Êñ∞Â¢ûÊ•ºÁõòÁâ©‰∏öÁî®ÈÄîË°®Ôºà‰∏Ä‰∏™Ê•ºÁõòÂ§ö‰∏™Áâ©‰∏öÁî®ÈÄîÔºâ
 CREATE TABLE [dbo].[EST_BuildingPropertyUsage](
 	[BuildingID] [bigint]  NOT NULL,
 	[PropertyUsage] [int]  NOT NULL,
@@ -409,23 +408,68 @@ GO
 
 
 
------------2022-02-14 –¬‘ˆ
+-----------2022-02-14 Êñ∞Â¢û
 
 
--- ¬•≈Ã±Ì‘ˆº”◊÷∂Œ
---∏∏¬•≈ÃID
+-- Ê•ºÁõòË°®Â¢ûÂä†Â≠óÊÆµ
+--Áà∂Ê•ºÁõòID
 ALTER TABLE [dbo].[EST_Estate] ADD ParentEstateID  INT  NULL  DEFAULT ((0))  
 
---  «∑Ò¥Û¬•≈Ã
+-- ÊòØÂê¶Â§ßÊ•ºÁõò
 ALTER TABLE [dbo].[EST_Estate] ADD IsBigEstate  BIT NULL DEFAULT ((0))
 
---»º∆¯¿‡–Õ
+--ÁáÉÊ∞îÁ±ªÂûã
 ALTER TABLE [dbo].[EST_Estate] ADD GasType  NVARCHAR(10) NULL 
 
 
--- ÷ÿ–¬¥¥Ω®“‘œ¬2∏ˆ±Ì 
+-- ÈáçÊñ∞ÂàõÂª∫‰ª•‰∏ã2‰∏™Ë°® 
 [EST_BuildingUplinkInfo]	[EST_EstateUplinkInfo]	
 
---÷ÿ–¬¥¥Ω®¬•≤„±Ì	
+--‰∏öÂä°Ë°åÊîøÂå∫ID
+ALTER TABLE [dbo].[EST_Estate] ADD [BusinessDistrictID] INT  NULL  DEFAULT ((0))  
+
+
+-- ÈáçÊñ∞ÂàõÂª∫‰ª•‰∏ã2‰∏™Ë°® 
+[EST_BuildingUplinkInfo]	[EST_EstateUplinkInfo]	
+
+--ÈáçÊñ∞ÂàõÂª∫Ê•ºÂ±ÇË°®
+	
+[dbo].[EST_BuildingFloor]
+
+
+-- ÂàõÂª∫A+‰∏öÂä°Ë°åÊîøÂå∫
+CREATE TABLE [dbo].[GEO_BusinessDistrict](
+	[BusinessDistrictID] [int] IDENTITY(1,1) NOT NULL,
+	[CityID] [int] NOT NULL,
+	[BusinessDistrictName] [nvarchar](50) NULL,
+	[FullPY] [varchar](200) NULL,
+	[FirstPY] [varchar](50) NULL,
+	[Longitudes] [float] NULL,
+	[Latitudes] [float] NULL,
+	[Sequence] [int] NULL,
+	[IsDelete] [bit] NULL,
+	[CreateUserNo] [varchar](50) NULL,
+	[CreateUserName] [nvarchar](50) NULL,
+	[CreateTime] [datetime] NULL,
+	[UpdateUserNo] [varchar](50) NULL,
+	[UpdateUserName] [nvarchar](50) NULL,
+	[UpdateTime] [datetime] NULL,
+ CONSTRAINT [PK_GEO_BusinessDistrict] PRIMARY KEY CLUSTERED 
+(
+	[BusinessDistrictID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+GO
+
+SET ANSI_PADDING OFF
+GO
+
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ÊéíÂàóÈ°∫Â∫è' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'GEO_BusinessDistrict', @level2type=N'COLUMN',@level2name=N'Sequence'
+GO
+
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'‰∏öÂä°Ë°åÊîøÂå∫‰ø°ÊÅØË°®' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'GEO_BusinessDistrict'
+GO
+													
 
 																																
