@@ -15,7 +15,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 /*
-* 用户Service
+* 用户
 * */
 @Slf4j
 @Controller

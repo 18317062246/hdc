@@ -6,4 +6,9 @@ package com.hdc.utils;
 public class ConstantUtils {
     public final static String TOKEN = "token";
     public final static String CITYID = "cityId";
+    //时间差天数
+    public final static long N_D = 1000 * 24 * 60 * 60;
+
+    public final static int BUSINESS_ZONE_NOT_DELETE = 0x00000005;
+    public final static String BUSINESS_ZONE_NOT_DELETEMSG = "要删除的地理片区中还有对应{0}，无法删除";
 }

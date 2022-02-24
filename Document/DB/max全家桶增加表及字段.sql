@@ -12,8 +12,8 @@ CREATE TABLE [dbo].[GEO_Street](
 	[Latitudes] [float] NULL,
 	[IsDelete] [bit] NULL DEFAULT ((0)),
 	[CreateUserNo] [varchar](50) NULL,
-	[CreateUserName] [nvarchar](50) NULL,
-	[CreateTime] [datetime] NULL,
+	[CreateUserName] [nvarchar](50) NULL,ORM_Building_Street
+    [CreateTime] [datetime] NULL,
 	[UpdateUserNo] [varchar](50) NULL,
 	[UpdateUserName] [nvarchar](50) NULL,
 	[UpdateTime] [datetime] NULL,

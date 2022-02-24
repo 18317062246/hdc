@@ -3,9 +3,9 @@ package com.hdc.service.impl;
 public interface IBaseDao<K,T> {
     K insert(K t);
 
-    int markForDelete(K id);
+    int markForDelete(T t);
 
-    int updateById(T id, K t);
+    int updateById(K t);
 
-    K getById(K id);
+    K getById(T t);
 }

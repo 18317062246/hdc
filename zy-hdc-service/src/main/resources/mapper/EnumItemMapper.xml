@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hdc.service.mapper.EnumItemMapper">
+
+    <sql id="searchByCriteriaWhere">
+        WHERE IsDelete = 0
+        <if test="enumId!=0 ">
+          and  EnumId = #{enumId}
+        </if>
+        <if test="enumName!=null and enumName!=''">
+            and EnumName = #{enumName}
+        </if>
+        <if test="enumDescription!=null and enumDescription!=''">
+            and  EnumDescription = #{enumDescription}
+        </if>
+        <if test="enumItemId!=0 ">
+            and  ItemID = #{enumItemId}
+        </if>
+        and  IsShow = #{isShow}
+    </sql>
+
+    <sql id="selectFromEnumItem">
+        SELECT
+        <include refid="enumItemColumnE"></include>
+        FROM [dbo].[V_HDC_CFG_EnumItem] E
+    </sql>
+
+    <sql id="enumItemColumnE">
+        E.[ItemID]
+      ,E.[EnumID]
+      ,E.[ItemName]
+      ,E.[ItemNo]
+      ,E.[EnumName]
+      ,E.[EnumDescription]
+      ,E.[ItemValue]
+      ,E.[Sequence]
+      ,E.[IsShow]
+      ,E.[IsDelete]
+      ,E.[CreateTime]
+      ,E.[UpdateTime]
+    </sql>
+    <sql id="spParams">
+        @EnumID = #{enumID},
+        @ItemName = #{itemName},
+        @ItemValue = #{itemValue},
+        @Sequence = #{sequence},
+        @UserNo = #{userNo},
+        @UserName = #{userName}
+    </sql>
+    <delete id="batchDelete" parameterType="java.util.List">
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        <foreach collection="list" item="item" index="index" separator=";">
+            INSERT INTO @IDs VALUES(#{item})
+        </foreach>
+      EXEC [dbo].[SP_HDC_EDIT_CFG_EnumItem]
+		      @OperationType = 'DELETE',
+          @ItemIDs = @IDs
+    </delete>
+
+    <delete id="markForDelete"  parameterType="java.lang.Integer">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        INSERT INTO @IDs VALUES(#{value})
+        EXEC [dbo].[SP_HDC_EDIT_CFG_EnumItem]
+        @OperationType = 'DELETE',
+        @ItemIDs = @IDs
+    </delete>
+
+    <select id="batchGetByNameAndEnum"  parameterType="java.util.HashMap"  resultType="java.lang.String">
+        SELECT ItemName FROM [dbo].[V_HDC_CFG_EnumItem] E WHERE E.IsDelete = 0 AND E.EnumID = #{enumId} AND E.ItemName IN
+        <foreach collection="itemNames" item="item" index="index" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+    </select>
+    <select id="getByEumItemAndEnum"   parameterType="java.util.HashMap" resultType="java.lang.Integer">
+        SELECT COUNT(1) FROM [dbo].[V_HDC_CFG_EnumItem] E WHERE E.ItemName = #{itemName} AND E.IsDelete = 0 AND E.EnumID = #{enumId}
+        <if test="itemId!=0 ">
+            E.ItemId != #{itemId}
+        </if>
+    </select>
+
+    <select id="getById" parameterType="java.lang.Integer"  resultType="com.hdc.entity.po.EnumItem.EnumItem">
+        <include refid="selectFromEnumItem"/>
+        <![CDATA[
+      WHERE E.ItemID = #{value} AND E.IsDelete = 0
+      ]]>
+    </select>
+
+    <select id="insert"  parameterType="com.hdc.entity.po.EnumItem.EnumItem" resultType="java.lang.Integer">
+      EXEC	[dbo].[SP_HDC_EDIT_CFG_EnumItem]
+		      @OperationType = 'ADD',
+        <include refid="spParams" />
+    </select>
+
+    <select id="searchByCriteria"  parameterType="com.hdc.entity.po.Criteria.EnumItemCriteria" resultType="com.hdc.entity.po.EnumItem.EnumItem">
+        <include refid="selectFromEnumItem"/>
+        <include refid="searchByCriteriaWhere" />
+        <![CDATA[
+        ORDER BY $OrderBySQL$
+      ]]>
+    </select>
+    <select id="searchEnumItemRelationByCriteria" parameterType="com.hdc.entity.po.Criteria.EnumItemRelationCriteria" resultType="com.hdc.entity.po.EnumItem.EnumItemRelation">
+      SELECT ItemID ,RelationItemID FROM dbo.ORM_EnumItemRelation
+        <if test="enumItemId!=0 ">
+           WHERE ItemID=#{enumItemId}
+        </if>
+    </select>
+    <update id="updateById"  parameterType="com.hdc.entity.po.EnumItem.EnumItem">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        INSERT INTO @IDs VALUES(#{itemID})
+        EXEC [dbo].[SP_HDC_EDIT_CFG_EnumItem]
+        @OperationType = 'UPDATE',
+        @ItemIDs = @IDs,
+        <include refid="spParams" />
+    </update>
+
+    <update id="updateEnumItemRelationList">
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        <foreach collection="reliationIdList" item="item" index="index" separator=";">
+            INSERT INTO @IDs VALUES(#{item})
+        </foreach>
+        <![CDATA[
+      EXEC [dbo].[SP_HDC_EDIT_CFG_EnumItemRelation]
+        @OperationType = 'UPDATE',
+        @ItemID = #{id},
+        @RelationItemIDs = @IDs
+      ]]>
+    </update>
+</mapper>

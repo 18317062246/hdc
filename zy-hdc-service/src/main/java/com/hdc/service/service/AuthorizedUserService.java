@@ -7,7 +7,7 @@ import com.hdc.entity.dto.request.AuthorizedUser.AuthorizeUserLoginRequest;
 import com.hdc.entity.dto.request.AuthorizedUser.GetAuthorizeUserByIdRequest;
 import com.hdc.entity.dto.request.AuthorizedUser.UpdateUserInfoByIdRequest;
 import com.hdc.entity.dto.response.AuthorizedUserResponse;
-import com.hdc.entity.po.AuthorizedUserPo;
+import com.hdc.entity.po.AuthorizedUser.AuthorizedUserPo;
 import com.hdc.service.dao.AuthorizedUserDao;
 import com.hdc.utils.JwtUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -34,9 +34,7 @@ public class AuthorizedUserService {
     * */
     public AuthorizedUserResponse getAuthorizeUserById(GetAuthorizeUserByIdRequest request) {
         AuthorizedUserResponse response = new AuthorizedUserResponse();
-        AuthorizedUserPo po = new AuthorizedUserPo();
-        BeanUtils.copyProperties(request, po);
-        AuthorizedUserPo data = authorizedUserDao.getById(po);
+        AuthorizedUserPo data = authorizedUserDao.getById(request.getUserNo());
         if (data == null) {
             return null;
         }
@@ -48,13 +46,11 @@ public class AuthorizedUserService {
     * 用户登录
     * */
     public String login(AuthorizeUserLoginRequest request) {
-        AuthorizedUserPo po = new AuthorizedUserPo();
-        BeanUtils.copyProperties(request, po);
-        if(StringUtils.isEmpty(po.getUserNo()))
+        if(StringUtils.isEmpty(request.getUserNo()))
         {
             throw new RuntimeException(ResultCode.UserDoesNotExist.getCode().toString());
         }
-        AuthorizedUserPo data = authorizedUserDao.getById(po);
+        AuthorizedUserPo data = authorizedUserDao.getById(request.getUserNo());
         if (data == null) {
             throw new RuntimeException(ResultCode.UserDoesNotExist.getCode().toString());
         }
@@ -78,7 +74,7 @@ public class AuthorizedUserService {
         if(request.authorizedUserPo==null || !StringUtils.isNotEmpty(request.getAuthorizedUserPo().getUserNo())){
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
-        int result = authorizedUserDao.updateById(request.getAuthorizedUserPo().getUserNo(),request.getAuthorizedUserPo());
+        int result = authorizedUserDao.updateById(request.getAuthorizedUserPo());
         if(result>0)
         {
             return  true;

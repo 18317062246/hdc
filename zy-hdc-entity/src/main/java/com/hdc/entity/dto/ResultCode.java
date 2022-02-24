@@ -31,6 +31,10 @@ public enum ResultCode {
     /// 未授权
     /// </summary>
     CityIsNull(102, "cityid is null"),
+    //服务异常
+    SERVICE_ERROR(110, "service error"),
+    //数据库处理异常
+    SERVICE_DB_ERROR(110, "db service error"),
 
     /// <summary>
     /// 用户不存在
@@ -48,7 +52,24 @@ public enum ResultCode {
     /// <summary>
     /// 创建认证失败
     /// </summary>
-    UserTokenCreateFail(203, "创建认证失败");
+    UserTokenCreateFail(203, "创建认证失败"),
+
+
+    BusinessZoneNotFound(0x00000001, "地理片区未找到"),
+    BusinessZoneExists(0x00000002, "地理片区名已存在"),
+    BusinessZoneOutofDate(0x00000003, "地理片区已过期"),
+    BusinessZoneIdListEmpty(0x00000004, "地理片区列表为空"),
+    BusinessZoneNotDelete(0x00000005, "地理片区列表为空")
+    ;
+
+
+
+
+
+
+
+
+
 
 
 

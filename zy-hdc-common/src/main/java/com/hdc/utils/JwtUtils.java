@@ -1,7 +1,7 @@
 package com.hdc.utils;
 
 import com.hdc.entity.constants.JwtConstants;
-import com.hdc.entity.po.AuthorizedUserPo;
+import com.hdc.entity.po.AuthorizedUser.AuthorizedUserPo;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jws;
 import io.jsonwebtoken.Jwts;

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hdc.service.mapper.BusinessZoneMapper">
+    <sql id="spParams">
+        @ZoneName = #{zoneName},
+        @FullPY = #{fullPY},
+        @FirstPY = #{firstPY},
+        @CityID = #{cityID},
+        @BusinessDistrictID = #{BusinessDistrictID},
+        @Sequence = #{sequence},
+        @UserNo = #{userNo},
+        @UserName = #{userName}
+    </sql>
+    <sql id="businessZoneColumnB">
+        B.[ZoneID]
+      ,B.[ZoneName]
+      ,B.[CityID]
+      ,B.[CityName]
+      ,B.[DistrictID]
+      ,B.[DistrictName]
+      ,B.[Sequence]
+      ,B.[IsDelete]
+      ,B.[CreateTime]
+      ,B.[UpdateTime]
+    </sql>
+    <sql id="selectFromBusinessZone">
+        SELECT
+        <include refid="businessZoneColumnB"></include>
+        FROM [dbo].[V_HDC_GEO_BusinessZone] B
+    </sql>
+    <delete id="markForDelete" >
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+         INSERT INTO @IDs VALUES(#{id})
+        EXEC [dbo].[SP_HDC_EDIT_GEO_BusinessZone]
+        @OperationType = 'DELETE',
+        @ZoneIDs = @IDs,
+        @UserNo = #{userNo},
+        @UserName = #{userName}
+    </delete>
+    <update id="updateById"  parameterType="com.hdc.entity.po.BusinessZone.BusinessZone">
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+      INSERT INTO @IDs VALUES(#{zoneID})
+      EXEC [dbo].[SP_HDC_EDIT_GEO_BusinessZone]
+		      @OperationType = 'UPDATE',
+          @ZoneIDs = @IDs,
+        <include refid="spParams" />
+    </update>
+    <select id="checkDelete"  parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT '楼盘' FROM( SELECT COUNT(1) resultcount FROM [dbo].[V_HDC_EST_Estate] WHERE IsDelete = 0 AND ZoneID = #{zoneID}) S WHERE S.resultcount>0
+    </select>
+    <select id="getByCityAndBusinessZone"   resultType="java.lang.Integer">
+        SELECT COUNT(1) FROM [dbo].[V_HDC_GEO_BusinessZone] B WHERE B.ZoneName = #{zoneName} AND B.IsDelete = 0 AND B.CityID = #{cityId}
+        <if test="zoneId>0 ">
+           AND B.ZoneID != #{zoneId}
+        </if>
+    </select>
+    <select id="getById" parameterType="java.lang.Integer"  resultType="com.hdc.entity.po.BusinessZone.BusinessZone">
+        <include refid="selectFromBusinessZone"/>
+         WHERE B.ZoneID = #value# AND B.IsDelete = 0
+    </select>
+    <select id="insert"  parameterType="com.hdc.entity.po.BusinessZone.BusinessZone"  resultType="java.lang.Integer">
+      EXEC	[dbo].[SP_HDC_EDIT_GEO_BusinessZone]
+		      @OperationType = 'ADD',
+        <include refid="spParams" />
+    </select>
+</mapper>

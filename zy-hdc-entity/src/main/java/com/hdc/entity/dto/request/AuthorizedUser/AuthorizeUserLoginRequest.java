@@ -11,10 +11,12 @@ public class AuthorizeUserLoginRequest {
     /// <summary>
     /// 密码
     /// </summary>
+    @ApiModelProperty(value = "密码",required = true)
     public String passWord;
 
     /// <summary>
     /// 用户工号
     /// </summary>
+    @ApiModelProperty(value = "用户工号",required = true)
     public String userNo;
 }

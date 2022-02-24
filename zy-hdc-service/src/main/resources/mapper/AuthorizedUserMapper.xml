@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.hdc.service.mapper.AuthorizedUserMapper">
-    <select id="getById"  resultType="com.hdc.entity.po.AuthorizedUserPo">
+    <select id="getById"  resultType="com.hdc.entity.po.AuthorizedUser.AuthorizedUserPo">
         SELECT UserNo,UserName,PassWord FROM [dbo].[CFG_AuthorizedUser]
         WHERE UserNo = #{userNo} AND IsDelete = 0
     </select>
-    <update id="updateUserInfoById"  parameterType="com.hdc.entity.po.AuthorizedUserPo">
+    <update id="updateUserInfoById"  parameterType="com.hdc.entity.po.AuthorizedUser.AuthorizedUserPo">
         UPDATE [dbo].[CFG_AuthorizedUser]
         SET Password = #{passWord}
         WHERE UserNo = #{userNo} AND IsDelete = 0

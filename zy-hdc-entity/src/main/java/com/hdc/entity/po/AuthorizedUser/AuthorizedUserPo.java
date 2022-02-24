@@ -1,4 +1,4 @@
-package com.hdc.entity.po;
+package com.hdc.entity.po.AuthorizedUser;
 
 import lombok.Data;
 

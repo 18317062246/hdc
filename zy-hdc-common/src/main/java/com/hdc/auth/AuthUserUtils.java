@@ -2,10 +2,9 @@ package com.hdc.auth;
 
 import com.hdc.config.JwtInitProperties;
 import com.hdc.entity.dto.ResultCode;
-import com.hdc.entity.po.AuthorizedUserPo;
+import com.hdc.entity.po.AuthorizedUser.AuthorizedUserPo;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.utils.JwtUtils;
-import com.sun.org.apache.bcel.internal.generic.RET;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -23,6 +22,32 @@ public class AuthUserUtils {
     @Autowired
     private JwtInitProperties properties;
 
+    public  int getCurrentCityId(){
+        ServletRequestAttributes requestAttributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+        HttpServletRequest request = requestAttributes.getRequest();
+        String cityId = request.getHeader(ConstantUtils.CITYID);
+        if(StringUtils.isNotEmpty(cityId)){
+            return Integer.parseInt(cityId);
+        }
+        if (StringUtils.isEmpty(cityId)) {
+            Cookie[] cookies = request.getCookies();
+            if (cookies != null) {
+                for (Cookie cookie : cookies) {
+                    if (cookie.getName().equals(ConstantUtils.TOKEN)) {
+                        cityId = cookie.getValue();
+                        break;
+                    }
+                }
+            }
+            if(StringUtils.isNotEmpty(cityId)){
+                return Integer.parseInt(cityId);
+            }
+        }
+        throw new RuntimeException(ResultCode.CityIsNull.getCode().toString());
+    }
+    /**
+     * 获取当前用户信息
+     * */
     public  AuthorizedUserPo getCurrentUserInfo() {
         ServletRequestAttributes requestAttributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
         HttpServletRequest request = requestAttributes.getRequest();

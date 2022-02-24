@@ -1,7 +1,7 @@
 package com.hdc.service.dao;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
-import com.hdc.entity.po.AuthorizedUserPo;
+import com.hdc.entity.po.AuthorizedUser.AuthorizedUserPo;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.AuthorizedUserMapper;
 import org.springframework.stereotype.Component;
@@ -21,17 +21,17 @@ public class AuthorizedUserDao implements IBaseDao<AuthorizedUserPo, String> {
     }
 
     @Override
-    public int markForDelete(AuthorizedUserPo id) {
+    public int markForDelete(String id) {
         return 0;
     }
 
     @Override
-    public int updateById(String id, AuthorizedUserPo t) {
+    public int updateById( AuthorizedUserPo t) {
          return authorizedUserMapper.updateUserInfoById(t);
     }
 
     @Override
-    public AuthorizedUserPo getById(AuthorizedUserPo id) {
-        return authorizedUserMapper.getById(id.getUserNo());
+    public AuthorizedUserPo getById(String userNo) {
+        return authorizedUserMapper.getById(userNo);
     }
 }

@@ -1,8 +1,7 @@
 package com.hdc.web.handler;
 
 import com.hdc.config.JwtInitProperties;
-import com.hdc.entity.dto.ResultCode;
-import com.hdc.entity.po.AuthorizedUserPo;
+import com.hdc.entity.po.AuthorizedUser.AuthorizedUserPo;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.utils.JwtUtils;
 import lombok.ToString;

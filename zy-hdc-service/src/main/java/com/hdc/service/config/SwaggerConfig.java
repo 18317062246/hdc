@@ -39,7 +39,7 @@ public class SwaggerConfig {
         ParameterBuilder cityIdParameterBuilder = new ParameterBuilder();
         cityIdParameterBuilder.name("cityId") // Updates the parameter name
                 .description("城市ID")
-                .modelRef(new ModelRef("string"))
+                .modelRef(new ModelRef("int"))
                 .parameterType("header")
                 .required(true)
                 .build();
