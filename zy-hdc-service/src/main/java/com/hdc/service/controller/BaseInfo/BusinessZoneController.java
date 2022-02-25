@@ -20,53 +20,53 @@ import java.util.List;
  * */
 @Slf4j
 @Controller
-@RequestMapping("BusinessZone")
+@RequestMapping("businessZone")
 public class BusinessZoneController {
     @Autowired
     private BusinessZoneService  businessZoneService;
 
     @ApiOperation(value = "添加地理片区")
-    @PostMapping("AddBusinessZone")
+    @PostMapping("addBusinessZone")
     @ResponseBody
-    public DataResult<Integer> AddBusinessZone(@RequestBody AddBusinessZoneRequest request) {
+    public DataResult<Integer> addBusinessZone(@RequestBody AddBusinessZoneRequest request) {
         return DataResult.Success(businessZoneService.addBusinessZone(request));
     }
 
     @ApiOperation(value = "更新地理片区")
-    @PostMapping("UpdateBusinessZone")
+    @PostMapping("updateBusinessZone")
     @ResponseBody
-    public DataResult<Integer> UpdateBusinessZone(@RequestBody UpdateBusinessZoneRequest request) {
+    public DataResult<Integer> updateBusinessZone(@RequestBody UpdateBusinessZoneRequest request) {
         return DataResult.Success(businessZoneService.updateBusinessZone(request));
     }
 
     @ApiOperation(value = "根据地理片区id删除地理片区信息")
-    @PostMapping("DeleteBusinessZone")
+    @PostMapping("deleteBusinessZone")
     @ResponseBody
-    public DataResult<Integer> DeleteBusinessZone(@RequestBody DeleteBusinessZoneRequest request) {
+    public DataResult<Integer> deleteBusinessZone(@RequestBody DeleteBusinessZoneRequest request) {
         return DataResult.Success(businessZoneService.deleteBusinessZone(request));
     }
 
 
     @ApiOperation(value = "检查地理片区名字是否存在")
-    @PostMapping("CheckBusinessZoneName")
+    @PostMapping("checkBusinessZoneName")
     @ResponseBody
-    public DataResult<Boolean> CheckBusinessZoneName(@RequestBody CheckBusinessZoneNameRequest request)
+    public DataResult<Boolean> checkBusinessZoneName(@RequestBody CheckBusinessZoneNameRequest request)
     {
         return DataResult.Success(businessZoneService.checkBusinessZoneName(request));
     }
 
     @ApiOperation(value = "搜索地理片区")
-    @PostMapping("SearchBusinessZone")
+    @PostMapping("searchBusinessZone")
     @ResponseBody
-    public DataResult<List<BusinessZonePo>> SearchBusinessZone(@RequestBody SearchBusinessZoneRequest request)
+    public DataResult<List<BusinessZonePo>> searchBusinessZone(@RequestBody SearchBusinessZoneRequest request)
     {
         return DataResult.Success(businessZoneService.searchBusinessZone(request));
     }
 
     @ApiOperation(value = "根据城市id和片区id查询地理片区信息")
-    @PostMapping("GetBusinessZoneById")
+    @PostMapping("getBusinessZoneById")
     @ResponseBody
-    public DataResult<BusinessZonePo> GetBusinessZoneById(@RequestBody GetBusinessZoneByIdRequest request)
+    public DataResult<BusinessZonePo> getBusinessZoneById(@RequestBody GetBusinessZoneByIdRequest request)
     {
         return DataResult.Success(businessZoneService.getBusinessZoneById(request));
     }

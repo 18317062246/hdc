@@ -17,50 +17,50 @@ import java.util.List;
  * */
 @Slf4j
 @Controller
-@RequestMapping("District")
+@RequestMapping("district")
 public class DistrictController {
     @Autowired
     private DistrictService districtService;
 
     @ApiOperation(value = "根据行政区ID查找行政区")
-    @PostMapping("GetDistrictById")
+    @PostMapping("gtDistrictById")
     @ResponseBody
-    public DataResult<DistrictPo> GetDistrictById(@RequestBody GetDistrictByIdRequest request) {
+    public DataResult<DistrictPo> gtDistrictById(@RequestBody GetDistrictByIdRequest request) {
         return DataResult.Success(districtService.getDistrictById(request));
     }
 
     @ApiOperation(value = "添加行政区")
-    @PostMapping("AddDistrict")
+    @PostMapping("addDistrict")
     @ResponseBody
-    public DataResult<Integer> AddDistrict(@RequestBody AddDistrictRequest request) {
+    public DataResult<Integer> addDistrict(@RequestBody AddDistrictRequest request) {
         return DataResult.Success(districtService.addDistrict(request));
     }
 
     @ApiOperation(value = "根据ID更新行政区信息")
-    @PostMapping("UpdateDistrict")
+    @PostMapping("updateDistrict")
     @ResponseBody
-    public DataResult<Integer> UpdateDistrict(@RequestBody UpdateDistrictRequest request) {
+    public DataResult<Integer> updateDistrict(@RequestBody UpdateDistrictRequest request) {
         return DataResult.Success(districtService.updateDistrict(request));
     }
 
     @ApiOperation(value = "行政区搜索")
-    @PostMapping("SearchDistrict")
+    @PostMapping("searchDistrict")
     @ResponseBody
-    public DataResult<List<DistrictPo>> SearchDistrict(@RequestBody SearchDistrictRequest request) {
+    public DataResult<List<DistrictPo>> searchDistrict(@RequestBody SearchDistrictRequest request) {
         return DataResult.Success(districtService.searchDistrict(request));
     }
 
     @ApiOperation(value = "根据行政区ID删除行政区")
-    @PostMapping("DeleteDistrictById")
+    @PostMapping("deleteDistrictById")
     @ResponseBody
-    public DataResult<Integer> DeleteDistrictById(@RequestBody DeleteDistrictByIdRequest request) {
+    public DataResult<Integer> deleteDistrictById(@RequestBody DeleteDistrictByIdRequest request) {
         return DataResult.Success(districtService.deleteDistrictById(request));
     }
 
     @ApiOperation(value = "检查行政区名字是否存在")
-    @PostMapping("CheckDistrictName")
+    @PostMapping("checkDistrictName")
     @ResponseBody
-    public DataResult<Boolean> CheckDistrictName(@RequestBody CheckDistrictNameRequest request) {
+    public DataResult<Boolean> checkDistrictName(@RequestBody CheckDistrictNameRequest request) {
         return DataResult.Success(districtService.checkDistrictName(request));
     }
 }

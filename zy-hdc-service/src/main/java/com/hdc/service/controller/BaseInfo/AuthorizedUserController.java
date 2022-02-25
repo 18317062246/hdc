@@ -19,21 +19,21 @@ import org.springframework.web.bind.annotation.*;
 * */
 @Slf4j
 @Controller
-@RequestMapping("AuthorizedUser")
+@RequestMapping("authorizedUser")
 public class AuthorizedUserController {
 
     @Autowired
     private AuthorizedUserService authorizedUserService;
 
     @ApiOperation(value = "根据UserNo获取用户信息")
-    @PostMapping("GetAuthorizeUserById")
+    @PostMapping("getAuthorizeUserById")
     @ResponseBody
     public DataResult<AuthorizedUserResponse> getAuthorizeUserById(@RequestBody GetAuthorizeUserByIdRequest request) {
         return DataResult.Success(authorizedUserService.getAuthorizeUserById(request));
     }
 
     @ApiOperation(value = "用户登录，返回token")
-    @PostMapping("Login")
+    @PostMapping("login")
     @ResponseBody
     public DataResult<String> login(@RequestBody AuthorizeUserLoginRequest request) {
         String token = authorizedUserService.login(request);
@@ -44,7 +44,7 @@ public class AuthorizedUserController {
     }
 
     @ApiOperation(value = "修改用户信息")
-    @PostMapping("UpdateUserInfoById")
+    @PostMapping("updateUserInfoById")
     @ResponseBody
     public DataResult<Boolean> updateUserInfoById(@RequestBody UpdateUserInfoByIdRequest request) {
         return DataResult.Success(authorizedUserService.updateUserInfoById(request));

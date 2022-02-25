@@ -18,22 +18,22 @@ import java.util.List;
  * */
 @Slf4j
 @Controller
-@RequestMapping("BuildingStreet")
+@RequestMapping("buildingStreet")
 public class BuildingStreetController {
     @Autowired
     private BuildingStreetService buildingStreetService;
 
     @ApiOperation(value = "根据BuildingID查找街道关联信息")
-    @PostMapping("GetBuildingStreetByBuilding")
+    @PostMapping("getBuildingStreetByBuildingId")
     @ResponseBody
-    public DataResult<List<BuildingStreetPo>> GetBuildingStreetByBuildingId(@RequestBody GetBuildingStreetByBuildingIdRequest request) {
+    public DataResult<List<BuildingStreetPo>> getBuildingStreetByBuildingId(@RequestBody GetBuildingStreetByBuildingIdRequest request) {
         return DataResult.Success(buildingStreetService.getBuildingStreetByBuildingId(request));
     }
 
     @ApiOperation(value = "添加/修改/删除栋座街道关联信息")
-    @PostMapping("AddOrUpdateBuildingStreet")
+    @PostMapping("addOrUpdateBuildingStreet")
     @ResponseBody
-    public DataResult<Boolean> AddOrUpdateBuildingStreet(@RequestBody AddOrUpdateBuildingStreetRequest request) {
+    public DataResult<Boolean> addOrUpdateBuildingStreet(@RequestBody AddOrUpdateBuildingStreetRequest request) {
         return DataResult.Success(buildingStreetService.addOrUpdateBuildingStreet(request) > 0);
     }
 }

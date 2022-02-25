@@ -10,7 +10,7 @@ public class EnumItemRelationCriteria extends BaseCriteria {
     /**
      * 枚举项id
      * */
-    public int EnumItemId;
+    public int enumItemId;
 
     @Override
     public String orderBySQL() {
