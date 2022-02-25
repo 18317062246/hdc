@@ -1,4 +1,4 @@
-package com.hdc.service.service;
+package com.hdc.service.service.BaseInfoService;
 
 import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.dto.ResultCode;
@@ -75,7 +75,7 @@ public class BusinessZoneService {
         if (businessZone.getZoneName() != businessZoneInDb.getZoneName()) {
             operationLogContent.append("地理片区名称由" + businessZoneInDb.getZoneName() + "变更为" + businessZone.getZoneName());
         }
-        if (businessZone.getDistrictID() != businessZoneInDb.getDistrictID()) {
+        if (businessZone.getBusinessDistrictID() != businessZoneInDb.getBusinessDistrictID()) {
             operationLogContent.append("行政区由" + businessZoneInDb.getDistrictName() + "变更为" + businessZone.getDistrictName() + "。");
         }
         if (operationLogContent.toString().length() > 0) {
