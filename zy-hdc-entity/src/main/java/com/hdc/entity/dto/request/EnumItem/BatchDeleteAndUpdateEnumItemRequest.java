@@ -10,16 +10,16 @@ import java.util.List;
  * */
 @Data
 public class BatchDeleteAndUpdateEnumItemRequest {
-    /// <summary>
-    /// 枚举id
-    /// </summary>
+    /**
+    *枚举id
+    **/
     public Integer enumID;
-    /// <summary>
-    /// 需要删除的枚举项id列表
-    /// </summary>
+    /**
+    *需要删除的枚举项id列表
+    **/
     public List<Integer> itemIdList;
-    /// <summary>
-    /// 需要更新的枚举项列表
-    /// </summary>
+    /**
+    *需要更新的枚举项列表
+    **/
     public List<EnumItem> enumItemList;
 }

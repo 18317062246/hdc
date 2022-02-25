@@ -9,21 +9,21 @@ public class OperationLogCriteria extends BaseCriteria {
     /**
      * 城市id
      * */
-    public int cityId;
+    public Integer cityId;
     /**
      * 操作模块id
      * */
-    public int moduleType;
+    public Integer moduleType;
 
     /**
      * 操作项id
      * */
-    public int operationItem;
+    public Integer operationItem;
 
     /**
      * 操作类型
      * */
-    public int operationType;
+    public Integer operationType;
     /**
      * 开始时间
      * */

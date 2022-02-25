@@ -8,23 +8,23 @@ import lombok.Data;
  * */
 @Data
 public class SearchBusinessZoneRequest {
-    /// <summary>
-    /// 片区名字匹配
-    /// </summary>
+    /**
+    *片区名字匹配
+    **/
     public String zoneNameMatch ;
 
-    /// <summary>
-    /// 行政区名字匹配
-    /// </summary>
+    /**
+    *行政区名字匹配
+    **/
     public String districtNameMatch ;
 
-    /// <summary>
-    /// 城市iD
-    /// </summary>
-    public int cityId;
+    /**
+    *城市iD
+    **/
+    public Integer cityId;
 
-    /// <summary>
-    /// 行政区id
-    /// </summary>
-    public int districtID ;
+    /**
+    *行政区id
+    **/
+    public Integer districtID ;
 }

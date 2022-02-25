@@ -10,10 +10,10 @@ public class EnumItemRelation {
     /**
      * 枚举项id
      * */
-    public int itemID;
+    public Integer itemID;
 
     /**
      * 关联的枚举项id
      * */
-    public int relationItemID;
+    public Integer relationItemID;
 }

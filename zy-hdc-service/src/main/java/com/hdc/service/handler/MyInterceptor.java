@@ -29,7 +29,7 @@ public   class MyInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request, HttpServletResponse httpServletResponse, Object o) throws Exception {
         String token = request.getHeader(ConstantUtils.TOKEN);
         String cityid = request.getHeader(ConstantUtils.CITYID);
-        if (request.getRequestURI().equals("/AuthorizedUser/Login")) {
+        if (request.getRequestURI().equals("/authorizedUser/login")) {
             return true;
         }
         if (StringUtils.isEmpty(token)) {

@@ -7,9 +7,9 @@ import com.hdc.entity.po.Criteria.EnumItemCriteria;
 import com.hdc.entity.po.Criteria.OperationLogCriteria;
 import com.hdc.entity.po.EnumItem.EnumItem;
 import com.hdc.entity.po.EnumItem.HDCEnum;
-import com.hdc.entity.po.OperationLog.Enum.FunctionModuleEnum;
-import com.hdc.entity.po.OperationLog.Enum.OperationItemEnum;
-import com.hdc.entity.po.OperationLog.Enum.OpertionTypeEnum;
+import com.hdc.entity.enums.OpertionTypeEnum;
+import com.hdc.entity.enums.FunctionModuleEnum;
+import com.hdc.entity.enums.OperationItemEnum;
 import com.hdc.entity.po.OperationLog.OperationLogPo;
 import com.hdc.service.dao.BaseInfo.EnumItemDao;
 import com.hdc.service.dao.BaseInfo.OperationLogDao;
@@ -43,8 +43,8 @@ public class OperationLogService {
             search.setEndTime(new Date());
         }
         if (search.getEndTime() != null && search.getStartTime() != null) {
-            long diff = search.getEndTime().getTime() - search.getStartTime().getTime();
-            long day = diff / ConstantUtils.N_D;
+            Long diff = search.getEndTime().getTime() - search.getStartTime().getTime();
+            Long day = diff / ConstantUtils.N_D;
             if (day > 30) {
                 Calendar c = Calendar.getInstance();
                 c.setTime(new Date());
@@ -81,7 +81,7 @@ public class OperationLogService {
             return;
         }
         EnumItemCriteria search = new EnumItemCriteria();
-        search.setShow(true);
+        search.setIsShow(true);
         search.setPageIndex(1);
         search.setPageSize(10000);
         PageInfo<EnumItem> enumItemPageInfo = enumItemDao.searchByCriteria(search);

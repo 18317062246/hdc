@@ -7,7 +7,7 @@ public class EnumItemCriteria extends BaseCriteria {
     /**
      * 枚举id
      */
-    public int enumId;
+    public Integer enumId;
 
     /**
      * 枚举英文名
@@ -21,11 +21,11 @@ public class EnumItemCriteria extends BaseCriteria {
     /**
      * 枚举项id
      */
-    public int enumItemId;
+    public Integer enumItemId;
     /**
      * 是否官网显示
      */
-    public boolean isShow;
+    public Boolean isShow;
 
 
     @Override

@@ -14,11 +14,11 @@ public interface OperationLogMapper {
     /**
      * 批量插入
      * */
-    int  batchInsert(List<OperationLogPo> list);
+    Integer  batchInsert(List<OperationLogPo> list);
     /**
      * 插入
      * */
-    int  insert(OperationLogPo info);
+    Integer  insert(OperationLogPo info);
     /**
      * 查询
      * */

@@ -8,15 +8,15 @@ import lombok.Data;
 @Data
 public  abstract class BaseCriteria {
 
-    /// <summary>
-    /// Gets or sets the page index.
-    /// </summary>
-    public int pageIndex;
+    /**
+    *Gets or sets the page index.
+    **/
+    public Integer pageIndex;
 
-    /// <summary>
-    /// Gets or sets the page size.
-    /// </summary>
-    public int pageSize;
+    /**
+    *Gets or sets the page size.
+    **/
+    public Integer pageSize;
 
     public abstract String orderBySQL();
 }

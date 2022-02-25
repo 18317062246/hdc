@@ -10,5 +10,5 @@ public class GetDistrictByIdRequest {
     /**
      * 行政区ID
      * */
-    public int districtId;
+    public Integer districtId;
 }

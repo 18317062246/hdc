@@ -1,0 +1,32 @@
+package com.hdc.entity.dto.request.Building;
+
+import lombok.Data;
+
+import java.util.List;
+
+/**
+*栋座搜索请求
+**/
+@Data
+public class SearchBuildingRequest {
+
+    /**
+     * 栋座名称
+     **/
+    public String buildingName;
+
+    /**
+     * 楼盘id
+     **/
+    public Integer estateID;
+
+    /**
+     * 楼盘id集合
+     **/
+    public List<Integer> includedEstateId;
+
+    /**
+     * 栋座id集合
+     **/
+    public List<Long> includedBuildingId;
+}

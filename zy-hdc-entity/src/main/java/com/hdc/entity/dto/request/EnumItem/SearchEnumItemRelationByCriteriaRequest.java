@@ -10,5 +10,5 @@ public class SearchEnumItemRelationByCriteriaRequest {
     /**
      * 枚举项id
      * */
-    public int enumItemId;
+    public Integer enumItemId;
 }

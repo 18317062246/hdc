@@ -8,27 +8,26 @@ import java.io.Serializable;
 @Data
 public  class DataResult<T> implements Serializable {
 
-    /// <summary>
-    /// 返回值 成功:<see cref="ResultCode.Success"/>
-    /// 其他值 查看具体约定<see cref="ResultCode"/>
-    /// </summary>
-    /// <value></value>
+    /**
+     * 返回值 成功:<see cref="ResultCode.Success"/>
+     * 其他值 查看具体约定<see cref="ResultCode"/>
+     **/
     private Integer resultNo;
 
-    /// <summary>
-    /// 返回类型
-    /// </summary>
+    /**
+     * 返回类型
+     **/
     private T result;
 
-    /// <summary>
-    /// 描述
-    /// </summary>
+    /**
+     * 描述
+     **/
     private String message;
 
-    /// <summary>
-    /// 总记录数
-    /// </summary>
-    public int total;
+    /**
+     * 总记录数
+     **/
+    public Integer total;
 
     public DataResult() {
     }
@@ -39,81 +38,51 @@ public  class DataResult<T> implements Serializable {
         this.result = result;
     }
 
-    /// <summary>
-    /// 成功
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="t"></param>
-    /// <param name="resultNo"></param>
-    /// <param name="message"></param>
-    /// <returns></returns>
+    /**
+     * 成功
+     **/
     public static <T> DataResult<T> Success(T t) {
         return new DataResult<T>(ResultCode.Success.getCode(), ResultCode.Success.getMessage(), t);
     }
 
-    /// <summary>
-    /// 成功
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="t"></param>
-    /// <param name="resultNo"></param>
-    /// <param name="message"></param>
-    /// <returns></returns>
+    /**
+     * 成功
+     **/
     public static <T> DataResult<T> Success(T t, String message) {
         return new DataResult<T>(ResultCode.Success.getCode(), message, t);
     }
 
-    /// <summary>
-    /// 失败
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="message"></param>
-    /// <param name="resultNo"></param>
-    /// <param name="t"></param>
-    /// <returns></returns>
+    /**
+     * 失败
+     **/
     public static <T> DataResult<T> Fail(String message, ResultCode resultNo, T t) {
         return new DataResult<T>(resultNo.getCode(), message, t);
     }
 
-    /// <summary>
-    /// 失败
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="resultNo"></param>
-    /// <param name="t"></param>
-    /// <returns></returns>
+    /**
+     * 失败
+     **/
     public static <T> DataResult<T> Fail(ResultCode resultNo, T t) {
         return new DataResult<T>(resultNo.getCode(), resultNo.getMessage(), t);
     }
 
-    /// <summary>
-    /// 失败
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="resultNo"></param>
-    /// <param name="t"></param>
-    /// <returns></returns>
+    /**
+     * 失败
+     **/
     public static <T> DataResult<T> Fail(Integer code, String message, T t) {
         return new DataResult<T>(code, message, t);
     }
 
-    /// <summary>
-    /// 失败
-    /// </summary>
-    /// <param name="message"></param>
-    /// <param name="resultNo"></param>
-    /// <param name="t"></param>
-    /// <returns></returns>
+    /**
+     * 失败
+     **/
     public static <Object> DataResult<Object> FailObject(String message, ResultCode resultNo, Object t) {
         return new DataResult<Object>(resultNo.getCode(), message, t);
     }
 
-    /// <summary>
-    /// 失败
-    /// </summary>
-    /// <param name="resultNo"></param>
-    /// <param name="t"></param>
-    /// <returns></returns>
+    /**
+     * 失败
+     **/
     public static <Object> DataResult<Object> FailObject(ResultCode resultNo, Object t) {
         return new DataResult<Object>(resultNo.getCode(), resultNo.getMessage(), t);
     }

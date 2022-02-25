@@ -29,8 +29,8 @@
         FROM [dbo].[V_HDC_GEO_BusinessZone] B
     </sql>
     <delete id="markForDelete" >
-        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
-         INSERT INTO @IDs VALUES(#{id})
+        DECLARE @IDs [dbo].[TYPE_TABLE_IntegerID]
+         INSERT IntegerO @IDs VALUES(#{id})
         EXEC [dbo].[SP_HDC_EDIT_GEO_BusinessZone]
         @OperationType = 'DELETE',
         @ZoneIDs = @IDs,
@@ -38,8 +38,8 @@
         @UserName = #{userName}
     </delete>
     <update id="updateById"  parameterType="com.hdc.entity.po.BaseInfo.BusinessZonePo">
-      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
-      INSERT INTO @IDs VALUES(#{zoneID})
+      DECLARE @IDs [dbo].[TYPE_TABLE_IntegerID]
+      INSERT IntegerO @IDs VALUES(#{zoneID})
       EXEC [dbo].[SP_HDC_EDIT_GEO_BusinessZone]
 		      @OperationType = 'UPDATE',
           @ZoneIDs = @IDs,

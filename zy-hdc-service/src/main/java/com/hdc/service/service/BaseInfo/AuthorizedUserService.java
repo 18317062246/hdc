@@ -70,11 +70,11 @@ public class AuthorizedUserService {
     /**
     * 修改用户信息
     * */
-    public boolean  updateUserInfoById(@RequestBody UpdateUserInfoByIdRequest request) {
+    public Boolean  updateUserInfoById(@RequestBody UpdateUserInfoByIdRequest request) {
         if(request.authorizedUserPo==null || !StringUtils.isNotEmpty(request.getAuthorizedUserPo().getUserNo())){
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
-        int result = authorizedUserDao.updateById(request.getAuthorizedUserPo());
+        Integer result = authorizedUserDao.updateById(request.getAuthorizedUserPo());
         if(result>0)
         {
             return  true;

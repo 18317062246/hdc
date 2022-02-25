@@ -5,9 +5,9 @@ import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.BusinessZone.*;
 import com.hdc.entity.po.BaseInfo.BusinessZonePo;
 import com.hdc.entity.po.Criteria.BusinessZoneCriteria;
-import com.hdc.entity.po.OperationLog.Enum.FunctionModuleEnum;
-import com.hdc.entity.po.OperationLog.Enum.OperationItemEnum;
-import com.hdc.entity.po.OperationLog.Enum.OpertionTypeEnum;
+import com.hdc.entity.enums.FunctionModuleEnum;
+import com.hdc.entity.enums.OperationItemEnum;
+import com.hdc.entity.enums.OpertionTypeEnum;
 import com.hdc.service.dao.BaseInfo.BusinessZoneDao;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
@@ -32,11 +32,11 @@ public class BusinessZoneService {
     /**
      * 添加地理片区
      */
-    public int addBusinessZone(AddBusinessZoneRequest request) {
+    public Integer addBusinessZone(AddBusinessZoneRequest request) {
         if (request.getModel() == null || !StringUtils.isNotEmpty(request.getModel().getZoneName())) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
-        int checkName = businessZoneDao.getByCityAndBusinessZone( request.getModel().getZoneID(), request.getModel().getZoneName());
+        Integer checkName = businessZoneDao.getByCityAndBusinessZone( request.getModel().getZoneID(), request.getModel().getZoneName());
         if (checkName > 0) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
@@ -51,7 +51,7 @@ public class BusinessZoneService {
     /**
      * 更新地理片区
      */
-    public int updateBusinessZone(UpdateBusinessZoneRequest request) {
+    public Integer updateBusinessZone(UpdateBusinessZoneRequest request) {
         if (request.getModel() == null || !StringUtils.isNotEmpty(request.getModel().getZoneName())) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
@@ -63,12 +63,12 @@ public class BusinessZoneService {
             throw new RuntimeException(ResultCode.BusinessZoneOutofDate.getCode().toString());
         }
 
-        int checkName = businessZoneDao.getByCityAndBusinessZone(request.getModel().getZoneID(), request.getModel().getZoneName());
+        Integer checkName = businessZoneDao.getByCityAndBusinessZone(request.getModel().getZoneID(), request.getModel().getZoneName());
         if (checkName > 0) {
             throw new RuntimeException(ResultCode.BusinessZoneExists.getCode().toString());
         }
 
-        int result = businessZoneDao.updateById(request.getModel());
+        Integer result = businessZoneDao.updateById(request.getModel());
         BusinessZonePo businessZone = businessZoneDao.getById(request.getModel().getZoneID());
 
         StringBuilder operationLogContent = new StringBuilder();
@@ -109,7 +109,7 @@ public class BusinessZoneService {
     /**
      * 根据地理片区id删除地理片区信息
      */
-    public int deleteBusinessZone(DeleteBusinessZoneRequest request) {
+    public Integer deleteBusinessZone(DeleteBusinessZoneRequest request) {
         BusinessZonePo businessZone = businessZoneDao.getById(request.getZoneId());
         if (businessZone == null) {
             throw new RuntimeException(ResultCode.BusinessZoneNotFound.getCode().toString());
@@ -130,8 +130,8 @@ public class BusinessZoneService {
     /**
      * 检查地理片区名字是否存在
      */
-    public boolean checkBusinessZoneName(CheckBusinessZoneNameRequest request) {
-        int count = businessZoneDao.getByCityAndBusinessZone(request.getZoneId(), request.getZoneName());
+    public Boolean checkBusinessZoneName(CheckBusinessZoneNameRequest request) {
+        Integer count = businessZoneDao.getByCityAndBusinessZone(request.getZoneId(), request.getZoneName());
         return count > 0;
     }
 }

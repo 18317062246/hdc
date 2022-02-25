@@ -32,17 +32,17 @@ public class EnumItemDao implements IBaseDao<EnumItem, Integer> {
         t.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
         t.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
         t.setCreateTime(new Date());
-        int result = enumItemMapper.insert(t);
+        Integer result = enumItemMapper.insert(t);
         return result > 0 ? t : null;
     }
 
     @Override
-    public int markForDelete(Integer id) {
+    public Integer markForDelete(Integer id) {
         return enumItemMapper.markForDelete(id);
     }
 
     @Override
-    public int updateById(EnumItem t) {
+    public Integer updateById(EnumItem t) {
         t.setUpdateTime(new Date());
         t.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
         t.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
@@ -57,7 +57,7 @@ public class EnumItemDao implements IBaseDao<EnumItem, Integer> {
     /**
      * 批量插入
      */
-    public int batchInsert(List<EnumItem> enumItemList) {
+    public Integer batchInsert(List<EnumItem> enumItemList) {
         if (CollectionUtils.isEmpty(enumItemList)) {
             return 0;
         }
@@ -81,7 +81,7 @@ public class EnumItemDao implements IBaseDao<EnumItem, Integer> {
     /**
      * 批量更新和删除
      */
-    public int batchDeleteAndUpdate(List<EnumItem> updateEnumItemList, List<Integer> deleteIds) {
+    public Integer batchDeleteAndUpdate(List<EnumItem> updateEnumItemList, List<Integer> deleteIds) {
         if (CollectionUtils.isEmpty(deleteIds) || CollectionUtils.isEmpty(updateEnumItemList)) {
             return 0;
         }

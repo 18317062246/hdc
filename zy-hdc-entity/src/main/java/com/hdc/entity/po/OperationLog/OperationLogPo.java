@@ -12,12 +12,12 @@ public class OperationLogPo {
     /**
      * 操作日志id
      * */
-    public long operationID;
+    public Long operationID;
 
     /**
      * 功能模块id
      * */
-    public int moduleType;
+    public Integer moduleType;
 
     /**
      * 功能模块名
@@ -27,7 +27,7 @@ public class OperationLogPo {
     /**
      * 操作项id
      * */
-    public int operationItem;
+    public Integer operationItem;
 
     /**
      * 操作项名
@@ -37,7 +37,7 @@ public class OperationLogPo {
     /**
      * 操作类型
      * */
-    public int operationType;
+    public Integer operationType;
 
     /**
      * 操作类型名

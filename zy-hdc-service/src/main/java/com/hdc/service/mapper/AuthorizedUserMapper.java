@@ -13,5 +13,5 @@ public interface AuthorizedUserMapper {
     /**
     * 修改用户信息
     * */
-    int updateUserInfoById(AuthorizedUserPo po);
+    Integer updateUserInfoById(AuthorizedUserPo po);
 }

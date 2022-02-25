@@ -7,5 +7,5 @@ import lombok.Data;
  * */
 @Data
 public class DeleteDistrictByIdRequest {
-    public int districtId;
+    public Integer districtId;
 }

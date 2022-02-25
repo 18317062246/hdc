@@ -1,0 +1,14 @@
+package com.hdc.entity.dto.request.Station;
+
+import lombok.Data;
+
+/**
+*根据地铁站ID查找地铁站
+**/
+@Data
+public class GetStationByIdRequest {
+    /**
+     * 地铁站ID
+     **/
+    public Integer stationId;
+}

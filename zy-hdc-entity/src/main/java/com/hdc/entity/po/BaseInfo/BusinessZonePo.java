@@ -12,7 +12,7 @@ public class BusinessZonePo {
     /**
      * 营业片区ID
      */
-    public int zoneID;
+    public Integer zoneID;
 
     /**
      * 片区名称
@@ -32,7 +32,7 @@ public class BusinessZonePo {
     /**
      * 城市id
      */
-    public int cityID;
+    public Integer cityID;
 
     /**
      * 城市名称
@@ -42,7 +42,7 @@ public class BusinessZonePo {
     /**
      * 行政区id
      */
-    public int businessDistrictID;
+    public Integer businessDistrictID;
 
     /**
      * 行政区名称
@@ -52,7 +52,7 @@ public class BusinessZonePo {
     /**
      * 顺序
      */
-    public int sequence;
+    public Integer sequence;
 
     /**
      * 是否标记删除

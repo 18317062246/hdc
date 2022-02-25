@@ -1,0 +1,18 @@
+package com.hdc.entity.dto.request.Building;
+
+import lombok.Data;
+
+/**
+*获取楼盘和栋座端口值相同的栋座
+**/
+@Data
+public class SearchBuildingByEstatePeerCompanyRequest {
+    /**
+     * 楼盘id
+     **/
+    public Integer estateId;
+    /**
+     * 端口项id
+     **/
+    public Integer enumItemId;
+}

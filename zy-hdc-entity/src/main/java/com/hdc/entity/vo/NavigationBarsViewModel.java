@@ -2,18 +2,18 @@ package com.hdc.entity.vo;
 
 public class NavigationBarsViewModel {
 
-    /// <summary>
-    /// 主导编码
-    /// </summary>
+    /**
+    *主导编码
+    **/
     public String functionCategoryCode;
 
-    /// <summary>
-    /// 主导名称
-    /// </summary>
+    /**
+    *主导名称
+    **/
     public String functionCategoryName;
 
-    /// <summary>
-    /// 跳转url
-    /// </summary>
+    /**
+    *跳转url
+    **/
     public String URL;
 }

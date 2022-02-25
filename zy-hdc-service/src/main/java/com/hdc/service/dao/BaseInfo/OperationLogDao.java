@@ -27,7 +27,7 @@ public class OperationLogDao implements IBaseDao<OperationLogPo, Integer> {
     /**
      * 批量插入
      */
-    public int batchInsert(int moduleType, int operationItem, int operationType, List<String> operationContentList) {
+    public Integer batchInsert(Integer moduleType, Integer operationItem, Integer operationType, List<String> operationContentList) {
         if (CollectionUtils.isEmpty(operationContentList)) {
             return 0;
         }
@@ -62,17 +62,17 @@ public class OperationLogDao implements IBaseDao<OperationLogPo, Integer> {
     public OperationLogPo insert(OperationLogPo info) {
         info.setCreateTime(new Date());
         info.setCreateUser(authUserUtils.getCurrentUserInfo().getUserNo());
-        int result = operationLogMapper.insert(info);
+        Integer result = operationLogMapper.insert(info);
         return result > 0 ? info : null;
     }
 
     @Override
-    public int markForDelete(Integer id) {
+    public Integer markForDelete(Integer id) {
         return 0;
     }
 
     @Override
-    public int updateById(OperationLogPo t) {
+    public Integer updateById(OperationLogPo t) {
         return 0;
     }
 

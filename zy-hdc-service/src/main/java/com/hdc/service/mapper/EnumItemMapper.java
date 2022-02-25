@@ -19,7 +19,7 @@ public interface EnumItemMapper {
     /**
      * 批量删除
      */
-    int batchDelete(@Param("list") List<Integer> deleteIds);
+    Integer batchDelete(@Param("list") List<Integer> deleteIds);
 
     /**
      * 搜索枚举项
@@ -29,12 +29,12 @@ public interface EnumItemMapper {
     /**
      * 根据枚举id、枚举项名查找枚举项总数
      */
-    int getByEumItemAndEnum(@Param("enumId") int enumId, @Param("enumItemId") int enumItemId, @Param("enumItemName") String enumItemName);
+    Integer getByEumItemAndEnum(@Param("enumId") Integer enumId, @Param("enumItemId") Integer enumItemId, @Param("enumItemName") String enumItemName);
 
     /***
      * 批量检查重复
      * */
-    List<String> batchGetByNameAndEnum(@Param("enumId") int enumId, @Param("itemNames") List<String> itemNames);
+    List<String> batchGetByNameAndEnum(@Param("enumId") Integer enumId, @Param("itemNames") List<String> itemNames);
 
     /**
      * 枚举项关联搜索
@@ -44,25 +44,25 @@ public interface EnumItemMapper {
     /**
      * 枚举项关联关系修改
      */
-    int updateEnumItemRelationList(@Param("id") int id, @Param("reliationIdList") List<Integer> relationIdList);
+    Integer updateEnumItemRelationList(@Param("id") Integer id, @Param("reliationIdList") List<Integer> relationIdList);
 
     /**
      * 更新
      */
-    int updateById(EnumItem item);
+    Integer updateById(EnumItem item);
 
     /**
      * 更新
      */
-    int insert(EnumItem item);
+    Integer insert(EnumItem item);
 
     /**
      * 删除
      */
-    int markForDelete(int id);
+    Integer markForDelete(Integer id);
 
     /**
      * 删除
      */
-    EnumItem getById(int id);
+    EnumItem getById(Integer id);
 }

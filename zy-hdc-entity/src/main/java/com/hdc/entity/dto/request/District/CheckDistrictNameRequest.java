@@ -12,8 +12,8 @@ public class CheckDistrictNameRequest {
     @ApiModelProperty(value = "行政区名",required = true)
     public String districtName;
 
-    /// <summary>
-    /// 行政区id
-    /// </summary>
-    public int districtId;
+    /**
+    *行政区id
+    **/
+    public Integer districtId;
 }

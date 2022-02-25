@@ -7,5 +7,5 @@ import lombok.Data;
  * */
 @Data
 public class DeleteBusinessZoneRequest {
-    public int zoneId;
+    public Integer zoneId;
 }

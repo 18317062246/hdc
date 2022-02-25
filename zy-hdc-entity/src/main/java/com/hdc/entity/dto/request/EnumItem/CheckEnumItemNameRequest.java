@@ -22,5 +22,5 @@ public class CheckEnumItemNameRequest {
     /**
      * 枚举id
      */
-    public int enumId;
+    public Integer enumId;
 }

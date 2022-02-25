@@ -1,6 +1,6 @@
-package com.hdc.entity.po.OperationLog.Enum;
+package com.hdc.entity.enums;
 
-public enum OperationItemEnum {
+public enum OperationItemEnum  {
     /**
      * 导入清洗数据
      * */

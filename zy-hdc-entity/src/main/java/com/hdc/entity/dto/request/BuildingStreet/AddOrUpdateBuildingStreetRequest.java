@@ -11,7 +11,7 @@ public class AddOrUpdateBuildingStreetRequest {
     /**
      * 栋座ID
      * */
-    public int buildingID;
+    public Integer buildingID;
     /**
      * 街道信息
      * */

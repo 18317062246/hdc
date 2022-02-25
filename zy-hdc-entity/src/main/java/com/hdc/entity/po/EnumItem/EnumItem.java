@@ -12,12 +12,12 @@ public class EnumItem {
     /**
      * 枚举项ID
      * */
-    public int itemID;
+    public Integer itemID;
 
     /**
      * 枚举id
      * */
-    public int enumID;
+    public Integer enumID;
 
     /**
      * 枚举项名
@@ -34,7 +34,7 @@ public class EnumItem {
     /**
      * 顺序
      * */
-    public int sequence;
+    public Integer sequence;
 
     /**
      * 用户工号
@@ -49,7 +49,7 @@ public class EnumItem {
     /**
      * 是否标记删除
      * */
-    public boolean isDelete;
+    public Boolean isDelete;
 
     /**
      * 创建时间
@@ -74,5 +74,5 @@ public class EnumItem {
     /**
      * 是否官网显示
      * */
-    public boolean isShow;
+    public Boolean isShow;
 }

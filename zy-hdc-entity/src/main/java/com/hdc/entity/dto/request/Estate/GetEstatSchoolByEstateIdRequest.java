@@ -1,0 +1,14 @@
+package com.hdc.entity.dto.request.Estate;
+
+import lombok.Data;
+
+/**
+*根据楼盘id获取小区图 栋座图
+**/
+@Data
+public class GetEstatSchoolByEstateIdRequest {
+    /**
+     * 楼盘ID
+     **/
+    public Integer estateId;
+}

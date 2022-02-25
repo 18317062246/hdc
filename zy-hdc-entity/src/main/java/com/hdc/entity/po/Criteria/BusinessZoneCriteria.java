@@ -20,12 +20,12 @@ public class BusinessZoneCriteria  extends BaseCriteria {
     /**
      * 城市iD
      * */
-    public int cityId;
+    public Integer cityId;
 
     /**
      * 行政区id
      * */
-    public int districtID ;
+    public Integer districtID ;
 
     @Override
     public String orderBySQL() {

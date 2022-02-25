@@ -21,13 +21,13 @@ public class AuthorizedUserDao implements IBaseDao<AuthorizedUserPo, String> {
     }
 
     @Override
-    public int markForDelete(String id) {
+    public Integer markForDelete(String id) {
         return 0;
     }
 
     @Override
-    public int updateById( AuthorizedUserPo t) {
-         return authorizedUserMapper.updateUserInfoById(t);
+    public Integer updateById(AuthorizedUserPo t) {
+        return authorizedUserMapper.updateUserInfoById(t);
     }
 
     @Override

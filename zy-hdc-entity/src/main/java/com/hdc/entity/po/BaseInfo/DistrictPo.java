@@ -12,7 +12,7 @@ public class DistrictPo {
     /**
      * 行政区id
      */
-    public int DistrictID;
+    public Integer DistrictID;
 
     /**
      * 行政区名字
@@ -22,22 +22,22 @@ public class DistrictPo {
     /**
      * 经度
      */
-    public float Longitudes;
+    public Float Longitudes;
 
     /**
      * 纬度
      */
-    public float Latitudes;
+    public Float Latitudes;
 
     /**
      * 顺序
      */
-    public int Sequence;
+    public Integer Sequence;
 
     /**
      * 是否官网显示
      */
-    public boolean ShowInWeb;
+    public Boolean ShowInWeb;
 
     /**
      * 创建时间
