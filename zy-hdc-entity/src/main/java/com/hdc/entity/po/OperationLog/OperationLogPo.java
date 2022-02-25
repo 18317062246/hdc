@@ -8,7 +8,7 @@ import java.util.Date;
  * 操作日志实体
  * */
 @Data
-public class OperationLog {
+public class OperationLogPo {
     /**
      * 操作日志id
      * */

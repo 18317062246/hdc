@@ -1,7 +1,7 @@
-package com.hdc.service.dao;
+package com.hdc.service.dao.BaseInfo;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
-import com.hdc.entity.po.AuthorizedUser.AuthorizedUserPo;
+import com.hdc.entity.po.BaseInfo.AuthorizedUserPo;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.AuthorizedUserMapper;
 import org.springframework.stereotype.Component;

@@ -1,6 +1,6 @@
 package com.hdc.service.mapper;
 
-import com.hdc.entity.po.BusinessZone.BusinessZone;
+import com.hdc.entity.po.BaseInfo.BusinessZonePo;
 import com.hdc.entity.po.Criteria.BusinessZoneCriteria;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
@@ -20,7 +20,7 @@ public interface BusinessZoneMapper {
     /**
      * 搜索片区
      */
-    List<BusinessZone>  searchByCriteria(BusinessZoneCriteria criteria);
+    List<BusinessZonePo>  searchByCriteria(BusinessZoneCriteria criteria);
 
     /**
      * 判断是否允许删除
@@ -35,15 +35,15 @@ public interface BusinessZoneMapper {
     /**
      * 更新片区信息
      */
-    int updateById(BusinessZone t);
+    int updateById(BusinessZonePo t);
 
     /**
      * 添加片区
      */
-    int insert(BusinessZone t);
+    int insert(BusinessZonePo t);
 
     /**
      * 查找单个片区
      */
-    BusinessZone getById(int zoneId);
+    BusinessZonePo getById(int zoneId);
 }

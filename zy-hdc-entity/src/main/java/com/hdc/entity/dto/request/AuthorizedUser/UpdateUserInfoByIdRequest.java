@@ -1,6 +1,6 @@
 package com.hdc.entity.dto.request.AuthorizedUser;
 
-import com.hdc.entity.po.AuthorizedUser.AuthorizedUserPo;
+import com.hdc.entity.po.BaseInfo.AuthorizedUserPo;
 import lombok.Data;
 /**
  * 修改用户信息

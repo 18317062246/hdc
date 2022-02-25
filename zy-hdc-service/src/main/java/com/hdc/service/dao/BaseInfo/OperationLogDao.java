@@ -1,11 +1,11 @@
-package com.hdc.service.dao;
+package com.hdc.service.dao.BaseInfo;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.po.Criteria.OperationLogCriteria;
-import com.hdc.entity.po.OperationLog.OperationLog;
+import com.hdc.entity.po.OperationLog.OperationLogPo;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.OperationLogMapper;
 import org.springframework.stereotype.Component;
@@ -18,7 +18,7 @@ import java.util.List;
 
 @Component
 @DS("hdc")
-public class OperationLogDao implements IBaseDao<OperationLog, Integer> {
+public class OperationLogDao implements IBaseDao<OperationLogPo, Integer> {
     @Resource
     private OperationLogMapper operationLogMapper;
     @Resource
@@ -31,9 +31,9 @@ public class OperationLogDao implements IBaseDao<OperationLog, Integer> {
         if (CollectionUtils.isEmpty(operationContentList)) {
             return 0;
         }
-        List<OperationLog> operationLogs = new ArrayList<OperationLog>();
+        List<OperationLogPo> operationLogs = new ArrayList<OperationLogPo>();
         for (String str : operationContentList) {
-            OperationLog temp = new OperationLog();
+            OperationLogPo temp = new OperationLogPo();
             temp.setCreateTime(new Date());
             temp.setCreateUser(authUserUtils.getCurrentUserInfo().getUserNo());
             temp.setOperationContent(str);
@@ -48,18 +48,18 @@ public class OperationLogDao implements IBaseDao<OperationLog, Integer> {
     /**
      * 查询
      */
-    public PageInfo<OperationLog> searchByCriteria(OperationLogCriteria search) {
+    public PageInfo<OperationLogPo> searchByCriteria(OperationLogCriteria search) {
         search.setCityId(authUserUtils.getCurrentCityId());
         PageHelper.startPage(search.getPageIndex(), search.getPageSize());
-        List<OperationLog> resultList = operationLogMapper.searchByCriteria(search);
-        PageInfo<OperationLog> pageResult = new PageInfo<OperationLog>(resultList);
+        List<OperationLogPo> resultList = operationLogMapper.searchByCriteria(search);
+        PageInfo<OperationLogPo> pageResult = new PageInfo<OperationLogPo>(resultList);
         return pageResult;
     }
 
     /**
      * 插入
      */
-    public OperationLog insert(OperationLog info) {
+    public OperationLogPo insert(OperationLogPo info) {
         info.setCreateTime(new Date());
         info.setCreateUser(authUserUtils.getCurrentUserInfo().getUserNo());
         int result = operationLogMapper.insert(info);
@@ -72,12 +72,12 @@ public class OperationLogDao implements IBaseDao<OperationLog, Integer> {
     }
 
     @Override
-    public int updateById(OperationLog t) {
+    public int updateById(OperationLogPo t) {
         return 0;
     }
 
     @Override
-    public OperationLog getById(Integer id) {
+    public OperationLogPo getById(Integer id) {
         return null;
     }
 }

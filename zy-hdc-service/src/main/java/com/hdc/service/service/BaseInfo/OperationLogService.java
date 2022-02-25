@@ -10,9 +10,9 @@ import com.hdc.entity.po.EnumItem.HDCEnum;
 import com.hdc.entity.po.OperationLog.Enum.FunctionModuleEnum;
 import com.hdc.entity.po.OperationLog.Enum.OperationItemEnum;
 import com.hdc.entity.po.OperationLog.Enum.OpertionTypeEnum;
-import com.hdc.entity.po.OperationLog.OperationLog;
-import com.hdc.service.dao.EnumItemDao;
-import com.hdc.service.dao.OperationLogDao;
+import com.hdc.entity.po.OperationLog.OperationLogPo;
+import com.hdc.service.dao.BaseInfo.EnumItemDao;
+import com.hdc.service.dao.BaseInfo.OperationLogDao;
 import com.hdc.utils.ConstantUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,7 +36,7 @@ public class OperationLogService {
     /**
      * 查询
      */
-    public PageInfo<OperationLog> searchByCriteria(SearchOperationLogRequest request) {
+    public PageInfo<OperationLogPo> searchByCriteria(SearchOperationLogRequest request) {
         OperationLogCriteria search = new OperationLogCriteria();
         BeanUtils.copyProperties(request, search);
         if (search.getEndTime() != null && search.getEndTime().before(new Date())) {
@@ -56,7 +56,7 @@ public class OperationLogService {
             search.setEndTime(new Date());
         }
         PageHelper.startPage(search.getPageIndex(), search.getPageSize());
-        PageInfo<OperationLog> pageResult = operationLogDao.searchByCriteria(search);
+        PageInfo<OperationLogPo> pageResult = operationLogDao.searchByCriteria(search);
         return pageResult;
     }
 
@@ -65,7 +65,7 @@ public class OperationLogService {
      */
     public void insert(FunctionModuleEnum moduleType, OperationItemEnum operationItem, OpertionTypeEnum operationType, String operationContent) {
         fillEnumItems();
-        OperationLog log = new OperationLog();
+        OperationLogPo log = new OperationLogPo();
         log.setModuleType(operationLogItem.get(HDCEnum.FUNCTION_MODULE + moduleType.getValue()));
         log.setOperationItem(operationLogItem.get(HDCEnum.OPERTION_ITEM + operationItem.getValue()));
         log.setOperationType(operationLogItem.get(HDCEnum.OPERTION_TYPE + operationType.getValue()));
@@ -100,7 +100,7 @@ public class OperationLogService {
         if (CollectionUtils.isEmpty(operationContentList)) {
             return;
         }
-        List<OperationLog> logs = new ArrayList<OperationLog>();
+        List<OperationLogPo> logs = new ArrayList<OperationLogPo>();
         fillEnumItems();
         operationLogDao.batchInsert(operationLogItem.get(HDCEnum.FUNCTION_MODULE + moduleType.getValue()),
                 operationLogItem.get(HDCEnum.OPERTION_ITEM + operationItem.getValue()),

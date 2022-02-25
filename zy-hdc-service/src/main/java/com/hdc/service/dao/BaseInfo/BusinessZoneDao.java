@@ -1,8 +1,8 @@
-package com.hdc.service.dao;
+package com.hdc.service.dao.BaseInfo;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.hdc.auth.AuthUserUtils;
-import com.hdc.entity.po.BusinessZone.BusinessZone;
+import com.hdc.entity.po.BaseInfo.BusinessZonePo;
 import com.hdc.entity.po.Criteria.BusinessZoneCriteria;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.BusinessZoneMapper;
@@ -14,7 +14,7 @@ import java.util.List;
 
 @Component
 @DS("hdc")
-public class BusinessZoneDao implements IBaseDao<BusinessZone, Integer> {
+public class BusinessZoneDao implements IBaseDao<BusinessZonePo, Integer> {
 
     @Resource
     private BusinessZoneMapper businessZoneMapper;
@@ -22,7 +22,7 @@ public class BusinessZoneDao implements IBaseDao<BusinessZone, Integer> {
     private AuthUserUtils authUserUtils;
 
     @Override
-    public BusinessZone insert(BusinessZone t) {
+    public BusinessZonePo insert(BusinessZonePo t) {
         t.setCityID(authUserUtils.getCurrentCityId());
         t.setCreateTime(new Date());
         t.setUserName(authUserUtils.getCurrentUserInfo().getUserNo());
@@ -39,7 +39,7 @@ public class BusinessZoneDao implements IBaseDao<BusinessZone, Integer> {
     }
 
     @Override
-    public int updateById( BusinessZone t) {
+    public int updateById( BusinessZonePo t) {
         t.setCityID(authUserUtils.getCurrentCityId());
         t.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
         t.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
@@ -48,7 +48,7 @@ public class BusinessZoneDao implements IBaseDao<BusinessZone, Integer> {
     }
 
     @Override
-    public BusinessZone getById(Integer id) {
+    public BusinessZonePo getById(Integer id) {
         return businessZoneMapper.getById(id);
     }
 
@@ -62,9 +62,9 @@ public class BusinessZoneDao implements IBaseDao<BusinessZone, Integer> {
     /**
      * 搜索片区
      */
-    public List<BusinessZone> searchByCriteria(BusinessZoneCriteria search) {
+    public List<BusinessZonePo> searchByCriteria(BusinessZoneCriteria search) {
         search.setCityId(authUserUtils.getCurrentCityId());
-        List<BusinessZone> resultList = businessZoneMapper.searchByCriteria(search);
+        List<BusinessZonePo> resultList = businessZoneMapper.searchByCriteria(search);
 
         return resultList;
     }

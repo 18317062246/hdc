@@ -7,8 +7,8 @@ import com.hdc.entity.dto.request.AuthorizedUser.AuthorizeUserLoginRequest;
 import com.hdc.entity.dto.request.AuthorizedUser.GetAuthorizeUserByIdRequest;
 import com.hdc.entity.dto.request.AuthorizedUser.UpdateUserInfoByIdRequest;
 import com.hdc.entity.dto.response.AuthorizedUserResponse;
-import com.hdc.entity.po.AuthorizedUser.AuthorizedUserPo;
-import com.hdc.service.dao.AuthorizedUserDao;
+import com.hdc.entity.po.BaseInfo.AuthorizedUserPo;
+import com.hdc.service.dao.BaseInfo.AuthorizedUserDao;
 import com.hdc.utils.JwtUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
@@ -16,9 +16,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
-/// <summary>
-/// 用户相关服务
-/// </summary>
+/**
+ * 用户相关服务
+ * */
 @Service
 public class AuthorizedUserService {
 
@@ -29,7 +29,7 @@ public class AuthorizedUserService {
     @Autowired
     private AuthUserUtils authUserUtils;
 
-    /*
+    /**
     * 获取用户信息
     * */
     public AuthorizedUserResponse getAuthorizeUserById(GetAuthorizeUserByIdRequest request) {
@@ -42,7 +42,7 @@ public class AuthorizedUserService {
         BeanUtils.copyProperties(data, response);
         return response;
     }
-    /*
+    /**
     * 用户登录
     * */
     public String login(AuthorizeUserLoginRequest request) {
@@ -67,7 +67,7 @@ public class AuthorizedUserService {
         return token;
     }
 
-    /*
+    /**
     * 修改用户信息
     * */
     public boolean  updateUserInfoById(@RequestBody UpdateUserInfoByIdRequest request) {

@@ -1,6 +1,6 @@
 package com.hdc.entity.dto.request.BusinessZone;
 
-import com.hdc.entity.po.BusinessZone.BusinessZone;
+import com.hdc.entity.po.BaseInfo.BusinessZonePo;
 import lombok.Data;
 
 /**
@@ -8,5 +8,5 @@ import lombok.Data;
  * */
 @Data
 public class UpdateBusinessZoneRequest {
-    public BusinessZone model;
+    public BusinessZonePo model;
 }

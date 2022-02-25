@@ -1,4 +1,4 @@
-package com.hdc.entity.po.BusinessZone;
+package com.hdc.entity.po.BaseInfo;
 
 import lombok.Data;
 
@@ -8,7 +8,7 @@ import java.util.Date;
  * 片区实体 Table GEO_BusinessZone
  * */
 @Data
-public class BusinessZone {
+public class BusinessZonePo {
     /**
      * 营业片区ID
      */

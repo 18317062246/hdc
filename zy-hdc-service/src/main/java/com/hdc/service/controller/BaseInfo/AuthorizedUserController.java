@@ -28,7 +28,7 @@ public class AuthorizedUserController {
     @ApiOperation(value = "根据UserNo获取用户信息")
     @PostMapping("GetAuthorizeUserById")
     @ResponseBody
-    public DataResult<AuthorizedUserResponse> getAuthorizeUserById(GetAuthorizeUserByIdRequest request) {
+    public DataResult<AuthorizedUserResponse> getAuthorizeUserById(@RequestBody GetAuthorizeUserByIdRequest request) {
         return DataResult.Success(authorizedUserService.getAuthorizeUserById(request));
     }
 

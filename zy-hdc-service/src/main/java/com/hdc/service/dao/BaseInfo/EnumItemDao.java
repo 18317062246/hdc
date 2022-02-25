@@ -1,4 +1,4 @@
-package com.hdc.service.dao;
+package com.hdc.service.dao.BaseInfo;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
