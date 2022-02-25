@@ -1,4 +1,4 @@
-package com.hdc.service.service.BaseInfoService;
+package com.hdc.service.service.BaseInfo;
 
 import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.dto.ResultCode;

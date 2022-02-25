@@ -2,13 +2,17 @@ package com.hdc.entity.po.OperationLog.Enum;
 
 public enum FunctionModuleEnum {
 
-    /// <summary>
-    /// 楼盘管理
-    /// </summary>
+    /**
+     * 楼盘管理
+     * */
     EstateManager("EstateManager","楼盘管理", 10),
-    //字典参数
+    /**
+     * 字典参数
+     * */
     DictionaryParam("DictionaryParam","字典参数", 20),
-    //导出/导入数据
+    /**
+     * 导出/导入数据
+     * */
     ExportOrImportData("ExportOrImportData","导出/导入数据", 30),
     //回收站
     RecycleBin("RecycleBin","回收站", 40),

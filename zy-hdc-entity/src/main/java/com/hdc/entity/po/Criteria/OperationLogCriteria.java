@@ -6,38 +6,35 @@ import java.util.Date;
 
 @Data
 public class OperationLogCriteria extends BaseCriteria {
-    /// <summary>
-    /// 城市id
-    /// </summary>
+    /**
+     * 城市id
+     * */
     public int cityId;
-    /// <summary>
-    /// 操作模块id
-    /// </summary>
+    /**
+     * 操作模块id
+     * */
     public int moduleType;
 
-    /// <summary>
-    /// 操作项id
-    /// </summary>
+    /**
+     * 操作项id
+     * */
     public int operationItem;
 
-    /// <summary>
-    /// 操作类型
-    /// </summary>
+    /**
+     * 操作类型
+     * */
     public int operationType;
-
-    /// <summary>
-    /// 开始时间
-    /// </summary>
+    /**
+     * 开始时间
+     * */
     public Date startTime;
-
-    /// <summary>
-    /// 结束时间
-    /// </summary>
+    /**
+     * 结束时间
+     * */
     public Date endTime;
-
-    /// <summary>
-    /// 关键字
-    /// </summary>
+    /**
+     * 关键字
+     * */
     public String keyWordMatch;
 
 

@@ -1,9 +1,9 @@
-package com.hdc.service.controller;
+package com.hdc.service.controller.BaseInfo;
 
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.BusinessZone.*;
 import com.hdc.entity.po.BusinessZone.BusinessZone;
-import com.hdc.service.service.BusinessZoneService;
+import com.hdc.service.service.BaseInfo.BusinessZoneService;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;

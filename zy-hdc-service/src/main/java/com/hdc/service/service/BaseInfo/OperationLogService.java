@@ -1,4 +1,4 @@
-package com.hdc.service.service;
+package com.hdc.service.service.BaseInfo;
 
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;

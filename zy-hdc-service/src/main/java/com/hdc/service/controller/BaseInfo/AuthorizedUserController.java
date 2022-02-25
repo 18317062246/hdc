@@ -1,4 +1,4 @@
-package com.hdc.service.controller;
+package com.hdc.service.controller.BaseInfo;
 
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.ResultCode;
@@ -6,7 +6,7 @@ import com.hdc.entity.dto.request.AuthorizedUser.AuthorizeUserLoginRequest;
 import com.hdc.entity.dto.request.AuthorizedUser.GetAuthorizeUserByIdRequest;
 import com.hdc.entity.dto.request.AuthorizedUser.UpdateUserInfoByIdRequest;
 import com.hdc.entity.dto.response.AuthorizedUserResponse;
-import com.hdc.service.service.AuthorizedUserService;
+import com.hdc.service.service.BaseInfo.AuthorizedUserService;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;

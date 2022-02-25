@@ -2,26 +2,29 @@ package com.hdc.entity.po.Criteria;
 
 import lombok.Data;
 
+/**
+ * DB 搜索实体
+ * */
 @Data
 public class BusinessZoneCriteria  extends BaseCriteria {
-    /// <summary>
-    /// 片区名字匹配
-    /// </summary>
+    /**
+     * 片区名字匹配
+     * */
     public String zoneNameMatch ;
 
-    /// <summary>
-    /// 行政区名字匹配
-    /// </summary>
+    /**
+     * 行政区名字匹配
+     * */
     public String districtNameMatch ;
 
-    /// <summary>
-    /// 城市iD
-    /// </summary>
+    /**
+     * 城市iD
+     * */
     public int cityId;
 
-    /// <summary>
-    /// 行政区id
-    /// </summary>
+    /**
+     * 行政区id
+     * */
     public int districtID ;
 
     @Override

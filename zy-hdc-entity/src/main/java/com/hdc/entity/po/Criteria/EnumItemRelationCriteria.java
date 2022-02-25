@@ -7,9 +7,9 @@ import lombok.Data;
 @Data
 public class EnumItemRelationCriteria extends BaseCriteria {
 
-    /// <summary>
-    /// 枚举项id
-    /// </summary>
+    /**
+     * 枚举项id
+     * */
     public int EnumItemId;
 
     @Override

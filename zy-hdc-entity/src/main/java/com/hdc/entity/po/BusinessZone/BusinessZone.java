@@ -9,73 +9,71 @@ import java.util.Date;
  * */
 @Data
 public class BusinessZone {
-    /// <summary>
-    /// 营业片区ID
-    /// </summary>
+    /**
+     * 营业片区ID
+     */
     public int zoneID;
 
-    /// <summary>
-    /// 片区名称
-    /// </summary>
+    /**
+     * 片区名称
+     */
     public String zoneName;
 
-    /// <summary>
-    /// 片区名字全拼
-    /// </summary>
+    /**
+     * 片区名字全拼
+     */
     public String fullPY;
 
-    /// <summary>
-    /// 片区名字拼音首字母
-    /// </summary>
+    /**
+     * 片区名字拼音首字母
+     */
     public String firstPY;
 
-    /// <summary>
-    /// 城市id
-    /// </summary>
+    /**
+     * 城市id
+     */
     public int cityID;
 
-    /// <summary>
-    /// 城市名称
-    /// </summary>
+    /**
+     * 城市名称
+     */
     public String cityName;
 
-    /// <summary>
-    /// 行政区id
-    /// </summary>
+    /**
+     * 行政区id
+     */
     public int businessDistrictID;
 
-    /// <summary>
-    /// 行政区名称
-    /// </summary>
+    /**
+     * 行政区名称
+     */
     public String districtName;
 
-    /// <summary>
-    /// 顺序
-    /// </summary>
+    /**
+     * 顺序
+     */
     public int sequence;
 
-    /// <summary>
-    /// 是否标记删除
-    /// </summary>
+    /**
+     * 是否标记删除
+     */
     public Boolean isDelete;
 
-    /// <summary>
-    /// 创建时间
-    /// </summary>
+    /**
+     * 创建时间
+     */
     public Date createTime;
 
-    /// <summary>
-    /// 更新用户工号
-    /// </summary>
+    /**
+     * 更新用户工号
+     */
     public String userNo;
-
-    /// <summary>
-    /// 更新用户名
-    /// </summary>
+    /**
+     * 更新用户名
+     */
     public String userName;
-
-    /// <summary>
-    /// 更新时间
-    /// </summary>
+    /**
+     * 更新时间
+     */
     public Date updateTime;
 }

@@ -2,24 +2,24 @@ package com.hdc.entity.po.AuthorizedUser;
 
 import lombok.Data;
 
-/// <summary>
-/// 登录员工信息
-/// </summary>
+/**
+ * 登录员工信息
+ * */
 @Data
 public class AuthorizedUserPo {
-    /// <summary>
-    /// 工号
-    /// </summary>
+    /**
+     * 工号
+     * */
     public String userNo;
 
-    /// <summary>
-    /// 姓名
-    /// </summary>
+    /**
+     * 姓名
+     * */
     public String userName;
 
-    /// <summary>
-    /// 密码
-    /// </summary>
+    /**
+     * 密码
+     * */
     public String passWord ;
 
     public AuthorizedUserPo( String userName,String userNo) {

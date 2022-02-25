@@ -9,73 +9,70 @@ import java.util.Date;
  * */
 @Data
 public class EnumItem {
-    /// <summary>
-    /// 枚举项ID
-    /// </summary>
+    /**
+     * 枚举项ID
+     * */
     public int itemID;
 
-    /// <summary>
-    /// 枚举id
-    /// </summary>
+    /**
+     * 枚举id
+     * */
     public int enumID;
 
-    /// <summary>
-    /// 枚举项名
-    /// </summary>
+    /**
+     * 枚举项名
+     * */
     public String itemName;
 
-    /// <summary>
-    ///
-    /// </summary>
     public String itemNo;
 
-    /// <summary>
-    /// 枚举正则匹配
-    /// </summary>
+    /**
+     * 枚举正则匹配
+     * */
     public String itemValue;
 
-    /// <summary>
-    /// 顺序
-    /// </summary>
+    /**
+     * 顺序
+     * */
     public int sequence;
 
-    /// <summary>
-    /// 用户工号
-    /// </summary>
+    /**
+     * 用户工号
+     * */
     public String userNo;
 
-    /// <summary>
-    /// 用户名
-    /// </summary>
+    /**
+     * 用户名
+     * */
     public String userName;
 
-    /// <summary>
-    /// 是否标记删除
-    /// </summary>
+    /**
+     * 是否标记删除
+     * */
     public boolean isDelete;
 
-    /// <summary>
-    /// 创建时间
-    /// </summary>
+    /**
+     * 创建时间
+     * */
     public Date createTime;
 
-    /// <summary>
-    /// 更新时间
-    /// </summary>
+    /**
+     * 更新时间
+     * */
     public Date updateTime;
 
-    /// <summary>
-    /// 枚举英文名
-    /// </summary>
+    /**
+     * 枚举英文名
+     * */
     public String enumName;
 
-    /// <summary>
-    /// 枚举名
-    /// </summary>
+    /**
+     * 枚举名
+     * */
     public String enumDescription;
 
-    /// <summary>
-    /// 是否官网显示
-    /// </summary>
+    /**
+     * 是否官网显示
+     * */
     public boolean isShow;
 }

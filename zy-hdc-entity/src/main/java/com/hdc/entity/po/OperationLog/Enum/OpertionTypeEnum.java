@@ -1,70 +1,69 @@
 package com.hdc.entity.po.OperationLog.Enum;
 
 public enum OpertionTypeEnum {
-
-    /// <summary>
-    /// 转移
-    /// </summary>
+    /**
+     * 转移
+     * */
     Transfer("Transfer", "转移", 40),
 
-    /// <summary>
-    /// 新增
-    /// </summary>
+    /**
+     * 新增
+     * */
     Add("Add", "新增", 10),
 
-    /// <summary>
-    /// 恢复
-    /// </summary>
+    /**
+     * 恢复
+     * */
     Recovery("Recovery", "恢复", 110),
 
-    /// <summary>
-    /// 变更
-    /// </summary>
+    /**
+     * 变更
+     * */
     Change("Change", "变更", 20),
 
-    /// <summary>
-    /// 删除
-    /// </summary>
+    /**
+     * 删除
+     * */
     Delete("Delete", "删除", 30),
 
-    /// <summary>
-    /// 导出
-    /// </summary>
+    /**
+     * 导出
+     * */
     Export("Export", "导出", 100),
 
-    /// <summary>
-    /// 合并
-    /// </summary>
+    /**
+     * 合并
+     * */
     Merge("Merge", "合并", 50),
 
-    /// <summary>
-    /// 锁定
-    /// </summary>
+    /**
+     * 锁定
+     * */
     Lock("Lock", "锁定", 60),
 
-    /// <summary>
-    /// 解锁
-    /// </summary>
+    /**
+     * 解锁
+     * */
     Unlock("Unlock", "解锁", 70),
 
-    /// <summary>
-    /// 设置
-    /// </summary>
+    /**
+     * 设置
+     * */
     Set("Set", "设置", 80),
 
-    /// <summary>
-    /// 导入
-    /// </summary>
+    /**
+     * 导入
+     * */
     Import("Import", "导入", 90),
 
-    /// <summary>
-    /// 取消关联
-    /// </summary>
+    /**
+     * 取消关联
+     * */
     CancelRelated("CancelRelated", "取消关联", 120),
 
-    /// <summary>
-    /// 关联户型图
-    /// </summary>
+    /**
+     * 关联户型图
+     * */
     RelatedFamilyDiagram("RelatedFamilyDiagram", "关联户型图", 130),
     ;
 

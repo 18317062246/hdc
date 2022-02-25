@@ -5,109 +5,108 @@ package com.hdc.entity.po.EnumItem;
  * */
 public class HDCEnum {
 
-    /// <summary>
-    /// 户型
-    /// </summary>
+    /**
+     * 户型
+     * */
     public static final String HOUSE_TYPE = "HouseType";
-    /// <summary>
-    /// 房型
-    /// </summary>
+    /**
+     * 房型
+     * */
     public static final String ROOM_NUMBER = "RoomNumber";
-    /// <summary>
-    /// 产权性质
-    /// </summary>
+    /**
+     * 产权性质
+     * */
     public static final String PROPERTY_RIGHT = "PropertyRight";
-    /// <summary>
-    /// 物业用途
-    /// </summary>
+    /**
+     * 物业用途
+     * */
     public static final String PROPERTY_USAGE = "PropertyUsage";
-    /// <summary>
-    /// 物业类型
-    /// </summary>
+    /**
+     * 物业类型
+     * */
     public static final String PROPERTY_TYPE = "PropertyType";
-    /// <summary>
-    /// 学校类型
-    /// </summary>
+    /**
+     * 学校类型
+     * */
     public static final String SCHOOL_TYPE = "SchoolType";
-    /// <summary>
-    /// 学校等级
-    /// </summary>
+    /**
+     * 学校等级
+     * */
     public static final String SCHOOL_GRADE = "SchoolGrade";
-    /// <summary>
-    /// 公/私
-    /// </summary>
+    /**
+     * 公/私
+     * */
     public static final String SCHOOL_PROPERTY = "SchoolProperty";
-    /// <summary>
-    /// 楼盘类型
-    /// </summary>
+    /**
+     * 楼盘类型
+     * */
     public static final String ESTATE_TYPE = "EstateType";
-    /// <summary>
-    /// 行家楼盘
-    /// </summary>
+    /**
+     * 行家楼盘
+     * */
     public static final String PEER_COMPANYE_STATE = "PeerCompanyEstate";
-    /// <summary>
-    /// 功能模块
-    /// </summary>
+    /**
+     * 功能模块
+     * */
     public static final String FUNCTION_MODULE = "FunctionModule";
-    /// <summary>
-    /// 操作项
-    /// </summary>
+    /**
+     * 操作项
+     * */
     public static final String OPERTION_ITEM = "OpertionItem";
-    /// <summary>
-    /// 操作类型
-    /// </summary>
+    /**
+     * 操作类型
+     * */
     public static final String OPERTION_TYPE = "OpertionType";
-    /// <summary>
-    /// 房号规则
-    /// </summary>
+    /**
+     * 房号规则
+     * */
     public static final String ROOMNO_RULE = "RoomNoRule";
-    /// <summary>
-    /// 楼梯类型
-    /// </summary>
+    /**
+     * 楼梯类型
+     * */
     public static final String STAIR_TYPE = "StairType";
-    /// <summary>
-    /// 房源状态
-    /// </summary>
+    /**
+     * 房源状态
+     * */
     public static final String HOUSE_STATUS = "HouseStatus";
-    /// <summary>
-    /// 建筑类型
-    /// </summary>
+    /**
+     * 建筑类型
+     * */
     public static final String ARCHITECTURE_TYPE = "ArchitectureType";
-    /// <summary>
-    /// 建筑层高类型
-    /// </summary>
+    /**
+     * 建筑层高类型
+     * */
     public static final String FLOOR_HEIGHT_TYPE = "FloorHeightType";
-    /// <summary>
-    /// 建筑结构
-    /// </summary>
+    /**
+     * 建筑结构
+     * */
     public static final String ARCHITECTURAL_STRUCTURE = "ArchitecturalStructure";
-    /// <summary>
-    /// 户型结构
-    /// </summary>
+    /**
+     * 户型结构
+     * */
     public static final String STRUCTURE = "Structure";
-    /// <summary>
-    /// 栋座类型
-    /// </summary>
+    /**
+     * 栋座类型
+     * */
     public static final String BUILD_ING_TYPE = "BuildingType";
-    /// <summary>
-    /// 车位
-    /// </summary>
+    /**
+     * 车位
+     * */
     public static final String PARKING = "Parking";
-
-    /// <summary>
-    /// 楼盘端口参数
-    /// </summary>
+    /**
+     * 楼盘端口参数
+     * */
     public static final String PORT_CONFIGURATION = "PortConfiguration";
-    /// <summary>
-    /// 朝向
-    /// </summary>
+    /**
+     * 朝向
+     * */
     public static final String DIRECTION = "Direction";
-    /// <summary>
-    /// 小区图
-    /// </summary>
+    /**
+     * 小区图
+     * */
     public static final String ESTATE_IMG_TYPE = "EstateImgType";
-    /// <summary>
-    /// 栋座图
-    /// </summary>
+    /**
+     * 栋座图
+     * */
     public static final String BUILDING_IMG_TYPE = "BuildingImgType";
 }

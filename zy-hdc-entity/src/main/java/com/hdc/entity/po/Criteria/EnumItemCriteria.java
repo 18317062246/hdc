@@ -4,31 +4,27 @@ import lombok.Data;
 
 @Data
 public class EnumItemCriteria extends BaseCriteria {
-
-    /// <summary>
-    /// 枚举id
-    /// </summary>
+    /**
+     * 枚举id
+     */
     public int enumId;
 
-    /// <summary>
-    /// 枚举英文名
-    /// </summary>
+    /**
+     * 枚举英文名
+     */
     public String enumName;
 
-    /// <summary>
-    /// 枚举名
-    /// </summary>
+    /**
+     * 枚举名
+     */
     public String enumDescription;
-
-    /// <summary>
-    /// 枚举项id
-    /// </summary>
+    /**
+     * 枚举项id
+     */
     public int enumItemId;
-
-
-    /// <summary>
-    /// 是否官网显示
-    /// </summary>
+    /**
+     * 是否官网显示
+     */
     public boolean isShow;
 
 

@@ -1,128 +1,105 @@
 package com.hdc.entity.po.OperationLog.Enum;
 
 public enum OperationItemEnum {
-    /// <summary>
-    /// 导入清洗数据
-    /// </summary>
+    /**
+     * 导入清洗数据
+     * */
     ImportCleanData("ImportCleanData","导入清洗数据", 200),
-
-    /// <summary>
-    /// 楼盘
-    /// </summary>
+    /**
+     * 楼盘
+     * */
     Estate("Estate","楼盘", 10),
-
-    /// <summary>
-    /// 地铁线路
-    /// </summary>
+    /**
+     * 地铁线路
+     * */
     Line("Line","地铁线路", 110),
-
-    /// <summary>
-    /// 地铁站点
-    /// </summary>
+    /**
+     * 地铁站点
+     * */
     Station("Station","地铁站点", 120),
-
-    /// <summary>
-    /// 地标
-    /// </summary>
+    /**
+     * 地标
+     * */
     Landmark("Landmark","地标", 130),
-
-    /// <summary>
-    /// 环路
-    /// </summary>
+    /**
+     * 环路
+     * */
     Loop("Loop","环路", 140),
-
-    /// <summary>
-    /// 大楼盘
-    /// </summary>
+    /**
+     * 大楼盘
+     * */
     BigEstate("BigEstate","大楼盘", 150),
-
-    /// <summary>
-    /// 医院
-    /// </summary>
+    /**
+     * 医院
+     * */
     Hospital("Hospital","医院", 160),
-
-    /// <summary>
-    /// 公园绿地
-    /// </summary>
+    /**
+     * 公园绿地
+     * */
     ParkGreenland("ParkGreenland","公园绿地", 170),
-
-    /// <summary>
-    /// 楼盘基本信息
-    /// </summary>
+    /**
+     * 楼盘基本信息
+     * */
     EstateBasicInfo("EstateBasicInfo","楼盘基本信息", 180),
-
-    /// <summary>
-    /// 导入楼盘数据
-    /// </summary>
+    /**
+     * 导入楼盘数据
+     * */
     ImportEstateData("ImportEstateData","导入楼盘数据", 190),
-
-    /// <summary>
-    /// 栋座单元
-    /// </summary>
+    /**
+     * 栋座单元
+     * */
     BuildUnit("BuildUnit","栋座单元", 20),
-
-    /// <summary>
-    /// 学校
-    /// </summary>
+    /**
+     * 学校
+     * */
     School("School","学校", 100),
-
-    /// <summary>
-    /// 门店
-    /// </summary>
+    /**
+     * 门店
+     * */
     Store("Store","门店", 2000),
-
-    /// <summary>
-    /// 导出清洗数据
-    /// </summary>
+    /**
+     * 导出清洗数据
+     * */
     ExportCleanData("ExportCleanData","导出清洗数据", 210),
-
-    /// <summary>
-    /// 恢复房源
-    /// </summary>
+    /**
+     * 恢复房源
+     * */
     RecoveryEstate("RecoveryEstate","恢复房源", 220),
-
-    /// <summary>
-    /// 删除房源
-    /// </summary>
+    /**
+     * 删除房源
+     * */
     DeleteEstate("DeleteEstate","删除房源", 240),
-
-    /// <summary>
-    /// 房间
-    /// </summary>
+    /**
+     * 房间
+     * */
     Room("Room","房间", 30),
-    /// <summary>
-    /// 周边设施
-    /// </summary>
+    /**
+     * 周边设施
+     * */
     AroundFacilities("AroundFacilities","周边设施", 40),
-
-    /// <summary>
-    /// 行政区
-    /// </summary>
+    /**
+     * 行政区
+     * */
     District("District","行政区", 50),
-
-    /// <summary>
-    /// 地理片区
-    /// </summary>
+    /**
+     * 地理片区
+     * */
     Zone("Zone","地理片区", 60),
-
-    /// <summary>
-    /// 板块
-    /// </summary>
+    /**
+     * 板块
+     * */
     Gscope("Gscope","板块", 70),
-
-    /// <summary>
-    /// 商圈
-    /// </summary>
+    /**
+     * 商圈
+     * */
     Circle("Circle","商圈", 80),
-
-    /// <summary>
-    /// 临近主干道
-    /// </summary>
+    /**
+     * 临近主干道
+     * */
     NearMainRoad("NearMainRoad","临近主干道", 90),
-
-    /// <summary>
-    /// 街道
-    /// </summary>
+    /**
+     * 街道
+     * */
     Street("Street","街道", 250),
     ;
 

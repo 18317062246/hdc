@@ -9,53 +9,53 @@ import java.util.Date;
  * */
 @Data
 public class OperationLog {
-    /// <summary>
-    /// 操作日志id
-    /// </summary>
+    /**
+     * 操作日志id
+     * */
     public long operationID;
 
-    /// <summary>
-    /// 功能模块id
-    /// </summary>
+    /**
+     * 功能模块id
+     * */
     public int moduleType;
 
-    /// <summary>
-    /// 功能模块名
-    /// </summary>
+    /**
+     * 功能模块名
+     * */
     public String moduleTypeDesc;
 
-    /// <summary>
-    /// 操作项id
-    /// </summary>
+    /**
+     * 操作项id
+     * */
     public int operationItem;
 
-    /// <summary>
-    /// 操作项名
-    /// </summary>
+    /**
+     * 操作项名
+     * */
     public String operationItemDesc;
 
-    /// <summary>
-    /// 操作类型
-    /// </summary>
+    /**
+     * 操作类型
+     * */
     public int operationType;
 
-    /// <summary>
-    /// 操作类型名
-    /// </summary>
+    /**
+     * 操作类型名
+     * */
     public String operationTypeDesc;
 
-    /// <summary>
-    /// 操作日志正文
-    /// </summary>
+    /**
+     * 操作日志正文
+     * */
     public String operationContent;
 
-    /// <summary>
-    /// 操作用户
-    /// </summary>
+    /**
+     * 操作用户
+     * */
     public String createUser;
 
-    /// <summary>
-    /// 操作日期
-    /// </summary>
+    /**
+     * 操作日期
+     * */
     public Date createTime;
 }

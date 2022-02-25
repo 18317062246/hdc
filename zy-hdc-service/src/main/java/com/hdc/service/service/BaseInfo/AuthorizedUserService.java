@@ -1,4 +1,4 @@
-package com.hdc.service.service;
+package com.hdc.service.service.BaseInfo;
 
 import com.hdc.auth.AuthUserUtils;
 import com.hdc.config.JwtInitProperties;

@@ -7,13 +7,13 @@ import lombok.Data;
  * */
 @Data
 public class EnumItemRelation {
-    /// <summary>
-    /// 枚举项id
-    /// </summary>
+    /**
+     * 枚举项id
+     * */
     public int itemID;
 
-    /// <summary>
-    /// 关联的枚举项id
-    /// </summary>
+    /**
+     * 关联的枚举项id
+     * */
     public int relationItemID;
 }
