@@ -1,0 +1,76 @@
+package com.hdc.entity.po.baseInfo;
+
+import lombok.Data;
+
+import java.util.Date;
+
+/**
+*地铁站实体
+**/
+@Data
+public class StationPo {
+    /**
+     * 地铁站ID
+     **/
+    public Integer sationID;
+
+    /**
+     * 地铁线ID
+     **/
+    public Integer lineID;
+
+    /**
+     * 地铁线名称
+     **/
+    public String lineName;
+
+    /**
+     * 地铁站名称
+     **/
+    public String stationName;
+
+    /**
+     * 行政区ID
+     **/
+    public Integer districtID;
+
+    /**
+     * 行政区名称
+     **/
+    public String districtName;
+
+    /**
+     * 板块id
+     **/
+    public Integer gscopeID;
+
+    /**
+     * 板块名称
+     **/
+    public String gscopeName;
+
+    /**
+     * 顺序
+     **/
+    public Integer sequence;
+
+    /**
+     * 经度
+     **/
+    public Float longitudes;
+
+    /**
+     * 纬度
+     **/
+    public Float latitudes;
+
+    /**
+     * 创建时间（时间戳）
+     **/
+    public Date CreateTime;
+
+    /**
+     * 更新时间（时间戳）
+     **/
+    public Date UpdateTime;
+}

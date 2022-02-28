@@ -1,0 +1,65 @@
+package com.hdc.service.controller.baseInfo;
+
+import com.github.pagehelper.PageInfo;
+import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.district.*;
+import com.hdc.entity.po.baseInfo.DistrictPo;
+import com.hdc.service.service.baseInfo.DistrictService;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.*;
+
+/**
+ * 行政区
+ * */
+@Slf4j
+@Controller
+@RequestMapping("district")
+public class DistrictController {
+    @Autowired
+    private DistrictService districtService;
+
+    @ApiOperation(value = "根据行政区ID查找行政区")
+    @PostMapping("gtDistrictById")
+    @ResponseBody
+    public DataResult<DistrictPo> gtDistrictById(@RequestBody GetDistrictByIdRequest request) {
+        return DataResult.Success(districtService.getDistrictById(request));
+    }
+
+    @ApiOperation(value = "添加行政区")
+    @PostMapping("addDistrict")
+    @ResponseBody
+    public DataResult<Integer> addDistrict(@RequestBody AddDistrictRequest request) {
+        return DataResult.Success(districtService.addDistrict(request));
+    }
+
+    @ApiOperation(value = "根据ID更新行政区信息")
+    @PostMapping("updateDistrict")
+    @ResponseBody
+    public DataResult<Integer> updateDistrict(@RequestBody UpdateDistrictRequest request) {
+        return DataResult.Success(districtService.updateDistrict(request));
+    }
+
+    @ApiOperation(value = "行政区搜索")
+    @PostMapping("searchDistrict")
+    @ResponseBody
+    public DataResult<PageInfo<DistrictPo>> searchDistrict(@RequestBody SearchDistrictRequest request) {
+        return DataResult.Success(districtService.searchDistrict(request));
+    }
+
+    @ApiOperation(value = "根据行政区ID删除行政区")
+    @PostMapping("deleteDistrictById")
+    @ResponseBody
+    public DataResult<Integer> deleteDistrictById(@RequestBody DeleteDistrictByIdRequest request) {
+        return DataResult.Success(districtService.deleteDistrictById(request));
+    }
+
+    @ApiOperation(value = "检查行政区名字是否存在")
+    @PostMapping("checkDistrictName")
+    @ResponseBody
+    public DataResult<Boolean> checkDistrictName(@RequestBody CheckDistrictNameRequest request) {
+        return DataResult.Success(districtService.checkDistrictName(request));
+    }
+}

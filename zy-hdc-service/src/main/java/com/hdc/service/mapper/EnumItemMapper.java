@@ -1,9 +1,9 @@
 package com.hdc.service.mapper;
 
-import com.hdc.entity.po.Criteria.EnumItemCriteria;
-import com.hdc.entity.po.Criteria.EnumItemRelationCriteria;
-import com.hdc.entity.po.EnumItem.EnumItem;
-import com.hdc.entity.po.EnumItem.EnumItemRelation;
+import com.hdc.entity.po.criteria.EnumItemCriteria;
+import com.hdc.entity.po.criteria.EnumItemRelationCriteria;
+import com.hdc.entity.po.enumItem.EnumItemPo;
+import com.hdc.entity.po.enumItem.EnumItemRelationPo;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
 
@@ -24,7 +24,7 @@ public interface EnumItemMapper {
     /**
      * 搜索枚举项
      */
-    List<EnumItem> searchByCriteria(EnumItemCriteria criteria);
+    List<EnumItemPo> searchByCriteria(EnumItemCriteria criteria);
 
     /**
      * 根据枚举id、枚举项名查找枚举项总数
@@ -39,7 +39,7 @@ public interface EnumItemMapper {
     /**
      * 枚举项关联搜索
      */
-    List<EnumItemRelation> searchEnumItemRelationByCriteria(EnumItemRelationCriteria criteria);
+    List<EnumItemRelationPo> searchEnumItemRelationByCriteria(EnumItemRelationCriteria criteria);
 
     /**
      * 枚举项关联关系修改
@@ -49,12 +49,12 @@ public interface EnumItemMapper {
     /**
      * 更新
      */
-    Integer updateById(EnumItem item);
+    Integer updateById(EnumItemPo item);
 
     /**
      * 更新
      */
-    Integer insert(EnumItem item);
+    Integer insert(EnumItemPo item);
 
     /**
      * 删除
@@ -64,5 +64,5 @@ public interface EnumItemMapper {
     /**
      * 删除
      */
-    EnumItem getById(Integer id);
+    EnumItemPo getById(Integer id);
 }

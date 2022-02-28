@@ -54,8 +54,8 @@
     </distributionManagement>
     <modules>
         <module>zy-hdc-common</module>
-        <module>zy-hdc-sqlserver</module>
         <module>zy-hdc-entity</module>
+        <module>zy-hdc-sqlserver</module>
         <module>zy-hdc-service</module>
         <module>zy-hdc-site-web</module>
     </modules>

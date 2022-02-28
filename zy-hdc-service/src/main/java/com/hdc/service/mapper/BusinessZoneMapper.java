@@ -1,7 +1,7 @@
 package com.hdc.service.mapper;
 
-import com.hdc.entity.po.BaseInfo.BusinessZonePo;
-import com.hdc.entity.po.Criteria.BusinessZoneCriteria;
+import com.hdc.entity.po.baseInfo.BusinessZonePo;
+import com.hdc.entity.po.criteria.BusinessZoneCriteria;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
 

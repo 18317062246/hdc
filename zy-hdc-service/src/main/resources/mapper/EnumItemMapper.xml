@@ -78,33 +78,33 @@
         </if>
     </select>
 
-    <select id="getById" parameterType="java.lang.Integer"  resultType="com.hdc.entity.po.EnumItem.EnumItem">
+    <select id="getById" parameterType="java.lang.Integer"  resultType="com.hdc.entity.po.enumItem.EnumItemPo">
         <include refid="selectFromEnumItem"/>
         <![CDATA[
       WHERE E.ItemID = #{value} AND E.IsDelete = 0
       ]]>
     </select>
 
-    <select id="insert"  parameterType="com.hdc.entity.po.EnumItem.EnumItem" resultType="java.lang.Integer">
+    <select id="insert" parameterType="com.hdc.entity.po.enumItem.EnumItemPo" resultType="java.lang.Integer">
       EXEC	[dbo].[SP_HDC_EDIT_CFG_EnumItem]
 		      @OperationType = 'ADD',
         <include refid="spParams" />
     </select>
 
-    <select id="searchByCriteria"  parameterType="com.hdc.entity.po.Criteria.EnumItemCriteria" resultType="com.hdc.entity.po.EnumItem.EnumItem">
+    <select id="searchByCriteria" parameterType="com.hdc.entity.po.criteria.EnumItemCriteria" resultType="com.hdc.entity.po.enumItem.EnumItemPo">
         <include refid="selectFromEnumItem"/>
         <include refid="searchByCriteriaWhere" />
         <![CDATA[
         ORDER BY $OrderBySQL$
       ]]>
     </select>
-    <select id="searchEnumItemRelationByCriteria" parameterType="com.hdc.entity.po.Criteria.EnumItemRelationCriteria" resultType="com.hdc.entity.po.EnumItem.EnumItemRelation">
+    <select id="searchEnumItemRelationByCriteria" parameterType="com.hdc.entity.po.criteria.EnumItemRelationCriteria" resultType="com.hdc.entity.po.enumItem.EnumItemRelationPo">
       SELECT ItemID ,RelationItemID FROM dbo.ORM_EnumItemRelation
         <if test="enumItemId!=0 ">
            WHERE ItemID=#{enumItemId}
         </if>
     </select>
-    <update id="updateById"  parameterType="com.hdc.entity.po.EnumItem.EnumItem">
+    <update id="updateById"  parameterType="com.hdc.entity.po.enumItem.EnumItemPo">
         DECLARE @IDs [dbo].[TYPE_TABLE_IntegerID]
         INSERT IntegerO @IDs VALUES(#{itemID})
         EXEC [dbo].[SP_HDC_EDIT_CFG_EnumItem]

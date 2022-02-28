@@ -1,0 +1,98 @@
+package com.hdc.entity.po.criteria;
+
+import lombok.Data;
+
+import java.util.List;
+
+/**
+*楼盘搜索条件
+**/
+@Data
+public class EstateCriteria {
+    /**
+     * 城市ID
+     **/
+    public Integer cityId;
+
+    /**
+     * 行政区Id
+     **/
+    public Integer districtID;
+    /**
+     * 营业片区ID
+     **/
+    public Integer zoneID;
+
+    /**
+     * 板块ID
+     **/
+    public Integer gscopeID;
+
+    /**
+     * 线路id
+     **/
+    public Integer lineID;
+
+    /**
+     * 站点id
+     **/
+    public Integer stationID;
+    /**
+     * 学校id
+     **/
+    public Integer schoolID;
+
+    /**
+     * 是否户型图锁定
+     **/
+    public Boolean isHouseTypeImgLock;
+
+    /**
+     * 是否锁定
+     **/
+    public Boolean isLock;
+
+    /**
+     * 楼盘id集合
+     **/
+    public List<Integer> estateIDs;
+
+    /**
+     * 楼盘id
+     **/
+    public Integer estateID;
+
+    /**
+     * 楼盘code集合
+     **/
+    public List<String> estateCodes;
+
+    /**
+     * 楼盘名称
+     **/
+    public String estateName;
+
+    /**
+     * 楼盘产证名
+     **/
+    public String certName;
+
+    /**
+     * 楼盘详细地址
+     **/
+    public String detailAddress;
+
+    /**
+     * 是否公共盘
+     **/
+    public Boolean isPublic;
+
+    /**
+     * 市场级别
+     **/
+    public Byte marketLevel;
+    /**
+     * 楼盘业务类型1：住宅，2：写字楼，3：商铺
+     **/
+    public Byte estateBusinessType;
+}

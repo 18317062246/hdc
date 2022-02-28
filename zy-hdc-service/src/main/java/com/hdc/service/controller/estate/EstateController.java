@@ -1,0 +1,218 @@
+package com.hdc.service.controller.estate;
+
+import com.github.pagehelper.PageInfo;
+import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.estate.*;
+import com.hdc.entity.dto.request.file.ImportEstateReguest;
+import com.hdc.entity.dto.response.clean.ImportEstateResult;
+import com.hdc.entity.po.estate.EstatePo;
+import com.hdc.entity.po.estate.EstateImg;
+import com.hdc.entity.po.estate.EstateTypeImgPo;
+import com.hdc.entity.po.estate.EstateMappingPlusIDPo;
+import com.hdc.entity.po.estate.EstateSchoolPo;
+import com.hdc.service.service.estate.EstateService;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+import java.util.List;
+
+/**
+ * 楼盘服务
+ * */
+@Slf4j
+@Controller
+@RequestMapping("estate")
+public class EstateController {
+
+    @Autowired
+    private EstateService estateService;
+
+    /**
+     * 楼盘列表分页查询
+     */
+    @ApiOperation(value = "楼盘列表分页查询")
+    @PostMapping("searchEstate")
+    @ResponseBody
+    public DataResult<PageInfo<EstatePo>> searchEstate(@RequestBody SearchEstateRequest request) {
+        return DataResult.Success(estateService.searchEstate(request));
+    }
+
+    /**
+     * 添加楼盘
+     */
+    @ApiOperation(value = "添加楼盘")
+    @PostMapping("addEstate")
+    @ResponseBody
+    public DataResult<Integer> addEstate(@RequestBody AddEstateRequest request) {
+        return DataResult.Success(estateService.addEstate(request));
+    }
+
+    /**
+     * 修改楼盘信息
+     */
+    @ApiOperation(value = "修改楼盘信息")
+    @PostMapping("editEstate")
+    @ResponseBody
+    public DataResult<Integer> editEstate(@RequestBody EditEstateRequest request) {
+        return DataResult.Success(estateService.editEstate(request));
+    }
+
+
+    /**
+     * 根据楼盘id 获取楼盘信息
+     */
+    @ApiOperation(value = "根据楼盘id 获取楼盘信息")
+    @PostMapping("getEstateById")
+    @ResponseBody
+    public DataResult<EstatePo> getEstateById(@RequestBody GetEstateByIdRequest request) {
+        return DataResult.Success(estateService.getEstateById(request));
+    }
+
+    /**
+     * 批量转移楼盘区域
+     */
+    @ApiOperation(value = "批量转移楼盘区域")
+    @PostMapping("transferEstate")
+    @ResponseBody
+    public DataResult<Integer> transferEstate(@RequestBody TransferEstateRequest request) {
+        return DataResult.Success(estateService.transferEstate(request));
+    }
+
+    /**
+     * 判断楼盘是否存在 存在true  不存在false
+     */
+    @ApiOperation(value = "判断楼盘是否存在 存在true  不存在false")
+    @PostMapping("existsEstate")
+    @ResponseBody
+    public DataResult<Boolean> existsEstate(@RequestBody ExistsEstateRequest request) {
+        return DataResult.Success(estateService.existsEstate(request));
+    }
+
+    /**
+     * 根据线路id和站点id获取楼盘id
+     */
+    @ApiOperation(value = "根据线路id和站点id获取楼盘id")
+    @PostMapping("estateLine")
+    @ResponseBody
+    public DataResult<List<Integer>> estateLine(@RequestBody EstateLineRequest request) {
+        return DataResult.Success(estateService.estateLine(request));
+    }
+
+    /**
+     * 删除楼盘
+     */
+    @ApiOperation(value = "删除楼盘")
+    @PostMapping("deleteEstate")
+    @ResponseBody
+    public DataResult<Boolean> deleteEstate(@RequestBody DeleteEstateRequest request) {
+        return DataResult.Success(estateService.deleteEstate(request));
+    }
+
+    /**
+     * 批量添加小区 栋座图片
+     */
+    @ApiOperation(value = "批量添加小区 栋座图片")
+    @PostMapping("addEstateImg")
+    @ResponseBody
+    public DataResult<Boolean> addEstateImg(@RequestBody AddEstateImgRequest request) {
+        return DataResult.Success(estateService.addEstateImg(request));
+    }
+
+    /**
+     * 替换现有户型图 图片
+     */
+    @ApiOperation(value = "替换现有户型图 图片")
+    @PostMapping("addHouseTypeImg")
+    @ResponseBody
+    public DataResult<Boolean> addHouseTypeImg(@RequestBody AddHouseTypeImgRequest request) {
+        return DataResult.Success(estateService.addHouseTypeImg(request));
+    }
+
+    /**
+     * 添加户型图 图片
+     */
+    @ApiOperation(value = "添加户型图 图片")
+    @PostMapping("addSingleHouseTypeImg")
+    @ResponseBody
+    public DataResult<Boolean> addSingleHouseTypeImg(@RequestBody AddSingleHouseTypeImgRequest request) {
+        return DataResult.Success(estateService.addSingleHouseTypeImg(request));
+    }
+
+    /**
+     * 根据楼盘id获取小区图 栋座图
+     */
+    @ApiOperation(value = "根据楼盘id获取小区图 栋座图")
+    @PostMapping("getEstateImg")
+    @ResponseBody
+    public DataResult<List<EstateImg>> getEstateImg(@RequestBody GetEstateImgReguest request) {
+        return DataResult.Success(estateService.getEstateImg(request));
+    }
+
+    /**
+     * 根据楼盘id获取户型图
+     */
+    @ApiOperation(value = "根据楼盘id获取户型图")
+    @PostMapping("getHouseTypeImg")
+    @ResponseBody
+    public DataResult<List<EstateTypeImgPo>> getHouseTypeImg(@RequestBody GetHouseTypeImgReguest request) {
+        return DataResult.Success(estateService.getHouseTypeImg(request));
+    }
+
+    /**
+     * 根据EstaeKeyId 获取estateid
+     */
+    @ApiOperation(value = "根据EstaeKeyId 获取estateid")
+    @PostMapping("estateKeyId")
+    @ResponseBody
+    public DataResult<EstateMappingPlusIDPo> estateKeyId(@RequestBody EstateKeyIdRequest request) {
+        return DataResult.Success(estateService.estateKeyId(request));
+    }
+
+    @ApiOperation(value = "设置楼盘Public")
+    @PostMapping("setEstatePublicState")
+    @ResponseBody
+    public DataResult<Boolean> setEstatePublicState(@RequestBody SetEstatePublicStateRequest request) {
+        return DataResult.Success(estateService.setEstatePublicState(request));
+    }
+
+    @ApiOperation(value = "楼盘二级市场转三级市场")
+    @PostMapping("setMarketLevelToThreeByEstateId")
+    @ResponseBody
+    public DataResult<Boolean> setMarketLevelToThreeByEstateId(@RequestBody SetMarketLevelToThreeByEstateIdRequest request) {
+        return DataResult.Success(estateService.setMarketLevelToThreeByEstateId(request));
+    }
+
+
+    @ApiOperation(value = "检查导入楼盘")
+    @PostMapping("checkImportEstate")
+    @ResponseBody
+    public DataResult<Boolean> checkImportEstate(@RequestBody CheckImportEstateReguest request) {
+        return DataResult.Success(estateService.checkImportEstate(request));
+    }
+
+    /**
+     * 导入楼盘 ImportEstate
+     */
+    @ApiOperation(value = "导入楼盘")
+    @PostMapping("importEstate")
+    @ResponseBody
+    public DataResult<ImportEstateResult> importEstate(@RequestBody ImportEstateReguest request) {
+        return DataResult.Success(estateService.importEstate(request));
+    }
+
+    /**
+     * 根据小区ID获取学校列表
+     */
+    @ApiOperation(value = "根据小区ID获取学校列表")
+    @PostMapping("getEstatSchoolByEstateId")
+    @ResponseBody
+    public DataResult<List<EstateSchoolPo>> getEstatSchoolByEstateId(@RequestBody GetEstatSchoolByEstateIdRequest request) {
+        return DataResult.Success(estateService.getEstatSchoolByEstateId(request));
+    }
+}

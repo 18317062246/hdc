@@ -2,7 +2,7 @@ package com.hdc.auth;
 
 import com.hdc.config.JwtInitProperties;
 import com.hdc.entity.dto.ResultCode;
-import com.hdc.entity.po.BaseInfo.AuthorizedUserPo;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.utils.JwtUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -22,11 +22,11 @@ public class AuthUserUtils {
     @Autowired
     private JwtInitProperties properties;
 
-    public  int getCurrentCityId(){
+    public int getCurrentCityId() {
         ServletRequestAttributes requestAttributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
         HttpServletRequest request = requestAttributes.getRequest();
         String cityId = request.getHeader(ConstantUtils.CITYID);
-        if(StringUtils.isNotEmpty(cityId)){
+        if (StringUtils.isNotEmpty(cityId)) {
             return Integer.parseInt(cityId);
         }
         if (StringUtils.isEmpty(cityId)) {
@@ -39,16 +39,17 @@ public class AuthUserUtils {
                     }
                 }
             }
-            if(StringUtils.isNotEmpty(cityId)){
+            if (StringUtils.isNotEmpty(cityId)) {
                 return Integer.parseInt(cityId);
             }
         }
         throw new RuntimeException(ResultCode.CityIsNull.getCode().toString());
     }
+
     /**
      * 获取当前用户信息
-     * */
-    public  AuthorizedUserPo getCurrentUserInfo() {
+     */
+    public AuthorizedUserPo getCurrentUserInfo() {
         ServletRequestAttributes requestAttributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
         HttpServletRequest request = requestAttributes.getRequest();
         String token = request.getHeader(ConstantUtils.TOKEN);

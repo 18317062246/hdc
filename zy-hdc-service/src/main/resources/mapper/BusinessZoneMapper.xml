@@ -37,7 +37,7 @@
         @UserNo = #{userNo},
         @UserName = #{userName}
     </delete>
-    <update id="updateById"  parameterType="com.hdc.entity.po.BaseInfo.BusinessZonePo">
+    <update id="updateById"  parameterType="com.hdc.entity.po.baseInfo.BusinessZonePo">
       DECLARE @IDs [dbo].[TYPE_TABLE_IntegerID]
       INSERT IntegerO @IDs VALUES(#{zoneID})
       EXEC [dbo].[SP_HDC_EDIT_GEO_BusinessZone]
@@ -54,11 +54,11 @@
            AND B.ZoneID != #{zoneId}
         </if>
     </select>
-    <select id="getById" parameterType="java.lang.Integer"  resultType="com.hdc.entity.po.BaseInfo.BusinessZonePo">
+    <select id="getById" parameterType="java.lang.Integer"  resultType="com.hdc.entity.po.baseInfo.BusinessZonePo">
         <include refid="selectFromBusinessZone"/>
          WHERE B.ZoneID = #value# AND B.IsDelete = 0
     </select>
-    <select id="insert" parameterType="com.hdc.entity.po.BaseInfo.BusinessZonePo" resultType="java.lang.Integer">
+    <select id="insert" parameterType="com.hdc.entity.po.baseInfo.BusinessZonePo" resultType="java.lang.Integer">
       EXEC	[dbo].[SP_HDC_EDIT_GEO_BusinessZone]
 		      @OperationType = 'ADD',
         <include refid="spParams" />

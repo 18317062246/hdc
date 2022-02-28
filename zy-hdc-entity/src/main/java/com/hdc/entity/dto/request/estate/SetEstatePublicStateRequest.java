@@ -1,0 +1,23 @@
+package com.hdc.entity.dto.request.estate;
+
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+
+import java.util.List;
+
+/**
+*设置楼盘Public
+**/
+@Data
+public class SetEstatePublicStateRequest {
+    /**
+     * 楼盘id列表
+     **/
+    @ApiModelProperty(value = "栋座请求信息", required = true)
+    public List<Integer> estateIds;
+    /**
+     * 是否是公共盘
+     **/
+    @ApiModelProperty(value = "栋座请求信息", required = true)
+    public Boolean isPublic;
+}

@@ -1,0 +1,46 @@
+package com.hdc.entity.dto.request.recycleBin;
+
+import lombok.Data;
+
+import java.util.UUID;
+
+/**
+*回收站搜索
+**/
+@Data
+public class SearchRecycleBinRequest {
+    /**
+     * 行政区id
+     **/
+    public Integer districtId;
+
+    /**
+     * 片区id
+     **/
+    public Integer zoneId;
+
+    /**
+     * 楼盘名称
+     **/
+    public String estateNameMatch;
+
+    /**
+     * 栋座单元
+     **/
+    public String buildingNameMatch;
+
+    /**
+     * 房间号
+     **/
+    public String roomNoMatch;
+
+    /**
+     * 市场级别
+     **/
+    public Byte marketLevel;
+
+    /**
+     * A+对应id
+     **/
+    public UUID aplusId;
+}

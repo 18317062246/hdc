@@ -1,0 +1,89 @@
+package com.hdc.service.controller.baseInfo;
+
+import com.github.pagehelper.PageInfo;
+import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.gscope.*;
+import com.hdc.entity.po.baseInfo.GscopePo;
+import com.hdc.service.service.baseInfo.GscopeService;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+/**
+ * 板块
+ * */
+@Slf4j
+@Controller
+@RequestMapping("gscope")
+public class GscopeController {
+    @Autowired
+    private GscopeService gscopeService;
+
+    /**
+     * 增加板块
+     */
+    @ApiOperation(value = "增加板块")
+    @PostMapping("addGscope")
+    @ResponseBody
+    public DataResult<Integer> addGscope(@RequestBody AddGscopeRequest request) {
+        return DataResult.Success(gscopeService.addGscope(request));
+    }
+
+    /**
+     * 根据ID删除板块信息
+     */
+    @ApiOperation(value = "根据ID删除板块信息")
+    @PostMapping("deleteGscopeById")
+    @ResponseBody
+    public DataResult<Integer> deleteGscopeById(@RequestBody DeleteGscopeByIdRequest request) {
+
+        return DataResult.Success(gscopeService.deleteGscopeById(request));
+    }
+
+    /**
+     * 根据板块ID查找板块信息
+     */
+    @ApiOperation(value = "根据板块ID查找板块信息")
+    @PostMapping("getGscopeById")
+    @ResponseBody
+    public DataResult<GscopePo> getGscopeById(@RequestBody GetGscopeByIdRequest request) {
+        return DataResult.Success(gscopeService.getGscopeById(request));
+    }
+
+    /**
+     * 搜索板块
+     */
+    @ApiOperation(value = "搜索板块")
+    @PostMapping("searchGscope")
+    @ResponseBody
+    public DataResult<PageInfo<GscopePo>> searchGscope(@RequestBody SearchGscopeRequest request) {
+        return DataResult.Success(gscopeService.searchGscope(request));
+    }
+
+
+    /**
+     * 根据城市ID和板块ID更新板块信息
+     */
+    @ApiOperation(value = "根据城市ID和板块ID更新板块信息")
+    @PostMapping("updateGscope")
+    @ResponseBody
+    public DataResult<Integer> updateGscope(@RequestBody UpdateGscopeRequest request) {
+        return DataResult.Success(gscopeService.updateGscope(request));
+    }
+
+    /**
+     * 检查板块名字是否存在
+     */
+    @ApiOperation(value = "检查板块名字是否存在")
+    @PostMapping("checkGscopeName")
+    @ResponseBody
+    public DataResult<Boolean> checkGscopeName(@RequestBody CheckGscopeNameRequest request) {
+
+        return DataResult.Success(gscopeService.checkGscopeName(request));
+    }
+}

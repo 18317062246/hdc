@@ -38,7 +38,7 @@
             </if>
         </where>
     </sql>
-    <insert id="insert"  parameterType="com.hdc.entity.po.OperationLog.OperationLogPo" >
+    <insert id="insert"  parameterType="com.hdc.entity.po.operationLog.OperationLogPo" >
         INSERT [dbo].[LOG_OperationLog] (
                       ModuleType ,
 						          OperationItem ,
@@ -77,7 +77,7 @@
             )
         </foreach>
     </select>
-    <select id="searchByCriteria"  parameterType="com.hdc.entity.po.Criteria.OperationLogCriteria"  resultType="com.hdc.entity.po.OperationLog.OperationLogPo">
+    <select id="searchByCriteria" parameterType="com.hdc.entity.po.criteria.OperationLogCriteria" resultType="com.hdc.entity.po.operationLog.OperationLogPo">
         SELECT
         <include refid="operationLogColumnO" />
         FROM [dbo].[V_HDC_LOG_OperationLog] O

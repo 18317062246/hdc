@@ -1,6 +1,6 @@
 package com.hdc.service.mapper;
 
-import com.hdc.entity.po.BaseInfo.AuthorizedUserPo;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
 

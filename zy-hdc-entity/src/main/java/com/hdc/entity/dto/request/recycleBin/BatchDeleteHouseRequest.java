@@ -1,0 +1,19 @@
+package com.hdc.entity.dto.request.recycleBin;
+
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+
+import java.util.List;
+
+/**
+*批量删除房源
+**/
+@Data
+public class BatchDeleteHouseRequest {
+
+    /**
+     * 房源id列表
+     **/
+    @ApiModelProperty(value = "栋座请求信息", required = true)
+    public List<Long> houseIdList;
+}

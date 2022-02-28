@@ -1,7 +1,7 @@
 package com.hdc.service.mapper;
 
-import com.hdc.entity.po.Criteria.OperationLogCriteria;
-import com.hdc.entity.po.OperationLog.OperationLogPo;
+import com.hdc.entity.po.criteria.OperationLogCriteria;
+import com.hdc.entity.po.operationLog.OperationLogPo;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
