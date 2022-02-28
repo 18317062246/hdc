@@ -10,5 +10,5 @@ public class GetBuildingStreetByBuildingIdRequest {
     /**
      * 栋座Id
      * */
-    public Integer buildingId;
+    public Long buildingId;
 }

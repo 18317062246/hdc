@@ -34,6 +34,6 @@ public class BuildingStreetController {
     @PostMapping("addOrUpdateBuildingStreet")
     @ResponseBody
     public DataResult<Boolean> addOrUpdateBuildingStreet(@RequestBody AddOrUpdateBuildingStreetRequest request) {
-        return DataResult.Success(buildingStreetService.addOrUpdateBuildingStreet(request) > 0);
+        return DataResult.Success(buildingStreetService.addOrUpdateBuildingStreet(request));
     }
 }

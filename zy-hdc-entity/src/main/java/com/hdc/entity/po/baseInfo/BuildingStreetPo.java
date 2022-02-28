@@ -10,7 +10,7 @@ import java.util.Date;
 @Data
 public class BuildingStreetPo {
     public Integer id;
-    public Long estateID;
+    public Integer estateID;
     public Long buildingID;
     public Integer streetID;
     /**
@@ -23,6 +23,18 @@ public class BuildingStreetPo {
     public String streetNoTo;
     public Boolean isPrimary;
     public Integer sequence;
+    /**
+     *  街道号（数字）从
+     * */
+    public Integer streetNoNumFrom;
+    /**
+     *  街道号（数字）到
+     * */
+    public Integer streetNoNumTo;
+    /**
+     *  街道号奇偶
+     * */
+    public Integer streetNoIsOddOrEvenNum;
     /**
      * 创建时间(时间戳)
      * */

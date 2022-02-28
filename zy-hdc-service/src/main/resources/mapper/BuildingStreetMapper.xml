@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hdc.service.mapper.BuildingStreetMapper">
+    <sql id="spParams">
+        @BuildingID=#{buildingID},
+        @StreetID=#{streetID},
+        @EstateID=#{estateID},
+        @StreetNoFrom=#{streetNoFrom},
+        @StreetNoTo=#{streetNoTo},
+        @StreetNoNumFrom=#{streetNoNumFrom},
+        @StreetNoNumTo=#{streetNoNumTo},
+        @StreetNoIsOddOrEvenNum=#{streetNoIsOddOrEvenNum},
+        @IsPrimary=#{isPrimary},
+        @Sequence=#{sequence},
+        @IsDelete=#{isDelete}
+	  </sql>
+    <sql id="buildingStreetColumnS">
+        S.ID,
+	    S.EstateID,
+	    S.BuildingID,
+	    S.StreetID,
+	    S.StreetNoFrom,
+	    S.StreetNoTo,
+	    S.StreetNoNumFrom,
+	    S.StreetNoNumTo,
+	    S.StreetNoIsOddOrEvenNum,
+	    S.IsPrimary,
+	    S.Sequence,
+	    S.IsDelete,
+	    S.CreateTime,
+	    S.UpdateTime
+	  </sql>
+    <sql id="selectBuildingStreet">
+        SELECT
+        <include refid="buildingStreetColumnS"></include>
+        FROM [dbo].[ORM_Building_Street] S
+    </sql>
+
+    <delete id="markForDelete" parameterType="java.lang.Integer">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        INSERT INTO @IDs VALUES(#{buildingId})
+        EXEC [dbo].[SP_HDC_EDIT_Building_Street]
+        @OperationType = 'DELETE',
+        @IDs = @IDs
+	</delete>
+    <select id="getByBuildingId"  parameterType="java.lang.Long" resultType="com.hdc.entity.po.baseInfo.BuildingStreetPo">
+        <include refid="selectBuildingStreet"></include>
+        WHERE S.BuildingID = #{buildingId}
+    </select>
+    <update id="updateById"  parameterType="com.hdc.entity.po.baseInfo.BuildingStreetPo">
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+      INSERT INTO @IDs VALUES(#{id});
+      EXEC [dbo].[SP_HDC_EDIT_Building_Street]
+		  @OperationType = 'UPDATE',
+          @IDs = @IDs,
+        <include refid="spParams" />
+    </update>
+    <insert id="insert" parameterType="com.hdc.entity.po.baseInfo.BuildingStreetPo">
+      EXEC	[dbo].[SP_HDC_EDIT_Building_Street]
+		      @OperationType = 'ADD',
+        <include refid="spParams" />
+    </insert>
+</mapper>

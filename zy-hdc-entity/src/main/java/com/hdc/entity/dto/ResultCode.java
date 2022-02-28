@@ -59,7 +59,13 @@ public enum ResultCode {
     BusinessZoneExists(0x00000002, "地理片区名已存在"),
     BusinessZoneOutofDate(0x00000003, "地理片区已过期"),
     BusinessZoneIdListEmpty(0x00000004, "地理片区列表为空"),
-    BusinessZoneNotDelete(0x00000005, "地理片区列表为空")
+    BusinessZoneNotDelete(0x00000005, "地理片区列表为空"),
+
+
+
+    BuildingStreetNotFound(0x00000001, "栋座街道关联未找到"),
+    BuildingIdEmpty(0x00000002, "栋座ID为空"),
+    BuildingStreetEmpty(0x00000003, "栋座街道关联为空"),
     ;
 
 
