@@ -11,10 +11,6 @@ import java.util.List;
 @Data
 public class AddOrUpdateBuildingStreetRequest {
     /**
-     * 栋座ID
-     * */
-    public Integer buildingID;
-    /**
      * 街道信息
      * */
     public List<BuildingStreetPo> model;

@@ -26,7 +26,10 @@ public class EnumItemCriteria extends BaseCriteria {
      * 是否官网显示
      */
     public Boolean isShow;
-
+    /**
+     * 排序
+     */
+    public String orderBySQL = orderBySQL();
 
     @Override
     public String orderBySQL() {

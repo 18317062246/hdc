@@ -4,7 +4,7 @@
 
     <sql id="searchByCriteriaWhere">
         WHERE IsDelete = 0
-        <if test="enumId!=0 ">
+        <if test="enumId!=null and enumId>0">
           and  EnumId = #{enumId}
         </if>
         <if test="enumName!=null and enumName!=''">
@@ -13,7 +13,7 @@
         <if test="enumDescription!=null and enumDescription!=''">
             and  EnumDescription = #{enumDescription}
         </if>
-        <if test="enumItemId!=0 ">
+        <if test="enumItemId!=null and enumItemId>0">
             and  ItemID = #{enumItemId}
         </if>
         and  IsShow = #{isShow}
@@ -95,7 +95,7 @@
         <include refid="selectFromEnumItem"/>
         <include refid="searchByCriteriaWhere" />
         <![CDATA[
-        ORDER BY $OrderBySQL$
+        ORDER BY ${orderBySQL}
       ]]>
     </select>
     <select id="searchEnumItemRelationByCriteria" parameterType="com.hdc.entity.po.criteria.EnumItemRelationCriteria" resultType="com.hdc.entity.po.enumItem.EnumItemRelationPo">

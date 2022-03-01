@@ -42,13 +42,13 @@ public class BuildingStreetService {
         if (request.getBuildingId() <= 0) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
-        List<BuildingStreetPo> poList= buildingStreetDao.getByBuildingId(request.getBuildingId());
-        List<BuildingStreetPo> result=new ArrayList<>();
+        List<BuildingStreetPo> poList = buildingStreetDao.getByBuildingId(request.getBuildingId());
+        List<BuildingStreetPo> result = new ArrayList<>();
         if (CollectionUtils.isEmpty(poList)) {
             return result;
         }
-        for (BuildingStreetPo po:poList) {
-            if(po.getIsDelete()==false){
+        for (BuildingStreetPo po : poList) {
+            if (po.getIsDelete() == false) {
                 result.add(po);
             }
         }
@@ -60,7 +60,7 @@ public class BuildingStreetService {
      */
     public Boolean addOrUpdateBuildingStreet(AddOrUpdateBuildingStreetRequest request) {
 
-        if (request.getBuildingID() <= 0 || request.getModel() == null) {
+        if (request.getModel() == null) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
         List<Long> buildingIds = new ArrayList<>();
@@ -93,6 +93,8 @@ public class BuildingStreetService {
                         if (temp.getBuildingID().equals(temp1.getBuildingID()) && temp.getStreetID().equals(temp1.getStreetID())) {
                             //数据一直前端不传ID
                             temp.setId(temp1.getId());
+                        } else {
+                            temp.setId(0);
                         }
                     }
                 }
@@ -112,7 +114,7 @@ public class BuildingStreetService {
                 }
                 //删除列表
                 List<BuildingStreetPo> deleteArr = new ArrayList<>();
-                for (BuildingStreetPo temp : requestList) {
+                for (BuildingStreetPo temp : buildingStreetPos) {
                     boolean contains = false;
                     for (BuildingStreetPo temp1 : updateArr) {
                         if (temp.getId().equals(temp1.getId())) {

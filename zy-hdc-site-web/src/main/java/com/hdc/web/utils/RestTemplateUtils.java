@@ -5,6 +5,7 @@ import com.hdc.entity.dto.ResultCode;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.web.config.AppConfig;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;

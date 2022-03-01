@@ -4,17 +4,21 @@ import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.hdc.auth.AuthUserUtils;
+import com.hdc.entity.constants.HDCEnumConstants;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.po.criteria.EnumItemCriteria;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.EnumItemMapper;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 
 @Slf4j
@@ -25,6 +29,32 @@ public class EnumItemDao implements IBaseDao<EnumItemPo, Integer> {
     private EnumItemMapper enumItemMapper;
     @Resource
     private AuthUserUtils authUserUtils;
+
+    /**
+     * 获取所有枚举类
+     */
+
+    /**
+     * 获取所有枚举类
+     */
+    @Cacheable(value = "getAllOptionEnumItemCache")
+    public HashMap<String, Integer> getAllOptionEnumItemCache() {
+        EnumItemCriteria search = new EnumItemCriteria();
+        HashMap<String, Integer> result = new HashMap<String, Integer>();
+        search.setIsShow(false);
+        List<EnumItemPo> resultList = enumItemMapper.searchByCriteria(search);
+        if (resultList != null && !CollectionUtils.isEmpty(resultList)) {
+            for (EnumItemPo item : resultList) {
+                if (item.getEnumName().equals(HDCEnumConstants.FUNCTION_MODULE) ||
+                        item.getEnumName().equals(HDCEnumConstants.OPERTION_ITEM) ||
+                        item.getEnumName().equals(HDCEnumConstants.OPERTION_TYPE)) {
+
+                    result.put(item.getEnumName() + item.getItemNo(), item.getItemID());
+                }
+            }
+        }
+        return result;
+    }
 
     @Override
     public EnumItemPo insert(EnumItemPo t) {
@@ -70,13 +100,10 @@ public class EnumItemDao implements IBaseDao<EnumItemPo, Integer> {
     /**
      * 搜索枚举项
      */
-    public PageInfo<EnumItemPo> searchByCriteria(EnumItemCriteria search) {
-        PageHelper.startPage(search.getPageIndex(), search.getPageSize());
+    public List<EnumItemPo> searchByCriteria(EnumItemCriteria search) {
         List<EnumItemPo> resultList = enumItemMapper.searchByCriteria(search);
-        PageInfo<EnumItemPo> pageResult = new PageInfo<EnumItemPo>(resultList);
-        return pageResult;
+        return resultList;
     }
-
 
     /**
      * 批量更新和删除

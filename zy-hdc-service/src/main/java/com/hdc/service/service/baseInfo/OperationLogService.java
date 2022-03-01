@@ -1,5 +1,6 @@
 package com.hdc.service.service.baseInfo;
 
+import com.alibaba.druid.sql.visitor.functions.If;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.request.operationLog.SearchOperationLogRequest;
@@ -16,6 +17,7 @@ import com.hdc.service.dao.baseInfo.OperationLogDao;
 import com.hdc.utils.ConstantUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
@@ -31,7 +33,6 @@ public class OperationLogService {
 
     @Autowired
     private EnumItemDao enumItemDao;
-    private static HashMap<String, Integer> operationLogItem = new HashMap<String, Integer>();
 
     /**
      * 查询
@@ -64,7 +65,7 @@ public class OperationLogService {
      * 添加操作日志
      */
     public void insert(FunctionModuleEnum moduleType, OperationItemEnum operationItem, OpertionTypeEnum operationType, String operationContent) {
-        fillEnumItems();
+        HashMap<String, Integer> operationLogItem = enumItemDao.getAllOptionEnumItemCache();
         OperationLogPo log = new OperationLogPo();
         log.setModuleType(operationLogItem.get(HDCEnumConstants.FUNCTION_MODULE + moduleType.getValue()));
         log.setOperationItem(operationLogItem.get(HDCEnumConstants.OPERTION_ITEM + operationItem.getValue()));
@@ -76,22 +77,6 @@ public class OperationLogService {
     /**
      * 填充字典数据
      */
-    private void fillEnumItems() {
-        if (!CollectionUtils.isEmpty(operationLogItem)) {
-            return;
-        }
-        EnumItemCriteria search = new EnumItemCriteria();
-        search.setIsShow(true);
-        search.setPageIndex(1);
-        search.setPageSize(10000);
-        PageInfo<EnumItemPo> enumItemPageInfo = enumItemDao.searchByCriteria(search);
-        if (enumItemPageInfo != null && !CollectionUtils.isEmpty(enumItemPageInfo.getList())) {
-            for (EnumItemPo item : enumItemPageInfo.getList()) {
-                operationLogItem.put(item.getEnumName() + item.getItemNo(), item.getItemID());
-            }
-        }
-    }
-
 
     /**
      * 批量添加操作日志t
@@ -101,7 +86,7 @@ public class OperationLogService {
             return;
         }
         List<OperationLogPo> logs = new ArrayList<OperationLogPo>();
-        fillEnumItems();
+        HashMap<String, Integer> operationLogItem = enumItemDao.getAllOptionEnumItemCache();
         operationLogDao.batchInsert(operationLogItem.get(HDCEnumConstants.FUNCTION_MODULE + moduleType.getValue()),
                 operationLogItem.get(HDCEnumConstants.OPERTION_ITEM + operationItem.getValue()),
                 operationLogItem.get(HDCEnumConstants.OPERTION_TYPE + operationType.getValue()), operationContentList);
