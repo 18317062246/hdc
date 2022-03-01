@@ -16,25 +16,31 @@
     <sql id="searchByCriteriaWhere">
         <where>
             1=1
-            <if test="moduleType!=0 ">
+            <if test="moduleType!=null and moduleType>0 ">
                 AND  ModuleType = #{moduleType}
             </if>
-            <if test="operationItem!=0 ">
+            <if test="operationItem!=null and operationItem>0 ">
                 AND OperationItem = #{operationItem}
             </if>
-            <if test="operationType!=0 ">
+            <if test="operationType!=null and operationType>0">
                 AND OperationType = #{operationType}
             </if>
-            <if test="startTime!=null and startTime!=''">
+            <if test="startTime!=null">
+                <![CDATA[
                 AND CreateTime >= #{startTime}
+                ]]>
             </if>
-            <if test="endTime!=null and endTime!=''">
-                AND  EndTime >= #{endTime}
+            <if test="endTime!=null">
+                <![CDATA[
+                AND  CreateTime <= #{endTime}
+                ]]>
             </if>
             <if test="keyWordMatch!=null and keyWordMatch!=''">
-                AND  (CreateUser LIKE '%' + #keyWordMatch# + '%'
+                <![CDATA[
+                AND  (CreateUser LIKE '%' + #{keyWordMatch} + '%'
                 OR
-                OperationContent LIKE '%' + #keyWordMatch# + '%')
+                OperationContent LIKE '%' + #{keyWordMatch} + '%')
+                 ]]>
             </if>
         </where>
     </sql>
@@ -82,7 +88,7 @@
         <include refid="operationLogColumnO" />
         FROM [dbo].[V_HDC_LOG_OperationLog] O
         <include refid="searchByCriteriaWhere"/>
-        ORDER BY $OrderBySQL$
+        ORDER BY ${orderBySQL}
     </select>
 
 </mapper>
