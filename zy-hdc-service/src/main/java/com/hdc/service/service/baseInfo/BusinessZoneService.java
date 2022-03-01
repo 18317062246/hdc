@@ -92,8 +92,7 @@ public class BusinessZoneService {
     public PageInfo<BusinessZonePo> searchBusinessZone(SearchBusinessZoneRequest request) {
         BusinessZoneCriteria criteria = new BusinessZoneCriteria();
         BeanUtils.copyProperties(request, criteria);
-        //return businessZoneDao.searchByCriteria(criteria);
-        return null;
+        return businessZoneDao.searchByCriteria(criteria);
     }
 
     /**

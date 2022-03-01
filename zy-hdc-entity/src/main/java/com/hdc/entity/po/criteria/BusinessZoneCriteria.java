@@ -9,23 +9,27 @@ import lombok.Data;
 public class BusinessZoneCriteria  extends BaseCriteria {
     /**
      * 片区名字匹配
-     * */
-    public String zoneNameMatch ;
+     */
+    public String zoneNameMatch;
 
     /**
      * 行政区名字匹配
-     * */
-    public String districtNameMatch ;
+     */
+    public String districtNameMatch;
 
     /**
      * 城市iD
-     * */
+     */
     public Integer cityId;
 
     /**
      * 行政区id
-     * */
-    public Integer districtID ;
+     */
+    public Integer businessDistrictID;
+    /**
+     * 行政区id
+     */
+    public String orderBySQL = orderBySQL();
 
     @Override
     public String orderBySQL() {

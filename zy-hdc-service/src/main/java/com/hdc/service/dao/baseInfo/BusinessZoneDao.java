@@ -1,9 +1,12 @@
 package com.hdc.service.dao.baseInfo;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.po.baseInfo.BusinessZonePo;
 import com.hdc.entity.po.criteria.BusinessZoneCriteria;
+import com.hdc.entity.po.operationLog.OperationLogPo;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.BusinessZoneMapper;
 import org.springframework.stereotype.Component;
@@ -62,11 +65,12 @@ public class BusinessZoneDao implements IBaseDao<BusinessZonePo, Integer> {
     /**
      * 搜索片区
      */
-    public List<BusinessZonePo> searchByCriteria(BusinessZoneCriteria search) {
+    public PageInfo<BusinessZonePo> searchByCriteria(BusinessZoneCriteria search) {
         search.setCityId(authUserUtils.getCurrentCityId());
+        PageHelper.startPage(search.getPageIndex(), search.getPageSize());
         List<BusinessZonePo> resultList = businessZoneMapper.searchByCriteria(search);
-
-        return resultList;
+        PageInfo<BusinessZonePo> pageResult = new PageInfo<BusinessZonePo>(resultList);
+        return pageResult;
     }
 
     /**

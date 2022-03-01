@@ -1,12 +1,13 @@
 package com.hdc.entity.dto.request.businessZone;
 
+import com.hdc.entity.dto.BaseSearch;
 import lombok.Data;
 
 /**
  * 搜索片区
  * */
 @Data
-public class SearchBusinessZoneRequest {
+public class SearchBusinessZoneRequest extends BaseSearch {
     /**
     *片区名字匹配
     **/

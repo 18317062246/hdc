@@ -25,6 +25,20 @@
       ,B.[CreateTime]
       ,B.[UpdateTime]
     </sql>
+    <sql id="searchByCriteriaWhere">
+        <![CDATA[
+      WHERE CityId = #{cityId} AND IsDelete = 0
+      ]]>
+        <if test="zoneNameMatch!=null and zoneNameMatch!=''">
+            AND (ZoneName LIKE '%' + #{zoneNameMatch} + '%' OR FullPY LIKE '%' + #{zoneNameMatch} + '%' OR FirstPY LIKE '%' + #{zoneNameMatch} + '%')
+        </if>
+        <if test="districtNameMatch!=null and districtNameMatch!=''">
+            DistrictName LIKE '%' + #{districtNameMatch} + '%'
+        </if>
+        <if test="businessDistrictID!=null and businessDistrictID>0">
+            BusinessDistrictID = #{businessDistrictID}
+        </if>
+    </sql>
     <sql id="selectFromBusinessZone">
         SELECT
         <include refid="businessZoneColumnB"></include>
@@ -39,6 +53,13 @@
         @UserNo = #{userNo},
         @UserName = #{userName}
     </delete>
+
+    <select id="searchByCriteria"  parameterType="com.hdc.entity.po.criteria.BusinessZoneCriteria"
+            resultType="com.hdc.entity.po.baseInfo.BusinessZonePo">
+        <include refid="selectFromBusinessZone"/>
+        <include refid="searchByCriteriaWhere"></include>
+        ORDER BY ${orderBySQL}
+    </select>
     <update id="updateById"  parameterType="com.hdc.entity.po.baseInfo.BusinessZonePo">
       DECLARE @IDs [dbo].[TYPE_TABLE_intID]
       INSERT INTO @IDs VALUES(#{zoneID})
