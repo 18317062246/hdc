@@ -65,7 +65,7 @@
         @ItemIDs = @IDs
     </delete>
 
-    <select id="batchGetByNameAndEnum"  parameterType="java.util.HashMap"  resultType="java.lang.String">
+    <select id="batchGetByNameAndEnum"  resultType="java.lang.String">
         SELECT ItemName FROM [dbo].[V_HDC_CFG_EnumItem] E WHERE E.IsDelete = 0 AND E.EnumID = #{enumId} AND E.ItemName IN
         <foreach collection="itemNames" item="item" index="index" open="(" close=")" separator=",">
             #{item}

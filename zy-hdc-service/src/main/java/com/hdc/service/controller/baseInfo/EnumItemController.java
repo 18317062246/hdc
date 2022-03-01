@@ -29,7 +29,7 @@ public class EnumItemController {
     @ApiOperation(value = "批量添加枚举项")
     @PostMapping("batchAddEnumItem")
     @ResponseBody
-    public DataResult<Integer> batchAddEnumItem(@RequestBody BatchAddEnumItemRequest request) {
+    public DataResult<Boolean> batchAddEnumItem(@RequestBody BatchAddEnumItemRequest request) {
         return DataResult.Success(enumItemService.batchAddEnumItem(request));
     }
 

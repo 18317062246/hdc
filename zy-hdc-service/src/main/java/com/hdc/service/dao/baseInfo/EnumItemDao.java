@@ -87,14 +87,17 @@ public class EnumItemDao implements IBaseDao<EnumItemPo, Integer> {
     /**
      * 批量插入
      */
-    public Integer batchInsert(List<EnumItemPo> enumItemList) {
+    public Boolean batchInsert(List<EnumItemPo> enumItemList) {
         if (CollectionUtils.isEmpty(enumItemList)) {
-            return 0;
+            return false;
         }
         for (EnumItemPo item : enumItemList) {
+            item.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
+            item.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+            item.setUpdateTime(new Date());
             enumItemMapper.insert(item);
         }
-        return 0;
+        return true;
     }
 
     /**
@@ -108,9 +111,9 @@ public class EnumItemDao implements IBaseDao<EnumItemPo, Integer> {
     /**
      * 批量更新和删除
      */
-    public Integer batchDeleteAndUpdate(List<EnumItemPo> updateEnumItemList, List<Integer> deleteIds) {
+    public Boolean batchDeleteAndUpdate(List<EnumItemPo> updateEnumItemList, List<Integer> deleteIds) {
         if (CollectionUtils.isEmpty(deleteIds) || CollectionUtils.isEmpty(updateEnumItemList)) {
-            return 0;
+            return false;
         }
         try {
             enumItemMapper.batchDelete(deleteIds);
@@ -124,6 +127,13 @@ public class EnumItemDao implements IBaseDao<EnumItemPo, Integer> {
             log.error("batchDeleteAndUpdate" + ex);
             throw new RuntimeException(ResultCode.BusinessZoneNotFound.getCode().toString());
         }
-        return 1;
+        return true;
+    }
+
+    /**
+     * 批量检查重复
+     */
+    public List<String> batchGetByNameAndEnum(Integer enumId, List<String> itemNameList){
+        return  enumItemMapper.batchGetByNameAndEnum(enumId,itemNameList);
     }
 }
