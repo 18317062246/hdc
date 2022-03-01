@@ -2,7 +2,7 @@
 $(function () {
     var userLogin = function () {
         $(".ErrorText").text("正在登录...").show();
-        var args={ staffNo: $(".UserName").val(), passWord: $(".PassWord").val() };
+        var args={ userNo: $(".UserName").val(), passWord: $(".PassWord").val() };
         $.ajax({
             type: "POST",
             url: "/User/Login",
