@@ -25,7 +25,7 @@ public class BusinessZoneDao implements IBaseDao<BusinessZonePo, Integer> {
     public BusinessZonePo insert(BusinessZonePo t) {
         t.setCityID(authUserUtils.getCurrentCityId());
         t.setCreateTime(new Date());
-        t.setUserName(authUserUtils.getCurrentUserInfo().getUserNo());
+        t.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
         t.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
         t.setUpdateTime(new Date());
         Integer id = businessZoneMapper.insert(t);

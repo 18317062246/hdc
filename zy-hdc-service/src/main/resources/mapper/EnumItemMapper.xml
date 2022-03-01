@@ -48,9 +48,9 @@
         @UserName = #{userName}
     </sql>
     <delete id="batchDelete" parameterType="java.util.List">
-      DECLARE @IDs [dbo].[TYPE_TABLE_IntegerID]
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
         <foreach collection="list" item="item" index="index" separator=";">
-            INSERT IntegerO @IDs VALUES(#{item})
+            INSERT INTO @IDs VALUES(#{item})
         </foreach>
       EXEC [dbo].[SP_HDC_EDIT_CFG_EnumItem]
 		      @OperationType = 'DELETE',
@@ -58,8 +58,8 @@
     </delete>
 
     <delete id="markForDelete"  parameterType="java.lang.Integer">
-        DECLARE @IDs [dbo].[TYPE_TABLE_IntegerID]
-        INSERT IntegerO @IDs VALUES(#{value})
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        INSERT INTO @IDs VALUES(#{value})
         EXEC [dbo].[SP_HDC_EDIT_CFG_EnumItem]
         @OperationType = 'DELETE',
         @ItemIDs = @IDs
@@ -105,8 +105,8 @@
         </if>
     </select>
     <update id="updateById"  parameterType="com.hdc.entity.po.enumItem.EnumItemPo">
-        DECLARE @IDs [dbo].[TYPE_TABLE_IntegerID]
-        INSERT IntegerO @IDs VALUES(#{itemID})
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        INSERT INTO @IDs VALUES(#{itemID})
         EXEC [dbo].[SP_HDC_EDIT_CFG_EnumItem]
         @OperationType = 'UPDATE',
         @ItemIDs = @IDs,
@@ -114,9 +114,9 @@
     </update>
 
     <update id="updateEnumItemRelationList">
-      DECLARE @IDs [dbo].[TYPE_TABLE_IntegerID]
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
         <foreach collection="reliationIdList" item="item" index="index" separator=";">
-            INSERT IntegerO @IDs VALUES(#{item})
+            INSERT INTO @IDs VALUES(#{item})
         </foreach>
         <![CDATA[
       EXEC [dbo].[SP_HDC_EDIT_CFG_EnumItemRelation]

@@ -17,10 +17,15 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public DataResult<Object> globalException(HttpServletResponse response, Exception ex) {
         if (ex instanceof RuntimeException) {
-            log.info("RuntimeException" + ex.getMessage());
-            log.info("错误代码：" + response.getStatus());
-            ResultCode resultCode = ResultCode.getMsgByCode(Integer.parseInt(ex.getMessage()));
-            return DataResult.Fail(resultCode,null);
+            if (ex.getCause() == null) {
+                log.info("RuntimeException" + ex.getMessage());
+                log.info("错误代码：" + response.getStatus());
+                ResultCode message = ResultCode.getMsgByCode(Integer.parseInt(ex.getMessage()));
+                return DataResult.Fail(message, null);
+            } else {
+                ResultCode message = ResultCode.getMsgByCode(Integer.parseInt(ex.getMessage()));
+                return DataResult.Fail(message.getCode(), ex.getCause().getMessage(), null);
+            }
         }
         log.info("GlobalExceptionHandler" + ex.getMessage());
         log.info("错误代码：" + response.getStatus());

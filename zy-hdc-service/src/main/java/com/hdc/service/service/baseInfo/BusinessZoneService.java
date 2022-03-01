@@ -37,9 +37,9 @@ public class BusinessZoneService {
         if (request.getModel() == null || !StringUtils.isNotEmpty(request.getModel().getZoneName())) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
-        Integer checkName = businessZoneDao.getByCityAndBusinessZone( request.getModel().getZoneID(), request.getModel().getZoneName());
+        Integer checkName = businessZoneDao.getByCityAndBusinessZone(request.getModel().getZoneID(), request.getModel().getZoneName());
         if (checkName > 0) {
-            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+            throw new RuntimeException(ResultCode.BusinessZoneExists.getCode().toString());
         }
 
         BusinessZonePo result = businessZoneDao.insert(request.getModel());
@@ -121,7 +121,8 @@ public class BusinessZoneService {
 
         if (checkDeleteList != null && checkDeleteList.size() > 0) {
             String msg = StringUtils.join(checkDeleteList, "、");
-            throw new RuntimeException(ResultCode.BusinessZoneNotDelete.getCode().toString());
+            Throwable throwable = new Throwable(msg);
+            throw new RuntimeException(ResultCode.BusinessZoneNotDelete.getCode().toString(),throwable);
         }
         Integer result = businessZoneDao.markForDelete(request.getZoneId());
         operationLogService.insert(FunctionModuleEnum.RecycleBin.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Delete, String.format("删除地理片区%s。", businessZone.getZoneName()));
