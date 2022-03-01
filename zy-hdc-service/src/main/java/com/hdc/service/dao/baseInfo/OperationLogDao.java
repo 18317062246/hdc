@@ -35,7 +35,7 @@ public class OperationLogDao implements IBaseDao<OperationLogPo, Integer> {
         for (String str : operationContentList) {
             OperationLogPo temp = new OperationLogPo();
             temp.setCreateTime(new Date());
-            temp.setCreateUser(authUserUtils.getCurrentUserInfo().getUserNo());
+            temp.setCreateUser(authUserUtils.getCurrentUserInfo().getUserName());
             temp.setOperationContent(str);
             temp.setOperationItem(operationItem);
             temp.setOperationType(operationType);
@@ -61,7 +61,7 @@ public class OperationLogDao implements IBaseDao<OperationLogPo, Integer> {
      */
     public OperationLogPo insert(OperationLogPo info) {
         info.setCreateTime(new Date());
-        info.setCreateUser(authUserUtils.getCurrentUserInfo().getUserNo());
+        info.setCreateUser(authUserUtils.getCurrentUserInfo().getUserName());
         Integer result = operationLogMapper.insert(info);
         return result > 0 ? info : null;
     }
