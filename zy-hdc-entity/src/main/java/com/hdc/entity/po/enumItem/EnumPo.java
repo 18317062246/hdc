@@ -1,4 +1,7 @@
 package com.hdc.entity.po.enumItem;
+
+import java.util.Date;
+
 /**
 *枚举实体 CFG_Enum
 **/
@@ -26,10 +29,10 @@ public class EnumPo {
     /**
     *创建时间（时间戳）
     **/
-    public Long CreateTime ;
+    public Date CreateTime ;
 
     /**
     *更新时间（时间戳）
     **/
-    public Long UpdateTime ;
+    public Date UpdateTime ;
 }

@@ -2,6 +2,7 @@ package com.hdc.service.controller.baseInfo;
 
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.enumItem.SearchEnumRequest;
+import com.hdc.entity.po.enumItem.EnumPo;
 import com.hdc.service.service.baseInfo.EnumService;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -30,7 +31,7 @@ public class EnumConntroller {
     @ApiOperation(value = "枚举搜索")
     @PostMapping("searchEnum")
     @ResponseBody
-    public DataResult<List<Enum>> searchEnum(@RequestBody SearchEnumRequest request) {
+    public DataResult<List<EnumPo>> searchEnum(@RequestBody SearchEnumRequest request) {
         return DataResult.Success(enumService.searchEnum(request));
     }
 }
