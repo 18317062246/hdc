@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hdc.service.mapper.LineMapper">
+    <sql id="lineColumnL">
+	    L.[LineID],
+        L.[CityID],
+        L.[LineName],
+	    L.[Sequence],
+	    L.[IsDelete],
+	    L.[CreateTime],
+	    L.[UpdateTime]
+	</sql>
+    <sql id="searchByLinePOWhere">
+        <where>
+            IsDelete = 0
+            <if test="lineID!=null and lineID>0 ">
+                AND  lineID = #{lineID}
+            </if>
+
+            <if test="lineName!=null and lineName!= '' ">
+                AND LineName = #{lineName}
+            </if>
+            <if test="Sequence!=null and Sequence != ''">
+                AND Sequence = #{sequence}
+            </if>
+        </where>
+    </sql>
+    <select id="getById" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.baseInfo.LinePo">
+        select
+        <include refid="lineColumnL" />
+        FROM [dbo].[TFC_Line] L
+        <include refid="searchByLinePOWhere"></include>
+    </select>
+
+</mapper>

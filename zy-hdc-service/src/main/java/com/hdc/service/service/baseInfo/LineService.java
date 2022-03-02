@@ -1,7 +1,10 @@
 package com.hdc.service.service.baseInfo;
 
+import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.po.baseInfo.LinePo;
+import com.hdc.service.dao.baseInfo.LineDao;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -13,11 +16,19 @@ import java.util.List;
 @Service
 public class LineService {
 
+    @Autowired
+    LineDao lineDao;
+
     /**
      * 根据地铁线ID查找地铁线
      **/
     public LinePo getLineById(GetLineByIdRequest request) {
-        return null;
+        if (request.getLineId() <= 0)
+        {
+            throw new RuntimeException(ResultCode.LineNotFound.getCode().toString());
+        }
+        LinePo line = lineDao.getById(request.getLineId());
+        return line;
     }
 
     /**
