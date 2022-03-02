@@ -143,12 +143,12 @@ public enum ResultCode {
     /**
      * 枚举项已过期
      **/
-    EnumItemOutofDate(0x00000503, "参数名称已过期"),
+    EnumItemOutofDate(0x00000503, "枚举项已过期"),
 
     /**
      * 枚举项列表为空
      **/
-    EnumItemIdListEmpty(0x00000504, "参数名称列表为空"),
+    EnumItemIdListEmpty(0x00000504, "枚举项名称列表为空"),
 
     /**
      * 地理片区未找到

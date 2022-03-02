@@ -33,10 +33,10 @@
             AND (ZoneName LIKE '%' + #{zoneNameMatch} + '%' OR FullPY LIKE '%' + #{zoneNameMatch} + '%' OR FirstPY LIKE '%' + #{zoneNameMatch} + '%')
         </if>
         <if test="districtNameMatch!=null and districtNameMatch!=''">
-            DistrictName LIKE '%' + #{districtNameMatch} + '%'
+            AND DistrictName LIKE '%' + #{districtNameMatch} + '%'
         </if>
         <if test="businessDistrictID!=null and businessDistrictID>0">
-            BusinessDistrictID = #{businessDistrictID}
+            AND BusinessDistrictID = #{businessDistrictID}
         </if>
     </sql>
     <sql id="selectFromBusinessZone">

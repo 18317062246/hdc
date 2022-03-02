@@ -74,11 +74,11 @@
 						VALUES
         <foreach collection="list" item="item" index="index" separator=",">
             (
-            #{moduleType},
-            #{operationItem},
-            #{operationType},
-            #{operationContent},
-            #{createUser},
+            #{item.moduleType},
+            #{item.operationItem},
+            #{item.operationType},
+            #{item.operationContent},
+            #{item.createUser},
             GETDATE()
             )
         </foreach>

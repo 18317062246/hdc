@@ -7,9 +7,12 @@ import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.constants.HDCEnumConstants;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.po.criteria.EnumItemCriteria;
+import com.hdc.entity.po.criteria.EnumItemRelationCriteria;
 import com.hdc.entity.po.enumItem.EnumItemPo;
+import com.hdc.entity.po.enumItem.EnumItemRelationPo;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.EnumItemMapper;
+import io.swagger.models.auth.In;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Component;
@@ -135,5 +138,28 @@ public class EnumItemDao implements IBaseDao<EnumItemPo, Integer> {
      */
     public List<String> batchGetByNameAndEnum(Integer enumId, List<String> itemNameList){
         return  enumItemMapper.batchGetByNameAndEnum(enumId,itemNameList);
+    }
+
+    /**
+     * 根据枚举id、枚举项名查找枚举项总数
+     */
+    public int getByEumItemAndEnum( int enumId, int enumItemId, String enumItemName)
+    {
+        return  enumItemMapper.getByEumItemAndEnum(enumId,enumItemId,enumItemName);
+    }
+    /**
+     * 枚举项关联关系
+     */
+    public List<EnumItemRelationPo> searchEnumItemRelationByCriteria(EnumItemRelationCriteria criteria)
+    {
+        return  enumItemMapper.searchEnumItemRelationByCriteria(criteria);
+    }
+
+    /**
+     * 枚举项关联关系修改
+     */
+    public int updateEnumItemRelationList(Integer id, List<Integer> relationIdList)
+    {
+        return enumItemMapper.updateEnumItemRelationList(id,relationIdList);
     }
 }
