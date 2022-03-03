@@ -12,11 +12,16 @@ public class CheckLineNameRequest {
     /**
      * 地铁线名
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "地铁线名", required = true)
     public String lineName;
 
     /**
      * 地铁线id
      **/
     public Integer lineId;
+
+    /**
+     * 城市ID
+     */
+    public Integer cityId;
 }

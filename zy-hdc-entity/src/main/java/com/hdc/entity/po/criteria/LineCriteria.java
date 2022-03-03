@@ -7,8 +7,18 @@ import lombok.Data;
 **/
 @Data
 public class LineCriteria extends BaseCriteria {
+
+    /**
+     * 城市id
+     **/
+    public Integer cityId;
+
+    /**
+     * 排序
+     **/
+    public String orderBySQL = orderBySQL();
     @Override
     public String orderBySQL() {
-        return null;
+        return " Sequence ASC ,UpdateTime DESC ";
     }
 }

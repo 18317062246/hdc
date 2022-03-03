@@ -2,13 +2,19 @@ package com.hdc.service.service.baseInfo;
 
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.line.*;
+import com.hdc.entity.enums.FunctionModuleEnum;
+import com.hdc.entity.enums.OperationItemEnum;
+import com.hdc.entity.enums.OpertionTypeEnum;
 import com.hdc.entity.po.baseInfo.LinePo;
+import com.hdc.entity.po.criteria.LineCriteria;
 import com.hdc.service.dao.baseInfo.LineDao;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
 *地铁线Service
@@ -18,7 +24,8 @@ public class LineService {
 
     @Autowired
     LineDao lineDao;
-
+    @Autowired
+    OperationLogService operationLogService;
     /**
      * 根据地铁线ID查找地铁线
      **/
@@ -35,28 +42,81 @@ public class LineService {
      * 添加地铁线
      **/
     public Integer addLine(AddLineRequest request) {
-        return 0;
+        if (request.getModel() == null || !StringUtils.isNotEmpty(request.getModel().getLineName())) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+
+        Integer checkName = lineDao.getByCityAndLine(request.getModel());
+        if (checkName > 0) {
+            throw new RuntimeException(ResultCode.LineExists.getCode().toString());
+        }
+
+        LinePo result = lineDao.insert(request.getModel());
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Add, String.format("添加地铁线%s。", result.getLineID()));
+        return result.getLineID();
     }
 
     /**
      * 根据ID更新地铁线信息
      **/
     public Integer updateLine(UpdateLineRequest request) {
-        return 0;
+        LinePo line = new LinePo();
+        BeanUtils.copyProperties(request.getModel(),line);
+        Integer count = lineDao.getByCityAndLine(line);
+        if (count > 0)
+        {
+            throw new RuntimeException(ResultCode.LineExists.getCode().toString());
+        }
+
+        LinePo lineInDb = lineDao.getById(line.getLineID());
+        if (lineInDb == null)
+        {
+            throw new RuntimeException(ResultCode.LineNotFound.getCode().toString());
+        }
+        if (lineInDb.getUpdateTime().getTime() > line.getUpdateTime().getTime())
+        {
+            throw new RuntimeException(ResultCode.LineOutofDate.getCode().toString());
+        }
+        Integer result = lineDao.updateById(line);
+        if (line.getLineName() != lineInDb.getLineName())
+        {
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Change, String.format("地铁路线名称由%s变更为%s。", lineInDb.getLineName(),line.getLineName()));
+        }
+        return result;
     }
 
     /**
      * 地铁线搜索
      **/
     public List<LinePo> searchLine(SearchLineRequest request) {
-        return new ArrayList<>();
+        LineCriteria lineCriteria = new LineCriteria();
+        BeanUtils.copyProperties(request.getModel(),lineCriteria);
+
+        return lineDao.SearchByCriteria(lineCriteria);
     }
 
     /**
      * 根据地铁线ID列表批量删除地铁线
      **/
     public Integer batchDeleteLine(BatchDeleteLineRequest request) {
-        return 0;
+        if (request.getLineIdList().size() == 0)
+        {
+            throw new RuntimeException(ResultCode.LineIdListEmpty.getCode().toString());
+        }
+        List<Integer> collect = request.getLineIdList().stream().distinct().collect(Collectors.toList());
+
+        //查询ids
+        List<Integer> ids = lineDao.filterIds(collect);
+        //删除检查
+        if(ids.size() == 0){
+            throw new RuntimeException(ResultCode.StationNotFound.getCode().toString());
+        }
+        List<String> checkDeleteList = lineDao.checkDelete(ids);
+        if (checkDeleteList!= null && checkDeleteList.size() > 0){
+            String msg = String.join(",",checkDeleteList);
+            throw new RuntimeException(ResultCode.LineNotDelete.getCode().toString().replace("{0}",msg));
+        }
+        return lineDao.batchDeleteLine(ids);
 
     }
 
@@ -64,6 +124,6 @@ public class LineService {
      * 检查地铁线名字是否存在
      **/
     public Boolean checkLineName(CheckLineNameRequest request) {
-        return false;
+        return lineDao.checkLineName(request);
     }
 }
