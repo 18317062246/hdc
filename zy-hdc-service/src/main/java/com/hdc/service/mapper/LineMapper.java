@@ -1,10 +1,9 @@
 package com.hdc.service.mapper;
 
-import com.hdc.entity.dto.request.line.BatchDeleteLineRequest;
+
 import com.hdc.entity.dto.request.line.CheckLineNameRequest;
-import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
+import com.hdc.entity.dto.request.line.SearchLineRequest;
 import com.hdc.entity.po.baseInfo.LinePo;
-import com.hdc.entity.po.criteria.LineCriteria;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
 
@@ -31,7 +30,7 @@ public interface LineMapper {
 
     List<Integer> filterIds(@Param("list")List<Integer> list);
 
-    List<LinePo> searchByCriteria(LineCriteria lineCriteria);
+    List<LinePo> searchByCriteria(SearchLineRequest request);
 
     List<String> checkDelete(@Param("list")List<Integer> list);
 }

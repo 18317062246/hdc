@@ -6,7 +6,6 @@ import com.hdc.entity.enums.FunctionModuleEnum;
 import com.hdc.entity.enums.OperationItemEnum;
 import com.hdc.entity.enums.OpertionTypeEnum;
 import com.hdc.entity.po.baseInfo.LinePo;
-import com.hdc.entity.po.criteria.LineCriteria;
 import com.hdc.service.dao.baseInfo.LineDao;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
@@ -89,10 +88,7 @@ public class LineService {
      * 地铁线搜索
      **/
     public List<LinePo> searchLine(SearchLineRequest request) {
-        LineCriteria lineCriteria = new LineCriteria();
-        BeanUtils.copyProperties(request.getModel(),lineCriteria);
-
-        return lineDao.SearchByCriteria(lineCriteria);
+        return lineDao.SearchByCriteria(request);
     }
 
     /**

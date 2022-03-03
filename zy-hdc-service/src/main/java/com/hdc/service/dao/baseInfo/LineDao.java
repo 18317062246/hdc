@@ -2,8 +2,8 @@ package com.hdc.service.dao.baseInfo;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.hdc.entity.dto.request.line.CheckLineNameRequest;
+import com.hdc.entity.dto.request.line.SearchLineRequest;
 import com.hdc.entity.po.baseInfo.LinePo;
-import com.hdc.entity.po.criteria.LineCriteria;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.LineMapper;
 import org.springframework.stereotype.Component;
@@ -69,7 +69,7 @@ public class LineDao implements IBaseDao<LinePo, Integer> {
         return  lineMapper.checkDelete(ids);
     }
 
-    public List<LinePo> SearchByCriteria(LineCriteria lineCriteria){
-        return  lineMapper.searchByCriteria(lineCriteria);
+    public List<LinePo> SearchByCriteria(SearchLineRequest request){
+        return  lineMapper.searchByCriteria(request);
     }
 }
