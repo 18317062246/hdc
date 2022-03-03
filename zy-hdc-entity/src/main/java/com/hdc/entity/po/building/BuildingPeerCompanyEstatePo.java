@@ -3,7 +3,7 @@ package com.hdc.entity.po.building;
 import lombok.Data;
 
 /**
- *栋座实体
+ *栋座端口映射
  **/
 @Data
 public class BuildingPeerCompanyEstatePo {
@@ -20,5 +20,5 @@ public class BuildingPeerCompanyEstatePo {
     /**
      * 端口值
      **/
-    public String eerEstate;
+    public String peerEstate;
 }

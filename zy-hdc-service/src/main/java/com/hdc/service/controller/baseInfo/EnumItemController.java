@@ -36,7 +36,7 @@ public class EnumItemController {
     @ApiOperation(value = "批量修改、删除枚举项")
     @PostMapping("batchDeleteAndUpdateEnumItem")
     @ResponseBody
-    public DataResult<Integer> batchDeleteAndUpdateEnumItem(@RequestBody BatchDeleteAndUpdateEnumItemRequest request) {
+    public DataResult<Boolean> batchDeleteAndUpdateEnumItem(@RequestBody BatchDeleteAndUpdateEnumItemRequest request) {
         return DataResult.Success(enumItemService.batchDeleteAndUpdateEnumItem(request));
     }
 
