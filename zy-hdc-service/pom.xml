@@ -6,7 +6,6 @@
 		<artifactId>zy-hdc-base</artifactId>
 		<groupId>com.hdc</groupId>
 		<version>0.0.1</version>
-		<relativePath></relativePath> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.hdc</groupId>
 	<artifactId>zy-hdc-service</artifactId>
