@@ -1,8 +1,12 @@
 package com.hdc.entity.po.building;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.math.BigDecimal;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -113,7 +117,9 @@ public class GenerateBuildingPo {
     /**
      * 竣工年代
      **/
-    public Long completeYear;
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date completeYear;
 
     /**
      * 房号规则

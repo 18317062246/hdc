@@ -119,7 +119,9 @@ public class BuildingPo {
     /**
      * 竣工年份
      **/
-    public Long completeYear;
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date completeYear;
 
     /**
      * 栋座拥有的户型

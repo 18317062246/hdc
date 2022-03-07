@@ -1,9 +1,33 @@
 package com.hdc.service.service.estate;
 
+import com.alibaba.druid.wall.violation.ErrorCode;
 import com.github.pagehelper.PageInfo;
+import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.building.*;
+import com.hdc.entity.enums.FunctionModuleEnum;
+import com.hdc.entity.enums.MarketLevelEnum;
+import com.hdc.entity.enums.OperationItemEnum;
+import com.hdc.entity.enums.OpertionTypeEnum;
+import com.hdc.entity.po.building.BatchLockBuildingPo;
 import com.hdc.entity.po.building.BuildingPo;
+import com.hdc.entity.po.building.IsInheritUpdateBuildingPo;
+import com.hdc.entity.po.criteria.BuildingByEstatePeerCompanyCriteria;
+import com.hdc.entity.po.criteria.BuildingCriteria;
+import com.hdc.entity.po.estate.EstatePo;
+import com.hdc.service.dao.estate.BuildingDao;
+import com.hdc.service.dao.estate.EstateDao;
+import com.hdc.service.dao.estate.HouseDao;
+import com.hdc.service.service.baseInfo.OperationLogService;
+import com.hdc.utils.DateFormatUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.checkerframework.checker.units.qual.A;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
+
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * 栋座服务
@@ -11,108 +35,439 @@ import org.springframework.stereotype.Service;
 @Service
 public class BuildingService {
 
+    @Autowired
+    private BuildingDao buildingDao;
+    @Autowired
+    private EstateDao estateDao;
+    @Autowired
+    private HouseDao houseDao;
+    @Autowired
+    private OperationLogService operationLogService;
+
     /**
      * 栋座列表分页查询
      */
     public PageInfo<BuildingPo> searchBuilding(SearchBuildingRequest request) {
-        return null;
+        BuildingCriteria criteria=new BuildingCriteria();
+        BeanUtils.copyProperties(request,criteria);
+        return  buildingDao.searchByCriteria(criteria);
     }
 
     /**
      * 添加栋座
      */
     public Long addBuilding(AddBuildingRequest request) {
-        return 0L;
+        if (request.getModel() == null || request.getModel().getBuildingName() == null || request.getModel().getEstateID() == null) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        BuildingPo building = request.getModel();
+        Integer i = buildingDao.existsBuilding(building.getEstateID(), building.getBuildingName());
+        if (i > 0) {
+            throw new RuntimeException(ResultCode.BuildingExists.getCode().toString());
+        }
+        EstatePo estatePo = estateDao.getById(building.getEstateID());
+        if (estatePo == null) {
+            throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
+        }
+        BuildingPo result = buildingDao.insert(building);
+        String logDetail = String.format("%s-%s新增%s。", estatePo.getEstateCode(), estatePo.getEstateName(), building.getBuildingName());
+        operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Add, logDetail);
+        return result.getBuildingID();
     }
-
     /**
      * 编辑栋座
      */
-    public Integer editBuilding(EditBuildingRequest request) {
-        return 0;
+    public Boolean editBuilding(EditBuildingRequest request) {
+        if (request.getModel() == null || request.getModel().getBuildingName() == null || request.getModel().getEstateID() == null) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        BuildingPo building = request.getModel();
+        BuildingPo oldBuilding = buildingDao.getById(building.getBuildingID());
+        if (oldBuilding == null) {
+            throw new RuntimeException(ResultCode.BuildingNotFound.getCode().toString());
+        }
+
+        EstatePo estate = estateDao.getById(oldBuilding.getEstateID());
+        if (estate.getMarketLevel() == Byte.parseByte(MarketLevelEnum.XinFang.getValue().toString())) {
+            List<Long> buildingIds = new ArrayList<>();
+            buildingIds.add(building.getBuildingID());
+            List<String> buildingCodes = houseDao.isContractProperty(null, buildingIds);
+            if (!CollectionUtils.isEmpty(buildingCodes)) {
+                String msg = String.format(ResultCode.BulingIsContractProperty.getMessage(), StringUtils.join(buildingCodes.toArray(), ","));
+                Throwable throwable = new Throwable(msg);
+                throw new RuntimeException(ResultCode.BulingIsContractProperty.getCode().toString(), throwable);
+            }
+        }
+        //栋座名称唯一性校验
+        //验证批量添加是否有重复栋座名称
+        BuildingCriteria criteria = new BuildingCriteria();
+        criteria.setEstateID(estate.getEstateID());
+        List<BuildingPo> buildings = buildingDao.searchBuildingByEstateId(criteria);
+        HashMap<Long, String> dicNames = new HashMap<>();
+        buildings.forEach((x) -> {
+            dicNames.put(x.getBuildingID(), x.getBuildingName());
+        });
+        for (Map.Entry<Long, String> entry : dicNames.entrySet()) {
+            if (!entry.getKey().equals(building.getBuildingID()) && entry.getValue().equals(building.getBuildingName())) {
+                throw new RuntimeException(ResultCode.BuildingExists.getCode().toString());
+            }
+        }
+        if (building.getDenyUpdate()) {
+            //锁定栋座下所有房间
+            houseDao.lockHouseByBuildingId(building.getBuildingID());
+        }
+        building.setEstateID(oldBuilding.getEstateID());
+        Integer result = buildingDao.updateById(building);
+        String logDetail = String.format("%s-%s栋座由%s变更为%s。", estate.getEstateCode(), estate.getEstateName(), oldBuilding.getBuildingName(), building.getBuildingName());
+        operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logDetail);
+        return result > -1;
     }
 
     /**
      * 根据栋座id 获取栋座信息
      */
     public BuildingPo getBuildingById(GetBuildingByIdRequest request) {
-        return null;
+        if (request.getBuildingId() == 0) {
+            throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
+        }
+        BuildingPo building = buildingDao.getById(request.getBuildingId());
+        if (building == null) {
+            throw new RuntimeException(ResultCode.BuildingNotFound.getCode().toString());
+        }
+
+        building.setBuildingPeerCompanyEstates(buildingDao.getPeerCompanyByBuildingId(request.getBuildingId()));
+        building.setBuildingSchools(buildingDao.getEstateSchoolByBuildingId(request.getBuildingId()));
+        return building;
     }
 
     /**
      * 获取栋座id
      */
-    public Long getBuildingByPrimaryId(GetBuildingByPrimaryIdRequest request) {
-        return 0L;
+    public Long getBuildingByIDType(GetBuildingByIDTypeRequest request) {
+        Long buildingId= buildingDao.getPrimaryId(request.getIdType());
+        if (buildingId > 0) {
+            return buildingId;
+        }
+        throw new RuntimeException(ResultCode.BuildingNotFound.getCode().toString());
     }
-
     /**
      * 批量添加栋座
      */
-    public boolean batchAddBuilding(BatchAddBuildingRequest request) {
-        return false;
+    public Boolean batchAddBuilding(BatchAddBuildingRequest request) {
+        if (request.getBuildings() == null || request.getBuildings().size() == 0) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        if (request.getBuildings().get(0).getEstateID() == null) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        Integer estateId = request.getBuildings().get(0).getEstateID();
+        EstatePo estate = estateDao.getById(request.getBuildings().get(0).getEstateID());
+        if (estate == null) {
+            throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
+        }
+        //验证批量添加是否有重复栋座名称
+        BuildingCriteria criteria = new BuildingCriteria();
+        criteria.setEstateID(estateId);
+        List<BuildingPo> buildings = buildingDao.searchBuildingByEstateId(criteria);
+
+        List<String> names = new ArrayList<>();
+        request.getBuildings().forEach((x) -> {
+            names.add(x.getBuildingName());
+            x.setPropertyUsage(estate.getPropertyUsage());
+        });
+        buildings.forEach((x) -> {
+            if (names.contains(x.getBuildingName())) {
+                throw new RuntimeException(ResultCode.BuildingExists.getCode().toString());
+            }
+        });
+        Boolean result = buildingDao.batchInsertBuilding(request.getBuildings());
+        if (result) {
+            // 【楼盘编号】楼盘名称新增栋座单元名称  例：BJ0101联合大厦新增01栋01单元。
+            List<String> logList = new ArrayList<>();
+            request.getBuildings().forEach((x) -> {
+                String logDetail = String.format("%s-%s新增%s。", estate.getEstateCode(), estate.getEstateName(), x.getBuildingName());
+                logList.add(logDetail);
+            });
+            operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Add, logList);
+            return true;
+        } else {
+            return false;
+        }
     }
 
     /**
      * 批量生成栋座
      */
-    public boolean batchGenerateBuilding(BatchGenerateBuildingRequest request) {
-        return false;
+    public Boolean batchGenerateBuilding(BatchGenerateBuildingRequest request) {
+        if (request.getModel() == null || request.getModel().getBuildingType() == 0) {
+            throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
+        }
+
+        Integer estateId = request.getModel().getEstateID();
+
+        EstatePo estate = estateDao.getById(estateId);
+        if (estate == null) {
+            throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
+        }
+        //验证批量添加是否有重复栋座名称
+        BuildingCriteria criteria = new BuildingCriteria();
+        List<BuildingPo> buildings = buildingDao.searchBuildingByEstateId(criteria);
+
+        List<String> names = new ArrayList<>();
+        ///检验栋座名称在所属楼盘范围内是否唯一
+        for (int i = request.getModel().getBuildingNoFrom(); i <= request.getModel().getBuildingNoTO(); i++) {
+            String prefix = StringUtils.isEmpty(request.getModel().getBuildingNamePrefix()) ? "" : request.getModel().getBuildingNamePrefix();
+            String suffix = StringUtils.isEmpty(request.getModel().getBuildingNamePostfix()) ? "" : request.getModel().getBuildingNamePostfix();
+            names.add(String.format("%s%s%s", prefix, i, suffix));
+        }
+        buildings.forEach((x) -> {
+            if (names.contains(x.getBuildingName())) {
+                throw new RuntimeException(ResultCode.BuildingExists.getCode().toString());
+            }
+        });
+        List<Long> result = buildingDao.batchGenerateBuilding(request.getModel());
+        if (result.size() > 0) {
+            List<String> logList = new ArrayList<>();
+            names.forEach((x) -> {
+                String logDetail = String.format("%s-%s新增%s。", estate.getEstateCode(), estate.getEstateName(), x);
+                logList.add(logDetail);
+            });
+            operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Add, logList);
+            return true;
+        } else {
+            return false;
+        }
     }
 
     /**
      * 删除栋座
      */
-    public boolean deleteBuilding(DeleteBuildingRequest request) {
-        return false;
+    public Boolean deleteBuilding(DeleteBuildingRequest request) {
+        if (CollectionUtils.isEmpty(request.getIds())) {
+            throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
+        }
+        BuildingCriteria search = new BuildingCriteria();
+        search.setIncludedBuildingId(request.getIds());
+        List<BuildingPo> buildings = buildingDao.searchBuildingByEstateId(search);
+        if (CollectionUtils.isEmpty(buildings)) {
+            throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
+        }
+        buildings.forEach((x) -> {
+            if ((x.getRoomNumber() != null && x.getRoomNumber() > 0)) {
+                throw new RuntimeException(ResultCode.BuildingHasHouse.getCode().toString());
+            }
+        });
+
+        EstatePo estate = estateDao.getById(buildings.get(0).getEstateID());
+        if (estate == null) {
+            throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
+        }
+
+        //写日志
+        List<String> logList = new ArrayList<>();
+        buildings.forEach((x) -> {
+            logList.add(String.format("删除%s-%s-%s。", estate.getEstateCode(), estate.getEstateName(), x.getBuildingName()));
+        });
+        int result = buildingDao.deleteBuilding(request.getIds());
+        operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Delete, logList);
+        return result > -1;
     }
 
     /**
      * 批量转移栋座
      */
-    public boolean batchTransferBuilding(BatchTransferBuildingRequest request) {
-        return false;
+    public Boolean batchTransferBuilding(BatchTransferBuildingRequest request) {
+        if (CollectionUtils.isEmpty(request.getBuildingIds()) || request.getTargetEstateId() == 0) {
+            throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
+        }
+        BuildingCriteria search = new BuildingCriteria();
+        search.setIncludedBuildingId(request.getBuildingIds());
+        List<BuildingPo> buildingTransfreItems = buildingDao.searchBuildingByEstateId(search);
+
+        if (CollectionUtils.isEmpty(buildingTransfreItems)) {
+            throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
+        }
+
+        int originEstateId = buildingTransfreItems.get(0).getEstateID();
+
+        //获取源楼盘对象
+        EstatePo originEstate = estateDao.getById(originEstateId);
+        if (originEstate == null) {
+            throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
+        }
+
+        //获取目标楼盘对象
+        EstatePo targetEstate = estateDao.getById(request.getTargetEstateId());
+        if (targetEstate == null) {
+            throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
+        }
+
+        //写日志
+        List<String> logList = new ArrayList<>();
+        buildingTransfreItems.forEach((x) -> {
+            logList.add(String.format("转移%s-%s-%s到%s-%s。", originEstate.getEstateCode(), originEstate.getEstateName(), x.getBuildingName(), targetEstate.getEstateCode(), targetEstate.getEstateName()));
+        });
+        Integer result = buildingDao.batchTransferBuilding(request.getBuildingIds(), originEstateId, request.getTargetEstateId());
+        operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Transfer, logList);
+        return result > -1;
     }
 
     /**
      * 批量合并楼盘
      */
-    public boolean batchMergeBuilding(BatchMergeBuildingRequest request) {
-        return false;
+    public Boolean batchMergeBuilding(BatchMergeBuildingRequest request) {
+        if (CollectionUtils.isEmpty(request.getOriginBuildingIds()) || request.getTargetEstateId() == 0 || CollectionUtils.isEmpty(request.getTargetBuildingIds()) || request.getOriginEstateId() == 0) {
+            throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
+        }
+
+        //获取源楼盘对象
+        EstatePo originEstate = estateDao.getById(request.getOriginEstateId());
+        if (originEstate == null) {
+            throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
+        }
+
+        //获取目标楼盘对象
+        EstatePo targetEstate = estateDao.getById(request.getTargetEstateId());
+        if (targetEstate == null) {
+            throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
+        }
+
+        //源栋座
+        BuildingCriteria search = new BuildingCriteria();
+        search.setIncludedBuildingId(request.getOriginBuildingIds());
+        List<BuildingPo> originBuildings = buildingDao.searchBuildingByEstateId(search);
+
+        if (CollectionUtils.isEmpty(originBuildings)) {
+            throw new RuntimeException(ResultCode.BuildingNotFound.getCode().toString());
+        }
+
+        //目标栋座
+        BuildingCriteria targetSearch = new BuildingCriteria();
+        search.setIncludedBuildingId(request.getTargetBuildingIds());
+        List<BuildingPo> targetBuildings = buildingDao.searchBuildingByEstateId(targetSearch);
+        if (CollectionUtils.isEmpty(targetBuildings)) {
+            throw new RuntimeException(ResultCode.BuildingNotFound.getCode().toString());
+        }
+
+        List<BuildingPo> orderedOriginBuildings = originBuildings.stream()
+                .filter(x -> request.getOriginBuildingIds().contains(x.getBuildingID()))
+                .collect(Collectors.toList());
+        List<BuildingPo> orderedTargetBuildings = targetBuildings.stream()
+                .filter(x -> request.getTargetBuildingIds().contains(x.getBuildingID()))
+                .collect(Collectors.toList());
+
+
+        List<String> logList = new ArrayList<>();
+        for (int i = 0; i < orderedOriginBuildings.size(); i++) {
+            BuildingPo oBuliding = orderedOriginBuildings.get(i);
+            BuildingPo tBuliding = orderedTargetBuildings.get(i);
+            if (oBuliding.getBuildingType() != tBuliding.getBuildingType()) {
+                throw new RuntimeException(ResultCode.BuildingMergeEqualType.getCode().toString());
+            }
+            String logDetail = String.format("合并%s-%s-%s到%s-%s-%s。",
+                    originEstate.getEstateCode(), originEstate.getEstateName(), oBuliding.getBuildingName(), targetEstate.getEstateCode(), targetEstate.getEstateName(), tBuliding.getBuildingName());
+            logList.add(logDetail);
+        }
+        Integer result = buildingDao.batchMergeBuilding(request.getOriginBuildingIds(), request.getTargetBuildingIds(), request.getOriginEstateId(), request.getTargetEstateId());
+        operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Merge, logList);
+        return result > -1;
     }
 
     /**
      * 批量锁定/解锁
      */
-    public boolean batchSetLockBuilding(BatchSetLockBuildingRequest request) {
-        return false;
+    public Boolean batchSetLockBuilding(BatchSetLockBuildingRequest request) {
+        if (CollectionUtils.isEmpty(request.getBuildingIds()) || (request.getDenyAdd() == null && request.getDenyDelete() == null)) {
+            throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
+        }
+        //栋座
+        BuildingCriteria search = new BuildingCriteria();
+        search.setIncludedBuildingId(request.getBuildingIds());
+        List<BuildingPo> buildings = buildingDao.searchBuildingByEstateId(search);
+        if (CollectionUtils.isEmpty(buildings)) {
+            throw new RuntimeException(ResultCode.BuildingNotFound.getCode().toString());
+        }
+        EstatePo estate = estateDao.getById(buildings.get(0).getEstateID());
+        if (estate == null) {
+            throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
+        }
+        Boolean isBan = false;
+        if (request.getDenyAdd() || request.getDenyDelete()) {
+            isBan = true;
+        }
+        List<String> logList = new ArrayList<>();
+        for (int i = 0; i < buildings.size(); i++) {
+            String logDetailPart = "";
+            logDetailPart += isBan ? "禁止" : "允许";
+            if (request.getDenyAdd()) {
+                logDetailPart += "新增";
+            } else if (request.getDenyDelete()) {
+                logDetailPart += "删除";
+            }
+            String logDetail = String.format("%s-%s-%s设置为%s。", estate.getEstateCode(), estate.getEstateName(), buildings.get(i).getBuildingName(), logDetailPart);
+            logList.add(logDetail);
+        }
+        BatchLockBuildingPo batchLockBuildingPo = new BatchLockBuildingPo();
+        batchLockBuildingPo.setBuildingIds(request.getBuildingIds());
+        batchLockBuildingPo.setDenyAdd(request.getDenyAdd());
+        batchLockBuildingPo.setDenyDelete(request.getDenyDelete());
+
+        Integer result = buildingDao.batchSetLockBuilding(batchLockBuildingPo);
+        if (isBan) {
+            operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Lock, logList);
+        } else {
+            operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Unlock, logList);
+        }
+        return result > -1;
     }
 
     /**
      * 设置栋座继承修改
      */
-    public boolean isInheritUpdateBuilding(IsInheritUpdateBuildingRequest request) {
-        return false;
+    public Boolean isInheritUpdateBuilding(IsInheritUpdateBuildingRequest request) {
+        if (request.getEstateID() == null || request.getEstateID() == 0) {
+            throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
+        }
+        IsInheritUpdateBuildingPo isInheritUpdateBuildingPo = new IsInheritUpdateBuildingPo();
+        isInheritUpdateBuildingPo.setEstateID(request.getEstateID());
+        isInheritUpdateBuildingPo.setElevatorNumber(request.getElevatorNumber());
+        isInheritUpdateBuildingPo.setElevatorRoomNumber(request.getElevatorRoomNumber());
+        isInheritUpdateBuildingPo.setStairType(request.getStairType());
+        isInheritUpdateBuildingPo.setStartFloor(request.getStartFloor());
+        isInheritUpdateBuildingPo.setTotalFloors(request.getTotalFloors());
+
+        Integer result = buildingDao.batchIsInheritUpdate(isInheritUpdateBuildingPo);
+        return result > -1;
     }
 
     /**
      * 获取和楼盘端口一致的栋座
      */
     public PageInfo<BuildingPo> searchBuildingByEstatePeerCompany(SearchBuildingByEstatePeerCompanyRequest request) {
-        return null;
+        BuildingByEstatePeerCompanyCriteria criteria = new BuildingByEstatePeerCompanyCriteria();
+        BeanUtils.copyProperties(request, criteria);
+        PageInfo<BuildingPo> pageInfo = buildingDao.searchBuildingByEstatePeerCompany(criteria);
+        return pageInfo;
     }
 
     /**
      * 修改栋座竣工年份
      */
-    public boolean updateBuildingCompleteYear(UpdateBuildingCompleteYearRequest request) {
-        return false;
+    public Boolean updateBuildingCompleteYear(UpdateBuildingCompleteYearRequest request) {
+        if (CollectionUtils.isEmpty(request.getBuildingIds())) {
+            throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
+        }
+        Integer result =buildingDao.updateCompleteYearByBuildingIds(request.getBuildingIds(), request.getCompleteYear());
+        return result > 0;
     }
 
     /**
      * 批量更新栋座学校
      */
-    public boolean batchUpdateBuildingSchool(BatchUpdateBuildingSchoolRequest request) {
-        return false;
+    public Boolean batchUpdateBuildingSchool(BatchUpdateBuildingSchoolRequest request) {
+        if (CollectionUtils.isEmpty(request.getBuildingIds())) {
+            throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
+        }
+        return buildingDao.batchUpdateBuildingSchool(request.getBuildingIds(), request.getSchoolIds());
     }
 }

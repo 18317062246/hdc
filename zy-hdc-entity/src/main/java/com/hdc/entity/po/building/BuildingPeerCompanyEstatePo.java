@@ -10,12 +10,12 @@ public class BuildingPeerCompanyEstatePo {
     /**
      * 栋座id
      **/
-    public long buildingID;
+    public Long buildingID;
 
     /**
      * 端口枚举项id
      **/
-    public int enumItemID;
+    public Integer enumItemID;
 
     /**
      * 端口值

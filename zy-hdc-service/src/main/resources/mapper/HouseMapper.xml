@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hdc.service.mapper.HouseMapper">
+  <select id="isContractProperty"  resultType="java.lang.String">
+      DECLARE @HouseIDs [dbo].[TYPE_TABLE_intID]
+      DECLARE @BuildingIDs [dbo].[TYPE_TABLE_intID]
+    <if test="houseIDs!=null and houseIDs.size() >0">
+      <foreach collection="houseIDs" item="item" index="index" open="" close="" separator="">
+        INSERT INTO @HouseIDs VALUES(#{item})
+      </foreach>
+    </if>
+    <if test="buildingIDs!=null and buildingIDs.size() >0">
+      <foreach collection="buildingIDs" item="item" index="index" open="" close="" separator="">
+        INSERT INTO @BuildingIDs VALUES(#{item})
+      </foreach>
+    </if>
+      EXEC [dbo].[SP_HDC_IsContractProperty]
+          @HouseIDs = @HouseIDs,
+		  @BuildingIDs = @BuildingIDs
+  </select>
+  <!--锁定栋座下所有房间-->
+  <update id="lockHouseByBuildingId"  parameterType="java.lang.Long">
+    UPDATE [EST_House] SET  UpdateTime= GETDATE(),[IsLock] = 1 WHERE [IsRecycleBin] = 0 AND [IsDelete] = 0 AND [IsLock] =0 AND [BuildingID] =#{value}
+  </update>
+</mapper>

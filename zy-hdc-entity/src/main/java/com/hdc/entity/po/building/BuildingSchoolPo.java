@@ -15,7 +15,7 @@ public class BuildingSchoolPo {
     /**
      * 学校id
      **/
-    public Long schoolID;
+    public Integer schoolID;
 
     /**
      * 学校名称

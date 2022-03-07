@@ -1,0 +1,133 @@
+package com.hdc.service.mapper;
+
+import com.hdc.entity.po.building.GenerateBuildingPo;
+import com.hdc.entity.po.building.*;
+import com.hdc.entity.po.criteria.BuildingByEstatePeerCompanyCriteria;
+import com.hdc.entity.po.criteria.BuildingCriteria;
+import org.apache.ibatis.annotations.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.Date;
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * 栋座
+ * */
+@Repository
+public interface BuildingMapper {
+
+    /**
+     * 栋座列表分页查询
+     */
+    List<BuildingPo> searchByCriteria(BuildingCriteria criteria);
+
+    /**
+     * 根据栋座名称和楼盘id查询栋座信息
+     */
+    List<BuildingPo> searchBuildingByEstateId(BuildingCriteria criteria);
+
+    /**
+     * 判断栋座是否存在
+     */
+    Integer existsBuilding(@Param("estateId") Integer estateId, @Param("buildingName") String buildingName);
+
+    /**
+     * 删除栋座
+     */
+    Integer deleteBuilding(@Param("buildingIds") List<Long> list, @Param("userName") String userName, @Param("userNo") String userNo);
+
+    /**
+     * Estate  House
+     */
+    Long getBuildingId(@Param("idType") String idType);
+
+    /**
+     * 批量添加栋座
+     */
+    Boolean batchInsertBuilding(@Param("list") List<BuildingPo> list);
+
+    /**
+     *
+     */
+    List<Long> batchGenerateBuilding(GenerateBuildingPo building);
+
+    /**
+     * 批量转移栋座
+     */
+    Integer batchTransferBuilding(@Param("buildingIds") List<Long> buildingIds, @Param("originEstateId") Integer originEstateId, @Param("targetEstateId") Integer targetEstateId);
+
+    /**
+     * 批量合并栋座
+     */
+    Integer batchMergeBuilding(MergeBuilding mergeBuilding);
+
+    /**
+     * 批量锁定/解锁
+     */
+    Integer batchSetLockBuilding(BatchLockBuildingPo batchLock);
+
+
+    /**
+     * 根据keyid获取buildingid
+     */
+    ORMBuildingID getOrmBuildingId(UUID keyid);
+
+    /**
+     * 批量刷新栋座继承
+     */
+    Integer batchIsInheritUpdate(IsInheritUpdateBuildingPo model);
+
+    /**
+     * 根据栋座id获取端口对应信息
+     */
+    List<BuildingPeerCompanyEstatePo> getPeerCompanyByBuildingId(Long buildingId);
+
+    /**
+     * 获取和楼盘端口一致的栋座
+     */
+    List<BuildingPo> searchBuildingByEstatePeerCompany(BuildingByEstatePeerCompanyCriteria criteria);
+
+    /**
+     * 修改栋座竣工年份
+     */
+    Integer updateCompleteYearByBuildingIds(@Param("ids") List<Long> ids, @Param("completeYear") Date completeYear);
+
+    /**
+     * 根据栋座id获取栋座对应学校信息
+     */
+    List<BuildingSchoolPo> getEstateSchoolByBuildingId(Long buildingId);
+
+    /**
+     * 根据estateid获取栋座对应学校信息
+     */
+    List<BuildingSchoolPo> getBuildingSchoolByEstateId(Long estateId);
+
+    /**
+     * 批量修改栋座学校关联
+     */
+    Boolean deleteBatchUpdateBuildingSchool(@Param("buildingIds") List<Long> buildingIds);
+
+    Boolean insertBatchUpdateBuildingSchool(@Param("schoolIds") List<BuildingSchoolPo> schoolIds);
+
+    /**
+     * 获取栋座信息
+     */
+    BuildingPo getById(Long buildingId);
+
+    /**
+     * 根据buildingid获取keyid
+     */
+    ORMBuildingID getORMBuildingIDById(Long buildingId);
+
+    /**
+     * 新增栋座
+     */
+    Long insert(BuildingPo building);
+
+    /**
+     * 修改栋座
+     */
+    Integer updateById(BuildingPo building);
+
+}

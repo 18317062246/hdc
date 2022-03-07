@@ -264,7 +264,7 @@ public class EstatePo {
     /**
      * 竣工年份
      **/
-    public Long completedYear;
+    public Date completedYear;
 
     /**
      * 经度
