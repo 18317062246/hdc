@@ -1,6 +1,9 @@
 package com.hdc.entity.po.estate;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -225,11 +228,15 @@ public class EstatePo {
     /**
      * 交楼日期
      **/
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date handoverDate;
 
     /**
      * 开盘日期
      **/
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date openingDate;
 
     /**
@@ -240,6 +247,8 @@ public class EstatePo {
     /**
      * 批地日期
      **/
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date landApproveDate;
 
     /**
@@ -391,11 +400,15 @@ public class EstatePo {
     /**
      * 创建日期(时间戳)
      **/
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date createTime;
 
     /**
      * 更新日期(时间戳)
      **/
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date updateTime;
 
     /**
@@ -529,12 +542,16 @@ public class EstatePo {
     /**
      * 代理开始时间
      **/
-    public Long proxyBegIntegerime;
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date proxyBegIntegerime;
 
     /**
      * 代理结束时间
      **/
-    public Long proxyEndTime;
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date proxyEndTime;
     /**
      * 楼盘业务类型1：住宅，2：写字楼，3：商铺
      **/

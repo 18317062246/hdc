@@ -1,5 +1,9 @@
 package com.hdc.entity.po.enumItem;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.JwtConstants;
+import org.springframework.format.annotation.DateTimeFormat;
+
 import java.util.Date;
 
 /**
@@ -29,10 +33,14 @@ public class EnumPo {
     /**
     *创建时间（时间戳）
     **/
-    public Date CreateTime ;
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date createTime ;
 
     /**
     *更新时间（时间戳）
     **/
-    public Date UpdateTime ;
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date updateTime ;
 }

@@ -1,6 +1,9 @@
 package com.hdc.entity.po.baseInfo;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 
@@ -62,6 +65,8 @@ public class BusinessZonePo {
     /**
      * 创建时间
      */
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date createTime;
 
     /**
@@ -75,5 +80,7 @@ public class BusinessZonePo {
     /**
      * 更新时间
      */
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date updateTime;
 }

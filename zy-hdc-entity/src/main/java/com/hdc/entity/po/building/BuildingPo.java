@@ -1,6 +1,9 @@
 package com.hdc.entity.po.building;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -247,6 +250,8 @@ public class BuildingPo {
     /**
      * 创建时间(时间戳)
      **/
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date createTime;
 
     /**
@@ -262,7 +267,9 @@ public class BuildingPo {
     /**
      * 更新时间(时间戳)
      **/
-    public Long updateTime;
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date updateTime;
     /**
      * 名称全拼音
      **/

@@ -393,7 +393,7 @@ public enum ResultCode {
 
     BulingNotLockUnLock(0x00003022, "楼盘锁定，栋座存在住宅类型，不能解锁锁定！"),
 
-    BulingIsContractProperty(0x00003023, "该栋座下房间CCES已为非不可售，不能编辑！栋座Code:{0}"),
+    BulingIsContractProperty(0x00003023, "该栋座下房间CCES已为非不可售，不能编辑！栋座Code:%s"),
 
     /**
      * 房间请求参数错误
