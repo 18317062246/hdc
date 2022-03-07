@@ -8,4 +8,13 @@ import lombok.Data;
 **/
 @Data
 public class SearchLineRequest    extends BaseSearch {
+    /**
+     * 城市id
+     **/
+    public Integer cityId;
+
+    /**
+     * 排序
+     **/
+    public String orderBySQL = " Sequence ASC ,UpdateTime DESC ";
 }
