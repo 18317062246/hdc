@@ -11,7 +11,6 @@ com\hdc\entity\po\enumItem\EnumItemPo.class
 com\hdc\entity\dto\request\building\BatchTransferBuildingRequest.class
 com\hdc\entity\dto\request\enumItem\BatchAddEnumItemRequest.class
 com\hdc\entity\po\enumItem\EnumItemRelationPo.class
-com\hdc\entity\po\estate\EstateImg.class
 com\hdc\entity\dto\request\house\GetUnitNamesByBuildingIdRequest.class
 com\hdc\entity\po\baseInfo\DistrictPo.class
 com\hdc\entity\dto\request\district\GetDistrictByIdRequest.class
@@ -102,6 +101,7 @@ com\hdc\entity\dto\request\building\SearchBuildingRequest.class
 com\hdc\entity\dto\request\station\BatchDeleteStationRequest.class
 com\hdc\entity\dto\request\house\BatchGenerateHouseRequest.class
 com\hdc\entity\dto\request\third\AddSimpleEstateRequest.class
+com\hdc\entity\po\estate\InsertHouseTypeImgPo.class
 com\hdc\entity\dto\request\estate\EstateLineRequest.class
 com\hdc\entity\dto\request\building\EditBuildingRequest.class
 com\hdc\entity\dto\request\clean\SearchCleanRequest.class
@@ -130,6 +130,7 @@ com\hdc\entity\dto\request\clean\GetCleanEstateByEstateIDRequest.class
 com\hdc\entity\dto\BaseSearch.class
 com\hdc\entity\dto\request\station\UpdateStationRequest.class
 com\hdc\entity\dto\request\building\BatchMergeBuildingRequest.class
+com\hdc\entity\dto\PagingResult.class
 com\hdc\entity\dto\request\house\SearchHouseListRequest.class
 com\hdc\entity\dto\response\clean\ImportEstateResult.class
 com\hdc\entity\dto\request\building\UpdateBuildingCompleteYearRequest.class
@@ -146,6 +147,7 @@ com\hdc\entity\po\baseInfo\AuthorizedUserPo.class
 com\hdc\entity\dto\request\file\ImgRequest.class
 com\hdc\entity\dto\request\house\CancelHouseTypeImgLinkRequest.class
 com\hdc\entity\po\estate\EstatePo.class
+com\hdc\entity\po\estate\EstateImgPo.class
 com\hdc\entity\dto\request\line\BatchDeleteLineRequest.class
 com\hdc\entity\dto\request\gscope\GetGscopeByIdRequest.class
 com\hdc\entity\dto\request\estate\SetMarketLevelToThreeByEstateIdRequest.class
@@ -160,6 +162,7 @@ com\hdc\entity\dto\request\enumItem\SearchEnumItemRelationByCriteriaRequest.clas
 com\hdc\entity\dto\request\house\BatchUpdateHouseRequest.class
 com\hdc\entity\dto\request\buildingStreet\AddOrUpdateBuildingStreetRequest.class
 com\hdc\entity\po\criteria\GscopeCriteria.class
+com\hdc\entity\po\estate\InsertEstateImgPo.class
 com\hdc\entity\dto\request\estate\SetEstatePublicStateRequest.class
 com\hdc\entity\po\baseInfo\GscopePo.class
 com\hdc\entity\dto\request\authorizedUser\AuthorizeUserLoginRequest.class
@@ -203,6 +206,7 @@ com\hdc\entity\dto\request\estate\AddEstateRequest.class
 com\hdc\entity\po\building\BuildingUplinkInfoPo.class
 com\hdc\entity\dto\request\house\GetHouseTypeImgByIdRequest.class
 com\hdc\entity\dto\request\third\A_HouseTypeImgReguest.class
+com\hdc\entity\vo\DistrictViewModel.class
 com\hdc\entity\po\school\SchoolPo.class
 com\hdc\entity\dto\request\estate\CheckImportEstateReguest.class
 com\hdc\entity\po\criteria\SchoolCriteria.class
@@ -235,4 +239,5 @@ com\hdc\entity\po\estate\EstateFloorPo.class
 com\hdc\entity\dto\request\estate\GetEstateByIdRequest.class
 com\hdc\entity\enums\OperationItemEnum.class
 com\hdc\entity\po\third\HouseByThirdPo.class
+com\hdc\entity\po\building\BatchBuildingFloorPo.class
 com\hdc\entity\dto\request\store\SearchStoreRequest.class

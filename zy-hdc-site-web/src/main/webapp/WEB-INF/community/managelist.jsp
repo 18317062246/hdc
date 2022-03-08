@@ -106,25 +106,29 @@
         <div class="main-top">
             <div class="layui-inline" >
             <select class="selects-three" name="city" lay-verify="" lay-filter="selectCity">
-                <c:forEach items="${cities}" var="city">
-                    <option value="${city.code}">${city.name}</option>
-                </c:forEach>
+                <option value="城市">城市</option>
             </select>
             </div>
             <div class="layui-inline" >
-            <select class="selects" name="district" lay-verify="">
+            <select class="selects" name="district" lay-verify="" lay-filter="selectDistrict">
                 <c:forEach items="${districts}" var="district">
-                    <option value="${district.code}">${district.name}</option>
+                    <option value="${district.DistrictID}">${district.DistrictName}</option>
                 </c:forEach>
             </select>
             </div>
             <div class="layui-inline" >
-            <select class="selects" name="businessZone" lay-verify="">
-                <c:forEach items="${businessZones}" var="businessZone">
-                    <option value="${businessZone.code}">${businessZone.name}</option>
+                <select class="selects" name="regionSectionChange" lay-verify="" lay-filter="selectRegionSectionChange">
+                    <option value="region">地理片区</option>
+                    <option value="section">板块</option>
+                </select>
+            </div>
+<%--            <div class="layui-inline" >
+            <select class="selects" name="regionSection" lay-verify="" lay-filter="selectRegionSection">
+                <c:forEach items="${regionSections}" var="regionSection">
+                    <option value="${regionSection.code}">${regionSection.name}</option>
                 </c:forEach>
             </select>
-            </div>
+            </div>--%>
             <div class="layui-inline" >
             <select class="selects" name="businessZone" lay-verify="">
                 <option value="communityName">大盘名</option>
