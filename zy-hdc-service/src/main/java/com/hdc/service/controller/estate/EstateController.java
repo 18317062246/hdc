@@ -6,7 +6,7 @@ import com.hdc.entity.dto.request.estate.*;
 import com.hdc.entity.dto.request.file.ImportEstateReguest;
 import com.hdc.entity.dto.response.clean.ImportEstateResult;
 import com.hdc.entity.po.estate.EstatePo;
-import com.hdc.entity.po.estate.EstateImg;
+import com.hdc.entity.po.estate.EstateImgPo;
 import com.hdc.entity.po.estate.EstateTypeImgPo;
 import com.hdc.entity.po.estate.EstateMappingPlusIDPo;
 import com.hdc.entity.po.estate.EstateSchoolPo;
@@ -150,7 +150,7 @@ public class EstateController {
     @ApiOperation(value = "根据楼盘id获取小区图 栋座图")
     @PostMapping("getEstateImg")
     @ResponseBody
-    public DataResult<List<EstateImg>> getEstateImg(@RequestBody GetEstateImgReguest request) {
+    public DataResult<List<EstateImgPo>> getEstateImg(@RequestBody GetEstateImgReguest request) {
         return DataResult.Success(estateService.getEstateImg(request));
     }
 

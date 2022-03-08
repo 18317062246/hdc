@@ -5,7 +5,7 @@ import com.hdc.entity.dto.request.estate.*;
 import com.hdc.entity.dto.request.file.ImportEstateReguest;
 import com.hdc.entity.dto.response.clean.ImportEstateResult;
 import com.hdc.entity.po.estate.EstatePo;
-import com.hdc.entity.po.estate.EstateImg;
+import com.hdc.entity.po.estate.EstateImgPo;
 import com.hdc.entity.po.estate.EstateTypeImgPo;
 import com.hdc.entity.po.estate.EstateMappingPlusIDPo;
 import com.hdc.entity.po.estate.EstateSchoolPo;
@@ -100,7 +100,7 @@ public class EstateService {
     /**
      * 根据楼盘id获取小区图 栋座图
      */
-    public List<EstateImg> getEstateImg(GetEstateImgReguest request) {
+    public List<EstateImgPo> getEstateImg(GetEstateImgReguest request) {
         return null;
     }
 
