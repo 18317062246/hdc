@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hdc.service.mapper.StationMapper">
+    <sql id="stationColumnS">
+       S.[StationID]
+       ,S.[LineID]
+       ,S.[LineName]
+       ,S.[StationName]
+       ,S.[DistrictID]
+       ,S.[DistrictName]
+       ,S.[GscopeID]
+       ,S.[GscopeName]
+       ,S.[Sequence]
+       ,S.[Longitudes]
+       ,S.[Latitudes]
+       ,S.[CreateTime]
+       ,S.[UpdateTime]
+	</sql>
+    <sql id="spParams">
+        <set>
+            <if test="lineID != null and lineID > 0">
+                LineID = #{lineID},
+            </if>
+            <if test="stationName != null and stationName != ''">
+                StationName = #{stationName},
+            </if>
+            <if test="districtID != null and districtID > 0">
+                DistrictID = #{districtID},
+            </if>
+            <if test="gscopeID != null and gscopeID > 0">
+                GscopeID = #{gscopeID},
+            </if>
+            <if test="longitudes != null and longitudes > 0">
+                Longitudes = #{longitudes},
+            </if>
+            <if test="latitudes != null and latitudes > 0">
+                Latitudes = #{latitudes},
+            </if>
+            <if test="sequence != null and sequence > 0">
+                Sequence = #{sequence},
+            </if>
+            UpdateTime = GETDATE()
+        </set>
+    </sql>
+    <sql id="searchByStationWhere">
+        <if test="lineId!=null and lineId>0 ">
+            AND  B.LineId = #{lineId}
+        </if>
+    </sql>
+    <sql id="selectFromStation">
+      SELECT
+        <include refid="stationColumnS"></include>
+      FROM [dbo].[V_HDC_TFC_Station] S
+
+    </sql>
+
+    <insert id="insert" parameterType="com.hdc.entity.po.baseInfo.StationPo" useGeneratedKeys="true" keyProperty="stationID" keyColumn="StationID">
+        INSERT INTO [dbo].[TFC_Station]  (
+                            LineID,
+                            StationName,
+                            DistrictID,
+                            GscopeID,
+                            Sequence,
+                            Longitudes,
+                            Latitudes,
+                            IsDelete,
+                            CreateTime,
+                            UpdateTime
+
+                        )
+                VALUES  (
+                            #{lineID},
+                            #{stationName},
+                            #{districtID},
+                            #{gscopeID},
+                            #{sequence},
+                            #{longitudes},
+                            #{latitudes},
+                            0,
+                            GETDATE(),
+                            GETDATE()
+                        )
+    </insert>
+
+    <update id="updateById" parameterType="com.hdc.entity.po.baseInfo.LinePo">
+        update [dbo].[TFC_Station]
+        <include refid="spParams"/>
+        <where>
+            IsDelete = 0
+            and StationID = #{stationID}
+        </where>
+    </update>
+    <select id="CheckStationNameRequest" parameterType="com.hdc.entity.dto.request.station.CheckStationNameRequest" resultType="java.lang.Integer">
+        SELECT COUNT(1) FROM [dbo].[V_HDC_TFC_Station] S WHERE S.StationName = #{stationName} AND S.IsDelete = 0 AND S.LineId = #{lineId}
+            <if test="stationId != null and stationId > 0">
+                and S.StationId != #{stationId}
+            </if>
+    </select>
+    <select id="getById" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.baseInfo.StationPo">
+        <include refid="selectFromStation"/>
+      WHERE S.StationID = #{id} AND S.IsDelete = 0
+    </select>
+    <select id="searchStation" parameterType="com.hdc.entity.po.criteria.StationCriteria" resultType="com.hdc.entity.po.baseInfo.StationPo">
+
+
+
+        WITH RN AS (
+        SELECT row_number() OVER (ORDER BY ${orderBySQL}) RowNumber, StationID
+        FROM [dbo].[V_HDC_TFC_Station] S
+        INNER JOIN (
+        SELECT LineId  FROM [dbo].[V_HDC_TFC_Line] WHERE CityID = #{cityId} AND IsDelete = 0
+        ) AS B
+        ON B.LineId = S.LineId
+        <include refid="searchByStationWhere" />
+        )
+        SELECT TotalCount,
+
+        <include refid="stationColumnS" />
+        FROM [dbo].[V_HDC_TFC_Station] S
+        INNER JOIN (
+           SELECT (SELECT COUNT(1) FROM RN) AS TotalCount, RowNumber, StationID FROM RN
+        ) AS B
+        ON S.StationID = B.StationID
+        ORDER BY ${orderBySQL}
+    </select>
+
+
+    <delete id="batchDeleteStation" parameterType="com.hdc.entity.dto.request.station.BatchDeleteStationRequest">
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        <foreach collection="stationIdList" item="Ids" index="index">
+            INSERT INTO @IDs VALUES(${Ids})
+        </foreach>
+      EXEC [dbo].[SP_HDC_EDIT_TFC_Station]
+		      @OperationType = 'DELETE',
+          @StationIDs = @IDs
+    </delete>
+</mapper>
