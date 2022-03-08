@@ -1,17 +1,20 @@
 package com.hdc.service.service.baseInfo;
 
+import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.enums.FunctionModuleEnum;
 import com.hdc.entity.enums.OperationItemEnum;
 import com.hdc.entity.enums.OpertionTypeEnum;
 import com.hdc.entity.po.baseInfo.LinePo;
+import com.hdc.entity.po.criteria.LineCriteria;
 import com.hdc.service.dao.baseInfo.LineDao;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import javax.annotation.Resource;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -25,6 +28,8 @@ public class LineService {
     LineDao lineDao;
     @Autowired
     OperationLogService operationLogService;
+    @Resource
+    private AuthUserUtils authUserUtils;
     /**
      * 根据地铁线ID查找地铁线
      **/
@@ -44,7 +49,7 @@ public class LineService {
         if (request.getModel() == null || !StringUtils.isNotEmpty(request.getModel().getLineName())) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
-
+        request.getModel().setCityID(authUserUtils.getCurrentCityId());
         Integer checkName = lineDao.getByCityAndLine(request.getModel());
         if (checkName > 0) {
             throw new RuntimeException(ResultCode.LineExists.getCode().toString());
@@ -61,6 +66,7 @@ public class LineService {
     public Integer updateLine(UpdateLineRequest request) {
         LinePo line = new LinePo();
         BeanUtils.copyProperties(request.getModel(),line);
+        line.setCityID(authUserUtils.getCurrentCityId());
         Integer count = lineDao.getByCityAndLine(line);
         if (count > 0)
         {
@@ -88,7 +94,9 @@ public class LineService {
      * 地铁线搜索
      **/
     public List<LinePo> searchLine(SearchLineRequest request) {
-        return lineDao.SearchByCriteria(request);
+        LineCriteria lineCriteria = new LineCriteria();
+        BeanUtils.copyProperties(request,lineCriteria);
+        return lineDao.SearchByCriteria(lineCriteria);
     }
 
     /**

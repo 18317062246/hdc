@@ -190,6 +190,7 @@ com\hdc\entity\dto\request\school\GetSchoolByIdRequest.class
 com\hdc\entity\dto\request\building\BatchUpdateBuildingSchoolRequest.class
 com\hdc\entity\dto\request\gscope\SearchGscopeRequest.class
 com\hdc\entity\po\baseInfo\BuildingStreetPo.class
+com\hdc\entity\po\criteria\StationCriteria.class
 com\hdc\entity\dto\request\file\ImportEstateReguest.class
 com\hdc\entity\dto\request\authorizedUser\AuthorizeUserLogoutRequest.class
 com\hdc\entity\dto\request\third\A_UpdateHouseRequest.class

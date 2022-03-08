@@ -15,7 +15,7 @@ public class StationPo {
     /**
      * 地铁站ID
      **/
-    public Integer sationID;
+    public Integer stationID;
 
     /**
      * 地铁线ID
