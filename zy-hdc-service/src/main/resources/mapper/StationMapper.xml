@@ -74,7 +74,7 @@
 
     <delete id="batchDeleteStation" parameterType="List">
       DECLARE @IDs [dbo].[TYPE_TABLE_intID]
-        <foreach collection="stationIdList" item="Ids" index="index">
+        <foreach collection="list" item="Ids" index="index">
             INSERT INTO @IDs VALUES(${Ids})
         </foreach>
       EXEC [dbo].[SP_HDC_EDIT_TFC_Station]
