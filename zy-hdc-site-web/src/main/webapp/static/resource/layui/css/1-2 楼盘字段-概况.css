@@ -1,0 +1,964 @@
+@font-face {
+	font-family: 'iconfont';
+	/* project id 260711 */
+	src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot');
+	src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot?#iefix') format('embedded-opentype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.woff') format('woff'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.ttf') format('truetype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.svg#iconfont') format('svg');
+}
+/* body {
+    height: 500px;
+} */
+.iconfont {
+	font-family: "iconfont" !important;
+	font-size: 30px;
+	font-style: normal;
+	-webkit-font-smoothing: antialiased;
+	-webkit-text-stroke-width: 0.2px;
+	-moz-osx-font-smoothing: grayscale;
+	margin-right: 10px;
+	position: relative;
+}
+body {
+    background-color: #ECEFF2;
+}
+.header {
+    display: flex;
+    flex-direction: row;
+    /* width: 1500px;
+    /* height: 40px; */ 
+    width: calc(110% - 89px);
+    background-color: #fff;
+ 
+}
+.maxPic {
+    margin-left: 20px;
+}
+.maxPic img {
+    width: 70px;
+    height: 24px;
+    margin-top: 4px;
+}
+.messagePic {
+    position: relative;
+}
+.messagePic img{
+    width: 26px;
+    height: 26px;
+    margin-left: 1050px;
+    margin-top: 4px;
+    
+}
+.bubble {
+    width: 32px;
+    height: 18px;
+    background-color: #FFB158;
+    border-radius: 8px;
+    margin-left: 940px;
+    position: absolute;
+    top: -1%;
+    left: 11%;
+    color: #fff;
+    font-size: 12px;
+    text-align: center;
+    font-weight: bold;
+}
+.toolPic img{
+    width: 26px;
+    height: 26px;
+    margin-left: 30px;
+    margin-top: 4px;
+}
+.pic {
+    width: 26px;
+    height: 26px;
+    background-color: #999;
+    border-radius: 30px;
+    margin-left: 40px;
+    margin-top: 4px;
+}
+.CentaFont {
+    margin-left: 10px;
+    font-weight: bold;
+    margin-left: 10px;
+    margin-top: 8px;
+}
+.shu {
+    margin-left: 10px;
+    margin-top: 8px;
+}
+.quitBtn {
+    margin-left: 10px;
+    margin-top: 8px;
+    border: none;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+/* left side */
+.layui-nav{
+   display: inline-block;
+   width: 30px;
+   height: 100%;
+   background-color: #fff !important;
+   color: #000;
+   overflow: hidden;
+}
+.layui-nav  {
+    height: 1500 !important;
+}
+.c-left ul{
+    width: 81px !important;
+    height: 855px ;
+}
+.c-left .layui-nav li{
+   display: flex;
+   flex-direction: column;
+   margin-bottom: -30px;
+}
+.c-left .layui-nav li a {
+    font-size: 13px;
+}
+.c-left .layui-nav li img{
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    text-align: center;
+    margin-bottom: -30px;
+ }
+.layui-nav li{
+    margin-top: 10px;
+    margin-left: 20px;
+}
+.layui-nav-item a {
+    color: #000 !important;
+}
+.c-center {
+    /* float: left; */
+    display: flex;
+}
+.main {
+    float: right;
+    width: calc(100% - 81px);
+    height: 900px;
+    /* overflow: hidden; */
+}
+/* .font-one {
+    color: #EE6B6B;
+    font-size: 16px;
+    font-weight: bold;巍峨
+    margin-left: 10px;
+    margin-top: 10px;
+} */
+.main-top {
+    /* width: 1410px; */
+    height: 93px;
+    background-color: #fff;
+    border-radius: 6px;
+    margin-left: 10px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+}
+.main-title {
+    display: flex;
+    flex-direction: row;
+    width: 1500px;
+}
+.layui-tab {
+    /* width: 1420px; */
+    background-color: #fff;
+}
+.layui-tab .layui-tab-title{
+    display: inline-block;
+    overflow: hidden;
+
+}
+.layui-tab .layui-tab-title li {
+    width: 64px;
+    height: 30px;
+    line-height: 32px;
+    margin-left: 3px;
+    margin-top: 6px;
+    border-radius: 10px;
+    font-size: 12px;
+    background-color: #fff;
+    color: #999999;
+}
+
+.font-one {
+    margin-top: 15px;
+    margin-left: 15px;
+    font-size: 16px;
+    font-weight: bold;
+}
+.font-two {
+    margin-top: 18px;
+    margin-left: 13px;
+    font-size: 12px;
+    font-weight: bold;
+}
+.lockBox {
+    width: 22px;
+    height: 22px;
+    background-color: #FCBA70;
+    border-radius: 3px;
+    margin-left: 10px;
+    margin-top: 16px;
+    overflow: hidden;
+}
+.lock img{
+    width: 14px;
+    height: 14px;
+    display: block;
+    margin-left: 3px;
+    margin-top: 3px;
+}
+.YouXuan {
+    width: 44px;
+    height: 22px;
+    background-color: #FCBA70;
+    margin-top: 16px;
+    margin-left: 13px;
+    border-radius: 5px;
+    font-size: 12px;
+    color: #fff;
+    text-align: center;
+    line-height: 22px;
+}
+.title {
+    margin-left: 16px;
+    margin-top: 10px;
+}
+.loupanNo {
+    margin-left: 29px;
+}
+.one-font {
+    font-size: 12px;
+    color: #999999;
+    margin-top: 13px;
+}
+
+/* 内容框卡片部分 */
+.main-middle {
+    /* width: 1410px; */
+    height: 278px;
+    background-color: #fff;
+    border-radius: 6px;
+    margin-left: 10px;
+    margin-top: 10px;
+}
+/* 内容tabs栏部分 */
+.main-bottom {
+    /* width: auto; */
+    height: 400px;
+    background-color: #fff;
+    border-radius: 6px;
+    margin-left: 10px;
+    margin-top: 10px;
+ 
+    
+}
+.sampleImg img {
+    width: 320px;
+    height: 240px;
+    float: left;
+    margin-top: 16px;
+    margin-left: 16px;
+    border-radius: 6px;
+}
+.middle-font {
+    display: flex;
+    flex-direction: row;
+}
+.middle-one {
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 16px;
+    margin-left: 16px;
+}
+.middle-one div {
+    padding-top: 8px;
+}
+.middle-two {
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 16px;
+    margin-left: 16px;
+}
+.middle-two div {
+    padding-top: 8px;
+    padding-left: 90px;
+}
+.middle-three {
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 16px;
+    margin-left: 16px;
+}
+.middle-three div {
+    padding-top: 8px;
+    padding-left: 90px;
+}
+.line {
+    border-bottom: 1px solid #E0E0E0;
+    margin-top: 20px;
+    padding-left: 20px;
+}
+.title-one {
+    display: inline-block;
+    margin-top: 9px;
+    padding-left: 16px;
+    font-size: 12px;
+    font-weight: bold;
+}
+.title-two {
+    display: flex;
+    flex-direction: row;
+    margin-top: 10px;
+    padding-left: 16px;
+    font-size: 12px;
+}
+.title-two div {
+    padding-left: 215px;
+}
+.btns button {
+    width: 68px;
+    height: 22px;
+    color: #333;
+    font-size: 11px;
+    margin-top: 20px;
+    margin-left: 13px;
+    border:none;
+    border-color: #999;
+    background-color: #FCBA70;
+    color: #fff;
+}
+.fonts {
+    display: flex;
+    flex-direction: row;
+    margin-left: 16px;
+}
+.fonts-one div {
+    padding-top: 10px;
+    line-height: 20px;
+    color: #333;
+    font-size: 12px;
+}
+.fonts-two div {
+    padding-top: 10px;
+    line-height: 20px;
+    color: #333;
+    font-size: 12px;
+}
+.fonts-two {
+    margin-left: 60px;
+}
+.fonts-three div {
+    padding-top: 10px;
+    line-height: 20px;
+    color: #333;
+    font-size: 12px;
+}
+.fonts-three {
+    margin-left: 60px;
+}
+.fonts-four div {
+    padding-top: 10px;
+    line-height: 20px;
+    color: #333;
+    font-size: 12px;
+}
+.fonts-four {
+    margin-left: 60px;
+}
+.editButton {
+    width: 56px;
+    height: 26px;
+    background: #EE6B6B;
+    color: #fff;
+    font-size: 11px;
+    border-radius: 3px;
+    text-align: center;
+    line-height: 26px;
+    margin-left: 90px;
+}
+.editButton a {
+    color: #fff;
+}
+#EditButton {
+    width: 56px;
+    height: 26px;
+    background: #EE6B6B;
+    color: #fff;
+    font-size: 11px;
+    border-radius: 3px;
+    text-align: center;
+    line-height: 26px;
+    margin-left: 90px;
+}
+#EditButton a {
+    color: #fff;
+}
+#saveContent {
+    width: 56px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    line-height: 26px;
+    text-align: center;
+    color: #333;
+    margin-top: -10px;
+    margin-left: 100px;
+    cursor: pointer;
+}
+.general {
+    width: 1168px;
+    height: 48px;
+    font-size: 12px;
+    color: #333;
+    margin-left: 16px;
+    margin-top: 14px;
+    line-height: 20px;
+}
+.layui-tab-content {
+   height: auto;
+   /* padding: 0px  !important; */
+   margin-top: 10px;
+}
+.tabs-select {
+    display: flex;
+    flex-direction: row;
+    margin-top: 35px;
+}
+.layui-form-item {
+    margin-bottom: 10px !important;
+    margin-left: 0px !important;
+    margin-left: 0px !important;
+}
+
+.layui-form-item .layui-form-label {
+    padding: 0 !important;
+    text-align: left !important;
+    font-size: 12px;
+}
+#tabs-select-one {
+    padding-bottom: 10px;
+    line-height: 34px;
+}
+.tabs-select-three {
+    margin-left: 32px;
+}
+.tabs-select-four {
+    margin-left: 32px;
+}
+.batchBtn {
+    width: 80px;
+    height: 26px;
+    border: 1px solid #EE6B6B;
+    background-color: #fff;
+    color: #EE6B6B;
+    border-radius: 4px;
+    font-size: 12px;
+    text-align: center;
+    line-height: 26px;
+    margin-left: 16px;
+    cursor: pointer;
+}
+.tableList {
+    width: 1168px;
+    height: 40px;
+    margin-left: 16px;
+}
+.editFloor {
+    color: #5175A6;
+    cursor: pointer;
+}
+#inputline{
+    display: inline-block;
+    width: auto;
+    width: 170px;
+    height: 26px;
+    border: 1px solid #E0E0E0;
+    border-radius: 5px;
+}
+#selectline {
+    width: 170px;
+    height: 26px;
+    border: 1px solid #E0E0E0;
+    border-radius: 5px;
+}
+.layui-form-item .layui-form-label {
+    padding-top: 8px !important;
+}
+#textarea-input {
+    margin-left: 43px;
+    margin-top: 10px;
+}
+#layui-textarea-input {
+    margin-left: 1px;
+    width: 1014px !important;
+    height: 40px !important;
+    border: 1px solid #E0E0E0;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+.laypage {
+    margin-top: 260px;
+    margin-left: 370px;
+}
+.BatchEditHtml {
+    display: none;
+    margin-top: 10px !important;
+    overflow: hidden;
+}
+.BatchEditHtmlTwo {
+    display: none;
+}
+
+#layui-form-item-old {
+    opacity: 0%;
+}
+
+#tabs-select-one {
+    margin-right: 20px;
+    margin-left: 20px;
+}
+#school-textarea-label {
+    border: none;
+    background-color: #fff;
+    margin-left: 16px;
+    margin-right: 6px;
+}
+#school-textarea-input {
+    width: 500px !important;
+    height: 40px !important;
+    border: 1px solid #E0E0E0;
+    float: right;
+    margin-right: 60px;
+    margin-top: -40px;
+}
+#getCoordinate {
+    font-size: 10px;
+    color: #EE6B6B;
+    margin-left: 6px;
+}
+#popLabel {
+    font-size: 12px;
+    color: #333;
+}
+#popLabel2 {
+    margin-right: 13px;
+    font-size: 12px;
+    color: #333;
+}
+#popLabel3 {
+    margin-right: 37px;
+    font-size: 12px;
+    color: #333;
+}
+#popLabel4 {
+    margin-right: 6px;
+    font-size: 12px;
+    color: #333;
+}
+#popLabel5 {
+    margin-right: 6px;
+    font-size: 12px;
+    color: #333;
+}
+#popLabel6 {
+    margin-right: 30px;
+    font-size: 12px;
+    color: #333;
+}
+/* #popSelect {
+    width: 200px;
+    height: 26px;
+    border: 1px solid #E0E0E0;
+} */
+
+
+.btnGroup_opData {
+    display: block !important;
+    text-align: center !important;
+    margin-top: 20px !important;
+}
+#popCheckBox {
+    display: block !important;
+    width: 10px !important;
+    height: 10px !important;
+}
+.batchBtn-two {
+    width: 80px;
+    height: 26px;
+    display: block;
+    margin-top: -14px !important;
+    margin-bottom: 17px !important;
+    border: 1px solid #EE6B6B;
+    background-color: #fff;
+    color: #EE6B6B;
+    border-radius: 4px;
+    font-size: 12px;
+    text-align: center;
+    line-height: 26px;
+    margin-left: 16px;
+    cursor: pointer;
+}
+
+/* 学校信息 */
+.schoolInfo {
+    display: flex;
+    flex-direction: column;
+    width: 1168px;
+    height: 100%;
+}
+.addSchool {
+    width: 104px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    line-height: 26px;
+    text-align: center;
+    color: #333;
+    margin-top: -13px;
+    font-size: 12px;
+    margin-bottom: 10px;
+    margin-left: 13px;
+    cursor: pointer;
+}
+.schoolInfo-one {
+    margin-left: 10px;
+}
+.schoolInfo-one p{
+    margin-left: 11px;
+    font-weight: bold;
+}
+.schoolInfo-one .layui-table {
+    margin-left: 8px;
+}
+.schoolInfo-two {
+    margin-left: 10px;
+}
+.schoolInfo-two p{
+    margin-left: 11px;
+    font-weight: bold;
+}
+.schoolInfo-two .layui-table {
+    margin-left: 8px;
+}
+.schoolInfo-three {
+    margin-left: 10px;
+}
+.schoolInfo-three p{
+    margin-left: 11px;
+    font-weight: bold;
+}
+.schoolInfo-three .layui-table {
+    margin-left: 8px;
+}
+
+/* 楼盘图片 */
+.EstateImg-btn {
+    display: flex;
+    flex-direction: row;
+    margin-left: 17px;
+}
+
+.EstateImg-btn div {
+    width: 68px;
+    height: 24px;
+    border-radius: 5px;
+    background-color: #E0E0E0;
+    font-size: 12px;
+    color: #333333;
+    text-align: center;
+    line-height: 23px;
+    margin-right: 6px;
+    cursor: pointer;
+}
+#download {
+    background-color: #EE6B6B;
+    color: #fff;
+    cursor: pointer;
+}
+.layoutImg {
+    display: flex;
+    flex-direction: row;
+    margin-left: 17px;
+    margin-top: 15px;
+}
+#layout-one {
+    width: 220px;
+    height: 226px;
+    background-color: #fff;
+    border: 1px solid #ECEFF2;
+    box-shadow: 0 2px 4px 0 rgba(0,0,0,0.06);
+    border-radius: 6px;
+}
+.housePic {
+    width: 220px;
+    height: 164px;
+    border-radius: 6px 6px 0 0;
+    border-radius: 6px 6px 0 0;
+}
+.housePic img{
+    width: 220px;
+    height: 150px;
+    cursor: pointer;
+}
+#layout-two {
+    width: 220px;
+    height: 226px;
+    background-color: #fff;
+    border: 1px solid #ECEFF2;
+    box-shadow: 0 2px 4px 0 rgba(0,0,0,0.06);
+    border-radius: 6px;
+    margin-left: 17px;
+}
+#layout-three {
+    width: 220px;
+    height: 226px;
+    background-color: #fff;
+    border: 1px solid #ECEFF2;
+    box-shadow: 0 2px 4px 0 rgba(0,0,0,0.06);
+    border-radius: 6px;
+    margin-left: 17px;
+}
+#layout-four {
+    width: 220px;
+    height: 226px;
+    background-color: #fff;
+    border: 1px solid #ECEFF2;
+    box-shadow: 0 2px 4px 0 rgba(0,0,0,0.06);
+    border-radius: 6px;
+    margin-left: 17px;
+}
+#layout-five {
+    width: 220px;
+    height: 226px;
+    background-color: #fff;
+    border: 1px solid #ECEFF2;
+    box-shadow: 0 2px 4px 0 rgba(0,0,0,0.06);
+    border-radius: 6px;
+    margin-left: 17px;
+}
+.fontBox {
+    display: flex;
+}
+#fontOne {
+    color: #333;
+    font-size: 12px;
+    margin-left: 10px;
+}
+#fontTwo {
+    font-size: 12px;
+    color: #999999;
+    margin-top: 16px;
+    margin-left: 10px;
+}
+#fontThree {
+    font-size: 12px;
+    color: #999999;
+    margin-top: 20px;
+    margin-left: 90px;
+}
+.BatchEditHtmlThree {
+    display: none;
+}
+.CheckBox {
+    display: flex;
+}
+.CheckBox {
+    margin-top: -20px;
+}
+.CheckBox-one input {
+    width: 16px !important;
+    height: 16px !important;
+    margin-left: -10px !important;
+}
+.CheckBox-one label {
+    border: none !important;
+    background: none !important;
+    font-size: 12px !important;
+    color: #333 !important;
+    margin-right: -13px !important;
+}
+.CheckBox-two label {
+    border: none !important;
+    background: none !important;
+    font-size: 12px !important;
+    color: #333 !important;
+    margin-right: -10px !important;
+}
+.inputBox {
+    display: flex;
+    flex-direction: column;
+    margin-top: 6px;
+}
+.inputBox-one {
+    display: flex;
+}
+.inputBox-two {
+    display: flex;
+}
+.inputBox-three {
+    display: flex;
+}
+.inputBox p {
+    display: inline;
+    font-size: 12px !important;
+    color: #333 !important;
+    margin-left: 17px !important;
+}
+.CheckBox input {
+    width: 26px !important;
+    height: 26px !important;
+}
+/* .noCheck {
+    width: 26px !important;
+    height: 26px !important;
+} */
+.inputBox {
+    overflow: hidden;
+}
+.inputBox input {
+    width: 160px !important;
+    height: 26px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
+    margin-left: 17px !important;
+    margin-top: 5px;    
+}
+.TwoBtn {
+    display: flex;
+    margin-left: 100px;
+}
+.TwoBtn div {
+    width: 92px;
+    height: 40px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    text-align: center;
+    line-height: 40px;
+    margin-right: 15px;
+    cursor: pointer;
+}
+#cancel {
+    color: #EE6B6B;
+    border: 1px solid #EE6B6B;
+}
+#save {
+    background-color: #EE6B6B;
+    color: #fff;
+}
+.housePicHtml {
+    width: 600px;
+    height: 200px;
+    display: none;
+    z-index: 99999;
+}
+.inputBox {
+    margin-top: -16px;
+}
+.selectStyle {
+    border: none !important;
+    background: none !important;
+    font-size: 12px !important;
+    color: #333 !important;
+    margin-left: 18px !important;
+    margin-top: -10px !important;
+}
+.selectMarginLeft {
+    margin-left: 20px;
+}
+.layui-form-select .layui-edge {
+    margin-top: 10px !important;
+}
+.marginTop {
+    margin-top: 6px;
+}
+.electricityStyle {
+    margin-left: 13px !important;
+}
+.inputBox-three {
+    margin-left: -10px;
+}
+.inputBox-four {
+    margin-left: -10px;
+}
+.marginLeft {
+    margin-left: -13px !important;
+}
+.marginTopTwo {
+    margin-top: -8px !important;
+}
+.tabs-select-two { 
+    margin-left: 130px;
+}
+.tabs-select-three { 
+    margin-left: 130px;
+}
+.tabs-select-four { 
+    margin-left: 130px;
+}
+#remarks {
+    margin-left: 30px;
+}
+.remarks {
+    display: block;
+    /* margin-left: -130px; */
+    margin-left: 30px !important;
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 25px;
+    color: #333;
+}
+.tabs-select {
+    margin-left: 30px !important;
+}
+
+.swiper {
+    width: 600px;
+    height: 300px;
+    margin-left: 50% !important;
+    margin-top: 150px;
+}  
+.swiper-slide img{
+    width: 450px;
+    height: 350px;
+    margin-left: 100px;
+}
+.swiper-button-prev {
+    margin-left: 25px;
+}
+.swiper-button-next {
+    margin-right: -13px;
+}
+.layui-layer-loading .layui-layer-content {
+    width: 0px !important;
+    height: 0px !important;
+    background: url(loading-0.gif) no-repeat !important;
+}
+.housePicFontOne {
+    width: 48px;
+    height: 21px;
+    font-family: MicrosoftYaHei-Bold;
+    font-weight: Bold;
+    font-size: 16px;
+    color: #FFFFFF;
+    letter-spacing: 0;
+}
+.sumFloor {
+    font-size: 12px;
+    color: #5175A6;
+    cursor: pointer;
+}
+.sumFloorTwo {
+    font-size: 12px;
+    color: #5175A6;
+    cursor: pointer;
+}

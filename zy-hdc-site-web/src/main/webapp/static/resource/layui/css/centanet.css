@@ -1,0 +1,369 @@
+@font-face {
+  font-family: 'iconfont';  /* project id 260711 */
+  src: url('//at.alicdn.com/t/font_lfjsjoynplex9a4i.eot');
+  src: url('//at.alicdn.com/t/font_lfjsjoynplex9a4i.eot?#iefix') format('embedded-opentype'),
+  url('//at.alicdn.com/t/font_lfjsjoynplex9a4i.woff') format('woff'),
+  url('//at.alicdn.com/t/font_lfjsjoynplex9a4i.ttf') format('truetype'),
+  url('//at.alicdn.com/t/font_lfjsjoynplex9a4i.svg#iconfont') format('svg');
+}
+
+.iconfont {
+	font-family: "iconfont" !important;
+	font-size: 30px;
+	font-style: normal;
+	-webkit-font-smoothing: antialiased;
+	-webkit-text-stroke-width: 0.2px;
+	-moz-osx-font-smoothing: grayscale;
+	margin-right: 10px;
+	position: relative;
+}
+
+body,
+html {
+	height: 100%;
+	width: 100%;
+	padding: 0px;
+	margin: 0px;
+	min-width: 1000px;
+	overflow-y: hidden;
+}
+
+.logo {
+	height: 35px;
+	margin-left: -16px;
+}
+
+.layui-this {
+	background-color: #9F0000;
+}
+
+.layui-nav-tree {
+	background-color: #E5E5E5;
+	height: 100%;
+}
+
+.layui-nav-tree .layui-nav-item a {
+	color: #989898;
+	height: 70px;
+	line-height: 65px;
+}
+
+.c-top {
+	position: fixed;
+	width: 100%;
+	background: #FAFAFA;
+	min-width: 1000px;
+	z-index: 2;
+}
+
+.c-left {
+	height: 100%;
+	background: ;
+	float: 100%;
+	float: left;
+	width: 10%;
+	min-width: 170px;
+	overflow: hidden;
+}
+
+.c-center {
+	background-color: #FAFAFA;
+	position: relative;
+	top: 40px;
+	width: 100%;
+	height: 100%;
+	z-index: 1;
+}
+
+.c-right {
+	background-color: #FAFAFA;
+	float: right;
+	width: 90%;
+	height: 95%;
+	overflow: auto;
+	text-align: center;
+	/*background-color:#F7FFFF; */
+}
+
+.container {
+	margin: auto;
+	width: 90%;
+	margin-top: 30px;
+}
+
+.menuButton {
+	width: 100%;
+	text-align: left;
+}
+
+.c-table td,
+.c-table th {
+	text-align: center;
+	height: 30px;
+}
+
+.layui-layer-title {
+	background-color: #EBEBEB !important;
+}
+
+.layui-form-label {
+	white-space: nowrap;
+}
+
+.AddDataHtml .layui-form {
+	whdth: 90%
+}
+
+.btnGroup_opData {
+	position: absolute;
+	bottom: 20px;
+	right: 20px;
+}
+
+.layui-form-item {
+	margin-bottom: 22px !important;
+}
+
+.AddDataHtml {
+	display: none;
+}
+
+.layui-btnCheck {
+	background-color: #C9C9C9;
+}
+
+.userCenterOp {
+	position: absolute;
+	top: 0px;
+	right: -30px
+}
+
+.userCenterOp li {
+	float: left;
+	color: white;
+	font-size: 2px;
+}
+
+.userCenterOp li i {
+	font-size: 27px !important;
+	margin-left: 14px;
+}
+
+.menu-UserImg {
+	cursor: pointer;
+	margin-top: 3px;
+}
+
+.menu-UserMsg {
+	cursor: pointer;
+	width: 83px;
+}
+
+.menu-info {
+	white-space: nowrap;
+	color: white;
+	position: fixed;
+	top: 36px;
+	right;
+	10px
+}
+
+.menu-info span {
+	margin-left: 20px;
+}
+
+.menu-username {
+	position: relative;
+	right: 10px;
+}
+
+.c-left .layui-nav .layui-nav-item a {
+	padding: 0px 20px;
+}
+
+@media screen and (max-width: 1160px) and (min-width:500px) {
+	.c-top .layui-nav .layui-nav-item a {
+		padding: 0px 6px;
+		font-size: 15px;
+	}
+}
+
+@media screen and (max-width: 1366px) and (min-width:1160px) {
+	.c-top .layui-nav .layui-nav-item a {
+		padding: 0 10px;
+	}
+}
+
+@media screen and (min-width: 1367px) {
+	.c-top .layui-nav .layui-nav-item a {
+		padding: 0 20px;
+	}
+}
+
+.layui-field-box .layui-btn {
+	margin-top: 8px;
+	margin-left: 10px;
+}
+
+.searchSchool {
+	width: 416px;
+	float: right;
+}
+
+.searchSchool input {
+	float: left;
+	margin-left: 10px;
+}
+
+.txt-school {
+	width: 180px;
+}
+
+.selectTypt {
+	width: 120px;
+}
+
+.searchSchool .layui-form-select dl {
+	position: absolute;
+	left: 10px !important;
+	top: 40px !important;
+}
+
+.selectTypt .layui-form-select .layui-edge {
+	margin-top: 17px !important;
+}
+
+.selectTypt .layui-form-selected .layui-edge {
+	margin-top: 10px !important;
+}
+
+.btn-SearchShcool {
+	background-color: #BC0000;
+	margin-left: 10px;
+	height: 37px;
+}
+
+.tb_addSchool {
+	width: 100%;
+	margin: auto;
+} 
+
+.tb_addSchool td {
+	width: 50%;
+	margin: auto;
+	padding-left: 15px;
+	padding-right: 15px;
+}
+
+.tb_addSchool .layui-form-item {
+	margin-bottom: 15px !important;
+}
+
+.school-text {
+	min-height: 0px;
+	height: 58px
+}
+
+.school-label {
+	height: 58px !important;
+	line-height: 40px !important;
+}
+
+.menu-usernum {
+	position: relative;
+	top: -44px;
+	right: -32px;
+	display: block;
+	height: 18px;
+	width: 18px;
+	background-color: aliceblue;
+	border-radius: 104px;
+	color: darkslategrey;
+	line-height: 19px;
+	padding-left: 3px;
+	box-shadow: 1px 1px 2px lightgray;
+}
+
+.menu_username {
+	margin-left: -6px;
+	position: relative;
+	top: -5px;
+}
+
+.userCenterOp .layui-nav-more {
+	display: none;
+}
+
+.menu-UserImg,
+.menu-UserMsg {
+	height: 40px;
+}
+
+.userCenterOp a {
+	padding: 0 7px !important;
+}
+
+.dl_message {
+	position: relative;
+	top: -20px;
+}
+
+.dl_username {
+	position: relative;
+	top: -5px;
+}
+
+#page{
+	    padding-bottom: 30px;
+}
+.icon-must{
+	font-size: 20px;
+	color: red;
+	margin-right: 6px;
+	position: relative;
+	top: 7px;
+}
+
+.searchRegion {
+	width: 286px;
+	float: right;
+}
+
+.searchRegion input {
+	float: left;
+	margin-left: 10px;
+}
+.RefreshMenu{
+	color: gray;
+	margin-left: 20px;
+	position: relative;
+	top: 10px;
+	cursor: pointer;
+}
+
+    .grayBorder{
+    	    border: 1px solid #e6e6e6 !important;
+    }
+    .getLat{
+    float: right;
+    position: relative;
+    top: -53px;
+    right: 10px;
+    cursor: pointer;
+    }
+    .AddData{
+    	background-color: #BC0000;
+    }
+
+.layui-layer-content{
+	overflow: hidden !important; 
+}
+
+.searchMetro{
+	    width: 285px;
+    float: right;
+}
+.searchMetro input {
+	float: left;
+	margin-left: 10px;
+}
