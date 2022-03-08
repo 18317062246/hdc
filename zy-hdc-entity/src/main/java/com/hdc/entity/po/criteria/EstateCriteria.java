@@ -95,9 +95,19 @@ public class EstateCriteria extends  BaseCriteria {
      * 楼盘业务类型1：住宅，2：写字楼，3：商铺
      **/
     public Byte estateBusinessType;
+
     /**
-     * 楼盘业务类型1：住宅，2：写字楼，3：商铺
+     * 是否是大盘
      **/
+    public Boolean isBigEstate = false;
+    /**
+     * 父盘ID
+     **/
+    public Integer parentEstateID;
+    /**
+     * 业务行政区ID
+     **/
+    public Integer businessDistrictID;
     public String orderBySQL=orderBySQL();
 
     @Override

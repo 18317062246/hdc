@@ -395,19 +395,6 @@ public class EstatePo {
      **/
     public Boolean isRecycleBin;
 
-    /**
-     * 创建日期(时间戳)
-     **/
-    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    public Date createTime;
-
-    /**
-     * 更新日期(时间戳)
-     **/
-    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    public Date updateTime;
 
     /**
      * 栋座数量
@@ -587,4 +574,35 @@ public class EstatePo {
      * 楼盘表附加工商写字楼信息
      **/
     public EstateUplinkInfoPo uplinkInfo;
+    /**
+     * 创建用户
+     **/
+    public String createUserNo;
+
+    /**
+     * 创建用户名称
+     **/
+    public String createUserName;
+    /**
+     * 更新用户
+     **/
+    public String updateUserNo;
+
+    /**
+     * 更新用户名称
+     **/
+    public String updateUserName;
+    /**
+     * 创建日期(时间戳)
+     **/
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date createTime;
+
+    /**
+     * 更新日期(时间戳)
+     **/
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date updateTime;
 }
