@@ -8,7 +8,7 @@ import java.util.List;
 *楼盘搜索条件
 **/
 @Data
-public class EstateCriteria {
+public class EstateCriteria extends  BaseCriteria {
     /**
      * 城市ID
      **/
@@ -95,4 +95,13 @@ public class EstateCriteria {
      * 楼盘业务类型1：住宅，2：写字楼，3：商铺
      **/
     public Byte estateBusinessType;
+    /**
+     * 楼盘业务类型1：住宅，2：写字楼，3：商铺
+     **/
+    public String orderBySQL=orderBySQL();
+
+    @Override
+    public String orderBySQL() {
+        return "EstateName ASC";
+    }
 }

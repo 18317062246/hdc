@@ -20,20 +20,22 @@ public class EstatePo {
     public Integer estateID;
 
     /**
-     * 楼盘编码
-     **/
-    public String estateCode;
-
-    /**
      * 城市id
      **/
     public Integer cityID;
-
     /**
      * 城市名称
      **/
     public String cityName;
+    /**
+     * 地理片区id
+     **/
+    public Integer zoneID;
 
+    /**
+     * 地理片区名称
+     **/
+    public String zoneName;
     /**
      * 行政区id
      **/
@@ -56,25 +58,9 @@ public class EstatePo {
     public String gscopeName;
 
     /**
-     * 地理片区id
-     **/
-    public Integer zoneID;
-
-    /**
-     * 地理片区名称
-     **/
-    public String zoneName;
-
-    /**
-     * 房号规则 正则表达式
-     **/
-    public String houseRoomNoRule;
-
-    /**
      * 楼盘类型
      **/
     public Integer estateType;
-
     /**
      * 楼盘名称
      **/
@@ -89,7 +75,6 @@ public class EstatePo {
      * 楼盘名称简拼
      **/
     public String estateNameFirstPY;
-
     /**
      * 楼盘别名
      **/
@@ -110,6 +95,7 @@ public class EstatePo {
      **/
     public String certNameFirstPY;
 
+
     /**
      * 产权性质
      **/
@@ -124,6 +110,18 @@ public class EstatePo {
      * 建筑类型
      **/
     public Integer architectureType;
+
+    /**
+     * 楼盘编码
+     **/
+    public String estateCode;
+
+
+    /**
+     * 房号规则 正则表达式
+     **/
+    public String houseRoomNoRule;
+
 
     /**
      * 建筑面积
@@ -557,6 +555,34 @@ public class EstatePo {
      **/
     public Byte estateBusinessType;
 
+    /**
+     * 销售公司
+     **/
+    public String saleCompany;
+    /**
+     * 管理费（文本）
+     **/
+    public String propertyManagementFeeDesc;
+    /**
+     * 父楼盘ID
+     **/
+    public Integer parentEstateID;
+    /**
+     * 是否大楼盘
+     **/
+    public Boolean isBigEstate;
+    /**
+     * 燃气类型
+     **/
+    public String gasType;
+    /**
+     * 业务行政区ID
+     **/
+    public String businessDistrictID;
+    /**
+     * 业务行政区名称
+     **/
+    public String businessDistrictName;
     /**
      * 楼盘表附加工商写字楼信息
      **/

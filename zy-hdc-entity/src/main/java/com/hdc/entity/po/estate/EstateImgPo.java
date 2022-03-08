@@ -11,7 +11,7 @@ import java.util.Date;
 *楼盘图片实体
 **/
 @Data
-public class EstateImg {
+public class EstateImgPo {
     /**
      * 楼盘图片id
      **/
