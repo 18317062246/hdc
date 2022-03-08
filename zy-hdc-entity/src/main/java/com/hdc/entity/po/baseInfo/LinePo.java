@@ -1,6 +1,9 @@
 package com.hdc.entity.po.baseInfo;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 
@@ -16,6 +19,16 @@ public class LinePo {
     public Integer lineID;
 
     /**
+     * 城市ID
+     **/
+    public Integer cityID;
+
+    /**
+     * 城市名称
+     **/
+    public String cityName;
+
+    /**
      * 地铁线名称
      **/
     public String lineName;
@@ -26,12 +39,21 @@ public class LinePo {
     public Integer sequence;
 
     /**
+     * 是否删除
+     **/
+    public Boolean isDelete;
+
+    /**
      * 创建时间（时间戳）
      **/
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date createTime;
 
     /**
      * 更新时间（时间戳）
      **/
-    public Date UpdateTime;
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date updateTime;
 }

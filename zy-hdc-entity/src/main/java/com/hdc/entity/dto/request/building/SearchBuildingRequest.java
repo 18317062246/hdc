@@ -1,5 +1,6 @@
 package com.hdc.entity.dto.request.building;
 
+import com.hdc.entity.dto.BaseSearch;
 import lombok.Data;
 
 import java.util.List;
@@ -8,7 +9,7 @@ import java.util.List;
 *栋座搜索请求
 **/
 @Data
-public class SearchBuildingRequest {
+public class SearchBuildingRequest extends BaseSearch {
 
     /**
      * 栋座名称

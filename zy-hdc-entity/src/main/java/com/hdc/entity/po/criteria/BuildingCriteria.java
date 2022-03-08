@@ -8,7 +8,7 @@ import java.util.List;
 *栋座搜索条件
 **/
 @Data
-public class BuildingCriteria {
+public class BuildingCriteria extends BaseCriteria {
 
 
     /**
@@ -30,4 +30,10 @@ public class BuildingCriteria {
      * 栋座id集合
      **/
     public List<Long> includedBuildingId;
+
+    public String orderBySQL=orderBySQL();
+    @Override
+    public String orderBySQL() {
+        return "[BuildingName] ASC";
+    }
 }

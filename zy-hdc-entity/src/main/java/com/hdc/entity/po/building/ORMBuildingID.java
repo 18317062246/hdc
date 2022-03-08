@@ -1,0 +1,46 @@
+package com.hdc.entity.po.building;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.JwtConstants;
+import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.util.Date;
+import java.util.UUID;
+
+/**
+ * 栋座映射表
+ * */
+@Data
+public class ORMBuildingID {
+
+    /**
+     * 栋座ID
+     */
+    public Long buildingID;
+
+
+    /**
+     * 栋座code
+     */
+    public String buildingCode;
+
+    /**
+     * 栋座keyid
+     */
+    public UUID aPlusID;
+
+    /**
+     * 创建日期
+     */
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date createTime;
+
+    /**
+     * 更新日期
+     */
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date updateTime;
+}

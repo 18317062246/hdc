@@ -1,6 +1,6 @@
 package com.hdc.entity.dto.request.building;
 
-import com.hdc.entity.po.baseInfo.GenerateBuildingPo;
+import com.hdc.entity.po.building.GenerateBuildingPo;
 import lombok.Data;
 
 /**

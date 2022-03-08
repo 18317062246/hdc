@@ -1,12 +1,13 @@
 package com.hdc.entity.dto.request.building;
 
+import com.hdc.entity.dto.BaseSearch;
 import lombok.Data;
 
 /**
 *获取楼盘和栋座端口值相同的栋座
 **/
 @Data
-public class SearchBuildingByEstatePeerCompanyRequest {
+public class SearchBuildingByEstatePeerCompanyRequest extends BaseSearch {
     /**
      * 楼盘id
      **/

@@ -19,7 +19,7 @@
         <include refid="selectFromEnum" />
         WHERE IsDelete = 0
         <if test="isShow!=null">
-          IsShow = #{isShow}
+         and IsShow = #{isShow}
         </if>
         ORDER BY ${orderBySQL}
     </select>

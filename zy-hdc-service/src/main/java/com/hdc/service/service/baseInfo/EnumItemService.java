@@ -6,18 +6,22 @@ import com.hdc.entity.dto.request.enumItem.*;
 import com.hdc.entity.enums.FunctionModuleEnum;
 import com.hdc.entity.enums.OperationItemEnum;
 import com.hdc.entity.enums.OpertionTypeEnum;
+import com.hdc.entity.po.criteria.EnumItemCriteria;
+import com.hdc.entity.po.criteria.EnumItemRelationCriteria;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.enumItem.EnumItemRelationPo;
 import com.hdc.service.dao.baseInfo.BusinessZoneDao;
 import com.hdc.service.dao.baseInfo.EnumItemDao;
 import org.apache.commons.lang3.StringUtils;
 import org.checkerframework.checker.units.qual.A;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * 枚举Service
@@ -60,10 +64,9 @@ public class EnumItemService {
 
 
         Boolean result = enumItemDao.batchInsert(request.getList());
-        EnumItemPo enumInDb = enumItemDao.getById(distinctId);
         List<String> operationContentList = new ArrayList<>();
         for (EnumItemPo po : request.getList()) {
-            operationContentList.add(String.format("%s新增%s。", enumInDb.getEnumDescription(), po.getItemName()));
+            operationContentList.add(String.format("%s新增%s。", po.getEnumDescription(), po.getItemName()));
         }
         operationLogService.batchInsert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.EstateBasicInfo,
                 OpertionTypeEnum.Add, operationContentList);
@@ -73,35 +76,96 @@ public class EnumItemService {
     /**
      * 批量修改、删除枚举项
      */
-    public Integer batchDeleteAndUpdateEnumItem(BatchDeleteAndUpdateEnumItemRequest request) {
-        return 0;
+    public Boolean batchDeleteAndUpdateEnumItem(BatchDeleteAndUpdateEnumItemRequest request) {
+        if (CollectionUtils.isEmpty(request.getEnumItemList()) && CollectionUtils.isEmpty(request.getItemIdList())) {
+            throw new RuntimeException(ResultCode.EnumItemIdListEmpty.getCode().toString());
+        }
+
+        if (!CollectionUtils.isEmpty(request.getEnumItemList())) {
+            Set<String> distinctUpdateNameList = new HashSet<>();
+            //去重枚举项名后的列表、本地名字排重
+            for (EnumItemPo po : request.getEnumItemList()) {
+                if (!distinctUpdateNameList.contains(po.getItemName())) {
+                    distinctUpdateNameList.add(po.getItemName());
+                }
+            }
+            if (request.getEnumItemList().size() != distinctUpdateNameList.size()) {
+                throw new RuntimeException(ResultCode.EnumItemExists.getCode().toString());
+            }
+            EnumItemPo firstModel = enumItemDao.getById(request.getEnumItemList().get(0).getItemID());
+            if (firstModel==null || firstModel.getUpdateTime().after(request.getEnumItemList().get(0).getUpdateTime())) {
+                throw new RuntimeException(ResultCode.EnumOutofDate.getCode().toString());
+            }
+        }
+        EnumItemCriteria criteria = new EnumItemCriteria();
+        criteria.setEnumId(request.getEnumID());
+        List<EnumItemPo> enumList = enumItemDao.searchByCriteria(criteria);
+
+        List<Integer> distinctDeleteIdList = request.getItemIdList().stream().distinct().collect(
+                Collectors.toList()
+        );
+        Boolean result = enumItemDao.batchDeleteAndUpdate(request.getEnumItemList(), distinctDeleteIdList);
+
+        List<String> operationContentList = new ArrayList<>();
+        //删除的日志
+        for (EnumItemPo po : enumList) {
+            if (distinctDeleteIdList.contains(po.getItemID())) {
+                operationContentList.add(String.format("删除%s-%s。", po.getEnumDescription(), po.getItemName()));
+            }
+        }
+        if (operationContentList.size() > 0) {
+            operationLogService.batchInsert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.EstateBasicInfo, OpertionTypeEnum.Delete, operationContentList);
+        }
+        //修改的日志
+        operationContentList = new ArrayList<>();
+        for (EnumItemPo po : enumList) {
+            for (EnumItemPo update : request.getEnumItemList()
+            ) {
+                if (update.getItemID().equals(po.getItemID())) {
+                    operationContentList.add(String.format("%s-%s更名为%s。", po.getEnumDescription(), po.getItemName(), update.getItemName()));
+                }
+            }
+        }
+        if (operationContentList.size() > 0) {
+            operationLogService.batchInsert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.EstateBasicInfo, OpertionTypeEnum.Change, operationContentList);
+        }
+        return true;
     }
 
     /**
      * 枚举项搜索
      */
     public List<EnumItemPo> searchEnumItem(SearchEnumItemRequest request) {
-        return new ArrayList<>();
+        EnumItemCriteria criteria = new EnumItemCriteria();
+        BeanUtils.copyProperties(request, criteria);
+        List<EnumItemPo> result = enumItemDao.searchByCriteria(criteria);
+        return result;
     }
 
     /**
      * 检查枚举项名字是否存在
      */
     public Boolean checkEnumItemName(CheckEnumItemNameRequest request) {
-        return false;
+        Integer district = enumItemDao.getByEumItemAndEnum(request.getEnumId(), request.getEnumItemId(), request.getEnumItemName());
+        return district > 0;
     }
 
     /**
      * 枚举项关联关系搜索
      */
     public List<EnumItemRelationPo> searchEnumItemRelationByCriteria(SearchEnumItemRelationByCriteriaRequest request) {
-        return new ArrayList<>();
+        EnumItemRelationCriteria criteria = new EnumItemRelationCriteria();
+        BeanUtils.copyProperties(request, criteria);
+        return enumItemDao.searchEnumItemRelationByCriteria(criteria);
     }
 
     /**
      * 枚举项关联关系修改
      */
     public Integer updateEnumItemRelationList(UpdateEnumItemRelationListRequest request) {
-        return 0;
+        if (request.getRelationIdList() == null || request.getRelationIdList().size() == 0) {
+            throw new RuntimeException(ResultCode.EnumItemIdListEmpty.getCode().toString());
+        }
+        return enumItemDao.updateEnumItemRelationList(request.getId(), request.getRelationIdList());
     }
 }

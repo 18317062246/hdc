@@ -1,0 +1,75 @@
+package com.hdc.service.dao.baseInfo;
+
+import com.baomidou.dynamic.datasource.annotation.DS;
+import com.hdc.entity.dto.request.line.CheckLineNameRequest;
+import com.hdc.entity.dto.request.line.SearchLineRequest;
+import com.hdc.entity.po.baseInfo.LinePo;
+import com.hdc.service.impl.IBaseDao;
+import com.hdc.service.mapper.LineMapper;
+import org.springframework.stereotype.Component;
+
+import javax.annotation.Resource;
+import java.util.Date;
+import java.util.List;
+
+@Component
+@DS("hdc")
+public class LineDao implements IBaseDao<LinePo, Integer> {
+
+    @Resource
+    private LineMapper lineMapper;
+
+
+    @Override
+    public LinePo insert(LinePo t) {
+        t.setCreateTime(new Date());
+        Integer result = lineMapper.insert(t);
+        return result > 0 ? t : null;
+    }
+
+    @Override
+    public Integer markForDelete(Integer s) {
+        return null;
+    }
+
+    @Override
+    public Integer updateById(LinePo t) {
+        t.setUpdateTime(new Date());
+        return lineMapper.updateById(t);
+    }
+
+    @Override
+    public LinePo getById(Integer s) {
+        return lineMapper.getById(s);
+    }
+
+
+    public Boolean checkLineName(CheckLineNameRequest request) {
+        Integer checkName = lineMapper.checkLineName(request);
+        if(checkName > 0){
+            return false;
+        }else{
+            return true;
+        }
+    }
+
+    public Integer getByCityAndLine(LinePo linePo) {
+        return lineMapper.getByCityAndLine(linePo);
+    }
+
+    public Integer batchDeleteLine(List<Integer> list) {
+        return lineMapper.batchDeleteLine(list);
+    }
+
+    public List<Integer> filterIds(List<Integer> collect) {
+        return lineMapper.filterIds(collect);
+    }
+
+    public List<String>  checkDelete(List<Integer> ids) {
+        return  lineMapper.checkDelete(ids);
+    }
+
+    public List<LinePo> SearchByCriteria(SearchLineRequest request){
+        return  lineMapper.searchByCriteria(request);
+    }
+}

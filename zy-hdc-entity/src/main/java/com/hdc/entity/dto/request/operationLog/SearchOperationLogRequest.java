@@ -1,8 +1,11 @@
 package com.hdc.entity.dto.request.operationLog;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.JwtConstants;
 import com.hdc.entity.dto.BaseSearch;
 import com.hdc.entity.po.criteria.OperationLogCriteria;
 import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 
@@ -32,10 +35,14 @@ public class SearchOperationLogRequest extends BaseSearch {
     /**
      * 开始时间
      */
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date startTime;
     /**
      * 结束时间
      */
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date endTime;
     /**
      * 关键字

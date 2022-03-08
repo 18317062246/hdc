@@ -50,7 +50,7 @@ public class BuildingController {
     @ApiOperation(value = "编辑栋座")
     @PostMapping("editBuilding")
     @ResponseBody
-    public DataResult<Integer> editBuilding(@RequestBody EditBuildingRequest request) {
+    public DataResult<Boolean> editBuilding(@RequestBody EditBuildingRequest request) {
         return DataResult.Success(buildingService.editBuilding(request));
     }
 
@@ -68,10 +68,10 @@ public class BuildingController {
      * 获取栋座id
      */
     @ApiOperation(value = "获取栋座id")
-    @PostMapping("getBuildingByPrimaryId")
+    @PostMapping("getBuildingByIDType")
     @ResponseBody
-    public DataResult<Long> getBuildingByPrimaryId(@RequestBody GetBuildingByPrimaryIdRequest request) {
-        return DataResult.Success(buildingService.getBuildingByPrimaryId(request));
+    public DataResult<Long> getBuildingByIDType(@RequestBody GetBuildingByIDTypeRequest request) {
+        return DataResult.Success(buildingService.getBuildingByIDType(request));
     }
 
     /**
@@ -80,7 +80,7 @@ public class BuildingController {
     @ApiOperation(value = "批量添加栋座")
     @PostMapping("batchAddBuilding")
     @ResponseBody
-    public DataResult<Boolean>  batchAddBuilding(@RequestBody BatchAddBuildingRequest request) {
+    public DataResult<Boolean> batchAddBuilding(@RequestBody BatchAddBuildingRequest request) {
         return DataResult.Success(buildingService.batchAddBuilding(request));
     }
 
@@ -90,7 +90,7 @@ public class BuildingController {
     @ApiOperation(value = "批量生成栋座")
     @PostMapping("batchGenerateBuilding")
     @ResponseBody
-    public DataResult<Boolean>  batchGenerateBuilding(@RequestBody BatchGenerateBuildingRequest request) {
+    public DataResult<Boolean> batchGenerateBuilding(@RequestBody BatchGenerateBuildingRequest request) {
         return DataResult.Success(buildingService.batchGenerateBuilding(request));
     }
 
@@ -100,8 +100,8 @@ public class BuildingController {
     @ApiOperation(value = "删除栋座")
     @PostMapping("deleteBuilding")
     @ResponseBody
-    public DataResult<Boolean>  deleteBuilding(@RequestBody DeleteBuildingRequest request) {
-         return DataResult.Success(buildingService.deleteBuilding(request));
+    public DataResult<Boolean> deleteBuilding(@RequestBody DeleteBuildingRequest request) {
+        return DataResult.Success(buildingService.deleteBuilding(request));
     }
 
     /**
@@ -110,7 +110,7 @@ public class BuildingController {
     @ApiOperation(value = "批量转移栋座")
     @PostMapping("batchTransferBuilding")
     @ResponseBody
-    public DataResult<Boolean>  batchTransferBuilding(@RequestBody BatchTransferBuildingRequest request) {
+    public DataResult<Boolean> batchTransferBuilding(@RequestBody BatchTransferBuildingRequest request) {
         return DataResult.Success(buildingService.batchTransferBuilding(request));
     }
 
@@ -120,7 +120,7 @@ public class BuildingController {
     @ApiOperation(value = "批量合并楼盘")
     @PostMapping("batchMergeBuilding")
     @ResponseBody
-    public DataResult<Boolean>  batchMergeBuilding(@RequestBody BatchMergeBuildingRequest request) {
+    public DataResult<Boolean> batchMergeBuilding(@RequestBody BatchMergeBuildingRequest request) {
         return DataResult.Success(buildingService.batchMergeBuilding(request));
     }
 
@@ -130,7 +130,7 @@ public class BuildingController {
     @ApiOperation(value = "批量锁定/解锁")
     @PostMapping("batchSetLockBuilding")
     @ResponseBody
-    public DataResult<Boolean> batchSetLockBuilding(@RequestBody BatchSetLockBuildingRequest request)  {
+    public DataResult<Boolean> batchSetLockBuilding(@RequestBody BatchSetLockBuildingRequest request) {
         return DataResult.Success(buildingService.batchSetLockBuilding(request));
     }
 
