@@ -39,7 +39,7 @@ public class StationService {
         checkStationNameRequest.setLineId(request.getModel().getLineID());
         checkStationNameRequest.setStationId(request.getModel().getStationID());
         checkStationNameRequest.setStationName(request.getModel().getStationName());
-        Boolean checkName = stationDao.CheckStationNameRequest(checkStationNameRequest);
+        Boolean checkName = stationDao.checkStationNameRequest(checkStationNameRequest);
         if (!checkName){
             throw new RuntimeException(ResultCode.StationExists.getCode().toString());
         }
@@ -57,7 +57,7 @@ public class StationService {
         checkStationNameRequest.setLineId(request.getModel().getLineID());
         checkStationNameRequest.setStationId(request.getModel().getStationID());
         checkStationNameRequest.setStationName(request.getModel().getStationName());
-        Boolean checkName = stationDao.CheckStationNameRequest(checkStationNameRequest);
+        Boolean checkName = stationDao.checkStationNameRequest(checkStationNameRequest);
         if (!checkName)
         {
             throw new RuntimeException(ResultCode.StationExists.getCode().toString());
@@ -102,6 +102,6 @@ public class StationService {
      * 检查地铁站名字是否存在
      */
     public Boolean checkStationName(CheckStationNameRequest request) {
-        return stationDao.CheckStationNameRequest(request);
+        return stationDao.checkStationNameRequest(request);
     }
 }

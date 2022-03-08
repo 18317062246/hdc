@@ -2,7 +2,6 @@ package com.hdc.service.mapper;
 
 
 
-import com.hdc.entity.dto.request.station.BatchDeleteStationRequest;
 import com.hdc.entity.dto.request.station.CheckStationNameRequest;
 import com.hdc.entity.po.baseInfo.StationPo;
 import com.hdc.entity.po.criteria.StationCriteria;
@@ -17,6 +16,6 @@ public interface StationMapper {
     Integer updateById(StationPo t);
     StationPo getById(@Param("id") Integer integer);
     List<StationPo> searchStation(StationCriteria request);
-    Integer batchDeleteStation(BatchDeleteStationRequest request);
-    Integer CheckStationNameRequest(CheckStationNameRequest request);
+    Integer batchDeleteStation(@Param("list")List<Integer> list);
+    Integer checkStationNameRequest(CheckStationNameRequest request);
 }

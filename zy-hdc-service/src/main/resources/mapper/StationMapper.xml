@@ -17,30 +17,14 @@
        ,S.[UpdateTime]
 	</sql>
     <sql id="spParams">
-        <set>
-            <if test="lineID != null and lineID > 0">
-                LineID = #{lineID},
-            </if>
-            <if test="stationName != null and stationName != ''">
-                StationName = #{stationName},
-            </if>
-            <if test="districtID != null and districtID > 0">
-                DistrictID = #{districtID},
-            </if>
-            <if test="gscopeID != null and gscopeID > 0">
-                GscopeID = #{gscopeID},
-            </if>
-            <if test="longitudes != null and longitudes > 0">
-                Longitudes = #{longitudes},
-            </if>
-            <if test="latitudes != null and latitudes > 0">
-                Latitudes = #{latitudes},
-            </if>
-            <if test="sequence != null and sequence > 0">
-                Sequence = #{sequence},
-            </if>
-            UpdateTime = GETDATE()
-        </set>
+          @LineID = #{lineID},
+          @StationName = #{stationName},
+          @DistrictID = #{districtID},
+          @GscopeID = #{gscopeID},
+          @Sequence = #{sequence},
+          @Longitudes = #{longitudes},
+          @Latitudes = #{latitudes},
+          @CreateTime = GETDATE()
     </sql>
     <sql id="searchByStationWhere">
         <if test="lineId!=null and lineId>0 ">
@@ -54,32 +38,10 @@
 
     </sql>
 
-    <insert id="insert" parameterType="com.hdc.entity.po.baseInfo.StationPo" useGeneratedKeys="true" keyProperty="stationID" keyColumn="StationID">
-        INSERT INTO [dbo].[TFC_Station]  (
-                            LineID,
-                            StationName,
-                            DistrictID,
-                            GscopeID,
-                            Sequence,
-                            Longitudes,
-                            Latitudes,
-                            IsDelete,
-                            CreateTime,
-                            UpdateTime
-
-                        )
-                VALUES  (
-                            #{lineID},
-                            #{stationName},
-                            #{districtID},
-                            #{gscopeID},
-                            #{sequence},
-                            #{longitudes},
-                            #{latitudes},
-                            0,
-                            GETDATE(),
-                            GETDATE()
-                        )
+    <insert id="insert" parameterType="com.hdc.entity.po.baseInfo.StationPo">
+        EXEC	[dbo].[SP_HDC_EDIT_TFC_Station]
+        @OperationType = 'ADD',
+        <include refid="Station.spParams" />
     </insert>
 
     <update id="updateById" parameterType="com.hdc.entity.po.baseInfo.LinePo">
@@ -101,31 +63,15 @@
       WHERE S.StationID = #{id} AND S.IsDelete = 0
     </select>
     <select id="searchStation" parameterType="com.hdc.entity.po.criteria.StationCriteria" resultType="com.hdc.entity.po.baseInfo.StationPo">
-
-
-
-        WITH RN AS (
-        SELECT row_number() OVER (ORDER BY ${orderBySQL}) RowNumber, StationID
-        FROM [dbo].[V_HDC_TFC_Station] S
-        INNER JOIN (
-        SELECT LineId  FROM [dbo].[V_HDC_TFC_Line] WHERE CityID = #{cityId} AND IsDelete = 0
-        ) AS B
-        ON B.LineId = S.LineId
-        <include refid="searchByStationWhere" />
-        )
-        SELECT TotalCount,
-
+        SELECT
         <include refid="stationColumnS" />
         FROM [dbo].[V_HDC_TFC_Station] S
-        INNER JOIN (
-           SELECT (SELECT COUNT(1) FROM RN) AS TotalCount, RowNumber, StationID FROM RN
-        ) AS B
-        ON S.StationID = B.StationID
+        <include refid="searchByStationWhere" />
         ORDER BY ${orderBySQL}
     </select>
 
 
-    <delete id="batchDeleteStation" parameterType="com.hdc.entity.dto.request.station.BatchDeleteStationRequest">
+    <delete id="batchDeleteStation" parameterType="List">
       DECLARE @IDs [dbo].[TYPE_TABLE_intID]
         <foreach collection="stationIdList" item="Ids" index="index">
             INSERT INTO @IDs VALUES(${Ids})
