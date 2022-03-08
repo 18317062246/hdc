@@ -23,12 +23,11 @@
           @GscopeID = #{gscopeID},
           @Sequence = #{sequence},
           @Longitudes = #{longitudes},
-          @Latitudes = #{latitudes},
-          @CreateTime = GETDATE()
+          @Latitudes = #{latitudes}
     </sql>
     <sql id="searchByStationWhere">
         <if test="lineId!=null and lineId>0 ">
-            AND  B.LineId = #{lineId}
+            AND  S.LineId = #{lineId}
         </if>
     </sql>
     <sql id="selectFromStation">
@@ -41,18 +40,18 @@
     <insert id="insert" parameterType="com.hdc.entity.po.baseInfo.StationPo">
         EXEC	[dbo].[SP_HDC_EDIT_TFC_Station]
         @OperationType = 'ADD',
-        <include refid="Station.spParams" />
+        <include refid="spParams" />
     </insert>
 
-    <update id="updateById" parameterType="com.hdc.entity.po.baseInfo.LinePo">
-        update [dbo].[TFC_Station]
-        <include refid="spParams"/>
-        <where>
-            IsDelete = 0
-            and StationID = #{stationID}
-        </where>
+    <update id="updateById" parameterType="com.hdc.entity.po.baseInfo.StationPo">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        INSERT INTO @IDs VALUES(#{stationID})
+        EXEC [dbo].[SP_HDC_EDIT_TFC_Station]
+        @OperationType = 'UPDATE',
+        @StationIDs = @IDs,
+        <include refid="spParams" />
     </update>
-    <select id="CheckStationNameRequest" parameterType="com.hdc.entity.dto.request.station.CheckStationNameRequest" resultType="java.lang.Integer">
+    <select id="checkStationNameRequest" parameterType="com.hdc.entity.dto.request.station.CheckStationNameRequest" resultType="java.lang.Integer">
         SELECT COUNT(1) FROM [dbo].[V_HDC_TFC_Station] S WHERE S.StationName = #{stationName} AND S.IsDelete = 0 AND S.LineId = #{lineId}
             <if test="stationId != null and stationId > 0">
                 and S.StationId != #{stationId}
@@ -66,6 +65,8 @@
         SELECT
         <include refid="stationColumnS" />
         FROM [dbo].[V_HDC_TFC_Station] S
+        where
+        IsDelete = 0
         <include refid="searchByStationWhere" />
         ORDER BY ${orderBySQL}
     </select>
