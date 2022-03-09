@@ -17,5 +17,5 @@ public interface StationMapper {
     StationPo getById(@Param("id") Integer integer);
     List<StationPo> searchStation(StationCriteria request);
     Integer batchDeleteStation(@Param("list")List<Integer> list);
-    Integer checkStationNameRequest(CheckStationNameRequest request);
+    Integer checkStationNameRequest(@Param("lineId") Integer lineId,@Param("stationId") Integer stationId,@Param("stationName") String stationName);
 }

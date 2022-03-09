@@ -51,7 +51,7 @@
         @StationIDs = @IDs,
         <include refid="spParams" />
     </update>
-    <select id="checkStationNameRequest" parameterType="com.hdc.entity.dto.request.station.CheckStationNameRequest" resultType="java.lang.Integer">
+    <select id="checkStationNameRequest" resultType="java.lang.Integer">
         SELECT COUNT(1) FROM [dbo].[V_HDC_TFC_Station] S WHERE S.StationName = #{stationName} AND S.IsDelete = 0 AND S.LineId = #{lineId}
             <if test="stationId != null and stationId > 0">
                 and S.StationId != #{stationId}

@@ -73,7 +73,6 @@ public class StationService {
             throw new RuntimeException(ResultCode.StationOutofDate.getCode().toString());
         }
         Integer integer = stationDao.updateById(request.getModel());
-        stationDao.updateById(request.getModel());
         if (!request.getModel().getStationName().equals(stationInDb.getStationName()))
         {
             operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Change,String.format("地铁点%s变更为%s",stationInDb.getStationName(),request.getModel().getStationName()));

@@ -65,7 +65,7 @@ public class StationDao implements IBaseDao<StationPo, Integer> {
     }
 
     public Boolean checkStationNameRequest(CheckStationNameRequest request){
-        Integer integer = stationMapper.checkStationNameRequest(request);
+        Integer integer = stationMapper.checkStationNameRequest(request.getLineId(),request.getStationId(),request.getStationName());
         if(integer > 0){
             return false;
         }else{
