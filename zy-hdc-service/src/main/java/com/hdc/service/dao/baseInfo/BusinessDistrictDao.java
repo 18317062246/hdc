@@ -1,4 +1,4 @@
-package com.hdc.service.dao;
+package com.hdc.service.dao.baseInfo;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.hdc.entity.po.baseInfo.BusinessDistrictPo;
