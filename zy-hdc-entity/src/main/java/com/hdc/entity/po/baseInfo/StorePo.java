@@ -113,4 +113,9 @@ public class StorePo<StoreStatusEnum> {
      * 门店名称全拼
      **/
     public String storeNameFullPY;
+
+    /**
+     * 城市ID
+     **/
+    public Integer cityID;
 }

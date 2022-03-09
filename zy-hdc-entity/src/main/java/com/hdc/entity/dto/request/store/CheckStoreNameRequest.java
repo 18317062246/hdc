@@ -18,4 +18,9 @@ public class CheckStoreNameRequest {
      * 门店id
      **/
     public Integer storeId;
+
+    /**
+     * 城市ID
+     **/
+    public Integer cityID;
 }

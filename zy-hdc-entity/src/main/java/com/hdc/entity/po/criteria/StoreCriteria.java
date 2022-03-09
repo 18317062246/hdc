@@ -6,7 +6,7 @@ import lombok.Data;
 *门店搜索
 **/
 @Data
-public class StoreCriteria extends BaseCriteria {
+public class StoreCriteria extends BaseCriteria{
     /**
      * 门店名字模糊匹配
      **/
@@ -22,6 +22,14 @@ public class StoreCriteria extends BaseCriteria {
      **/
     public String districtNameMatch;
 
+    /**
+     * 城市ID
+     **/
+    public Integer cityId;
+
+    /**
+     * 排序
+     **/
     public String orderBySQL = orderBySQL();
 
     @Override
