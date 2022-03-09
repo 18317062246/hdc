@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hdc.service.mapper.BusinessDistrictMapper">
+    <sql id="districtColumnG">
+        G.BusinessDistrictID ,
+        G.CityID,
+        G.BusinessDistrictName,
+        G.FullPY,
+        G.FirstPY,
+        G.Longitudes,
+        G.Latitudes,
+        G.Sequence,
+        G.IsDelete,
+        G.CreateUserNo,
+        G.CreateUserName,
+        G.CreateTime,
+        G.UpdateUserNo,
+        G.UpdateUserName,
+        G.UpdateTime
+    </sql>
+    <sql id="selectFromDistrict">
+        SELECT
+        <include refid="districtColumnG"></include>
+        FROM [dbo].[GEO_BusinessDistrict] G
+    </sql>
+    <!--查找单个板块-->
+    <select id="getById"  parameterType="java.lang.Integer" resultType="com.hdc.entity.po.baseInfo.BusinessDistrictPo">
+        <include refid="selectFromDistrict"/>
+        WHERE G.BusinessDistrictID = #{value} AND G.IsDelete = 0
+    </select>
+</mapper>

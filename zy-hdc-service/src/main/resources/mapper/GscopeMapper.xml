@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hdc.service.mapper.GscopeMapper">
+    <sql id="gscopeColumnG">
+        G.[GscopeID]
+      ,G.[DistrictID]
+      ,G.[DistrictName]
+      ,G.[GscopeName]
+      ,G.[FullPY]
+      ,G.[FirstPY]
+      ,G.[Longitudes]
+      ,G.[Latitudes]
+      ,G.[Sequence]
+      ,G.[ShowInWeb]
+      ,G.[IsDelete]
+      ,G.[CreateTime]
+      ,G.[UpdateTime]
+    </sql>
+    <sql id="selectFromGscope">
+        SELECT
+        <include refid="gscopeColumnG"></include>
+        FROM [dbo].[V_HDC_GEO_Gscope] G
+    </sql>
+    <!--查找单个板块-->
+    <select id="getById"  parameterType="java.lang.Integer" resultType="com.hdc.entity.po.baseInfo.GscopePo">
+        <include refid="selectFromGscope"/>
+      WHERE G.GscopeID = #{value} AND G.IsDelete = 0
+    </select>
+</mapper>

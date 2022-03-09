@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.hdc.service.mapper.EstateMapper">
-
     <sql id="estateColumnS">
         E.[EstateID]
       ,E.[PANO]
@@ -102,6 +101,192 @@
       ,E.[ElectricityType]
       ,E.[WaterType]
       ,E.[EstateBusinessType]
+      ,E.[SaleCompany]
+      ,E.[PropertyManagementFeeDesc]
+      ,E.[ParentEstateID]
+      ,E.[IsBigEstate]
+      ,E.[GasType]
+      ,E.[BusinessDistrictID]
+      ,E.[BusinessDistrictName]
+    </sql>
+    <sql id="spParams">
+      @CityID=#{cityID},
+      @DistrictID=#{districtID},
+      @GscopeID=#{gscopeID},
+      @ZoneID=#{zoneID},
+      @EstateType=#{estateType},
+      @EstateName=#{estateName},
+      @EstateNameFullPY=#{estateNameFullPY},
+      @EstateNameFirstPY=#{estateNameFirstPY},
+      @EstateAlias=#{estateAlias},
+      @CertName=#{certName},
+      @CertNameFullPY=#{certNameFullPY},
+      @CertNameFirstPY=#{certNameFirstPY},
+      @PropertyRight=#{propertyRight},
+      @PropertyUsage=#{propertyUsage},
+      @ArchitectureType=#{architectureType},
+      @BuildingArea=#{buildingArea},
+      @CertAddress=#{certAddress},
+      @GeneralAddress=#{generalAddress},
+      @DetailAddress=#{detailAddress},
+      @Developer=#{developer},
+      @PropertyCompany=#{propertyCompany},
+      @PropertyCompanyTel=#{propertyCompanyTel},
+      @PropertyManagementFee=#{propertyManagementFee},
+      @AdvertisingDesign=#{advertisingDesign},
+      @DecorationSituation=#{decorationSituation},
+      @DesignCompany=#{designCompany},
+      @LandscapeCompany=#{landscapeCompany},
+      @ConstructionCompany=#{constructionCompany},
+      @ParkingProportion=#{parkingProportion},
+      @ParkingSpace=#{parkingSpace},
+      @ParkingFee=#{parkingFee},
+      @LandNumber=#{landNumber},
+      @GreeningRate=#{greeningRate},
+      @FloorRate=#{floorRate},
+      @ContractNumber=#{contractNumber},
+      @HandoverDate=#{handoverDate},
+      @OpeningDate=#{openingDate},
+      @LandUsage=#{landUsage},
+      @LandApproveDate=#{landApproveDate},
+      @CoverArea=#{coverArea},
+      @PropertyRightYears=#{propertyRightYears},
+      @CompletedYear=#{completedYear},
+      @Longitudes=#{longitudes},
+      @Latitudes=#{latitudes},
+      @BuildingNumber=#{buildingNumber},
+      @PropertyNumber=#{propertyNumber},
+      @AvgPrice=#{avgPrice},
+      @MinAvgPrice=#{minAvgPrice},
+      @MaxAvgPrice=#{maxAvgPrice},
+      @MinArea=#{minArea},
+      @MaxArea=#{maxArea},
+      @MainArea=#{mainArea},
+      @MainTotalPrice=#{mainTotalPrice},
+      @ArchitecturalStyle=#{architecturalStyle},
+      @IsHouseTypeImgLock=#{isHouseTypeImgLock},
+      @IsDynamicEstate=#{isDynamicEstate},
+      @Elevator_UnitNumber=#{elevator_UnitNumber},
+      @PreSaleLicense=#{preSaleLicense},
+      @RoomNoRule=#{roomNoRule},
+      @SaleAddress=#{saleAddress},
+      @SaleTEL=#{saleTEL},
+      @DataSource=#{dataSource},
+      @MarketLevel=#{marketLevel},
+      @ShowInWeb=#{showInWeb},
+      @IsLock=#{isLock},
+      @IsPublic=#{isPublic},
+      @PANO=#{pano},
+      @EstateDESC=#{estateDESC},
+      @AroundDESC=#{aroundDESC},
+      @AroundTraffic=#{aroundTraffic},
+      @AroundFacilitie=#{aroundFacilitie},
+      @EstateFeature=#{estateFeature},
+      @PlanFacilitie=#{planFacilitie},
+      @UserName=#{updateUserName},
+      @UserNo=#{updateUserNo},
+      @DwellingType=#{dwellingType},
+      @ArchitecturalStructure=#{architecturalStructure},
+      @HeatingType=#{heatingType},
+      @SyncCCES=#{syncCCES},
+      @SyncLianDong=#{syncLianDong},
+      @SyncFangYouQuan=#{syncFangYouQuan},
+      @PlanHouseNumber=#{planHouseNumber},
+      @IsNewEstate=#{isNewEstate},
+      @ProxyBeginTime=#{proxyBeginTime},
+      @ProxyEndTime=#{proxyEndTime},
+      @ElectricityType=#{electricityType},
+      @WaterType=#{WaterType},
+      @EstateBusinessType=#{estateBusinessType},
+      @SaleCompany=#{saleCompany},
+      @PropertyManagementFeeDesc=#{propertyManagementFeeDesc},
+      @ParentEstateID=#{parentEstateID},
+      @IsBigEstate=#{isBigEstate},
+      @GasType=#{gasType},
+      @BusinessDistrictID=#{businessDistrictID}
+    </sql>
+    <sql id="searchByCriteriaWhere">
+        WHERE [CityId] = #{cityId} AND [IsDelete] = 0 AND [IsRecycleBin] = 0
+        <if test="estateName!=null and estateName!='' ">
+            AND  (EstateName LIKE '%'+ #{estateName} + '%' OR  [EstateNameFullPY] LIKE '%'+ #{estateName} + '%' OR [EstateNameFirstPY] LIKE '%'+ #{estateName}+ '%' OR [EstateAlias] LIKE '%' + #{estateName}+ '%')
+        </if>
+        <if test="certName!=null and certName!='' ">
+            AND  (CertName LIKE #{estateName}+ '%' OR [CertNameFullPY] LIKE #{estateName}+ '%' OR [CertNameFirstPY] LIKE #{estateName}+ '%')
+        </if>
+        <if test="detailAddress!=null and detailAddress!='' ">
+            AND DetailAddress LIKE #{detailAddress}+ '%'
+        </if>
+        <if test="districtID!=null and districtID!=0 ">
+            AND DistrictID =#{districtID}
+        </if>
+        <if test="zoneID!=null and zoneID!=0 ">
+            AND ZoneID =#{zoneID}
+        </if>
+        <if test="gscopeID!=null and gscopeID!=0 ">
+            AND DistrictID =#{gscopeID}
+        </if>
+        <if test="isBigEstate!=null">
+            AND IsBigEstate =#{isBigEstate}
+        </if>
+        <if test="parentEstateID!=null and parentEstateID!=0 ">
+            AND ParentEstateID =#{parentEstateID}
+        </if>
+        <if test="businessDistrictID!=null and businessDistrictID!=0 ">
+            AND BusinessDistrictID =#{businessDistrictID}
+        </if>
+        <if test="schoolID!=null and schoolID!=0 ">
+            AND EstateID IN (
+            select  EstateID from [dbo].[ORM_Estate_School] where SchoolID=#{schoolID}
+            union all
+            select distinct(EstateID) from [dbo].[ORM_Building_School]  buildingSchool
+            inner join [dbo].[EST_Building] building on buildingSchool.[BuildingID]=building.[BuildingID]
+            where buildingSchool.SchoolID=#{schoolID}
+            )
+        </if>
+        <if test="isHouseTypeImgLock!=null ">
+            AND  IsHouseTypeImgLock = #{isHouseTypeImgLock}
+        </if>
+
+        <if test="isLock!=null  and isLock==true">
+            AND IsLock = #{isLock}
+        </if>
+        <if test="isLock!=null  and isLock==false">
+            AND (IsLock =#{isLock} or IsLock IS NULL)
+        </if>
+        <if test="estateID!=null  and estateID!=0">
+            EstateID = #{estateID}
+        </if>
+        <if test="estateIDs!=null  and estateIDs.size()>0">
+            AND EstateID IN
+            <foreach collection="ids" item="item" index="index" open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+        <if test="estateCodes!=null  and estateCodes.size()>0">
+            AND EstateCode IN
+            <foreach collection="ids" item="item" index="index" open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+        <if test="isPublic!=null  and isPublic==true">
+            AND IsPublic =  #{isPublic}
+        </if>
+        <if test="estateBusinessType!=null  and estateBusinessType!=0">
+            AND EstateBusinessType =#{estateBusinessType}
+        </if>
+        <if test="marketLevel!=null  and marketLevel!=0">
+            AND EstateBusinessType = #{marketLevel}
+        </if>
+        <if test="lineID!=null  and lineID!=0">
+            AND EstateID IN (
+            SELECT
+            [EstateID]
+            FROM [V_HDC_ORM_Estate_Station] WHERE LineID = {lineID}
+            <if test="stationID!=null  and stationID!=0">
+                AND StationID = #{stationID}
+            </if>
+            )
+        </if>
     </sql>
     <sql id="selectFromEstate">
         SELECT
@@ -113,4 +298,356 @@
         <include refid="selectFromEstate"></include>
         WHERE E.EstateID = #{value}
     </select>
+
+  <!--根据楼盘id删除楼盘（楼盘管理删除）-->
+  <delete id="deleteEstate" >
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+    <if test="ids!=null and ids.size() >0">
+      <foreach collection="ids" item="item" index="index" open="" close="" separator="">
+        INSERT INTO @IDs VALUES(#{item});
+      </foreach>
+    </if>
+      EXEC [dbo].[SP_HDC_EDIT_EST_Estate]
+		      @OperationType = 'DELETE',
+          @EstateIDs = @IDs,
+          @UserName = #{userName},
+          @UserNo = #{userNo}
+  </delete>
+
+  <!--根据楼盘id删除楼盘（楼盘管理删除先进入回收站）-->
+  <delete id="trashEstate">
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+    <if test="ids!=null and ids.size() >0">
+      <foreach collection="ids" item="item" index="index" open="" close="" separator="">
+        INSERT INTO @IDs VALUES(#{item});
+      </foreach>
+    </if>
+      EXEC [dbo].[SP_HDC_EDIT_EST_Estate]
+		      @OperationType = 'TRASH',
+          @EstateIDs = @IDs,
+          @UserName = #{userName},
+          @UserNo = #{userNo}
+  </delete>
+  <!--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++楼盘图片++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
+  <!--楼盘图片 小区图-->
+  <select id="batchInsertEstateImg"  parameterType="com.hdc.entity.po.estate.InsertEstateImgPo" resultType="java.lang.Integer">
+      DECLARE @EstateImgs [dbo].[TYPE_TABLE_EstateImg]
+    <if test="estateImgs!=null and estateImgs.size() >0">
+      <foreach collection="estateImgs" item="item" index="index" open="" close="" separator="">
+        INSERT INTO @EstateImgs (EstateImgID,ImgPath, ImgType, ImgSubType, ImgTitle,BuildingID,ImgDesc, IsDefault,Sequence, IsDelete) VALUES
+        (#{item.estateImgID},#{item.imgPath},#{item.imgType},#{item.imgSubType},#{item.imgTitle},#{item.buildingID}
+        ,#{item.imgDesc},#{item.isDefault},#{item.sequence},#{item.isDelete});
+      </foreach>
+    </if>
+      EXEC [dbo].[SP_EDIT_EST_EstateImg]
+          @EstateID = #{estateID},
+          @EstateImgs =@EstateImgs,
+          @UserName = #{userName},
+          @UserNo = #{userNo}
+          @ImageType = #{imageType}
+  </select>
+  <!--添加户型图-->
+  <select id="batchInsertHouseTypeImg"  parameterType="com.hdc.entity.po.estate.InsertHouseTypeImgPo" resultType="java.lang.Integer">
+      DECLARE @HouseTypeImgs [dbo].[TYPE_TABLE_HouseTypeImg]
+    <if test="estateImgs!=null and estateImgs.size() >0">
+      <foreach collection="houseTypeImgs" item="item" index="index" open="" close="" separator="">
+        INSERT INTO @HouseTypeImgs (HouseTypeImgID, HouseTypeName, RoomNumber, HallNumber, ToiletNumber,
+        BalconyNumber, KitchenNumber, GardenNumber, BuildingArea, ActualArea, ShareArea, ImgPath, HouseTypeDESC,
+        IsDelete, IsMain) VALUES
+        (#{item.houseTypeImgID},#{item.houseTypeName},#{item.roomNumber},#{item.hallNumber},#{item.toiletNumber#,
+        #{item.balconyNumber},#{item.kitchenNumber},#{item.gardenNumber},#{item.buildingArea#,
+        #{item.actualArea},#{item.shareArea},#{item.imgPath},#{item.houseTypeDESC#,
+        #{item.isDelete},#{item.isMain})
+      </foreach>
+    </if>
+      EXEC [dbo].[SP_EDIT_EST_HouseTypeImg]
+          @EstateID =#{estateID},
+          @HouseTypeImgs =@HouseTypeImgs,
+          @UserName = #{userName},
+          @UserNo =  #{userNo}
+  </select>
+  <!--判断楼盘是否存在-->
+  <select id="existsEstate" resultType="java.lang.Integer">
+        SELECT COUNT(0) FROM [dbo].[V_HDC_EST_Estate] AS E
+        WHERE E.CityID = #{cityId} AND E.IsDelete = 0 AND  E.[IsRecycleBin] = 0 AND E.DistrictID = #{districtID}  AND E.EstateName = #{estateName}
+    <if test="estateID!=null and estateID!=0">
+      EstateID != #{estateID}
+    </if>
+  </select>
+  <!--学校楼盘对应关系-->
+  <select id="getBuildingEstateBySchoolId" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.estate.EstateSchoolPo">
+      SELECT DISTINCT
+        B.SchoolID,B.SchoolName, estate.EstateID,estate.EstateName,estate.CreateTime, estate.UpdateTime
+      FROM [dbo].[ORM_Building_School] A
+        JOIN [dbo].[EDU_School] B ON A.SchoolID=B.SchoolID
+        JOIN [dbo].[EST_Building] C
+        ON A.[BuildingID]=C.[BuildingID]
+        JOIN [dbo].[EST_Estate] estate ON estate.EstateID=C.EstateID
+      WHERE B.SchoolID= #{value}
+	</select>
+
+  <!--根据楼盘id 获取楼盘 小区图 栋座图-->
+  <select id="getEstateImgByEstateId" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.estate.EstateImgPo" >
+    SELECT [EstateImgID]
+            ,E.[EstateID]
+            ,E.[BuildingID]
+            ,B.[BuildingName]
+            ,[ImgPath]
+            ,[ImgType]
+            ,[ImgSubType]
+            ,[ImgTitle]
+            ,[ImgDesc]
+            ,[IsDefault]
+            ,E.[Sequence]
+            ,E.[IsDelete]
+            ,E.[CreateTime]
+            ,E.[UpdateTime]
+    FROM  [EST_EstateImg] AS E
+      LEFT JOIN [EST_Building] AS B ON E.[BuildingID] = B.[BuildingID]
+    WHERE E.[IsDelete] = 0 AND  E.EstateID =#{value}
+    </select>
+  <!--行家楼盘、端口对应关系-->
+  <select id="getEstatePeerCompanyByEstateId" parameterType="java.lang.Integer"  resultType="com.hdc.entity.po.estate.EstatePeerCompanyEstatePo" >
+    SELECT [EstateID]
+            ,[EnumItemID]
+            ,[ItemName]
+            ,[PeerEstate]
+            ,[EnumID]
+            ,[EnumDescription]
+    FROM [V_HDC_ORM_EstateID_PeerCompanyEstate]  WHERE EstateID =#{value}
+    </select>
+
+  <!--学校楼盘对应关系-->
+  <select id="getEstateSchoolByEstateId" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.estate.EstateSchoolPo">
+    SELECT  [SchoolID]
+            ,[SchoolName]
+            ,[EstateID]
+            ,[EstateName]
+            ,[CreateTime]
+            ,[UpdateTime]
+    FROM [dbo].[V_HDC_ORM_Estate_School]  WHERE EstateID =#{value}
+    </select>
+
+    <!--学校楼盘对应关系-->
+    <select id="getEstateSchoolBySchoolId" parameterType="java.lang.Integer"   resultType="com.hdc.entity.po.estate.EstateSchoolPo">
+      SELECT  [SchoolID]
+                ,[SchoolName]
+                ,[EstateID]
+                ,[EstateName]
+                ,[CreateTime]
+                ,[UpdateTime]
+        FROM [dbo].[V_HDC_ORM_Estate_School]  WHERE SchoolID =#{value}
+    </select>
+  <!--地铁楼盘对应关系-->
+  <select id="getEstateStationByEstateId" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.estate.EstateStationPo">
+    SELECT
+      [EstateID]
+            ,[LineID]
+            ,[LineName]
+            ,[StationID]
+            ,[StationName]
+            ,[CreateTime]
+            ,[UpdateTime]
+    FROM [V_HDC_ORM_Estate_Station]  WHERE EstateID =#{value}
+    </select>
+
+  <!--根据地铁线路id和站点id获取地铁楼盘对应关系-->
+  <select id="getEstateStationByLineId" resultType="com.hdc.entity.po.estate.EstateStationPo">
+      SELECT
+      [EstateID]
+      ,[LineID]
+      ,[LineName]
+      ,[StationID]
+      ,[StationName]
+      ,[CreateTime]
+      ,[UpdateTime]
+  FROM [V_HDC_ORM_Estate_Station]  WHERE LineID =#{lineId}
+    <if test="stationId!=null and stationId!=0">
+      StationID = #{stationId}
+    </if>
+  </select>
+
+
+  <!--根据楼盘id 获取户型图信息-->
+  <select id="getHouseTypeImgByEstateId"  parameterType="java.lang.Integer"  resultType="com.hdc.entity.po.estate.EstateTypeImgPo" >
+    SELECT [HouseTypeImgID]
+            ,[EstateID]
+            ,[HouseTypeName]
+            ,[RoomNumber]
+            ,[HallNumber]
+            ,[ToiletNumber]
+            ,[BalconyNumber]
+            ,[KitchenNumber]
+            ,[GardenNumber]
+            ,[BuildingArea]
+            ,[ActualArea]
+            ,[ShareArea]
+            ,[ImgPath]
+            ,[HouseTypeDESC]
+            ,[IsDelete]
+            ,[IsMain]
+            ,[CreateTime]
+            ,[UpdateTime]
+    FROM [dbo].[EST_HouseTypeImg] WHERE [IsDelete] = 0 AND  EstateID = #{value}
+    ORDER BY HouseTypeName DESC
+  </select>
+
+  <!--查找正在使用的户型图-->
+  <select id="getInUseHouseTypeImgByEstateId" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+    SELECT O.HouseTypeImgID
+    FROM EST_House H
+           LEFT JOIN ORM_House_HouseTypeImg O ON H.HouseID = O.HouseID
+    WHERE H.IsDelete = 0 AND O.HouseTypeImgID IS NOT NULL AND H.EstateID =  #{value}
+    GROUP BY O.HouseTypeImgID
+  </select>
+
+  <!--根据房间映射表查询栋座信息-->
+  <select id="getORMEstateID"  parameterType="java.util.UUID"  resultType="com.hdc.entity.po.estate.EstateMappingPlusIDPo">
+    SELECT  [EstateID]
+            ,[EstateCode]
+            ,[APlusID]
+            ,[CreateTime]
+            ,[UpdateTime]
+    FROM [ORM_EstateID] WHERE [APlusID] =#{value}
+   </select>
+
+
+  <!--添加楼盘信息 INSERT-->
+  <select id="insert" parameterType="com.hdc.entity.po.estate.EstatePo"  resultType="java.lang.Integer">
+      DECLARE @SchoolIds [dbo].[TYPE_TABLE_intID]
+    <if test="schoolIds!=null and schoolIds.size() >0">
+      <foreach collection="schoolIds" item="item" index="index" open="" close="" separator="">
+        INSERT INTO @SchoolIds VALUES(#{item});
+      </foreach>
+    </if>
+      DECLARE @StationIds [dbo].[TYPE_TABLE_intID]
+    <if test="stationIds!=null and stationIds.size() >0">
+      <foreach collection="stationIds" item="item" index="index" open="" close="" separator="">
+        INSERT INTO @StationIds VALUES(#{item});
+      </foreach>
+    </if>
+      DECLARE @PeerCompanyEstates [dbo].[TYPE_TABLE_PeerCompanyEstate]
+    <if test="estatePeerCompanyEstates!=null and estatePeerCompanyEstates.size() >0">
+      <foreach collection="estatePeerCompanyEstates" item="item" index="index" open="" close="" separator="">
+        INSERT INTO @PeerCompanyEstates (EnumItemID, PeerEstate) VALUES(#{item.enumItemID},#{item.peerEstate});
+      </foreach>
+    </if>
+      EXEC	[dbo].[SP_HDC_EDIT_EST_Estate]
+		      @OperationType = 'ADD',
+        @SchoolIDs = @SchoolIds,
+        @StationIDs = @StationIds,
+        @PeerCompanyEstates =  @PeerCompanyEstates,
+    <include refid="spParams" />
+  </select>
+
+    <select id="searchByCriteria"  parameterType="com.hdc.entity.po.criteria.EstateCriteria" resultType="com.hdc.entity.po.estate.EstatePo">
+        SELECT
+        <include refid="estateColumnS" />
+        FROM [dbo].[V_HDC_EST_Estate]
+        <include refid="searchByCriteriaWhere" />
+        ORDER BY ${orderBySQL}
+    </select>
+
+    <!--根据楼盘EstateCode 集合查询楼盘信息-->
+    <select id="searchEstateByCode" parameterType="com.hdc.entity.po.criteria.EstateCriteria" resultType="com.hdc.entity.po.estate.EstatePo">
+        <include refid="selectFromEstate"></include>
+        <include refid="searchByCriteriaWhere" ></include>
+    </select>
+
+    <!--楼盘二级市场转三级市场-->
+    <select id="setMarketLevelToThreeByEstateId" resultType="java.lang.Integer">
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        <if test="estateIds!=null and estateIds.size() >0">
+            <foreach collection="estateIds" item="item" index="index" open="" close="" separator="">
+                INSERT INTO @IDs VALUES(#{item});
+            </foreach>
+        </if>
+          EXEC [dbo].[SP_HDC_EDIT_EST_MarketLevel]
+          @EstateIDs = @IDs
+    </select>
+
+    <!--导入更新不一致楼层-->
+    <update id="batchEditBuildingFloor" >
+        <if test="floorPos!=null and floorPos.size() >0">
+            <foreach collection="floorPos" item="item" index="index" open="" close="" separator="">
+                UPDATE  [EST_Building]  SET [UpdateTime] = GETDATE(),[TotalFloors] = #{item.totalFloors} WHERE [BuildingID] = #{item.buildingID}
+            </foreach>
+        </if>
+    </update>
+    <!--计算导入楼盘下栋座下房间数量-->
+    <update id="calcBuildingNumber" >
+       UPDATE ESB  SET UpdateTime= GETDATE(),[RoomNumber] = H.num FROM [EST_Building] ESB
+           JOIN (SELECT eh.BuildingID,COUNT(eh.BuildingID) num FROM [Est_House] AS eh
+           JOIN Est_Building AS b ON b.BuildingID = eh.BuildingID  AND B.[IsDelete] = 0 AND B.IsRecycleBin =0
+           WHERE eh.IsDelete=0 AND eh.IsRecycleBin =0 GROUP BY eh.BuildingID ) AS H
+           ON H.BuildingID = ESB.BuildingID  WHERE ESB.[EstateID] IN
+       <if test="estateIds!=null and estateIds.size() >0">
+           <foreach collection="estateIds" item="item" index="index" open="(" close=")" separator=",">
+               #{item}
+           </foreach>
+       </if>
+    </update>
+    <update id="setEstatePublicState">
+      UPDATE EST_Estate SET IsPublic = #{isPublic} ,UpdateTime=GETDATE(),UpdateUserName= #{userName},UpdateUserNo= #{userNo} WHERE EstateID IN
+        <if test="estateIds!=null and estateIds.size() >0">
+            <foreach collection="estateIds" item="item" index="index" open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+    </update>
+
+    <!--转移楼盘区域-->
+    <update id="transferEstate">
+      UPDATE [EST_Estate] SET UpdateTime= GETDATE(),[GscopeID] = #{gscopeID},[ZoneID] = #{zoneID} WHERE EstateID IN
+        <if test="estateIds!=null and estateIds.size() >0">
+            <foreach collection="estateIds" item="item" index="index" open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+    </update>
+    <!--根据楼盘id 修改楼盘信息 UPDATE-->
+    <update id="updateById" parameterType="com.hdc.entity.po.estate.EstatePo">
+      DECLARE @SchoolIds [dbo].[TYPE_TABLE_intID]
+        DECLARE @SchoolIds [dbo].[TYPE_TABLE_intID]
+        <if test="schoolIds!=null and schoolIds.size() >0">
+            <foreach collection="schoolIds" item="item" index="index" open="" close="" separator="">
+                INSERT INTO @SchoolIds VALUES(#{item});
+            </foreach>
+        </if>
+        DECLARE @StationIds [dbo].[TYPE_TABLE_intID]
+        <if test="stationIds!=null and stationIds.size() >0">
+            <foreach collection="stationIds" item="item" index="index" open="" close="" separator="">
+                INSERT INTO @StationIds VALUES(#{item});
+            </foreach>
+        </if>
+        DECLARE @PeerCompanyEstates [dbo].[TYPE_TABLE_PeerCompanyEstate]
+        <if test="estatePeerCompanyEstates!=null and estatePeerCompanyEstates.size() >0">
+            <foreach collection="estatePeerCompanyEstates" item="item" index="index" open="" close="" separator="">
+                INSERT INTO @PeerCompanyEstates (EnumItemID, PeerEstate) VALUES(#{item.enumItemID},#{item.peerEstate});
+            </foreach>
+        </if>
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+      INSERT INTO @IDs VALUES(#EstateID#)
+      EXEC [dbo].[SP_HDC_EDIT_EST_Estate]
+		       @OperationType = 'UPDATE',
+           @EstateIDs = @IDs,
+           @SchoolIDs = @SchoolIds,
+          @StationIDs = @StationIds,
+          @PeerCompanyEstates = @PeerCompanyEstates,
+        <include refid="spParams" />
+    </update>
+
+    <!--删除户型图-->
+    <update id="deleteHouseTypeImg" >
+			UPDATE A
+			SET A.[IsDelete]=1,UpdateTime=GETDATE(),UpdateUserNO=#{userNo},UpdateUserName=#{userName}
+			FROM [dbo].[EST_HouseTypeImg] A
+			WHERE EstateID=#{estateID} AND IsDelete=0
+        <if test="allHouseTypeImg!=null and allHouseTypeImg.size() >0">
+            AND [HouseTypeImgID] NOT IN
+            <foreach collection="allHouseTypeImg" item="item" index="index" open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+    </update>
 </mapper>
