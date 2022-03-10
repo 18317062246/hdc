@@ -104,7 +104,7 @@ public class EstatePo {
     /**
      * 物业用途
      **/
-    public Integer propertyUsage;
+    public List<Integer> propertyUsages;
 
     /**
      * 建筑类型
@@ -571,10 +571,6 @@ public class EstatePo {
      **/
     public String businessDistrictName;
     /**
-     * 楼盘表附加工商写字楼信息
-     **/
-    public EstateUplinkInfoPo uplinkInfo;
-    /**
      * 创建用户
      **/
     public String createUserNo;
@@ -605,4 +601,8 @@ public class EstatePo {
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date updateTime;
+    /**
+     * 楼盘表附加工商写字楼信息
+     **/
+    public EstateUplinkInfoPo uplinkInfo;
 }

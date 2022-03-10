@@ -116,7 +116,7 @@ public class EstateService {
         try {
             result = estateDao.insert(estate);
         } catch (Exception ex) {
-            Throwable throwable = new Throwable(ex.getMessage());
+            Throwable throwable = new Throwable("DistrictNotDelete%s");
             throw new RuntimeException(throwable);
         }
         //写字楼添加附属信息

@@ -1,9 +1,9 @@
-package com.hdc.service.controller.baseInfo;
+package com.hdc.service.controller.estate;
 
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.buildingStreet.AddOrUpdateBuildingStreetRequest;
 import com.hdc.entity.dto.request.buildingStreet.GetBuildingStreetByBuildingIdRequest;
-import com.hdc.entity.po.baseInfo.BuildingStreetPo;
+import com.hdc.entity.po.building.BuildingStreetPo;
 import com.hdc.service.service.baseInfo.BuildingStreetService;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;

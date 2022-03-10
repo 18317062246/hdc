@@ -11,29 +11,13 @@ import java.math.BigDecimal;
 public class BuildingUplinkInfoPo {
     public Long buildingID;
     /**
-     * 低层从
-     **/
-    public Integer floorLowFrom;
+     * 最低楼层
+     */
+    public Integer lowestMappingFloorID;
     /**
-     * 低层到
-     **/
-    public Integer floorLowTo;
-    /**
-     * 中层从
-     **/
-    public Integer floorMidFrom;
-    /**
-     * 中层到
-     **/
-    public Integer floorMidTo;
-    /**
-     * 高层从
-     **/
-    public Integer floorHighFrom;
-    /**
-     * 高层到
-     **/
-    public Integer floorHighTo;
+     * 最高楼层
+     */
+    public Integer highestMappingFloorID;
     /**
      * 物业等级
      **/
@@ -46,10 +30,12 @@ public class BuildingUplinkInfoPo {
      * 标准层面积
      **/
     public BigDecimal floorArea;
+
     /**
      * 实用率
      **/
     public BigDecimal areaNetRate;
+
     /**
      * 大厦布局
      **/
@@ -63,29 +49,13 @@ public class BuildingUplinkInfoPo {
      **/
     public String elevatorBrand;
     /**
-     * 空调系统
+     * 空调计费方式
      **/
     public String airConditioning;
     /**
-     * 空调计费方
-     **/
-    public String airFeeType;
-    /**
      * 空调费
      **/
-    public BigDecimal airFee;
-    /**
-     * 空调加班费
-     **/
-    public String airOverTimeFee;
-    /**
-     * 空调类型
-     **/
-    public Integer airConditioningType;
-    /**
-     * 空调开放时
-     **/
-    public String airConditioningOpenTime;
+    public String airFeeDesc;
     /**
      * 网络
      **/
@@ -98,10 +68,6 @@ public class BuildingUplinkInfoPo {
      * 知名公司
      **/
     public String wellKnownCompany;
-    /**
-     * 空调计量单
-     **/
-    public String airFeeUnitName;
     /**
      * 注册地址
      **/
@@ -138,20 +104,34 @@ public class BuildingUplinkInfoPo {
      * 配套设施
      **/
     public String supportingFacilities;
+
     /**
-     * 特色介绍
+     * 安防系统
      **/
-    public String features;
+    public String securitySystems;
     /**
-     * 迁入时间年
+     * 安防系统
      **/
-    public Integer moveInYear;
+    public String propertyCompanyTel;
     /**
-     * 迁入时间月
+     * 销售公司
      **/
-    public Integer moveInMonth;
+    public String saleCompany;
     /**
-     * 迁入时间日
+     * 销售电话
      **/
-    public Integer moveInDay;
+    public String saleTEL;
+
+    /**
+     * 空调类型
+     **/
+    public Integer airConditioningType;
+    /**
+     * 空调计费方式
+     **/
+    public String airFeeType;
+    /**
+     * 空调开放时间
+     **/
+    public String airConditioningOpenTime;
 }

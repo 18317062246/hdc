@@ -1,6 +1,6 @@
 package com.hdc.service.mapper;
 
-import com.hdc.entity.po.baseInfo.BuildingStreetPo;
+import com.hdc.entity.po.building.BuildingStreetPo;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
 

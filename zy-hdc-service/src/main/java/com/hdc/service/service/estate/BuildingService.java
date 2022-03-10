@@ -173,7 +173,7 @@ public class BuildingService {
         List<String> names = new ArrayList<>();
         request.getBuildings().forEach((x) -> {
             names.add(x.getBuildingName());
-            x.setPropertyUsage(estate.getPropertyUsage());
+            x.setPropertyUsages(estate.getPropertyUsages());
         });
         buildings.forEach((x) -> {
             if (names.contains(x.getBuildingName())) {

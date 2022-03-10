@@ -128,7 +128,7 @@ public enum ResultCode {
     /**
      * 行政区下有{},无法删除
      **/
-    DistrictNotDelete(0x00000405, "要删除的行政区下还有{0}，请转移后再执行此操作"),
+    DistrictNotDelete(0x00000405, "要删除的行政区下还有%s，请转移后再执行此操作"),
     /**
      * 行政区未找到
      **/

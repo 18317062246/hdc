@@ -42,7 +42,7 @@ public class BuildingPo {
     /**
      * 物业类型  --modify zh 物业用途 2018.6.5
      **/
-    public Integer propertyUsage;
+    public List<Integer> propertyUsages;
 
     /**
      * 物业类型 名称  --modify zh 物业用途 名称 2018.6.5
@@ -277,6 +277,10 @@ public class BuildingPo {
      **/
     public String buildingNameFullPY;
     /**
+     * 名称首拼
+     **/
+    public String buildingNameFirstPY;
+    /**
      * 占用面积
      **/
     public Integer buildingArea;
@@ -284,4 +288,8 @@ public class BuildingPo {
      * 禁止修改
      **/
     public Boolean denyUpdateFloor;
+    /**
+     * 附加工商写字楼信息
+     **/
+    public BuildingUplinkInfoPo uplinkInfo;
 }
