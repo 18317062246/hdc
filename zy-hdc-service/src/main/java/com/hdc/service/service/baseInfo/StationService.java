@@ -27,6 +27,10 @@ public class StationService {
      * 根据地铁站ID查找地铁站
      */
     public StationPo getStationById(GetStationByIdRequest request) {
+        if (request.getStationId() <= 0)
+        {
+            throw new RuntimeException(ResultCode.StationNotFound.getCode().toString());
+        }
         return stationDao.getById(request.getStationId());
     }
 
@@ -94,7 +98,9 @@ public class StationService {
      * 根据地铁站ID列表批量删除地铁站
      */
     public Integer batchDeleteStation(BatchDeleteStationRequest request) {
-        return stationDao.batchDeleteStation(request);
+        Integer integer = stationDao.batchDeleteStation(request);
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Delete,"地铁点:" + request.getStationIdList().toString());
+        return integer;
     }
 
     /**

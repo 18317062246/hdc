@@ -16,4 +16,9 @@ public class CheckDistrictNameRequest {
     *行政区id
     **/
     public Integer districtId;
+
+    /**
+     *城市id
+     **/
+    public Integer cityId;
 }

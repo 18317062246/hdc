@@ -55,7 +55,10 @@ public class StoreService {
      * 根据门店id删除门店信息
      */
     public Integer deleteStore(DeleteStoreRequest request) {
-        return storeDao.deleteStore(request);
+        Integer integer = storeDao.deleteStore(request);
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Store, OpertionTypeEnum.Delete, "添加门店ID:"+request.getStoreId());
+
+        return integer;
     }
 
     /**
@@ -120,6 +123,10 @@ public class StoreService {
      * 根据id查找门店信息
      */
     public StorePo getStoreById(GetStoreByIdRequest request) {
+        if (request.getStoreId() <= 0)
+        {
+            throw new RuntimeException(ResultCode.StoreNotFound.getCode().toString());
+        }
         return storeDao.getById(request.getStoreId());
     }
 }

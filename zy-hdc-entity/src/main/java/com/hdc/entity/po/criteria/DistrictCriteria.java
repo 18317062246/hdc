@@ -1,14 +1,23 @@
 package com.hdc.entity.po.criteria;
 
+import com.hdc.entity.dto.BaseSearch;
 import lombok.Data;
 
 /**
  * 行政区搜索
  * */
 @Data
-public class DistrictCriteria {
+public class DistrictCriteria extends BaseSearch {
     /**
      * 行政区名字匹配
      */
     public String districtNameMatch;
+
+    public Integer cityId;
+
+
+    /**
+     * 排序
+     **/
+    public String orderBySQL = "UpdateTime DESC";
 }

@@ -53,7 +53,7 @@
         IsDelete = 0
         AND  lineID = #{lineID}
     </select>
-    <select id="checkLineName" resultType="java.lang.Integer" parameterType="com.hdc.entity.dto.request.line.CheckLineNameRequest">
+    <select id="checkLineName" resultType="java.lang.Integer">
         SELECT COUNT(1) FROM [dbo].[TFC_Line] L
         <where>
             L.IsDelete = 0
