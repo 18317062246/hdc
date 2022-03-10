@@ -12,6 +12,6 @@ public class AddStreetRequest {
     /**
      * 街道信息
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
-    public StreetPo nodel;
+    @ApiModelProperty(value = "街道信息", required = true)
+    public StreetPo model;
 }

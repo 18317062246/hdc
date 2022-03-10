@@ -13,6 +13,6 @@ public class BatchDeleteSchoolRequest {
     /**
      * 学校Id列表
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "学校Id列表", required = true)
     public List<Integer> schoolIdList;
 }

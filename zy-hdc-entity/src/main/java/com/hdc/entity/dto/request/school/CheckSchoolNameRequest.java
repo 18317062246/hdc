@@ -11,7 +11,7 @@ public class CheckSchoolNameRequest {
     /**
      * 学校名
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "学校名", required = true)
     public String schoolName;
 
     /**

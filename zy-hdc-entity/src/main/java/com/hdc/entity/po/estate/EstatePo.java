@@ -565,7 +565,7 @@ public class EstatePo {
     /**
      * 业务行政区ID
      **/
-    public String businessDistrictID;
+    public Integer businessDistrictID;
     /**
      * 业务行政区名称
      **/

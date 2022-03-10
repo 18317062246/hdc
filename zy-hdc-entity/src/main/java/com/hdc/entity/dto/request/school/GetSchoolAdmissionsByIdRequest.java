@@ -11,6 +11,6 @@ public class GetSchoolAdmissionsByIdRequest {
     /**
      * ID
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "ID", required = true)
     public Integer admissionsID;
 }

@@ -13,18 +13,18 @@ public class TransferEstateRequest {
     /**
      * 楼盘信息
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "楼盘信息", required = true)
     public List<Integer> ids;
 
     /**
      * 地理片区id
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "地理片区id", required = true)
     public Integer zoneID;
 
     /**
      * 板块id
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "板块id", required = true)
     public Integer gscopeID;
 }

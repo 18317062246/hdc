@@ -10,7 +10,7 @@ import lombok.Data;
 @Data
 public class EditBuildingRequest {
     /**
-     * 楼盘信息
+     * 栋座请求信息
      **/
     @ApiModelProperty(value = "栋座请求信息", required = true)
     public BuildingPo model;

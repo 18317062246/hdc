@@ -13,11 +13,11 @@ public class SetEstatePublicStateRequest {
     /**
      * 楼盘id列表
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "楼盘id列表", required = true)
     public List<Integer> estateIds;
     /**
      * 是否是公共盘
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "是否是公共盘", required = true)
     public Boolean isPublic;
 }

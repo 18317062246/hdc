@@ -1,6 +1,7 @@
 package com.hdc.entity.dto.request.estate;
 
 import com.hdc.entity.po.estate.EstateTypeImgPo;
+import com.hdc.entity.po.house.HouseTypeImgPo;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
@@ -19,8 +20,8 @@ public class AddHouseTypeImgRequest {
 
 
     /**
-     * 户型图片信息h
+     * 户型图片信息
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
-    public List<EstateTypeImgPo> houseTypeImgs;
+    @ApiModelProperty(value = "户型图片信息", required = true)
+    public List<HouseTypeImgPo> houseTypeImgs;
 }

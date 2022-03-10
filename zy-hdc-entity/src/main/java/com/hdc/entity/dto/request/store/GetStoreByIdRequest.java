@@ -11,6 +11,6 @@ public class GetStoreByIdRequest {
     /**
      * 门店id
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "门店id", required = true)
     public Integer storeId;
 }

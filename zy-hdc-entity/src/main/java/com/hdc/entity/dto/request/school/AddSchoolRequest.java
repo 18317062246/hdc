@@ -12,6 +12,6 @@ public class AddSchoolRequest {
     /**
      * 学校信息
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "学校信息", required = true)
     public SchoolPo model;
 }

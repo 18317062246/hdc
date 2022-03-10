@@ -17,7 +17,7 @@ public class UpdateBuildingCompleteYearRequest {
     /**
      * 栋座id
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "栋座id信息", required = true)
     public List<Long> buildingIds;
 
     /**

@@ -11,7 +11,7 @@ public class CheckStationNameRequest {
     /**
      * 地铁站名
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "地铁站名", required = true)
     public String stationName;
 
     /**

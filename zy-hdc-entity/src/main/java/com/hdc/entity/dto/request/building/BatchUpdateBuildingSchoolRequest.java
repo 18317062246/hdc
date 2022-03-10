@@ -13,11 +13,11 @@ public class BatchUpdateBuildingSchoolRequest {
     /**
      * 学校列表
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "学校列表", required = true)
     public List<Integer> schoolIds;
     /**
      * 栋座列表
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "栋座列表", required = true)
     public List<Long> buildingIds;
 }
