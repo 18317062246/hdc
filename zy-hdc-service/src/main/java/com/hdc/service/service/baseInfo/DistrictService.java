@@ -48,11 +48,11 @@ public class DistrictService {
      * 添加行政区
      */
     public Integer addDistrict(AddDistrictRequest request) {
-        request.getModel().setCityId(authUserUtils.getCurrentCityId());
+        request.getModel().setCityID(authUserUtils.getCurrentCityId());
         CheckDistrictNameRequest checkDistrictNameRequest = new CheckDistrictNameRequest();
         checkDistrictNameRequest.setDistrictId(request.getModel().getDistrictID());
         checkDistrictNameRequest.setDistrictName(request.getModel().getDistrictName());
-        checkDistrictNameRequest.setCityId(request.getModel().getCityId());
+        checkDistrictNameRequest.setCityId(request.getModel().getCityID());
         Boolean checkName = districtDao.checkDistrictNameRequest(checkDistrictNameRequest);
         if (!checkName){
             throw new RuntimeException(ResultCode.DistrictExists.getCode().toString());
@@ -66,11 +66,11 @@ public class DistrictService {
      * 根据ID更新行政区信息
      */
     public Integer updateDistrict(UpdateDistrictRequest request) {
-        request.getModel().setCityId(authUserUtils.getCurrentCityId());
+        request.getModel().setCityID(authUserUtils.getCurrentCityId());
         CheckDistrictNameRequest checkDistrictNameRequest = new CheckDistrictNameRequest();
         checkDistrictNameRequest.setDistrictId(request.getModel().getDistrictID());
         checkDistrictNameRequest.setDistrictName(request.getModel().getDistrictName());
-        checkDistrictNameRequest.setCityId(request.getModel().getCityId());
+        checkDistrictNameRequest.setCityId(request.getModel().getCityID());
         Boolean checkName = districtDao.checkDistrictNameRequest(checkDistrictNameRequest);
         if (!checkName){
             throw new RuntimeException(ResultCode.DistrictExists.getCode().toString());
@@ -112,7 +112,9 @@ public class DistrictService {
         }
         List<String> list = districtDao.checkDelete(request);
         if(list != null && list.size() > 0){
-            throw new RuntimeException(ResultCode.DistrictNotDelete.getCode().toString().replace("{0}","地理片区"));
+            String msg = String.join(",",list);
+            Throwable throwable = new Throwable(String.format(ResultCode.DistrictNotDelete.getMessage(),msg));
+            throw new RuntimeException(throwable);
         }
         Integer integer = districtDao.deleteDistrict(request);
         operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District, OpertionTypeEnum.Delete, "行政区："+request.getDistrictId());

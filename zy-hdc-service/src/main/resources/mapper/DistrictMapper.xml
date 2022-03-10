@@ -22,7 +22,7 @@
         FROM [dbo].[V_HDC_GEO_District] D
     </sql>
     <sql id="spParams">
-          @CityID = #{cityId},
+          @CityID = #{cityID},
           @DistrictName = #{districtName},
           @FullPY = #{fullPY},
           @FirstPY = #{firstPY},
@@ -42,9 +42,7 @@
     <!--查找行政区-->
     <select id="getById"  parameterType="java.lang.Integer" resultType="com.hdc.entity.po.baseInfo.DistrictPo">
         <include refid="selectFromDistrict"/>
-        <![CDATA[
       WHERE D.DistrictID = #{value} AND D.IsDelete = 0
-      ]]>
     </select>
 
     <select id="insert" parameterType="com.hdc.entity.po.baseInfo.DistrictPo" resultType="int">
@@ -55,18 +53,17 @@
 
     <update id="updateById" parameterType="com.hdc.entity.po.baseInfo.DistrictPo">
         DECLARE @IDs [dbo].[TYPE_TABLE_intID]
-        INSERT INTO @IDs VALUES(#{DistrictID})
+        INSERT INTO @IDs VALUES(#{districtID})
         EXEC [dbo].[SP_HDC_EDIT_GEO_District]
         @OperationType = 'UPDATE',
         @DistrictIDs = @IDs,
         <include refid="spParams" />
     </update>
 
-    <select id="searchDistrict" parameterType="">
-        select
-        <include refid="districtColumnD" />
+    <select id="searchDistrict" resultType="com.hdc.entity.po.baseInfo.DistrictPo">
+        <include refid="selectFromDistrict" />
         <include refid="searchByCriteriaWhere"/>
-        ORDER BY #{orderBySQL}
+        ORDER BY ${orderBySQL}
     </select>
 
     <delete id="deleteStation">
@@ -79,7 +76,7 @@
           @UserName = #userName#
     </delete>
 
-    <select id="checkDistrictNameRequest" parameterType="java.lang.Integer">
+    <select id="checkDistrictNameRequest" resultType="java.lang.Integer">
         SELECT COUNT(1) FROM [dbo].[V_HDC_GEO_District] D WHERE D.DistrictName = #{name} AND D.IsDelete = 0 AND D.CityID = #{cityID}
         <if test="id != null and id > 0">
             AND D.DistrictID != #{id}
@@ -88,8 +85,6 @@
 
 
     <select id="checkDelete" resultType="java.lang.String">
-        SELECT '地理片区' FROM( SELECT COUNT(1) resultcount FROM [dbo].[V_HDC_GEO_BusinessZone] WHERE IsDelete = 0 AND DistrictID = #{id}) S WHERE S.resultcount>0
-          UNION
-          SELECT '板块' FROM( SELECT COUNT(1) resultcount FROM [dbo].[V_HDC_GEO_Gscope] WHERE IsDelete = 0 AND DistrictID = #{id}) S WHERE S.resultcount>0
+         SELECT GscopeName FROM [dbo].[V_HDC_GEO_Gscope] WHERE IsDelete = 0 AND DistrictID = #{id}
     </select>
 </mapper>

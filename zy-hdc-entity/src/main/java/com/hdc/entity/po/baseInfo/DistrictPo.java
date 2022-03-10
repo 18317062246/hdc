@@ -59,7 +59,7 @@ public class DistrictPo {
     /**
      * 城市ID
      */
-    public Integer cityId;
+    public Integer cityID;
 
     /**
      * 城市名称

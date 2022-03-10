@@ -63,6 +63,7 @@ public class DistrictDao implements IBaseDao<DistrictPo, Integer> {
         PageHelper.startPage(request.getPageIndex(), request.getPageSize());
         List<DistrictPo> resultList = districtMapper.searchDistrict(request);
         PageInfo<DistrictPo> pageResult = new PageInfo<DistrictPo>(resultList);
+        pageResult.setTotal(resultList.size());
         return pageResult;
     }
 
