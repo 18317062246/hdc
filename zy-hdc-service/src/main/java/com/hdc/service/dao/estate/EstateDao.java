@@ -211,7 +211,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
      */
     @Transactional
     public Integer batchInsertHouseTypeImg(Integer estateId, List<HouseTypeImgPo> list) {
-        List<Long> houseTypeImgs = new ArrayList<>();
+        List<Integer> houseTypeImgs = new ArrayList<>();
         if (!CollectionUtils.isEmpty(list)) {
             houseTypeImgs = list.stream().map(x -> x.getHouseTypeImgID()).collect(Collectors.toList());
         }
