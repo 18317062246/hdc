@@ -281,6 +281,15 @@ public class BuildingPo {
      **/
     public String buildingNameFirstPY;
     /**
+     * 物业管理费
+     **/
+    public String propertyManagementFeeDesc;
+
+    /**
+     * 名称首拼
+     **/
+    public String certNameFirstPY;
+    /**
      * 占用面积
      **/
     public Integer buildingArea;
