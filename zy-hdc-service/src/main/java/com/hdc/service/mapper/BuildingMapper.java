@@ -101,7 +101,7 @@ public interface BuildingMapper {
     /**
      * 根据estateid获取栋座对应学校信息
      */
-    List<BuildingSchoolPo> getBuildingSchoolByEstateId(Long estateId);
+    List<BuildingSchoolPo> getBuildingSchoolByEstateId(Integer estateId);
 
     /**
      * 批量修改栋座学校关联

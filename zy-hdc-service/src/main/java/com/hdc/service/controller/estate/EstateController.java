@@ -10,6 +10,7 @@ import com.hdc.entity.po.estate.EstateImgPo;
 import com.hdc.entity.po.estate.EstateTypeImgPo;
 import com.hdc.entity.po.estate.EstateMappingPlusIDPo;
 import com.hdc.entity.po.estate.EstateSchoolPo;
+import com.hdc.entity.po.house.HouseTypeImgPo;
 import com.hdc.service.service.estate.EstateService;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -49,7 +50,7 @@ public class EstateController {
     @ApiOperation(value = "添加楼盘")
     @PostMapping("addEstate")
     @ResponseBody
-    public DataResult<Integer> addEstate(@RequestBody AddEstateRequest request) {
+    public DataResult<Boolean> addEstate(@RequestBody AddEstateRequest request) {
         return DataResult.Success(estateService.addEstate(request));
     }
 
@@ -59,7 +60,7 @@ public class EstateController {
     @ApiOperation(value = "修改楼盘信息")
     @PostMapping("editEstate")
     @ResponseBody
-    public DataResult<Integer> editEstate(@RequestBody EditEstateRequest request) {
+    public DataResult<Boolean> editEstate(@RequestBody EditEstateRequest request) {
         return DataResult.Success(estateService.editEstate(request));
     }
 
@@ -80,7 +81,7 @@ public class EstateController {
     @ApiOperation(value = "批量转移楼盘区域")
     @PostMapping("transferEstate")
     @ResponseBody
-    public DataResult<Integer> transferEstate(@RequestBody TransferEstateRequest request) {
+    public DataResult<Boolean> transferEstate(@RequestBody TransferEstateRequest request) {
         return DataResult.Success(estateService.transferEstate(request));
     }
 
@@ -160,7 +161,7 @@ public class EstateController {
     @ApiOperation(value = "根据楼盘id获取户型图")
     @PostMapping("getHouseTypeImg")
     @ResponseBody
-    public DataResult<List<EstateTypeImgPo>> getHouseTypeImg(@RequestBody GetHouseTypeImgReguest request) {
+    public DataResult<List<HouseTypeImgPo>> getHouseTypeImg(@RequestBody GetHouseTypeImgReguest request) {
         return DataResult.Success(estateService.getHouseTypeImg(request));
     }
 
@@ -210,9 +211,9 @@ public class EstateController {
      * 根据小区ID获取学校列表
      */
     @ApiOperation(value = "根据小区ID获取学校列表")
-    @PostMapping("getEstatSchoolByEstateId")
+    @PostMapping("getEstateSchoolByEstateId")
     @ResponseBody
-    public DataResult<List<EstateSchoolPo>> getEstatSchoolByEstateId(@RequestBody GetEstatSchoolByEstateIdRequest request) {
-        return DataResult.Success(estateService.getEstatSchoolByEstateId(request));
+    public DataResult<List<EstateSchoolPo>> getEstateSchoolByEstateId(@RequestBody GetEstatSchoolByEstateIdRequest request) {
+        return DataResult.Success(estateService.getEstateSchoolByEstateId(request));
     }
 }
