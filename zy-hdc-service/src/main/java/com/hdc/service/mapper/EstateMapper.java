@@ -43,7 +43,7 @@ public interface EstateMapper {
     /**
      * 判断楼盘是否存在
      */
-    Integer existsEstate(@Param("cityID") Integer cityID, @Param("districtID") Integer districtID, @Param("estateName") String estateName, @Param("estateId") Integer estateId);
+    Integer existsEstate(@Param("cityId") Integer cityID, @Param("districtID") Integer districtID, @Param("estateName") String estateName, @Param("estateId") Integer estateId);
 
     /**
      * 根据学校id获取关联栋座的小区信息
@@ -98,7 +98,7 @@ public interface EstateMapper {
     /**
      * 添加楼盘
      */
-    Integer insert(EstatePo t);
+    Integer addEstate(EstatePo t);
 
     /**
      * 根据楼盘id 更新楼盘信息

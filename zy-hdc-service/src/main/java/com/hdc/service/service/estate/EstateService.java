@@ -121,9 +121,9 @@ public class EstateService {
         }
         //写字楼添加附属信息
         if (result != null && result.getEstateID() > 0 && estate.getEstateBusinessType() == 2) {
-            if (request.getUplinkInfo() != null) {
-                request.getUplinkInfo().setEstateID(result.getEstateID());
-                estateUplinkInfoDao.insert(request.getUplinkInfo());
+            if (request.getModel().getUplinkInfo() != null) {
+                request.getModel().getUplinkInfo().setEstateID(result.getEstateID());
+                estateUplinkInfoDao.insert(request.getModel().getUplinkInfo());
                 String logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息%s。",
                         estate.getEstateID());
                 operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Add, logUplinkInfoDetail);

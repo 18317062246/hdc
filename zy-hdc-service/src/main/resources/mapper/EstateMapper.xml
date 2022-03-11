@@ -164,7 +164,7 @@
       @ArchitecturalStyle=#{architecturalStyle},
       @IsHouseTypeImgLock=#{isHouseTypeImgLock},
       @IsDynamicEstate=#{isDynamicEstate},
-      @Elevator_UnitNumber=#{elevator_UnitNumber},
+      @Elevator_UnitNumber=#{elevatorUnitNumber},
       @PreSaleLicense=#{preSaleLicense},
       @RoomNoRule=#{roomNoRule},
       @SaleAddress=#{saleAddress},
@@ -194,7 +194,7 @@
       @ProxyBeginTime=#{proxyBeginTime},
       @ProxyEndTime=#{proxyEndTime},
       @ElectricityType=#{electricityType},
-      @WaterType=#{WaterType},
+      @WaterType=#{waterType},
       @EstateBusinessType=#{estateBusinessType},
       @SaleCompany=#{saleCompany},
       @PropertyManagementFeeDesc=#{propertyManagementFeeDesc},
@@ -368,8 +368,8 @@
   <select id="existsEstate" resultType="java.lang.Integer">
         SELECT COUNT(0) FROM [dbo].[V_HDC_EST_Estate] AS E
         WHERE E.CityID = #{cityId} AND E.IsDelete = 0 AND  E.[IsRecycleBin] = 0 AND E.DistrictID = #{districtID}  AND E.EstateName = #{estateName}
-    <if test="estateID!=null and estateID!=0">
-      EstateID != #{estateID}
+    <if test="estateId!=null and estateId!=0">
+      EstateID != #{estateId}
     </if>
   </select>
   <!--学校楼盘对应关系-->
@@ -511,31 +511,38 @@
 
 
   <!--添加楼盘信息 INSERT-->
-  <select id="insert" parameterType="com.hdc.entity.po.estate.EstatePo"  resultType="java.lang.Integer">
+  <select id="addEstate" parameterType="com.hdc.entity.po.estate.EstatePo"  resultType="java.lang.Integer">
       DECLARE @SchoolIds [dbo].[TYPE_TABLE_intID]
-    <if test="schoolIds!=null and schoolIds.size() >0">
-      <foreach collection="schoolIds" item="item" index="index" open="" close="" separator="">
-        INSERT INTO @SchoolIds VALUES(#{item});
-      </foreach>
-    </if>
+        <if test="schoolIds!=null and schoolIds.size() >0">
+          <foreach collection="schoolIds" item="item" index="index" open="" close="" separator="">
+            INSERT INTO @SchoolIds VALUES(#{item});
+          </foreach>
+        </if>
       DECLARE @StationIds [dbo].[TYPE_TABLE_intID]
-    <if test="stationIds!=null and stationIds.size() >0">
-      <foreach collection="stationIds" item="item" index="index" open="" close="" separator="">
-        INSERT INTO @StationIds VALUES(#{item});
-      </foreach>
-    </if>
+      <if test="stationIds!=null and stationIds.size()>0">
+          <foreach collection="stationIds" item="item" index="index" open="" close="" separator="">
+              INSERT INTO @StationIds VALUES(#{item});
+          </foreach>
+      </if>
       DECLARE @PeerCompanyEstates [dbo].[TYPE_TABLE_PeerCompanyEstate]
-    <if test="estatePeerCompanyEstates!=null and estatePeerCompanyEstates.size() >0">
-      <foreach collection="estatePeerCompanyEstates" item="item" index="index" open="" close="" separator="">
-        INSERT INTO @PeerCompanyEstates (EnumItemID, PeerEstate) VALUES(#{item.enumItemID},#{item.peerEstate});
-      </foreach>
-    </if>
-      EXEC	[dbo].[SP_HDC_EDIT_EST_Estate]
-		      @OperationType = 'ADD',
-        @SchoolIDs = @SchoolIds,
-        @StationIDs = @StationIds,
-        @PeerCompanyEstates =  @PeerCompanyEstates,
-    <include refid="spParams" />
+      <if test="estatePeerCompanyEstates!=null and estatePeerCompanyEstates.size()>0">
+          <foreach collection="estatePeerCompanyEstates" item="item" index="index" open="" close="" separator="">
+              INSERT INTO @PeerCompanyEstates (EnumItemID, PeerEstate) VALUES(#{item.enumItemID},#{item.peerEstate});
+          </foreach>
+      </if>
+      DECLARE @EstatePropertyUsages [dbo].[TYPE_TABLE_intID]
+      <if test="propertyUsages!=null and propertyUsages.size()>0">
+          <foreach collection="propertyUsages" item="item" index="index" open="" close="" separator="">
+              INSERT INTO @EstatePropertyUsages VALUES(#{item.itemID});
+          </foreach>
+      </if>
+        EXEC [dbo].[SP_HDC_EDIT_EST_Estate]
+            @OperationType='ADD',
+            @SchoolIDs=@SchoolIds,
+            @StationIDs=@StationIds,
+            @PeerCompanyEstates=@PeerCompanyEstates,
+            @EstatePropertyUsages =@EstatePropertyUsages,
+      <include refid="spParams" ></include>
   </select>
 
     <select id="searchByCriteria"  parameterType="com.hdc.entity.po.criteria.EstateCriteria" resultType="com.hdc.entity.po.estate.EstatePo">

@@ -49,6 +49,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     public EstatePo insert(EstatePo t) throws BadHanyuPinyinOutputFormatCombination {
         t.setCreateTime(new Date());
         t.setUpdateTime(new Date());
+        t.setCityID(authUserUtils.getCurrentCityId());
         t.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
         t.setCreateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
         //DB走下面的字段
@@ -60,8 +61,13 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
             t.setCertNameFirstPY(HdcStringUtils.getFirstPinyin(t.getCertName()));
             t.setCertNameFullPY(HdcStringUtils.getPinyin(t.getCertName()));
         }
-        Integer result = estateMapper.insert(t);
-        t.setEstateID(result);
+        try {
+
+            Integer result = estateMapper.addEstate(t);
+            t.setEstateID(result);
+        }catch (Exception EX){
+            System.out.println(EX.getMessage());
+        }
         return t;
     }
 

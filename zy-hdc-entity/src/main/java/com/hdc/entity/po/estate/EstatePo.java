@@ -29,15 +29,6 @@ public class EstatePo {
      **/
     public String cityName;
     /**
-     * 地理片区id
-     **/
-    public Integer zoneID;
-
-    /**
-     * 地理片区名称
-     **/
-    public String zoneName;
-    /**
      * 行政区id
      **/
     public Integer districtID;
@@ -46,7 +37,6 @@ public class EstatePo {
      * 行政区名称
      **/
     public String districtName;
-
 
     /**
      * 板块id
@@ -57,6 +47,16 @@ public class EstatePo {
      * 板块名称
      **/
     public String gscopeName;
+    /**
+     * 地理片区id
+     **/
+    public Integer zoneID;
+
+    /**
+     * 地理片区名称
+     **/
+    public String zoneName;
+
 
     /**
      * 楼盘类型
@@ -111,6 +111,10 @@ public class EstatePo {
      * 建筑类型
      **/
     public Integer architectureType;
+    /**
+     * 供暖类型
+     **/
+    public Integer heatingType;
 
     /**
      * 楼盘编码
@@ -172,7 +176,7 @@ public class EstatePo {
     /**
      * 装修情况(新盘)
      **/
-    public String decorationSituation;
+    public Integer decorationSituation;
 
     /**
      * 建筑设计公司
@@ -319,7 +323,7 @@ public class EstatePo {
     /**
      * 主力总价
      **/
-    public BigDecimal maIntegerotalPrice;
+    public BigDecimal mainTotalPrice;
 
     /**
      * 建筑风格
@@ -344,7 +348,7 @@ public class EstatePo {
     /**
      * 梯户楼
      **/
-    public Integer elevator_UnitNumber;
+    public Integer elevatorUnitNumber;
 
     /**
      * 预售许可证
@@ -460,10 +464,6 @@ public class EstatePo {
      **/
     public Integer architecturalStructure;
 
-    /**
-     * 供暖类型
-     **/
-    public Integer heatingType;
 
     /**
      * 是否同步cces
@@ -495,7 +495,7 @@ public class EstatePo {
      **/
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    public Date proxyBegIntegerime;
+    public Date ProxyBeginTime;
 
     /**
      * 代理结束时间
@@ -506,7 +506,7 @@ public class EstatePo {
     /**
      * 楼盘业务类型1：住宅，2：写字楼，3：商铺
      **/
-    public Byte estateBusinessType;
+    public Integer estateBusinessType;
 
     /**
      * 销售公司
