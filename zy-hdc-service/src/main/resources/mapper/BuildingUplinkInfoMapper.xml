@@ -78,8 +78,8 @@
         <include refid="selectFromBuildingUplinkInfo"></include>
         WHERE S.BuildingID = #{value}
     </select>
-    <select id="getCountByBuildingId" parameterType="java.lang.Long" resultType="java.lang.Long">
-        SELECT COUNT(1) FROM  [dbo].[EST_BuildingUplinkInfo] S    WHERE S.BuildingID = #{value}
+    <select id="getCountByBuildingId" parameterType="java.lang.Long" resultType="java.lang.Integer">
+        SELECT COUNT(1) FROM  [dbo].[EST_BuildingUplinkInfo] S  WHERE S.BuildingID = #{value}
     </select>
     <!--添加楼盘表附加工商写字楼信息-->
     <select id="insert" parameterType="com.hdc.entity.po.building.BuildingUplinkInfoPo"  resultType="java.lang.Long">
@@ -91,7 +91,7 @@
     <!--更新楼盘表附加工商写字楼信息-->
     <update id="updateById"  parameterType="com.hdc.entity.po.building.BuildingUplinkInfoPo">
       DECLARE @IDs [dbo].[TYPE_TABLE_intID]
-      INSERT INTO @IDs VALUES(#buildingID#)
+      INSERT INTO @IDs VALUES(#{buildingID})
       EXEC	[dbo].[SP_HDC_EDIT_EST_buildingUplinkInfo]
             @OperationType = 'UPDATE',
             @IDs = @IDs,

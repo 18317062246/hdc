@@ -6,6 +6,8 @@ import net.sourceforge.pinyin4j.format.HanyuPinyinOutputFormat;
 import net.sourceforge.pinyin4j.format.HanyuPinyinToneType;
 import net.sourceforge.pinyin4j.format.exception.BadHanyuPinyinOutputFormatCombination;
 
+import java.util.Locale;
+
 public class HdcStringUtils {
     //获取中文的拼音
     public static String getPinyin(String name) throws BadHanyuPinyinOutputFormatCombination {
@@ -22,7 +24,7 @@ public class HdcStringUtils {
             if (Character.toString(charArray[i]).matches("[\\u4E00-\\u9FA5]+")) {
                 String[] hanyuPinyinStringArray = PinyinHelper.toHanyuPinyinStringArray(charArray[i], defaultFormat);
                 Character character = hanyuPinyinStringArray[0].charAt(0);
-                pinyin.append(character+hanyuPinyinStringArray[0].substring(0));
+                pinyin.append(character.toString().toUpperCase(Locale.ROOT)+hanyuPinyinStringArray[0].substring(1));
             } else {
                 pinyin.append(charArray[i]);
             }

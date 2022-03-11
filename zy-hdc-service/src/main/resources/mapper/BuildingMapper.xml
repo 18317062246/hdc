@@ -48,9 +48,9 @@
       ,B.[UpdateTime]
       ,B.[BuildingNameFullPY]
       ,B.[BuildingArea]
-      ,B.[DenyUpdateFloor],
-      ,B.BuildingNameFirstPY,
-      ,B.CertNameFirstPY,
+      ,B.[DenyUpdateFloor]
+      ,B.BuildingNameFirstPY
+      ,B.CertNameFirstPY
       ,B.PropertyManagementFeeDesc
     </sql>
     <sql id="selectFromBuilding">
@@ -446,4 +446,10 @@
             #{item}
         </foreach>
     </update>
+    <select id="getBuildingPropertyUsageByBuildingId" parameterType="java.lang.Long" resultType="com.hdc.entity.po.enumItem.EnumItemPo">
+        select ItemId,ItemName,ItemValue,ItemNo,Sequence from [CFG_EnumItem] where ItemID in(
+            SELECT [PropertyUsage] FROM [dbo].[EST_BuildingPropertyUsage] WHERE [BuildingID]=#{value}
+            )
+        order by Sequence asc
+    </select>
 </mapper>

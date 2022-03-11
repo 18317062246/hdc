@@ -23,7 +23,6 @@
       ,E.[CertNameFullPY]
       ,E.[CertNameFirstPY]
       ,E.[PropertyRight]
-      ,E.[PropertyUsage]
       ,E.[ArchitectureType]
       ,E.[BuildingArea]
       ,E.[CertAddress]
@@ -123,7 +122,6 @@
       @CertNameFullPY=#{certNameFullPY},
       @CertNameFirstPY=#{certNameFirstPY},
       @PropertyRight=#{propertyRight},
-      @PropertyUsage=#{propertyUsage},
       @ArchitectureType=#{architectureType},
       @BuildingArea=#{buildingArea},
       @CertAddress=#{certAddress},

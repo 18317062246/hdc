@@ -7,6 +7,7 @@ import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.po.building.*;
 import com.hdc.entity.po.criteria.BuildingByEstatePeerCompanyCriteria;
 import com.hdc.entity.po.criteria.BuildingCriteria;
+import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.BuildingMapper;
 import com.hdc.service.mapper.BuildingUplinkInfoMapper;
@@ -29,8 +30,6 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
     private BuildingMapper buildingMapper;
     @Resource
     private AuthUserUtils authUserUtils;
-    @Resource
-    private BuildingUplinkInfoMapper buildingUplinkInfoMapper;
 
 
     @Override
@@ -47,10 +46,6 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
         }
         Long id = buildingMapper.insert(t);
         t.setBuildingID(id);
-        if (t.getUplinkInfo() != null) {
-            t.setBuildingID(id);
-            buildingUplinkInfoMapper.insert(t.getUplinkInfo());
-        }
         return t;
     }
 
@@ -71,15 +66,6 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
         }catch (Exception EX){
 
         }
-        if (t.getUplinkInfo() != null) {
-            t.setBuildingID(t.getBuildingID());
-            if(buildingUplinkInfoMapper.getCountByBuildingId(t.getBuildingID())>0){
-                buildingUplinkInfoMapper.updateById(t.getUplinkInfo());
-            }else{
-                buildingUplinkInfoMapper.insert(t.getUplinkInfo());
-            }
-            buildingUplinkInfoMapper.insert(t.getUplinkInfo());
-        }
         return buildingMapper.updateById(t);
     }
 
@@ -88,6 +74,12 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
         return buildingMapper.getById(buildingId);
     }
 
+    /**
+     * 栋座物业类型
+     */
+    public List<EnumItemPo> getBuildingPropertyUsageByBuildingId(Long buildingId) {
+        return buildingMapper.getBuildingPropertyUsageByBuildingId(buildingId);
+    }
 
     /**
      * 栋座列表分页查询
@@ -134,7 +126,8 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
     @Transactional
     public Boolean batchInsertBuilding(List<BuildingPo> list) {
         for (BuildingPo po : list) {
-            insert(po);
+            BuildingPo po1 = insert(po);
+            po.setBuildingID(po1.getBuildingID());
         }
         return true;
     }
