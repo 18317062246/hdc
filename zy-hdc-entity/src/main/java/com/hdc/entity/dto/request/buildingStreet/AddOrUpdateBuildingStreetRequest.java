@@ -1,6 +1,6 @@
 package com.hdc.entity.dto.request.buildingStreet;
 
-import com.hdc.entity.po.baseInfo.BuildingStreetPo;
+import com.hdc.entity.po.building.BuildingStreetPo;
 import lombok.Data;
 
 import java.util.List;

@@ -1,7 +1,7 @@
 package com.hdc.service.dao.baseInfo;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
-import com.hdc.entity.po.baseInfo.BuildingStreetPo;
+import com.hdc.entity.po.building.BuildingStreetPo;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.BuildingStreetMapper;
 import org.springframework.stereotype.Component;

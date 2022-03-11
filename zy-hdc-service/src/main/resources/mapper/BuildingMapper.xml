@@ -193,7 +193,7 @@
     <select id="getBuildingId"  resultType="java.lang.Long">
         EXEC [dbo].[SP_GetID] @IDType=#{idType}
     </select>
-    <select id="getBuildingSchoolByEstateId" parameterType="java.lang.Long" resultType="com.hdc.entity.po.building.BuildingSchoolPo">
+    <select id="getBuildingSchoolByEstateId" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.building.BuildingSchoolPo">
         SELECT  [SchoolID]
                 ,[SchoolName]
                 ,[BuildingID]

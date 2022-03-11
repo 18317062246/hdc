@@ -15,29 +15,13 @@ public class EstateUplinkInfoPo {
      **/
     public Integer totalFloors;
     /**
-     * 低层从
-     **/
-    public Integer floorLowFrom;
+     * 最低楼层
+     */
+    public Integer lowestMappingFloorID;
     /**
-     * 低层到
-     **/
-    public Integer floorLowTo;
-    /**
-     * 中层从
-     **/
-    public Integer floorMidFrom;
-    /**
-     * 中层到
-     **/
-    public Integer floorMidTo;
-    /**
-     * 高层从
-     **/
-    public Integer floorHighFrom;
-    /**
-     * 高层到
-     **/
-    public Integer floorHighTo;
+     * 最高楼层
+     */
+    public Integer highestMappingFloorID;
     /**
      * 物业等级
      **/
@@ -70,36 +54,21 @@ public class EstateUplinkInfoPo {
      * 电梯品牌
      **/
     public String elevatorBrand;
+
     /**
-     * 空调系统
+     * 空调计费方式
      **/
     public String airConditioning;
     /**
-     * 空调计费方
-     **/
-    public String airFeeType;
-    /**
      * 空调费
      **/
-    public BigDecimal airFee;
-    /**
-     * 空调加班费OLUMN
-     **/
-    public String airOverTimeFee;
-    /**
-     * 空调类型
-     **/
-    public Integer airConditioningType;
-    /**
-     * 空调开放时
-     **/
-    public String airConditioningOpenTime;
+    public String airFeeDesc;
     /**
      * 网络
      **/
     public String network;
     /**
-     * 可注册公司OLUMN
+     * 可注册公司
      **/
     public Boolean isRegisterCompany;
     /**
@@ -110,8 +79,22 @@ public class EstateUplinkInfoPo {
      * 通信设施
      **/
     public String communication;
+
     /**
-     * 空调计量单
+     * 安防系统
      **/
-    public String airFeeUnitName;
+    public String securitySystems;
+    /**
+     * 空调类型
+     **/
+    public Integer airConditioningType;
+
+    /**
+     * 空调计费方式
+     **/
+    public String airFeeType;
+    /**
+     * 空调开放时间
+     **/
+    public String airConditioningOpenTime;
 }

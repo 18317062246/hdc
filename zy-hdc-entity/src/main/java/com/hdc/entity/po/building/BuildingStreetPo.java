@@ -1,4 +1,4 @@
-package com.hdc.entity.po.baseInfo;
+package com.hdc.entity.po.building;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.hdc.entity.constants.JwtConstants;

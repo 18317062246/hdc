@@ -104,7 +104,7 @@ public class EstatePo {
     /**
      * 物业用途
      **/
-    public Integer propertyUsage;
+    public List<Integer> propertyUsages;
 
     /**
      * 建筑类型
@@ -411,41 +411,6 @@ public class EstatePo {
      **/
     public Integer houseNum;
 
-    /**
-     * 腾讯街景
-     **/
-    public String pano;
-
-    /**
-     * 楼盘介绍
-     **/
-    public String estateDESC;
-
-    /**
-     * 区域介绍
-     **/
-    public String aroundDESC;
-
-    /**
-     * 周边交通
-     **/
-    public String aroundTraffic;
-
-    /**
-     * 周边配套
-     **/
-    public String aroundFacilitie;
-
-    /**
-     * 楼盘特色
-     **/
-    public String estateFeature;
-
-    /**
-     * 规划配套
-     **/
-    public String planFacilitie;
-
 
     /**
      * 楼盘对应学校id
@@ -571,10 +536,6 @@ public class EstatePo {
      **/
     public String businessDistrictName;
     /**
-     * 楼盘表附加工商写字楼信息
-     **/
-    public EstateUplinkInfoPo uplinkInfo;
-    /**
      * 创建用户
      **/
     public String createUserNo;
@@ -605,4 +566,69 @@ public class EstatePo {
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date updateTime;
+    /**
+     * 楼盘表附加工商写字楼信息
+     **/
+    public EstateUplinkInfoPo uplinkInfo;
+
+    //扩展信息 EST_Estate_AdditionInfo
+
+    /**
+     * 腾讯街景
+     **/
+    public String pano;
+
+    /**
+     * 楼盘介绍
+     **/
+    public String estateDESC;
+
+    /**
+     * 区域介绍
+     **/
+    public String aroundDESC;
+
+    /**
+     * 周边交通
+     **/
+    public String aroundTraffic;
+
+    /**
+     * 周边配套
+     **/
+    public String aroundFacilitie;
+
+    /**
+     * 楼盘特色
+     **/
+    public String estateFeature;
+
+    /**
+     * 规划配套
+     **/
+    public String planFacilitie;
+    /**
+     * 银行
+     **/
+    public String bankDesc;
+    /**
+     * 商店
+     **/
+    public String shoppingDesc;
+    /**
+     * 餐饮
+     **/
+    public String cateringDesc;
+    /**
+     * 地铁
+     **/
+    public String metroDesc;
+    /**
+     * 酒店
+     **/
+    public String hotelDesc;
+    /**
+     * 基础设施
+     **/
+    public String infrastructure;
 }

@@ -23,8 +23,7 @@ public class GlobalExceptionHandler {
                 ResultCode message = ResultCode.getMsgByCode(Integer.parseInt(ex.getMessage()));
                 return DataResult.Fail(message, null);
             } else {
-                ResultCode message = ResultCode.getMsgByCode(Integer.parseInt(ex.getMessage()));
-                return DataResult.Fail(message.getCode(), ex.getCause().getMessage(), null);
+                return DataResult.Fail(ResultCode.Fail.getCode(), ex.getCause().getMessage(), null);
             }
         }
         log.info("GlobalExceptionHandler" + ex.getMessage());

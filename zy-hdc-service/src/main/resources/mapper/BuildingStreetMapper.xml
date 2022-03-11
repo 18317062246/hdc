@@ -43,11 +43,11 @@
         @OperationType = 'DELETE',
         @IDs = @IDs
 	</delete>
-    <select id="getByBuildingId"  parameterType="java.lang.Long" resultType="com.hdc.entity.po.baseInfo.BuildingStreetPo">
+    <select id="getByBuildingId"  parameterType="java.lang.Long" resultType="com.hdc.entity.po.building.BuildingStreetPo">
         <include refid="selectBuildingStreet"></include>
         WHERE S.BuildingID = #{buildingId}
     </select>
-    <update id="updateById"  parameterType="com.hdc.entity.po.baseInfo.BuildingStreetPo">
+    <update id="updateById"  parameterType="com.hdc.entity.po.building.BuildingStreetPo">
       DECLARE @IDs [dbo].[TYPE_TABLE_intID]
       INSERT INTO @IDs VALUES(#{id});
       EXEC [dbo].[SP_HDC_EDIT_Building_Street]
@@ -55,7 +55,7 @@
           @IDs = @IDs,
         <include refid="spParams" />
     </update>
-    <insert id="insert" parameterType="com.hdc.entity.po.baseInfo.BuildingStreetPo">
+    <insert id="insert" parameterType="com.hdc.entity.po.building.BuildingStreetPo">
       EXEC	[dbo].[SP_HDC_EDIT_Building_Street]
 		      @OperationType = 'ADD',
         <include refid="spParams" />
