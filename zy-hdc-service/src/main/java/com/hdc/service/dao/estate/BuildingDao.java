@@ -9,6 +9,8 @@ import com.hdc.entity.po.criteria.BuildingByEstatePeerCompanyCriteria;
 import com.hdc.entity.po.criteria.BuildingCriteria;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.BuildingMapper;
+import com.hdc.service.mapper.BuildingUplinkInfoMapper;
+import com.hdc.utils.HdcStringUtils;
 import org.checkerframework.checker.units.qual.A;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,14 +29,28 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
     private BuildingMapper buildingMapper;
     @Resource
     private AuthUserUtils authUserUtils;
+    @Resource
+    private BuildingUplinkInfoMapper buildingUplinkInfoMapper;
+
 
     @Override
     public BuildingPo insert(BuildingPo t) {
         t.setCreateTime(new Date());
         t.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
         t.setCreateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+        try {
+            t.setBuildingNameFirstPY(HdcStringUtils.getFirstPinyin(t.getBuildingName()));
+            t.setCertNameFirstPY(HdcStringUtils.getFirstPinyin(t.getCertName()));
+            t.setBuildingNameFullPY(HdcStringUtils.getPinyin(t.getBuildingName()));
+        } catch (Exception EX) {
+
+        }
         Long id = buildingMapper.insert(t);
         t.setBuildingID(id);
+        if (t.getUplinkInfo() != null) {
+            t.setBuildingID(id);
+            buildingUplinkInfoMapper.insert(t.getUplinkInfo());
+        }
         return t;
     }
 
@@ -48,6 +64,22 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
         t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
         t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
         t.setUpdateTime(new Date());
+        try{
+            t.setBuildingNameFirstPY(HdcStringUtils.getFirstPinyin(t.getBuildingName()));
+            t.setCertNameFirstPY(HdcStringUtils.getFirstPinyin(t.getCertName()));
+            t.setBuildingNameFullPY(HdcStringUtils.getPinyin(t.getBuildingName()));
+        }catch (Exception EX){
+
+        }
+        if (t.getUplinkInfo() != null) {
+            t.setBuildingID(t.getBuildingID());
+            if(buildingUplinkInfoMapper.getCountByBuildingId(t.getBuildingID())>0){
+                buildingUplinkInfoMapper.updateById(t.getUplinkInfo());
+            }else{
+                buildingUplinkInfoMapper.insert(t.getUplinkInfo());
+            }
+            buildingUplinkInfoMapper.insert(t.getUplinkInfo());
+        }
         return buildingMapper.updateById(t);
     }
 

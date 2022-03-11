@@ -2,6 +2,7 @@ package com.hdc.entity.po.estate;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.hdc.entity.constants.JwtConstants;
+import com.hdc.entity.po.enumItem.EnumItemPo;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -104,7 +105,7 @@ public class EstatePo {
     /**
      * 物业用途
      **/
-    public List<Integer> propertyUsages;
+    public List<EnumItemPo> propertyUsages;
 
     /**
      * 建筑类型
