@@ -83,6 +83,12 @@
       ,E.[AroundFacilitie]
       ,E.[EstateFeature]
       ,E.[PlanFacilitie]
+      ,E.[ShoppingDesc]
+      ,E.[BankDesc]
+      ,E.[CateringDesc]
+      ,E.[MetroDesc]
+      ,E.[HotelDesc]
+      ,E.[Infrastructure]
       ,E.[BuildingNum]
       ,E.[ImgNum]
       ,E.[HouseNum]
@@ -181,6 +187,12 @@
       @AroundFacilitie=#{aroundFacilitie},
       @EstateFeature=#{estateFeature},
       @PlanFacilitie=#{planFacilitie},
+      @ShoppingDesc=#{shoppingDesc},
+      @BankDesc=#{bankDesc},
+      @CateringDesc=#{cateringDesc},
+      @MetroDesc=#{metroDesc},
+      @HotelDesc=#{hotelDesc},
+      @Infrastructure=#{infrastructure},
       @UserName=#{updateUserName},
       @UserNo=#{updateUserNo},
       @DwellingType=#{dwellingType},
