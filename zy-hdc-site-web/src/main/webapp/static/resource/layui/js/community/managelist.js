@@ -357,6 +357,7 @@ var check=function (first,data) {
 
 
 var ajaxDataResult=function($,url,data,callback){
+	OpenLoading();
 	$.ajax({
 		type: "POST",
 		url: url,
@@ -364,21 +365,22 @@ var ajaxDataResult=function($,url,data,callback){
 		success: function (data) {
 			console.log(data);
 			if(data.resultNo==0) {
-				layer.msg("请求正确", {icon: 1});
-				callback(data)
+				callback(data);
 			}
 			else{
 				layer.msg("请求错误:" + data.message, { icon: 2 });
 			}
+			CloseLoading();
 		},
 		error: function () {
 			layer.msg("请求错误:"+ data.message, { icon: 2 });
+			CloseLoading();
 		}
 	});
 }
 
 var ajaxPagingResult=function($,url,data,callback){
-	//OpenLoading();
+	OpenLoading();
 	$.ajax({
 		type: "POST",
 		url: url,
@@ -386,15 +388,16 @@ var ajaxPagingResult=function($,url,data,callback){
 		success: function (data) {
 			console.log(data);
 			if(data!=null) {
-				layer.msg("请求正确", {icon: 1});
-				callback(data)
+				callback(data);
 			}
 			else{
 				layer.msg("请求错误:" + data.message, { icon: 2 });
 			}
+			CloseLoading();
 		},
 		error: function () {
 			layer.msg("请求错误:"+ data.message, { icon: 2 });
+			CloseLoading();
 		}
 	});
 }
