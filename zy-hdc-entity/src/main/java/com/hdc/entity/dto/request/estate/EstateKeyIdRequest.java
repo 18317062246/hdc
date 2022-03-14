@@ -10,7 +10,7 @@ import java.util.UUID;
 @Data
 public class EstateKeyIdRequest {
     /**
-     * 楼盘keyID
+     * 楼盘keyID UUID >>> There is no getter for property named 'value'
      **/
-    public UUID estateKeyId;
+    public String estateKeyId;
 }

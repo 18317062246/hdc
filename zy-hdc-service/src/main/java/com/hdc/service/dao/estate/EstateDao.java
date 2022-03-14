@@ -183,7 +183,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     /**
      * 根据keyid 获取houseid
      */
-    public EstateMappingPlusIDPo getOrmEstateId(UUID keyId) {
+    public EstateMappingPlusIDPo getOrmEstateId(String keyId) {
         return estateMapper.getORMEstateID(keyId);
     }
 

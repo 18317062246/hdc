@@ -8,7 +8,6 @@ import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.UUID;
 
 /**
  * 小区
@@ -93,7 +92,7 @@ public interface EstateMapper {
     /**
      * 根据keyid 获取houseid
      */
-    EstateMappingPlusIDPo getORMEstateID(UUID keyId);
+    EstateMappingPlusIDPo getORMEstateID(String keyId);
 
     /**
      * 添加楼盘

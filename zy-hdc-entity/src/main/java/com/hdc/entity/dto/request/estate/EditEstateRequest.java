@@ -16,9 +16,4 @@ public class EditEstateRequest {
      **/
     @ApiModelProperty(value = "楼盘信息", required = true)
     public EstatePo model;
-
-    /**
-     * 楼盘表附加工商写字楼信息
-     **/
-    public EstateUplinkInfoPo uplinkInfo;
 }

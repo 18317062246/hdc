@@ -225,16 +225,16 @@ public class EstateService {
             operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Unlock, logDetail3);
         }
         if (estate != null && estate.getEstateBusinessType() == 2) {
-            if (request.getUplinkInfo() != null) {
-                request.getUplinkInfo().setEstateID(estate.getEstateID());
+            if (request.getModel().getUplinkInfo() != null) {
+                request.getModel().getUplinkInfo().setEstateID(estate.getEstateID());
                 Integer infoCount = estateUplinkInfoDao.getCountByEstateId(estate.getEstateID());
                 String logUplinkInfoDetail = "";
                 if (infoCount > 0) {
-                    result = estateUplinkInfoDao.updateById(request.getUplinkInfo());
+                    result = estateUplinkInfoDao.updateById(request.getModel().getUplinkInfo());
                     logUplinkInfoDetail = String.format("修改楼盘附加工商写字楼信息%s。",
                             estate.getEstateCode());
                 } else {
-                    EstateUplinkInfoPo estateUplinkInfoPo = estateUplinkInfoDao.insert(request.getUplinkInfo());
+                    EstateUplinkInfoPo estateUplinkInfoPo = estateUplinkInfoDao.insert(request.getModel().getUplinkInfo());
                     logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息%s。",
                             estate.getEstateCode());
                 }
@@ -279,6 +279,9 @@ public class EstateService {
         }
         //将栋座下的学校添加到楼盘
         estate.getEstateSchools().addAll(buildingSchools);
+        estate.setSchoolIds( estate.getEstateSchools().stream()
+                .map((x) -> x.getSchoolID())
+                .collect(Collectors.toList()));
         estate.setEstateStations(estateDao.getEstateStationByEstateId(estate.getEstateID()));
         estate.setEstatePeerCompanyEstates(estateDao.getPeerCompanyByEstateId(estate.getEstateID()));
         if (estate.getRoomNoRule() > 0) {
@@ -499,6 +502,12 @@ public class EstateService {
     public EstateMappingPlusIDPo estateKeyId(EstateKeyIdRequest request) {
         if (request.getEstateKeyId()==null )
         {
+            throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
+        }
+        UUID uuid=null;
+        try {
+            uuid=UUID.fromString(request.getEstateKeyId());
+        }catch (Exception ex){
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         return estateDao.getOrmEstateId(request.getEstateKeyId());
