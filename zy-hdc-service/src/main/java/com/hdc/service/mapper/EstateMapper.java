@@ -38,7 +38,7 @@ public interface EstateMapper {
     /**
      * 替换现有户型图
      */
-    Integer batchInsertHouseTypeImg(InsertHouseTypeImgPo po);
+    List<Integer> batchInsertHouseTypeImg(InsertHouseTypeImgPo po);
 
     /**
      * 判断楼盘是否存在

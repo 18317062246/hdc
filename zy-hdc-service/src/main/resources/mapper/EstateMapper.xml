@@ -359,14 +359,14 @@
   <!--添加户型图-->
   <select id="batchInsertHouseTypeImg"  parameterType="com.hdc.entity.po.estate.InsertHouseTypeImgPo" resultType="java.lang.Integer">
       DECLARE @HouseTypeImgs [dbo].[TYPE_TABLE_HouseTypeImg]
-    <if test="estateImgs!=null and estateImgs.size() >0">
+    <if test="houseTypeImgs!=null and houseTypeImgs.size() >0">
       <foreach collection="houseTypeImgs" item="item" index="index" open="" close="" separator="">
         INSERT INTO @HouseTypeImgs (HouseTypeImgID, HouseTypeName, RoomNumber, HallNumber, ToiletNumber,
         BalconyNumber, KitchenNumber, GardenNumber, BuildingArea, ActualArea, ShareArea, ImgPath, HouseTypeDESC,
         IsDelete, IsMain) VALUES
-        (#{item.houseTypeImgID},#{item.houseTypeName},#{item.roomNumber},#{item.hallNumber},#{item.toiletNumber#,
-        #{item.balconyNumber},#{item.kitchenNumber},#{item.gardenNumber},#{item.buildingArea#,
-        #{item.actualArea},#{item.shareArea},#{item.imgPath},#{item.houseTypeDESC#,
+        (#{item.houseTypeImgID},#{item.houseTypeName},#{item.roomNumber},#{item.hallNumber},#{item.toiletNumber},
+        #{item.balconyNumber},#{item.kitchenNumber},#{item.gardenNumber},#{item.buildingArea},
+        #{item.actualArea},#{item.shareArea},#{item.imgPath},#{item.houseTypeDESC},
         #{item.isDelete},#{item.isMain})
       </foreach>
     </if>

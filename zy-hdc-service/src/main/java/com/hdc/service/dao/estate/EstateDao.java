@@ -203,8 +203,17 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         pos.setEstateImgs(list);
         pos.setImageType(imageType);
         pos.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
-        pos.setUserName(authUserUtils.getCurrentUserInfo().getUserNo());
-        return estateMapper.batchInsertEstateImg(pos).size();
+        pos.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+        if (CollectionUtils.isEmpty(list)) {
+            return 0;
+        }
+        for (EstateImgPo po : pos.getEstateImgs()) {
+            po.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
+            po.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+            po.setCreateTime(new Date());
+        }
+        List<Integer> result = estateMapper.batchInsertEstateImg(pos);
+        return result == null ? 0 : result.size();
     }
 
     /**
@@ -216,21 +225,21 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         if (!CollectionUtils.isEmpty(list)) {
             houseTypeImgs = list.stream().map(x -> x.getHouseTypeImgID()).collect(Collectors.toList());
         }
-        Integer count = 0;
+        List<Integer> result = null;
         estateMapper.deleteHouseTypeImg(estateId, houseTypeImgs, authUserUtils.getCurrentUserInfo().getUserName(), authUserUtils.getCurrentUserInfo().getUserNo());
         if (!CollectionUtils.isEmpty(list)) {
             InsertHouseTypeImgPo po = new InsertHouseTypeImgPo();
             po.setEstateID(estateId);
             po.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
-            po.setUserName(authUserUtils.getCurrentUserInfo().getUserNo());
+            po.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
             po.setHouseTypeImgs(list);
-            count = estateMapper.batchInsertHouseTypeImg(po);
-            if (houseTypeImgs.size() != count) {
-                Throwable throwable = new Throwable("插入户型图数量异常 实际应为" + houseTypeImgs.size() + ",返回为:" + count);
+            result = estateMapper.batchInsertHouseTypeImg(po);
+            if (houseTypeImgs.size() != result.size()) {
+                Throwable throwable = new Throwable("插入户型图数量异常 实际应为" + houseTypeImgs.size() + ",返回为:" + result.size());
                 throw new RuntimeException(ResultCode.Fail.getCode().toString(), throwable);
             }
         }
-        return count;
+        return result == null ? 0 : result.size();
     }
 
     /**
