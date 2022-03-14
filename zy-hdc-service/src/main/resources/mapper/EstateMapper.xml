@@ -65,7 +65,7 @@
       ,E.[ArchitecturalStyle]
       ,E.[IsHouseTypeImgLock]
       ,E.[IsDynamicEstate]
-      ,E.[Elevator_UnitNumber]
+      ,E.[Elevator_UnitNumber] AS ElevatorUnitNumber
       ,E.[PreSaleLicense]
       ,E.[RoomNoRule]
       ,E.[SaleAddress]
@@ -170,7 +170,7 @@
       @ArchitecturalStyle=#{architecturalStyle},
       @IsHouseTypeImgLock=#{isHouseTypeImgLock},
       @IsDynamicEstate=#{isDynamicEstate},
-      @Elevator_UnitNumber=#{elevatorUnitNumber},
+      @ElevatorUnitNumber=#{elevatorUnitNumber},
       @PreSaleLicense=#{preSaleLicense},
       @RoomNoRule=#{roomNoRule},
       @SaleAddress=#{saleAddress},

@@ -116,14 +116,19 @@ public class EstateService {
         try {
             result = estateDao.insert(estate);
         } catch (Exception ex) {
-            Throwable throwable = new Throwable("DistrictNotDelete%s");
+            Throwable throwable = new Throwable(String.format("新增楼盘异常：%s",ex.getMessage().toString()));
             throw new RuntimeException(throwable);
         }
         //写字楼添加附属信息
         if (result != null && result.getEstateID() > 0 && estate.getEstateBusinessType() == 2) {
             if (request.getModel().getUplinkInfo() != null) {
                 request.getModel().getUplinkInfo().setEstateID(result.getEstateID());
-                estateUplinkInfoDao.insert(request.getModel().getUplinkInfo());
+                try {
+                    estateUplinkInfoDao.insert(request.getModel().getUplinkInfo());
+                } catch (Exception ex) {
+                    Throwable throwable = new Throwable(String.format("新增楼盘附加信息异常：%s",ex.getMessage().toString()));
+                    throw new RuntimeException(throwable);
+                }
                 String logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息%s。",
                         estate.getEstateID());
                 operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Add, logUplinkInfoDetail);

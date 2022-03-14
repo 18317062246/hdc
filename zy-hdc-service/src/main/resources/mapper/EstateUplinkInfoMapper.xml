@@ -2,34 +2,28 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.hdc.service.mapper.EstateUplinkInfoMapper">
     <sql id="estateUplinkInfoColumnS">
-            S.EstateID
-            ,S.TotalFloors
-			,S.FloorLowFrom
-			,S.FloorLowTo
-			,S.FloorMidFrom
-			,S.FloorMidTo
-			,S.FloorHighFrom
-			,S.FloorHighTo
-			,S.PropertyLevel
-			,S.BusinessFloorAll
-			,S.FloorHight
-			,S.FloorArea
-			,S.AreaNetRate
-			,S.Layout
-			,S.WallOut
-			,S.ElevatorBrand
-			,S.AirConditioning
-			,S.AirFeeType
-			,S.AirFee
-			,S.AirOverTimeFee
-			,S.AirConditioningType
-			,S.AirConditioningOpenTime
-			,S.Network
-			,S.IsRegisterCompany
-			,S.WellKnownCompany
-			,S.Communication
-			,S.AirFeeUnitName
-	  </sql>
+        S.TotalFloors,
+        S.LowestMappingFloorID,
+        S.HighestMappingFloorID,
+        S.PropertyLevel,
+        S.BusinessFloorAll,
+        S.FloorHight,
+        S.FloorArea,
+        S.AreaNetRate,
+        S.Layout,
+        S.WallOut,
+        S.ElevatorBrand,
+        S.AirConditioning,
+        S.AirFeeDesc,
+        S.Network,
+        S.IsRegisterCompany,
+        S.WellKnownCompany,
+        S.Communication,
+        S.SecuritySystems,
+        S.AirConditioningType,
+        S.AirFeeType,
+        S.AirConditioningOpenTime
+    </sql>
     <!--查找楼盘表附加工商写字楼信息-->
     <sql id="selectFromEstateUplinkInfo">
         SELECT
@@ -39,12 +33,8 @@
     <sql id="spParams">
         @EstateID=#{estateID},
         @TotalFloors=#{totalFloors},
-        @FloorLowFrom=#{floorLowFrom},
-        @FloorLowTo=#{floorLowTo},
-        @FloorMidFrom=#{floorMidFrom},
-        @FloorMidTo=#{floorMidTo},
-        @FloorHighFrom=#{floorHighFrom},
-        @FloorHighTo=#{floorHighTo},
+        @LowestMappingFloorID=#{lowestMappingFloorID},
+        @HighestMappingFloorID=#{highestMappingFloorID},
         @PropertyLevel=#{propertyLevel},
         @BusinessFloorAll=#{businessFloorAll},
         @FloorHight=#{floorHight},
@@ -54,16 +44,15 @@
         @WallOut=#{wallOut},
         @ElevatorBrand=#{elevatorBrand},
         @AirConditioning=#{airConditioning},
-        @AirFeeType=#{airFeeType},
-        @AirFee=#{airFee},
-        @AirOverTimeFee=#{airOverTimeFee},
-        @AirConditioningType=#{airConditioningType},
-        @AirConditioningOpenTime=#{airConditioningOpenTime},
+        @AirFeeDesc=#{airFeeDesc},
         @Network=#{network},
         @IsRegisterCompany=#{isRegisterCompany},
         @WellKnownCompany=#{wellKnownCompany},
         @Communication=#{communication},
-        @AirFeeUnitName=#{airFeeUnitName}
+        @SecuritySystems=#{securitySystems},
+        @AirConditioningType=#{airConditioningType},
+        @AirFeeType=#{airFeeType},
+        @AirConditioningOpenTime=#{airConditioningOpenTime}
 	  </sql>
     <!--查找楼盘表附加工商写字楼信息街道信息-->
     <select id="getByEstateId"  parameterType="java.lang.Integer"  resultType="com.hdc.entity.po.estate.EstateUplinkInfoPo">

@@ -61,13 +61,8 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
             t.setCertNameFirstPY(HdcStringUtils.getFirstPinyin(t.getCertName()));
             t.setCertNameFullPY(HdcStringUtils.getPinyin(t.getCertName()));
         }
-        try {
-
-            Integer result = estateMapper.addEstate(t);
-            t.setEstateID(result);
-        }catch (Exception EX){
-            System.out.println(EX.getMessage());
-        }
+        Integer result = estateMapper.addEstate(t);
+        t.setEstateID(result);
         return t;
     }
 

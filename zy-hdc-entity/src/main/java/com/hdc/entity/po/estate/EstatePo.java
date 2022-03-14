@@ -495,7 +495,7 @@ public class EstatePo {
      **/
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    public Date ProxyBeginTime;
+    public Date proxyBeginTime;
 
     /**
      * 代理结束时间
