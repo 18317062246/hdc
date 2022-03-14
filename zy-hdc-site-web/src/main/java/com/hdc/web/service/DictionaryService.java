@@ -1,28 +1,81 @@
 package com.hdc.web.service;
 
-import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
-import com.hdc.entity.vo.DistrictViewModel;
+import com.hdc.entity.dto.ResultCode;
+import com.hdc.entity.vo.BusinessZoneView;
+import com.hdc.entity.vo.DistrictView;
+import com.hdc.entity.vo.GscopeView;
 import com.hdc.web.utils.RestTemplateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @Service
 public class DictionaryService {
     @Autowired
     private RestTemplateUtils restTemplateUtils;
 
-    public List<DistrictViewModel> queryDistricts(){
+    /**
+     * 行政区
+     *
+     * @return
+     */
+    public PagingResult<DistrictView> queryDistricts(String cityID) {
+        List<DistrictView> districtViews = new ArrayList<>();
+        districtViews.add(new DistrictView(1, "杨浦区"));
+        districtViews.add(new DistrictView(2, "虹口区"));
+        if (true) {
+            PagingResult<DistrictView> pagingResult = new PagingResult<>();
+            pagingResult.setData(districtViews);
+            return pagingResult;
+        }
         HashMap<String, String> paramMap = new HashMap<>();
-        paramMap.put("index","1");
-        paramMap.put("PageSize","10000");
-        PagingResult<DistrictViewModel> result = new PagingResult<DistrictViewModel>();
-        result = restTemplateUtils.post("http://10.7.19.31:8013/DictionaryList/dic-districtload", paramMap, result.getClass());
-        return result.getData();
+        PagingResult<DistrictView> result = new PagingResult<>();
+        result = restTemplateUtils.post("", paramMap, result.getClass());
+        return result;
+    }
+
+    /**
+     * 地理片区
+     *
+     * @return
+     */
+    public PagingResult<BusinessZoneView> queryBusinessZones(String districtID) {
+        List<BusinessZoneView> businessZoneViews = new ArrayList<>();
+        businessZoneViews.add(new BusinessZoneView(1, "世博园片区1"));
+        businessZoneViews.add(new BusinessZoneView(2, "世博园片区2"));
+        if (true) {
+            PagingResult<BusinessZoneView> pagingResult = new PagingResult<>();
+            pagingResult.setData(businessZoneViews);
+            return pagingResult;
+        }
+        HashMap<String, String> paramMap = new HashMap<>();
+        PagingResult<BusinessZoneView> result = new PagingResult<>();
+        result = restTemplateUtils.post("", paramMap, result.getClass());
+        return result;
+    }
+
+    /**
+     * 板块
+     *
+     * @return
+     */
+    public PagingResult<GscopeView> queryGscopes(String districtID) {
+        List<GscopeView> gscopeViews = new ArrayList<>();
+        gscopeViews.add(new GscopeView(1, "新闸路板块1"));
+        gscopeViews.add(new GscopeView(2, "新闸路板块2"));
+        if (true) {
+            PagingResult<GscopeView> pagingResult = new PagingResult<>();
+            pagingResult.setData(gscopeViews);
+            return pagingResult;
+        }
+        HashMap<String, String> paramMap = new HashMap<>();
+        PagingResult<GscopeView> result = new PagingResult<>();
+        result = restTemplateUtils.post("", paramMap, result.getClass());
+        return result;
     }
 }

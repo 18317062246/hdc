@@ -5,15 +5,6 @@
 	src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot?#iefix') format('embedded-opentype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.woff') format('woff'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.ttf') format('truetype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.svg#iconfont') format('svg');
 }
 
-
-.layui-input-list {
-    width: 180px;
-    height: 26px;
-    background: #FFFFFF;
-    border: 1px solid #E0E0E0;
-    border-radius: 6px;
-    margin-top: 6px;
-}
 .iconfont {
 	font-family: "iconfont" !important;
 	font-size: 30px;
@@ -261,12 +252,18 @@ body {
     margin-top: 7px;
     margin-left: 10px;
     font-size: 12px;
+    cursor: pointer;
 }
 .main-bottom .main-bottom-btns div {
-    width: 80px;
-    height: 28px;
+    width: 56px;
+    height: 26px;
+    margin-left: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    color: #333;
     text-align: center;
-    line-height: 27px;
+    line-height: 26px;
     
 }
 #main-bottom-btns-add {
@@ -275,20 +272,20 @@ body {
     border-radius: 6px;
 }
 #main-bottom-btns-export {
-    border: 1px solid #E0E0E0;
+/*    border: 1px solid #E0E0E0;
     color: #E0E0E0;
     background: #F3F3F3;
     border-radius: 6px;
-    margin-left: 10px;
+    margin-left: 10px;*/
 }
 #main-bottom-btns-del {
-    width: 56px;
+/*    width: 56px;
     height: 26px;
     background: #F3F3F3;
     color: #E0E0E0;
     border: 1px solid #E0E0E0;
     border-radius: 6px;
-    margin-left: 10px;
+    margin-left: 10px;*/
 }
 .laypage {
     width: 1400px;

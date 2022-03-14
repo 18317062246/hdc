@@ -13,6 +13,7 @@ com\hdc\entity\dto\request\enumItem\BatchAddEnumItemRequest.class
 com\hdc\entity\po\enumItem\EnumItemRelationPo.class
 com\hdc\entity\dto\request\house\GetUnitNamesByBuildingIdRequest.class
 com\hdc\entity\po\baseInfo\DistrictPo.class
+com\hdc\entity\vo\BusinessZoneView.class
 com\hdc\entity\dto\request\district\GetDistrictByIdRequest.class
 com\hdc\entity\dto\request\authorizedUser\UpdateUserInfoByIdRequest.class
 com\hdc\entity\dto\request\line\UpdateLineRequest.class
@@ -35,12 +36,14 @@ com\hdc\entity\dto\response\file\FileResponse.class
 com\hdc\entity\dto\request\building\AddBuildingRequest.class
 com\hdc\entity\dto\request\station\AddStationRequest.class
 com\hdc\entity\dto\request\district\AddDistrictRequest.class
+com\hdc\entity\vo\GscopeView.class
 com\hdc\entity\dto\request\district\UpdateDistrictRequest.class
 com\hdc\entity\dto\request\school\AddSchoolAdmissionsRequest.class
 com\hdc\entity\po\criteria\HouseCriteria.class
 com\hdc\entity\po\criteria\StreetCriteria.class
 com\hdc\entity\dto\request\street\UpdateStreetRequest.class
 com\hdc\entity\dto\request\estate\GetHouseTypeImgReguest.class
+com\hdc\entity\vo\CommunityInfoView.class
 com\hdc\entity\dto\request\estate\AddHouseTypeImgRequest.class
 com\hdc\entity\dto\request\house\BatchSetLockHouseRequest.class
 com\hdc\entity\po\clean\CleanPo.class
@@ -108,6 +111,7 @@ com\hdc\entity\dto\request\clean\SearchCleanRequest.class
 com\hdc\entity\dto\request\store\AddStoreRequest.class
 com\hdc\entity\dto\request\third\A_DeleteHouseRequest.class
 com\hdc\entity\dto\request\uplinkInfo\GetBuildingUplinkInfoByBuildingIdRequest.class
+com\hdc\entity\vo\DistrictView.class
 com\hdc\entity\po\criteria\DistrictCriteria.class
 com\hdc\entity\enums\MarketLevelEnum.class
 com\hdc\entity\po\building\BuildingSchoolPo.class
@@ -207,7 +211,6 @@ com\hdc\entity\dto\request\estate\AddEstateRequest.class
 com\hdc\entity\po\building\BuildingUplinkInfoPo.class
 com\hdc\entity\dto\request\house\GetHouseTypeImgByIdRequest.class
 com\hdc\entity\dto\request\third\A_HouseTypeImgReguest.class
-com\hdc\entity\vo\DistrictViewModel.class
 com\hdc\entity\po\school\SchoolPo.class
 com\hdc\entity\dto\request\estate\CheckImportEstateReguest.class
 com\hdc\entity\po\criteria\SchoolCriteria.class
