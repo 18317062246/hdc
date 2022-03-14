@@ -345,15 +345,15 @@
     <if test="estateImgs!=null and estateImgs.size() >0">
       <foreach collection="estateImgs" item="item" index="index" open="" close="" separator="">
         INSERT INTO @EstateImgs (EstateImgID,ImgPath, ImgType, ImgSubType, ImgTitle,BuildingID,ImgDesc, IsDefault,Sequence, IsDelete) VALUES
-        (#{item.estateImgID},#{item.imgPath},#{item.imgType},#{item.imgSubType},#{item.imgTitle},#{item.buildingID}
-        ,#{item.imgDesc},#{item.isDefault},#{item.sequence},#{item.isDelete});
+        (#{item.estateImgID},#{item.imgPath},#{item.imgType},#{item.imgSubType},#{item.imgTitle},#{item.buildingID},
+        #{item.imgDesc},#{item.isDefault},#{item.sequence},#{item.isDelete});
       </foreach>
     </if>
       EXEC [dbo].[SP_EDIT_EST_EstateImg]
           @EstateID = #{estateID},
           @EstateImgs =@EstateImgs,
           @UserName = #{userName},
-          @UserNo = #{userNo}
+          @UserNo = #{userNo},
           @ImageType = #{imageType}
   </select>
   <!--添加户型图-->

@@ -33,7 +33,7 @@ public interface EstateMapper {
     /**
      * 批量添加楼盘图片
      */
-    Integer batchInsertEstateImg(InsertEstateImgPo po);
+    List<Integer> batchInsertEstateImg(InsertEstateImgPo po);
 
     /**
      * 替换现有户型图

@@ -204,7 +204,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         pos.setImageType(imageType);
         pos.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
         pos.setUserName(authUserUtils.getCurrentUserInfo().getUserNo());
-        return estateMapper.batchInsertEstateImg(pos);
+        return estateMapper.batchInsertEstateImg(pos).size();
     }
 
     /**

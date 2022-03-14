@@ -25,5 +25,5 @@ public class AddEstateImgRequest {
      * 楼盘图片信息
      **/
     @ApiModelProperty(value = "楼盘图片信息", required = true)
-    public List<EstateImgPo> EstateImgs;
+    public List<EstateImgPo> estateImgs;
 }
