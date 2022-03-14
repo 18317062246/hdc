@@ -299,7 +299,7 @@ html, body {
     left: 10px !important;
     top: 40px !important;
 }
-
+/**/
 .selectTypt .layui-form-select .layui-edge {
     margin-top: 13px !important;
 }
@@ -1784,7 +1784,7 @@ textarea {
 }
 
 
-; .container .layui-tab-content {
+.container .layui-tab-content {
     width: 1090px !important;
 }
 
@@ -1804,7 +1804,7 @@ textarea {
     text-decoration: underline;
     font-size: 16px;
     left: -24px;
-    color: #C21A1A;
+    color: #c21a1a;
 }
 
 .html_SelectField, .html_HouseType {

@@ -6,7 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2-1 大盘管理-列表</title>
-    <%--    <link href="/static/css/centanet.css" rel="stylesheet" />--%>
+    <link href="/static/css/centanet.css" rel="stylesheet" />
     <script src="/static/lib/json2.js"></script>
     <script src="/static/lib/jquery.min.js"></script>
     <script src="/static/lib/jqueryUI/jquery-ui.min.js"></script>
@@ -119,15 +119,11 @@
                 <div class="layui-inline" >
                 <select class="selects-three" name="selectCity" lay-verify="" lay-filter="selectCity">
                     <option value="-1">城市</option>
-                    <option value="1">上海</option>
                 </select>
                 </div>
                 <div class="layui-inline" >
                     <select class="selects" name="selectDistrict" id="selectDistrict" lay-verify="" lay-filter="selectDistrict">
                         <option value="-1">行政区</option>
-<%--                        <c:forEach items="${districts}" var="district">
-                            <option value="${district.districtID}">${district.districtName}</option>
-                        </c:forEach>--%>
                     </select>
                 </div>
                 <div class="layui-inline" >

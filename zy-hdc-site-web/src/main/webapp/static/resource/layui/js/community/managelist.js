@@ -8,7 +8,7 @@ var tempSelectDistrict="-1";
 var tempSelectRegionSectionChange="region";
 $(function () {
 	queryCommunityInfoList(null, null, render);
-
+	bindSelectCity();
 	$("#btnSearch").click(function () {
 		pageIndex = 1;
 		queryCommunityInfoList(null, null, render);
@@ -56,10 +56,6 @@ $(function () {
 
 	layui.use('form', function(){
 		var form = layui.form;
-		bindSelectCity();
-
-
-
 		form.on("select(selectCity)", function (data) {
 			var $ = layui.jquery;
 			console.log(data);
@@ -188,7 +184,18 @@ $(function () {
 })
 
 var bindSelectCity=function(){
-
+	ajaxPagingResult($,"/dictionary/cityList",null,function (data) {
+		var selectCity =$("select[name='selectCity']")[0];
+		$(selectCity).html("<option value='-1'>城市</opton>");
+		$(data.data).each(function (i, e) {
+			$(selectCity).append("<option value='" + e.cityID + "'>" +e.cityName + "</option>");
+		});
+		console.log(selectCity);
+		layui.use('form', function () {
+			var form = layui.form;
+			form.render("select");
+		});
+	})
 }
 
 var clearSelect=function(obj){
@@ -371,6 +378,7 @@ var ajaxDataResult=function($,url,data,callback){
 }
 
 var ajaxPagingResult=function($,url,data,callback){
+	//OpenLoading();
 	$.ajax({
 		type: "POST",
 		url: url,

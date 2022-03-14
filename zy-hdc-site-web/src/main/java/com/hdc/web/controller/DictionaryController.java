@@ -3,6 +3,7 @@ package com.hdc.web.controller;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.vo.BusinessZoneView;
+import com.hdc.entity.vo.CityView;
 import com.hdc.entity.vo.DistrictView;
 import com.hdc.entity.vo.GscopeView;
 import com.hdc.web.service.DictionaryService;
@@ -20,6 +21,13 @@ public class DictionaryController {
 
     @Autowired
     private DictionaryService dictionaryService;
+
+    @PostMapping("/cityList")
+    @ResponseBody
+    public PagingResult<CityView> queryCityList(String cityID){
+        PagingResult<CityView> cities= dictionaryService.queryCities();
+        return cities;
+    }
 
     @PostMapping("/districtList")
     @ResponseBody

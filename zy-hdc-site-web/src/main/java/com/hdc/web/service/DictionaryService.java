@@ -4,6 +4,7 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.vo.BusinessZoneView;
+import com.hdc.entity.vo.CityView;
 import com.hdc.entity.vo.DistrictView;
 import com.hdc.entity.vo.GscopeView;
 import com.hdc.web.utils.RestTemplateUtils;
@@ -18,6 +19,21 @@ import java.util.List;
 public class DictionaryService {
     @Autowired
     private RestTemplateUtils restTemplateUtils;
+
+    public PagingResult<CityView> queryCities() {
+        List<CityView> cityViews=new ArrayList<>();
+        cityViews.add(new CityView(1, "上海"));
+        cityViews.add(new CityView(2, "北京"));
+        if (true) {
+            PagingResult<CityView> pagingResult = new PagingResult<>();
+            pagingResult.setData(cityViews);
+            return pagingResult;
+        }
+        HashMap<String, String> paramMap = new HashMap<>();
+        PagingResult<CityView> result = new PagingResult<>();
+        result = restTemplateUtils.post("", paramMap, result.getClass());
+        return result;
+    }
 
     /**
      * 行政区
