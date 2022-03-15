@@ -66,4 +66,9 @@ public class GscopePo {
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date updateTime ;
+
+    public String userNo;
+    public String userName;
+    public String fullPY;
+    public String firstPY;
 }

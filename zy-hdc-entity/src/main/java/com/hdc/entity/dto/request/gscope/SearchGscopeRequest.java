@@ -1,12 +1,13 @@
 package com.hdc.entity.dto.request.gscope;
 
+import com.hdc.entity.dto.BaseSearch;
 import lombok.Data;
 
 /**
 *搜索板块
 **/
 @Data
-public class SearchGscopeRequest {
+public class SearchGscopeRequest extends BaseSearch {
     /**
      * 板块名字匹配
      **/
