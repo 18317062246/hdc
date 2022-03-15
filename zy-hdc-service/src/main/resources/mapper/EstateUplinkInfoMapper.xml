@@ -2,6 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.hdc.service.mapper.EstateUplinkInfoMapper">
     <sql id="estateUplinkInfoColumnS">
+        S.EstateID,
         S.TotalFloors,
         S.LowestMappingFloorID,
         S.HighestMappingFloorID,
@@ -72,7 +73,7 @@
     <!--更新楼盘表附加工商写字楼信息-->
     <update id="updateById"  parameterType="com.hdc.entity.po.estate.EstateUplinkInfoPo">
       DECLARE @IDs [dbo].[TYPE_TABLE_intID]
-      INSERT INTO @IDs VALUES(#EstateID#)
+      INSERT INTO @IDs VALUES(#{estateID})
       EXEC	[dbo].[SP_HDC_EDIT_EST_EstateUplinkInfo]
             @OperationType = 'UPDATE',
             @IDs = @IDs,

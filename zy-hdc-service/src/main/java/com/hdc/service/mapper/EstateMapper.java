@@ -8,7 +8,6 @@ import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.UUID;
 
 /**
  * 小区
@@ -93,7 +92,7 @@ public interface EstateMapper {
     /**
      * 根据keyid 获取houseid
      */
-    EstateMappingPlusIDPo getORMEstateID(UUID keyId);
+    EstateMappingPlusIDPo getORMEstateID(String keyId);
 
     /**
      * 添加楼盘
@@ -118,7 +117,7 @@ public interface EstateMapper {
     /**
      * 楼盘二级市场转三级市场
      */
-    Integer setMarketLevelToThreeByEstateId(@Param("estateIds") List<Integer> estateIds);
+    List<Integer> setMarketLevelToThreeByEstateId(@Param("estateIds") List<Integer> estateIds);
 
     /**
      * 楼盘二级市场转三级市场

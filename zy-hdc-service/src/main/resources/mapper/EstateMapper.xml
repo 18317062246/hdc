@@ -264,17 +264,17 @@
             AND (IsLock =#{isLock} or IsLock IS NULL)
         </if>
         <if test="estateID!=null  and estateID!=0">
-            EstateID = #{estateID}
+            AND EstateID = #{estateID}
         </if>
         <if test="estateIDs!=null  and estateIDs.size()>0">
             AND EstateID IN
-            <foreach collection="ids" item="item" index="index" open="(" close=")" separator=",">
+            <foreach collection="estateIDs" item="item" index="index" open="(" close=")" separator=",">
                 #{item}
             </foreach>
         </if>
         <if test="estateCodes!=null  and estateCodes.size()>0">
             AND EstateCode IN
-            <foreach collection="ids" item="item" index="index" open="(" close=")" separator=",">
+            <foreach collection="estateCodes" item="item" index="index" open="(" close=")" separator=",">
                 #{item}
             </foreach>
         </if>
@@ -291,7 +291,7 @@
             AND EstateID IN (
             SELECT
             [EstateID]
-            FROM [V_HDC_ORM_Estate_Station] WHERE LineID = {lineID}
+            FROM [V_HDC_ORM_Estate_Station] WHERE LineID = #{lineID}
             <if test="stationID!=null  and stationID!=0">
                 AND StationID = #{stationID}
             </if>
@@ -381,7 +381,7 @@
         SELECT COUNT(0) FROM [dbo].[V_HDC_EST_Estate] AS E
         WHERE E.CityID = #{cityId} AND E.IsDelete = 0 AND  E.[IsRecycleBin] = 0 AND E.DistrictID = #{districtID}  AND E.EstateName = #{estateName}
     <if test="estateId!=null and estateId!=0">
-      EstateID != #{estateId}
+        AND EstateID != #{estateId}
     </if>
   </select>
   <!--学校楼盘对应关系-->
@@ -473,7 +473,7 @@
       ,[UpdateTime]
   FROM [V_HDC_ORM_Estate_Station]  WHERE LineID =#{lineId}
     <if test="stationId!=null and stationId!=0">
-      StationID = #{stationId}
+     and StationID = #{stationId}
     </if>
   </select>
 
@@ -625,7 +625,6 @@
     <!--根据楼盘id 修改楼盘信息 UPDATE-->
     <update id="updateById" parameterType="com.hdc.entity.po.estate.EstatePo">
       DECLARE @SchoolIds [dbo].[TYPE_TABLE_intID]
-        DECLARE @SchoolIds [dbo].[TYPE_TABLE_intID]
         <if test="schoolIds!=null and schoolIds.size() >0">
             <foreach collection="schoolIds" item="item" index="index" open="" close="" separator="">
                 INSERT INTO @SchoolIds VALUES(#{item});
@@ -643,14 +642,21 @@
                 INSERT INTO @PeerCompanyEstates (EnumItemID, PeerEstate) VALUES(#{item.enumItemID},#{item.peerEstate});
             </foreach>
         </if>
+        DECLARE @EstatePropertyUsages [dbo].[TYPE_TABLE_intID]
+        <if test="propertyUsages!=null and propertyUsages.size()>0">
+            <foreach collection="propertyUsages" item="item" index="index" open="" close="" separator="">
+                INSERT INTO @EstatePropertyUsages VALUES(#{item.itemID});
+            </foreach>
+        </if>
       DECLARE @IDs [dbo].[TYPE_TABLE_intID]
-      INSERT INTO @IDs VALUES(#EstateID#)
+      INSERT INTO @IDs VALUES(#{estateID})
       EXEC [dbo].[SP_HDC_EDIT_EST_Estate]
 		       @OperationType = 'UPDATE',
            @EstateIDs = @IDs,
            @SchoolIDs = @SchoolIds,
           @StationIDs = @StationIds,
-          @PeerCompanyEstates = @PeerCompanyEstates,
+        @PeerCompanyEstates = @PeerCompanyEstates,
+        @EstatePropertyUsages = @EstatePropertyUsages,
         <include refid="spParams" />
     </update>
 

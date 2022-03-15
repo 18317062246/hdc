@@ -8,6 +8,8 @@ import org.springframework.cache.annotation.EnableCaching;
 import springfox.documentation.swagger2.annotations.EnableSwagger2;
 import com.alibaba.druid.spring.boot.autoconfigure.DruidDataSourceAutoConfigure;
 
+import java.util.UUID;
+
 @EnableSwagger2
 @MapperScan("com.hdc.service.mapper")
 @SpringBootApplication(

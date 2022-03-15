@@ -1,5 +1,6 @@
 package com.hdc.entity.dto.request.estate;
 
+import com.hdc.entity.dto.BaseSearch;
 import lombok.Data;
 
 import java.util.List;
@@ -8,7 +9,7 @@ import java.util.List;
 *楼盘所搜条件
 **/
 @Data
-public class SearchEstateRequest {
+public class SearchEstateRequest extends BaseSearch {
     /**
      * 城市ID
      **/

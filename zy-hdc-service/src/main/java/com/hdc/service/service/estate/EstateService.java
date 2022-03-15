@@ -225,16 +225,16 @@ public class EstateService {
             operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Unlock, logDetail3);
         }
         if (estate != null && estate.getEstateBusinessType() == 2) {
-            if (request.getUplinkInfo() != null) {
-                request.getUplinkInfo().setEstateID(estate.getEstateID());
+            if (request.getModel().getUplinkInfo() != null) {
+                request.getModel().getUplinkInfo().setEstateID(estate.getEstateID());
                 Integer infoCount = estateUplinkInfoDao.getCountByEstateId(estate.getEstateID());
                 String logUplinkInfoDetail = "";
                 if (infoCount > 0) {
-                    result = estateUplinkInfoDao.updateById(request.getUplinkInfo());
+                    result = estateUplinkInfoDao.updateById(request.getModel().getUplinkInfo());
                     logUplinkInfoDetail = String.format("修改楼盘附加工商写字楼信息%s。",
                             estate.getEstateCode());
                 } else {
-                    EstateUplinkInfoPo estateUplinkInfoPo = estateUplinkInfoDao.insert(request.getUplinkInfo());
+                    EstateUplinkInfoPo estateUplinkInfoPo = estateUplinkInfoDao.insert(request.getModel().getUplinkInfo());
                     logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息%s。",
                             estate.getEstateCode());
                 }
@@ -279,6 +279,9 @@ public class EstateService {
         }
         //将栋座下的学校添加到楼盘
         estate.getEstateSchools().addAll(buildingSchools);
+        estate.setSchoolIds( estate.getEstateSchools().stream()
+                .map((x) -> x.getSchoolID())
+                .collect(Collectors.toList()));
         estate.setEstateStations(estateDao.getEstateStationByEstateId(estate.getEstateID()));
         estate.setEstatePeerCompanyEstates(estateDao.getPeerCompanyByEstateId(estate.getEstateID()));
         if (estate.getRoomNoRule() > 0) {
@@ -501,6 +504,12 @@ public class EstateService {
         {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
+        UUID uuid=null;
+        try {
+            uuid=UUID.fromString(request.getEstateKeyId());
+        }catch (Exception ex){
+            throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
+        }
         return estateDao.getOrmEstateId(request.getEstateKeyId());
     }
 
@@ -513,14 +522,13 @@ public class EstateService {
         }
         EstateCriteria estateCriteria = new EstateCriteria();
         estateCriteria.setEstateIDs(request.getEstateIds());
-
         List<EstatePo> estateDbs = estateDao.searchByEstateCode(estateCriteria);
         if (CollectionUtils.isEmpty(estateDbs)) {
-            throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
+            throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
         estateDbs = estateDbs.stream().filter((x) -> !x.getIsPublic().equals(request.getIsPublic())).collect(Collectors.toList());
         if (CollectionUtils.isEmpty(estateDbs)) {
-            throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
+            throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
         List<Integer> estateIds = estateDbs.stream().map(x -> x.getEstateID()).collect(Collectors.toList());
         int result = estateDao.setEstatePublicState(estateIds, request.getIsPublic());
@@ -546,16 +554,17 @@ public class EstateService {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         List<Integer> estateIds = estateDbs.stream().map(x -> x.getEstateID()).collect(Collectors.toList());
-        Integer result= estateDao.setMarketLevelToThreeByEstateId(estateIds);
-        if (result > 0) {
+        List<Integer> result = estateDao.setMarketLevelToThreeByEstateId(estateIds);
+        if (result.size() > 0) {
             List<String> logs = new ArrayList<>();
             estateDbs.forEach((x) -> {
                 logs.add(String.format("%s%s楼盘变更为二手楼盘", x.getEstateCode(), x.getEstateName()));
             });
             operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Change, logs);
         }
-        return result > 0;
+        return result == null ? false : true;
     }
+
 
 
     public Boolean checkImportEstate(CheckImportEstateReguest request) {
