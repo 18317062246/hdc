@@ -130,10 +130,20 @@ public enum ResultCode {
      **/
     DistrictNotDelete(0x00000405, "要删除的行政区下还有%s，请转移后再执行此操作"),
     /**
-     * 行政区未找到
+     * 业务行政区未找到
      **/
     BusinessDistrictNotFound(0x00000406, "业务行政区未找到"),
 
+    /**
+     * 业务行政区已存在
+     **/
+    BusinessDistrictExists(0x00000407, "业务行政区已存在"),
+    BusinessDistrictNotDelete(0x00000408, "业务行政区不能删除"),
+
+    /**
+     * 业务行政区已过期
+     **/
+    BusinessDistrictOutofDate(0x00000503, "业务行政区已过期"),
     /**
      * 枚举项未找到
      **/

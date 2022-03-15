@@ -16,9 +16,6 @@ import com.hdc.service.mapper.BuildingMapper;
 import com.hdc.service.mapper.EnumItemMapper;
 import com.hdc.service.mapper.EstateMapper;
 import com.hdc.service.mapper.HouseMapper;
-import com.hdc.utils.HdcStringUtils;
-import net.sourceforge.pinyin4j.format.exception.BadHanyuPinyinOutputFormatCombination;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -46,7 +43,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     private AuthUserUtils authUserUtils;
 
     @Override
-    public EstatePo insert(EstatePo t) throws BadHanyuPinyinOutputFormatCombination {
+    public EstatePo insert(EstatePo t) {
         t.setCreateTime(new Date());
         t.setUpdateTime(new Date());
         t.setCityID(authUserUtils.getCurrentCityId());
@@ -55,12 +52,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         //DB走下面的字段
         t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
         t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setEstateNameFullPY(HdcStringUtils.getPinyin(t.getEstateName()));
-        t.setEstateNameFirstPY(HdcStringUtils.getFirstPinyin(t.getEstateName()));
-        if (!StringUtils.isEmpty(t.getCertName())) {
-            t.setCertNameFirstPY(HdcStringUtils.getFirstPinyin(t.getCertName()));
-            t.setCertNameFullPY(HdcStringUtils.getPinyin(t.getCertName()));
-        }
+
         Integer result = estateMapper.addEstate(t);
         t.setEstateID(result);
         return t;
@@ -72,16 +64,10 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     }
 
     @Override
-    public Integer updateById(EstatePo t) throws BadHanyuPinyinOutputFormatCombination {
+    public Integer updateById(EstatePo t) {
         t.setUpdateTime(new Date());
         t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
         t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setEstateNameFullPY(HdcStringUtils.getPinyin(t.getEstateName()));
-        t.setEstateNameFirstPY(HdcStringUtils.getFirstPinyin(t.getEstateName()));
-        if (!StringUtils.isEmpty(t.getCertName())) {
-            t.setCertNameFirstPY(HdcStringUtils.getFirstPinyin(t.getCertName()));
-            t.setCertNameFullPY(HdcStringUtils.getPinyin(t.getCertName()));
-        }
         return estateMapper.updateById(t);
     }
 

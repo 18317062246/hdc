@@ -36,12 +36,12 @@ public class BusinessDistrictPo {
     /**
      * 经度
      */
-    public Float Longitudes;
+    public Float longitudes;
 
     /**
      * 纬度
      */
-    public Float Latitudes;
+    public Float latitudes;
 
     /**
      * 顺序

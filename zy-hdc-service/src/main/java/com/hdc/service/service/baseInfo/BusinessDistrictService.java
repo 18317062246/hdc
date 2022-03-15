@@ -1,0 +1,137 @@
+package com.hdc.service.service.baseInfo;
+
+import com.hdc.auth.AuthUserUtils;
+import com.hdc.entity.dto.ResultCode;
+import com.hdc.entity.dto.request.businessDistrict.*;
+import com.hdc.entity.enums.FunctionModuleEnum;
+import com.hdc.entity.enums.OperationItemEnum;
+import com.hdc.entity.enums.OpertionTypeEnum;
+import com.hdc.entity.po.baseInfo.BusinessDistrictPo;
+import com.hdc.entity.po.criteria.BusinessDistrictCriteria;
+import com.hdc.service.dao.baseInfo.BusinessDistrictDao;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import javax.annotation.Resource;
+import java.util.List;
+
+/**
+ * 地理片区Service
+ * */
+@Service
+public class BusinessDistrictService {
+    @Autowired
+    private BusinessDistrictDao businessDistrictDao;
+    @Autowired
+    private OperationLogService operationLogService;
+    @Resource
+    private AuthUserUtils authUserUtils;
+
+    /**
+     * 添加地理片区
+     */
+    public Boolean addBusinessDistrict(AddBusinessDistrictRequest request) {
+        if (request.getModel() == null || !StringUtils.isNotEmpty(request.getModel().getBusinessDistrictName())) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        Integer checkName = businessDistrictDao.checkName(request.getModel().getBusinessDistrictName(), null);
+        if (checkName > 0) {
+            throw new RuntimeException(ResultCode.BusinessDistrictExists.getCode().toString());
+        }
+        BusinessDistrictPo result = null;
+        try {
+            result = businessDistrictDao.insert(request.getModel());
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District,
+                    OpertionTypeEnum.Add, String.format("新增业务地理片区%s。", request.getModel().getBusinessDistrictName()));
+
+
+        } catch (Exception ex) {
+            return false;
+        }
+        return result == null ? false : result.getBusinessDistrictID() > 0;
+    }
+
+    /**
+     * 更新地理片区
+     */
+    public Boolean updateBusinessDistrict(UpdateBusinessDistrictRequest request) {
+        if (request.getModel() == null || !StringUtils.isNotEmpty(request.getModel().getBusinessDistrictName())) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        BusinessDistrictPo businessDistrictInDb = businessDistrictDao.getById(request.getModel().getBusinessDistrictID());
+        if (businessDistrictInDb == null) {
+            throw new RuntimeException(ResultCode.BusinessDistrictNotFound.getCode().toString());
+        }
+        if (businessDistrictInDb.getUpdateTime().after(request.getModel().getUpdateTime())) {
+            throw new RuntimeException(ResultCode.BusinessDistrictOutofDate.getCode().toString());
+        }
+
+        Integer checkName = businessDistrictDao.checkName(request.getModel().getBusinessDistrictName(), request.getModel().getBusinessDistrictID());
+        if (checkName > 0) {
+            throw new RuntimeException(ResultCode.BusinessDistrictExists.getCode().toString());
+        }
+
+        Integer result = 0;
+        try {
+            result = businessDistrictDao.updateById(request.getModel());
+        } catch (Exception ex) {
+            Throwable throwable = new Throwable("更新业务片区失败");
+            throw new RuntimeException(throwable);
+        }
+        BusinessDistrictPo businessDistrictPo = businessDistrictDao.getById(request.getModel().getBusinessDistrictID());
+
+        StringBuilder operationLogContent = new StringBuilder();
+        if (businessDistrictPo.getBusinessDistrictName() != businessDistrictInDb.getBusinessDistrictName()) {
+            operationLogContent.append("业务地理片区名称由" + businessDistrictInDb.getBusinessDistrictName() + "变更为" + businessDistrictPo.getBusinessDistrictName());
+        }
+        if (operationLogContent.toString().length() > 0) {
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District, OpertionTypeEnum.Change,
+                    operationLogContent.toString());
+        }
+        return result>0;
+    }
+
+
+    /**
+     * 搜索地理片区
+     */
+    public List<BusinessDistrictPo> searchBusinessDistrict(GetAllBusinessDistrictRequest request) {
+        BusinessDistrictCriteria criteria = new BusinessDistrictCriteria();
+        BeanUtils.copyProperties(request, criteria);
+        return businessDistrictDao.searchByCriteria(criteria);
+    }
+
+
+    /**
+     * 根据地理片区id删除地理片区信息
+     */
+    public Boolean deleteBusinessDistrict(DeleteBusinessDistrictRequest request) {
+        BusinessDistrictPo businessDistrict = businessDistrictDao.getById(request.getBusinessDistrictId());
+        if (businessDistrict == null) {
+            throw new RuntimeException(ResultCode.BusinessDistrictNotFound.getCode().toString());
+        }
+
+        Integer checkDeleteList = businessDistrictDao.checkDelete(businessDistrict.getBusinessDistrictID());
+
+        if (checkDeleteList != null && checkDeleteList > 0) {
+            String msg = StringUtils.join(checkDeleteList, "、");
+            Throwable throwable = new Throwable(msg);
+            throw new RuntimeException(ResultCode.BusinessDistrictNotDelete.getCode().toString(), throwable);
+        }
+        Integer result = businessDistrictDao.markForDelete(request.getBusinessDistrictId());
+        operationLogService.insert(FunctionModuleEnum.RecycleBin.DictionaryParam, OperationItemEnum.District,
+                OpertionTypeEnum.Delete, String.format("删除地理片区%s。", businessDistrict.getBusinessDistrictName()));
+
+        return result>0;
+    }
+
+    /**
+     * 检查地理片区名字是否存在
+     */
+    public Boolean checkBusinessDistrictName(CheckBusinessDistrictNameRequest request) {
+        Integer count = businessDistrictDao.checkName(request.getBusinessDistrictName(), null);
+        return count > 0;
+    }
+}
