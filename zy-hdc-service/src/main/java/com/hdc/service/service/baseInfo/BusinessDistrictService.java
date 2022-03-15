@@ -18,7 +18,7 @@ import javax.annotation.Resource;
 import java.util.List;
 
 /**
- * 地理片区Service
+ * 业务行政区Service
  * */
 @Service
 public class BusinessDistrictService {
@@ -30,7 +30,7 @@ public class BusinessDistrictService {
     private AuthUserUtils authUserUtils;
 
     /**
-     * 添加地理片区
+     * 添加业务行政区
      */
     public Boolean addBusinessDistrict(AddBusinessDistrictRequest request) {
         if (request.getModel() == null || !StringUtils.isNotEmpty(request.getModel().getBusinessDistrictName())) {
@@ -44,7 +44,7 @@ public class BusinessDistrictService {
         try {
             result = businessDistrictDao.insert(request.getModel());
             operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District,
-                    OpertionTypeEnum.Add, String.format("新增业务地理片区%s。", request.getModel().getBusinessDistrictName()));
+                    OpertionTypeEnum.Add, String.format("新增业务行政区%s。", request.getModel().getBusinessDistrictName()));
 
 
         } catch (Exception ex) {
@@ -54,7 +54,7 @@ public class BusinessDistrictService {
     }
 
     /**
-     * 更新地理片区
+     * 更新业务行政区
      */
     public Boolean updateBusinessDistrict(UpdateBusinessDistrictRequest request) {
         if (request.getModel() == null || !StringUtils.isNotEmpty(request.getModel().getBusinessDistrictName())) {
@@ -77,14 +77,14 @@ public class BusinessDistrictService {
         try {
             result = businessDistrictDao.updateById(request.getModel());
         } catch (Exception ex) {
-            Throwable throwable = new Throwable("更新业务片区失败");
+            Throwable throwable = new Throwable("更新业务行政区失败");
             throw new RuntimeException(throwable);
         }
         BusinessDistrictPo businessDistrictPo = businessDistrictDao.getById(request.getModel().getBusinessDistrictID());
 
         StringBuilder operationLogContent = new StringBuilder();
         if (businessDistrictPo.getBusinessDistrictName() != businessDistrictInDb.getBusinessDistrictName()) {
-            operationLogContent.append("业务地理片区名称由" + businessDistrictInDb.getBusinessDistrictName() + "变更为" + businessDistrictPo.getBusinessDistrictName());
+            operationLogContent.append("业务行政区名称由" + businessDistrictInDb.getBusinessDistrictName() + "变更为" + businessDistrictPo.getBusinessDistrictName());
         }
         if (operationLogContent.toString().length() > 0) {
             operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District, OpertionTypeEnum.Change,
@@ -95,17 +95,24 @@ public class BusinessDistrictService {
 
 
     /**
-     * 搜索地理片区
+     * 搜索业务行政区
      */
     public List<BusinessDistrictPo> searchBusinessDistrict(GetAllBusinessDistrictRequest request) {
         BusinessDistrictCriteria criteria = new BusinessDistrictCriteria();
         BeanUtils.copyProperties(request, criteria);
         return businessDistrictDao.searchByCriteria(criteria);
     }
+    /**
+     * 获取业务行政区
+     */
+    public BusinessDistrictPo getBusinessDistrictById(GetBusinessDistrictByIdRequest request) {
+
+        return businessDistrictDao.getById(request.getBusinessDistrictId());
+    }
 
 
     /**
-     * 根据地理片区id删除地理片区信息
+     * 根据地理id删除业务行政区
      */
     public Boolean deleteBusinessDistrict(DeleteBusinessDistrictRequest request) {
         BusinessDistrictPo businessDistrict = businessDistrictDao.getById(request.getBusinessDistrictId());
@@ -122,13 +129,13 @@ public class BusinessDistrictService {
         }
         Integer result = businessDistrictDao.markForDelete(request.getBusinessDistrictId());
         operationLogService.insert(FunctionModuleEnum.RecycleBin.DictionaryParam, OperationItemEnum.District,
-                OpertionTypeEnum.Delete, String.format("删除地理片区%s。", businessDistrict.getBusinessDistrictName()));
+                OpertionTypeEnum.Delete, String.format("删除业务行政区%s。", businessDistrict.getBusinessDistrictName()));
 
         return result>0;
     }
 
     /**
-     * 检查地理片区名字是否存在
+     * 检查业务行政区名字是否存在
      */
     public Boolean checkBusinessDistrictName(CheckBusinessDistrictNameRequest request) {
         Integer count = businessDistrictDao.checkName(request.getBusinessDistrictName(), null);

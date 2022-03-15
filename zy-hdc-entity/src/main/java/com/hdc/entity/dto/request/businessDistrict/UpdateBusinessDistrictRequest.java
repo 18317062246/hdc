@@ -4,7 +4,7 @@ import com.hdc.entity.po.baseInfo.BusinessDistrictPo;
 import lombok.Data;
 
 /**
- * 更新地理片区
+ * 更新业务行政区
  * */
 @Data
 public class UpdateBusinessDistrictRequest {

@@ -39,7 +39,7 @@ public class BusinessDistrictController {
         return DataResult.Success(businessDistrictService.updateBusinessDistrict(request));
     }
 
-    @ApiOperation(value = "根据片区id更新业务行政区")
+    @ApiOperation(value = "根据id更新业务行政区")
     @PostMapping("deleteBusinessDistrict")
     @ResponseBody
     public DataResult<Boolean> deleteBusinessDistrict(@RequestBody DeleteBusinessDistrictRequest request) {
@@ -54,10 +54,17 @@ public class BusinessDistrictController {
         return DataResult.Success(businessDistrictService.checkBusinessDistrictName(request));
     }
 
-    @ApiOperation(value = "搜索地理片区")
+    @ApiOperation(value = "获取所有业务行政区")
     @PostMapping("getAllBusinessDistrict")
     @ResponseBody
     public DataResult<List<BusinessDistrictPo>> getAllBusinessDistrict(@RequestBody GetAllBusinessDistrictRequest request) {
         return DataResult.Success(businessDistrictService.searchBusinessDistrict(request));
+    }
+
+    @ApiOperation(value = "根据id查询业务行政区")
+    @PostMapping("getBusinessDistrictById")
+    @ResponseBody
+    public DataResult<BusinessDistrictPo> getBusinessDistrictById(@RequestBody GetBusinessDistrictByIdRequest request) {
+        return DataResult.Success(businessDistrictService.getBusinessDistrictById(request));
     }
 }

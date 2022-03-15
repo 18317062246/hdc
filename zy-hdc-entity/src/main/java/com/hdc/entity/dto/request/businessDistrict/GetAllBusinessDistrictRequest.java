@@ -3,13 +3,13 @@ package com.hdc.entity.dto.request.businessDistrict;
 import lombok.Data;
 
 /**
- * 搜索片区
+ * 业务行政区
  * */
 @Data
 public class GetAllBusinessDistrictRequest {
 
     /**
-     * 片区名字匹配
+     * 业务行政区名字
      */
     public String businessDistrictName;
     /**

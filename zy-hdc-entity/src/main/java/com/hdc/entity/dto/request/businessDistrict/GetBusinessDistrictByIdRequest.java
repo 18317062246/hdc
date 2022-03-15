@@ -4,7 +4,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
- * 根据业务片区id查询业务地理片区信息
+ * 业务行政区id查询
  * */
 @Data
 public class GetBusinessDistrictByIdRequest {

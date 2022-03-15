@@ -8,7 +8,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import java.util.Date;
 
 /**
- * 片区实体 Table
+ * 业务行政区 Table
  * */
 @Data
 public class BusinessDistrictPo {
