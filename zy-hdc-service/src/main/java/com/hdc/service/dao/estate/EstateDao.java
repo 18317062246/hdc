@@ -134,6 +134,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
      * 根据楼盘code集合查询楼盘信息
      */
     public List<EstatePo> searchByEstateCode(EstateCriteria criteria) {
+        criteria.setCityId(authUserUtils.getCurrentCityId());
         List<EstatePo> resultList = estateMapper.searchEstateByCode(criteria);
         return resultList;
     }
@@ -660,7 +661,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         return estateMapper.setEstatePublicState(estateIds, isPublic, authUserUtils.getCurrentUserInfo().getUserName(), authUserUtils.getCurrentUserInfo().getUserNo());
     }
 
-    public Integer setMarketLevelToThreeByEstateId(List<Integer> ids) {
+    public List<Integer> setMarketLevelToThreeByEstateId(List<Integer> ids) {
         return estateMapper.setMarketLevelToThreeByEstateId(ids);
     }
 

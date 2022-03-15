@@ -264,7 +264,7 @@
             AND (IsLock =#{isLock} or IsLock IS NULL)
         </if>
         <if test="estateID!=null  and estateID!=0">
-            EstateID = #{estateID}
+            AND EstateID = #{estateID}
         </if>
         <if test="estateIDs!=null  and estateIDs.size()>0">
             AND EstateID IN
@@ -291,7 +291,7 @@
             AND EstateID IN (
             SELECT
             [EstateID]
-            FROM [V_HDC_ORM_Estate_Station] WHERE LineID = {lineID}
+            FROM [V_HDC_ORM_Estate_Station] WHERE LineID = #{lineID}
             <if test="stationID!=null  and stationID!=0">
                 AND StationID = #{stationID}
             </if>

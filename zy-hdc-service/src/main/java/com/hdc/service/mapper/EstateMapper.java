@@ -117,7 +117,7 @@ public interface EstateMapper {
     /**
      * 楼盘二级市场转三级市场
      */
-    Integer setMarketLevelToThreeByEstateId(@Param("estateIds") List<Integer> estateIds);
+    List<Integer> setMarketLevelToThreeByEstateId(@Param("estateIds") List<Integer> estateIds);
 
     /**
      * 楼盘二级市场转三级市场

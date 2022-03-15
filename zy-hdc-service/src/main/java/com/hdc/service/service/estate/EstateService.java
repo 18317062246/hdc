@@ -522,14 +522,13 @@ public class EstateService {
         }
         EstateCriteria estateCriteria = new EstateCriteria();
         estateCriteria.setEstateIDs(request.getEstateIds());
-
         List<EstatePo> estateDbs = estateDao.searchByEstateCode(estateCriteria);
         if (CollectionUtils.isEmpty(estateDbs)) {
-            throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
+            throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
         estateDbs = estateDbs.stream().filter((x) -> !x.getIsPublic().equals(request.getIsPublic())).collect(Collectors.toList());
         if (CollectionUtils.isEmpty(estateDbs)) {
-            throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
+            throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
         List<Integer> estateIds = estateDbs.stream().map(x -> x.getEstateID()).collect(Collectors.toList());
         int result = estateDao.setEstatePublicState(estateIds, request.getIsPublic());
@@ -555,16 +554,17 @@ public class EstateService {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         List<Integer> estateIds = estateDbs.stream().map(x -> x.getEstateID()).collect(Collectors.toList());
-        Integer result= estateDao.setMarketLevelToThreeByEstateId(estateIds);
-        if (result > 0) {
+        List<Integer> result = estateDao.setMarketLevelToThreeByEstateId(estateIds);
+        if (result.size() > 0) {
             List<String> logs = new ArrayList<>();
             estateDbs.forEach((x) -> {
                 logs.add(String.format("%s%s楼盘变更为二手楼盘", x.getEstateCode(), x.getEstateName()));
             });
             operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Change, logs);
         }
-        return result > 0;
+        return result == null ? false : true;
     }
+
 
 
     public Boolean checkImportEstate(CheckImportEstateReguest request) {
