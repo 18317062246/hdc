@@ -220,7 +220,7 @@
     </select>
 
     <!--批量生成房间-->
-    <select id="batchInsert" parameterType="com.hdc.entity.po.house.GenerateHousePo" resultType="java.lang.Long">
+    <select id="batchGenerateHouse" parameterType="com.hdc.entity.po.house.GenerateHousePo" resultType="java.lang.Long">
         EXEC [dbo].[SP_HDC_EDIT_EST_House]
 		@OperationType = 'BATCHADD',
         @EstateID = #{estateID},
@@ -314,7 +314,7 @@
 
     <!--批量锁定房间-->
     <update id="batchSetLockHouse" >
-      UPDATE  [EST_House] SET UpdateTime= GETDATE(),[IsLock] = #IsLock# WHERE HouseID IN
+      UPDATE  [EST_House] SET UpdateTime= GETDATE(),[IsLock] = #{isLock} WHERE HouseID IN
         <if test="houseIds!=null and houseIds.size() >0">
             <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
                #{item}
@@ -324,7 +324,7 @@
 
     <!--批量转移房间-->
     <update id="batchTransferHouse" parameterType="com.hdc.entity.po.criteria.BatchTransferHouseCriteria">
-      UPDATE H SET UpdateTime= GETDATE(),BuildingID = #{targetBuildingId},[EstateID] =#TargetEstateId# ,IsLock =B.DenyUpdate
+      UPDATE H SET UpdateTime= GETDATE(),BuildingID = #{targetBuildingId},[EstateID] =#{targetEstateId} ,IsLock =B.DenyUpdate
       FROM [EST_House] AS H
       INNER JOIN [EST_Building] B ON H.BuildingID = B.BuildingID
       WHERE H.HouseID IN
@@ -355,7 +355,7 @@
     </update>
 
     <!--户型图关联-->
-    <insert id="houseTypeImgLink" >
+    <insert id="setHouseTypeImgLink" >
        DELETE FROM [ORM_House_HouseTypeImg] WHERE HouseID IN
         <if test="houseIds!=null and houseIds.size() >0">
             <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
@@ -379,7 +379,7 @@
           UPDATE [EST_House] SET
            UpdateTime= GETDATE()
           ,[IsHouseTypeImgLinked] = 1
-          ,[HouseTypeImgID] = #HouseTypeImgID#
+          ,[HouseTypeImgID] = #{houseTypeImgID}
           WHERE HouseID IN
         <if test="houseIds!=null and houseIds.size() >0">
             <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
@@ -538,7 +538,7 @@
 
     <!--CCAI回写面积 锁定房间 [回写非一手房]-->
     <update id="updateAreaAndLockHouse" >
-        UPDATE [EST_House] SET [UpdateTime] = GETDATE(),[BuildingArea] = #BuildingArea#,[IsLock] = 1,[IsNewHouse] = 0
+        UPDATE [EST_House] SET [UpdateTime] = GETDATE(),[BuildingArea] = #{buildingArea},[IsLock] = 1,[IsNewHouse] = 0
         <if test="actualArea!=null and actualArea!=0">
             ,ActualArea=#{actualArea}
         </if>
@@ -550,6 +550,6 @@
     </select>
 
     <select id="getBatchHouseId"   resultType="java.lang.Long">
-        EXEC [dbo].[SP_GetBatchID] @IDType=#{iDType},@IDCount =#{iDCount}
+        EXEC [dbo].[SP_GetBatchID] @IDType=#{idType},@IDCount =#{idCount}
     </select>
 </mapper>
