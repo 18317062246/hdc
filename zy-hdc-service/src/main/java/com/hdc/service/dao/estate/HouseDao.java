@@ -1,12 +1,24 @@
 package com.hdc.service.dao.estate;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
-import com.hdc.entity.po.house.HousePo;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
+import com.hdc.auth.AuthUserUtils;
+import com.hdc.entity.po.criteria.BatchTransferHouseCriteria;
+import com.hdc.entity.po.criteria.HouseByThirdCriteria;
+import com.hdc.entity.po.criteria.HouseCriteria;
+import com.hdc.entity.po.criteria.UniqueHouseNoCriteria;
+import com.hdc.entity.po.enumItem.ORMEnumItemIDPo;
+import com.hdc.entity.po.estate.EstateHouseTypeImgPo;
+import com.hdc.entity.po.house.*;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.HouseMapper;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
+import java.math.BigDecimal;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -17,10 +29,25 @@ import java.util.List;
 public class HouseDao implements IBaseDao<HousePo, Long> {
     @Resource
     private HouseMapper houseMapper;
+    @Resource
+    private AuthUserUtils authUserUtils;
 
     @Override
     public HousePo insert(HousePo t) {
-        return null;
+        t.setCreateTime(new Date());
+        t.setUpdateTime(new Date());
+        t.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        t.setCreateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+        //DB走下面的字段
+        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+
+        if (StringUtils.isEmpty(t.getHouseRightName())) {
+            t.setHouseRightName(t.getRoomNo());
+        }
+        Long id = houseMapper.insert(t);
+        t.setHouseID(id);
+        return t;
     }
 
     @Override
@@ -37,16 +64,180 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     public HousePo getById(Long aLong) {
         return null;
     }
-    public List<String> isContractProperty(List<Long> houseIDs, List<Long> buildingIDs)
-    {
-        return houseMapper.isContractProperty(houseIDs,buildingIDs);
+
+    public List<String> isContractProperty(List<Long> houseIDs, List<Long> buildingIDs) {
+        return houseMapper.isContractProperty(houseIDs, buildingIDs);
     }
 
     /**
      * 根据栋座id 锁定下面所有房间
      */
-    public Integer lockHouseByBuildingId(Long buildingId)
-    {
+    public Integer lockHouseByBuildingId(Long buildingId) {
         return houseMapper.lockHouseByBuildingId(buildingId);
+    }
+
+    /**
+     * 分页查询
+     */
+    public PageInfo<HousePo> searchByCriteria(HouseCriteria criteria) {
+        PageHelper.startPage(criteria.getPageIndex(), criteria.getPageSize());
+        List<HousePo> resultList = houseMapper.searchByCriteria(criteria);
+        PageInfo<HousePo> pageResult = new PageInfo<HousePo>(resultList);
+        return pageResult;
+    }
+
+    /**
+     * 根据查询条件查询房间信息 不分页
+     */
+    public List<HousePo> searchHouseByEstateId(HouseCriteria criteria) {
+        return houseMapper.searchHouseByEstateId(criteria);
+    }
+
+    /**
+     * 批量生成房间
+     */
+    public Integer batchGenerateHouse(GenerateHousePo house) {
+        return houseMapper.batchGenerateHouse(house);
+    }
+
+
+    /**
+     * 删除房间
+     */
+    public Integer deleteHouse(List<Long> list) {
+        return houseMapper.deleteHouse(list, authUserUtils.getCurrentUserInfo().getUserName(), authUserUtils.getCurrentUserInfo().getUserNo());
+    }
+
+    /**
+     * 批量锁定房间
+     */
+    public Integer batchSetLockHouse(Boolean isLock, List<Long> houseIds) {
+        return houseMapper.batchSetLockHouse(isLock, houseIds);
+    }
+
+    /**
+     * 批量设置一手房源
+     */
+    public Integer batchSetIsNewHouse(List<Long> houseIds) {
+        return houseMapper.batchSetIsNewHouse(houseIds);
+    }
+
+    /**
+     * 批量转移房间
+     */
+    public Integer batchTransferHouse(BatchTransferHouseCriteria creteria) {
+        return houseMapper.batchTransferHouse(creteria);
+    }
+
+    /**
+     * 合并房间
+     */
+    public Integer mergeHouse(Long houseId, Long originBuildingId, Integer estateID) {
+        return houseMapper.mergeHouse(houseId, originBuildingId, estateID);
+    }
+
+    /**
+     * 验证房号是否唯一
+     */
+    public Integer isUniqueHouseNo(UniqueHouseNoCriteria uniqueHouse) {
+        return houseMapper.isUniqueHouseNo(uniqueHouse);
+    }
+
+    /**
+     * 关联户型图
+     */
+    public Integer setHouseTypeImgLink(List<Long> houseIDs, Long houseTypeImgID, Byte marketLevel) {
+        return houseMapper.setHouseTypeImgLink(houseIDs, houseTypeImgID, marketLevel);
+    }
+
+    /**
+     * 取消户型图关联
+     */
+    public Integer cancelHouseTypeImgLink(List<Long> HouseIds) {
+        return houseMapper.cancelHouseTypeImgLink(HouseIds);
+    }
+
+    /**
+     * 查看关联户型图
+     */
+    public List<EstateHouseTypeImgPo> viewHouseTypeImgLink(Long houseId) {
+        return houseMapper.viewHouseTypeImgLink(houseId);
+    }
+
+    /**
+     * 批量修改房间信息
+     */
+    public Integer batchUpdateHouse(BatchUpdateHousePo house) {
+        return houseMapper.batchUpdateHouseInfo(house);
+    }
+
+    /**
+     * ///
+     */
+    public ORMHouseIDPo getOrmHouseId(String keyId) {
+        return houseMapper.getOrmHouseId(keyId);
+    }
+
+    /**
+     * 根据keyid 获取参数id
+     */
+    public ORMEnumItemIDPo getEunmItemId(String keyid) {
+        return houseMapper.getORMEnumItemID(keyid);
+    }
+
+    /**
+     * 根据keyid集合 获取映射信息
+     */
+    public List<ORMHouseIDPo> getORMHouseIDByKeyIds(List<Long> list) {
+        return houseMapper.getORMHouseIDByKeyIds(list);
+    }
+
+    /**
+     * 根据keyid集合 获取映射信息
+     */
+    public List<ORMHouseIDPo> getOrmHouseIds(List<String> list) {
+        return houseMapper.getOrmHouseIds(list);
+    }
+
+    /**
+     * 根据houseid 获取keyid
+     */
+    public ORMHouseIDPo getORMHouseAPlusID(Long houseId) {
+        return houseMapper.getORMHouseAPlusID(houseId);
+    }
+
+    /**
+     * CCAI回写面积 锁定房间
+     */
+    public Integer updateCCAIAreaAndLockHouse(Long houseId, BigDecimal buildingArea, BigDecimal actualArea) {
+        return houseMapper.updateAreaAndLockHouse(houseId, buildingArea, actualArea);
+    }
+
+    /**
+     * 批量获取houseid
+     */
+    public List<Long> getSpBatchHouseId(String idType, Integer idCount) {
+        return houseMapper.getBatchHouseId(idType, idCount);
+    }
+
+    /**
+     * 根据房间id获取关联户型图，返回EST_HouseTypeImg类型
+     */
+    public List<HouseTypeImgPo> getHouseTypeImgs(Long houseId) {
+        return houseMapper.getHouseTypeImgs(houseId);
+    }
+
+    public PageInfo<HouseByThirdPo> getHousesByThird(HouseByThirdCriteria criteria) {
+        PageHelper.startPage(criteria.getPageIndex(), criteria.getPageSize());
+        List<HouseByThirdPo> resultList = houseMapper.getHousesByThird(criteria);
+        PageInfo<HouseByThirdPo> pageResult = new PageInfo<HouseByThirdPo>(resultList);
+        return pageResult;
+    }
+
+    /**
+     * 获取栋座下的所有房源的单元名
+     */
+    public List<String> getUnitNamesByBuildingId(Long buildingId) {
+        return houseMapper.getUnitNamesByBuildingId(buildingId);
     }
 }
