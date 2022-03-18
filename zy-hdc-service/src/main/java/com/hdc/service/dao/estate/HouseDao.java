@@ -34,10 +34,7 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
 
     @Override
     public HousePo insert(HousePo t) {
-        t.setCreateTime(new Date());
         t.setUpdateTime(new Date());
-        t.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
-        t.setCreateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
         //DB走下面的字段
         t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
         t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
@@ -57,12 +54,20 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
 
     @Override
     public Integer updateById(HousePo t) {
-        return null;
+        t.setUpdateTime(new Date());
+        //DB走下面的字段
+        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+
+        if (StringUtils.isEmpty(t.getHouseRightName())) {
+            t.setHouseRightName(t.getRoomNo());
+        }
+        return houseMapper.updateById(t);
     }
 
     @Override
     public HousePo getById(Long aLong) {
-        return null;
+        return houseMapper.getById(aLong);
     }
 
     public List<String> isContractProperty(List<Long> houseIDs, List<Long> buildingIDs) {

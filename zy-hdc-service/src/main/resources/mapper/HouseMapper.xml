@@ -256,7 +256,7 @@
     <update id="updateById" parameterType="com.hdc.entity.po.house.HousePo">
         <![CDATA[
       DECLARE @IDs [dbo].[TYPE_TABLE_intID]
-      INSERT INTO @IDs VALUES(#HouseID#)
+      INSERT INTO @IDs VALUES(#{houseID})
        EXEC	[dbo].[SP_HDC_EDIT_EST_House]
 		       @OperationType = 'UPDATE',
            @HouseIDs = @IDs,

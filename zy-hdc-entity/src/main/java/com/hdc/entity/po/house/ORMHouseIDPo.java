@@ -28,7 +28,7 @@ public class ORMHouseIDPo {
     /**
      * 栋座keyid
      **/
-    public UUID aPlusID;
+    public String aPlusID;
 
 
     /**

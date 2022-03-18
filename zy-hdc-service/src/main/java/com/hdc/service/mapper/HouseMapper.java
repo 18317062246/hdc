@@ -25,6 +25,10 @@ public interface HouseMapper {
       */
      Integer lockHouseByBuildingId(Long buildingId);
 
+     HousePo getById(Long buildingId);
+
+     Integer updateById(HousePo po);
+
      /**
       * 分页查询
       */

@@ -302,6 +302,7 @@ public enum ResultCode {
     EstateHouseTypeImgsInUse(0x00002010, "户型图正在使用,无法删除!"),
 
     EstateExistsHouseTypeImgs(0x00002011, "存在相同的户型名，操作失败!"),
+    EstateRoomNoRuleNotExists(0x00002012, "楼盘房间规则不存在!"),
 
     /**
      * 栋座请求参数错误
