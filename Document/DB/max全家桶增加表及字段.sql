@@ -488,3 +488,18 @@ ALTER TABLE [dbo].[EDU_School] ADD FloorID  INT  NULL  DEFAULT ((0))
 
 
  [dbo].[EST_House] 新增 FloorID
+ 
+ 
+ 
+ 
+ -- 楼盘表增加字段
+--小区图锁定
+ALTER TABLE [dbo].[EST_Estate] ADD IsEstateImgLock  INT  NULL  DEFAULT ((0))  
+
+-- 只租不售
+ALTER TABLE [dbo].[EST_Estate] ADD IsOnlyRent  BIT NULL DEFAULT ((0))
+
+--官网名称
+ALTER TABLE [dbo].[EST_Estate] ADD EstateWebName  NVARCHAR(100) NULL 	
+ 
+ 
