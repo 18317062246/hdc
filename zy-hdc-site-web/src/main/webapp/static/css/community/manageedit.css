@@ -7,6 +7,10 @@
 body {
     height: 2000px;
 }
+.c-left .layui-nav .layui-nav-item a {
+    padding: 0px 0px !important;
+}
+
 .iconfont {
 	font-family: "iconfont" !important;
 	font-size: 30px;
@@ -132,6 +136,13 @@ body {
 .c-center {
     /* float: left; */
     display: flex;
+    position:static !important;
+    width: 100% !important;
+}
+
+.c-left {
+    height: 670px !important;
+    position:static !important;
 }
 .main {
     float: right;
@@ -225,7 +236,7 @@ body {
     flex-direction: column;
 }
 .layui-form .layui-input {
-    width: 510px;
+
     height: 26px;
     background: #FFFFFF;
     border: 1px solid #E0E0E0;

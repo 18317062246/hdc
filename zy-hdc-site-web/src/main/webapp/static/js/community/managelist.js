@@ -30,8 +30,6 @@ $(function () {
 			return item.attr("estateId");
 		}, function (ids, callback) {
 			ajaxDataResult($,"/community/delete",{ "estateIds": ids},function (data) {
-
-
 				callback();
 			})
 		})
@@ -58,7 +56,6 @@ $(function () {
 		var form = layui.form;
 		form.on("select(selectCity)", function (data) {
 			var $ = layui.jquery;
-			console.log(data);
 			var selectCity =$("select[name='selectCity']")[0];
 			if(tempSelectCity==selectCity.value) {
 				return;
@@ -70,13 +67,12 @@ $(function () {
 				clearSelect("selectCity");
 				return;
 			}
-			ajaxPagingResult($,"/dictionary/districtList",{ "cityID": selectCity.value },function (data) {
+			ajaxPagingResult($,"/dictionary/district/list",{ "cityID": selectCity.value },function (data) {
 				var selectDistrict =$("select[name='selectDistrict']")[0];
 				$(selectDistrict).html("<option value='-1'>行政区</opton>");
 				$(data.data).each(function (i, e) {
 					$(selectDistrict).append("<option value='" + e.districtID + "'>" +e.districtName + "</option>");
 				});
-				console.log(selectDistrict);
 				layui.use('form', function () {
 					var form = layui.form;
 					form.render("select");
@@ -86,7 +82,6 @@ $(function () {
 
 		form.on("select(selectRegionSectionChange)", function (data) {
 			var $ = layui.jquery;
-			console.log(data);
 			var selectDistrict =$("select[name='selectDistrict']")[0];
 			if(tempSelectRegionSectionChange==data.value) {
 				return;
@@ -98,13 +93,12 @@ $(function () {
 				return;
 			}
 			if(data.value=="region"){
-				ajaxPagingResult($,"/dictionary/businessZoneList",{ "districtID": selectDistrict.value },function (data) {
+				ajaxPagingResult($,"/dictionary/businessZone/list",{ "districtID": selectDistrict.value },function (data) {
 					var selectRegionSection =$("select[name='selectRegionSection']")[0];
 					$(selectRegionSection).html("<option value='-1'>地理片区</opton>");
 					$(data.data).each(function (i, e) {
 						$(selectRegionSection).append("<option value='" + e.zoneID + "'>" +e.zoneName + "</option>");
 					});
-					console.log(selectRegionSection);
 					layui.use('form', function () {
 						var form = layui.form;
 						form.render("select");
@@ -112,13 +106,12 @@ $(function () {
 				})
 			}
 			else{
-				ajaxPagingResult($,"/dictionary/gscopeList",{ "districtID": data.value },function (data) {
+				ajaxPagingResult($,"/dictionary/gscope/list",{ "districtID": data.value },function (data) {
 					var selectRegionSection =$("select[name='selectRegionSection']")[0];
 					$(selectRegionSection).html("<option value='-1'>板块</opton>");
 					$(data.data).each(function (i, e) {
 						$(selectRegionSection).append("<option value='" + e.gscopeID + "'>" +e.gscopeName + "</option>");
 					});
-					console.log(selectRegionSection);
 					layui.use('form', function () {
 						var form = layui.form;
 						form.render("select");
@@ -129,7 +122,6 @@ $(function () {
 
 		form.on("select(selectDistrict)", function (data) {
 			var $ = layui.jquery;
-			console.log(data.value);
 			var selectRegionSectionChange =$("select[name='selectRegionSectionChange']")[0];
 			if(tempSelectDistrict==data.value) {
 				return;
@@ -143,13 +135,12 @@ $(function () {
 				return;
 			}
 			if(selectRegionSectionChange.value=="region"){
-				ajaxPagingResult($,"/dictionary/businessZoneList",{ "districtID": data.value },function (data) {
+				ajaxPagingResult($,"/dictionary/businessZone/list",{ "districtID": data.value },function (data) {
 					var selectRegionSection =$("select[name='selectRegionSection']")[0];
 					$(selectRegionSection).html("<option value='-1'>地理片区</opton>");
 					$(data.data).each(function (i, e) {
 						$(selectRegionSection).append("<option value='" + e.zoneID + "'>" +e.zoneName + "</option>");
 					});
-					console.log(selectRegionSection);
 					layui.use('form', function () {
 						var form = layui.form;
 						form.render("select");
@@ -157,13 +148,12 @@ $(function () {
 				})
 			}
 			else{
-				ajaxPagingResult($,"/dictionary/gscopeList",{ "districtID": data.value },function (data) {
+				ajaxPagingResult($,"/dictionary/gscope/list",{ "districtID": data.value },function (data) {
 					var selectRegionSection =$("select[name='selectRegionSection']")[0];
 					$(selectRegionSection).html("<option value='-1'>板块</opton>");
 					$(data.data).each(function (i, e) {
 						$(selectRegionSection).append("<option value='" + e.gscopeID + "'>" +e.gscopeName + "</option>");
 					});
-					console.log(selectRegionSection);
 					layui.use('form', function () {
 						var form = layui.form;
 						form.render("select");
@@ -184,13 +174,12 @@ $(function () {
 })
 
 var bindSelectCity=function(){
-	ajaxPagingResult($,"/dictionary/cityList",null,function (data) {
+	ajaxPagingResult($,"/dictionary/city/list",null,function (data) {
 		var selectCity =$("select[name='selectCity']")[0];
 		$(selectCity).html("<option value='-1'>城市</opton>");
 		$(data.data).each(function (i, e) {
 			$(selectCity).append("<option value='" + e.cityID + "'>" +e.cityName + "</option>");
 		});
-		console.log(selectCity);
 		layui.use('form', function () {
 			var form = layui.form;
 			form.render("select");
@@ -207,15 +196,28 @@ var clearSelect=function(obj){
 	if(obj=="selectCity"){
 		selectDistrict.value="-1";
 		selectRegionSection.value="-1";
+        $("#selectDistrict option:gt(0)").remove();
+        $("#selectRegionSection option:gt(0)").remove();
+        tempSelectCity="-1";
+        tempSelectDistrict="-1";
+
 	}
 	if(obj=="selectDistrict"){
 		selectRegionSection.value="-1";
+        $("#selectRegionSection option:gt(0)").remove();
 	}
 	if(obj=="reset"){
 		selectDistrict.value="-1";
 		selectRegionSection.value="-1";
 		selectCity.value="-1";
 		selectRegionSectionChange.value="region";
+        $("#selectDistrict option:gt(0)").remove();
+        $("#selectRegionSection option:gt(0)").remove();
+        $("#selectCity option:gt(0)").remove();
+        $(selectRegionSection).html("<option value='-1'>地理片区</opton>");
+        tempSelectCity="-1";
+        tempSelectDistrict="-1";
+        tempSelectRegionSectionChange="region";
 	}
 	layui.use('form', function () {
 		var form = layui.form;
@@ -224,7 +226,6 @@ var clearSelect=function(obj){
 }
 
 var buttonAjax=function(target,callbackAjax){
-	console.log(target);
 	layui.use('form', function () {
 		var $ = layui.jquery,
 			form = layui.form;
@@ -242,7 +243,6 @@ var buttonAjax=function(target,callbackAjax){
 }
 
 var cbxButtonAjax=function (target,checked,callbackArray,callbackAjax) {
-	console.log(target);
 	var length = checked.length;
 	if (length <= 0) {
 		layer.msg("请选择数据(最少勾选一条数据)！")
@@ -253,7 +253,6 @@ var cbxButtonAjax=function (target,checked,callbackArray,callbackAjax) {
 		var item = $(e);
 		ids.push(callbackArray(item));
 	});
-	console.log(ids);
 	layui.use('form', function () {
 		var $ = layui.jquery,
 			form = layui.form;
@@ -306,7 +305,7 @@ var queryCommunityInfoList= function (data,first,callback) {
 			gscopeID = $("#selectRegionSection").val();
 		}
 		var communityName = $("#communityName").val();
-		ajaxPagingResult($, "/community/infolist", {
+		ajaxPagingResult($, "/community/info/list", {
 			"pageIndex": pageIndex,
 			"pageSize": pageSize,
 			"districtID": districtID,
@@ -314,8 +313,6 @@ var queryCommunityInfoList= function (data,first,callback) {
 			"gscopeID": gscopeID,
 			"communityName": communityName
 		}, function (data) {
-			/*		console.log("data" + data.data);
-                    console.log("totalCount" + data.totalCount);*/
 			callback(data);
 		})
 	}
@@ -361,7 +358,8 @@ var ajaxDataResult=function($,url,data,callback){
 	$.ajax({
 		type: "POST",
 		url: url,
-		data: data,
+		data:  JSON.stringify(data),
+		contentType: "application/json",
 		success: function (data) {
 			console.log(data);
 			if(data.resultNo==0) {
@@ -384,7 +382,8 @@ var ajaxPagingResult=function($,url,data,callback){
 	$.ajax({
 		type: "POST",
 		url: url,
-		data: data,
+		data:  JSON.stringify(data),
+		contentType: "application/json",
 		success: function (data) {
 			console.log(data);
 			if(data!=null) {

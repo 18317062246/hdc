@@ -3,14 +3,14 @@ package com.hdc.web.service;
 
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
-import com.hdc.entity.vo.BusinessZoneView;
-import com.hdc.entity.vo.CommunityInfoView;
-import com.hdc.entity.vo.DistrictView;
-import com.hdc.entity.vo.GscopeView;
+import com.hdc.entity.dto.request.community.DeleteCommunityRequest;
+import com.hdc.entity.dto.request.community.QueryCommunityInfoListRequest;
+import com.hdc.entity.vo.*;
 import com.hdc.web.utils.RestTemplateUtils;
 import org.springframework.beans.factory.FactoryBean;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -22,8 +22,7 @@ public class CommunityService {
     private RestTemplateUtils restTemplateUtils;
 
     static int num=1;
-    public PagingResult<CommunityInfoView> queryCommunityInfos(Integer pageIndex, Integer pageSize,Integer districtID,Integer zoneID,
-                                                               Integer gscopeID,String communityName){
+    public PagingResult<CommunityInfoView> queryCommunityInfos(QueryCommunityInfoListRequest queryCommunityInfoListRequest){
         List<CommunityInfoView> communityInfoViews = new ArrayList<>();
         communityInfoViews.add(new CommunityInfoView(1,"大盘1"+num, 1+num));
         communityInfoViews.add(new CommunityInfoView(2,"大盘2"+num, 2+num));
@@ -75,10 +74,28 @@ public class CommunityService {
         return result;
     }
 
-    public DataResult<Boolean> deleteCommunity(String[] estateIds){
+    public DataResult<CommunityDetailView> queryCommunityDetail(Integer estateID){
+        if (true) {
+            return DataResult.Success(new CommunityDetailView("大盘名","地址",1,1));
+        }
+        HashMap<String, String> paramMap = new HashMap<>();
+        DataResult<CommunityDetailView> result = new DataResult<>();
+        result = restTemplateUtils.post("", paramMap, result.getClass());
+        return result;
+    }
+    public DataResult<Boolean> editCommunityDetail(@RequestBody CommunityDetailView communityDetailView){
         if (true) {
             return DataResult.Success(true);
+        }
+        HashMap<String, String> paramMap = new HashMap<>();
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post("", paramMap, result.getClass());
+        return result;
+    }
 
+    public DataResult<Boolean> deleteCommunity(DeleteCommunityRequest request){
+        if (true) {
+            return DataResult.Success(true);
         }
         HashMap<String, String> paramMap = new HashMap<>();
         DataResult<Boolean> result = new DataResult<Boolean>();

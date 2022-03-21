@@ -56,6 +56,26 @@ public class DictionaryService {
     }
 
     /**
+     * 官网城区
+     * @param cityID
+     * @return
+     */
+    public PagingResult<DistrictView> queryWebDistricts(String cityID) {
+        List<DistrictView> districtViews = new ArrayList<>();
+        districtViews.add(new DistrictView(1, "杨浦区"));
+        districtViews.add(new DistrictView(2, "虹口区"));
+        if (true) {
+            PagingResult<DistrictView> pagingResult = new PagingResult<>();
+            pagingResult.setData(districtViews);
+            return pagingResult;
+        }
+        HashMap<String, String> paramMap = new HashMap<>();
+        PagingResult<DistrictView> result = new PagingResult<>();
+        result = restTemplateUtils.post("", paramMap, result.getClass());
+        return result;
+    }
+
+    /**
      * 地理片区
      *
      * @return

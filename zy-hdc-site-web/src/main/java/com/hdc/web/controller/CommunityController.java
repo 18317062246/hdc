@@ -3,7 +3,10 @@ package com.hdc.web.controller;
 
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
+import com.hdc.entity.dto.request.community.DeleteCommunityRequest;
+import com.hdc.entity.dto.request.community.QueryCommunityInfoListRequest;
 import com.hdc.entity.vo.BusinessZoneView;
+import com.hdc.entity.vo.CommunityDetailView;
 import com.hdc.entity.vo.CommunityInfoView;
 import com.hdc.entity.vo.DistrictView;
 import com.hdc.web.service.CommunityService;
@@ -30,33 +33,42 @@ public class CommunityController {
     @Autowired
     private CommunityService communityService;
 
-    @RequestMapping("/managelist")
+    @RequestMapping("/manage/list")
     public String queryManagelist(Model output) {
-/*        List<DistrictView> districtViews = dictionaryService.queryDistricts(null).getData();
-        output.addAttribute("districts",districtViews);*/
-
-/*        DistrictView districtView= districtViews.stream().findFirst().orElse(null);
-        if(districtView!=null){
-            DataResult<List<BusinessZoneView>> businessZoneViews=  dictionaryService.queryBusinessZones(districtView.getDistrictID().toString());
-            if(businessZoneViews.getResultNo()==0){
-                output.addAttribute("businessZones",businessZoneViews.getResult());
-            }
-        }*/
         return "community/managelist";
     }
 
-    @PostMapping("/infolist")
+
+    @RequestMapping("/manage/edit")
+    public String editManageInfo(Model output) {
+        return "community/manageedit";
+    }
+
+    @PostMapping("/info/list")
     @ResponseBody
-    public PagingResult<CommunityInfoView> queryCommunityInfoList(Integer pageIndex, Integer pageSize,Integer districtID,Integer zoneID,
-                                                                  Integer gscopeID,String communityName) {
-        PagingResult<CommunityInfoView> pagingResult = communityService.queryCommunityInfos(pageIndex, pageSize,districtID,zoneID,gscopeID,communityName);
+    public PagingResult<CommunityInfoView> queryCommunityInfoList(@RequestBody QueryCommunityInfoListRequest request) {
+        PagingResult<CommunityInfoView> pagingResult = communityService.queryCommunityInfos(request);
         return pagingResult;
+    }
+
+    @PostMapping("/detail")
+    @ResponseBody
+    public DataResult<CommunityDetailView> queryCommunityDetail(Integer estateID) {
+        DataResult<CommunityDetailView> dataResult = communityService.queryCommunityDetail(estateID);
+        return dataResult;
+    }
+
+    @PostMapping("/detail/edit")
+    @ResponseBody
+    public DataResult<Boolean> editCommunityDetail(@RequestBody CommunityDetailView communityDetailView) {
+        DataResult<Boolean> dataResult = communityService.editCommunityDetail(communityDetailView);
+        return dataResult;
     }
 
     @PostMapping("/delete")
     @ResponseBody
-    public DataResult<Boolean> deleteCommunity(@RequestParam(value = "estateIds[]")String[] estateIds){
-        return communityService.deleteCommunity(estateIds);
+    public DataResult<Boolean> deleteCommunity(@RequestBody DeleteCommunityRequest request){
+        return communityService.deleteCommunity(request);
     }
 
 }

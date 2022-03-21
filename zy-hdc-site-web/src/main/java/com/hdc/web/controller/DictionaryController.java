@@ -22,28 +22,36 @@ public class DictionaryController {
     @Autowired
     private DictionaryService dictionaryService;
 
-    @PostMapping("/cityList")
+
+    @PostMapping("/city/list")
     @ResponseBody
     public PagingResult<CityView> queryCityList(String cityID){
         PagingResult<CityView> cities= dictionaryService.queryCities();
         return cities;
     }
 
-    @PostMapping("/districtList")
+    @PostMapping("/district/list")
     @ResponseBody
     public PagingResult<DistrictView> queryDistrictList(String cityID){
         PagingResult<DistrictView> districts= dictionaryService.queryDistricts("cityID");
         return districts;
     }
 
-    @PostMapping("/businessZoneList")
+    @PostMapping("/webDistrict/list")
+    @ResponseBody
+    public PagingResult<DistrictView> queryWebDistrictList(String cityID){
+        PagingResult<DistrictView> districts= dictionaryService.queryWebDistricts("cityID");
+        return districts;
+    }
+
+    @PostMapping("/businessZone/list")
     @ResponseBody
     public PagingResult<BusinessZoneView> queryBusinessZoneList(String distinctID){
         PagingResult<BusinessZoneView> businessZones= dictionaryService.queryBusinessZones("distinctID");
         return businessZones;
     }
 
-    @PostMapping("/gscopeList")
+    @PostMapping("/gscope/list")
     @ResponseBody
     public PagingResult<GscopeView> queryGscopeList(String distinctID){
         PagingResult<GscopeView> gscopes= dictionaryService.queryGscopes("distinctID");

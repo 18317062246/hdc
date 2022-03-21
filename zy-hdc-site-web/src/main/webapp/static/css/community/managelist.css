@@ -140,6 +140,10 @@ body {
     margin-top: 0px !important;
 }
 
+th{
+    font-weight: bold !important;
+}
+
 .c-center {
     /* float: left; */
     display: flex;
@@ -152,6 +156,8 @@ body {
     height: 680px;
     overflow: hidden;
 }
+
+
 .font-one {
     color: #EE6B6B;
     font-size: 16px;

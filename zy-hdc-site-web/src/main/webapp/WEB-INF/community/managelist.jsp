@@ -15,12 +15,11 @@
     <script type="text/javascript" src="/static/js/common.js"></script>
     <link href="/static/js/swfUpload/webuploader.css" rel="stylesheet" />
     <script src="/static/js/swfUpload/webuploader.min.js"></script>
-
-
-    <link rel="stylesheet" type="text/css" href="/static/resource/layui/css/2-1 大盘管理-列表.css" />
     <link rel="stylesheet" type="text/css" href="https://unpkg.com/layui@2.6.8/dist/css/layui.css" />
     <script type="text/javascript" src="https://unpkg.com/layui@2.6.8/dist/layui.js"></script>
-    <script type="text/javascript" src="/static/resource/layui/js/community/managelist.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="/static/css/community/managelist.css" />
+    <script type="text/javascript" src="/static/js/community/managelist.js"></script>
 
 
 </head>
@@ -117,9 +116,9 @@
             <!-- 各种表单选择框 -->
             <div class="main-top">
                 <div class="layui-inline" >
-                <select class="selects-three" name="selectCity" lay-verify="" lay-filter="selectCity">
-                    <option value="-1">城市</option>
-                </select>
+                    <select class="selects-three" name="selectCity" lay-verify="" lay-filter="selectCity">
+                        <option value="-1">城市</option>
+                    </select>
                 </div>
                 <div class="layui-inline" >
                     <select class="selects" name="selectDistrict" id="selectDistrict" lay-verify="" lay-filter="selectDistrict">
@@ -180,6 +179,7 @@
                         <th>总户数</th>
                         <th>照片</th>
                         <th>对口学校</th>
+                        <th>操作</th>
                     </tr>
                     </thead>
                     <tbody id="tdCommunityInfo">
@@ -218,6 +218,11 @@
                     <td>{{= propertyNumber}}</td>
                     <td>{{= imgNum}}</td>
                     <td>{{= estateSchoolNum}}</td>
+                    <td>
+                        <a target="_blank" href="edit?estateID={{= estateID}}">
+                        <span class="layui-btn layui-btn-primary layui-btn-small op-edit">编辑</span>
+                        </a>
+                    </td>
                 </tr>
     </script>
 
