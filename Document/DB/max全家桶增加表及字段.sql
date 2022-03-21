@@ -484,7 +484,7 @@ ALTER TABLE [dbo].[EDU_School] ADD AreaNetRate  [decimal](18, 2) NULL  DEFAULT (
 --层高
 ALTER TABLE [dbo].[EDU_School] ADD FloorHeight [decimal](18, 2) NULL  DEFAULT ((0))
 --对应楼层ID
-ALTER TABLE [dbo].[EDU_School] ADD FloorID  INT  NULL  DEFAULT ((0))  
+ALTER TABLE [dbo].[EDU_School] ADD FloorID  INT  NULL  DEFAULT ((0))
 
 
-																																
+ [dbo].[EST_House] 新增 FloorID

@@ -293,7 +293,7 @@
             </foreach>
         </if>
         <if test="unitName!=null and unitName!=''">
-            [UnitName] = #{unitName}
+            AND [UnitName] = #{unitName}
         </if>
     </select>
 
