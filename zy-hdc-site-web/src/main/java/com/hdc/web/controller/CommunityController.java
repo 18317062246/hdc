@@ -35,12 +35,14 @@ public class CommunityController {
 
     @RequestMapping("/manage/list")
     public String queryManagelist(Model output) {
+        output.addAttribute("Title","大盘列表");
         return "community/managelist";
     }
 
 
     @RequestMapping("/manage/edit")
-    public String editManageInfo(Model output) {
+    public String editManageInfo(Model output,Integer estateID) {
+        output.addAttribute("Title",estateID==null?"大盘新增":"大盘编辑");
         return "community/manageedit";
     }
 

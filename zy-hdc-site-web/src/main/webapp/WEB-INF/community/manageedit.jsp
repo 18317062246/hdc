@@ -1,11 +1,12 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
+<%--    <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2-2 大盘管理-列表-编辑&新增</title>
+    <title>大盘管理-编辑&新增</title>
     <link href="/static/css/centanet.css" rel="stylesheet" />
     <script src="/static/lib/json2.js"></script>
     <script src="/static/lib/jquery.min.js"></script>
@@ -16,8 +17,10 @@
     <link href="/static/js/swfUpload/webuploader.css" rel="stylesheet" />
     <script src="/static/js/swfUpload/webuploader.min.js"></script>
     <link rel="stylesheet" type="text/css" href="https://unpkg.com/layui@2.6.8/dist/css/layui.css" />
-    <script type="text/javascript" src="https://unpkg.com/layui@2.6.8/dist/layui.js"></script>
+    <script type="text/javascript" src="https://unpkg.com/layui@2.6.8/dist/layui.js"></script>--%>
 
+    <%--<script type="text/javascript" src="/static/js/common.base.js"></script>--%>
+    <jsp:include page="../include/common.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/css/community/manageedit.css" />
     <script type="text/javascript" src="/static/js/community/manageedit.js"></script>
 </head>

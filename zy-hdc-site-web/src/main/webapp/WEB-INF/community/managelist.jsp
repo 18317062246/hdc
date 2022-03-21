@@ -2,26 +2,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2-1 大盘管理-列表</title>
-    <link href="/static/css/centanet.css" rel="stylesheet" />
-    <script src="/static/lib/json2.js"></script>
-    <script src="/static/lib/jquery.min.js"></script>
-    <script src="/static/lib/jqueryUI/jquery-ui.min.js"></script>
-    <script src="/static/lib/jquery.tmpl.min.js"></script>
-    <link href="/static/lib/jqueryUI/jquery-ui.min.css" rel="stylesheet" />
-    <script type="text/javascript" src="/static/js/common.js"></script>
-    <link href="/static/js/swfUpload/webuploader.css" rel="stylesheet" />
-    <script src="/static/js/swfUpload/webuploader.min.js"></script>
-    <link rel="stylesheet" type="text/css" href="https://unpkg.com/layui@2.6.8/dist/css/layui.css" />
-    <script type="text/javascript" src="https://unpkg.com/layui@2.6.8/dist/layui.js"></script>
 
+    <%--<script type="text/javascript" src="/static/js/common.base.js"></script>--%>
+    <jsp:include page="../include/common.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/css/community/managelist.css" />
     <script type="text/javascript" src="/static/js/community/managelist.js"></script>
-
-
 </head>
 <body>
 <div class="header">

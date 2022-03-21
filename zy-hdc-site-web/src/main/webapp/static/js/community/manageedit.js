@@ -246,6 +246,7 @@ var ajaxDataResult=function($,url,data,callback){
         data:  JSON.stringify(data),
         contentType: "application/json",
         success: function (data) {
+            CloseLoading();
             console.log(data);
             if(data.resultNo==0) {
                 callback(data);
@@ -253,11 +254,10 @@ var ajaxDataResult=function($,url,data,callback){
             else{
                 layer.msg("请求错误:" + data.message, { icon: 2 });
             }
-            CloseLoading();
         },
         error: function () {
-            layer.msg("请求错误:"+ data.message, { icon: 2 });
             CloseLoading();
+            layer.msg("请求错误:"+ data.message, { icon: 2 });
         }
     });
 }
@@ -270,6 +270,7 @@ var ajaxPagingResult=function($,url,data,callback){
         data: JSON.stringify(data),
         contentType: "application/json",
         success: function (data) {
+            CloseLoading();
             console.log(data);
             if(data!=null) {
                 callback(data);
@@ -277,11 +278,10 @@ var ajaxPagingResult=function($,url,data,callback){
             else{
                 layer.msg("请求错误:" + data.message, { icon: 2 });
             }
-            CloseLoading();
         },
         error: function () {
-            layer.msg("请求错误:"+ data.message, { icon: 2 });
             CloseLoading();
+            layer.msg("请求错误:"+ data.message, { icon: 2 });
         }
     });
 }
