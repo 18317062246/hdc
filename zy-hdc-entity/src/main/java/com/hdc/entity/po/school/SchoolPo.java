@@ -127,4 +127,12 @@ public class SchoolPo {
      * 特殊政策
      **/
     public String specialPolicy;
+    /**
+     * 学校状态 1有效,0,无效
+     **/
+    public Boolean schoolStatus;
+    /**
+     * 学校户口限制
+     **/
+    public String schoolLimit;
 }

@@ -8,7 +8,7 @@ import java.util.List;
 *学校搜素
 **/
 @Data
-public class SchoolCriteria<SchoolSearchOrderByEnum> {
+public class SchoolCriteria extends BaseCriteria {
 
     /**
      * 学校名字匹配
@@ -44,9 +44,25 @@ public class SchoolCriteria<SchoolSearchOrderByEnum> {
      * 学校特色
      **/
     public String schoolFeature;
+    public String orderByStr;
 
     /**
      * 学校排序方式
      **/
-    public SchoolSearchOrderByEnum orderBy;
+    public String orderBySQL = orderBySQL();
+
+    @Override
+    public String orderBySQL() {
+        switch (orderByStr) {
+            case "UpdateTimeDesc":
+                return "UpdateTime Desc ";
+            case "UpdateTimeAsc":
+                return "UpdateTime Asc ";
+            case "SchoolGradeDesc":
+                return "SchoolGrade Desc ";
+            case "SchoolGradeAsc":
+                return "SchoolGrade Asc  ";
+        }
+        return "UpdateTime Desc ";
+    }
 }

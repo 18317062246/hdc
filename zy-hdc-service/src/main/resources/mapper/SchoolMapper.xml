@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hdc.service.mapper.SchoolMapper">
+    <sql id="schoolColumnS">
+        S.[SchoolID]
+        ,S.[CityID]
+        ,S.[CityName]
+        ,S.[SchoolName]
+        ,S.[SchoolShortName]
+        ,S.[SchoolAddress]
+        ,S.[SchoolTEL]
+        ,S.[GscopeID]
+        ,S.[GscopeName]
+        ,S.[DistrictID]
+        ,S.[DistrictName]
+        ,S.[SchoolType]
+        ,S.[SchoolGrade]
+        ,S.[SchoolProperty]
+        ,S.[SchoolFeature]
+        ,S.[SchoolInfo]
+        ,S.[SchoolPolicy]
+        ,S.[SpecialPolicy]
+        ,S.[SchoolImgPath]
+        ,S.[Longitudes]
+        ,S.[Latitudes]
+        ,S.[SchoolStatus]
+        ,S.[SchoolLimit]
+        ,S.[IsDelete]
+        ,S.[CreateTime]
+        ,S.[UpdateTime]
+    </sql>
+
+    <!--查找所有学校信息-->
+    <sql id="selectFromSchool">
+        SELECT
+        <include refid="schoolColumnS"></include>
+        FROM [dbo].[V_HDC_EDU_School] S
+    </sql>
+
+    <sql id="searchByCriteriaWhere">
+        WHERE IsDelete = 0
+        <if test="schoolNameMatch!=null and schoolNameMatch!=''">
+            SchoolName LIKE '%' + #{schoolNameMatch} + '%'
+        </if>
+        <if test="districtNameMatch!=null and districtNameMatch!=''">
+            DistrictName LIKE '%' + #{districtNameMatch} + '%'
+        </if>
+        <if test="districtId!=null and districtId!=0">
+            DistrictId = #{districtId}
+        </if>
+        <if test="gscopeId!=null and gscopeId!=0">
+            GscopeId = #{gscopeId}
+        </if>
+        <if test="schoolGrade!=null and schoolGrade!=0">
+            SchoolGrade = #{schoolGrade}
+        </if>
+        <if test="schoolType!=null and schoolType.size() >0">
+            AND SchoolType IN
+            <foreach collection="schoolType" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+        <if test="schoolFeature!=null and schoolFeature!=0">
+            SchoolFeature = #{schoolFeature}
+        </if>
+    </sql>
+
+    <sql id="spParams">
+        @CityID = #{cityID},
+        @SchoolName = #{schoolName},
+        @SchoolShortName = #{schoolShortName},
+        @SchoolAddress = #{schoolAddress},
+        @SchoolTEL = #{schoolTEL},
+        @GscopeID = #{gscopeID},
+        @SchoolType = #{schoolType},
+        @SchoolGrade = #{schoolGrade},
+        @SchoolProperty = #{schoolProperty},
+        @SchoolFeature = #{schoolFeature},
+        @SchoolInfo = #{schoolInfo},
+        @SchoolImgPath = #{schoolImgPath},
+        @Longitudes = #{longitudes},
+        @Latitudes = #{latitudes},
+        @SchoolPolicy = #{schoolPolicy},
+        @SpecialPolicy = #{specialPolicy},
+        @SchoolStatus = #{schoolStatus},
+        @SchoolLimit = #{schoolLimit}
+    </sql>
+
+    <!--添加学校信息-->
+    <select id="insert" parameterType="com.hdc.entity.po.school.SchoolPo"  resultType="java.lang.Integer">
+      EXEC	[dbo].[SP_HDC_EDIT_EDU_School]
+		      @OperationType = 'ADD',
+        <include refid="spParams" />
+    </select>
+
+    <!--更新学校信息-->
+    <update id="updateById" parameterType="com.hdc.entity.po.school.SchoolPo">
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+      INSERT INTO @IDs VALUES(#{schoolID})
+      EXEC [dbo].[SP_HDC_EDIT_EDU_School]
+		      @OperationType = 'UPDATE',
+          @SchoolIDs = @IDs,
+        <include refid="spParams" />
+    </update>
+
+    <!--删除单个学校信息-->
+    <delete id="markForDelete" parameterType="java.lang.Integer" >
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+      INSERT INTO @IDs VALUES(#{schoolID})
+        EXEC [dbo].[SP_HDC_EDIT_EDU_School]
+        @OperationType = 'DELETE',
+        @SchoolIDs = @IDs
+    </delete>
+
+    <!--查找单个学校信息-->
+    <select id="getById" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.school.SchoolPo">
+        <include refid="selectFromSchool"></include>
+        <![CDATA[
+        WHERE S.SchoolID = #{value} AND S.IsDelete = 0
+      ]]>
+    </select>
+
+    <!--查找学校信息数量 (学校名和行政区)-->
+    <select id="getBySchoolAndDistrict" resultType="java.lang.Integer">
+       SELECT COUNT(1) FROM [dbo].[V_HDC_EDU_School] S WHERE S.SchoolName = #{schoolName} AND S.IsDelete = 0 AND S.DistrictID = #{districtId}
+        <if test="schoolId!=null and schoolId!=0">
+            S.SchoolId != #{schoolId}
+        </if>
+    </select>
+
+    <!--搜索学校信息-->
+    <select id="searchByCriteria" parameterType="com.hdc.entity.po.criteria.SchoolCriteria"  resultType="com.hdc.entity.po.school.SchoolPo">
+        SELECT
+        <include refid="schoolColumnS" />
+        <include refid="searchByCriteriaWhere" />
+        ORDER BY ${orderBySQL}
+    </select>
+
+    <!--批量删除学校-->
+    <delete id="batchDelete"  >
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        <if test="ids!=null and ids.size() >0">
+            <foreach collection="ids" item="item" index="index"  open="" close="" separator=";">
+                INSERT INTO @IDs VALUES(#{item})
+            </foreach>
+        </if>
+      EXEC [dbo].[SP_HDC_EDIT_EDU_School]
+		  @OperationType = 'DELETE',
+          @SchoolIDs = @IDs
+    </delete>
+
+    <!--根据城市过滤学校信息-->
+    <select id="filterIdsByCity" resultType="java.lang.Integer">
+        SELECT SchoolId FROM [dbo].[V_HDC_EDU_School]
+        WHERE SchoolId IN
+        <if test="ids!=null and ids.size() >0">
+            <foreach collection="ids" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+
+    <!--搜索学校 学校id-->
+    <select id="searchByIds"  resultType="com.hdc.entity.po.school.SchoolPo">
+        <include refid="selectFromSchool" />
+      WHERE IsDelete = 0 AND S.SchoolID IN
+        <if test="ids!=null and ids.size() >0">
+            <foreach collection="ids" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+
+
+
+    <select id="getSchoolImageBySchoolId" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.school.SchoolImagePo">
+        SELECT [ImageID],[SchoolID],[ImagePath],[IsDefault],[IsDelete],[CreateTime],[UpdateTime] from [dbo].[EDU_SchoolImage]
+        where [SchoolID]=#{value} and [IsDelete]=0 ORDER BY CreateTime ASC
+     </select>
+    <sql id="spSchoolImageParams">
+        @ImageID = #{imageID},
+        @SchoolID = #{schoolID},
+        @ImagePath = #{imagePath},
+        @IsDefault = #{isDefault}
+	  </sql>
+    <select id="batchSchoolImageAdd" parameterType="com.hdc.entity.po.school.SchoolImagePo" resultType="java.lang.Integer">
+      EXEC	[dbo].[SP_HDC_EDIT_EDU_SchoolImage]
+		      @OperationType = 'ADD',
+        <include refid="spSchoolImageParams" />
+    </select>
+    <update id="updateSchoolImageDefault" parameterType="com.hdc.entity.po.school.SchoolImagePo">
+      EXEC	[dbo].[SP_HDC_EDIT_EDU_SchoolImage]
+		      @OperationType = 'UpdateSchoolImageDefault',
+        <include refid="spSchoolImageParams" />
+    </update>
+    <update id="updateSchoolImageById"  parameterType="com.hdc.entity.po.school.SchoolImagePo" >
+      EXEC	[dbo].[SP_HDC_EDIT_EDU_SchoolImage]
+		      @OperationType = 'UPDATE',
+        <include refid="spSchoolImageParams" />
+    </update>
+    <delete id="batchSchoolImageDelete">
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        <if test="ids!=null and ids.size() >0">
+            <foreach collection="ids" item="item" index="index"  open="" close="" separator=";">
+                INSERT INTO @IDs VALUES(#{item})
+            </foreach>
+        </if>
+      EXEC [dbo].[SP_HDC_EDIT_EDU_SchoolImage]
+		      @OperationType = 'DELETE',
+          @SchoolIDs = @IDs
+    </delete>
+
+    <sql id="spSchoolAdmissionsParams">
+        @AdmissionsID= #{admissionsID},
+        @SchoolID= #{schoolID},
+        @Guide = #{guide},
+        @GuideYear = #{guideYear},
+        @Description= #{description}
+	  </sql>
+    <select id="insertSchoolAdmissions" parameterType="com.hdc.entity.po.school.SchoolAdmissionsPo"  resultType="java.lang.Integer" >
+      EXEC	[dbo].[SP_HDC_EDIT_EDU_SchoolAdmissions]
+		      @OperationType = 'ADD',
+        <include refid="spSchoolAdmissionsParams" />
+    </select>
+    <update id="updateSchoolAdmissionsById" parameterType="com.hdc.entity.po.school.SchoolAdmissionsPo">
+      EXEC	[dbo].[SP_HDC_EDIT_EDU_SchoolAdmissions]
+		      @OperationType = 'UPDATE',
+        <include refid="spSchoolAdmissionsParams" />
+    </update>
+    <delete id="markSchoolAdmissionsForDelete"  parameterType="java.lang.Integer">
+        EXEC	[dbo].[SP_HDC_EDIT_EDU_SchoolAdmissions]
+		      @OperationType = 'DELETE',
+              @AdmissionsID = #{value}
+	  </delete>
+    <select id="getSchoolAdmissionsById" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.school.SchoolAdmissionsPo">
+        SELECT [AdmissionsID],[SchoolID],[Guide],[GuideYear],[Description],[IsDelete],[CreateTime],[UpdateTime] FROM   [dbo].[EDU_SchoolAdmissions]
+        WHERE [AdmissionsID]=#{value}
+	  </select>
+    <select id="getSchoolAdmissionsBySchoolId"  parameterType="java.lang.Integer"  resultType="com.hdc.entity.po.school.SchoolAdmissionsPo">
+        SELECT [AdmissionsID],[SchoolID],[Guide],[GuideYear],[IsDelete],[CreateTime],[UpdateTime] FROM   [dbo].[EDU_SchoolAdmissions]
+        WHERE [SchoolID]=#{value} and IsDelete=0 ORDER BY  [GuideYear] ASC
+	  </select>
+
+    <select id="getSchoolAdmissionsExists"  resultType="java.lang.Integer">
+		  <![CDATA[
+        SELECT AdmissionsID FROM   [dbo].[EDU_SchoolAdmissions]
+        WHERE [SchoolID]=#{schoolID}   and IsDelete=0  and GuideYear=#{guideYear}
+        ]]>
+	</select>
+</mapper>
