@@ -2,6 +2,7 @@ package com.hdc.entity.po.building;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.hdc.entity.constants.JwtConstants;
+import com.hdc.entity.po.enumItem.EnumItemPo;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -14,10 +15,6 @@ import java.util.List;
 **/
 @Data
 public class BuildingPo {
-    /**
-     * 城市id
-     **/
-    public Integer cityID;
 
     /**
      * 栋座id
@@ -42,12 +39,7 @@ public class BuildingPo {
     /**
      * 物业类型  --modify zh 物业用途 2018.6.5
      **/
-    public Integer propertyUsage;
-
-    /**
-     * 物业类型 名称  --modify zh 物业用途 名称 2018.6.5
-     **/
-    public String propertyUsageName;
+    public List<EnumItemPo> propertyUsages;
 
     /**
      * 栋座类型
@@ -277,6 +269,19 @@ public class BuildingPo {
      **/
     public String buildingNameFullPY;
     /**
+     * 名称首拼
+     **/
+    public String buildingNameFirstPY;
+    /**
+     * 物业管理费
+     **/
+    public String propertyManagementFeeDesc;
+
+    /**
+     * 名称首拼
+     **/
+    public String certNameFirstPY;
+    /**
      * 占用面积
      **/
     public Integer buildingArea;
@@ -284,4 +289,8 @@ public class BuildingPo {
      * 禁止修改
      **/
     public Boolean denyUpdateFloor;
+    /**
+     * 附加工商写字楼信息
+     **/
+    public BuildingUplinkInfoPo uplinkInfo;
 }

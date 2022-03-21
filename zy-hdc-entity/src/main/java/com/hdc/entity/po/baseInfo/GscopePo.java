@@ -1,6 +1,11 @@
 package com.hdc.entity.po.baseInfo;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.util.Date;
 
 /**
 *板块实体
@@ -11,50 +16,59 @@ public class GscopePo {
     /**
     *板块ID
     **/
-    public Integer GscopeID ;
+    public Integer gscopeID ;
 
     /**
     *行政区ID
     **/
-    public Integer DistrictID ;
+    public Integer districtID ;
 
     /**
     *行政区名字
     **/
-    public String DistrictName ;
+    public String districtName ;
 
     /**
     *板块名字
     **/
-    public String GscopeName ;
+    public String gscopeName ;
 
     /**
     *经度
     **/
-    public Float Longitudes ;
+    public Float longitudes ;
 
     /**
     *纬度
     **/
-    public Float Latitudes ;
+    public Float latitudes ;
 
     /**
     *顺序
     **/
-    public Integer Sequence ;
+    public Integer sequence ;
 
     /**
     *是否官网显示
     **/
-    public Boolean ShowInWeb ;
+    public Boolean showInWeb ;
 
     /**
     *创建时间（时间戳）
     **/
-    public Long CreateTime ;
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date createTime ;
 
     /**
     *更新时间（时间戳）
     **/
-    public Long UpdateTime ;
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date updateTime ;
+
+    public String userNo;
+    public String userName;
+    public String fullPY;
+    public String firstPY;
 }

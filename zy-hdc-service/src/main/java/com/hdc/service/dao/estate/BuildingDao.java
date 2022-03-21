@@ -7,9 +7,9 @@ import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.po.building.*;
 import com.hdc.entity.po.criteria.BuildingByEstatePeerCompanyCriteria;
 import com.hdc.entity.po.criteria.BuildingCriteria;
+import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.BuildingMapper;
-import org.checkerframework.checker.units.qual.A;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,6 +27,7 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
     private BuildingMapper buildingMapper;
     @Resource
     private AuthUserUtils authUserUtils;
+
 
     @Override
     public BuildingPo insert(BuildingPo t) {
@@ -56,6 +57,12 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
         return buildingMapper.getById(buildingId);
     }
 
+    /**
+     * 栋座物业类型
+     */
+    public List<EnumItemPo> getBuildingPropertyUsageByBuildingId(Long buildingId) {
+        return buildingMapper.getBuildingPropertyUsageByBuildingId(buildingId);
+    }
 
     /**
      * 栋座列表分页查询
@@ -102,7 +109,8 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
     @Transactional
     public Boolean batchInsertBuilding(List<BuildingPo> list) {
         for (BuildingPo po : list) {
-            insert(po);
+            BuildingPo po1 = insert(po);
+            po.setBuildingID(po1.getBuildingID());
         }
         return true;
     }
@@ -203,8 +211,8 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
     /**
      * 根据estateId拿学校
      */
-    public List<BuildingSchoolPo> getBuildingSchoolByEstateId(Long estateId) {
-        return buildingMapper.getEstateSchoolByBuildingId(estateId);
+    public List<BuildingSchoolPo> getBuildingSchoolByEstateId(Integer estateId) {
+        return buildingMapper.getBuildingSchoolByEstateId(estateId);
     }
 
     /**

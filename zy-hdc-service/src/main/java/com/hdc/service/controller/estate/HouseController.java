@@ -3,7 +3,7 @@ package com.hdc.service.controller.estate;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.house.*;
-import com.hdc.entity.po.estate.EstateTypeImgPo;
+import com.hdc.entity.po.estate.EstateHouseTypeImgPo;
 import com.hdc.entity.po.house.HousePo;
 import com.hdc.entity.po.house.HousePropertyChiefPo;
 import com.hdc.service.service.estate.HouseService;
@@ -34,7 +34,7 @@ public class HouseController {
     @ApiOperation(value = "房间列表分页查询")
     @PostMapping("searchHouse")
     @ResponseBody
-    public DataResult<PageInfo<List<HousePo>>> searchHouse(@RequestBody SearchHouseRequest request) {
+    public DataResult<PageInfo<HousePo>> searchHouse(@RequestBody SearchHouseRequest request) {
         return DataResult.Success(houseService.searchHouse(request));
     }
 
@@ -66,7 +66,7 @@ public class HouseController {
     @ApiOperation(value = "编辑房间")
     @PostMapping("editHouse")
     @ResponseBody
-    public DataResult<Integer> editHouse(@RequestBody EditHouseRequest request) {
+    public DataResult<Boolean> editHouse(@RequestBody EditHouseRequest request) {
         return DataResult.Success(houseService.editHouse(request));
     }
 
@@ -76,7 +76,7 @@ public class HouseController {
     @ApiOperation(value = "添加房间")
     @PostMapping("addHouse")
     @ResponseBody
-    public DataResult<Long> addHouse(@RequestBody AddHouseRequest request) {
+    public DataResult<Boolean> addHouse(@RequestBody AddHouseRequest request) {
         return DataResult.Success(houseService.addHouse(request));
     }
 
@@ -168,7 +168,7 @@ public class HouseController {
     @ApiOperation(value = " 根据房间id 获取关联户型图信息")
     @PostMapping("getHouseTypeImgById")
     @ResponseBody
-    public DataResult<List<EstateTypeImgPo>> getHouseTypeImgById(@RequestBody GetHouseTypeImgByIdRequest request) {
+    public DataResult<List<EstateHouseTypeImgPo>> getHouseTypeImgById(@RequestBody GetHouseTypeImgByIdRequest request) {
         return DataResult.Success(houseService.getHouseTypeImgById(request));
     }
 

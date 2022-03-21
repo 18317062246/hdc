@@ -88,7 +88,7 @@ public class HDCEnumConstants {
     /**
      * 栋座类型
      * */
-    public static final String BUILD_ING_TYPE = "BuildingType";
+    public static final String BUILDING_TYPE = "BuildingType";
     /**
      * 车位
      * */

@@ -83,7 +83,7 @@ public class LineService {
             throw new RuntimeException(ResultCode.LineOutofDate.getCode().toString());
         }
         Integer result = lineDao.updateById(line);
-        if (line.getLineName() != lineInDb.getLineName())
+        if (!line.getLineName().equals(lineInDb.getLineName()))
         {
             operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Change, String.format("地铁路线名称由%s变更为%s。", lineInDb.getLineName(),line.getLineName()));
         }
@@ -118,7 +118,9 @@ public class LineService {
         List<String> checkDeleteList = lineDao.checkDelete(ids);
         if (checkDeleteList!= null && checkDeleteList.size() > 0){
             String msg = String.join(",",checkDeleteList);
-            throw new RuntimeException(ResultCode.LineNotDelete.getCode().toString().replace("{0}",msg));
+            Throwable throwable = new Throwable(String.format(ResultCode.LineNotDelete.getMessage(),msg));
+
+            throw new RuntimeException(throwable);
         }
         return lineDao.batchDeleteLine(ids);
 

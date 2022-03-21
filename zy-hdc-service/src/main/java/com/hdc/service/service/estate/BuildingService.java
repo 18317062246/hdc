@@ -15,6 +15,7 @@ import com.hdc.entity.po.criteria.BuildingByEstatePeerCompanyCriteria;
 import com.hdc.entity.po.criteria.BuildingCriteria;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.service.dao.estate.BuildingDao;
+import com.hdc.service.dao.estate.BuildingUplinkInfoDao;
 import com.hdc.service.dao.estate.EstateDao;
 import com.hdc.service.dao.estate.HouseDao;
 import com.hdc.service.service.baseInfo.OperationLogService;
@@ -39,6 +40,8 @@ public class BuildingService {
     private BuildingDao buildingDao;
     @Autowired
     private EstateDao estateDao;
+    @Autowired
+    private BuildingUplinkInfoDao buildingUplinkInfoDao;
     @Autowired
     private HouseDao houseDao;
     @Autowired
@@ -70,6 +73,15 @@ public class BuildingService {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
         BuildingPo result = buildingDao.insert(building);
+        if (building.getUplinkInfo() != null) {
+            building.getUplinkInfo().setBuildingID(result.getBuildingID());
+            if (buildingUplinkInfoDao.getCountByBuildingId(result.getBuildingID()) > 0) {
+                buildingUplinkInfoDao.updateById(building.getUplinkInfo());
+            } else {
+                buildingUplinkInfoDao.insert(building.getUplinkInfo());
+            }
+        }
+
         String logDetail = String.format("%s-%s新增%s。", estatePo.getEstateCode(), estatePo.getEstateName(), building.getBuildingName());
         operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Add, logDetail);
         return result.getBuildingID();
@@ -118,8 +130,18 @@ public class BuildingService {
         }
         building.setEstateID(oldBuilding.getEstateID());
         Integer result = buildingDao.updateById(building);
-        String logDetail = String.format("%s-%s栋座由%s变更为%s。", estate.getEstateCode(), estate.getEstateName(), oldBuilding.getBuildingName(), building.getBuildingName());
-        operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logDetail);
+        if (result > -1) {
+            if (building.getUplinkInfo() != null) {
+                building.getUplinkInfo().setBuildingID(building.getBuildingID());
+                if (buildingUplinkInfoDao.getCountByBuildingId(building.getBuildingID()) > 0) {
+                    buildingUplinkInfoDao.updateById(building.getUplinkInfo());
+                } else {
+                    buildingUplinkInfoDao.insert(building.getUplinkInfo());
+                }
+            }
+            String logDetail = String.format("%s-%s栋座由%s变更为%s。", estate.getEstateCode(), estate.getEstateName(), oldBuilding.getBuildingName(), building.getBuildingName());
+            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logDetail);
+        }
         return result > -1;
     }
 
@@ -134,9 +156,10 @@ public class BuildingService {
         if (building == null) {
             throw new RuntimeException(ResultCode.BuildingNotFound.getCode().toString());
         }
-
+        building.setPropertyUsages(buildingDao.getBuildingPropertyUsageByBuildingId(request.getBuildingId()));
         building.setBuildingPeerCompanyEstates(buildingDao.getPeerCompanyByBuildingId(request.getBuildingId()));
         building.setBuildingSchools(buildingDao.getEstateSchoolByBuildingId(request.getBuildingId()));
+        building.setUplinkInfo(buildingUplinkInfoDao.getByBuildingId(request.getBuildingId()));
         return building;
     }
 
@@ -173,7 +196,7 @@ public class BuildingService {
         List<String> names = new ArrayList<>();
         request.getBuildings().forEach((x) -> {
             names.add(x.getBuildingName());
-            x.setPropertyUsage(estate.getPropertyUsage());
+            x.setPropertyUsages(estate.getPropertyUsages());
         });
         buildings.forEach((x) -> {
             if (names.contains(x.getBuildingName())) {
@@ -182,6 +205,16 @@ public class BuildingService {
         });
         Boolean result = buildingDao.batchInsertBuilding(request.getBuildings());
         if (result) {
+            for (BuildingPo building:request.getBuildings()) {
+                if (building.getUplinkInfo() != null) {
+                    building.getUplinkInfo().setBuildingID(building.getBuildingID());
+                    if (buildingUplinkInfoDao.getCountByBuildingId(building.getBuildingID()) > 0) {
+                        buildingUplinkInfoDao.updateById(building.getUplinkInfo());
+                    } else {
+                        buildingUplinkInfoDao.insert(building.getUplinkInfo());
+                    }
+                }
+            }
             // 【楼盘编号】楼盘名称新增栋座单元名称  例：BJ0101联合大厦新增01栋01单元。
             List<String> logList = new ArrayList<>();
             request.getBuildings().forEach((x) -> {

@@ -1,25 +1,555 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.hdc.service.mapper.HouseMapper">
-  <select id="isContractProperty"  resultType="java.lang.String">
-      DECLARE @HouseIDs [dbo].[TYPE_TABLE_intID]
-      DECLARE @BuildingIDs [dbo].[TYPE_TABLE_intID]
-    <if test="houseIDs!=null and houseIDs.size() >0">
-      <foreach collection="houseIDs" item="item" index="index" open="" close="" separator="">
-        INSERT INTO @HouseIDs VALUES(#{item})
-      </foreach>
-    </if>
-    <if test="buildingIDs!=null and buildingIDs.size() >0">
-      <foreach collection="buildingIDs" item="item" index="index" open="" close="" separator="">
-        INSERT INTO @BuildingIDs VALUES(#{item})
-      </foreach>
-    </if>
-      EXEC [dbo].[SP_HDC_IsContractProperty]
-          @HouseIDs = @HouseIDs,
-		  @BuildingIDs = @BuildingIDs
-  </select>
-  <!--锁定栋座下所有房间-->
-  <update id="lockHouseByBuildingId"  parameterType="java.lang.Long">
-    UPDATE [EST_House] SET  UpdateTime= GETDATE(),[IsLock] = 1 WHERE [IsRecycleBin] = 0 AND [IsDelete] = 0 AND [IsLock] =0 AND [BuildingID] =#{value}
-  </update>
+
+    <sql id="houseColumnS">
+        H.[HouseID]
+      ,H.[HouseCode]
+      ,H.[AplusID]
+      ,H.[EstateName]
+      ,H.[DistrictID]
+      ,H.[DistrictName]
+      ,H.[ZoneID]
+      ,H.[ZoneName]
+      ,H.[BuildingName]
+      ,H.[EstateID]
+      ,H.[BuildingID]
+      ,H.[RoomNo]
+      ,H.[HouseRightName]
+      ,H.[UnitName]
+      ,H.[SpecialRoomNo]
+      ,H.[IsSpecialRoomNo]
+      ,H.[IsNewHouse]
+      ,H.[IsDuplexHouse]
+      ,H.[PropertyUsage]
+      ,H.[HouseTypeImgID]
+      ,H.[ShareArea]
+      ,H.[BuildingArea]
+      ,H.[ActualArea]
+      ,H.[HouseType]
+      ,H.[Floor]
+      ,H.[TotalFloor]
+      ,H.[FloorName]
+      ,H.[Direction]
+      ,H.[RoomNumber]
+      ,H.[HallNumber]
+      ,H.[ToiletNumber]
+      ,H.[BalconyNumber]
+      ,H.[KitchenNumber]
+      ,H.[Terrace]
+      ,H.[Garden]
+      ,H.[GardenNumber]
+      ,H.[Parking]
+      ,H.[ParkingLocation]
+      ,H.[DataSource]
+      ,H.[IsLock]
+      ,H.[IsRecycleBin]
+      ,H.[IsDelete]
+      ,H.[IsHouseTypeImgLinked]
+      ,H.[IsPublicHouse]
+      ,H.[CreateUserNo]
+      ,H.[CreateUserName]
+      ,H.[CreateTime]
+      ,H.[UpdateUserNo]
+      ,H.[UpdateUserName]
+      ,H.[UpdateTime]
+      ,H.[AreaNetRate]
+      ,H.[FloorHeight]
+      ,H.[FloorID]
+    </sql>
+
+    <sql id="selectFromHouse">
+        <![CDATA[
+        SELECT
+      ]]>
+        <include refid="houseColumnS"></include>
+        <![CDATA[
+        FROM [dbo].[V_HDC_EST_House] AS H
+      ]]>
+    </sql>
+
+    <sql id="searchByCriteriaWhere">
+        WHERE  [IsDelete] = 0 AND [IsRecycleBin] = 0
+        <if test="roomNo != null and roomNo != ''">
+            AND RoomNo LIKE #{roomNo} + '%'
+        </if>
+        <if test="estateID != null and estateID > 0">
+            AND   EstateID = #{estateID}
+        </if>
+        <if test="buildingID != null and buildingID > 0">
+            AND   BuildingID = #{buildingID}
+        </if>
+        <if test="includedEstateId != null and includedEstateId.size() > 0">
+            AND IncludedEstateId IN
+            <foreach collection="includedEstateId" item="item" index="index" open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+        <if test="includedHouseId != null and includedHouseId.size() > 0">
+            AND IncludedHouseId IN
+            <foreach collection="includedHouseId" item="item" index="index" open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+    </sql>
+
+    <sql id="searchByThirdCriteriaWhere">
+        WHERE  [IsDelete] = 0 AND [IsRecycleBin] = 0 AND [MarketLevel] = 3
+        <if test="roomNo != null and roomNo != ''">
+            AND RoomNo LIKE #{roomNo} + '%'
+        </if>
+        <if test="estateName != null and estateName != ''">
+            AND EstateName LIKE '%' + #{estateName} + '%'
+        </if>
+        <if test="buildingName != null and buildingName != ''">
+            AND BuildingName LIKE '%' + #{buildingName} + '%'
+        </if>
+        <if test="houseCode != null and houseCode != ''">
+            AND HouseCode = #{houseCode}
+        </if>
+    </sql>
+
+    <sql id="spParams">
+        @EstateID = #{estateID},
+        @BuildingID = #{buildingID},
+        @RoomNo = #{roomNo},
+        @HouseRightName = #{houseRightName},
+        @UnitName = #{unitName},
+        @SpecialRoomNo = #{specialRoomNo},
+        @IsSpecialRoomNo = #{isSpecialRoomNo},
+        @IsNewHouse = #{isNewHouse},
+        @IsDuplexHouse = #{isDuplexHouse},
+        @PropertyUsage = #{propertyUsage},
+        @HouseTypeImgID = #{houseTypeImgID},
+        @ShareArea = #{shareArea},
+        @BuildingArea = #{buildingArea},
+        @ActualArea = #{actualArea},
+        @HouseType = #{houseType},
+        @Floor = #{floor},
+        @TotalFloor = #{totalFloor},
+        @FloorName = #{floorName},
+        @Direction = #{direction},
+        @RoomNumber = #{roomNumber},
+        @HallNumber = #{hallNumber},
+        @ToiletNumber = #{toiletNumber},
+        @BalconyNumber = #{balconyNumber},
+        @KitchenNumber = #{kitchenNumber},
+        @Terrace = #{terrace},
+        @Garden = #{garden},
+        @GardenNumber = #{gardenNumber},
+        @Parking = #{parking},
+        @ParkingLocation = #{parkingLocation},
+        @DataSource = #{dataSource},
+        @IsLock = #{isLock},
+        @IsHouseTypeImgLinked = #{isHouseTypeImgLinked},
+        @IsPublicHouse = #{isPublicHouse},
+        @UserName = #{updateUserName},
+        @UserNo = #{updateUserNo},
+        @AreaNetRate = #{areaNetRate},
+        @FloorHeight = #{floorHeight},
+        @FloorID = #{floorID}
+    </sql>
+    <select id="isContractProperty"  resultType="java.lang.String">
+        DECLARE @HouseIDs [dbo].[TYPE_TABLE_intID]
+        DECLARE @BuildingIDs [dbo].[TYPE_TABLE_intID]
+        <if test="houseIDs!=null and houseIDs.size() >0">
+            <foreach collection="houseIDs" item="item" index="index" open="" close="" separator=";">
+                INSERT INTO @HouseIDs VALUES(#{item})
+            </foreach>
+        </if>
+        <if test="buildingIDs!=null and buildingIDs.size() >0">
+            <foreach collection="buildingIDs" item="item" index="index" open="" close="" separator=";">
+                INSERT INTO @BuildingIDs VALUES(#{item})
+            </foreach>
+        </if>
+        EXEC [dbo].[SP_HDC_IsContractProperty]
+        @HouseIDs = @HouseIDs,
+        @BuildingIDs = @BuildingIDs
+    </select>
+
+
+    <!--房间分页查询-->
+    <select id="searchByCriteria" parameterType="com.hdc.entity.po.criteria.HouseCriteria" resultType="com.hdc.entity.po.house.HousePo">
+        SELECT
+        <include refid="houseColumnS" />
+        <include refid="searchByCriteriaWhere" />
+        ORDER BY ${orderBySQL}
+    </select>
+
+
+    <select id="getHousesByThird"  parameterType="com.hdc.entity.po.criteria.HouseByThirdCriteria" resultType="com.hdc.entity.po.house.HouseByThirdPo">
+        SELECT TotalCount,
+        H.HouseID,
+        H.EstateName,
+        H.HouseCode,
+        H.AplusID,
+        H.DistrictName,
+        H.ZoneName,
+        H.BuildingName,
+        H.BuildingArea,
+        H.RoomNo,
+        H.UnitName,
+        H.Floor,
+        H.TotalFloor
+        FROM [dbo].[V_HDC_EST_House]
+        <include refid="searchByThirdCriteriaWhere" />
+        ORDER BY ${orderBySQL}
+    </select>
+
+    <!--根据楼盘HouseByEstateId 集合查询房间信息-->
+    <select id="searchHouseByEstateId" parameterType="com.hdc.entity.po.criteria.HouseByThirdCriteria" resultType="com.hdc.entity.po.house.HousePo">
+        <include refid="selectFromHouse"></include>
+        <include refid="searchByCriteriaWhere" ></include>
+        ORDER BY ${orderBySQL}
+    </select>
+
+    <!--获取单条房间信息-->
+    <select id="getById" parameterType="java.lang.Long" resultType="com.hdc.entity.po.house.HousePo">
+        <include refid="selectFromHouse"></include>
+        WHERE H.HouseID = #{value}
+    </select>
+
+
+    <!--添加房间-->
+    <select id="insert" parameterType="com.hdc.entity.po.house.HousePo" resultType="java.lang.Long">
+        <![CDATA[
+      EXEC	[dbo].[SP_HDC_EDIT_EST_House]
+		      @OperationType = 'ADD',
+      ]]>
+        <include refid="spParams" />
+    </select>
+
+    <!--批量生成房间-->
+    <select id="batchGenerateHouse" parameterType="com.hdc.entity.po.house.GenerateHousePo" resultType="java.lang.Long">
+        EXEC [dbo].[SP_HDC_EDIT_EST_House]
+		@OperationType = 'BATCHADD',
+        @EstateID = #{estateID},
+        @BuildingID = #{buildingID},
+        @IsNewHouse = #{isNewHouse},
+        @HouseTypeImgID = #{houseTypeImgID},
+        @ShareArea = #{shareArea},
+        @BuildingArea = #{buildingArea},
+        @ActualArea = #{actualArea},
+        @TotalFloor = #{totalFloor},
+        @IsLock = #{isLock},
+        @Floor = #{floor},
+        @BatchInsert_FloorFrom = #{floorFrom},
+        @BatchInsert_FloorTo = #{floorTo},
+        @BatchInsert_RoomNoFrom = #{roomNoFrom},
+        @BatchInsert_RoomNoTo = #{roomNoTo},
+        @UserNo = #{userNo},
+        @UserName =#userName},
+        @Direction = #{direction},
+        @RoomNumber = #{roomNumber},
+        @HallNumber = #{hallNumber},
+        @ToiletNumber =#{toiletNumber},
+        @BalconyNumber = #{balconyNumber},
+        @KitchenNumber = #{kitchenNumber},
+        @GardenNumber = #{gardenNumber},
+        @IsPublicHouse = #{isPublicHouse},
+        @AreaNetRate = #{areaNetRate},
+        @FloorHeight = #{floorHeight},
+        @FloorID = #{floorID}
+    </select>
+
+    <!--根据房间id 修改房间信息 UPDATE-->
+    <update id="updateById" parameterType="com.hdc.entity.po.house.HousePo">
+        <![CDATA[
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+      INSERT INTO @IDs VALUES(#{houseID})
+       EXEC	[dbo].[SP_HDC_EDIT_EST_House]
+		       @OperationType = 'UPDATE',
+           @HouseIDs = @IDs,
+      ]]>
+        <include refid="spParams" />
+    </update>
+
+    <!--锁定栋座下所有房间-->
+    <update id="lockHouseByBuildingId" parameterType="java.lang.Long">
+      <![CDATA[
+        UPDATE [EST_House] SET  UpdateTime= GETDATE(),[IsLock] = 1 WHERE [IsRecycleBin] = 0 AND [IsDelete] = 0 AND [IsLock] =0 AND [BuildingID] =#{value}
+        ]]>
+    </update>
+
+    <!--验证房号是否唯一-->
+    <select id="isUniqueHouseNo" parameterType="com.hdc.entity.po.criteria.UniqueHouseNoCriteria" resultType="java.lang.Integer">
+      SELECT COUNT(0) FROM [EST_House] WHERE  [IsRecycleBin] = 0 AND [IsDelete] = 0 AND [BuildingID] =#{buildingID}
+        <if test="includedRoomNos!=null and includedRoomNos.size() >0">
+            AND RoomNo IN
+            <foreach collection="includedRoomNos" item="item" index="index" open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+        <if test="excludedHouseIds!=null and excludedHouseIds.size() >0">
+            AND HouseID NOT IN
+            <foreach collection="excludedHouseIds" item="item" index="index" open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+        <if test="includedHouseRightNames!=null and includedHouseRightNames.size() >0">
+            AND HouseRightName IN
+            <foreach collection="includedHouseRightNames" item="item" index="index" open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+        <if test="unitName!=null and unitName!=''">
+            AND [UnitName] = #{unitName}
+        </if>
+    </select>
+
+    <!--根据房间id删除房间(回收站)-->
+    <delete id="deleteHouse" >
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        <if test="ids!=null and ids.size() >0">
+            <foreach collection="includedHouseRightNames" item="item" index="index" open="" close="" separator=";">
+                INSERT INTO @IDs VALUES(#{item})
+            </foreach>
+        </if>
+      EXEC [dbo].[SP_HDC_EDIT_EST_House]
+		      @OperationType = 'TRASH',
+          @HouseIDs = @IDs,
+          @UserName = #{userName},
+          @UserNo =#{userNo}
+    </delete>
+
+    <!--批量锁定房间-->
+    <update id="batchSetLockHouse" >
+      UPDATE  [EST_House] SET UpdateTime= GETDATE(),[IsLock] = #{isLock} WHERE HouseID IN
+        <if test="houseIds!=null and houseIds.size() >0">
+            <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
+               #{item}
+            </foreach>
+        </if>
+    </update>
+
+    <!--批量转移房间-->
+    <update id="batchTransferHouse" parameterType="com.hdc.entity.po.criteria.BatchTransferHouseCriteria">
+      UPDATE H SET UpdateTime= GETDATE(),BuildingID = #{targetBuildingId},[EstateID] =#{targetEstateId} ,IsLock =B.DenyUpdate
+      FROM [EST_House] AS H
+      INNER JOIN [EST_Building] B ON H.BuildingID = B.BuildingID
+      WHERE H.HouseID IN
+        <if test="houseIds!=null and houseIds.size() >0">
+            <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>;
+
+      UPDATE A SET A.RoomNumber=ISNULL(B.RoomNumber,0),A.UpdateTime= GETDATE()  FROM [dbo].[EST_Building] A
+      LEFT JOIN (SELECT [BuildingID] ,COUNT(1) RoomNumber  FROM [dbo].[EST_House]
+      WHERE BuildingID=#{originBuildingId} AND [IsRecycleBin]=0 AND [IsDelete]=0 GROUP BY BuildingID) B
+      ON A.[BuildingID]=B.[BuildingID]
+      WHERE A.[BuildingID]=#{originBuildingId};
+
+      UPDATE A SET A.RoomNumber=B.RoomNumber,A.UpdateTime= GETDATE()  FROM [dbo].[EST_Building] A
+      INNER JOIN (SELECT [BuildingID] ,COUNT(1) RoomNumber  FROM [dbo].[EST_House]
+      WHERE BuildingID=#{targetBuildingId} AND [IsRecycleBin]=0 AND [IsDelete]=0 GROUP BY BuildingID) B
+      ON A.[BuildingID]=B.[BuildingID]
+      WHERE A.[BuildingID]=#{targetBuildingId};
+    </update>
+
+    <!--合并房间-->
+    <update id="mergeHouse" >
+       UPDATE  [EST_House] SET IsDelete =1,IsRecycleBin =1,UpdateTime= GETDATE() WHERE HouseID = #{houseID};
+        <!--目标栋座房间不变 源栋座房间-1 楼盘房间-1 -->
+     UPDATE [EST_Building] SET UpdateTime= GETDATE(),[RoomNumber] = [RoomNumber] - 1 WHERE BuildingID = #{originBuildingId}
+    </update>
+
+    <!--户型图关联-->
+    <insert id="setHouseTypeImgLink" >
+       DELETE FROM [ORM_House_HouseTypeImg] WHERE HouseID IN
+        <if test="houseIds!=null and houseIds.size() >0">
+            <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>;
+        <if test="houseIds!=null and houseIds.size() >0">
+            <foreach collection="houseIds" item="item" index="index"  open="" close="" separator=";">
+                INSERT INTO [ORM_House_HouseTypeImg]
+                ([HouseID]
+                ,[HouseTypeImgID]
+                ,[CreateTime]
+                ,[UpdateTime])
+                VALUES
+                (#{item}
+                ,#{houseTypeImgID}
+                ,GETDATE()
+                ,GETDATE())
+            </foreach>
+        </if>
+          UPDATE [EST_House] SET
+           UpdateTime= GETDATE()
+          ,[IsHouseTypeImgLinked] = 1
+          ,[HouseTypeImgID] = #{houseTypeImgID}
+          WHERE HouseID IN
+        <if test="houseIds!=null and houseIds.size() >0">
+            <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>;
+        <if test="marketLevel!=null and marketLevel==3">
+            UPDATE A SET
+            A.UpdateTime= GETDATE()
+            ,A.[RoomNumber] = B.[RoomNumber]
+            ,A.[HallNumber] = B.[HallNumber]
+            ,A.[KitchenNumber] = B.[KitchenNumber]
+            ,A.[GardenNumber] = B.[GardenNumber]
+            ,A.[ToiletNumber] = B.[ToiletNumber]
+            ,A.[BalconyNumber] = B.[BalconyNumber]
+            FROM EST_House A
+            JOIN EST_HouseTypeImg B ON A.HouseTypeImgID = B.HouseTypeImgID
+            WHERE A.HouseID IN
+            <if test="houseIds!=null and houseIds.size() >0">
+                <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
+                    #{item}
+                </foreach>
+            </if>;
+        </if>
+    </insert>
+
+    <!--取消户型图关联-->
+    <delete id="cancelHouseTypeImgLink" >
+       DELETE FROM [ORM_House_HouseTypeImg]  WHERE HouseID IN
+        <if test="houseIds!=null and houseIds.size() >0">
+            <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>;
+      UPDATE [EST_House] SET UpdateTime= GETDATE(),[IsHouseTypeImgLinked] = 0,[HouseTypeImgID] = 0 WHERE HouseID IN
+        <if test="houseIds!=null and houseIds.size() >0">
+            <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>;
+    </delete>
+
+    <!--查看关联户型图-->
+    <select id="viewHouseTypeImgLink" parameterType="java.lang.Long" resultType="com.hdc.entity.po.estate.EstateHouseTypeImgPo">
+        SELECT [HouseTypeImgID],[HouseID],[ImgPath] FROM [dbo].[V_HDC_ORM_House_HouseTypeImg] WHERE [HouseID] = #{value}
+    </select>
+
+    <!--根据房间id获取户型图-->
+    <select id="getHouseTypeImgs" parameterType="java.lang.Long" resultType="com.hdc.entity.po.house.HouseTypeImgPo">
+        SELECT A.[HouseTypeImgID],A.[EstateID],A.[HouseTypeName],A.[RoomNumber],A.[HallNumber],A.[ToiletNumber] ,A.[BalconyNumber]
+             ,A.[KitchenNumber] ,A.[GardenNumber],A.[BuildingArea],A.[ActualArea] ,A.[ShareArea],A.[ImgPath],A.[HouseTypeDESC]
+             ,A.[IsDelete] ,A.[IsMain],A.[CreateTime],A.[UpdateTime]
+        FROM [dbo].[EST_HouseTypeImg] A WITH(NOLOCK)
+            INNER JOIN [dbo].[ORM_House_HouseTypeImg] B WITH(NOLOCK)
+        ON A.[HouseTypeImgID]=B.[HouseTypeImgID]
+    </select>
+
+    <!--批量更新房间信息-->
+    <update id="batchUpdateHouseInfo" parameterType="com.hdc.entity.po.house.BatchUpdateHousePo">
+         UPDATE [EST_House] SET [UpdateTime] = GETDATE()
+        <if test="buildingArea!=null and buildingArea!=0">
+            ,[BuildingArea] = #{buildingArea}
+        </if>
+        <if test="actualArea!=null and actualArea!=0">
+            ,[ActualArea] = #{actualArea}
+        </if>
+        <if test="roomNumber!=null and roomNumber!=0">
+            ,[RoomNumber] = #{roomNumber}
+        </if>
+        <if test="hallNumber!=null and hallNumber!=0">
+            ,[HallNumber] = #{hallNumber}
+        </if>
+        <if test="toiletNumber!=null and toiletNumber!=0">
+            ,[ToiletNumber] = #{toiletNumber}
+        </if>
+        <if test="balconyNumber!=null and balconyNumber!=0">
+            ,[BalconyNumber] = #{balconyNumber}
+        </if>
+        <if test="direction!=null and direction!=0">
+            ,[Direction] = #{direction}
+        </if>
+     WHERE  [HouseID] IN
+        <if test="houseIds!=null and houseIds.size() >0">
+            <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+    </update>
+
+    <!--根据房间映射表查询栋座信息-->
+    <select id="getORMHouseID" parameterType="java.lang.String" resultType="com.hdc.entity.po.house.ORMHouseIDPo">
+        SELECT [HouseID]
+                ,[HouseCode]
+                ,[APlusID]
+                ,[CreateTime]
+                ,[UpdateTime]
+        FROM [ORM_HouseID]  WHERE [APlusID] = #{value}
+    </select>
+
+    <!--根据房间映射表查询栋座信息-->
+    <select id="getORMHouseIDByKeyIds"  resultType="com.hdc.entity.po.house.ORMHouseIDPo">
+         SELECT [HouseID]
+        ,[HouseCode]
+        ,[APlusID]
+        ,[CreateTime]
+        ,[UpdateTime]
+        FROM [ORM_HouseID]  WHERE [HouseID] IN
+            <if test="houseIds!=null and houseIds.size() >0">
+                <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
+                    #{item}
+                </foreach>
+            </if>
+    </select>
+
+    <!--根据房间映射表查询栋座信息-->
+    <select id="getOrmHouseIds"  resultType="com.hdc.entity.po.house.ORMHouseIDPo">
+     SELECT [HouseID]
+    ,[HouseCode]
+    ,[APlusID]
+    ,[CreateTime]
+    ,[UpdateTime]
+    FROM [ORM_HouseID]  WHERE [APlusID] IN
+        <if test="aPlusIDs!=null and aPlusIDs.size() >0">
+            <foreach collection="aPlusIDs" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+
+    <!--批量设置一手房源-->
+    <update id="batchSetIsNewHouse" >
+      UPDATE EST_House SET IsNewHouse = 1,[UpdateTime] = GETDATE() WHERE HouseID IN
+        <if test="houseIds!=null and houseIds.size() >0">
+            <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+    </update>
+
+    <!--根据房间映射表查询栋座信息-->
+    <select id="getORMHouseAPlusID" parameterType="java.lang.Long"  resultType="com.hdc.entity.po.house.ORMHouseIDPo">
+        SELECT [HouseID]
+                ,[HouseCode]
+                ,[APlusID]
+                ,[CreateTime]
+                ,[UpdateTime]
+        FROM [ORM_HouseID]  WHERE [HouseID] = #{value}
+    </select>
+
+    <!--获取参数对应的id-->
+    <select id="getORMEnumItemID" parameterType="java.util.UUID" resultType="com.hdc.entity.po.enumItem.ORMEnumItemIDPo">
+        SELECT  [ItemID]
+                ,[APlusItemID]
+        FROM [dbo].[ORM_EnumItemID] WHERE APlusItemID = #{value}
+    </select>
+
+    <!--CCAI回写面积 锁定房间 [回写非一手房]-->
+    <update id="updateAreaAndLockHouse" >
+        UPDATE [EST_House] SET [UpdateTime] = GETDATE(),[BuildingArea] = #{buildingArea},[IsLock] = 1,[IsNewHouse] = 0
+        <if test="actualArea!=null and actualArea!=0">
+            ,ActualArea=#{actualArea}
+        </if>
+        WHERE [HouseID] =#{houseID}
+    </update>
+    <select id="getUnitNamesByBuildingId" parameterType="java.lang.Long" resultType="java.lang.String">
+        SELECT [UnitName]
+        FROM [V_HDC_EST_House] WHERE BuildingID = #{value} GROUP BY UnitName
+    </select>
+
+    <select id="getBatchHouseId"   resultType="java.lang.Long">
+        EXEC [dbo].[SP_GetBatchID] @IDType=#{idType},@IDCount =#{idCount}
+    </select>
 </mapper>

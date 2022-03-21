@@ -128,8 +128,22 @@ public enum ResultCode {
     /**
      * 行政区下有{},无法删除
      **/
-    DistrictNotDelete(0x00000405, "要删除的行政区下还有{0}，请转移后再执行此操作"),
+    DistrictNotDelete(0x00000405, "要删除的行政区下还有%s，请转移后再执行此操作"),
+    /**
+     * 业务行政区未找到
+     **/
+    BusinessDistrictNotFound(0x00000406, "业务行政区未找到"),
 
+    /**
+     * 业务行政区已存在
+     **/
+    BusinessDistrictExists(0x00000407, "业务行政区已存在"),
+    BusinessDistrictNotDelete(0x00000408, "业务行政区不能删除"),
+
+    /**
+     * 业务行政区已过期
+     **/
+    BusinessDistrictOutofDate(0x00000503, "业务行政区已过期"),
     /**
      * 枚举项未找到
      **/
@@ -288,6 +302,7 @@ public enum ResultCode {
     EstateHouseTypeImgsInUse(0x00002010, "户型图正在使用,无法删除!"),
 
     EstateExistsHouseTypeImgs(0x00002011, "存在相同的户型名，操作失败!"),
+    EstateRoomNoRuleNotExists(0x00002012, "楼盘房间规则不存在!"),
 
     /**
      * 栋座请求参数错误

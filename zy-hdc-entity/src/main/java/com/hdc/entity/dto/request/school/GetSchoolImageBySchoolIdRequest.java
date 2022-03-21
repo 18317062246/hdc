@@ -11,6 +11,6 @@ public class GetSchoolImageBySchoolIdRequest {
     /**
      * 学校ID
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "学校ID", required = true)
     public Integer schoolID;
 }

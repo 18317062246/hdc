@@ -11,20 +11,20 @@ import java.util.List;
 @Data
 public class BatchTransferHouseRequest {
     /**
-     * 房源id集合
+     * 房间id集合
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "房间id集合", required = true)
     public List<Long> HouseIds;
 
     /**
      * 源栋座id
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "源栋座id", required = true)
     public Long OriginBuildingId;
 
     /**
      * 目标栋座id
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "目标栋座id", required = true)
     public Long TargetBuildingId;
 }

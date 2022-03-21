@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hdc.service.mapper.BuildingUplinkInfoMapper">
+    <sql id="buildingUplinkInfoColumnS">
+            S.BuildingID,
+            S.LowestMappingFloorID,
+            S.HighestMappingFloorID,
+            S.PropertyLevel,
+            S.FloorHight,
+            S.FloorArea,
+            S.AreaNetRate,
+            S.Layout,
+            S.WallOut,
+            S.ElevatorBrand,
+            S.AirConditioning,
+            S.AirFeeDesc,
+            S.Network,
+            S.IsRegisterCompany,
+            S.WellKnownCompany,
+            S.RegisterAddress,
+            S.ElevatorTotal,
+            S.Parking,
+            S.Developer,
+            S.PropertyCompany,
+            S.Address,
+            S.ParkingFee,
+            S.Infrastructure,
+            S.SupportingFacilities,
+            S.SecuritySystems,
+            S.PropertyCompanyTel,
+            S.SaleCompany,
+            S.SaleTEL,
+            S.AirConditioningType,
+            S.AirFeeType,
+            S.AirConditioningOpenTime
+	  </sql>
+    <!--查找楼盘表附加工商写字楼信息-->
+    <sql id="selectFromBuildingUplinkInfo">
+        SELECT
+        <include refid="buildingUplinkInfoColumnS"></include>
+        FROM [dbo].[EST_BuildingUplinkInfo] S
+    </sql>
+    <sql id="spParams">
+        @BuildingID=#{buildingID},
+        @LowestMappingFloorID=#{lowestMappingFloorID},
+        @HighestMappingFloorID=#{highestMappingFloorID},
+        @PropertyLevel=#{propertyLevel},
+        @FloorHight=#{floorHight},
+        @FloorArea=#{floorArea},
+        @AreaNetRate=#{areaNetRate},
+        @Layout=#{layout},
+        @WallOut=#{wallOut},
+        @ElevatorBrand=#{elevatorBrand},
+        @AirConditioning=#{airConditioning},
+        @AirFeeDesc=#{airFeeDesc},
+        @Network=#{network},
+        @IsRegisterCompany=#{isRegisterCompany},
+        @WellKnownCompany=#{wellKnownCompany},
+        @RegisterAddress=#{registerAddress},
+        @ElevatorTotal=#{elevatorTotal},
+        @Parking=#{parking},
+        @Developer=#{developer},
+        @PropertyCompany=#{propertyCompany},
+        @Address=#{address},
+        @ParkingFee=#{parkingFee},
+        @Infrastructure=#{infrastructure},
+        @SupportingFacilities=#{supportingFacilities},
+        @SecuritySystems=#{securitySystems},
+        @PropertyCompanyTel=#{propertyCompanyTel},
+        @SaleCompany=#{saleCompany},
+        @SaleTEL=#{saleTEL},
+        @AirConditioningType=#{airConditioningType},
+        @AirFeeType=#{airFeeType},
+        @AirConditioningOpenTime=#{airConditioningOpenTime}
+    </sql>
+    <!--查找楼盘表附加工商写字楼信息街道信息-->
+    <select id="getByBuildingId"  parameterType="java.lang.Long"  resultType="com.hdc.entity.po.building.BuildingUplinkInfoPo">
+        <include refid="selectFromBuildingUplinkInfo"></include>
+        WHERE S.BuildingID = #{value}
+    </select>
+    <select id="getCountByBuildingId" parameterType="java.lang.Long" resultType="java.lang.Integer">
+        SELECT COUNT(1) FROM  [dbo].[EST_BuildingUplinkInfo] S  WHERE S.BuildingID = #{value}
+    </select>
+    <!--添加楼盘表附加工商写字楼信息-->
+    <select id="insert" parameterType="com.hdc.entity.po.building.BuildingUplinkInfoPo"  resultType="java.lang.Long">
+      EXEC	[dbo].[SP_HDC_EDIT_EST_buildingUplinkInfo]
+		      @OperationType = 'ADD',
+        <include refid="spParams" />
+    </select>
+
+    <!--更新楼盘表附加工商写字楼信息-->
+    <update id="updateById"  parameterType="com.hdc.entity.po.building.BuildingUplinkInfoPo">
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+      INSERT INTO @IDs VALUES(#{buildingID})
+      EXEC	[dbo].[SP_HDC_EDIT_EST_buildingUplinkInfo]
+            @OperationType = 'UPDATE',
+            @IDs = @IDs,
+        <include refid="spParams" />
+    </update>
+</mapper>

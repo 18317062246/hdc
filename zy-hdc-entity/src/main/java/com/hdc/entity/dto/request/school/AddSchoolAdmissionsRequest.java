@@ -12,6 +12,6 @@ public class AddSchoolAdmissionsRequest {
     /**
      * 招生简章信息
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "招生简章信息", required = true)
     public SchoolAdmissionsPo model;
 }

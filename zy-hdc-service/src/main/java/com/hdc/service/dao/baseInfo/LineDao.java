@@ -1,6 +1,7 @@
 package com.hdc.service.dao.baseInfo;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
+import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.dto.request.line.CheckLineNameRequest;
 import com.hdc.entity.dto.request.line.SearchLineRequest;
 import com.hdc.entity.po.baseInfo.LinePo;
@@ -19,6 +20,8 @@ public class LineDao implements IBaseDao<LinePo, Integer> {
 
     @Resource
     private LineMapper lineMapper;
+    @Resource
+    private AuthUserUtils authUserUtils;
 
 
     @Override
@@ -46,12 +49,8 @@ public class LineDao implements IBaseDao<LinePo, Integer> {
 
 
     public Boolean checkLineName(CheckLineNameRequest request) {
-        Integer checkName = lineMapper.checkLineName(request);
-        if(checkName > 0){
-            return false;
-        }else{
-            return true;
-        }
+        Integer checkName = lineMapper.checkLineName(request.getLineName(),request.getLineId(),authUserUtils.getCurrentCityId());
+        return checkName == 0;
     }
 
     public Integer getByCityAndLine(LinePo linePo) {

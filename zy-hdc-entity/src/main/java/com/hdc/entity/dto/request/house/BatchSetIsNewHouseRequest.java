@@ -13,6 +13,6 @@ public class BatchSetIsNewHouseRequest {
     /**
      * 房间ID集合
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "房间ID集合", required = true)
     public List<Long> houseIds;
 }

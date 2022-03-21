@@ -44,10 +44,5 @@
 			<version>9.0.48</version>
 			<scope>compile</scope>
 		</dependency>
-		<dependency>
-			<groupId>com.belerweb</groupId>
-			<artifactId>pinyin4j</artifactId>
-			<version>2.5.0</version>
-		</dependency>
 	</dependencies>
 </project>

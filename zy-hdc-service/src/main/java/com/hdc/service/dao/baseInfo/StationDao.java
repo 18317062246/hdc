@@ -61,15 +61,11 @@ public class StationDao implements IBaseDao<StationPo, Integer> {
     }
 
     public Integer batchDeleteStation(BatchDeleteStationRequest request){
-        return stationMapper.batchDeleteStation(request);
+        return stationMapper.batchDeleteStation(request.getStationIdList());
     }
 
-    public Boolean CheckStationNameRequest(CheckStationNameRequest request){
-        Integer integer = stationMapper.CheckStationNameRequest(request);
-        if(integer > 0){
-            return false;
-        }else{
-            return true;
-        }
+    public Boolean checkStationNameRequest(CheckStationNameRequest request){
+        Integer integer = stationMapper.checkStationNameRequest(request.getLineId(),request.getStationId(),request.getStationName());
+        return integer == 0;
     }
 }

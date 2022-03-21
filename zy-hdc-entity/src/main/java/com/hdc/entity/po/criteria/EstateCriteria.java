@@ -99,7 +99,7 @@ public class EstateCriteria extends  BaseCriteria {
     /**
      * 是否是大盘
      **/
-    public Boolean isBigEstate = false;
+    public Boolean isBigEstate;
     /**
      * 父盘ID
      **/
@@ -112,6 +112,6 @@ public class EstateCriteria extends  BaseCriteria {
 
     @Override
     public String orderBySQL() {
-        return "EstateName ASC";
+        return " EstateName ASC";
     }
 }

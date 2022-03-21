@@ -12,6 +12,6 @@ public class AddLineRequest {
     /**
      * 地铁线信息
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "地铁线信息", required = true)
     public LinePo model;
 }

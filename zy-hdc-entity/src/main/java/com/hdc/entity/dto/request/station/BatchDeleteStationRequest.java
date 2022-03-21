@@ -13,6 +13,6 @@ public class BatchDeleteStationRequest {
     /**
      * 地铁站ID列表
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "地铁站ID列表", required = true)
     public List<Integer> stationIdList;
 }

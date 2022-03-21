@@ -1,0 +1,70 @@
+package com.hdc.service.dao.baseInfo;
+
+import com.baomidou.dynamic.datasource.annotation.DS;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
+import com.hdc.auth.AuthUserUtils;
+import com.hdc.entity.dto.request.gscope.CheckGscopeNameRequest;
+import com.hdc.entity.po.baseInfo.GscopePo;
+import com.hdc.entity.po.baseInfo.StationPo;
+import com.hdc.entity.po.criteria.GscopeCriteria;
+import com.hdc.service.impl.IBaseDao;
+import com.hdc.service.mapper.GscopeMapper;
+import org.springframework.stereotype.Component;
+
+import javax.annotation.Resource;
+import java.util.Date;
+import java.util.List;
+
+@Component
+@DS("hdc")
+public class GscopeDao implements IBaseDao<GscopePo, Integer> {
+    @Resource
+    private GscopeMapper gscopeMapper;
+    @Resource
+    private AuthUserUtils authUserUtils;
+    @Override
+    public GscopePo insert(GscopePo t) {
+        t.setCreateTime(new Date());
+        t.setUpdateTime(new Date());
+        t.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+        t.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        int id = gscopeMapper.insert(t);
+        t.setGscopeID(id);
+        return t;
+    }
+
+    @Override
+    public Integer markForDelete(Integer integer) {
+        return gscopeMapper.deleteGscope(integer,authUserUtils.getCurrentUserInfo().getUserNo(),authUserUtils.getCurrentUserInfo().getUserName());
+    }
+
+    @Override
+    public Integer updateById(GscopePo t)  {
+        t.setUpdateTime(new Date());
+        t.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+        t.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        return gscopeMapper.updateById(t);
+    }
+
+    @Override
+    public GscopePo getById(Integer integer) {
+        return gscopeMapper.getById(integer);
+    }
+
+    public List<String> checkDelete(Integer gscopeID) {
+        return gscopeMapper.checkDelete(gscopeID);
+    }
+
+    public Boolean getByDistrictAndGscope(CheckGscopeNameRequest request) {
+        Integer byDistrictAndGscope = gscopeMapper.getByDistrictAndGscope(request.getDistrictId(), request.getGscopeId(), request.getGscopeName());
+        return byDistrictAndGscope == 0;
+    }
+
+    public PageInfo<GscopePo> searchGscope(GscopeCriteria request) {
+        PageHelper.startPage(request.getPageIndex(), request.getPageSize());
+        List<GscopePo> resultList = gscopeMapper.searchGscope(request);
+        PageInfo<GscopePo> pageResult = new PageInfo<GscopePo>(resultList);
+        return pageResult;
+    }
+}

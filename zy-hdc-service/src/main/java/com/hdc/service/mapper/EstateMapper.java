@@ -1,12 +1,145 @@
 package com.hdc.service.mapper;
 
-import com.hdc.entity.po.estate.EstatePo;
+import com.hdc.entity.po.building.BatchBuildingFloorPo;
+import com.hdc.entity.po.criteria.EstateCriteria;
+import com.hdc.entity.po.estate.*;
+import com.hdc.entity.po.house.HouseTypeImgPo;
+import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 /**
  * 小区
  * */
 @Repository
 public interface EstateMapper {
+    /**
+     * 获取单个信息
+     */
     EstatePo getById(Integer estateId);
+
+    /**
+     * 删除楼盘
+     */
+    Integer deleteEstate(@Param("ids") List<Integer> list, @Param("userName") String userName, @Param("userNo") String userNo);
+
+    /**
+     * 删除楼盘到回收站
+     */
+    Integer trashEstate(@Param("ids") List<Integer> list, @Param("userName") String userName, @Param("userNo") String userNo);
+
+    /**
+     * 批量添加楼盘图片
+     */
+    List<Integer> batchInsertEstateImg(InsertEstateImgPo po);
+
+    /**
+     * 替换现有户型图
+     */
+    List<Integer> batchInsertHouseTypeImg(InsertHouseTypeImgPo po);
+
+    /**
+     * 判断楼盘是否存在
+     */
+    Integer existsEstate(@Param("cityId") Integer cityID, @Param("districtID") Integer districtID, @Param("estateName") String estateName, @Param("estateId") Integer estateId);
+
+    /**
+     * 根据学校id获取关联栋座的小区信息
+     */
+    List<EstateSchoolPo> getBuildingEstateBySchoolId(Integer schoolId);
+
+    /**
+     * 根据楼盘id获取楼盘小区图片 栋座图片信息
+     */
+    List<EstateImgPo> getEstateImgByEstateId(Integer estateId);
+
+    /**
+     * 根据楼盘id获取行家楼盘 端口对应信息
+     */
+    List<EstatePeerCompanyEstatePo> getEstatePeerCompanyByEstateId(Integer estateId);
+
+    /**
+     * 根据楼盘id获取楼盘对应学校信息
+     */
+    List<EstateSchoolPo> getEstateSchoolByEstateId(Integer estateId);
+
+    /**
+     * 学校楼盘对应关系
+     */
+    List<EstateSchoolPo> getEstateSchoolBySchoolId(Integer schoolId);
+
+    /**
+     * 根据楼盘id获取楼盘对应地铁线路 站点信息
+     */
+    List<EstateStationPo> getEstateStationByEstateId(Integer estateId);
+
+    /**
+     * 根据线路id 站点id获取地铁站点楼盘信息
+     */
+    List<EstateStationPo> getEstateStationByLineId(@Param("lineId") Integer lineId, @Param("stationId") Integer stationId);
+
+    /**
+     * 根据楼盘id获取户型图信息
+     */
+    List<HouseTypeImgPo> getHouseTypeImgByEstateId(Integer estateId);
+
+    /**
+     * 查找正在使用的户型图
+     */
+    List<Integer> getInUseHouseTypeImgByEstateId(Integer estateId);
+
+    /**
+     * 根据keyid 获取houseid
+     */
+    EstateMappingPlusIDPo getORMEstateID(String keyId);
+
+    /**
+     * 添加楼盘
+     */
+    Integer addEstate(EstatePo t);
+
+    /**
+     * 根据楼盘id 更新楼盘信息
+     */
+    Integer updateById(EstatePo t);
+
+    /**
+     * 分页查询
+     */
+    List<EstatePo> searchByCriteria(EstateCriteria criteria);
+
+    /**
+     * 根据楼盘EstateCode 集合查询楼盘信息
+     */
+    List<EstatePo> searchEstateByCode(EstateCriteria criteria);
+
+    /**
+     * 楼盘二级市场转三级市场
+     */
+    List<Integer> setMarketLevelToThreeByEstateId(@Param("estateIds") List<Integer> estateIds);
+
+    /**
+     * 楼盘二级市场转三级市场
+     */
+    Integer batchEditBuildingFloor(@Param("floorPos") List<BatchBuildingFloorPo> floorPos);
+
+
+    /**
+     * 计算栋座下房间数量
+     */
+    Integer calcBuildingNumber(@Param("estateIds") List<Integer> estateIds);
+
+    Integer setEstatePublicState(@Param("estateIds") List<Integer> estateIds, @Param("isPublic") Boolean isPublic, @Param("userNo") String userNo, @Param("userName") String userName);
+
+    /**
+     * 批量转移楼盘区域
+     */
+    Integer transferEstate(@Param("estateIds") List<Integer> list, @Param("gscopeID") Integer gscopeID, @Param("zoneID") Integer zoneID);
+
+    /**
+     * 删除户型图
+     */
+    Integer deleteHouseTypeImg(@Param("estateID") Integer estateID, @Param("allHouseTypeImg") List<Integer> list, @Param("userName") String userName, @Param("userNo") String userNo);
+
 }

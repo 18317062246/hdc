@@ -1,0 +1,45 @@
+package com.hdc.service.mapper;
+
+import com.hdc.entity.po.baseInfo.BusinessDistrictPo;
+import com.hdc.entity.po.criteria.BusinessDistrictCriteria;
+import org.apache.ibatis.annotations.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+/*
+ * 业务行政区
+ * */
+@Repository
+public interface BusinessDistrictMapper {
+    BusinessDistrictPo getById(Integer id);
+
+    /**
+     * 搜索片区
+     */
+    List<BusinessDistrictPo> searchByCriteria(BusinessDistrictCriteria criteria);
+
+    /**
+     * 根据id删除 记录用户no和用户名
+     */
+    Integer markForDelete(@Param("id") Integer id, @Param("userNo") String userNo, @Param("userName") String userName);
+
+    /**
+     * 更新片区信息
+     */
+    Integer updateById(BusinessDistrictPo t);
+
+    /**
+     * 添加片区
+     */
+    Integer insert(BusinessDistrictPo t);
+
+    /**
+     * 检查能否删除
+     */
+    Integer checkDelete(Integer id);
+    /**
+     * 检查能否添加
+     */
+    Integer checkName(@Param("name") String name,@Param("id") Integer id);
+}

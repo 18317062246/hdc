@@ -4,6 +4,7 @@ import com.hdc.entity.po.building.GenerateBuildingPo;
 import com.hdc.entity.po.building.*;
 import com.hdc.entity.po.criteria.BuildingByEstatePeerCompanyCriteria;
 import com.hdc.entity.po.criteria.BuildingCriteria;
+import com.hdc.entity.po.enumItem.EnumItemPo;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
 
@@ -101,7 +102,7 @@ public interface BuildingMapper {
     /**
      * 根据estateid获取栋座对应学校信息
      */
-    List<BuildingSchoolPo> getBuildingSchoolByEstateId(Long estateId);
+    List<BuildingSchoolPo> getBuildingSchoolByEstateId(Integer estateId);
 
     /**
      * 批量修改栋座学校关联
@@ -130,4 +131,8 @@ public interface BuildingMapper {
      */
     Integer updateById(BuildingPo building);
 
+    /**
+     * 物业用途
+     */
+    List<EnumItemPo> getBuildingPropertyUsageByBuildingId(Long buildingId);
 }

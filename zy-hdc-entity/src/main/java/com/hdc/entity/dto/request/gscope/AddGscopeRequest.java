@@ -12,6 +12,6 @@ public class AddGscopeRequest {
     /**
      * 板块信息
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "板块信息", required = true)
     public GscopePo model;
 }

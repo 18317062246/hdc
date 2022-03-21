@@ -12,6 +12,6 @@ public class AddStoreRequest {
     /**
      * 门店信息
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "门店信息", required = true)
     public StorePo model;
 }

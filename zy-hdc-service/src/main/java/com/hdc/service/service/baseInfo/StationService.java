@@ -27,6 +27,10 @@ public class StationService {
      * 根据地铁站ID查找地铁站
      */
     public StationPo getStationById(GetStationByIdRequest request) {
+        if (request.getStationId() <= 0)
+        {
+            throw new RuntimeException(ResultCode.StationNotFound.getCode().toString());
+        }
         return stationDao.getById(request.getStationId());
     }
 
@@ -39,7 +43,7 @@ public class StationService {
         checkStationNameRequest.setLineId(request.getModel().getLineID());
         checkStationNameRequest.setStationId(request.getModel().getStationID());
         checkStationNameRequest.setStationName(request.getModel().getStationName());
-        Boolean checkName = stationDao.CheckStationNameRequest(checkStationNameRequest);
+        Boolean checkName = stationDao.checkStationNameRequest(checkStationNameRequest);
         if (!checkName){
             throw new RuntimeException(ResultCode.StationExists.getCode().toString());
         }
@@ -57,7 +61,7 @@ public class StationService {
         checkStationNameRequest.setLineId(request.getModel().getLineID());
         checkStationNameRequest.setStationId(request.getModel().getStationID());
         checkStationNameRequest.setStationName(request.getModel().getStationName());
-        Boolean checkName = stationDao.CheckStationNameRequest(checkStationNameRequest);
+        Boolean checkName = stationDao.checkStationNameRequest(checkStationNameRequest);
         if (!checkName)
         {
             throw new RuntimeException(ResultCode.StationExists.getCode().toString());
@@ -73,7 +77,6 @@ public class StationService {
             throw new RuntimeException(ResultCode.StationOutofDate.getCode().toString());
         }
         Integer integer = stationDao.updateById(request.getModel());
-        stationDao.updateById(request.getModel());
         if (!request.getModel().getStationName().equals(stationInDb.getStationName()))
         {
             operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Change,String.format("地铁点%s变更为%s",stationInDb.getStationName(),request.getModel().getStationName()));
@@ -95,13 +98,15 @@ public class StationService {
      * 根据地铁站ID列表批量删除地铁站
      */
     public Integer batchDeleteStation(BatchDeleteStationRequest request) {
-        return stationDao.batchDeleteStation(request);
+        Integer integer = stationDao.batchDeleteStation(request);
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Delete,"地铁点:" + request.getStationIdList().toString());
+        return integer;
     }
 
     /**
      * 检查地铁站名字是否存在
      */
     public Boolean checkStationName(CheckStationNameRequest request) {
-        return stationDao.CheckStationNameRequest(request);
+        return stationDao.checkStationNameRequest(request);
     }
 }

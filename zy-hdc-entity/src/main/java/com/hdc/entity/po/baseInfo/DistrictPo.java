@@ -15,32 +15,32 @@ public class DistrictPo {
     /**
      * 行政区id
      */
-    public Integer DistrictID;
+    public Integer districtID;
 
     /**
      * 行政区名字
      */
-    public String DistrictName;
+    public String districtName;
 
     /**
      * 经度
      */
-    public Float Longitudes;
+    public Float longitudes;
 
     /**
      * 纬度
      */
-    public Float Latitudes;
+    public Float latitudes;
 
     /**
      * 顺序
      */
-    public Integer Sequence;
+    public Integer sequence;
 
     /**
      * 是否官网显示
      */
-    public Boolean ShowInWeb;
+    public Boolean showInWeb;
 
     /**
      * 创建时间
@@ -55,4 +55,39 @@ public class DistrictPo {
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date updateTime;
+
+    /**
+     * 城市ID
+     */
+    public Integer cityID;
+
+    /**
+     * 城市名称
+     */
+    public String cityName;
+
+    /**
+     * 行政区名字全拼
+     */
+    public String fullPY;
+
+    /**
+     * 行政区名字拼音首字母
+     */
+    public String firstPY;
+
+    /**
+     * 是否删除
+     */
+    public Boolean isDelete;
+
+    /**
+     * 更新用户工号
+     */
+    public String userNo;
+
+    /**
+     * 更新用户名
+     */
+    public String userName;
 }

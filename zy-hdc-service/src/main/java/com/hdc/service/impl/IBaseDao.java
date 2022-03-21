@@ -1,5 +1,6 @@
 package com.hdc.service.impl;
 
+
 public interface IBaseDao<K,T> {
     K insert(K t);
 

@@ -19,7 +19,7 @@ public interface LineMapper {
     /**
     * 检查地铁线名字是否存在
     * */
-    Integer checkLineName(CheckLineNameRequest po);
+    Integer checkLineName(@Param("lineName") String lineName,@Param("lineId") Integer lineId,@Param("cityId") Integer cytyId);
 
     Integer insert(LinePo t);
 

@@ -11,12 +11,12 @@ public class EstateLineRequest {
     /**
      * 线路id
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "线路id", required = true)
     public Integer lineID;
 
     /**
      * 地铁站id
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "地铁站id", required = true)
     public Integer stationID;
 }

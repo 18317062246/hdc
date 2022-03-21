@@ -22,8 +22,9 @@ public class GscopeCriteria extends BaseCriteria {
      **/
     public Integer districtID;
 
+    public String orderBySQL = orderBySQL();
     @Override
     public String orderBySQL() {
-        return null;
+        return " Sequence ASC ,UpdateTime DESC ";
     }
 }

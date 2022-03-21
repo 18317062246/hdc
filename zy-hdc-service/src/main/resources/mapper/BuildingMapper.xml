@@ -6,9 +6,7 @@
       ,B.[EstateID]
       ,B.[BuildingName]
       ,B.[CertName]
-      ,B.[PropertyUsage]
       ,B.[BuildingType]
-      ,B.[PropertyUsageName]
       ,B.[BuildingTypeName]
       ,B.[StairTypeName]
       ,B.[FloorHeightType]
@@ -51,6 +49,9 @@
       ,B.[BuildingNameFullPY]
       ,B.[BuildingArea]
       ,B.[DenyUpdateFloor]
+      ,B.BuildingNameFirstPY
+      ,B.CertNameFirstPY
+      ,B.PropertyManagementFeeDesc
     </sql>
     <sql id="selectFromBuilding">
         SELECT
@@ -78,12 +79,10 @@
             </foreach>
         </if>
     </sql>
-
     <sql id="spParams">
         @EstateID = #{estateID},
         @BuildingName = #{buildingName},
         @CertName = #{certName},
-        @PropertyUsage = #{propertyUsage},
         @BuildingType = #{buildingType},
         @FloorHeightType = #{floorHeightType},
         @ArchitectureType = #{architectureType},
@@ -116,9 +115,11 @@
         @IsPublicHouse = #{isPublicHouse},
         @BuildingNameFullPY = #{buildingNameFullPY},
         @BuildingArea = #{buildingArea},
-        @DenyUpdateFloor = #{denyUpdateFloor}
+        @DenyUpdateFloor = #{denyUpdateFloor},
+        @BuildingNameFirstPY= #{buildingNameFirstPY},
+        @CertNameFirstPY= #{certNameFirstPY},
+        @PropertyManagementFeeDesc= #{propertyManagementFeeDesc}
     </sql>
-
     <delete id="deleteBatchUpdateBuildingSchool" >
         DELETE FROM [dbo].[ORM_Building_School] WHERE  BuildingID IN
         <foreach collection="buildingIds" item="item" index="index" open="(" close=")" separator=",">
@@ -126,17 +127,17 @@
         </foreach>
     </delete>
     <delete id="deleteBuilding">
-      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
         <if test="buildingIds!=null and buildingIds.size() >0">
             <foreach collection="buildingIds" item="item" index="index" open="" close="" separator="">
                 INSERT INTO @IDs VALUES(#{item})
             </foreach>
         </if>
-      EXEC [dbo].[SP_HDC_EDIT_EST_Building]
-		      @OperationType = 'DELETE',
-          @BuildingIDs = @IDs,
-          @UserName = #{userName},
-          @UserNo = #{userNo}
+        EXEC [dbo].[SP_HDC_EDIT_EST_Building]
+        @OperationType = 'DELETE',
+        @BuildingIDs = @IDs,
+        @UserName = #{userName},
+        @UserNo = #{userNo}
     </delete>
     <insert id="insertBatchUpdateBuildingSchool" >
         INSERT INTO [dbo].[ORM_Building_School](SchoolID,BuildingID,CreateTime,UpdateTime) VALUES
@@ -147,44 +148,47 @@
         </if>
     </insert>
     <select id="batchGenerateBuilding"  parameterType="com.hdc.entity.po.building.GenerateBuildingPo"  resultType="java.lang.Long" >
-      DECLARE @SchoolIds [dbo].[TYPE_TABLE_intID]
+        DECLARE @SchoolIds [dbo].[TYPE_TABLE_intID]
         <if test="schoolIds!=null and schoolIds.size() >0">
             <foreach collection="schoolIds" item="item" index="index" open="" close="" separator="">
                 INSERT INTO @SchoolIds VALUES(#{item});
             </foreach>
         </if>
-      EXEC	[dbo].[SP_HDC_EDIT_EST_Building]
-		    @OperationType = 'BATCHADD',
-            @EstateID = #{estateID},
-            @BuildingType = #{buildingType},
-            @TotalFloors = #{totalFloors},
-            @StartFloor = #{startFloor},
-            @StairType = #{stairType},
-            @ElevatorNumber = #{elevatorNumber},
-            @ElevatorRoomNumber= #{elevatorRoomNumber},
-            @PropertyUsage = #{propertyUsage},
-            @PropertyManagementFee = #{propertyManagementFee},
-            @ArchitectureType = #{architectureType},
-            @BasementFloor = #{basementFloor},
-            @BatchInsert_BuildingNamePrefix = #{buildingNamePrefix},
-            @BatchInsert_BuildingNamePostfix= #{buildingNamePostfix},
-            @BatchInsert_BuildingNoFrom = #{buildingNoFrom},
-            @BatchInsert_BuildingNoTO = #{buildingNoTO},
-            @IsInheritUpdate = #{isInheritUpdate},
-            @UserNo = #{userNo},
-            @UserName =#{userName},
-            @ArchitecturalStructure= #{architecturalStructure},
-            @HeatingType= #{heatingType},
-            @CompleteYear = #{completeYear},
-            @RoomNoRule = #{roomNoRule},
-            @ElectricityType = #{electricityType},
-            @WaterType = #{waterType},
-            @PropertyRightYears = #{propertyRightYears},
-            @IsPublicHouse = #{isPublicHouse},
-            @BuildingNameFullPY = #{buildingNameFullPY},
-            @BuildingArea = #{buildingArea},
-            @DenyUpdateFloor = #{denyUpdateFloor},
-            @SchoolIds = @schoolIds
+        EXEC	[dbo].[SP_HDC_EDIT_EST_Building]
+        @OperationType ='BATCHADD',
+        @EstateID = #{estateID},
+        @BuildingType = #{buildingType},
+        @TotalFloors = #{totalFloors},
+        @StartFloor = #{startFloor},
+        @StairType = #{stairType},
+        @ElevatorNumber = #{elevatorNumber},
+        @ElevatorRoomNumber= #{elevatorRoomNumber},
+        @PropertyUsage = #{propertyUsage},
+        @PropertyManagementFee = #{propertyManagementFee},
+        @ArchitectureType = #{architectureType},
+        @BasementFloor = #{basementFloor},
+        @BatchInsert_BuildingNamePrefix = #{buildingNamePrefix},
+        @BatchInsert_BuildingNamePostfix= #{buildingNamePostfix},
+        @BatchInsert_BuildingNoFrom = #{buildingNoFrom},
+        @BatchInsert_BuildingNoTO = #{buildingNoTO},
+        @IsInheritUpdate = #{isInheritUpdate},
+        @UserNo = #{userNo},
+        @UserName =#{userName},
+        @ArchitecturalStructure= #{architecturalStructure},
+        @HeatingType= #{heatingType},
+        @CompleteYear = #{completeYear},
+        @RoomNoRule = #{roomNoRule},
+        @ElectricityType = #{electricityType},
+        @WaterType = #{waterType},
+        @PropertyRightYears = #{propertyRightYears},
+        @IsPublicHouse = #{isPublicHouse},
+        @BuildingNameFullPY = #{buildingNameFullPY},
+        @BuildingArea = #{buildingArea},
+        @DenyUpdateFloor = #{denyUpdateFloor},
+        @BuildingNameFirstPY = #{buildingNameFirstPY},
+        @CertNameFirstPY=#{certNameFirstPY},
+        @PropertyManagementFeeDesc= #{propertyManagementFeeDesc},
+        @SchoolIds = @schoolIds
     </select>
     <select id="existsBuilding" resultType="java.lang.Integer"  >
         SELECT COUNT(0) FROM [dbo].[V_HDC_EST_Building] AS B
@@ -193,7 +197,7 @@
     <select id="getBuildingId"  resultType="java.lang.Long">
         EXEC [dbo].[SP_GetID] @IDType=#{idType}
     </select>
-    <select id="getBuildingSchoolByEstateId" parameterType="java.lang.Long" resultType="com.hdc.entity.po.building.BuildingSchoolPo">
+    <select id="getBuildingSchoolByEstateId" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.building.BuildingSchoolPo">
         SELECT  [SchoolID]
                 ,[SchoolName]
                 ,[BuildingID]
@@ -201,8 +205,7 @@
                 ,[CreateTime]
                 ,[UpdateTime]
         FROM [dbo].[V_HDC_ORM_Building_School]  WHERE EstateID = #{value}
-	  </select>
-
+    </select>
     <select id="getById" resultType="com.hdc.entity.po.building.BuildingPo" parameterType="java.lang.Long"  >
         <include refid="selectFromBuilding"></include>
         WHERE B.BuildingID = #{value}
@@ -243,25 +246,31 @@
         FROM [V_HDC_ORM_BuildingID_PeerCompanyEstate] WHERE [BuildingID] = #{value}
     </select>
     <select id="insert"  parameterType="com.hdc.entity.po.building.BuildingPo" resultType="java.lang.Long">
-
-      DECLARE @PeerCompanyEstates [dbo].[TYPE_TABLE_PeerCompanyEstate]
+        DECLARE @PeerCompanyEstates [dbo].[TYPE_TABLE_PeerCompanyEstate]
         <if test="buildingPeerCompanyEstates!=null and buildingPeerCompanyEstates.size() >0">
             <foreach collection="buildingPeerCompanyEstates" item="item" index="index" open="" close="" separator="">
                 INSERT INTO @PeerCompanyEstates (EnumItemID, PeerEstate) VALUES(
-                        #{item.enumItemID},#{item.peerEstate}
-                        );
+                #{item.enumItemID},#{item.peerEstate}
+                );
             </foreach>
         </if>
-      DECLARE @SchoolIds [dbo].[TYPE_TABLE_intID]
+        DECLARE @SchoolIds [dbo].[TYPE_TABLE_intID]
         <if test="schoolIds!=null and schoolIds.size() >0">
             <foreach collection="schoolIds" item="item" index="index" open="" close="" separator="">
                 INSERT INTO @SchoolIds VALUES(#{item});
             </foreach>
         </if>
-      EXEC	[dbo].[SP_HDC_EDIT_EST_Building]
-		      @OperationType = 'ADD',
-          @PeerCompanyEstates =  @PeerCompanyEstates,
-          @SchoolIDs = @SchoolIDs,
+        DECLARE @BuildingPropertyUsages [dbo].[TYPE_TABLE_intID]
+        <if test="propertyUsages!=null and propertyUsages.size() >0">
+            <foreach collection="propertyUsages" item="item" index="index" open="" close="" separator="">
+                INSERT INTO @BuildingPropertyUsages VALUES(#{item.itemID});
+            </foreach>
+        </if>
+        EXEC	[dbo].[SP_HDC_EDIT_EST_Building]
+        @OperationType = 'ADD',
+        @PeerCompanyEstates =  @PeerCompanyEstates,
+        @SchoolIDs = @SchoolIDs,
+        @BuildingPropertyUsages = @BuildingPropertyUsages,
         <include refid="spParams" ></include>
     </select>
     <select id="searchByCriteria" parameterType="com.hdc.entity.po.criteria.BuildingCriteria"  resultType="com.hdc.entity.po.building.BuildingPo" >
@@ -272,16 +281,16 @@
         ORDER BY ${orderBySQL}
     </select>
     <select id="searchBuildingByEstatePeerCompany" parameterType="com.hdc.entity.po.criteria.BuildingByEstatePeerCompanyCriteria" resultType="com.hdc.entity.po.building.BuildingPo" >
-       SELECT
+        SELECT
         <include refid="buildingColumnS" />
         FROM [dbo].[V_HDC_EST_Building] B
         LEFT JOIN [dbo].[ORM_BuildingID_PeerCompanyEstate] BP
-          ON BP.BuildingID = B.BuildingID AND BP.EnumItemID = #{enumItemId}
+        ON BP.BuildingID = B.BuildingID AND BP.EnumItemID = #{enumItemId}
         INNER JOIN [dbo].[EST_Estate] E
-          ON B.EstateID = E.EstateID
+        ON B.EstateID = E.EstateID
         LEFT JOIN [dbo].[ORM_EstateID_PeerCompanyEstate] EP
-          ON  E.EstateID = EP.EstateID AND EP.EnumItemID = #{enumItemId}
-         WHERE B.IsDelete = 0 AND BP.PeerEstate = EP.PeerEstate AND B.EstateID = #{estateId}
+        ON  E.EstateID = EP.EstateID AND EP.EnumItemID = #{enumItemId}
+        WHERE B.IsDelete = 0 AND BP.PeerEstate = EP.PeerEstate AND B.EstateID = #{estateId}
         ORDER BY ${orderBySQL}
     </select>
     <select id="searchBuildingByEstateId" parameterType="com.hdc.entity.po.criteria.BuildingCriteria"   resultType="com.hdc.entity.po.building.BuildingPo" >
@@ -310,127 +319,137 @@
     <update id="batchMergeBuilding"  parameterType="com.hdc.entity.po.building.MergeBuilding">
         <if test="mergeBuildingList!=null and mergeBuildingList.size() >0">
             <foreach collection="mergeBuildingList" item="item" index="index" open="" close="" separator="">
-              UPDATE [EST_House]  SET [UpdateTime] = GETDATE(), [EstateID] = #{item.targetEstateID},[BuildingID] = #{item.targetBuildingID} WHERE [BuildingID]  = #{item.originBuildingId};
-              UPDATE [EST_Building]  SET UpdateTime= GETDATE(),[RoomNumber] = 0 WHERE [BuildingID] =  #{item.originBuildingId};
-              UPDATE ESB  SET [RoomNumber] = H.num FROM [EST_Building] ESB
-                   JOIN (SELECT eh.BuildingID,COUNT(eh.BuildingID) num FROM [Est_House] AS eh
-                   JOIN Est_Building AS b ON b.BuildingID = eh.BuildingID  AND B.[IsDelete] = 0 AND B.IsRecycleBin =0
-                   WHERE eh.IsDelete=0 AND eh.IsRecycleBin =0 GROUP BY eh.BuildingID ) AS H
-                   ON H.BuildingID = ESB.BuildingID  WHERE ESB.[BuildingID] = #{item.targetBuildingID};
+                UPDATE [EST_House]  SET [UpdateTime] = GETDATE(), [EstateID] = #{item.targetEstateID},[BuildingID] = #{item.targetBuildingID} WHERE [BuildingID]  = #{item.originBuildingId};
+                UPDATE [EST_Building]  SET UpdateTime= GETDATE(),[RoomNumber] = 0 WHERE [BuildingID] =  #{item.originBuildingId};
+                UPDATE ESB  SET [RoomNumber] = H.num FROM [EST_Building] ESB
+                JOIN (SELECT eh.BuildingID,COUNT(eh.BuildingID) num FROM [Est_House] AS eh
+                JOIN Est_Building AS b ON b.BuildingID = eh.BuildingID  AND B.[IsDelete] = 0 AND B.IsRecycleBin =0
+                WHERE eh.IsDelete=0 AND eh.IsRecycleBin =0 GROUP BY eh.BuildingID ) AS H
+                ON H.BuildingID = ESB.BuildingID  WHERE ESB.[BuildingID] = #{item.targetBuildingID};
             </foreach>
         </if>
-         UPDATE est SET  UpdateTime= GETDATE(),PropertyNumber=h.num
-               FROM EST_Estate est
-               join(SELECT eh.EstateID,COUNT(eh.EstateID) num FROM [Est_House] AS eh
-               join Est_Building AS b ON b.BuildingID = eh.BuildingID
-               join CFG_EnumItem AS ei ON b.BuildingType = ei.ItemID AND ei.ItemName = '住宅'
-               AND B.[IsDelete] = 0 AND B.IsRecycleBin =0
-               WHERE eh.IsDelete=0 AND eh.IsRecycleBin =0 GROUP BY eh.EstateID ) AS H
-               ON H.EstateID=est.EstateID and  est.EstateID =  #{targetEstateId};
-         UPDATE est SET  UpdateTime= GETDATE(),PropertyNumber=h.num
-               FROM EST_Estate est
-               join(SELECT eh.EstateID,COUNT(eh.EstateID) num FROM [Est_House] AS eh
-               join Est_Building AS b ON b.BuildingID = eh.BuildingID
-               join CFG_EnumItem AS ei ON b.BuildingType = ei.ItemID AND ei.ItemName = '住宅'
-               AND B.[IsDelete] = 0 AND B.IsRecycleBin =0
-               WHERE eh.IsDelete=0 AND eh.IsRecycleBin =0 GROUP BY eh.EstateID ) AS H
-               ON H.EstateID=est.EstateID and  est.EstateID =  #{originEstateId};
+        UPDATE est SET  UpdateTime= GETDATE(),PropertyNumber=h.num
+        FROM EST_Estate est
+        join(SELECT eh.EstateID,COUNT(eh.EstateID) num FROM [Est_House] AS eh
+        join Est_Building AS b ON b.BuildingID = eh.BuildingID
+        join CFG_EnumItem AS ei ON b.BuildingType = ei.ItemID AND ei.ItemName = '住宅'
+        AND B.[IsDelete] = 0 AND B.IsRecycleBin =0
+        WHERE eh.IsDelete=0 AND eh.IsRecycleBin =0 GROUP BY eh.EstateID ) AS H
+        ON H.EstateID=est.EstateID and  est.EstateID =  #{targetEstateId};
+        UPDATE est SET  UpdateTime= GETDATE(),PropertyNumber=h.num
+        FROM EST_Estate est
+        join(SELECT eh.EstateID,COUNT(eh.EstateID) num FROM [Est_House] AS eh
+        join Est_Building AS b ON b.BuildingID = eh.BuildingID
+        join CFG_EnumItem AS ei ON b.BuildingType = ei.ItemID AND ei.ItemName = '住宅'
+        AND B.[IsDelete] = 0 AND B.IsRecycleBin =0
+        WHERE eh.IsDelete=0 AND eh.IsRecycleBin =0 GROUP BY eh.EstateID ) AS H
+        ON H.EstateID=est.EstateID and  est.EstateID =  #{originEstateId};
 
-         UPDATE est SET UpdateTime= GETDATE(),[BuildingNumber]=h.num
-               FROM EST_Estate est
-               join(SELECT  b.EstateID,COUNT( b.EstateID) num FROM   Est_Building AS b
-               where B.[IsDelete] = 0 AND B.IsRecycleBin =0 GROUP BY b.EstateID ) AS H
-               ON H.EstateID=est.EstateID AND est.EstateID  =  #{targetEstateId};
+        UPDATE est SET UpdateTime= GETDATE(),[BuildingNumber]=h.num
+        FROM EST_Estate est
+        join(SELECT  b.EstateID,COUNT( b.EstateID) num FROM   Est_Building AS b
+        where B.[IsDelete] = 0 AND B.IsRecycleBin =0 GROUP BY b.EstateID ) AS H
+        ON H.EstateID=est.EstateID AND est.EstateID  =  #{targetEstateId};
 
-         UPDATE est SET UpdateTime= GETDATE(),[BuildingNumber]=h.num
-               FROM EST_Estate est
-               join(SELECT  b.EstateID,COUNT( b.EstateID) num FROM   Est_Building AS b
-               where B.[IsDelete] = 0 AND B.IsRecycleBin =0 GROUP BY b.EstateID ) AS H
-               ON H.EstateID=est.EstateID AND est.EstateID  = #{originEstateId};
+        UPDATE est SET UpdateTime= GETDATE(),[BuildingNumber]=h.num
+        FROM EST_Estate est
+        join(SELECT  b.EstateID,COUNT( b.EstateID) num FROM   Est_Building AS b
+        where B.[IsDelete] = 0 AND B.IsRecycleBin =0 GROUP BY b.EstateID ) AS H
+        ON H.EstateID=est.EstateID AND est.EstateID  = #{originEstateId};
     </update>
-
     <update id="batchSetLockBuilding"  parameterType="com.hdc.entity.po.building.BatchLockBuildingPo">
-         UPDATE [EST_Building] SET [UpdateTime] = GETDATE()
+        UPDATE [EST_Building] SET [UpdateTime] = GETDATE()
         <if test="denyAdd!=null">
             ,[DenyAdd] = #{denyAdd}
         </if>
         <if test="denyDelete!=null">
             ,[DenyDelete] = #{denyDelete}
         </if>
-     WHERE  [BuildingID] IN
+        WHERE  [BuildingID] IN
         <foreach collection="buildingIds" item="item" index="index" open="(" close=")" separator=",">
             #{item}
         </foreach>
     </update>
     <update id="batchTransferBuilding"  >
-    UPDATE [EST_Building] SET [UpdateTime] = GETDATE(), [EstateID] = #{targetEstateId} WHERE [BuildingID] IN
+        UPDATE [EST_Building] SET [UpdateTime] = GETDATE(), [EstateID] = #{targetEstateId} WHERE [BuildingID] IN
         <foreach collection="buildingIds" item="item" index="index" open="(" close=")" separator=",">
             #{item}
         </foreach>
-      UPDATE [EST_House]  SET [UpdateTime] = GETDATE(), [EstateID] = #{targetEstateId}   WHERE [BuildingID]  IN
+        UPDATE [EST_House]  SET [UpdateTime] = GETDATE(), [EstateID] = #{targetEstateId}   WHERE [BuildingID]  IN
         <foreach collection="buildingIds" item="item" index="index" open="(" close=")" separator=",">
             #{item}
         </foreach>
-         UPDATE est SET  UpdateTime= GETDATE(),PropertyNumber=h.num
-         FROM EST_Estate est
-         join(SELECT eh.EstateID,COUNT(eh.EstateID) num FROM [Est_House] AS eh
-         join Est_Building AS b ON b.BuildingID = eh.BuildingID
-         join CFG_EnumItem AS ei ON b.BuildingType = ei.ItemID AND ei.ItemName = '住宅'
-         AND B.[IsDelete] = 0 AND B.IsRecycleBin =0
-         WHERE eh.IsDelete=0 AND eh.IsRecycleBin =0 GROUP BY eh.EstateID ) AS H
-         ON H.EstateID=est.EstateID and  est.EstateID =  #{targetEstateId};
+        UPDATE est SET  UpdateTime= GETDATE(),PropertyNumber=h.num
+        FROM EST_Estate est
+        join(SELECT eh.EstateID,COUNT(eh.EstateID) num FROM [Est_House] AS eh
+        join Est_Building AS b ON b.BuildingID = eh.BuildingID
+        join CFG_EnumItem AS ei ON b.BuildingType = ei.ItemID AND ei.ItemName = '住宅'
+        AND B.[IsDelete] = 0 AND B.IsRecycleBin =0
+        WHERE eh.IsDelete=0 AND eh.IsRecycleBin =0 GROUP BY eh.EstateID ) AS H
+        ON H.EstateID=est.EstateID and  est.EstateID =  #{targetEstateId};
 
-               UPDATE est SET  UpdateTime= GETDATE(),PropertyNumber=h.num
-         FROM EST_Estate est
-         join(SELECT eh.EstateID,COUNT(eh.EstateID) num FROM [Est_House] AS eh
-         join Est_Building AS b ON b.BuildingID = eh.BuildingID
-         join CFG_EnumItem AS ei ON b.BuildingType = ei.ItemID AND ei.ItemName = '住宅'
-         AND B.[IsDelete] = 0 AND B.IsRecycleBin =0
-         WHERE eh.IsDelete=0 AND eh.IsRecycleBin =0 GROUP BY eh.EstateID ) AS H
-         ON H.EstateID=est.EstateID and  est.EstateID =  #{originEstateId};
+        UPDATE est SET  UpdateTime= GETDATE(),PropertyNumber=h.num
+        FROM EST_Estate est
+        join(SELECT eh.EstateID,COUNT(eh.EstateID) num FROM [Est_House] AS eh
+        join Est_Building AS b ON b.BuildingID = eh.BuildingID
+        join CFG_EnumItem AS ei ON b.BuildingType = ei.ItemID AND ei.ItemName = '住宅'
+        AND B.[IsDelete] = 0 AND B.IsRecycleBin =0
+        WHERE eh.IsDelete=0 AND eh.IsRecycleBin =0 GROUP BY eh.EstateID ) AS H
+        ON H.EstateID=est.EstateID and  est.EstateID =  #{originEstateId};
 
-               UPDATE est SET UpdateTime= GETDATE(),[BuildingNumber]=h.num
-         FROM EST_Estate est
-         join(SELECT  b.EstateID,COUNT( b.EstateID) num FROM   Est_Building AS b
-         where B.[IsDelete] = 0 AND B.IsRecycleBin =0 GROUP BY b.EstateID ) AS H
-         ON H.EstateID=est.EstateID AND est.EstateID  = #{targetEstateId};
+        UPDATE est SET UpdateTime= GETDATE(),[BuildingNumber]=h.num
+        FROM EST_Estate est
+        join(SELECT  b.EstateID,COUNT( b.EstateID) num FROM   Est_Building AS b
+        where B.[IsDelete] = 0 AND B.IsRecycleBin =0 GROUP BY b.EstateID ) AS H
+        ON H.EstateID=est.EstateID AND est.EstateID  = #{targetEstateId};
 
-               UPDATE est SET UpdateTime= GETDATE(),[BuildingNumber]=h.num
-         FROM EST_Estate est
-         join(SELECT  b.EstateID,COUNT( b.EstateID) num FROM   Est_Building AS b
-         where B.[IsDelete] = 0 AND B.IsRecycleBin =0 GROUP BY b.EstateID ) AS H
-         ON H.EstateID=est.EstateID AND est.EstateID  =   #{originEstateId};
+        UPDATE est SET UpdateTime= GETDATE(),[BuildingNumber]=h.num
+        FROM EST_Estate est
+        join(SELECT  b.EstateID,COUNT( b.EstateID) num FROM   Est_Building AS b
+        where B.[IsDelete] = 0 AND B.IsRecycleBin =0 GROUP BY b.EstateID ) AS H
+        ON H.EstateID=est.EstateID AND est.EstateID  =   #{originEstateId};
     </update>
     <update id="updateById"  parameterType="com.hdc.entity.po.building.BuildingPo" >
-      DECLARE @PeerCompanyEstates [dbo].[TYPE_TABLE_PeerCompanyEstate]
+        DECLARE @PeerCompanyEstates [dbo].[TYPE_TABLE_PeerCompanyEstate]
         <if test="buildingPeerCompanyEstates!=null and buildingPeerCompanyEstates.size() >0">
             <foreach collection="buildingPeerCompanyEstates" item="item" index="index" open="" close="" separator="">
                 INSERT INTO @PeerCompanyEstates (EnumItemID, PeerEstate)
                 VALUES(#{item.enumItemID},#{item.peerEstate})
             </foreach>
         </if>
-      DECLARE @SchoolIds [dbo].[TYPE_TABLE_intID]
+        DECLARE @SchoolIds [dbo].[TYPE_TABLE_intID]
         <if test="schoolIds!=null and schoolIds.size() >0">
             <foreach collection="schoolIds" item="item" index="index" open="" close="" separator="">
                 INSERT INTO @SchoolIds VALUES(#{item})
             </foreach>
         </if>
-      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
-      INSERT INTO @IDs VALUES(#{buildingID})
-       EXEC	[dbo].[SP_HDC_EDIT_EST_Building]
-		       @OperationType = 'UPDATE',
-           @BuildingIDs = @IDs,
-           @PeerCompanyEstates =  @PeerCompanyEstates,
-           @SchoolIds = @SchoolIds,
+        DECLARE @BuildingPropertyUsages [dbo].[TYPE_TABLE_intID]
+        <if test="propertyUsages!=null and propertyUsages.size() >0">
+            <foreach collection="propertyUsages" item="item" index="index" open="" close="" separator="">
+                INSERT INTO @BuildingPropertyUsages VALUES(#{item.itemID});
+            </foreach>
+        </if>
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        INSERT INTO @IDs VALUES(#{buildingID})
+        EXEC	[dbo].[SP_HDC_EDIT_EST_Building]
+        @OperationType = 'UPDATE',
+        @BuildingIDs = @IDs,
+        @PeerCompanyEstates =  @PeerCompanyEstates,
+        @SchoolIds = @SchoolIds,
+        @BuildingPropertyUsages = @BuildingPropertyUsages,
         <include refid="spParams" />
     </update>
-
     <update id="updateCompleteYearByBuildingIds"  >
         UPDATE [EST_Building]  SET [UpdateTime] = GETDATE(), [CompleteYear] = #{completeYear}
-     WHERE  [BuildingID] IN
+        WHERE  [BuildingID] IN
         <foreach collection="ids" item="item" index="index" open="(" close=")" separator=",">
             #{item}
         </foreach>
     </update>
-
+    <select id="getBuildingPropertyUsageByBuildingId" parameterType="java.lang.Long" resultType="com.hdc.entity.po.enumItem.EnumItemPo">
+        select ItemId,ItemName,ItemValue,ItemNo,Sequence from [CFG_EnumItem] where ItemID in(
+            SELECT [PropertyUsage] FROM [dbo].[EST_BuildingPropertyUsage] WHERE [BuildingID]=#{value}
+            )
+        order by Sequence asc
+    </select>
 </mapper>

@@ -13,6 +13,6 @@ public class DeleteEstateRequest {
     /**
      * ID集合
      **/
-    @ApiModelProperty(value = "栋座请求信息", required = true)
+    @ApiModelProperty(value = "ID集合", required = true)
     public List<Integer> ids;
 }

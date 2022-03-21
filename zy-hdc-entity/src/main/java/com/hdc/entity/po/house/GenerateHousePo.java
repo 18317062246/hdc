@@ -12,7 +12,7 @@ public class GenerateHousePo {
     /**
      * 楼盘id
      **/
-    public Integer etateID;
+    public Integer estateID;
 
     /**
      * 栋座id

@@ -1,4 +1,3 @@
-
 --新增街道表
 CREATE TABLE [dbo].[GEO_Street](
 	[StreetID] [int] IDENTITY(1,1) NOT NULL,
@@ -470,6 +469,22 @@ GO
 
 EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'业务行政区信息表' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'GEO_BusinessDistrict'
 GO
-													
 
-																																
+
+-- 学校表增加字段
+--学校状态 1有效,0,无效
+ALTER TABLE [dbo].[EDU_School] ADD SchoolStatus  BIT NULL DEFAULT ((1))		
+
+--学校户口限制
+ALTER TABLE [dbo].[EDU_School] ADD SchoolLimit    [nvarchar](10)			
+
+-- 房间表增加字段
+--得房率
+ALTER TABLE [dbo].[EDU_School] ADD AreaNetRate  [decimal](18, 2) NULL  DEFAULT ((0))
+--层高
+ALTER TABLE [dbo].[EDU_School] ADD FloorHeight [decimal](18, 2) NULL  DEFAULT ((0))
+--对应楼层ID
+ALTER TABLE [dbo].[EDU_School] ADD FloorID  INT  NULL  DEFAULT ((0))
+
+
+ [dbo].[EST_House] 新增 FloorID
