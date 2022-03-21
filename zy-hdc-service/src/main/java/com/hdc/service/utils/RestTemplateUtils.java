@@ -36,7 +36,8 @@ public class RestTemplateUtils {
 
         } catch (Exception ex) {
             log.error("请求url：" + url + ",参数" + JSONObject.toJSON(data) + "异常:" + ex.getMessage());
-            throw new RuntimeException(ResultCode.Fail.getCode().toString());
+            Throwable throwable=new Throwable(ex.getMessage());
+            throw new RuntimeException(throwable);
         }
     }
 
@@ -52,7 +53,8 @@ public class RestTemplateUtils {
             return resp.getBody();
         } catch (Exception ex) {
             log.error("请求url：" + url + ",参数" + JSONObject.toJSON(data) + "异常:" + ex.getMessage());
-            throw new RuntimeException(ResultCode.Fail.getCode().toString());
+            Throwable throwable=new Throwable(ex.getMessage());
+            throw new RuntimeException(throwable);
         }
     }
     public String postReturnString(String url, String data) {
@@ -68,7 +70,8 @@ public class RestTemplateUtils {
 
         } catch (Exception ex) {
             log.error("请求url：" + url + ",参数" + JSONObject.toJSON(data) + "异常:" + ex.getMessage());
-            throw new RuntimeException(ResultCode.Fail.getCode().toString());
+            Throwable throwable=new Throwable(ex.getMessage());
+            throw new RuntimeException(throwable);
         }
     }
 

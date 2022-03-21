@@ -480,11 +480,26 @@ ALTER TABLE [dbo].[EDU_School] ADD SchoolLimit    [nvarchar](10)
 
 -- 房间表增加字段
 --得房率
-ALTER TABLE [dbo].[EDU_School] ADD AreaNetRate  [decimal](18, 2) NULL  DEFAULT ((0))
+ALTER TABLE [dbo].[EST_House] ADD AreaNetRate  [decimal](18, 2) NULL  DEFAULT ((0))
 --层高
-ALTER TABLE [dbo].[EDU_School] ADD FloorHeight [decimal](18, 2) NULL  DEFAULT ((0))
+ALTER TABLE [dbo].[EST_House] ADD FloorHeight [decimal](18, 2) NULL  DEFAULT ((0))
 --对应楼层ID
-ALTER TABLE [dbo].[EDU_School] ADD FloorID  INT  NULL  DEFAULT ((0))
+ALTER TABLE [dbo].[EST_House] ADD FloorID  INT  NULL  DEFAULT ((0))
 
 
  [dbo].[EST_House] 新增 FloorID
+ 
+ 
+ 
+ 
+ -- 楼盘表增加字段
+--小区图锁定
+ALTER TABLE [dbo].[EST_Estate] ADD IsEstateImgLock  BIT  NULL  DEFAULT ((0))  
+
+-- 只租不售
+ALTER TABLE [dbo].[EST_Estate] ADD IsOnlyRent  BIT NULL DEFAULT ((0))
+
+--官网名称
+ALTER TABLE [dbo].[EST_Estate] ADD EstateWebName  NVARCHAR(100) NULL 	
+ 
+ 

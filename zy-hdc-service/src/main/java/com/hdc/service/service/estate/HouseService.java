@@ -138,8 +138,8 @@ public class HouseService {
             //26个英文字母
             List<String> arr = Arrays.asList("A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z");
             if (roomNoRuleItem == null ||
-                    (roomNoRuleItem.getItemName().trim() != "楼层（2位）+房间号(2位数字)"
-                            && roomNoRuleItem.getItemName().trim() != "楼层（2位）+房间号(1位字母)")) {
+                    (!roomNoRuleItem.getItemName().trim().equals("楼层（2位）+房间号(2位数字)")
+                            && !roomNoRuleItem.getItemName().trim().equals("楼层（2位）+房间号(1位字母)"))) {
                 throw new RuntimeException(ResultCode.HouseRuleNoAdd.getCode().toString());
             }
             //检验是否超过栋座下最大房间数量
@@ -210,7 +210,7 @@ public class HouseService {
         }
 
         //设置户型信息
-        if (dto.getHouseTypeImgID()!=null && dto.getHouseTypeImgID() > 0){
+        if (dto.getHouseTypeImgID() != null && dto.getHouseTypeImgID() > 0) {
             List<HouseTypeImgPo> houseTypeImages = estateDao.getHouseTypeImgByEstateId(dto.getEstateID());
             List<HouseTypeImgPo> houseTypeImage = houseTypeImages.stream().filter(x -> x.getHouseTypeImgID().equals(dto.getHouseTypeImgID())).collect(Collectors.toList());
             if (CollectionUtils.isEmpty(houseTypeImage)) {
@@ -225,18 +225,21 @@ public class HouseService {
         }
 
         //批量insert
-        Integer result = houseDao.batchGenerateHouse(dto);
-        if (result > -1) {
-            List<String> logList = new ArrayList<>();
-            nos.forEach(x -> {
-                String logDetail = String.format("批量新增%s-%s-%s房间%s。",
-                        estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), x);
-                logList.add(logDetail);
-            });
-            operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Add, logList);
-            return true;
+        try {
+            List<Integer> result = houseDao.batchGenerateHouse(dto);
+        } catch (Exception ex) {
+            Throwable throwable = new Throwable(ex.getMessage());
+            throw new RuntimeException(throwable);
+
         }
-        return false;
+        List<String> logList = new ArrayList<>();
+        nos.forEach(x -> {
+            String logDetail = String.format("批量新增%s-%s-%s房间%s。",
+                    estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), x);
+            logList.add(logDetail);
+        });
+        operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Add, logList);
+        return true;
     }
 
     /**
@@ -558,8 +561,8 @@ public class HouseService {
      */
     public Boolean batchTransferHouse(BatchTransferHouseRequest request) {
 
-        if (CollectionUtils.isEmpty(request.getHouseIds()) || request.OriginBuildingId == null || request.TargetBuildingId == null
-                || request.OriginBuildingId == 0 || request.TargetBuildingId == 0) {
+        if (CollectionUtils.isEmpty(request.getHouseIds()) || request.getOriginBuildingId() == null || request.getTargetBuildingId() == null
+                || request.getOriginBuildingId() == 0 || request.getTargetBuildingId() == 0) {
             throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
         }
         //获取源栋座对象
@@ -595,7 +598,13 @@ public class HouseService {
         HouseCriteria houseCriteria = new HouseCriteria();
         houseCriteria.setIncludedHouseId(request.getHouseIds());
         List<HousePo> houses = houseDao.searchHouseByEstateId(houseCriteria);
-        Integer result = houseDao.batchTransferHouse(batchTransferHouseCriteria);
+        try {
+            Integer result = houseDao.batchTransferHouse(batchTransferHouseCriteria);
+        } catch (Exception ex) {
+            Throwable throwable = new Throwable(ex.getMessage());
+            throw new RuntimeException(throwable);
+        }
+
         List<String> logList = new ArrayList<>();
         houses.forEach(x -> {
             String logDetail = String.format("转移%s-%s-%s房间%s到%s-%s-%s。",
@@ -604,10 +613,9 @@ public class HouseService {
             logList.add(logDetail);
 
         });
-        if (result > -1) {
-            operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Transfer, logList);
-        }
-        return result > -1;
+        operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Transfer, logList);
+
+        return true;
     }
 
     /**
@@ -740,7 +748,7 @@ public class HouseService {
             logList.add(logDetail);
         });
         if(result > -1) {
-            if (request.IsLock) {
+            if (request.getIsLock()) {
                 operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Lock, logList);
             } else {
                 operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Unlock, logList);

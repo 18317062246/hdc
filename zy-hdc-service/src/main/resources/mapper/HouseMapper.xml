@@ -80,13 +80,13 @@
             AND   BuildingID = #{buildingID}
         </if>
         <if test="includedEstateId != null and includedEstateId.size() > 0">
-            AND IncludedEstateId IN
+            AND EstateID IN
             <foreach collection="includedEstateId" item="item" index="index" open="(" close=")" separator=",">
                 #{item}
             </foreach>
         </if>
         <if test="includedHouseId != null and includedHouseId.size() > 0">
-            AND IncludedHouseId IN
+            AND HouseID IN
             <foreach collection="includedHouseId" item="item" index="index" open="(" close=")" separator=",">
                 #{item}
             </foreach>
@@ -170,8 +170,7 @@
 
     <!--房间分页查询-->
     <select id="searchByCriteria" parameterType="com.hdc.entity.po.criteria.HouseCriteria" resultType="com.hdc.entity.po.house.HousePo">
-        SELECT
-        <include refid="houseColumnS" />
+        <include refid="selectFromHouse" />
         <include refid="searchByCriteriaWhere" />
         ORDER BY ${orderBySQL}
     </select>
@@ -238,7 +237,7 @@
         @BatchInsert_RoomNoFrom = #{roomNoFrom},
         @BatchInsert_RoomNoTo = #{roomNoTo},
         @UserNo = #{userNo},
-        @UserName =#userName},
+        @UserName =#{userName},
         @Direction = #{direction},
         @RoomNumber = #{roomNumber},
         @HallNumber = #{hallNumber},
@@ -301,7 +300,7 @@
     <delete id="deleteHouse" >
       DECLARE @IDs [dbo].[TYPE_TABLE_intID]
         <if test="ids!=null and ids.size() >0">
-            <foreach collection="includedHouseRightNames" item="item" index="index" open="" close="" separator=";">
+            <foreach collection="ids" item="item" index="index" open="" close="" separator=";">
                 INSERT INTO @IDs VALUES(#{item})
             </foreach>
         </if>

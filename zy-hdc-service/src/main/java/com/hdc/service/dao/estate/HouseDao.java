@@ -101,10 +101,11 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     /**
      * 批量生成房间
      */
-    public Integer batchGenerateHouse(GenerateHousePo house) {
+    public List<Integer> batchGenerateHouse(GenerateHousePo house) {
+        house.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        house.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
         return houseMapper.batchGenerateHouse(house);
     }
-
 
     /**
      * 删除房间

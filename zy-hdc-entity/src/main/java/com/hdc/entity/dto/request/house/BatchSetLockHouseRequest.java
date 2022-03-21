@@ -13,10 +13,10 @@ public class BatchSetLockHouseRequest {
     /**
      * 是否锁定
      **/
-    public Boolean IsLock;
+    public Boolean isLock;
     /**
      * 房间ID集合
      **/
     @ApiModelProperty(value = "房间ID集合", required = true)
-    public List<Long> HouseIds;
+    public List<Long> houseIds;
 }
