@@ -253,7 +253,7 @@ th{
 }
 .layui-btn {
     width: 70px;
-    height: 14px;
+    /*height: 14px;*/
     border-radius: 10px;
     margin-left: 10px;
     font-size: 12px;

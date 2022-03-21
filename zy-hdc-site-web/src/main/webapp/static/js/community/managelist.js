@@ -31,6 +31,7 @@ $(function () {
 		}, function (ids, callback) {
 			ajaxDataResult($,"/community/delete",{ "estateIds": ids},function (data) {
 				callback();
+				queryCommunityInfoList(null, null, render);
 			})
 		})
 	})
