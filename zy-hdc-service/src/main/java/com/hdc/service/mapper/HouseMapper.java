@@ -48,7 +48,7 @@ public interface HouseMapper {
      /**
       * 批量生成房间
       */
-     Integer batchGenerateHouse(GenerateHousePo po);
+     List<Integer> batchGenerateHouse(GenerateHousePo po);
 
      /**
       * 删除房间
@@ -58,7 +58,7 @@ public interface HouseMapper {
      /**
       * 批量锁定房间
       */
-     Integer batchSetLockHouse(@Param("ids") Boolean isLock, @Param("houseIds") List<Long> houseIds);
+     Integer batchSetLockHouse(@Param("isLock") Boolean isLock, @Param("houseIds") List<Long> houseIds);
 
      /**
       * 批量设置一手房源
@@ -84,7 +84,7 @@ public interface HouseMapper {
      /**
       * 关联户型图
       */
-     Integer setHouseTypeImgLink(@Param("houseIDs") List<Long> houseIDs, @Param("houseTypeImgID") Long houseTypeImgID, @Param("marketLevel") Byte marketLevel);
+     Integer setHouseTypeImgLink(@Param("houseIds") List<Long> houseIDs, @Param("houseTypeImgID") Long houseTypeImgID, @Param("marketLevel") Byte marketLevel);
 
 
      /**
@@ -95,7 +95,7 @@ public interface HouseMapper {
      /**
       * 关联户型图
       */
-     Integer cancelHouseTypeImgLink(@Param("houseIDs") List<Long> houseIDs);
+     Integer cancelHouseTypeImgLink(@Param("houseIds") List<Long> houseIDs);
 
      /**
       * 查看关联户型图
@@ -121,7 +121,7 @@ public interface HouseMapper {
      /**
       * 根据keyid集合 获取映射信息
       */
-     List<ORMHouseIDPo> getORMHouseIDByKeyIds(@Param("HouseIds") List<Long> list);
+     List<ORMHouseIDPo> getORMHouseIDByKeyIds(@Param("houseIds") List<Long> list);
 
      /**
       * 根据keyid集合 获取映射信息

@@ -28,12 +28,6 @@ public class HousePo {
      * A+对应housekeyid Guid类型
      **/
     public String aplusID;
-
-    /**
-     * A+对应housekeyid String类型
-     **/
-    public String saplusID=aplusID;
-
     /**
      * 栋座id
      **/

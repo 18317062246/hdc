@@ -14,17 +14,17 @@ public class BatchTransferHouseRequest {
      * 房间id集合
      **/
     @ApiModelProperty(value = "房间id集合", required = true)
-    public List<Long> HouseIds;
+    public List<Long> houseIds;
 
     /**
      * 源栋座id
      **/
     @ApiModelProperty(value = "源栋座id", required = true)
-    public Long OriginBuildingId;
+    public Long originBuildingId;
 
     /**
      * 目标栋座id
      **/
     @ApiModelProperty(value = "目标栋座id", required = true)
-    public Long TargetBuildingId;
+    public Long targetBuildingId;
 }
