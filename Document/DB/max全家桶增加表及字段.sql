@@ -494,7 +494,7 @@ ALTER TABLE [dbo].[EST_House] ADD FloorID  INT  NULL  DEFAULT ((0))
  
  -- 楼盘表增加字段
 --小区图锁定
-ALTER TABLE [dbo].[EST_Estate] ADD IsEstateImgLock  INT  NULL  DEFAULT ((0))  
+ALTER TABLE [dbo].[EST_Estate] ADD IsEstateImgLock  BIT  NULL  DEFAULT ((0))  
 
 -- 只租不售
 ALTER TABLE [dbo].[EST_Estate] ADD IsOnlyRent  BIT NULL DEFAULT ((0))
