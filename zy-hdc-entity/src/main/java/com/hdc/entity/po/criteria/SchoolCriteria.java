@@ -1,6 +1,7 @@
 package com.hdc.entity.po.criteria;
 
 import lombok.Data;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.List;
 
@@ -23,7 +24,7 @@ public class SchoolCriteria extends BaseCriteria {
     /**
      * 行政区Id
      **/
-    public Integer districId;
+    public Integer districtId;
 
     /**
      * 板块Id
@@ -53,6 +54,9 @@ public class SchoolCriteria extends BaseCriteria {
 
     @Override
     public String orderBySQL() {
+        if(StringUtils.isEmpty(orderByStr)){
+            return "UpdateTime Desc ";
+        }
         switch (orderByStr) {
             case "UpdateTimeDesc":
                 return "UpdateTime Desc ";

@@ -25,6 +25,17 @@
         ,S.[Latitudes]
         ,S.[SchoolStatus]
         ,S.[SchoolLimit]
+        ,S.Sequence
+        ,S.TrafficInfo
+        ,S.AwardsInfo
+        ,S.EnrollmentTel
+        ,S.FacilitiesInfo
+        ,S.HeadMasterInfo
+        ,S.TeachersInfo
+        ,S.FeatureLabel
+        ,S.RecommendLabel
+        ,S.EnrollmentYear
+        ,S.EnrollmentScore
         ,S.[IsDelete]
         ,S.[CreateTime]
         ,S.[UpdateTime]
@@ -40,19 +51,19 @@
     <sql id="searchByCriteriaWhere">
         WHERE IsDelete = 0
         <if test="schoolNameMatch!=null and schoolNameMatch!=''">
-            SchoolName LIKE '%' + #{schoolNameMatch} + '%'
+          AND  SchoolName LIKE '%' + #{schoolNameMatch} + '%'
         </if>
         <if test="districtNameMatch!=null and districtNameMatch!=''">
-            DistrictName LIKE '%' + #{districtNameMatch} + '%'
+            AND  DistrictName LIKE '%' + #{districtNameMatch} + '%'
         </if>
         <if test="districtId!=null and districtId!=0">
-            DistrictId = #{districtId}
+            AND  DistrictId = #{districtId}
         </if>
         <if test="gscopeId!=null and gscopeId!=0">
-            GscopeId = #{gscopeId}
+            AND    GscopeId = #{gscopeId}
         </if>
         <if test="schoolGrade!=null and schoolGrade!=0">
-            SchoolGrade = #{schoolGrade}
+            AND   SchoolGrade = #{schoolGrade}
         </if>
         <if test="schoolType!=null and schoolType.size() >0">
             AND SchoolType IN
@@ -60,8 +71,8 @@
                 #{item}
             </foreach>
         </if>
-        <if test="schoolFeature!=null and schoolFeature!=0">
-            SchoolFeature = #{schoolFeature}
+        <if test="schoolFeature!=null and schoolFeature!=''">
+            AND  SchoolFeature = #{schoolFeature}
         </if>
     </sql>
 
@@ -83,7 +94,18 @@
         @SchoolPolicy = #{schoolPolicy},
         @SpecialPolicy = #{specialPolicy},
         @SchoolStatus = #{schoolStatus},
-        @SchoolLimit = #{schoolLimit}
+        @SchoolLimit = #{schoolLimit},
+        @Sequence = #{sequence},
+        @TrafficInfo = #{trafficInfo},
+        @AwardsInfo = #{awardsInfo},
+        @EnrollmentTel = #{enrollmentTel},
+        @FacilitiesInfo = #{facilitiesInfo},
+        @HeadMasterInfo = #{headMasterInfo},
+        @TeachersInfo = #{teachersInfo},
+        @FeatureLabel = #{featureLabel},
+        @RecommendLabel = #{recommendLabel},
+        @EnrollmentYear = #{enrollmentYear},
+        @EnrollmentScore = #{enrollmentScore}
     </sql>
 
     <!--添加学校信息-->
@@ -124,14 +146,13 @@
     <select id="getBySchoolAndDistrict" resultType="java.lang.Integer">
        SELECT COUNT(1) FROM [dbo].[V_HDC_EDU_School] S WHERE S.SchoolName = #{schoolName} AND S.IsDelete = 0 AND S.DistrictID = #{districtId}
         <if test="schoolId!=null and schoolId!=0">
-            S.SchoolId != #{schoolId}
+            AND  S.SchoolId != #{schoolId}
         </if>
     </select>
 
     <!--搜索学校信息-->
     <select id="searchByCriteria" parameterType="com.hdc.entity.po.criteria.SchoolCriteria"  resultType="com.hdc.entity.po.school.SchoolPo">
-        SELECT
-        <include refid="schoolColumnS" />
+        <include refid="selectFromSchool" />
         <include refid="searchByCriteriaWhere" />
         ORDER BY ${orderBySQL}
     </select>
@@ -239,12 +260,10 @@
     <select id="getSchoolAdmissionsBySchoolId"  parameterType="java.lang.Integer"  resultType="com.hdc.entity.po.school.SchoolAdmissionsPo">
         SELECT [AdmissionsID],[SchoolID],[Guide],[GuideYear],[IsDelete],[CreateTime],[UpdateTime] FROM   [dbo].[EDU_SchoolAdmissions]
         WHERE [SchoolID]=#{value} and IsDelete=0 ORDER BY  [GuideYear] ASC
-	  </select>
+	</select>
 
     <select id="getSchoolAdmissionsExists"  resultType="java.lang.Integer">
-		  <![CDATA[
-        SELECT AdmissionsID FROM   [dbo].[EDU_SchoolAdmissions]
+        SELECT Count(1) FROM   [dbo].[EDU_SchoolAdmissions]
         WHERE [SchoolID]=#{schoolID}   and IsDelete=0  and GuideYear=#{guideYear}
-        ]]>
 	</select>
 </mapper>

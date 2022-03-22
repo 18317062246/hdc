@@ -37,7 +37,7 @@ public interface SchoolMapper {
     /***
      * 查找学校信息数量 (学校名和行政区)
      * */
-    Integer getBySchoolAndDistrict(@Param("schoolName") String schoolName, @Param("schoolID") Integer schoolID, @Param("districtId") Integer districtId);
+    Integer getBySchoolAndDistrict(@Param("schoolName") String schoolName, @Param("schoolId") Integer schoolID, @Param("districtId") Integer districtId);
 
     /***
      * 搜索学校信息

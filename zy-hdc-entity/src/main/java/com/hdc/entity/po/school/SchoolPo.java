@@ -5,6 +5,7 @@ import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
@@ -144,4 +145,50 @@ public class SchoolPo {
      * 学校户口限制
      **/
     public String schoolLimit;
+    /**
+     * 招生电话
+     **/
+    public String enrollmentTel;
+    /**
+     * 排序
+     **/
+    public Integer sequence;
+    /**
+     * 推荐标签
+     **/
+    public String recommendLabel;
+    /**
+     * 交通情况
+     **/
+    public String trafficInfo;
+    /**
+     * 所获奖项
+     **/
+    public String awardsInfo;
+    /**
+     * 硬件设施
+     **/
+    public String facilitiesInfo;
+    /**
+     * 校长介绍
+     **/
+    public String headMasterInfo;
+    /**
+     * 师资力量
+     **/
+    public String teachersInfo;
+    /**
+     * 特色标签
+     **/
+    public String featureLabel;
+    /**
+     * 招生时间
+     **/
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date enrollmentYear;
+    /**
+     * 招生分数
+     **/
+    public BigDecimal enrollmentScore;
 }

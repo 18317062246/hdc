@@ -99,12 +99,11 @@ public class SchoolDao implements IBaseDao<SchoolPo, Integer> {
         if (CollectionUtils.isEmpty(schoolImages)) {
             return false;
         }
-        List<Integer> imageIDs = new ArrayList<>();
         List<SchoolImagePo> addArr = new ArrayList<>();
         List<SchoolImagePo> deleteArr = getSchoolImageBySchoolId(schoolImages.get(0).getSchoolID());
         SchoolImagePo defaultImage = null;
         for (SchoolImagePo image : schoolImages) {
-            if (image.getImageID() > 0) {
+            if (image.getImageID()!=null && image.getImageID() > 0) {
                 SchoolImagePo s = null;
                 for (SchoolImagePo temp : deleteArr) {
                     if (temp.getImageID().equals(image.getImageID())) {
@@ -128,11 +127,12 @@ public class SchoolDao implements IBaseDao<SchoolPo, Integer> {
 
 
         for (SchoolImagePo image : schoolImages) {
-            if (image.getImageID() > 0) {
+            image.setCreateTime(new Date());
+            image.setUpdateTime(new Date());
+            if (image.getImageID() != null && image.getImageID() > 0) {
                 schoolMapper.updateSchoolImageById(image);
             } else {
                 Integer id = schoolMapper.batchSchoolImageAdd(image);
-
                 image.setImageID(id);
                 if (image.getIsDefault()) {
                     defaultImage = image;//默认图片

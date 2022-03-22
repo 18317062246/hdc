@@ -70,8 +70,9 @@ public class SchoolService {
             });
             schoolDao.addOrUpdateSchoolImage(schoolImagePos);
         }
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.School, OpertionTypeEnum.Add, String.format("新增学校%s。", school.getSchoolName()));
-
+        if(result.getSchoolID() > 0) {
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.School, OpertionTypeEnum.Add, String.format("新增学校%s。", school.getSchoolName()));
+        }
         return result.getSchoolID() > 0;
     }
 
@@ -135,6 +136,10 @@ public class SchoolService {
 
         List<Integer> schoolIdList = request.getSchoolIdList().stream().distinct().collect(Collectors.toList());
         schoolIdList = schoolDao.filterIdsByCity(schoolIdList);
+        if(CollectionUtils.isEmpty(schoolIdList))
+        {
+            return true;
+        }
         Integer result = schoolDao.batchDelete(schoolIdList);
         if (result > -1) {
             List<SchoolPo> deleteSchoolList = schoolDao.searchByIds(schoolIdList);
