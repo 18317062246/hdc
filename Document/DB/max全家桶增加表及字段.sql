@@ -501,5 +501,42 @@ ALTER TABLE [dbo].[EST_Estate] ADD IsOnlyRent  BIT NULL DEFAULT ((0))
 
 --官网名称
 ALTER TABLE [dbo].[EST_Estate] ADD EstateWebName  NVARCHAR(100) NULL 	
+
+
+
+-- 学校表增加字段
+--招生电话
+ALTER TABLE [dbo].[EDU_School] ADD EnrollmentTel   [nvarchar](20)	NULL 	
+
+--排序分
+ALTER TABLE [dbo].[EDU_School] ADD [Sequence]  INT  NULL  DEFAULT ((0))  
+
+--推荐标签
+ALTER TABLE [dbo].[EDU_School] ADD RecommendLabel    [nvarchar](100)	NULL 
+
+--交通情况
+ALTER TABLE [dbo].[EDU_School] ADD TrafficInfo    [nvarchar](500)	NULL 
+
+--所获奖项
+ALTER TABLE [dbo].[EDU_School] ADD AwardsInfo    [nvarchar](500)	NULL 
+
+--硬件设施
+ALTER TABLE [dbo].[EDU_School] ADD FacilitiesInfo    [nvarchar](500)	NULL 	
+
+--校长介绍
+ALTER TABLE [dbo].[EDU_School] ADD HeadMasterInfo    [nvarchar](500)	NULL 	
+
+--师资力量
+ALTER TABLE [dbo].[EDU_School] ADD TeachersInfo    [nvarchar](500)	NULL 
+
+--特色标签
+ALTER TABLE [dbo].[EDU_School] ADD FeatureLabel    [nvarchar](100) NULL 
+
+
+--入学年份
+ALTER TABLE [dbo].[EDU_School] ADD EnrollmentYear     [date]  NULL  
+
+--入学积分
+ALTER TABLE [dbo].[EDU_School] ADD EnrollmentScore    [decimal](18, 2) NULL  DEFAULT ((0))
  
  
