@@ -31,6 +31,7 @@ public class SchoolDao implements IBaseDao<SchoolPo, Integer> {
 
     @Override
     public SchoolPo insert(SchoolPo t) {
+        t.setCityID(authUserUtils.getCurrentCityId());
         t.setCreateTime(new Date());
         t.setUpdateTime(new Date());
         Integer id = schoolMapper.insert(t);
