@@ -1,7 +1,0 @@
-.idea/
-zy-hdc-common/target/
-zy-hdc-entity/target/
-zy-hdc-service/target/
-zy-hdc-site-web/target/
-zy-hdc-sqlserver/target/
-*.iml
