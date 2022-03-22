@@ -531,5 +531,12 @@ ALTER TABLE [dbo].[EDU_School] ADD TeachersInfo    [nvarchar](500)	NULL
 
 --特色标签
 ALTER TABLE [dbo].[EDU_School] ADD FeatureLabel    [nvarchar](100) NULL 
+
+
+--入学年份
+ALTER TABLE [dbo].[EDU_School] ADD EnrollmentYear     [date]  NULL  
+
+--入学积分
+ALTER TABLE [dbo].[EDU_School] ADD EnrollmentScore    [decimal](18, 2) NULL  DEFAULT ((0))
  
  
