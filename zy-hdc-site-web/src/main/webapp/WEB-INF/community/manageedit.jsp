@@ -19,8 +19,8 @@
     <link rel="stylesheet" type="text/css" href="https://unpkg.com/layui@2.6.8/dist/css/layui.css" />
     <script type="text/javascript" src="https://unpkg.com/layui@2.6.8/dist/layui.js"></script>--%>
 
-    <%--<script type="text/javascript" src="/static/js/common.base.js"></script>--%>
     <jsp:include page="../include/common.jsp"/>
+    <script type="text/javascript" src="/static/js/common.base.js"></script>
     <link rel="stylesheet" type="text/css" href="/static/css/community/manageedit.css" />
     <script type="text/javascript" src="/static/js/community/manageedit.js"></script>
 </head>

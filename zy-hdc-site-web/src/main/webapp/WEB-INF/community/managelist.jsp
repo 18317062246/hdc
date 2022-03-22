@@ -3,8 +3,9 @@
 <html lang="en">
 <head>
 
-    <%--<script type="text/javascript" src="/static/js/common.base.js"></script>--%>
+
     <jsp:include page="../include/common.jsp"/>
+    <script type="text/javascript" src="/static/js/common.base.js"></script>
     <link rel="stylesheet" type="text/css" href="/static/css/community/managelist.css" />
     <script type="text/javascript" src="/static/js/community/managelist.js"></script>
 </head>

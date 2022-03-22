@@ -16,7 +16,7 @@ $(function () {
         var form = layui.form;
         var $ = layui.jquery;
         form.on("submit(manageEdit)", function (data) {
-            buttonAjax($("#manageEdit"), function (callback) {
+            buttonConfirmAjax($("#manageEdit"), function (callback) {
                 ajaxDataResult($, "/community/detail/edit", data.field, function (data) {
                     callback(data);
                 })
@@ -211,77 +211,3 @@ var queryCommunityDetail=function (estateID,callback) {
     })
 }
 
-var getQueryString =function(name)
-{
-    var reg = new RegExp("(^|&)"+ name +"=([^&]*)(&|$)");
-    var r = window.location.search.substr(1).match(reg);
-    if(r!=null)return  unescape(r[2]); return null;
-}
-
-var buttonAjax=function(target,callbackAjax){
-    layui.use('form', function () {
-        var $ = layui.jquery,
-            form = layui.form;
-        layer.confirm('确定'+$(target).text()+'吗？', {
-            btn: ['确定', '取消'] //按钮
-        }, function (index) {
-            callbackAjax(function () {
-                layer.confirm('成功！是否关闭页面？', {
-                    btn: ['关闭'] //按钮
-                }, function () {
-                    window.close();
-                });
-            });
-        }, function () {
-            layer.close();
-        });
-    });
-}
-
-var ajaxDataResult=function($,url,data,callback){
-    OpenLoading();
-    $.ajax({
-        type: "POST",
-        url: url,
-        data:  JSON.stringify(data),
-        contentType: "application/json",
-        success: function (data) {
-            CloseLoading();
-            console.log(data);
-            if(data.resultNo==0) {
-                callback(data);
-            }
-            else{
-                layer.msg("请求错误:" + data.message, { icon: 2 });
-            }
-        },
-        error: function () {
-            CloseLoading();
-            layer.msg("请求错误:"+ data.message, { icon: 2 });
-        }
-    });
-}
-
-var ajaxPagingResult=function($,url,data,callback){
-    OpenLoading();
-    $.ajax({
-        type: "POST",
-        url: url,
-        data: JSON.stringify(data),
-        contentType: "application/json",
-        success: function (data) {
-            CloseLoading();
-            console.log(data);
-            if(data!=null) {
-                callback(data);
-            }
-            else{
-                layer.msg("请求错误:" + data.message, { icon: 2 });
-            }
-        },
-        error: function () {
-            CloseLoading();
-            layer.msg("请求错误:"+ data.message, { icon: 2 });
-        }
-    });
-}
