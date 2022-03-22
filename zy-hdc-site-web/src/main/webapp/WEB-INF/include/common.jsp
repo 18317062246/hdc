@@ -15,7 +15,8 @@
     <script src="/static/js/swfUpload/webuploader.min.js"></script>
     <script src="/static/js/common.js"></script>
     <script src="/static/js/head.js"></script>
-
-    <link rel="stylesheet" type="text/css" href="https://unpkg.com/layui@2.6.8/dist/css/layui.css" />
-    <script type="text/javascript" src="https://unpkg.com/layui@2.6.8/dist/layui.js"></script>
+    <link rel="stylesheet" type="text/css" href="/static/lib/layui-v2.6.8/css/layui.css" />
+    <script type="text/javascript" src="/static/lib/layui-v2.6.8/layui.js"></script>
+    <script type="text/javascript" src="/static/js/common.base.js"></script>
+    <link rel="stylesheet" type="text/css" href="/static/css/common.base.css" />
     <title>${Title}</title>

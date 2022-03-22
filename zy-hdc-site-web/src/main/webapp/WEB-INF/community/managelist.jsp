@@ -2,10 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-
     <jsp:include page="../include/common.jsp"/>
-    <script type="text/javascript" src="/static/js/common.base.js"></script>
     <link rel="stylesheet" type="text/css" href="/static/css/community/managelist.css" />
     <script type="text/javascript" src="/static/js/community/managelist.js"></script>
 </head>
@@ -13,18 +10,18 @@
 <div class="header">
     <!-- max logo -->
     <div class="maxPic">
-        <img src="/static/image/maxPic.png">
+        <img src="/static/img/maxPic.png">
     </div>
     <!-- message logo 和 bubble -->
     <div class="messagePic">
-        <img src="/static/image/messagePic.png">
+        <img src="/static/img/messagePic.png">
         <div class="bubble">
             99+
         </div>
     </div>
 
     <div class="toolPic">
-        <img src="/static/image/toolPic.png">
+        <img src="/static/img/toolPic.png">
     </div>
 
     <div class="head">
@@ -46,37 +43,37 @@
         <div class="c-left">
             <ul class="layui-nav layui-nav-tree" lay-filter="test">
                 <li class="layui-nav-item">
-                    <div><img src="/static/image/home.png"></div>
+                    <div><img src="/static/img/home.png"></div>
                     <div><a href="">首页</a></div>
                 </li>
 
                 <li class="layui-nav-item">
-                    <div><img src="/static/image/住宅.png"></div>
+                    <div><img src="/static/img/住宅.png"></div>
                     <div><a href="">住宅</a></div>
                 </li>
 
                 <li class="layui-nav-item">
-                    <div><img src="/static/image/写字楼.png"></div>
+                    <div><img src="/static/img/写字楼.png"></div>
                     <div><a href="">写字楼</a></div>
                 </li>
                 <li class="layui-nav-item ">
-                    <div><img src="/static/image/商铺.png"></div>
+                    <div><img src="/static/img/商铺.png"></div>
                     <div><a href="">商铺</a></div>
                 </li>
                 <li class="layui-nav-item">
-                    <div><img src="/static/image/云端刷新.png"></div>
+                    <div><img src="/static/img/云端刷新.png"></div>
                     <div><a href="">云铺</a></div>
                 </li>
                 <li class="layui-nav-item">
-                    <div><img src="/static/image/营销.png"></div>
+                    <div><img src="/static/img/营销.png"></div>
                     <div><a href="">营销</a></div>
                 </li>
                 <li class="layui-nav-item">
-                    <div><img src="/static/image/406报表-线性.png"></div>
+                    <div><img src="/static/img/406报表-线性.png"></div>
                     <div><a href="">报表</a></div>
                 </li>
                 <li class="layui-nav-item">
-                    <div><img src="/static/image/安全.png"></div>
+                    <div><img src="/static/img/安全.png"></div>
                     <div><a href="">安全</a></div>
                 </li>
             </ul>
@@ -204,10 +201,8 @@
                     <td>{{= propertyNumber}}</td>
                     <td>{{= imgNum}}</td>
                     <td>{{= estateSchoolNum}}</td>
-                    <td>
-                        <a target="_blank" href="edit?estateID={{= estateID}}">
-                        <span class="layui-btn layui-btn-primary layui-btn-small op-edit">编辑</span>
-                        </a>
+                    <td  class="nowarp">
+                        <div><a target="_blank" href="edit?estateID={{= estateID}}">编辑</a></div>
                     </td>
                 </tr>
     </script>

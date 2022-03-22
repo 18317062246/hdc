@@ -1,26 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-<%--    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>大盘管理-编辑&新增</title>
-    <link href="/static/css/centanet.css" rel="stylesheet" />
-    <script src="/static/lib/json2.js"></script>
-    <script src="/static/lib/jquery.min.js"></script>
-    <script src="/static/lib/jqueryUI/jquery-ui.min.js"></script>
-    <script src="/static/lib/jquery.tmpl.min.js"></script>
-    <link href="/static/lib/jqueryUI/jquery-ui.min.css" rel="stylesheet" />
-    <script type="text/javascript" src="/static/js/common.js"></script>
-    <link href="/static/js/swfUpload/webuploader.css" rel="stylesheet" />
-    <script src="/static/js/swfUpload/webuploader.min.js"></script>
-    <link rel="stylesheet" type="text/css" href="https://unpkg.com/layui@2.6.8/dist/css/layui.css" />
-    <script type="text/javascript" src="https://unpkg.com/layui@2.6.8/dist/layui.js"></script>--%>
-
     <jsp:include page="../include/common.jsp"/>
-    <script type="text/javascript" src="/static/js/common.base.js"></script>
     <link rel="stylesheet" type="text/css" href="/static/css/community/manageedit.css" />
     <script type="text/javascript" src="/static/js/community/manageedit.js"></script>
 </head>
@@ -28,18 +10,18 @@
 <div class="header">
     <!-- max logo -->
     <div class="maxPic">
-        <img src="/static/image/maxPic.png">
+        <img src="/static/img/maxPic.png">
     </div>
     <!-- message logo 和 bubble -->
     <div class="messagePic">
-        <img src="/static/image/messagePic.png">
+        <img src="/static/img/messagePic.png">
         <div class="bubble">
             99+
         </div>
     </div>
 
     <div class="toolPic">
-        <img src="/static/image/toolPic.png">
+        <img src="/static/img/toolPic.png">
     </div>
 
     <div class="head">
@@ -60,40 +42,40 @@
     <div class="c-left">
         <ul class="layui-nav layui-nav-tree" lay-filter="test">
             <li class="layui-nav-item">
-                <div><img src="/static/image/home.png"></div>
+                <div><img src="/static/img/home.png"></div>
                 <div><a href="">首页</a></div>
             </li>
 
             <li class="layui-nav-item">
-                <div><img src="/static/image/住宅.png"></div>
+                <div><img src="/static/img/住宅.png"></div>
                 <div><a href="">住宅</a></div>
             </li>
 
             <li class="layui-nav-item">
-                <div><img src="/static/image/写字楼.png"></div>
+                <div><img src="/static/img/写字楼.png"></div>
                 <div><a href="">写字楼</a></div>
             </li>
             <li class="layui-nav-item ">
-                <div><img src="/static/image/商铺.png"></div>
+                <div><img src="/static/img/商铺.png"></div>
                 <div><a href="">商铺</a></div>
             </li>
             <li class="layui-nav-item">
-                <div><img src="/static/image/云端刷新.png"></div>
+                <div><img src="/static/img/云端刷新.png"></div>
                 <div><a href="">云铺</a></div>
             </li>
             <li class="layui-nav-item">
-                <div><img src="/static/image/营销.png"></div>
+                <div><img src="/static/img/营销.png"></div>
                 <div><a href="">营销</a></div>
             </li>
             <li class="layui-nav-item">
-                <div><img src="/static/image/406报表-线性.png"></div>
+                <div><img src="/static/img/406报表-线性.png"></div>
                 <div><a href="">报表</a></div>
             </li>
             <li class="layui-nav-item">
 
 
 
-                <div><img src="/static/image/安全.png"></div>
+                <div><img src="/static/img/安全.png"></div>
                 <div><a href="">安全</a></div>
             </li>
         </ul>
