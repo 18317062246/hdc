@@ -13,6 +13,15 @@ import java.util.List;
 **/
 @Data
 public class SchoolPo {
+    /**
+     * 城市Id
+     **/
+    public Integer cityID;
+
+    /**
+     * 城市名称
+     **/
+    public String cityName;
 
     /**
      * 学校Id
