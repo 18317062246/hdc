@@ -632,4 +632,16 @@ public class EstatePo {
      * 基础设施
      **/
     public String infrastructure;
+    /**
+     * 小区图锁定
+     **/
+    public Boolean isEstateImgLock;
+    /**
+     * 只租不售
+     **/
+    public Boolean isOnlyRent;
+    /**
+     * 官网名称
+     **/
+    public String estateWebName;
 }

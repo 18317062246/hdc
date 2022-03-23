@@ -22,7 +22,7 @@ public class HousePropertyChiefPo {
     /**
      * 房源归属人KeyId
      **/
-    public UUID propertyChiefKeyId;
+    public String propertyChiefKeyId;
 
     /**
      * 房源归属人
@@ -32,7 +32,7 @@ public class HousePropertyChiefPo {
     /**
      * 房源归属人部门KeyId
      **/
-    public UUID propertyChiefDeptKeyId;
+    public String propertyChiefDeptKeyId;
 
     /**
      * 房源归属人部门

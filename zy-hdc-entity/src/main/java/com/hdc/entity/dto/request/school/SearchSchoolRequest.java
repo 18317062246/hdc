@@ -1,5 +1,6 @@
 package com.hdc.entity.dto.request.school;
 
+import com.hdc.entity.dto.BaseSearch;
 import lombok.Data;
 
 import java.util.List;
@@ -8,7 +9,7 @@ import java.util.List;
 *学校搜索
 **/
 @Data
-public class SearchSchoolRequest {
+public class SearchSchoolRequest extends BaseSearch {
 
     /**
      * 学校名字匹配
@@ -23,7 +24,7 @@ public class SearchSchoolRequest {
     /**
      * 行政区Id
      **/
-    public Integer districId;
+    public Integer districtId;
 
     /**
      * 板块Id

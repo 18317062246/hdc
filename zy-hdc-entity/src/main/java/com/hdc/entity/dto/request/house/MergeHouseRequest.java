@@ -43,10 +43,10 @@ public class MergeHouseRequest {
     /**
      * 归属人KeyId
      **/
-    public UUID propertyChiefKeyId;
+    public String propertyChiefKeyId;
 
     /**
      * 归属人部门KeyId
      **/
-    public UUID propertyChiefDeptKeyId;
+    public String propertyChiefDeptKeyId;
 }

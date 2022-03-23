@@ -2,11 +2,7 @@ package com.hdc.service.dao.estate;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.hdc.entity.po.building.BuildingUplinkInfoPo;
-import com.hdc.entity.po.estate.EstateUplinkInfoPo;
-import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.BuildingUplinkInfoMapper;
-import com.hdc.service.mapper.EstateUplinkInfoMapper;
-import net.sourceforge.pinyin4j.format.exception.BadHanyuPinyinOutputFormatCombination;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;

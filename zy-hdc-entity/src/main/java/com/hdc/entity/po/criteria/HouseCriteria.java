@@ -8,7 +8,7 @@ import java.util.List;
 *房间列表分页查询
 **/
 @Data
-public class HouseCriteria {
+public class HouseCriteria extends BaseCriteria{
 
     /**
      * 栋座id
@@ -34,4 +34,10 @@ public class HouseCriteria {
      * 房间号
      **/
     public String roomNo;
+    public String orderBySQL=orderBySQL();
+
+    @Override
+    public String orderBySQL() {
+        return  "RoomNo ASC";
+    }
 }

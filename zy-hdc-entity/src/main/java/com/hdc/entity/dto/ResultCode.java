@@ -130,10 +130,20 @@ public enum ResultCode {
      **/
     DistrictNotDelete(0x00000405, "要删除的行政区下还有%s，请转移后再执行此操作"),
     /**
-     * 行政区未找到
+     * 业务行政区未找到
      **/
     BusinessDistrictNotFound(0x00000406, "业务行政区未找到"),
 
+    /**
+     * 业务行政区已存在
+     **/
+    BusinessDistrictExists(0x00000407, "业务行政区已存在"),
+    BusinessDistrictNotDelete(0x00000408, "业务行政区不能删除"),
+
+    /**
+     * 业务行政区已过期
+     **/
+    BusinessDistrictOutofDate(0x00000503, "业务行政区已过期"),
     /**
      * 枚举项未找到
      **/
@@ -292,6 +302,7 @@ public enum ResultCode {
     EstateHouseTypeImgsInUse(0x00002010, "户型图正在使用,无法删除!"),
 
     EstateExistsHouseTypeImgs(0x00002011, "存在相同的户型名，操作失败!"),
+    EstateRoomNoRuleNotExists(0x00002012, "楼盘房间规则不存在!"),
 
     /**
      * 栋座请求参数错误
@@ -545,12 +556,6 @@ public enum ResultCode {
 
     BuildingStreetEmpty(0x00030002, "栋座街道关联为空"),
 
-    /**
-     * 街道未找到
-     **/
-    EstateFloorNotFound(0x00040001, "楼层关联未找到"),
-
-    EstateFloorEmpty(0x00040002, "楼层关联为空"),
     ;
 
 

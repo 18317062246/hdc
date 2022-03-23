@@ -1,0 +1,83 @@
+package com.hdc.service.mapper;
+
+
+
+import com.hdc.entity.po.criteria.SchoolCriteria;
+import com.hdc.entity.po.school.SchoolAdmissionsPo;
+import com.hdc.entity.po.school.SchoolImagePo;
+import com.hdc.entity.po.school.SchoolPo;
+import org.apache.ibatis.annotations.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface SchoolMapper {
+
+    /***
+     * 添加学校信息
+     * */
+    Integer insert(SchoolPo po);
+
+    /***
+     * 更新学校信息
+     * */
+    Integer updateById(SchoolPo po);
+
+    /***
+     * 更新学校信息
+     * */
+    Integer markForDelete(@Param("schoolID") Integer id);
+
+    /***
+     * 查找单个学校信息
+     * */
+    SchoolPo getById(Integer id);
+
+    /***
+     * 查找学校信息数量 (学校名和行政区)
+     * */
+    Integer getBySchoolAndDistrict(@Param("schoolName") String schoolName, @Param("schoolId") Integer schoolID, @Param("districtId") Integer districtId);
+
+    /***
+     * 搜索学校信息
+     * */
+    List<SchoolPo> searchByCriteria(SchoolCriteria criteria);
+
+    /***
+     * 批量删除学校
+     * */
+    Integer batchDelete(@Param("ids") List<Integer> ids);
+
+    /***
+     * 根据城市过滤学校信息
+     * */
+    List<Integer> filterIdsByCity(@Param("ids") List<Integer> ids);
+
+    /***
+     * 搜索学校 学校id
+     * */
+    List<SchoolPo> searchByIds(@Param("ids") List<Integer> ids);
+
+    List<SchoolImagePo> getSchoolImageBySchoolId(Integer id);
+
+    Integer batchSchoolImageAdd(SchoolImagePo po);
+
+    Integer updateSchoolImageDefault(SchoolImagePo po);
+
+    Integer updateSchoolImageById(SchoolImagePo po);
+
+    Integer batchSchoolImageDelete(@Param("ids") List<Integer> ids);
+
+    Integer insertSchoolAdmissions(SchoolAdmissionsPo info);
+
+    Integer updateSchoolAdmissionsById(SchoolAdmissionsPo info);
+
+    Integer markSchoolAdmissionsForDelete(Integer id);
+
+    SchoolAdmissionsPo getSchoolAdmissionsById(Integer id);
+
+    List<SchoolAdmissionsPo> getSchoolAdmissionsBySchoolId(Integer id);
+
+    Integer getSchoolAdmissionsExists(@Param("schoolID") Integer schoolID, @Param("guideYear") Integer guideYear);
+}

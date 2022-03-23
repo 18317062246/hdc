@@ -46,7 +46,7 @@ public class SchoolController {
     @ApiOperation(value = "添加学校信息")
     @PostMapping("addSchool")
     @ResponseBody
-    public DataResult<Integer> addSchool(@RequestBody AddSchoolRequest request) {
+    public DataResult<Boolean> addSchool(@RequestBody AddSchoolRequest request) {
         return DataResult.Success(schoolService.addSchool(request));
     }
 
@@ -56,7 +56,7 @@ public class SchoolController {
     @ApiOperation(value = "更新学校信息u")
     @PostMapping("updateSchool")
     @ResponseBody
-    public DataResult<Integer> updateSchool(@RequestBody UpdateSchoolRequest request) {
+    public DataResult<Boolean> updateSchool(@RequestBody UpdateSchoolRequest request) {
         return DataResult.Success(schoolService.updateSchool(request));
     }
 
@@ -66,7 +66,7 @@ public class SchoolController {
     @ApiOperation(value = "搜索学校")
     @PostMapping("searchSchool")
     @ResponseBody
-    public DataResult<PageInfo<List<SchoolPo>>> searchSchool(@RequestBody SearchSchoolRequest request) {
+    public DataResult<PageInfo<SchoolPo>> searchSchool(@RequestBody SearchSchoolRequest request) {
         return DataResult.Success(schoolService.searchSchool(request));
     }
 
@@ -76,7 +76,7 @@ public class SchoolController {
     @ApiOperation(value = "根据学校id列表批量删除学校")
     @PostMapping("batchDeleteSchool")
     @ResponseBody
-    public DataResult<Integer> batchDeleteSchool(@RequestBody BatchDeleteSchoolRequest request) {
+    public DataResult<Boolean> batchDeleteSchool(@RequestBody BatchDeleteSchoolRequest request) {
         return DataResult.Success(schoolService.batchDeleteSchool(request));
     }
 
@@ -148,7 +148,7 @@ public class SchoolController {
     @ApiOperation(value = "新增招生简章")
     @PostMapping("addSchoolAdmissions")
     @ResponseBody
-    public DataResult<Integer> addSchoolAdmissions(@RequestBody AddSchoolAdmissionsRequest request) {
+    public DataResult<Boolean> addSchoolAdmissions(@RequestBody AddSchoolAdmissionsRequest request) {
         return DataResult.Success(schoolService.addSchoolAdmissions(request));
     }
 
@@ -158,7 +158,7 @@ public class SchoolController {
     @ApiOperation(value = "更新招生简章")
     @PostMapping("updateSchoolAdmissions")
     @ResponseBody
-    public DataResult<Integer> updateSchoolAdmissions(@RequestBody UpdateSchoolAdmissionsRequest request)
+    public DataResult<Boolean> updateSchoolAdmissions(@RequestBody UpdateSchoolAdmissionsRequest request)
     {
         return DataResult.Success(schoolService.updateSchoolAdmissions(request));
     }
@@ -169,7 +169,7 @@ public class SchoolController {
     @ApiOperation(value = "根据ID删除招生简章")
     @PostMapping("deleteSchoolAdmissions")
     @ResponseBody
-    public DataResult<Integer> deleteSchoolAdmissions(@RequestBody DeleteSchoolAdmissionsRequest request) {
+    public DataResult<Boolean> deleteSchoolAdmissions(@RequestBody DeleteSchoolAdmissionsRequest request) {
         return DataResult.Success(schoolService.deleteSchoolAdmissions(request));
     }
 
@@ -179,7 +179,7 @@ public class SchoolController {
     @ApiOperation(value = "根据SchoolID   GuideYear 查看招生简章是否存在")
     @PostMapping("getSchoolAdmissionsExists")
     @ResponseBody
-    public DataResult<Integer> getSchoolAdmissionsExists(@RequestBody GetSchoolAdmissionsExistsRequest request) {
+    public DataResult<Boolean> getSchoolAdmissionsExists(@RequestBody GetSchoolAdmissionsExistsRequest request) {
         return DataResult.Success(schoolService.getSchoolAdmissionsExists(request));
     }
 }

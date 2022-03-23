@@ -1,6 +1,6 @@
 package com.hdc.entity.dto.request.house;
 
-import com.hdc.entity.po.house.HouseTypeImgPo;
+import com.hdc.entity.po.house.SetHouseTypeImgLinkPo;
 import lombok.Data;
 
 import java.util.List;
@@ -13,5 +13,5 @@ public class SetHouseTypeImgLinkRequest {
     /**
      * 设置户型图集合
      **/
-    public List<HouseTypeImgPo> houseTypeImgs;
+    public List<SetHouseTypeImgLinkPo> houseTypeImgs;
 }

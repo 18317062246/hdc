@@ -113,6 +113,9 @@
       ,E.[GasType]
       ,E.[BusinessDistrictID]
       ,E.[BusinessDistrictName]
+      ,E.[IsEstateImgLock]
+      ,E.[IsOnlyRent]
+      ,E.[EstateWebName]
     </sql>
     <sql id="spParams">
       @CityID=#{cityID},
@@ -213,7 +216,10 @@
       @ParentEstateID=#{parentEstateID},
       @IsBigEstate=#{isBigEstate},
       @GasType=#{gasType},
-      @BusinessDistrictID=#{businessDistrictID}
+      @BusinessDistrictID=#{businessDistrictID},
+      @IsEstateImgLock=#{isEstateImgLock},
+      @IsOnlyRent=#{isOnlyRent},
+      @EstateWebName=#{estateWebName},
     </sql>
     <sql id="searchByCriteriaWhere">
         WHERE [CityId] = #{cityId} AND [IsDelete] = 0 AND [IsRecycleBin] = 0

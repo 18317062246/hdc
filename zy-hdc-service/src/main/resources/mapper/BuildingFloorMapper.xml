@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hdc.service.mapper.BuildingFloorMapper">
+    <sql id="floorColumnG">
+       G.[FloorID]
+      ,G.[BuildingID]
+      ,G.[FloorName]
+      ,G.[MappingFloorID]
+      ,G.[PropertyUsage]
+      ,G.[RoomNoRule]
+      ,G.[PropertyRightYears]
+      ,G.[ElectricityType]
+      ,G.[WaterType]
+      ,G.[PropertyManagementFeeDesc]
+      ,G.[ElevatorNumber]
+      ,G.[ElevatorRoomNumber]
+      ,G.[FloorHight]
+      ,G.[FloorArea]
+      ,G.[AirConditioningOpenTime]
+      ,G.[AirFeeDesc]
+      ,G.[FloorDESC]
+      ,G.[IsOnlyRent]
+      ,G.[NoPublic]
+      ,G.[IsDelete]
+      ,G.[CreateUserNo]
+      ,G.[CreateUserName]
+      ,G.[CreateTime]
+      ,G.[UpdateUserNo]
+      ,G.[UpdateUserName]
+      ,G.[UpdateTime]
+    </sql>
+    <sql id="selectFromFloor">
+        SELECT
+        <include refid="floorColumnG"></include>
+        FROM [dbo].[V_HDC_EDU_BuildingFloor] G
+    </sql>
+    <sql id="spParams">
+        @BuildingID=#{buildingID},
+		@FloorName=#{floorName},
+		@MappingFloorID=#{mappingFloorID},
+		@PropertyUsage=#{propertyUsage},
+		@RoomNoRule=#{roomNoRule},
+		@PropertyRightYears=#{propertyRightYears},
+		@ElectricityType=#{electricityType},
+		@WaterType=#{waterType},
+		@PropertyManagementFeeDesc=#{propertyManagementFeeDesc},
+		@ElevatorNumber=#{elevatorNumber},
+		@ElevatorRoomNumber=#{elevatorRoomNumber},
+		@FloorHight=#{floorHight},
+		@FloorArea=#{floorArea},
+		@AirConditioningOpenTime=#{airConditioningOpenTime},
+		@AirFeeDesc=#{airFeeDesc},
+		@FloorDESC=#{floorDESC},
+		@IsOnlyRent=#{isOnlyRent},
+		@NoPublic=#{noPublic},
+		@IsDelete=#{isDelete},
+		@UserNo=#{updateUserNo},
+		@UserName=#{updateUserName}
+    </sql>
+    <select id="insert" parameterType="com.hdc.entity.po.building.BuildingFloorPo" resultType="java.lang.Integer">
+        EXEC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
+        @OperationType = 'ADD',
+        <include refid="spParams" />
+    </select>
+    <select id="updateById" parameterType="com.hdc.entity.po.building.BuildingFloorPo" resultType="java.lang.Integer">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        INSERT INTO @IDs VALUES(#{floorID})
+        EXEC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
+        @OperationType = 'UPDATE',
+        @FloorIDs = @IDs,
+        <include refid="spParams" />
+    </select>
+
+    <delete id="deleteForIds">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        <if test="ids!=null  and ids.size()>0">
+            <foreach collection="ids" item="item" index="index" open="" close="" separator=";">
+                INSERT INTO @IDs VALUES(#{item})
+            </foreach>
+        </if>
+        EXEC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
+        @OperationType = 'DELETE',
+        @FloorIDs = @IDs,
+        @UserNo = #{userNo},
+        @UserName = #{userName}
+    </delete>
+
+    <delete id="deleteForBuildingId">
+        EXEC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
+        @OperationType = 'DELETEFORBUILDINGID',
+        @BuildingID =  #{buildingID},
+        @UserNo = #{userNo},
+        @UserName = #{userName}
+    </delete>
+
+    <select id="getByBuildingId" parameterType="java.lang.Long" resultType="com.hdc.entity.po.building.BuildingFloorPo">
+        <include refid="selectFromFloor"/>
+        WHERE G.BuildingID = #{value} AND G.IsDelete = 0
+    </select>
+    <select id="getById" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.building.BuildingFloorPo">
+        <include refid="selectFromFloor"/>
+        WHERE G.FloorID = #{value} AND G.IsDelete = 0
+    </select>
+    <select id="checkFloorName" resultType="java.lang.Integer">
+       SELECT count(1) FROM [dbo].[V_HDC_EDU_BuildingFloor] WHERE FloorName=#{floorName} AND IsDelete=0 AND BuildingID=#{buildingID}
+    </select>
+</mapper>

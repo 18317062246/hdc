@@ -1,91 +1,224 @@
 package com.hdc.service.service.baseInfo;
 
 import com.github.pagehelper.PageInfo;
+import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.school.*;
+import com.hdc.entity.enums.FunctionModuleEnum;
+import com.hdc.entity.enums.OperationItemEnum;
+import com.hdc.entity.enums.OpertionTypeEnum;
+import com.hdc.entity.po.criteria.SchoolCriteria;
 import com.hdc.entity.po.estate.EstateSchoolPo;
 import com.hdc.entity.po.school.SchoolPo;
 import com.hdc.entity.po.school.SchoolAdmissionsPo;
 import com.hdc.entity.po.school.SchoolImagePo;
+import com.hdc.service.dao.baseInfo.EnumItemDao;
+import com.hdc.service.dao.baseInfo.SchoolDao;
+import com.hdc.service.dao.estate.EstateDao;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 学校服务接
  * */
 @Service
 public class SchoolService {
+    @Autowired
+    private EstateDao estateDao;
+    @Autowired
+    private SchoolDao schoolDao;
+    @Autowired
+    private OperationLogService operationLogService;
+
 
     /**
      * 根据学校id查找学校信息
      */
     public SchoolPo getSchoolById(GetSchoolByIdRequest request) {
-        return null;
+        if (request.getSchoolId() == null || request.getSchoolId() <= 0) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        return schoolDao.getById(request.getSchoolId());
     }
 
     /**
      * 添加学校信息
      */
-    public Integer addSchool(AddSchoolRequest request) {
-        return 0;
+    public Boolean addSchool(AddSchoolRequest request) {
+        if (request.getModel() == null || request.getModel().getSchoolName() == null) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        SchoolPo school = request.getModel();
+        Integer checkName = schoolDao.getBySchoolAndDistrict(school.getDistrictID(), school.getSchoolID(), school.getSchoolName());
+        if (checkName > 0) {
+            throw new RuntimeException(ResultCode.SchoolExists.getCode().toString());
+        }
+        SchoolPo result = schoolDao.insert(school);
+
+        if (!CollectionUtils.isEmpty(school.getSchoolImgs())) {
+            List<SchoolImagePo> schoolImagePos = new ArrayList<>();
+            school.getSchoolImgs().forEach(x -> {
+                SchoolImagePo po = new SchoolImagePo();
+                BeanUtils.copyProperties(x, po);
+                po.setSchoolID(result.getSchoolID());
+                schoolImagePos.add(po);
+            });
+            schoolDao.addOrUpdateSchoolImage(schoolImagePos);
+        }
+        if(result.getSchoolID() > 0) {
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.School, OpertionTypeEnum.Add, String.format("新增学校%s。", school.getSchoolName()));
+        }
+        return result.getSchoolID() > 0;
     }
 
     /**
      * 更新学校信息u
      */
-    public Integer updateSchool(UpdateSchoolRequest request) {
-        return 0;
+    public Boolean updateSchool(UpdateSchoolRequest request) {
+        if (request.getModel() == null || request.getModel().getSchoolName() == null || request.getModel().getSchoolID() == null) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        SchoolPo school = request.getModel();
+
+
+        SchoolPo schoolInDB = schoolDao.getById(school.getSchoolID());
+        if (schoolInDB == null) {
+            throw new RuntimeException(ResultCode.SchoolNotFound.getCode().toString());
+        }
+        if (schoolInDB.getUpdateTime().getTime() > school.getUpdateTime().getTime()) {
+            throw new RuntimeException(ResultCode.SchoolOutofDate.getCode().toString());
+        }
+
+        Integer checkName = schoolDao.getBySchoolAndDistrict(school.getDistrictID(), school.getSchoolID(), school.getSchoolName());
+        if (checkName > 0) {
+            throw new RuntimeException(ResultCode.SchoolExists.getCode().toString());
+        }
+
+        Integer result = schoolDao.updateById(school);
+        if (!CollectionUtils.isEmpty(school.getSchoolImgs())) {
+            List<SchoolImagePo> schoolImagePos = new ArrayList<>();
+            school.getSchoolImgs().forEach(x -> {
+                SchoolImagePo po = new SchoolImagePo();
+                BeanUtils.copyProperties(x, po);
+                po.setSchoolID(school.getSchoolID());
+                schoolImagePos.add(po);
+            });
+            schoolDao.addOrUpdateSchoolImage(schoolImagePos);
+        }
+        if (school.schoolName != schoolInDB.schoolName && result > 0) {
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.School, OpertionTypeEnum.Change, String.format("学校名称由%s变更为%s。", schoolInDB.getSchoolName(), school.getSchoolName()));
+        }
+        return result > 0;
     }
 
     /**
      * 搜索学校
      */
-    public PageInfo<List<SchoolPo>> searchSchool(SearchSchoolRequest request) {
-        return new PageInfo<>();
+    public PageInfo<SchoolPo> searchSchool(SearchSchoolRequest request) {
+        SchoolCriteria criteria = new SchoolCriteria();
+        BeanUtils.copyProperties(request, criteria);
+        return schoolDao.searchByCriteria(criteria);
     }
 
     /**
      * 根据学校id列表批量删除学校
      */
-    public Integer batchDeleteSchool(BatchDeleteSchoolRequest request) {
-        return 0;
+    public Boolean batchDeleteSchool(BatchDeleteSchoolRequest request) {
+
+        if (CollectionUtils.isEmpty(request.getSchoolIdList())) {
+            throw new RuntimeException(ResultCode.SchoolIdListEmpty.getCode().toString());
+        }
+
+        List<Integer> schoolIdList = request.getSchoolIdList().stream().distinct().collect(Collectors.toList());
+        schoolIdList = schoolDao.filterIdsByCity(schoolIdList);
+        if(CollectionUtils.isEmpty(schoolIdList))
+        {
+            return true;
+        }
+        Integer result = schoolDao.batchDelete(schoolIdList);
+        if (result > -1) {
+            List<SchoolPo> deleteSchoolList = schoolDao.searchByIds(schoolIdList);
+            List<String> operationContentList = new ArrayList<>();
+            deleteSchoolList.forEach(x -> {
+                operationContentList.add(String.format("删除学校%s。", x.getSchoolName()));
+            });
+            operationLogService.batchInsert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.School, OpertionTypeEnum.Delete, operationContentList);
+
+        }
+        return result > -1;
     }
 
     /**
      * 检查学校名字是否存在
      */
-    public boolean checkSchoolName(CheckSchoolNameRequest request) {
-        return false;
+    public Boolean checkSchoolName(CheckSchoolNameRequest request) {
+        if (request.getSchoolName() == null || request.getSchoolId() == null || request.getDistrictId() == null) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        return schoolDao.getBySchoolAndDistrict(request.getDistrictId(), request.getSchoolId(), request.getSchoolName()) > 0;
     }
 
     /**
      * 根据学校id查找对应楼盘
      */
     public List<EstateSchoolPo> getEstateBySchoolId(GetEstateBySchoolIdRequest request) {
-        return new ArrayList<>();
+        if (request.getSchoolId() == null) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        List<EstateSchoolPo> resultTemp = new ArrayList<>();
+        List<EstateSchoolPo> estateSchool = estateDao.getEstateSchoolBySchoolId(request.getSchoolId());
+        List<EstateSchoolPo> buildingSchool = estateDao.getBuildingEstateBySchoolId(request.getSchoolId());
+        if (estateSchool != null) {
+            estateSchool.forEach(x -> {
+                if (resultTemp.stream().filter(y -> y.getEstateID().equals(x.getEstateID())).count() <= 0) {
+                    resultTemp.add(x);
+                }
+            });
+        }
+        if (buildingSchool != null) {
+            buildingSchool.forEach(x -> {
+                if (resultTemp.stream().filter(y -> y.getEstateID().equals(x.getEstateID())).count() <= 0) {
+                    resultTemp.add(x);
+                }
+            });
+        }
+        return resultTemp;
     }
 
 
     /**
      * 新增或更新学校图片
      */
-    public boolean addOrUpdateSchoolImage(AddOrUpdateSchoolImageRequest request) {
-        return false;
+    public Boolean addOrUpdateSchoolImage(AddOrUpdateSchoolImageRequest request) {
+        if (CollectionUtils.isEmpty(request.getSchoolImages())) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        return schoolDao.addOrUpdateSchoolImage(request.getSchoolImages());
     }
 
     /**
      * 获取学校图片信息
      */
     public List<SchoolImagePo> getSchoolImageBySchoolId(GetSchoolImageBySchoolIdRequest request) {
-        return new ArrayList<>();
+        if (request.getSchoolID() == null || request.getSchoolID() == 0) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        return schoolDao.getSchoolImageBySchoolId(request.getSchoolID());
     }
 
     /**
      * 根据ID获取招生简章
      */
     public SchoolAdmissionsPo getSchoolAdmissionsById(GetSchoolAdmissionsByIdRequest request) {
-        return null;
+        if (request.getAdmissionsID() == null || request.getAdmissionsID() == 0) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        return schoolDao.getSchoolAdmissionsById(request.getAdmissionsID());
     }
 
 
@@ -93,34 +226,76 @@ public class SchoolService {
      * 根据SchoolID获取招生简章列表
      */
     public List<SchoolAdmissionsPo> searchSchoolAdmissions(SearchSchoolAdmissionsRequest request) {
-        return null;
+        if (request.getSchoolID() == null || request.getSchoolID() == 0) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        return schoolDao.getSchoolAdmissionsBySchoolId(request.getSchoolID());
     }
 
     /**
      * 新增招生简章
      */
-    public Integer addSchoolAdmissions(AddSchoolAdmissionsRequest request) {
-        return 0;
+    public Boolean addSchoolAdmissions(AddSchoolAdmissionsRequest request) {
+        if (request.getModel() == null || request.getModel().getSchoolID() == null || request.getModel().getSchoolID() == 0
+                || request.getModel().getGuideYear() == null || request.getModel().getGuideYear() == 0) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        SchoolAdmissionsPo schoolAdmissionsPo = request.getModel();
+        Integer checkName = schoolDao.getSchoolAdmissionsExists(schoolAdmissionsPo.getSchoolID(), schoolAdmissionsPo.getGuideYear());
+
+        if (checkName > 0) {
+            throw new RuntimeException(ResultCode.SchoolAdmissionsExists.getCode().toString());
+        }
+
+        Integer result = schoolDao.insertSchoolAdmissions(schoolAdmissionsPo);
+        if (result > 0) {
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.School, OpertionTypeEnum.Add, String.format("学校%s,新增学校招生简章%s。", schoolAdmissionsPo.getSchoolID(), result));
+        }
+        return result > 0;
     }
 
     /**
      * 更新招生简章
      */
-    public Integer updateSchoolAdmissions(UpdateSchoolAdmissionsRequest request) {
-        return 0;
+    public Boolean updateSchoolAdmissions(UpdateSchoolAdmissionsRequest request) {
+        if (request.getModel() == null || request.getModel().getAdmissionsID() == null || request.getModel().getAdmissionsID() == 0) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+
+        SchoolAdmissionsPo schoolInDB = schoolDao.getSchoolAdmissionsById(request.getModel().getAdmissionsID());
+        if (schoolInDB == null) {
+            throw new RuntimeException(ResultCode.SchoolAdmissionsNotFound.getCode().toString());
+        }
+
+        Integer result = schoolDao.updateSchoolAdmissionsById(request.getModel());
+
+        if (result > 0) {
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.School, OpertionTypeEnum.Change, String.format("学校%s,修改招生简章%s。", schoolInDB.getSchoolID(), schoolInDB.getAdmissionsID()));
+        }
+        return result > 0;
     }
 
     /**
      * 根据ID删除招生简章
      */
-    public Integer deleteSchoolAdmissions(DeleteSchoolAdmissionsRequest request) {
-        return 0;
+    public Boolean deleteSchoolAdmissions(DeleteSchoolAdmissionsRequest request) {
+        if (request.getAdmissionsID() == null || request.getAdmissionsID() == 0) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        Integer result = schoolDao.markSchoolAdmissionsForDelete(request.getAdmissionsID());
+        if (result > 0) {
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.School, OpertionTypeEnum.Delete, String.format("删除招生简章%s。", request.getAdmissionsID()));
+        }
+        return result > 0;
     }
 
     /**
      * 根据SchoolID   GuideYear 查看招生简章是否存在
      */
-    public Integer getSchoolAdmissionsExists(GetSchoolAdmissionsExistsRequest request) {
-        return 0;
+    public Boolean getSchoolAdmissionsExists(GetSchoolAdmissionsExistsRequest request) {
+        if (request.getSchoolID() == null || request.getSchoolID() == 0 || request.getGuideYear() == null || request.getGuideYear() == 0) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        return schoolDao.getSchoolAdmissionsExists(request.getSchoolID(), request.getGuideYear()) > 0;
     }
 }

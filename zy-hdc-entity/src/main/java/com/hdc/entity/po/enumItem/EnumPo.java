@@ -2,6 +2,7 @@ package com.hdc.entity.po.enumItem;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.hdc.entity.constants.JwtConstants;
+import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
@@ -9,26 +10,27 @@ import java.util.Date;
 /**
 *枚举实体 CFG_Enum
 **/
+@Data
 public class EnumPo {
     /**
     *枚举类型ID
     **/
-    public Integer EnumID ;
+    public Integer enumID ;
 
     /**
     *枚举英文名
     **/
-    public String EnumName ;
+    public String enumName ;
 
     /**
     *枚举名称
     **/
-    public String EnumDescription ;
+    public String enumDescription ;
 
     /**
     *是否在官网显示
     **/
-    public Boolean IsShow ;
+    public Boolean isShow ;
 
     /**
     *创建时间（时间戳）

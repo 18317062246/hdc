@@ -1,0 +1,16 @@
+.c-left {
+    position:static !important;
+}
+
+.c-center {
+    position:static !important;
+    width: 100% !important;
+}
+
+.layui-tab-title {
+    margin-top: 0px !important;
+}
+
+.c-left .layui-nav .layui-nav-item a {
+    padding: 0px 0px !important;
+}
