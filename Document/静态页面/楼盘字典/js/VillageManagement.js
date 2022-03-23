@@ -31,11 +31,11 @@ window.onload=function(){
     })
     qx.addEventListener('click',function(){
         bg.style.display='none'
-        bg.style.display='none'
+        added.style.display='none'
     })
     error.addEventListener('click',function(){
         bg.style.display='none'
-        bg.style.display='none'
+        added.style.display='none'
     })
    
 }
