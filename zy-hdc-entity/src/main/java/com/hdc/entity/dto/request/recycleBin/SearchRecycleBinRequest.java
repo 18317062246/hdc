@@ -1,5 +1,6 @@
 package com.hdc.entity.dto.request.recycleBin;
 
+import com.hdc.entity.dto.BaseSearch;
 import lombok.Data;
 
 import java.util.UUID;
@@ -8,7 +9,7 @@ import java.util.UUID;
 *回收站搜索
 **/
 @Data
-public class SearchRecycleBinRequest {
+public class SearchRecycleBinRequest extends BaseSearch {
     /**
      * 行政区id
      **/

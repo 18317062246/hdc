@@ -1,0 +1,61 @@
+package com.hdc.entity.po.criteria;
+
+import lombok.Data;
+
+import java.util.UUID;
+
+/**
+ * @author wbfancy
+ * @version 1.0
+ * @description: TODO
+ * @date 2022/3/15 13:27
+ */
+@Data
+public class RecycleBinCriteria extends BaseCriteria {
+    /**
+     * 行政区id
+     **/
+    public Integer districtId;
+
+    /**
+     * 片区id
+     **/
+    public Integer zoneId;
+
+    /**
+     * 楼盘名称
+     **/
+    public String estateNameMatch;
+
+    /**
+     * 栋座单元
+     **/
+    public String buildingNameMatch;
+
+    /**
+     * 房间号
+     **/
+    public String roomNoMatch;
+
+    /**
+     * 市场级别
+     **/
+    public Byte marketLevel;
+
+    /**
+     * A+对应id
+     **/
+    public String aplusId;
+
+    public Integer buildingID;
+
+    public String buildingName;
+
+    public String orderBySQL = orderBySQL();
+
+    @Override
+    public String orderBySQL() {
+        return " Sequence ASC ,UpdateTime DESC ";
+    }
+
+}

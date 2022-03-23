@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hdc.service.mapper.RecycleBinMapper">
+    <sql id="recycleBinColumnR">
+      R.[HouseID]
+     ,R.[HouseCode]
+     ,R.[AplusId]
+     ,R.[EstateCode]
+     ,R.[DistrictID]
+     ,R.[DistrictName]
+     ,R.[ZoneID]
+     ,R.[ZoneName]
+     ,R.[EstateName]
+     ,R.[BuildingName]
+     ,R.[RoomNo]
+     ,R.[EstateID]
+     ,R.[BuildingID]
+     ,R.[CreateUserName]
+     ,R.[UpdateUserName]
+     ,R.[UpdateTime]
+    </sql>
+    <sql id="selectFromRecycleBin">
+        SELECT
+        <include refid="recycleBinColumnR"></include>
+        FROM [dbo].[V_HDC_EST_House] R
+    </sql>
+    <sql id="searchByCriteriaWhere">
+        <where>
+            <if test="districtId != null and districtId > 0">
+                AND R.DistrictID =#{districtId}
+            </if>
+            <if test="zoneId != null and zoneId > 0">
+                AND R.ZoneID =#{zoneId}
+            </if>
+            <if test="estateNameMatch != null and estateNameMatch != ''">
+                AND (
+                R.EstateName =#{estateNameMatch}
+                or R.EstateNameFirstPY like concat('%',#{estateNameMatch},'%')
+                )
+            </if>
+            <if test="buildingNameMatch != null and buildingNameMatch!= ''">
+                AND R.BuildingName like concat('%',#{buildingNameMatch},'%')
+            </if>
+            <if test="roomNoMatch != null and roomNoMatch!= ''">
+                AND R.RoomNo like concat('%',#{roomNoMatch},'%')
+            </if>
+            <if test="buildingID != null and buildingID > 0">
+                AND R.BuildingID = #{buildingID}
+            </if>
+            <if test="marketLevel != null and marketLevel">
+                AND R.MarketLevel = #{marketLevel}
+            </if>
+            <if test="aplusId != null and aplusId">
+                AND R.AplusId = #{aplusId}
+            </if>
+        </where>
+    </sql>
+
+
+    <select id="searchByCriteria" parameterType="com.hdc.entity.po.criteria.RecycleBinCriteria" resultType="com.hdc.entity.po.baseInfo.RecycleBinPo">
+        select * from V_HDC_EST_RecycleBin R
+        <include refid="searchByCriteriaWhere"/>
+    </select>
+    <select id="batchDeleteHouse" resultType="java.lang.Integer">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        <foreach collection="ids" item="id" index="index">
+            INSERT INTO @IDs VALUES(#{id})
+        </foreach>
+        EXEC [dbo].[SP_HDC_EDIT_EST_House]
+        @OperationType = 'DELETE',
+        @HouseIDs = @IDs
+    </select>
+    <select id="batchRestoreHouse" resultType="java.lang.Integer">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        <foreach collection="ids" item="id" index="index">
+            INSERT INTO @IDs VALUES(#{id})
+        </foreach>
+        EXEC [dbo].[SP_HDC_EDIT_EST_House]
+        @OperationType = 'RESTORE',
+        @HouseIDs = @IDs
+    </select>
+</mapper>
