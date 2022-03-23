@@ -15,7 +15,14 @@ public interface BuildingFloorMapper {
 
     Integer updateById(BuildingFloorPo t);
 
-    Integer deleteByID(@Param("id") List<Integer> floorIds, @Param("userNo") String userNo, @Param("userName") String userName);
+    Integer deleteForIds(@Param("ids") List<Integer> floorIds, @Param("userNo") String userNo, @Param("userName") String userName);
 
-    List<BuildingFloorPo> getByBuildingId(@Param("buildingId") Long integer);
+    Integer deleteForBuildingId(@Param("buildingID") Long buildingID, @Param("userNo") String userNo, @Param("userName") String userName);
+
+    List<BuildingFloorPo> getByBuildingId(Long integer);
+
+    BuildingFloorPo getById(Integer integer);
+
+    Integer checkFloorName(@Param("buildingID") Long buildingID, @Param("floorName") String floorName);
+
 }

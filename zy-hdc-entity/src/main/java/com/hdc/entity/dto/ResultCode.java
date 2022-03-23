@@ -556,12 +556,6 @@ public enum ResultCode {
 
     BuildingStreetEmpty(0x00030002, "栋座街道关联为空"),
 
-    /**
-     * 街道未找到
-     **/
-    EstateFloorNotFound(0x00040001, "楼层关联未找到"),
-
-    EstateFloorEmpty(0x00040002, "楼层关联为空"),
     ;
 
 

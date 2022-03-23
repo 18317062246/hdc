@@ -67,22 +67,41 @@
         INSERT INTO @IDs VALUES(#{floorID})
         EXEC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
         @OperationType = 'UPDATE',
-        @GscopeIDs = @IDs,
+        @FloorIDs = @IDs,
         <include refid="spParams" />
     </select>
 
-    <select id="deleteByID">
+    <delete id="deleteForIds">
         DECLARE @IDs [dbo].[TYPE_TABLE_intID]
-      INSERT INTO @IDs VALUES(#{id})
+        <if test="ids!=null  and ids.size()>0">
+            <foreach collection="ids" item="item" index="index" open="" close="" separator=";">
+                INSERT INTO @IDs VALUES(#{item})
+            </foreach>
+        </if>
         EXEC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
         @OperationType = 'DELETE',
-        @GscopeIDs = @IDs,
+        @FloorIDs = @IDs,
         @UserNo = #{userNo},
         @UserName = #{userName}
-    </select>
+    </delete>
+
+    <delete id="deleteForBuildingId">
+        EXEC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
+        @OperationType = 'DELETEFORBUILDINGID',
+        @BuildingID =  #{buildingID},
+        @UserNo = #{userNo},
+        @UserName = #{userName}
+    </delete>
 
     <select id="getByBuildingId" parameterType="java.lang.Long" resultType="com.hdc.entity.po.building.BuildingFloorPo">
         <include refid="selectFromFloor"/>
-        WHERE G.BuildingID = #{buildingId} AND G.IsDelete = 0
+        WHERE G.BuildingID = #{value} AND G.IsDelete = 0
+    </select>
+    <select id="getById" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.building.BuildingFloorPo">
+        <include refid="selectFromFloor"/>
+        WHERE G.FloorID = #{value} AND G.IsDelete = 0
+    </select>
+    <select id="checkFloorName" resultType="java.lang.Integer">
+       SELECT count(1) FROM [dbo].[V_HDC_EDU_BuildingFloor] WHERE FloorName=#{floorName} AND IsDelete=0 AND BuildingID=#{buildingID}
     </select>
 </mapper>
