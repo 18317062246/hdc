@@ -22,7 +22,7 @@ import java.util.List;
  * */
 @Slf4j
 @Controller
-@RequestMapping("BusinessZone")
+@RequestMapping("APlus")
 public class APlusController {
     @Autowired
     private APlusService aPlusService;
