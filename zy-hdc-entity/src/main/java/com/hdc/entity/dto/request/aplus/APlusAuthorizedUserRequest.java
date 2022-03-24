@@ -15,5 +15,5 @@ public class APlusAuthorizedUserRequest {
     public String staffNo;
 
     @ApiModelProperty(value = "权限列表", required = true)
-    public List<String> AuthorizationList;
+    public List<String> authorizationList;
 }

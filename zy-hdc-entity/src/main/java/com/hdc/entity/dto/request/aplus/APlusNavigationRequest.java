@@ -29,4 +29,6 @@ public class APlusNavigationRequest {
      */
     @ApiModelProperty(value = "员工编号", required = true)
     public String staffNo;
+    @ApiModelProperty(value = "员工名称", required = true)
+    public String userName;
 }

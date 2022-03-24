@@ -9,12 +9,22 @@ public class ServiceAppConfig {
     public Integer cityId;
     @Value("${hdc.server.city.shortename}")
     public String cityShortEname;
-    @Value("${hdc.server.city.name}")
-    public String cityShortName;
+    @Value("${hdc.server.city.cname}")
+    public String cityCname;
+    @Value("${hdc.server.city.enname}")
+    public String cityEnName;
+    @Value("${hdc.server.city.corporationKeyId}")
+    public String cityCorporationKeyId;
+
     /**
      * A+接口
      * */
     @Value("${hdc.server.api.aPlusApi}")
     public String URL_APlusApi;
+    /**
+     * A+权限接口
+     * */
+    @Value("${hdc.server.api.aPlusRoleApi}")
+    public String URL_APlusRoleApi;
 
 }

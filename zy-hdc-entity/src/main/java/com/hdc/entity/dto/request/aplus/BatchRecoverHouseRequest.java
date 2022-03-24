@@ -10,4 +10,5 @@ import java.util.List;
 @Data
 public class BatchRecoverHouseRequest {
     public List<String> aplusIds;
+    public String employeeNo;
 }
