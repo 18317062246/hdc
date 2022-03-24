@@ -13,6 +13,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
 
 /**
  * 上传文件服务接
@@ -40,7 +43,7 @@ public class ImageController {
     @ApiOperation(value = "上传图片")
     @PostMapping("uploadImg")
     @ResponseBody
-    public DataResult<FileResponse> uploadImg(@RequestBody ImgRequest request) {
-        return DataResult.Success(imageService.uploadImg(request));
+    public DataResult<FileResponse> uploadImg(MultipartFile file) throws IOException {
+        return DataResult.Success(imageService.uploadImg(file));
     }
 }
