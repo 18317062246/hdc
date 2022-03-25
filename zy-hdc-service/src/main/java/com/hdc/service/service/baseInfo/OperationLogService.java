@@ -74,6 +74,17 @@ public class OperationLogService {
         operationLogDao.insert(log);
     }
 
+    public void insert(FunctionModuleEnum moduleType, OperationItemEnum operationItem, OpertionTypeEnum operationType, String username, String operationContent) {
+        HashMap<String, Integer> operationLogItem = enumItemDao.getAllOptionEnumItemCache();
+        OperationLogPo log = new OperationLogPo();
+        log.setModuleType(operationLogItem.get(HDCEnumConstants.FUNCTION_MODULE + moduleType.getValue()));
+        log.setOperationItem(operationLogItem.get(HDCEnumConstants.OPERTION_ITEM + operationItem.getValue()));
+        log.setOperationType(operationLogItem.get(HDCEnumConstants.OPERTION_TYPE + operationType.getValue()));
+        log.setOperationContent(operationContent);
+        log.setCreateUser(username);
+        operationLogDao.insert(log);
+    }
+
     /**
      * 填充字典数据
      */
@@ -90,6 +101,18 @@ public class OperationLogService {
         operationLogDao.batchInsert(operationLogItem.get(HDCEnumConstants.FUNCTION_MODULE + moduleType.getValue()),
                 operationLogItem.get(HDCEnumConstants.OPERTION_ITEM + operationItem.getValue()),
                 operationLogItem.get(HDCEnumConstants.OPERTION_TYPE + operationType.getValue()), operationContentList);
+
+    }
+
+    public void batchInsert(FunctionModuleEnum moduleType, OperationItemEnum operationItem, OpertionTypeEnum operationType, String userName, List<String> operationContentList) {
+        if (CollectionUtils.isEmpty(operationContentList)) {
+            return;
+        }
+        List<OperationLogPo> logs = new ArrayList<OperationLogPo>();
+        HashMap<String, Integer> operationLogItem = enumItemDao.getAllOptionEnumItemCache();
+        operationLogDao.batchInsert(operationLogItem.get(HDCEnumConstants.FUNCTION_MODULE + moduleType.getValue()),
+                operationLogItem.get(HDCEnumConstants.OPERTION_ITEM + operationItem.getValue()),
+                operationLogItem.get(HDCEnumConstants.OPERTION_TYPE + operationType.getValue()), userName, operationContentList);
 
     }
 }

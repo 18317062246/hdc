@@ -221,7 +221,7 @@
         FROM [dbo].[V_HDC_ORM_Building_School]  WHERE BuildingID = #{value}
     </select>
 
-    <select id="getORMBuildingID"  parameterType="java.util.UUID" resultType="com.hdc.entity.po.building.ORMBuildingID">
+    <select id="getORMBuildingID"  parameterType="java.lang.String" resultType="com.hdc.entity.po.building.ORMBuildingID">
         SELECT [BuildingID]
                 ,[BuildingCode]
                 ,[APlusID]

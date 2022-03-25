@@ -35,10 +35,11 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     @Override
     public HousePo insert(HousePo t) {
         t.setUpdateTime(new Date());
-        //DB走下面的字段
-        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
-        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-
+        if(StringUtils.isEmpty(t.getUpdateUserName())) {
+            //DB走下面的字段
+            t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+            t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+        }
         if (StringUtils.isEmpty(t.getHouseRightName())) {
             t.setHouseRightName(t.getRoomNo());
         }
@@ -112,6 +113,9 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
      */
     public Integer deleteHouse(List<Long> list) {
         return houseMapper.deleteHouse(list, authUserUtils.getCurrentUserInfo().getUserName(), authUserUtils.getCurrentUserInfo().getUserNo());
+    }
+    public Integer deleteHouse(List<Long> list,String userName,String userNo) {
+        return houseMapper.deleteHouse(list, userName, userNo);
     }
 
     /**

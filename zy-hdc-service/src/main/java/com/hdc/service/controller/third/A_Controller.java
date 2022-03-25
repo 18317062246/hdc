@@ -33,7 +33,7 @@ public class A_Controller {
     @ApiOperation(value = "A+新增房源的时候新增楼盘字典房间")
     @PostMapping("addHouse")
     @ResponseBody
-    public DataResult<UUID> addHouse(@RequestBody A_AddHouseRequest request) {
+    public DataResult<String> addHouse(@RequestBody A_AddHouseRequest request) {
         return DataResult.Success(a_service.addHouse(request));
     }
 
