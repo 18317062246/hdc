@@ -1,8 +1,8 @@
 package com.hdc.entity.dto.request.third;
 
+import com.alibaba.fastjson.annotation.JSONField;
 import lombok.Data;
 
-import java.util.UUID;
 
 /**
 *根据楼盘keyid或房间keyid 获取户型图
@@ -12,10 +12,16 @@ public class A_HouseTypeImgReguest {
     /**
      * 楼盘keyid
      **/
-    public UUID estateKeyId;
+    @JSONField(name = "EstateKeyId")
+    public String estateKeyId;
 
     /**
      * 房间keyid
      **/
-    public UUID houseKeyId;
+    @JSONField(name = "HouseKeyId")
+    public String houseKeyId;
+    @JSONField(name = "UserNo")
+    public String userNo;
+    @JSONField(name = "UserName")
+    public String userName;
 }

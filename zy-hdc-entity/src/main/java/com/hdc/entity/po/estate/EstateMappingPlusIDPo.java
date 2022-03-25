@@ -2,6 +2,7 @@ package com.hdc.entity.po.estate;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.hdc.entity.constants.JwtConstants;
+import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
@@ -10,6 +11,7 @@ import java.util.UUID;
 /**
  *楼盘关联
  **/
+@Data
 public class EstateMappingPlusIDPo {
 
     /**
