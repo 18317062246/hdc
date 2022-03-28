@@ -8,6 +8,7 @@ import com.hdc.entity.po.criteria.OperationLogCriteria;
 import com.hdc.entity.po.operationLog.OperationLogPo;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.OperationLogMapper;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
 
@@ -45,6 +46,24 @@ public class OperationLogDao implements IBaseDao<OperationLogPo, Integer> {
         return operationLogMapper.batchInsert(operationLogs);
     }
 
+    public Integer batchInsert(Integer moduleType, Integer operationItem, Integer operationType,String userName, List<String> operationContentList) {
+        if (CollectionUtils.isEmpty(operationContentList)) {
+            return 0;
+        }
+        List<OperationLogPo> operationLogs = new ArrayList<OperationLogPo>();
+        for (String str : operationContentList) {
+            OperationLogPo temp = new OperationLogPo();
+            temp.setCreateTime(new Date());
+            temp.setCreateUser(userName);
+            temp.setOperationContent(str);
+            temp.setOperationItem(operationItem);
+            temp.setOperationType(operationType);
+            temp.setModuleType(moduleType);
+            operationLogs.add(temp);
+        }
+        return operationLogMapper.batchInsert(operationLogs);
+    }
+
     /**
      * 查询
      */
@@ -61,7 +80,9 @@ public class OperationLogDao implements IBaseDao<OperationLogPo, Integer> {
      */
     public OperationLogPo insert(OperationLogPo info) {
         info.setCreateTime(new Date());
-        info.setCreateUser(authUserUtils.getCurrentUserInfo().getUserName());
+        if(StringUtils.isEmpty(info.getCreateUser())) {
+            info.setCreateUser(authUserUtils.getCurrentUserInfo().getUserName());
+        }
         Integer result = operationLogMapper.insert(info);
         return result > 0 ? info : null;
     }

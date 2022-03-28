@@ -159,7 +159,7 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
     /**
      * 根据keyid获取buildingid
      */
-    public ORMBuildingID getOrmBuildingId(UUID uuid) {
+    public ORMBuildingID getOrmBuildingId(String uuid) {
         return buildingMapper.getOrmBuildingId(uuid);
     }
 

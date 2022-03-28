@@ -72,7 +72,7 @@ public interface BuildingMapper {
     /**
      * 根据keyid获取buildingid
      */
-    ORMBuildingID getOrmBuildingId(UUID keyid);
+    ORMBuildingID getOrmBuildingId(String keyid);
 
     /**
      * 批量刷新栋座继承

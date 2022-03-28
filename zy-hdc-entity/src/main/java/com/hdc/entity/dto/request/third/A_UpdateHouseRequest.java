@@ -1,5 +1,6 @@
 package com.hdc.entity.dto.request.third;
 
+import com.alibaba.fastjson.annotation.JSONField;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -13,41 +14,55 @@ public class A_UpdateHouseRequest {
     /**
      * 对应A+房间keyid
      **/
-    public UUID houseKeyId;
+    @JSONField(name = "HouseKeyId")
+    public String houseKeyId;
 
     /**
      * 建筑面积
      **/
+    @JSONField(name = "BuildingArea")
     public BigDecimal buildingArea;
 
     /**
      * 实用面积
      **/
+    @JSONField(name = "ActualArea")
     public BigDecimal actualArea;
 
 
     /**
      * 室
      **/
+    @JSONField(name = "RoomNumber")
     public Integer roomNumber;
 
     /**
      * 厅
      **/
+    @JSONField(name = "HallNumber")
     public Integer hallNumber;
 
     /**
      * 卫
      **/
+    @JSONField(name = "ToiletNumber")
     public Integer toiletNumber;
 
     /**
      * 阳台
      **/
+    @JSONField(name = "BalconyNumber")
     public Integer balconyNumber;
 
     /**
      * 朝向KEYID
      **/
-    public UUID directionKeyId;
+    @JSONField(name = "DirectionKeyId")
+    public String directionKeyId;
+
+    @JSONField(name = "UserNo")
+    public String userNo;
+    @JSONField(name = "UserName")
+    public String userName;
+
 }
