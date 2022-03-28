@@ -34,8 +34,12 @@ public class ImageService {
     /**
      * 上传文件
      */
-    public FileResponse uploadFile(FileRequest request) {
-        return null;
+    public FileResponse uploadFile(MultipartFile file) throws IOException {
+        FileResponse fileResponse = new FileResponse();
+        httpUtils.put(uploadFileConfig.getUploadPath(),file.getOriginalFilename(),file.getBytes());
+        String fileUrl = uploadFileConfig.getFileUrl() + file.getOriginalFilename();
+        fileResponse.setFileUrl(fileUrl);
+        return fileResponse;
     }
 
     /**
