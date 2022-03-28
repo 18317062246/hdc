@@ -538,6 +538,8 @@ public enum ResultCode {
 
     StreetIdEmpty(0x00009002, "街道ID为空"),
 
+    StreetOutofDate(0x00009003, "街道已过期"),
+
     /**
      * 街道未找到
      **/
