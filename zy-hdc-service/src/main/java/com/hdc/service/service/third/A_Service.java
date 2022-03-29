@@ -94,11 +94,13 @@ public class A_Service {
             dto.setBuildingID(building.getBuildingID());
 
             //根据栋座id和房间号 查询回收站是否存在 xupptodo
-//        var recyclees = recycleBinDao.isHouseExitsRecycle(dto.BuildingID, new List<string>() { dto.RoomNo });
-//        if (recyclees)
-//        {
-//            return ApiResult.Fail<Guid>(ErrorCode.HouseInRecycleMsg, ErrorCode.HouseInRecycle);
-//        }
+            List<String> rooms=new ArrayList<>();
+            rooms.add(dto.getRoomNo());
+            Boolean recyclees = recycleBinDao.isHouseExitsRecycle(dto.getBuildingID(),rooms);
+            if (recyclees)
+            {
+                return ApiDataResult.Fail(ResultCode.HouseInRecycle, "00000000-0000-0000-0000-000000000000");
+            }
 
             //房号规则验证
             List<EnumItemPo> enumItemPos = listEnumItem.stream().filter(x -> x.getItemName().equals("住宅")).collect(Collectors.toList());

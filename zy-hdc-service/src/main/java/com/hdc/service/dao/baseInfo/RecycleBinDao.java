@@ -14,6 +14,7 @@ import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.RecycleBinMapper;
 import com.hdc.service.mapper.StoreMapper;
 import org.springframework.stereotype.Component;
+import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
 import java.util.Date;
@@ -27,7 +28,7 @@ import java.util.List;
  */
 @Component
 @DS("hdc")
-public class RecycleBinDao{
+public class RecycleBinDao {
     @Resource
     private RecycleBinMapper recycleBinMapper;
 
@@ -39,10 +40,18 @@ public class RecycleBinDao{
     }
 
     public Integer batchDeleteHouse(List<Long> houseIdList) {
-        return  recycleBinMapper.batchDeleteHouse(houseIdList);
+        return recycleBinMapper.batchDeleteHouse(houseIdList);
     }
 
     public Integer batchRestoreHouse(List<Long> houseIdList) {
-        return  recycleBinMapper.batchRestoreHouse(houseIdList);
+        return recycleBinMapper.batchRestoreHouse(houseIdList);
+    }
+
+    /**
+     * 新增房间是否存在回收站
+     */
+    public Boolean isHouseExitsRecycle(Long buildingId, List<String> roomNos) {
+        List<RecycleBinPo> recycleBins = recycleBinMapper.isHouseExitsRecycle(buildingId, roomNos);
+        return CollectionUtils.isEmpty(recycleBins);
     }
 }
