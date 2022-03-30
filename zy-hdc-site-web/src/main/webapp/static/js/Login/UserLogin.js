@@ -10,7 +10,7 @@ $(function () {
             contentType : "application/json;charset=utf-8",
             data:JSON.stringify(args),
             success: function (res) {
-                if (res.ResultNo == 0) {            
+                if (res.resultNo == 0) {
                     location.href = "/EstateManage/estate";
                 } else {
                     $(".ErrorText").text(res.Message).show();

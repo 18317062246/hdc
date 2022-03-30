@@ -1,117 +1,107 @@
 package com.hdc.web.service;
 
+import com.github.pagehelper.PageInfo;
+import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
-import com.hdc.entity.dto.ResultCode;
-import com.hdc.entity.vo.BusinessZoneView;
+import com.hdc.entity.dto.request.district.UpdateDistrictRequest;
+import com.hdc.entity.po.baseInfo.DistrictPo;
 import com.hdc.entity.vo.CityView;
 import com.hdc.entity.vo.DistrictView;
-import com.hdc.entity.vo.GscopeView;
 import com.hdc.web.utils.RestTemplateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import java.util.*;
 
 @Service
 public class DictionaryService {
+
     @Autowired
     private RestTemplateUtils restTemplateUtils;
 
-    public PagingResult<CityView> queryCities() {
-        List<CityView> cityViews=new ArrayList<>();
-        cityViews.add(new CityView(1, "上海"));
-        cityViews.add(new CityView(2, "北京"));
-        if (true) {
-            PagingResult<CityView> pagingResult = new PagingResult<>();
-            pagingResult.setData(cityViews);
-            return pagingResult;
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        PagingResult<CityView> result = new PagingResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
-    }
-
     /**
      * 行政区
-     *
      * @return
      */
-    public PagingResult<DistrictView> queryDistricts(String cityID) {
-        List<DistrictView> districtViews = new ArrayList<>();
-        districtViews.add(new DistrictView(1, "杨浦区"));
-        districtViews.add(new DistrictView(2, "虹口区"));
-        if (true) {
-            PagingResult<DistrictView> pagingResult = new PagingResult<>();
-            pagingResult.setData(districtViews);
-            return pagingResult;
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        PagingResult<DistrictView> result = new PagingResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
+    public DataResult<PageInfo<DistrictPo>> queryDistricts(Map<String, String> paramMap) {
+        DataResult<PageInfo<DistrictPo>> result = new DataResult<PageInfo<DistrictPo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_SEARCH_DISTRICT, paramMap, result.getClass());
         return result;
     }
 
     /**
-     * 官网城区
-     * @param cityID
+     * getDisInfoById
+     *
      * @return
      */
-    public PagingResult<DistrictView> queryWebDistricts(String cityID) {
-        List<DistrictView> districtViews = new ArrayList<>();
-        districtViews.add(new DistrictView(1, "杨浦区"));
-        districtViews.add(new DistrictView(2, "虹口区"));
-        if (true) {
-            PagingResult<DistrictView> pagingResult = new PagingResult<>();
-            pagingResult.setData(districtViews);
-            return pagingResult;
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        PagingResult<DistrictView> result = new PagingResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
+    public DataResult<DistrictView> getDisInfoById(Map<String, String> paramMap) {
+        DataResult<DistrictView> result = new DataResult<DistrictView>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_GTDISTRICTBYID, paramMap, result.getClass());
         return result;
     }
 
     /**
-     * 地理片区
+     * districtCheck
      *
      * @return
      */
-    public PagingResult<BusinessZoneView> queryBusinessZones(String districtID) {
-        List<BusinessZoneView> businessZoneViews = new ArrayList<>();
-        businessZoneViews.add(new BusinessZoneView(1, "世博园片区1"));
-        businessZoneViews.add(new BusinessZoneView(2, "世博园片区2"));
-        if (true) {
-            PagingResult<BusinessZoneView> pagingResult = new PagingResult<>();
-            pagingResult.setData(businessZoneViews);
-            return pagingResult;
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        PagingResult<BusinessZoneView> result = new PagingResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
+    public DataResult<Boolean> districtCheck(Map<String, String> paramMap) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_CHECKDISTRICTNAME, paramMap, result.getClass());
         return result;
     }
 
     /**
-     * 板块
+     * deleteDistrictById
      *
      * @return
      */
-    public PagingResult<GscopeView> queryGscopes(String districtID) {
-        List<GscopeView> gscopeViews = new ArrayList<>();
-        gscopeViews.add(new GscopeView(1, "新闸路板块1"));
-        gscopeViews.add(new GscopeView(2, "新闸路板块2"));
-        if (true) {
-            PagingResult<GscopeView> pagingResult = new PagingResult<>();
-            pagingResult.setData(gscopeViews);
-            return pagingResult;
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        PagingResult<GscopeView> result = new PagingResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
+    public DataResult<Integer> deleteDistrictById(Map<String, String> paramMap) {
+        DataResult<Integer> result = new DataResult<Integer>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_DELETEDISTRICTBYID, paramMap, result.getClass());
         return result;
     }
+
+    /**
+     * addDistrict
+     *
+     * @return
+     */
+    public DataResult<Integer> addDistrict(Map<String, String> paramMap) {
+        DataResult<Integer> result = new DataResult<Integer>();
+        UpdateDistrictRequest request = new UpdateDistrictRequest();
+        DistrictPo districtPo = new DistrictPo();
+        districtPo.setDistrictName(paramMap.get("districtName"));
+        districtPo.setLongitudes(Float.valueOf(paramMap.get("longitudes")));
+        districtPo.setLatitudes(Float.valueOf(paramMap.get("latitudes")));
+        districtPo.setSequence(Integer.valueOf(paramMap.get("sequence")));
+        districtPo.setShowInWeb(Boolean.valueOf(paramMap.get("showInWeb")));
+        districtPo.setCreateTime(new Date());
+        request.setModel(districtPo);
+        result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_ADDDISTRICT, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * updateDistrict
+     *
+     * @return
+     */
+    public DataResult<Integer> updateDistrict(Map<String, String> paramMap) {
+        DataResult<Integer> result = new DataResult<Integer>();
+        UpdateDistrictRequest request = new UpdateDistrictRequest();
+        DistrictPo districtPo = new DistrictPo();
+        districtPo.setDistrictID(Integer.valueOf(paramMap.get("districtID")));
+        districtPo.setDistrictName(paramMap.get("districtName"));
+        districtPo.setLongitudes(Float.valueOf(paramMap.get("longitudes")));
+        districtPo.setLatitudes(Float.valueOf(paramMap.get("latitudes")));
+        districtPo.setSequence(Integer.valueOf(paramMap.get("sequence")));
+        districtPo.setShowInWeb(Boolean.valueOf(paramMap.get("showInWeb")));
+        districtPo.setUpdateTime(new Date());
+        request.setModel(districtPo);
+        result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_UPDATEDISTRICT, request, result.getClass());
+        return result;
+    }
+
 }

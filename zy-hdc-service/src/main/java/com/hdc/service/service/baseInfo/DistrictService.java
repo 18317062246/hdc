@@ -125,6 +125,7 @@ public class DistrictService {
      * 检查行政区名字是否存在
      */
     public Boolean checkDistrictName(CheckDistrictNameRequest request) {
+        request.setCityId(authUserUtils.getCurrentCityId());
         return districtDao.checkDistrictNameRequest(request);
     }
 }

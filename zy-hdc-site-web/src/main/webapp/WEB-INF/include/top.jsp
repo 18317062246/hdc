@@ -36,8 +36,8 @@
             <li class="layui-nav-item ${urlRouteName=='estatemanage'?'layui-this':''}">
                 <a href='/EstateManage/estate'><i class='iconfont'>&#xe657;</i><br /><span class="menuName">楼盘管理</span></a>
             </li>
-            <li class="layui-nav-item ${urlRouteName=='dictionarylist'?'layui-this':''}">
-                <a href='/DictionaryList/district'><i class='iconfont'>&#xe63c;</i><br /><span class="menuName">字典参数</span></a>
+            <li class="layui-nav-item ${urlRouteName=='dictionaryList' ? 'layui-this' : ''}">
+                <a href='/dictionaryList/district'><i class='iconfont'>&#xe63c;</i><br /><span class="menuName">字典参数</span></a>
             </li>
             <li class="layui-nav-item ${urlRouteName=='schoolmanage'?'layui-this':''}">
                  <a href='/SchoolManage/school'>
@@ -56,3 +56,4 @@
             </li>
         </ul>
     </div>
+</div>

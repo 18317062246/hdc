@@ -4,9 +4,9 @@ $(function () {
     var pageCount = "";
     var closeIndex;
     var pagezt = 0;
-    var DistrictName = "";
-    var ShowInWeb = false;
-    var DataCount = 0;
+    var districtName = "";
+    var showInWeb = false;
+    var dataCount = 0;
     $(".layui-field-box a").eq(0).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
 
     /*数据加载*/
@@ -14,73 +14,74 @@ $(function () {
         OpenLoading();
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-districtload",
-            data: { "index": index, "PageSize": 10, "DIstrictName": "" },
+            url: "/dictionaryList/district/list",
+            dataType : 'json',
+            data: { "pageIndex": index, "pageSize": 10, "districtNameMatch": "" },
             success: function (res) {
                 if (res != null) {
-                    if (res.Message != null) {
-                        layui.use(['layer', 'form'], function () { layer.msg(res.Message, { icon: 2 }); });
+                    if (res.message != null) {
+                        layui.use(['layer', 'form'], function () { layer.msg(res.message, { icon: 2 }); });
                         CloseLoading();
                         return;
                     }
                     $("tbody").empty();
-                    if ($(res["Data"]).length > 0) {
-                        $(res["Data"]).each(function (index, value) {
-                            var time = res["Data"][index].UpdateTime;
-                            var timestr = new Date(parseInt(time) * 1000);
-                            var times = timestr.toLocaleString().replace(/年|月/g, "-").replace(/日/g, " ");
-                            res["Data"][index].UpdateTime = times;
-
-
-                            if (res["Data"][index].ShowInWeb == true) {
-                                res["Data"][index].ShowInWeb = "是";
+                    let data = res.result.list;
+                    if (data.length > 0) {
+                        $(data).each(function (index, value) {
+                            if (data[index].showInWeb == true) {
+                                data[index].showInWeb = "是";
                             } else {
-                                res["Data"][index].ShowInWeb = "否";
+                                data[index].showInWeb = "否";
                             }
+                            let html = `<tr>
+                                                <td>${data[index].districtID}</td>
+                                                <td>${data[index].districtName}</td>
+                                                <td>${data[index].sequence}</td>
+                                                <td>${data[index].showInWeb}</td>
+                                                <td>${data[index].updateTime}</td>
+                                                <td>
+                                                    <button class="layui-btn layui-btn-primary layui-btn-small op-edit" keyid='${data[index].districtID}'>编辑</button>
+                                                    <button class="layui-btn layui-btn-primary  layui-btn-small op-del" keyid='${data[index].districtID}'>删除</button>
+                                                </td>
+                                           </tr>`;
+                            $(html).appendTo("tbody");
                         })
-
-                        pageCount = Math.ceil(res.TotalCount / 10);
-                        DataCount = res.TotalCount;
-                        if ($(".pageCount").text() != "") { $(".pageCount").text("共" + pageCount + "页，" + DataCount + "条数据"); };
-
-                        $("#DistrictInfo").tmpl(res["Data"]).appendTo("tbody");
-
+                        // $("#districtInfo").tmpl(data).appendTo("#rows");
                         $(".op-edit").bind("click", deitclick);
                         $(".op-del").bind("click", deleteclick);
-
                     } else {
-                        var notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
+                        let notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
                         $(notHtml).appendTo("tbody");
                     }
-
-                    pagecount = Math.ceil(res.TotalCount / 10);
+                    pagecount = Math.ceil(res.total / 10);
+                    DataCount = res.total;
+                    if ($(".pageCount").text() != "") { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); };
                     if (pagezt == 0) {
                         FyCSH();
                     }
-                    CloseLoading();
+                    CloseLoading();;
                 }
-
             },
             error: function () {
                 layer.msg('加载失败', { icon: 2 });
             }
         });
-
     }
+
     DIstrictLoab();
 
-    /*新增*/
     var checkzjbj = 0;
-    var AddDistrict = function (LinelModel) {
+    function AddDistrict(LinelModel) {
         $.ajax({
-            url: "/DictionaryList/dic-districtadd",
+            url: "district/addDistrict",
             type: "POST",
+            /*新增*/
             data: LinelModel,
             success: function (res) {
-                if (res == "0") {
+                if (res.result > "0") {
                     layer.msg('新增成功', { icon: 1 });
                     DIstrictLoab();
-                    ShowInWeb = false;
+                    showInWeb = false;
                     layer.close(closeIndex);
                 } else {
                     layer.msg(res.Message, { icon: 2 });
@@ -93,17 +94,17 @@ $(function () {
         });
     }
     /*编辑*/
-    var updateKid = "";
-    var deletekid = "";
-    var DistrictEtd = function (LinelModel) {
+    let updateKid = "";
+    let deletekid = "";
+    function DistrictEtd(LinelModel) {
         $.ajax({
-            type: "Post",
-            url: "/DictionaryList/dic-districtedit",
+            type: "POST",
+            url: "district/updateDistrict",
             data: LinelModel,
             success: function (res) {
-                if (res == "0") {
+                if (res.result == "1") {
                     layer.msg('修改成功', { icon: 1 });
-                    ShowInWeb = false;
+                    showInWeb = false;
                     DIstrictLoab();
                     layer.close(closeIndex);
                 } else {
@@ -116,13 +117,13 @@ $(function () {
         });
     }
     /*删除*/
-    var DeleteDistrict = function (kid) {
+    function DeleteDistrict(kid) {
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-districtdelete",
-            data: { "disId": kid },
+            url: "district/deleteDistrictById",
+            data: { "districtId": kid },
             success: function (res) {
-                if (res == "0") {
+                if (res.result == "1") {
                     layer.msg('删除成功', { icon: 1 });
                     DIstrictLoab();
                 } else {
@@ -135,36 +136,40 @@ $(function () {
         });
     }
     /*根据ID查询出信息*/
-    var GetDistInfoByID = function (DIsid) {
+    function GetDistInfoByID (DIsid) {
         OpenLoading();
+        if (DIsid == '') {
+            layer.msg('编号ID为空，请检查数据！', { icon: 2 });
+            return;
+        }
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-districtgetbyid",
-            data: { "disId": DIsid },
+            url: "district/getDisInfoById",
+            data: { "districtId": DIsid },
             success: function (res) {
-                if (res.ResultNo < 0) {
-                    layer.msg(res.Message, { icon: 3 });
+                if (res.resultNo < 0) {
+                    layer.msg(res.message, { icon: 3 });
                     CloseLoading();
                     return;
                 }
-                var obj = $.parseJSON(res);
-                $(".DistrictName").val(obj.DistrictName);
-                $(".Longitudes").val(obj.Longitudes);
-                $(".Latitudes").val(obj.Latitudes);
-                $(".DistrictID").val(obj.DistrictID);
-                $(".CreateTime").val(obj.CreateTime);
-                $(".UpdateTime").val(obj.UpdateTime);
-                DistrictName = obj.DistrictName;
+                var obj = res.result;
+                $(".districtName").val(obj.districtName);
+                $(".longitudes").val(obj.longitudes);
+                $(".latitudes").val(obj.latitudes);
+                $(".districtID").val(obj.districtID);
+                $(".createTime").val(obj.createTime);
+                $(".updateTime").val(obj.updateTime);
+                districtName = obj.districtName;
 
-                $(".DisSequence").find("input").val(obj.Sequence);
-                $(".MetroSort").val(obj.Sequence);
+                $(".disSequence").find("input").val(obj.sequence);
+                $(".metroSort").val(obj.sequence);
 
-                ShowInWeb = obj.ShowInWeb;
-                if (obj.ShowInWeb == true) {
-                    $(".ShowWeb").next().attr("class", "layui-unselect layui-form-checkbox layui-form-checked");
-                    $(".ShowWeb").prop("checked", "true");
-                } else if (obj.ShowInWeb == false) {
-                    $(".ShowWeb").next().attr("class", "layui-unselect layui-form-checkbox");
+                showInWeb = obj.showInWeb;
+                if (obj.showInWeb == true) {
+                    $(".showWeb").next().attr("class", "layui-unselect layui-form-checkbox layui-form-checked");
+                    $(".showWeb").prop("checked", "true");
+                } else if (obj.showInWeb == false) {
+                    $(".showWeb").next().attr("class", "layui-unselect layui-form-checkbox");
                 }
                 layui.use('form', function () {
                     var $ = layui.jquery,
@@ -180,15 +185,14 @@ $(function () {
 
     }
 
-
     /*检查行政区是否存在*/
-    var checkDis = function (DisName, DisID) {
+    function checkDis(districtName, districtId, cityId) {
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-districtcheck",
-            data: { "disName": DisName, "disId": DisID },
+            url: "district/districtCheck",
+            data: { "cityId": cityId, "districtId": districtId, "districtName": districtName },
             success: function (res) {
-                if (res.Result) {
+                if (!res.result) {
                     layer.msg("该行政区已经存在", { icon: 2 });
                 }
             },
@@ -198,14 +202,12 @@ $(function () {
         });
     }
 
-
-
     /*点击编辑*/
-    var deitclick = function () {
+    function deitclick() {
         updateKid = $(this).attr("keyid");
         GetDistInfoByID(updateKid);
         checkzjbj = 2;
-        var index = layer.open({
+        let index = layer.open({
             title: "编辑行政区",
             type: 1,
             skin: 'layui-layer-demo',
@@ -215,31 +217,31 @@ $(function () {
             content: $(".AddDataHtml").html(),
             moveEnd: function () { MoveEnd() },
             cancel: function () {
-                ShowInWeb = false;
+                showInWeb = false;
             }
         });
         layui.use('form', function () {
-            var $ = layui.jquery,
+            let $ = layui.jquery,
                 form = layui.form();
             form.render(); /*刷新select选择框渲染*/
         });
         /*取消添加楼盘数据*/
         $(".cancelAdd").click(function () {
             layer.close(index);
-            ShowInWeb = false;
+            showInWeb = false;
         })
         closeIndex = index;
 
         /*
-        $(".DistrictName").eq(1).blur(function () {
-                    checkDis($(".DistrictName").eq(1).val(), updateKid);
+        $(".districtName").eq(1).blur(function () {
+                    checkDis($(".districtName").eq(1).val(), updateKid);
                 });
        */
     }
 
 
     /*点击删除*/
-    var deleteclick = function () {
+    function deleteclick() {
         deletekid = $(this).attr("keyid");
         layer.confirm('确定要删除此条数据吗？', {
             btn: ['确认', '取消']
@@ -252,7 +254,6 @@ $(function () {
     }
 
 
-
     layui.use('form', function () {
         var $ = layui.jquery,
             form = layui.form();
@@ -260,10 +261,10 @@ $(function () {
         /*新增更新提交*/
         form.on('submit(go)', function (data) {
             var Model = data.field;
-            if (ShowInWeb == true) {
+            if (showInWeb == true) {
                 Model[7].value = true;
             }
-            if (ShowInWeb == false) {
+            if (showInWeb == false) {
                 Model[7].value = false;
             }
             if (checkzjbj == 2) {
@@ -295,7 +296,7 @@ $(function () {
     });
 
     /*显示排序*/
-    Sorting(".MetroSort")
+    Sorting(".metroSort")
 
     /*分页初始化*/
     var FyCSH = function () {
@@ -311,10 +312,10 @@ $(function () {
                 jump: function (obj, first) {
                     /*得到了当前页，用于向服务端请求对应数据*/
                     var curr = obj.curr;
-                    if (curr == index) { $(".pageCount").text("共" + pageCount + "页，" + DataCount + "条数据"); return; } /*阻止二次查询*/
+                    if (curr == index) { $(".pageCount").text("共" + pageCount + "页，" + dataCount + "条数据"); return; } /*阻止二次查询*/
                     index = curr;
                     DIstrictLoab();
-                    $(".pageCount").text("共" + pageCount + "页，" + DataCount + "条数据");
+                    $(".pageCount").text("共" + pageCount + "页，" + dataCount + "条数据");
                 }
             });
         });
@@ -332,17 +333,17 @@ $(function () {
             scrollbar: false,
             area: ['530px', '460px'],
             content: $(".AddDataHtml").html(),
-            cancel: function () { ShowInWeb = false; },
+            cancel: function () { showInWeb = false; },
             moveEnd: function () { MoveEnd(); },
         });
 
         /*取消添加楼盘数据*/
         $(".cancelAdd").click(function () {
-            ShowInWeb = false;
+            showInWeb = false;
             layer.close(index);
         });
         closeIndex = index;
-        $(".layui-layer-page .MetroSort").val("1");
+        $(".layui-layer-page .metroSort").val("1");
 
         layui.use('form', function () {
             var $ = layui.jquery,
@@ -350,8 +351,8 @@ $(function () {
             form.render();
         });
 
-        $(".DistrictName").eq(1).blur(function () {
-            checkDis($(".DistrictName").eq(1).val(), 0);
+        $(".districtName").eq(1).blur(function () {
+            checkDis($(".districtName").eq(1).val(), 0,0);
         });
 
 
@@ -361,7 +362,7 @@ $(function () {
         var $ = layui.jquery,
             form = layui.form();
         form.on('checkbox(CheckShowWeb)', function (data) {
-            ShowInWeb = data.elem.checked;
+            showInWeb = data.elem.checked;
         });
     });
 });
