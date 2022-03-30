@@ -1,6 +1,7 @@
 package com.hdc.service.controller.third;
 
 import com.github.pagehelper.PageInfo;
+import com.hdc.entity.dto.ApiDataResult;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.third.AddSimpleEstateRequest;
 import com.hdc.entity.dto.request.third.GetHouseByHouseKeyIdRequest;
@@ -34,8 +35,8 @@ public class ThirdController {
     @ApiOperation(value = "A+/CCAI回写建筑面积，锁定房间")
     @PostMapping("lockHouse")
     @ResponseBody
-    public DataResult<Boolean> lockHouse(@RequestBody LockHouseRequest request) {
-        return DataResult.Success(thirdService.lockHouse(request));
+    public ApiDataResult<Boolean> lockHouse(@RequestBody LockHouseRequest request) {
+        return thirdService.lockHouse(request);
     }
 
     /**
@@ -44,8 +45,8 @@ public class ThirdController {
     @ApiOperation(value = " 根据housekeyid 获取house信息")
     @PostMapping("getHouseByHouseKeyId")
     @ResponseBody
-    public DataResult<HousePo> getHouseByHouseKeyId(@RequestBody GetHouseByHouseKeyIdRequest request) {
-        return DataResult.Success(thirdService.getHouseByHouseKeyId(request));
+    public ApiDataResult<HousePo> getHouseByHouseKeyId(@RequestBody GetHouseByHouseKeyIdRequest request) {
+        return thirdService.getHouseByHouseKeyId(request);
     }
 
     /**
@@ -54,8 +55,8 @@ public class ThirdController {
     @ApiOperation(value = "根据筛选条件获取house信息")
     @PostMapping("getHousesByCriteria")
     @ResponseBody
-    public DataResult<PageInfo<HouseByThirdPo>> getHousesByCriteria(@RequestBody GetHousesByCriteriaRequest request) {
-        return DataResult.Success(thirdService.getHousesByCriteria(request));
+    public ApiDataResult<PageInfo<HouseByThirdPo>> getHousesByCriteria(@RequestBody GetHousesByCriteriaRequest request) {
+        return thirdService.getHousesByCriteria(request);
     }
 
     /**
@@ -64,7 +65,7 @@ public class ThirdController {
     @ApiOperation(value = "A+/CCAI回写建筑面积，锁定房间")
     @PostMapping("addSimpleEstate")
     @ResponseBody
-    public DataResult<Boolean> addSimpleEstate(@RequestBody AddSimpleEstateRequest request) {
-        return DataResult.Success(thirdService.addSimpleEstate(request));
+    public ApiDataResult<Boolean> addSimpleEstate(@RequestBody AddSimpleEstateRequest request) {
+        return thirdService.addSimpleEstate(request);
     }
 }

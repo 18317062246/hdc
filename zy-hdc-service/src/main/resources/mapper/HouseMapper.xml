@@ -176,7 +176,7 @@
     </select>
 
 
-    <select id="getHousesByThird"  parameterType="com.hdc.entity.po.criteria.HouseByThirdCriteria" resultType="com.hdc.entity.po.house.HouseByThirdPo">
+    <select id="getHousesByThird"  parameterType="com.hdc.entity.po.criteria.HouseByThirdCriteria" resultType="com.hdc.entity.po.third.HouseByThirdPo">
         SELECT TotalCount,
         H.HouseID,
         H.EstateName,

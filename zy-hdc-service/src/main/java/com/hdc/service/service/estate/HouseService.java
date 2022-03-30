@@ -22,6 +22,7 @@ import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.house.*;
 import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.dao.baseInfo.EnumItemDao;
+import com.hdc.service.dao.baseInfo.RecycleBinDao;
 import com.hdc.service.dao.estate.BuildingDao;
 import com.hdc.service.dao.estate.EstateDao;
 import com.hdc.service.dao.estate.HouseDao;
@@ -56,6 +57,10 @@ public class HouseService {
     private EnumItemDao enumItemDao;
     @Autowired
     private ServiceAppConfig serviceAppConfig;
+
+
+    @Autowired
+    private RecycleBinDao recycleBinDao;
 
 
     @Autowired
@@ -202,11 +207,10 @@ public class HouseService {
 
         if (serviceAppConfig.cityShortEname.equals("cd")) {
             //根据栋座id 查询回收站所有房间xupptodo
-//            var recyclees = recycleBinDao.IsHouseExitsRecycle(dto.BuildingID, nos);
-//            if (recyclees)
-//            {
-//                return ApiResult.Fail<bool>(ErrorCode.HouseInRecycleMsg, ErrorCode.HouseInRecycle);
-//            }
+            Boolean recyclees = recycleBinDao.isHouseExitsRecycle(dto.getBuildingID(), nos);
+            if (recyclees) {
+                throw new RuntimeException(ResultCode.HouseInRecycle.getCode().toString());
+            }
         }
 
         //设置户型信息
@@ -381,11 +385,12 @@ public class HouseService {
         dto.setBuildingID(building.getBuildingID());
 
         //根据栋座id和房间号 查询回收站是否存在 xupptodo
-//        var recyclees = recycleBinDao.IsHouseExitsRecycle(dto.BuildingID, new List<string>() { dto.RoomNo });
-//        if (recyclees)
-//        {
-//            return ApiResult.Fail<long>(ErrorCode.HouseInRecycleMsg, ErrorCode.HouseInRecycle);
-//        }
+        List<String> rooms=new ArrayList<>();
+        rooms.add(dto.getRoomNo());
+        Boolean recyclees = recycleBinDao.isHouseExitsRecycle(dto.getBuildingID(),rooms);
+        if (recyclees) {
+            throw new RuntimeException(ResultCode.HouseInRecycle.getCode().toString());
+        }
         //房号规则验证
         List<EnumItemPo> filterEnum = listEnumItem.stream().filter(x -> x.getItemName().equals("住宅")).collect(Collectors.toList())
                 .stream().filter(y -> y.getItemID().equals(building.getBuildingType())).collect(Collectors.toList());

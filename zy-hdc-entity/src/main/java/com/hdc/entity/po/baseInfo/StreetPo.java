@@ -16,8 +16,6 @@ public class StreetPo {
     public Integer cityID;
     public Integer districtID;
     public String districtName;
-    public Integer gscopeID;
-    public String gscopeName;
     /**
      * 名称
      **/

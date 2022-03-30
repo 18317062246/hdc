@@ -1,5 +1,6 @@
 package com.hdc.service.controller.baseInfo;
 
+import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.street.*;
 import com.hdc.entity.po.baseInfo.StreetPo;
@@ -70,7 +71,7 @@ public class StreetController {
     @ApiOperation(value = "搜索街道")
     @PostMapping("searchStreet")
     @ResponseBody
-    public DataResult<List<StreetPo>> searchStreet(@RequestBody SearchStreetRequest request) {
+    public DataResult<PageInfo<StreetPo>> searchStreet(@RequestBody SearchStreetRequest request) {
         return DataResult.Success(streetService.searchStreet(request));
     }
 }

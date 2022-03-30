@@ -17,7 +17,12 @@ public interface RecycleBinMapper {
 
     List<RecycleBinPo> searchByCriteria(RecycleBinCriteria request);
 
-    Integer batchDeleteHouse(@Param("ids")List<Long> houseIdList);
+    Integer batchDeleteHouse(@Param("ids") List<Long> houseIdList);
 
-    Integer batchRestoreHouse(@Param("ids")List<Long> houseIdList);
+    Integer batchRestoreHouse(@Param("ids") List<Long> houseIdList);
+
+    /**
+     * 新增房间是否存在回收站
+     */
+    List<RecycleBinPo> isHouseExitsRecycle(@Param("buildingId") Long buildingId, @Param("roomNos") List<String> roomNos);
 }

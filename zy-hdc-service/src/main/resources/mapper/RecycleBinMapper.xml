@@ -79,4 +79,16 @@
         @OperationType = 'RESTORE',
         @HouseIDs = @IDs
     </select>
+
+    <!--新增房间是否存在回收站-->
+    <select id="isHouseExitsRecycle"  resultType="com.hdc.entity.po.baseInfo.RecycleBinPo">
+        <include refid="selectFromRecycleBin" />
+      WHERE IsDelete = 0 AND IsRecycleBin = 1 AND R.BuildingID =#{buildingId}
+        <if test="roomNos!=null and roomNos.size() >0">
+            AND RoomNo IN
+            <foreach collection="roomNos" item="item" index="index" open="(" close=")" separator=",">
+             #{item}
+            </foreach>
+        </if>
+    </select>
 </mapper>

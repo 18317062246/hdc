@@ -3,7 +3,7 @@ package com.hdc.entity.po.criteria;
 import lombok.Data;
 
 @Data
-public class StreetCriteria {
+public class StreetCriteria extends BaseCriteria{
     public Integer streetID;
     public Integer cityID;
     public Integer districtID;
@@ -16,4 +16,10 @@ public class StreetCriteria {
      * 全拼音
      **/
     public String streetNameFullPY;
+
+    public String orderBySQL = orderBySQL();
+    @Override
+    public String orderBySQL() {
+        return " Sequence ASC ,UpdateTime DESC ";
+    }
 }

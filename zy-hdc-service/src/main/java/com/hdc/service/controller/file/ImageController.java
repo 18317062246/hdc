@@ -33,7 +33,7 @@ public class ImageController {
     @ApiOperation(value = "上传文件")
     @PostMapping("uploadFile")
     @ResponseBody
-    public DataResult<FileResponse> uploadFile(@RequestBody FileRequest request) {
+    public DataResult<FileResponse> uploadFile(MultipartFile request) throws IOException {
         return DataResult.Success(imageService.uploadFile(request));
     }
 
