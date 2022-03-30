@@ -31,6 +31,9 @@ public class StreetDao implements IBaseDao<StreetPo, Integer> {
     @Resource
     private AuthUserUtils authUserUtils;
 
+    /**
+     * 添加街道信息
+     */
     @Override
     public StreetPo insert(StreetPo t) {
         t.setCreateTime(new Date());
@@ -49,7 +52,9 @@ public class StreetDao implements IBaseDao<StreetPo, Integer> {
         return null;
     }
 
-
+    /**
+     * 更新街道信息
+     */
     @Override
     public Integer updateById(StreetPo t) {
         t.setUpdateTime(new Date());
@@ -58,12 +63,18 @@ public class StreetDao implements IBaseDao<StreetPo, Integer> {
         return streetMapper.updateById(t);
     }
 
+    /**
+     * 根据id查找街道信息
+     */
     @Override
     public StreetPo getById(Integer integer) {
         StreetPo byId = streetMapper.getById(integer);
         return byId;
     }
 
+    /**
+     * 搜索街道
+     */
     public PageInfo<StreetPo> searchStreet(StreetCriteria request) {
         PageHelper.startPage(request.getPageIndex(), request.getPageSize());
         List<StreetPo> resultList = streetMapper.searchStreet(request);
@@ -71,10 +82,16 @@ public class StreetDao implements IBaseDao<StreetPo, Integer> {
         return pageResult;
     }
 
+    /**
+     * 根据街道id列表删除街道
+     */
     public Integer deleteStreetById(DeleteStreetByIdRequest request){
         return streetMapper.deleteStreetById(request.getStreetId());
     }
 
+    /**
+     * 检查是否重复
+     */
     public Boolean checkStreetName(CheckStreetNameRequest request){
         Integer integer = streetMapper.checkStreetName(request.getStreetId(),request.getStreetName(),request.getCityID());
         if(integer > 0){

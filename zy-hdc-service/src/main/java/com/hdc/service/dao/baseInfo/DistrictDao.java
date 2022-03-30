@@ -29,6 +29,10 @@ public class DistrictDao implements IBaseDao<DistrictPo, Integer> {
     private DistrictMapper districtMapper;
     @Resource
     private AuthUserUtils authUserUtils;
+
+    /**
+     * 添加行政区信息
+     */
     @Override
     public DistrictPo insert(DistrictPo t) {
         t.setCreateTime(new Date());
@@ -45,6 +49,9 @@ public class DistrictDao implements IBaseDao<DistrictPo, Integer> {
         return null;
     }
 
+    /**
+     * 更新行政区信息
+     */
     @Override
     public Integer updateById(DistrictPo t) {
         t.setUpdateTime(new Date());
@@ -53,11 +60,18 @@ public class DistrictDao implements IBaseDao<DistrictPo, Integer> {
         return districtMapper.updateById(t);
     }
 
+    /**
+     * 根据id查找行政区信息
+     */
     @Override
     public DistrictPo getById(Integer integer) {
         return districtMapper.getById(integer);
     }
 
+
+    /**
+     * 搜索行政区
+     */
     public PageInfo<DistrictPo> searchDistrict(DistrictCriteria request) {
         request.setCityId(authUserUtils.getCurrentCityId());
         PageHelper.startPage(request.getPageIndex(), request.getPageSize());
@@ -67,14 +81,26 @@ public class DistrictDao implements IBaseDao<DistrictPo, Integer> {
         return pageResult;
     }
 
+
+    /**
+     * 根据行政区id列表批量删除行政区
+     */
     public Integer deleteDistrict(DeleteDistrictByIdRequest request){
         return districtMapper.deleteStation(request.getDistrictId(),authUserUtils.getCurrentUserInfo().getUserNo(),authUserUtils.getCurrentUserInfo().getUserName());
     }
 
+
+    /**
+     * 检查是否重复
+     */
     public Boolean checkDistrictNameRequest(CheckDistrictNameRequest request){
         Integer integer = districtMapper.checkDistrictNameRequest(request.getDistrictId(),request.getDistrictName(),request.getCityId());
         return integer == 0;
     }
+
+    /**
+     * 检查是否可删除
+     */
     public List<String> checkDelete(DeleteDistrictByIdRequest request){
         return districtMapper.checkDelete(request.getDistrictId());
     }

@@ -33,6 +33,9 @@ public class StoreDao implements IBaseDao<StorePo, Integer> {
     @Resource
     private AuthUserUtils authUserUtils;
 
+    /**
+     * 添加门店信息
+     */
     @Override
     public StorePo insert(StorePo t) {
         t.setCreateTime(new Date());
@@ -47,12 +50,18 @@ public class StoreDao implements IBaseDao<StorePo, Integer> {
         return null;
     }
 
+    /**
+     * 更新门店信息
+     */
     @Override
     public Integer updateById(StorePo t) {
         t.setUpdateTime(new Date());
         return storeMapper.updateById(t);
     }
 
+    /**
+     * 根据id查找门店信息
+     */
     @Override
     public StorePo getById(Integer integer) {
         StorePo byId = storeMapper.getById(integer);
@@ -60,6 +69,9 @@ public class StoreDao implements IBaseDao<StorePo, Integer> {
         return byId;
     }
 
+    /**
+     * 搜索门店
+     */
     public PageInfo<StorePo> searchStation(StoreCriteria request) {
         request.setCityId(authUserUtils.getCurrentCityId());
         PageHelper.startPage(request.getPageIndex(), request.getPageSize());
@@ -68,10 +80,16 @@ public class StoreDao implements IBaseDao<StorePo, Integer> {
         return pageResult;
     }
 
+    /**
+     * 根据门店id列表批量删除门店
+     */
     public Integer deleteStore(DeleteStoreRequest request){
         return storeMapper.deleteStore(request.getStoreId());
     }
 
+    /**
+     * 检查是否重复
+     */
     public Boolean checkStoreName(CheckStoreNameRequest request){
         Integer integer = storeMapper.checkStoreName(request.getStoreId(),request.getStoreName(),request.getCityID());
         if(integer > 0){

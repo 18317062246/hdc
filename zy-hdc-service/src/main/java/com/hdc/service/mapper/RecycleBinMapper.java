@@ -15,10 +15,19 @@ import java.util.List;
 @Repository
 public interface RecycleBinMapper {
 
+    /**
+     *回收站列表
+     */
     List<RecycleBinPo> searchByCriteria(RecycleBinCriteria request);
 
+    /**
+     *批量删除回收站
+     */
     Integer batchDeleteHouse(@Param("ids") List<Long> houseIdList);
 
+    /**
+     *批量恢复回收站
+     */
     Integer batchRestoreHouse(@Param("ids") List<Long> houseIdList);
 
     /**
