@@ -4,16 +4,13 @@ $(function () {
     var checkzjbj = 0;
     var index = 1;
     var RegName = "";
-    var Updatetime = "";
     var closeIndex;
     var pagezt = 0;
-    var pagecount = "";
+    var pageCount = 0;
     var RegionName = "";
-    var searchFormD = {};
-    var pageindex = 1;
     var SchoolSeletype = "dlpq";
     var DistrictSearchName = "";
-    var DataCount = 0;
+    var dataCount = 0;
     $(".layui-field-box a").eq(1).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
     /*数据加载*/
     var Regions = function () {
@@ -41,9 +38,9 @@ $(function () {
                         let notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
                         $(notHtml).appendTo("tbody");
                     }
-                    pagecount = Math.ceil(res.total / 10);
-                    DataCount = res.total;
-                    if ($(".pageCount").text() != "") { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); };
+                    pageCount = Math.ceil(res.result.total / 10);
+                    dataCount = res.result.total;
+                    if ($(".pageCount").text() != "") { $(".pageCount").text("共" + pageCount + "页，" + dataCount + "条数据"); };
                     if (pagezt == 0) {
                         FyCSH();
                     }
@@ -287,15 +284,15 @@ $(function () {
 
             laypage({
                 cont: 'page',
-                pages: pagecount,
+                pages: pageCount,
                 skin: '#BC0000',
                 jump: function (obj, first) {
                     /*得到了当前页，用于向服务端请求对应数据*/
                     var curr = obj.curr;
-                    if (curr == index) { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); return; } /*阻止二次查询*/
+                    if (curr == index) { $(".pageCount").text("共" + pageCount + "页，" + dataCount + "条数据"); return; } /*阻止二次查询*/
                     index = curr;
                     Regions();
-                    $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据");
+                    $(".pageCount").text("共" + pageCount + "页，" + dataCount + "条数据");
                 }
             });
         });

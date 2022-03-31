@@ -1,7 +1,7 @@
 /// <reference path="../../lib/jquery.min.js" />
 $(function () {
     var index = 1;
-    var pageCount = "";
+    var pageCount = 0;
     var closeIndex;
     var pagezt = 0;
     var districtName = "";
@@ -41,9 +41,9 @@ $(function () {
                         let notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
                         $(notHtml).appendTo("tbody");
                     }
-                    pagecount = Math.ceil(res.total / 10);
-                    DataCount = res.total;
-                    if ($(".pageCount").text() != "") { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); };
+                    pageCount = Math.ceil(res.result.total / 10);
+                    dataCount = res.result.total;
+                    if ($(".pageCount").text() != "") { $(".pageCount").text("共" + pageCount + "页，" + dataCount + "条数据"); };
                     if (pagezt == 0) {
                         FyCSH();
                     }
