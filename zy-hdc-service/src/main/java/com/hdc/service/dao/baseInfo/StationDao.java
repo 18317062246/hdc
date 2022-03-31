@@ -69,7 +69,6 @@ public class StationDao implements IBaseDao<StationPo, Integer> {
         PageHelper.startPage(request.getPageIndex(), request.getPageSize());
         List<StationPo> resultList = stationMapper.searchStation(request);
         PageInfo<StationPo> pageResult = new PageInfo<StationPo>(resultList);
-        pageResult.setTotal(resultList.size());
         return pageResult;
     }
 

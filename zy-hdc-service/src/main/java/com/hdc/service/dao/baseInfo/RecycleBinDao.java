@@ -39,7 +39,6 @@ public class RecycleBinDao {
         PageHelper.startPage(request.getPageIndex(), request.getPageSize());
         List<RecycleBinPo> resultList = recycleBinMapper.searchByCriteria(request);
         PageInfo<RecycleBinPo> pageResult = new PageInfo<RecycleBinPo>(resultList);
-        pageResult.setTotal(resultList.size());
         return pageResult;
     }
     /**

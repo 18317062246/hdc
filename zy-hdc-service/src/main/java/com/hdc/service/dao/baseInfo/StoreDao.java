@@ -77,7 +77,6 @@ public class StoreDao implements IBaseDao<StorePo, Integer> {
         PageHelper.startPage(request.getPageIndex(), request.getPageSize());
         List<StorePo> resultList = storeMapper.searchStore(request);
         PageInfo<StorePo> pageResult = new PageInfo<StorePo>(resultList);
-        pageResult.setTotal(resultList.size());
         return pageResult;
     }
 
