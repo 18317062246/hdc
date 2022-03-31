@@ -187,51 +187,51 @@ $(function () {
 
     //数据加载
     var Estates = function (data) {
-        OpenLoading();
-        var data = data || {};
-        data["PageIndex"] = index;
-        data["PageSize"] = pagesize;
-        $.ajax({
-            type: "POST",
-            url: "/EstateManage/estate-list",
-            data: data,
-            success: function (res) {
-                if (res != null) {
-                    $("tbody").empty();
-                    if($(res["Data"]).length > 0)
-                    {
-                        $(res["Data"]).each(function (index, value) {
-                            var time = res["Data"][index].CompletedYear;
-                            var timestr = new Date(parseInt(time.replace("/Date(", "").replace(")/", "")));
-                            var times = timestr.Format("yyyy");
-                            res["Data"][index].CompletedYear = times;
-                            var isLock = res["Data"][index].IsLock;
-                            res["Data"][index].IsLock = isLock?"已锁定":"未锁定";
-                        })
-                        $("#EstateMgrHomeTD").tmpl(res["Data"]).appendTo("tbody");
-                        $(".op-del").bind("click",delEstateItems); 
-                        layui.use('form', function () {
-                            var form = layui.form();
-                            form.render("checkbox");
-                        });
-                    }else{
-                        var notHtml = "<tr><td colspan=" + ($("#EstateMgrHomeTD").attr("length")) +">暂无数据</td></tr>";
-                        $(notHtml).appendTo("tbody");
-                    }
-                    pagecount = Math.ceil(res.TotalCount / pagesize);
-                    if (tempTotalCount != res.TotalCount) {
-                        tempTotalCount = res.TotalCount;
-                        FyCSH(res.TotalCount);
-                    }
-                    estate.btnSetDisStyle();
-                }
-                CloseLoading();
-            },
-            error: function () {
-                layer.msg('异常错误', { icon: 3 });
-                CloseLoading();
-            }
-        });
+        // OpenLoading();
+        // var data = data || {};
+        // data["PageIndex"] = index;
+        // data["PageSize"] = pagesize;
+        // $.ajax({
+        //     type: "POST",
+        //     url: "/EstateManage/estate-list",
+        //     data: data,
+        //     success: function (res) {
+        //         if (res != null) {
+        //             $("tbody").empty();
+        //             if($(res["Data"]).length > 0)
+        //             {
+        //                 $(res["Data"]).each(function (index, value) {
+        //                     var time = res["Data"][index].CompletedYear;
+        //                     var timestr = new Date(parseInt(time.replace("/Date(", "").replace(")/", "")));
+        //                     var times = timestr.Format("yyyy");
+        //                     res["Data"][index].CompletedYear = times;
+        //                     var isLock = res["Data"][index].IsLock;
+        //                     res["Data"][index].IsLock = isLock?"已锁定":"未锁定";
+        //                 })
+        //                 $("#EstateMgrHomeTD").tmpl(res["Data"]).appendTo("tbody");
+        //                 $(".op-del").bind("click",delEstateItems);
+        //                 layui.use('form', function () {
+        //                     var form = layui.form();
+        //                     form.render("checkbox");
+        //                 });
+        //             }else{
+        //                 var notHtml = "<tr><td colspan=" + ($("#EstateMgrHomeTD").attr("length")) +">暂无数据</td></tr>";
+        //                 $(notHtml).appendTo("tbody");
+        //             }
+        //             pagecount = Math.ceil(res.TotalCount / pagesize);
+        //             if (tempTotalCount != res.TotalCount) {
+        //                 tempTotalCount = res.TotalCount;
+        //                 FyCSH(res.TotalCount);
+        //             }
+        //             estate.btnSetDisStyle();
+        //         }
+        //         CloseLoading();
+        //     },
+        //     error: function () {
+        //         layer.msg('异常错误', { icon: 3 });
+        //         CloseLoading();
+        //     }
+        // });
     }
 
     Estates();  
