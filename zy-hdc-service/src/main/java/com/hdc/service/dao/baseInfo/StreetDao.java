@@ -79,6 +79,7 @@ public class StreetDao implements IBaseDao<StreetPo, Integer> {
         PageHelper.startPage(request.getPageIndex(), request.getPageSize());
         List<StreetPo> resultList = streetMapper.searchStreet(request);
         PageInfo<StreetPo> pageResult = new PageInfo<StreetPo>(resultList);
+        pageResult.setTotal(resultList.size());
         return pageResult;
     }
 
