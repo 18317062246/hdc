@@ -87,6 +87,7 @@ public class GscopeDao implements IBaseDao<GscopePo, Integer> {
         PageHelper.startPage(request.getPageIndex(), request.getPageSize());
         List<GscopePo> resultList = gscopeMapper.searchGscope(request);
         PageInfo<GscopePo> pageResult = new PageInfo<GscopePo>(resultList);
+        pageResult.setTotal(resultList.size());
         return pageResult;
     }
 }
