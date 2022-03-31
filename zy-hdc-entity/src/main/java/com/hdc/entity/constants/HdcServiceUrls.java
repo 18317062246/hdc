@@ -17,5 +17,30 @@ public class HdcServiceUrls {
     public static final String URL_DICTIONARY_ADDDISTRICT = "/district/addDistrict";
     /** 根据ID更新行政区信息 */
     public static final String URL_DICTIONARY_UPDATEDISTRICT = "/district/updateDistrict";
+    /** 添加地理片区 */
+    public static final String URL_BUSINESSZONE_ADDBUSINESSZONE = "/businessZone/addBusinessZone";
+    /** 搜索地理片区 */
+    public static final String URL_BUSINESSZONE_SEARCHBUSINESSZONE = "/businessZone/searchBusinessZone";
+    /** 更新地理片区 */
+    public static final String URL_BUSINESSZONE_UPDATEBUSINESSZONE = "/businessZone/updateBusinessZone";
+    /** 根据城市id和片区id查询地理片区信息 */
+    public static final String URL_BUSINESSZONE_GETBUSINESSZONEBYID = "/businessZone/getBusinessZoneById";
+    /** 根据地理片区id删除地理片区信息 */
+    public static final String URL_BUSINESSZONE_DELETEBUSINESSZONE = "/businessZone/deleteBusinessZone";
+    /** 检查地理片区名字是否存在 */
+    public static final String URL_BUSINESSZONE_CHECKBUSINESSZONENAME = "/businessZone/checkBusinessZoneName";
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 }

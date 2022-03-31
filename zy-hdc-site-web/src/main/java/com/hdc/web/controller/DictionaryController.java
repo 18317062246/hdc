@@ -3,6 +3,9 @@ package com.hdc.web.controller;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
+import com.hdc.entity.dto.request.businessZone.AddBusinessZoneRequest;
+import com.hdc.entity.dto.request.businessZone.CheckBusinessZoneNameRequest;
+import com.hdc.entity.po.baseInfo.BusinessZonePo;
 import com.hdc.entity.po.baseInfo.DistrictPo;
 import com.hdc.entity.vo.BusinessZoneView;
 import com.hdc.entity.vo.CityView;
@@ -26,12 +29,12 @@ public class DictionaryController {
     private DictionaryService dictionaryService;
 
     /**
-     * 查詢訂閱數據列表
+     * 字典参数-官网行政区
      *
-     * @return 返回訂閱數據列表
+     * @return
      */
     @GetMapping("district")
-    public String index(Model model) {
+    public String district(Model model) {
         model.addAttribute("urlRouteName","dictionaryList");
         model.addAttribute("Title","字典参数");
         return "dictionaryManage/dictionaryParameters";
@@ -73,4 +76,33 @@ public class DictionaryController {
         return dictionaryService.updateDistrict(paramMap);
     }
 
+    /**
+     * 字典参数-地理片区
+     *
+     * @return
+     */
+    @GetMapping("regions")
+    public String regions(Model model) {
+        model.addAttribute("urlRouteName","dictionaryList");
+        model.addAttribute("Title","字典参数");
+        return "dictionaryManage/businessZone";
+    }
+
+    @PostMapping("regions/list")
+    @ResponseBody
+    public DataResult<PageInfo<BusinessZonePo>> searchBusinessZone(@RequestParam Map<String, String> paramMap) {
+        return dictionaryService.searchBusinessZone(paramMap);
+    }
+
+    @PostMapping("regions/checkBusinessZoneName")
+    @ResponseBody
+    public DataResult<Boolean> checkBusinessZoneName(@RequestParam Map<String, String> paramMap) {
+        return dictionaryService.checkBusinessZoneName(paramMap);
+    }
+
+    @PostMapping("regions/addBusinessZone")
+    @ResponseBody
+    public DataResult<Integer> addBusinessZone(@RequestBody AddBusinessZoneRequest request) {
+        return dictionaryService.addBusinessZone(request);
+    }
 }

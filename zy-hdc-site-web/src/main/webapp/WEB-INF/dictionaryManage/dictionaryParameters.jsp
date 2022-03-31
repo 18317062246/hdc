@@ -12,14 +12,14 @@
     <jsp:include page="../include/top.jsp"/>
     <script type="text/x-jquery-tmpl" id="districtInfo">
         <tr>
-            <td>${districtID}</td>
-            <td>${districtName}</td>
-            <td>${sequence}</td>
-            <td>${showInWeb}</td>
-            <td>${updateTime}</td>
+            <td>{{= districtID}}</td>
+            <td>{{= districtName}}</td>
+            <td>{{= sequence}}</td>
+            <td>{{= showInWeb}}</td>
+            <td>{{= updateTime}}</td>
             <td>
-                <button class="layui-btn layui-btn-primary layui-btn-small op-edit" keyid='${districtID}'>编辑</button>
-                <button class="layui-btn layui-btn-primary  layui-btn-small op-del" keyid='${districtID}'>删除</button>
+                <button class="layui-btn layui-btn-primary layui-btn-small op-edit" keyid='{{= districtID}}'>编辑</button>
+                <button class="layui-btn layui-btn-primary  layui-btn-small op-del" keyid='{{= districtID}}'>删除</button>
             </td>
         </tr>
     </script>

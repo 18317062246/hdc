@@ -33,20 +33,8 @@ $(function () {
                             } else {
                                 data[index].showInWeb = "否";
                             }
-                            let html = `<tr>
-                                                <td>${data[index].districtID}</td>
-                                                <td>${data[index].districtName}</td>
-                                                <td>${data[index].sequence}</td>
-                                                <td>${data[index].showInWeb}</td>
-                                                <td>${data[index].updateTime}</td>
-                                                <td>
-                                                    <button class="layui-btn layui-btn-primary layui-btn-small op-edit" keyid='${data[index].districtID}'>编辑</button>
-                                                    <button class="layui-btn layui-btn-primary  layui-btn-small op-del" keyid='${data[index].districtID}'>删除</button>
-                                                </td>
-                                           </tr>`;
-                            $(html).appendTo("tbody");
                         })
-                        // $("#districtInfo").tmpl(data).appendTo("#rows");
+                        $("#districtInfo").tmpl(data).appendTo("#rows");
                         $(".op-edit").bind("click", deitclick);
                         $(".op-del").bind("click", deleteclick);
                     } else {

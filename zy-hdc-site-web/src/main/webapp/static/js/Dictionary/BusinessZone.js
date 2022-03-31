@@ -20,35 +20,29 @@ $(function () {
         OpenLoading();
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-regionsload",
-            data: { "index": index, "regName": RegName, "districtName": DistrictSearchName },
+            url: "regions/list",
+            data: { "pageIndex": index, "pageSize": 10, "zoneNameMatch": RegName, "districtNameMatch": DistrictSearchName },
             success: function (res) {
                 if (res != null) {
-                    if (res.Message != null) {
-                        layui.use(['layer', 'form'], function () { layer.msg(res.Message, { icon: 2 }); });
+                    if (res.message != null) {
+                        layui.use(['layer', 'form'], function () { layer.msg(res.message, { icon: 2 }); });
                         CloseLoading();
                         return;
                     }
                     $("tbody").empty();
-                    if ($(res["Data"]).length > 0) {
-                        $(res["Data"]).each(function (index, value) {
-                            var time = res["Data"][index].UpdateTime;
-                            var timestr = new Date(parseInt(time) * 1000);
-                            var times = timestr.toLocaleString().replace(/年|月/g, "-").replace(/日/g, " ");
-                            res["Data"][index].UpdateTime = times;
-                        })
-
-                        $("#RegiInfo").tmpl(res["Data"]).appendTo("tbody");
+                    let data = res.result.list;
+                    if (data.length > 0) {
+                        $("#RegiInfo").tmpl(data).appendTo("tbody");
 
                         $(".op-del").bind("click", RedDelete);
                         $(".op-edit").bind("click", RegEdit);
 
                     } else {
-                        var notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
+                        let notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
                         $(notHtml).appendTo("tbody");
                     }
-                    pagecount = Math.ceil(res.TotalCount / 10);
-                    DataCount = res.TotalCount;
+                    pagecount = Math.ceil(res.total / 10);
+                    DataCount = res.total;
                     if ($(".pageCount").text() != "") { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); };
                     if (pagezt == 0) {
                         FyCSH();
@@ -107,18 +101,27 @@ $(function () {
     }
 
     /*新增*/
-    var AddRegions = function (LinelModel) {
+    function AddRegions (fields) {
         $.ajax({
-            url: "/DictionaryList/dic-regionsadd",
+            url: "regions/addBusinessZone",
             type: "POST",
-            data: LinelModel,
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify({
+                "model": {
+                    "businessDistrictID": fields.districtID,
+                    "sequence": fields.sequence,
+                    "zoneID": fields.zoneID,
+                    "zoneName": fields.zoneName
+                }
+            }),
             success: function (res) {
-                if (res == "0") {
+                if (res.result > 0) {
                     layer.msg('新增成功', { icon: 1 });
                     layer.close(closeIndex);
                     Regions();
                 } else {
-                    layer.msg(res.Message, { icon: 2 });
+                    layer.msg(res.message, { icon: 2 });
                 }
             },
             error: function () {
@@ -168,10 +171,10 @@ $(function () {
     var CheckRegion = function (RegName, ZoID) {
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-regionscheck",
-            data: { "regionName": RegName, "zoId": ZoID },
+            url: "regions/checkBusinessZoneName",
+            data: { "zoneName": RegName, "zoneId": ZoID },
             success: function (res) {
-                if (res.Result) {
+                if (res.result) {
                     layer.msg("该地理片区已经存在", { icon: 2 });
                 }
             },
@@ -244,13 +247,13 @@ $(function () {
 
         /*新增更新获取值*/
         form.on('submit(go)', function (data) {
-            var Model = data.field;
+            let fields = data.aFields;
             if (checkzjbj == 1) {
                 /*调用编辑*/
                 layer.confirm('确定要修改当前信息吗？', {
                     btn: ['确认', '取消']
                 }, function () {
-                    RegionEdit(Model);
+                    RegionEdit(fields);
                 }, function () {
                     layer.close();
                 });
@@ -259,7 +262,7 @@ $(function () {
                 layer.confirm('确定要新增当前信息吗？', {
                     btn: ['确认', '取消']
                 }, function () {
-                    AddRegions(Model);/*调用新增*/
+                    AddRegions(fields);/*调用新增*/
                 }, function () {
                     layer.close();
                 });
