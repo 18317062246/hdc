@@ -469,7 +469,7 @@
     </update>
 
     <!--根据房间映射表查询栋座信息-->
-    <select id="getORMHouseID" parameterType="java.lang.String" resultType="com.hdc.entity.po.house.ORMHouseIDPo">
+    <select id="getOrmHouseId" parameterType="java.lang.String" resultType="com.hdc.entity.po.house.ORMHouseIDPo">
         SELECT [HouseID]
                 ,[HouseCode]
                 ,[APlusID]
