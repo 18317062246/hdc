@@ -80,6 +80,9 @@ public class DistrictDao implements IBaseDao<DistrictPo, Integer> {
         return pageResult;
     }
 
+    public List<DistrictPo> getAllDistrict(DistrictCriteria request) {
+        return  districtMapper.searchDistrict(request);
+    }
 
     /**
      * 根据行政区id列表批量删除行政区

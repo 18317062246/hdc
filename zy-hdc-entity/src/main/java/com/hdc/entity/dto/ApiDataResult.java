@@ -3,10 +3,9 @@ package com.hdc.entity.dto;
 import com.alibaba.fastjson.annotation.JSONField;
 import lombok.Data;
 
-import java.io.Serializable;
 
 @Data
-public  class ApiDataResult<T> implements Serializable {
+public  class ApiDataResult<T>{
 
     /**
      * 返回值 成功:<see cref="ResultCode.Success"/>
@@ -18,7 +17,7 @@ public  class ApiDataResult<T> implements Serializable {
     /**
      * 返回类型
      **/
-    @JSONField(name = "result")
+    @JSONField(name = "Result")
     private T result;
 
     /**
