@@ -18,6 +18,7 @@ public class HdcServiceUrls {
     public static final String URL_DICTIONARY_GETALLDISTRICT = "/district/getAllDistrict";
     /** 根据ID更新行政区信息 */
     public static final String URL_DICTIONARY_UPDATEDISTRICT = "/district/updateDistrict";
+
     /** 添加地理片区 */
     public static final String URL_BUSINESSZONE_ADDBUSINESSZONE = "/businessZone/addBusinessZone";
     /** 搜索地理片区 */
@@ -30,18 +31,22 @@ public class HdcServiceUrls {
     public static final String URL_BUSINESSZONE_DELETEBUSINESSZONE = "/businessZone/deleteBusinessZone";
     /** 检查地理片区名字是否存在 */
     public static final String URL_BUSINESSZONE_CHECKBUSINESSZONENAME = "/businessZone/checkBusinessZoneName";
+
     /** 增加板块 */
-    public static final String URL_BUSINESSZONE_ADDGSCOPE = "/gscope/addGscope";
+    public static final String URL_GSCOPE_ADDGSCOPE = "/gscope/addGscope";
     /** 检查板块名字是否存在 */
-    public static final String URL_BUSINESSZONE_CHECKGSCOPENAME = "/gscope/checkGscopeName";
+    public static final String URL_GSCOPE_CHECKGSCOPENAME = "/gscope/checkGscopeName";
     /** 根据板块ID删除板块信息 */
-    public static final String URL_BUSINESSZONE_DELETEGSCOPEBYID = "/gscope/deleteGscopeById";
+    public static final String URL_GSCOPE_DELETEGSCOPEBYID = "/gscope/deleteGscopeById";
     /** 根据板块ID查找板块信息 */
-    public static final String URL_BUSINESSZONE_GETGSCOPEBYID = "/gscope/getGscopeById";
+    public static final String URL_GSCOPE_GETGSCOPEBYID = "/gscope/getGscopeById";
     /** 搜索板块 */
-    public static final String URL_BUSINESSZONE_SEARCHGSCOPE = "/gscope/searchGscope";
+    public static final String URL_GSCOPE_SEARCHGSCOPE = "/gscope/searchGscope";
     /** 根据城市ID和板块ID更新板块信息 */
-    public static final String URL_BUSINESSZONE_UPDATEGSCOPE = "/gscope/updateGscope";
+    public static final String URL_GSCOPE_UPDATEGSCOPE = "/gscope/updateGscope";
+
+    /** 地铁线搜索 */
+    public static final String URL_LINE_SEARCHLINE = "/line/searchLine";
 
 
 

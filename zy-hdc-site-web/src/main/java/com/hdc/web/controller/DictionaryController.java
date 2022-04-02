@@ -5,9 +5,11 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.dto.request.district.*;
 import com.hdc.entity.dto.request.gscope.*;
+import com.hdc.entity.dto.request.line.SearchLineRequest;
 import com.hdc.entity.po.baseInfo.BusinessZonePo;
 import com.hdc.entity.po.baseInfo.DistrictPo;
 import com.hdc.entity.po.baseInfo.GscopePo;
+import com.hdc.entity.po.baseInfo.LinePo;
 import com.hdc.entity.vo.DistrictView;
 import com.hdc.web.service.DictionaryService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -175,4 +177,53 @@ public class DictionaryController {
         return dictionaryService.updateGScope(request);
     }
 
+    /**
+     * 字典参数-地铁线路
+     *
+     * @return
+     */
+    @GetMapping("line")
+    public String line(Model model) {
+        model.addAttribute("urlRouteName","dictionaryList");
+        return "dictionaryManage/line";
+    }
+
+    @PostMapping("line/searchLine")
+    @ResponseBody
+    public DataResult<PageInfo<LinePo>> searchLine(@RequestBody SearchLineRequest request) {
+        return dictionaryService.searchLine(request);
+    }
+
+    /**
+     * 字典参数-地铁站点
+     *
+     * @return
+     */
+    @GetMapping("station")
+    public String station(Model model) {
+        model.addAttribute("urlRouteName","dictionaryList");
+        return "dictionaryManage/station";
+    }
+
+    /**
+     * 字典参数-门店
+     *
+     * @return
+     */
+    @GetMapping("store")
+    public String store(Model model) {
+        model.addAttribute("urlRouteName","dictionaryList");
+        return "dictionaryManage/store";
+    }
+
+    /**
+     * 字典参数-楼盘基本信息
+     *
+     * @return
+     */
+    @GetMapping("baseInfo")
+    public String baseInfo(Model model) {
+        model.addAttribute("urlRouteName","dictionaryList");
+        return "dictionaryManage/baseInfo";
+    }
 }

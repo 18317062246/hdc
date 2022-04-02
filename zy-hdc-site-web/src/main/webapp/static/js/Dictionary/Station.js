@@ -25,50 +25,50 @@ $(function () {
     };
     /*数据加载*/
     var StationLoab = function () {
-        OpenLoading();
-        $(".allData").prop("checked", false);
-        $.ajax({
-            type: "POST",
-            url: "/DictionaryList/dic-siteload",
-            data: { "lineId": LineID, "pageIndex": Pageindex },
-            success: function (res) {
-                if (res != null) {
-                    if (res.Message != null) {
-                        layui.use(['layer', 'form'], function () { layer.msg(res.Message, { icon: 2 }); });
-                        CloseLoading();
-                        return;
-                    }
-                    $(".stationinfo").empty();
-                    if (res["Data"].length > 0) {
-                        $(res["Data"]).each(function (index, value) {
-                            var time = res["Data"][index].UpdateTime;
-                            var timestr = new Date(parseInt(time) * 1000);
-                            var times = timestr.toLocaleString().replace(/年|月/g, "-").replace(/日/g, " ");
-                            res["Data"][index].UpdateTime = times;
-                        });
-
-                        $("#StationInfo").tmpl(res["Data"]).appendTo(".stationinfo");
-                    } else {
-                        var notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
-                        $(notHtml).appendTo(".stationinfo");
-                    }
-
-                    pagecount = Math.ceil(res.TotalCount / 10);
-                    DataCount = res.TotalCount;
-                    if ($(".pageCount").text() != "") { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); };
-                    if (pagezt == 0) {
-                        FyCSH();
-                    }
-                    CloseLoading();
-                    layui.use('form', function () {
-                        var form = layui.form();
-                        form.render("checkbox");
-                    })
-                }
-            },
-            error: function () {
-            }
-        });
+        // OpenLoading();
+        // $(".allData").prop("checked", false);
+        // $.ajax({
+        //     type: "POST",
+        //     url: "/DictionaryList/dic-siteload",
+        //     data: { "lineId": LineID, "pageIndex": Pageindex },
+        //     success: function (res) {
+        //         if (res != null) {
+        //             if (res.Message != null) {
+        //                 layui.use(['layer', 'form'], function () { layer.msg(res.Message, { icon: 2 }); });
+        //                 CloseLoading();
+        //                 return;
+        //             }
+        //             $(".stationinfo").empty();
+        //             if (res["Data"].length > 0) {
+        //                 $(res["Data"]).each(function (index, value) {
+        //                     var time = res["Data"][index].UpdateTime;
+        //                     var timestr = new Date(parseInt(time) * 1000);
+        //                     var times = timestr.toLocaleString().replace(/年|月/g, "-").replace(/日/g, " ");
+        //                     res["Data"][index].UpdateTime = times;
+        //                 });
+        //
+        //                 $("#StationInfo").tmpl(res["Data"]).appendTo(".stationinfo");
+        //             } else {
+        //                 var notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
+        //                 $(notHtml).appendTo(".stationinfo");
+        //             }
+        //
+        //             pagecount = Math.ceil(res.TotalCount / 10);
+        //             DataCount = res.TotalCount;
+        //             if ($(".pageCount").text() != "") { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); };
+        //             if (pagezt == 0) {
+        //                 FyCSH();
+        //             }
+        //             CloseLoading();
+        //             layui.use('form', function () {
+        //                 var form = layui.form();
+        //                 form.render("checkbox");
+        //             })
+        //         }
+        //     },
+        //     error: function () {
+        //     }
+        // });
     }
     StationLoab();
 

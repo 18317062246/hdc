@@ -6,9 +6,11 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.dto.request.district.*;
 import com.hdc.entity.dto.request.gscope.*;
+import com.hdc.entity.dto.request.line.SearchLineRequest;
 import com.hdc.entity.po.baseInfo.BusinessZonePo;
 import com.hdc.entity.po.baseInfo.DistrictPo;
 import com.hdc.entity.po.baseInfo.GscopePo;
+import com.hdc.entity.po.baseInfo.LinePo;
 import com.hdc.entity.vo.DistrictView;
 import com.hdc.web.utils.RestTemplateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -165,7 +167,7 @@ public class DictionaryService {
      */
     public DataResult<Integer> addGScope(AddGscopeRequest request) {
         DataResult<Integer> result = new DataResult<Integer>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_ADDGSCOPE, request, result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_GSCOPE_ADDGSCOPE, request, result.getClass());
         return result;
     }
 
@@ -176,7 +178,7 @@ public class DictionaryService {
      */
     public DataResult<Boolean> checkGScopeName(CheckGscopeNameRequest request) {
         DataResult<Boolean> result = new DataResult<Boolean>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_CHECKGSCOPENAME, request, result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_GSCOPE_CHECKGSCOPENAME, request, result.getClass());
         return result;
     }
 
@@ -187,7 +189,7 @@ public class DictionaryService {
      */
     public DataResult<Integer> deleteGScopeById(DeleteGscopeByIdRequest request) {
         DataResult<Integer> result = new DataResult<Integer>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_DELETEGSCOPEBYID, request, result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_GSCOPE_DELETEGSCOPEBYID, request, result.getClass());
         return result;
     }
 
@@ -198,7 +200,7 @@ public class DictionaryService {
      */
     public DataResult<GscopePo> getGScopeById(GetGscopeByIdRequest request) {
         DataResult<GscopePo> result = new DataResult<GscopePo>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_GETGSCOPEBYID, request, result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_GSCOPE_GETGSCOPEBYID, request, result.getClass());
         return result;
     }
 
@@ -209,7 +211,7 @@ public class DictionaryService {
      */
     public DataResult<PageInfo<GscopePo>> searchGScope(SearchGscopeRequest request) {
         DataResult<PageInfo<GscopePo>> result = new DataResult<PageInfo<GscopePo>>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_SEARCHGSCOPE, request, result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_GSCOPE_SEARCHGSCOPE, request, result.getClass());
         return result;
     }
 
@@ -220,7 +222,19 @@ public class DictionaryService {
      */
     public DataResult<Integer> updateGScope(UpdateGscopeRequest request) {
         DataResult<Integer> result = new DataResult<Integer>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_UPDATEGSCOPE, request, result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_GSCOPE_UPDATEGSCOPE, request, result.getClass());
+        return result;
+    }
+
+
+    /**
+     * searchLine
+     *
+     * @return
+     */
+    public DataResult<PageInfo<LinePo>> searchLine(SearchLineRequest request) {
+        DataResult<PageInfo<LinePo>> result = new DataResult<PageInfo<LinePo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_LINE_SEARCHLINE, request, result.getClass());
         return result;
     }
 

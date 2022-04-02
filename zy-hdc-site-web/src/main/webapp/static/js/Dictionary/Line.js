@@ -22,28 +22,30 @@ $(function () {
         OpenLoading();
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-linelod",
-            data: "",
+            url: "line/searchLine",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify(
+                {
+                    // "orderBySQL": "",
+                    "pageIndex": 0,
+                    "pageSize": 0
+                }
+            ),
             success: function (res) {
                 if (res != null) {
-                    if (res.Message != null) {
-                        layui.use(['layer', 'form'], function () { layer.msg(res.Message, { icon: 2 }); });
+                    if (res.message != null) {
+                        layui.use(['layer', 'form'], function () { layer.msg(res.message, { icon: 2 }); });
                         CloseLoading();
                         return;
                     }
-                    $(".lintinfo").empty();
-                    if (res["Data"].length > 0) {
-                        $(res["Data"]).each(function (index, value) {
-                            var time = res["Data"][index].UpdateTime;
-                            var timestr = new Date(parseInt(time) * 1000);
-                            var times = timestr.toLocaleString().replace(/年|月/g, "-").replace(/日/g, " ");
-                            res["Data"][index].UpdateTime = times;
-                        })
-
-                        $("#LindInfo").tmpl(res["Data"]).appendTo(".lintinfo");
+                    $("#rows").empty();
+                    let data = res.result;
+                    if (data.length > 0) {
+                        $("#LindInfo").tmpl(data).appendTo("#rows");
                     } else {
-                        var notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
-                        $(notHtml).appendTo(".lintinfo");
+                        let notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
+                        $(notHtml).appendTo("#rows");
                     }
                 }
                 CloseLoading();
@@ -74,7 +76,7 @@ $(function () {
                     loabLineInfo();
                     layer.close(closeIndex);
                 } else {
-                    layer.msg(res.Message, { icon: 2 });
+                    layer.msg(res.message, { icon: 2 });
                     DeleteSta();
                 }
             },
@@ -97,7 +99,7 @@ $(function () {
                     loabLineInfo();
                     DeleteSta();
                 } else {
-                    layer.msg(res.Message, { icon: 2 });
+                    layer.msg(res.message, { icon: 2 });
                 }
             },
             error: function () {
@@ -119,7 +121,7 @@ $(function () {
                     layer.close(closeIndex);
                     DeleteSta();
                 } else {
-                    layer.msg(res.Message, { icon: 2 });
+                    layer.msg(res.message, { icon: 2 });
                     DeleteSta();
                 }
             },
@@ -138,7 +140,7 @@ $(function () {
             data: { "lidId": id },
             success: function (res) {
                 if (res.ResultNo < 0) {
-                    layer.msg(res.Message, { icon: 3 });
+                    layer.msg(res.message, { icon: 3 });
                     CloseLoading();
                     return;
                 }
