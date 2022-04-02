@@ -5,11 +5,12 @@ import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.dto.request.district.*;
+import com.hdc.entity.dto.request.gscope.*;
 import com.hdc.entity.po.baseInfo.BusinessZonePo;
 import com.hdc.entity.po.baseInfo.DistrictPo;
+import com.hdc.entity.po.baseInfo.GscopePo;
 import com.hdc.entity.vo.DistrictView;
 import com.hdc.web.utils.RestTemplateUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -86,34 +87,6 @@ public class DictionaryService {
         return result;
     }
 
-
-    /**
-     * 处理新增、更新 Request
-     * @param paramMap
-     * @return
-     */
-    public UpdateDistrictRequest buildDistrictPoRequest(Map<String, String> paramMap) {
-        UpdateDistrictRequest request = new UpdateDistrictRequest();
-        DistrictPo districtPo = new DistrictPo();
-        String districtID = paramMap.get("districtID");
-        if (StringUtils.isEmpty(districtID)) {
-            // 新增
-            districtPo.setCreateTime(new Date());
-        } else {
-            // 更新
-            districtPo.setDistrictID(Integer.valueOf(districtID));
-            districtPo.setUpdateTime(new Date());
-        }
-        districtPo.setLongitudes(Float.valueOf(paramMap.get("longitudes")));
-        districtPo.setLatitudes(Float.valueOf(paramMap.get("latitudes")));
-        districtPo.setSequence(Integer.valueOf(paramMap.get("sequence")));
-        districtPo.setShowInWeb(Boolean.valueOf(paramMap.get("showInWeb")));
-        districtPo.setDistrictName(paramMap.get("districtName"));
-        request.setModel(districtPo);
-        return request;
-    }
-
-
     /**
      * 地理片区
      * @return
@@ -182,6 +155,72 @@ public class DictionaryService {
     public DataResult<List<DistrictPo>> getAllDistrict(GetAllDistrictRequest request) {
         DataResult<List<DistrictPo>> result = new DataResult<List<DistrictPo>>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_GETALLDISTRICT, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * addGScope
+     *
+     * @return
+     */
+    public DataResult<Integer> addGScope(AddGscopeRequest request) {
+        DataResult<Integer> result = new DataResult<Integer>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_ADDGSCOPE, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * checkGScopeName
+     *
+     * @return
+     */
+    public DataResult<Boolean> checkGScopeName(CheckGscopeNameRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_CHECKGSCOPENAME, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * deleteGScopeById
+     *
+     * @return
+     */
+    public DataResult<Integer> deleteGScopeById(DeleteGscopeByIdRequest request) {
+        DataResult<Integer> result = new DataResult<Integer>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_DELETEGSCOPEBYID, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * getGScopeById
+     *
+     * @return
+     */
+    public DataResult<GscopePo> getGScopeById(GetGscopeByIdRequest request) {
+        DataResult<GscopePo> result = new DataResult<GscopePo>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_GETGSCOPEBYID, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * searchGScope
+     *
+     * @return
+     */
+    public DataResult<PageInfo<GscopePo>> searchGScope(SearchGscopeRequest request) {
+        DataResult<PageInfo<GscopePo>> result = new DataResult<PageInfo<GscopePo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_SEARCHGSCOPE, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * updateGScope
+     *
+     * @return
+     */
+    public DataResult<Integer> updateGScope(UpdateGscopeRequest request) {
+        DataResult<Integer> result = new DataResult<Integer>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_UPDATEGSCOPE, request, result.getClass());
         return result;
     }
 

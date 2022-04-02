@@ -1,7 +1,6 @@
 ﻿/// <reference path="../../lib/jquery.min.js" />
 
 $(function () {
-    var keyid = "";
     var checkzjbj = 0;
     var SecName = "";
     var index = 1;
@@ -16,45 +15,48 @@ $(function () {
     var DataCount = 0;
     $(".layui-field-box a").eq(2).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
     /*数据加载*/
-    var SectionLoab = function () {
+    function SectionLoab () {
         OpenLoading();
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-sectionload",
-            data: { "index": index, "secName": SecName, "districtName": DistrictSearchName },
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            url: "block/searchGScope",
+            data: JSON.stringify(
+                {
+                    "districtNameMatch": DistrictSearchName,
+                    "gscopeNameMatch": SecName,
+                    "pageIndex": index,
+                    "pageSize": 10
+                }
+            ),
             success: function (res) {
                 if (res != null) {
-                    if (res.Message != null) {
-                        layui.use(['layer', 'form'], function () { layer.msg(res.Message, { icon: 2 }); });
+                    if (res.message != null) {
+                        layui.use(['layer', 'form'], function () { layer.msg(res.message, { icon: 2 }); });
                         CloseLoading();
                         return;
                     }
-                    $(".Sectioninfo").empty();
-                    if ($(res["Data"]).length > 0) {
-                        $(res["Data"]).each(function (index, value) {
-                            var time = res["Data"][index].UpdateTime;
-                            var timestr = new Date(parseInt(time) * 1000);
-                            var times = timestr.toLocaleString().replace(/年|月/g, "-").replace(/日/g, " ");
-                            res["Data"][index].UpdateTime = times;
-
-                            if (res["Data"][index].ShowInWeb == true) {
-                                res["Data"][index].ShowInWeb = "是";
+                    $("#rows").empty();
+                    let data = res.result.list;
+                    if (data.length > 0) {
+                        $(data).each(function (index, value) {
+                            if (data[index].showInWeb == true) {
+                                data[index].showInWeb = "是";
                             } else {
-                                res["Data"][index].ShowInWeb = "否";
+                                data[index].showInWeb = "否";
                             }
                         })
-
-                        $("#SectionInfo").tmpl(res["Data"]).appendTo(".Sectioninfo");
-
+                        $("#sectionInfo").tmpl(data).appendTo("#rows");
                         $(".op-del").bind("click", SectDele);
                         $(".op-edit").bind("click", SecEtid);
                         $(".LookDetails").bind("click", lookSection);
                     } else {
-                        var notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
-                        $(notHtml).appendTo(".Sectioninfo");
+                        let notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
+                        $(notHtml).appendTo("#rows");
                     }
-                    pagecount = Math.ceil(res.TotalCount / 10);
-                    DataCount = res.TotalCount;
+                    pagecount = Math.ceil(res.result.total / 10);
+                    DataCount = res.result.total;
                 }
                 if ($(".pageCount").text() != "") { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); };
                 if (pagezt == 0) {
@@ -71,19 +73,34 @@ $(function () {
     SectionLoab();
 
     /*新增*/
-    var AddSection = function (LinelModel) {
+    function AddSection (fields) {
         $.ajax({
-            url: "/DictionaryList/dic-sectionadd",
+            url: "block/addGScope",
             type: "POST",
-            data: LinelModel,
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify(
+                {
+                    "model": {
+                        "districtID": fields.districtID,
+                        "districtName": fields.districtName,
+                        // "gscopeID": fields.gscopeID,
+                        "gscopeName": fields.gscopeName,
+                        "latitudes": fields.latitudes,
+                        "longitudes": fields.longitudes,
+                        "sequence": fields.sequence,
+                        "showInWeb": fields.showInWeb
+                    }
+                }
+            ),
             success: function (res) {
-                if (res == "0") {
+                if (res.result > 0) {
                     layer.msg('新增成功', { icon: 1 });
                     ShowInWeb = false;
                     SectionLoab();
                     layer.close(closeIndex);
                 } else {
-                    layer.msg(res.Message, { icon: 2 });
+                    layer.msg(res.message, { icon: 2 });
                 }
 
             },
@@ -93,18 +110,19 @@ $(function () {
         });
     }
     /*删除*/
-    var SectDelete = function (Setid) {
+    function SectDelete (gScopeId) {
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-sectiondelete",
-            data: { "setId": Setid },
+            url: "block/deleteGScopeById",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify({ "gscopeId": gScopeId }),
             success: function (res) {
-                var obj = res;
-                if (res == "0") {
+                if (res.resultNo == 0) {
                     layer.msg('删除成功', { icon: 1 });
                     SectionLoab();
                 } else {
-                    layer.msg(res.Message, { icon: 2 });
+                    layer.msg(res.message, { icon: 2 });
                 }
             },
             error: function () {
@@ -113,19 +131,36 @@ $(function () {
         });
     }
     /*更新*/
-    var UpdateSections = function (ViwModel) {
+    function UpdateSections(fields) {
+        let updateTime = getNowFormatTime();
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-sectionedit",
-            data: ViwModel,
+            url: "block/updateGScope",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify(
+                {
+                    "model": {
+                        "districtID": fields.districtID,
+                        "districtName": fields.districtName,
+                        "gscopeID": fields.gscopeID,
+                        "gscopeName": fields.gscopeName,
+                        "latitudes": fields.latitudes,
+                        "longitudes": fields.longitudes,
+                        "sequence": fields.sequence,
+                        "showInWeb": fields.showInWeb,
+                        "updateTime": updateTime
+                    }
+                }
+            ),
             success: function (res) {
-                if (res == "0") {
+                if (res.resultNo == "0") {
                     layer.msg('修改成功', { icon: 1 });
                     SectionLoab();
                     ShowInWeb = false;
                     layer.close(closeIndex);
                 } else {
-                    layer.msg(res.Message, { icon: 2 });
+                    layer.msg(res.message, { icon: 2 });
                 }
             },
             error: function () {
@@ -134,51 +169,49 @@ $(function () {
         });
     }
     /*根据ID查询出板块信息*/
-    var GetSecInfobyId = function (id) {
+    function GetSecInfobyId (gScopeId) {
         OpenLoading();
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-sectiongeybyid",
-            data: { "secId": id },
+            url: "block/getGScopeById",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify({ "gscopeId": gScopeId }),
             success: function (res) {
-                if (res.ResultNo < 0) {
-                    layer.msg(res.Message, { icon: 3 });
+                if (res.resultNo != 0) {
+                    layer.msg(res.message, { icon: 3 });
                     CloseLoading();
                     return;
                 }
-                obj = $.parseJSON(res);
-                $(".GesName").val(obj.GscopeName);
-                $(".Longitudes").val(obj.Longitudes);
-                $(".Latitudes").val(obj.Latitudes);
-                $(".DisName").find("input").val(obj.DistrictName);
-                $(".SequenceGs").find("input").val(obj.Sequence);
-                $(".MetroSort").val(obj.Sequence);
-                /*$(".layui-unselect").val(obj.DistrictName);*/
-                $(".District").val(obj.DistrictID);
-                $(".GscopeID").val(obj.GscopeID);
-                $(".CreateTime").val(obj.CreateTime);
-                $(".UpdateTime").val(obj.UpdateTime);
-                ShowInWeb = obj.ShowInWeb;
+                let obj = res.result;
+                $(".GesName").val(obj.gscopeName);
+                $(".Longitudes").val(obj.longitudes);
+                $(".Latitudes").val(obj.latitudes);
+                $(".DisName").find("input").val(obj.districtName);
+                $(".SequenceGs").find("input").val(obj.sequence);
+                $(".MetroSort").val(obj.sequence);
+                $(".District").val(obj.districtID);
+                $(".GscopeID").val(obj.gscopeID);
+                $(".CreateTime").val(obj.createTime);
+                $(".UpdateTime").val(obj.updateTime);
+                ShowInWeb = obj.showInWeb;
 
-                if (obj.ShowInWeb == true) {
+                if (obj.showInWeb == true) {
                     $(".ShowWeb").next().attr("class", "layui-unselect layui-form-checkbox layui-form-checked");
                     $(".ShowWeb").prop("checked", "true");
-                } else if (obj.ShowInWeb == false) {
+                } else if (obj.showInWeb == false) {
                     $(".ShowWeb").next().attr("class", "layui-unselect layui-form-checkbox");
                 }
-
-
-                sectNameUpload = obj.GscopeName;
-                sectName = obj.GscopeName;
-
+                sectNameUpload = obj.gscopeName;
+                sectName = obj.gscopeName;
                 /*查看详情*/
-                $(".Sectplate").text(obj.GscopeName);
-                $(".SectDistrict").text(obj.DistrictName);
-                $(".Sectlongitude").text(obj.Longitudes);
-                $(".Sectlatitude").text(obj.Latitudes);
-                if (obj.ShowInWeb == true) {
+                $(".Sectplate").text(obj.gscopeName);
+                $(".SectDistrict").text(obj.districtName);
+                $(".Sectlongitude").text(obj.longitudes);
+                $(".Sectlatitude").text(obj.latitudes);
+                if (obj.showInWeb == true) {
                     $(".website").text("是");
-                } else if (obj.ShowInWeb == false) {
+                } else if (obj.showInWeb == false) {
                     $(".website").text("否");
                 }
 
@@ -196,13 +229,15 @@ $(function () {
 
     }
     /*检查板块名是否存在*/
-    var checkSectionName = function (SetName, DistrictID) {
+    function checkSectionName (SetName, DistrictID) {
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-sectioncheck",
-            data: { "sectionName": SetName, "districtId": DistrictID },
+            url: "block/checkGScopeName",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify({ "sectionName": SetName, "districtId": DistrictID }),
             success: function (res) {
-                if (res.Result) {
+                if (!res.result) {
                     layer.msg("该行政区下已经存在该板块名称", { icon: 2 });
                 }
             },
@@ -232,23 +267,23 @@ $(function () {
     });
 
     /*点击删除*/
-    var SectDele = function () {
-        var id = $(this).attr("keyid");
+    function SectDele () {
+        var gScopeId = $(this).attr("gScopeId");
         layer.confirm('确定要删除此条数据吗？', {
             btn: ['确认', '取消']
         }, function () {
             /*执行删除逻辑*/
-            SectDelete(id);
+            SectDelete(gScopeId);
         }, function () {
             layer.close();
         });
     }
 
     /*楼盘字典--编辑板块*/
-    var SecEtid = function () {
+    function SecEtid () {
         checkzjbj = 1;
-        keyid = $(this).attr("keyid");
-        GetSecInfobyId(keyid);
+        let gScopeId = $(this).attr("gScopeId");
+        GetSecInfobyId(gScopeId);
         var title = "编辑板块";
         var index = layer.open({
             title: title,
@@ -288,21 +323,20 @@ $(function () {
     layui.use('form', function () {
         var $ = layui.jquery,
             form = layui.form();
-
         /*新增更新提交*/
         form.on('submit(go)', function (data) {
-            var Model = data.field;
+            let fields = data.aFields;
             if (ShowInWeb == false) {
-                Model[8].value = false;
+                fields.showInWeb = false;
             } if (ShowInWeb == true) {
-                Model[8].value = true;
+                fields.showInWeb = true;
             }
             if (checkzjbj == 1) {
                 /*编辑*/
                 layer.confirm('确定要修改当前信息吗？', {
                     btn: ['确认', '取消']
                 }, function () {
-                    UpdateSections(Model);
+                    UpdateSections(fields);
                 }, function () {
                     layer.close();
                 });
@@ -311,7 +345,7 @@ $(function () {
                 layer.confirm('确定要新增当前信息吗？', {
                     btn: ['确认', '取消']
                 }, function () {
-                    AddSection(Model);
+                    AddSection(fields);
                 }, function () {
                     layer.close();
                 });
@@ -416,8 +450,8 @@ $(function () {
     })
 
     //查看板块详情
-    var lookSection = function () {
-        var index = layer.open({
+    function lookSection () {
+        let index = layer.open({
             title: "查看板块详情",
             type: 1,
             skin: 'layui-layer-demo',
@@ -426,8 +460,8 @@ $(function () {
             area: ['500px', '350px'],
             content: $(".LookDetailHtml").html()
         });
-        var sectionid = $(this).attr("SectionId");
-        GetSecInfobyId(sectionid);
+        let gScopeId = $(this).attr("SectionId");
+        GetSecInfobyId(gScopeId);
         $(".closeLayer").click(function () {
             layer.close(index);
         });

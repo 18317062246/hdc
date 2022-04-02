@@ -4,8 +4,10 @@ import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.dto.request.district.*;
+import com.hdc.entity.dto.request.gscope.*;
 import com.hdc.entity.po.baseInfo.BusinessZonePo;
 import com.hdc.entity.po.baseInfo.DistrictPo;
+import com.hdc.entity.po.baseInfo.GscopePo;
 import com.hdc.entity.vo.DistrictView;
 import com.hdc.web.service.DictionaryService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -86,7 +88,7 @@ public class DictionaryController {
         return "dictionaryManage/businessZone";
     }
 
-    @PostMapping("regions/list")
+    @PostMapping("regions/searchBusinessZone")
     @ResponseBody
     public DataResult<PageInfo<BusinessZonePo>> searchBusinessZone(@RequestBody SearchBusinessZoneRequest request) {
         return dictionaryService.searchBusinessZone(request);
@@ -120,6 +122,57 @@ public class DictionaryController {
     @ResponseBody
     public DataResult<Integer> updateBusinessZone(@RequestBody UpdateBusinessZoneRequest request) {
         return dictionaryService.updateBusinessZone(request);
+    }
+
+    /**
+     * 字典参数-板块
+     *
+     * @return
+     */
+    @GetMapping("block")
+    public String block(Model model) {
+        model.addAttribute("urlRouteName","dictionaryList");
+        GetAllDistrictRequest request = new GetAllDistrictRequest();
+        request.setDistrictNameMatch("");
+        DataResult<List<DistrictPo>> dataResult = dictionaryService.getAllDistrict(request);
+        model.addAttribute("districtViewModel", dataResult.getResult());
+        return "dictionaryManage/gScope";
+    }
+
+    @PostMapping("block/addGScope")
+    @ResponseBody
+    public DataResult<Integer> addGScope(@RequestBody AddGscopeRequest request) {
+        return dictionaryService.addGScope(request);
+    }
+
+    @PostMapping("block/checkGScopeName")
+    @ResponseBody
+    public DataResult<Boolean> checkGScopeName(@RequestBody CheckGscopeNameRequest request) {
+        return dictionaryService.checkGScopeName(request);
+    }
+
+    @PostMapping("block/deleteGScopeById")
+    @ResponseBody
+    public DataResult<Integer> deleteGScopeById(@RequestBody DeleteGscopeByIdRequest request) {
+        return dictionaryService.deleteGScopeById(request);
+    }
+
+    @PostMapping("block/getGScopeById")
+    @ResponseBody
+    public DataResult<GscopePo> getGScopeById(@RequestBody GetGscopeByIdRequest request) {
+        return dictionaryService.getGScopeById(request);
+    }
+
+    @PostMapping("block/searchGScope")
+    @ResponseBody
+    public DataResult<PageInfo<GscopePo>> searchGScope(@RequestBody SearchGscopeRequest request) {
+        return dictionaryService.searchGScope(request);
+    }
+
+    @PostMapping("block/updateGScope")
+    @ResponseBody
+    public DataResult<Integer> updateGScope(@RequestBody UpdateGscopeRequest request) {
+        return dictionaryService.updateGScope(request);
     }
 
 }

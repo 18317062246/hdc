@@ -130,7 +130,8 @@ html, body {
 .container {
     margin: auto;
     width: 97%;
-    margin-top: 20px;
+    margin-top: 60px;
+    margin-right: 27px;
 }
 
 .menuButton {

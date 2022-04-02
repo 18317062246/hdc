@@ -30,9 +30,18 @@ public class HdcServiceUrls {
     public static final String URL_BUSINESSZONE_DELETEBUSINESSZONE = "/businessZone/deleteBusinessZone";
     /** 检查地理片区名字是否存在 */
     public static final String URL_BUSINESSZONE_CHECKBUSINESSZONENAME = "/businessZone/checkBusinessZoneName";
-
-
-
+    /** 增加板块 */
+    public static final String URL_BUSINESSZONE_ADDGSCOPE = "/gscope/addGscope";
+    /** 检查板块名字是否存在 */
+    public static final String URL_BUSINESSZONE_CHECKGSCOPENAME = "/gscope/checkGscopeName";
+    /** 根据板块ID删除板块信息 */
+    public static final String URL_BUSINESSZONE_DELETEGSCOPEBYID = "/gscope/deleteGscopeById";
+    /** 根据板块ID查找板块信息 */
+    public static final String URL_BUSINESSZONE_GETGSCOPEBYID = "/gscope/getGscopeById";
+    /** 搜索板块 */
+    public static final String URL_BUSINESSZONE_SEARCHGSCOPE = "/gscope/searchGscope";
+    /** 根据城市ID和板块ID更新板块信息 */
+    public static final String URL_BUSINESSZONE_UPDATEGSCOPE = "/gscope/updateGscope";
 
 
 

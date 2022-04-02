@@ -25,7 +25,7 @@
     </tr>
     </script>
     <div class="c-right">
-        <div class="container" style=" margin-right: 27px; margin-top:60px;">
+        <div class="container">
             <fieldset class="layui-elem-field" style="text-align: left;">
                 <legend>字典参数- 地理片区</legend>
                 <jsp:include page="./partialDis.jsp"/>
