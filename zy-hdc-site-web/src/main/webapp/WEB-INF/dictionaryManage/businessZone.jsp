@@ -19,8 +19,8 @@
         <td>{{= updateTime}}</td>
         <td>{{= sequence}}</td>
         <td>
-            <button class="layui-btn layui-btn-primary layui-btn-small op-edit" keyid="{{= zoneID}}">编辑</button>
-            <button class="layui-btn layui-btn-primary  layui-btn-small op-del" keyid="{{= zoneID}}">删除</button>
+            <button class="layui-btn layui-btn-primary layui-btn-small op-edit" zoneId="{{= zoneID}}">编辑</button>
+            <button class="layui-btn layui-btn-primary  layui-btn-small op-del" zoneId="{{= zoneID}}">删除</button>
         </td>
     </tr>
     </script>
@@ -84,10 +84,9 @@
                     <div class="layui-input-block DisName">
                         <select name="districtID" filters="SelectRequired" class="District" isrequired>
                             <option value="all">请选择行政区</option>
-                            <option value="20128">浦东新区</option>
-                        <%--                            <c:forEach items="${Models}" var="model">--%>
-<%--                                <option value="${model.Data.DistrictID}" <c:if test="${newEstateRoomNumberInfo.dictionaryvalue eq obj.houseTypeId}">selected</c:if>>${model.Data.DistrictName}</option>--%>
-<%--                            </c:forEach>--%>
+                        <c:forEach items="${districtViewModel}" var="model">
+                            <option value="${model.districtID}">${model.districtName}</option>
+                        </c:forEach>
                         </select>
                     </div>
                 </div>
@@ -97,9 +96,9 @@
                         <select class="MetroSort" name="sequence" id="Seq"></select>
                     </div>
                 </div>
-                <input type="hidden" name="zoneID" autocomplete="off" class="layui-input">
-                <input type="hidden" name="createTime" autocomplete="off" class="layui-input">
-                <input type="hidden" name="updateTime" autocomplete="off" class="layui-input">
+                <input type="hidden" name="zoneID" autocomplete="off" class="layui-input ZoneID">
+                <input type="hidden" name="createTime" autocomplete="off" class="layui-input CreateTime">
+                <input type="hidden" name="updateTime" autocomplete="off" class="layui-input UpdateTime">
                 <div class="btnGroup_opData">
                     <div class="layui-btn  cancelAdd" style="background-color: #BC0000;"> 取 消 </div>
                     <button class="layui-btn layui-btn-danger  Create" type="button" lay-submit lay-filter="go" style="background-color: #BC0000;" onclick="return false"> 提 交 </button>

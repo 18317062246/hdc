@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <title>字典参数-行政区</title>
     <jsp:include page="../include/head.jsp"/>
-    <script type="text/javascript" src="/static/js/Dictionary/District.js"></script>
+    <script type="text/javascript" src="/static/js/Dictionary/District.js?${version}"></script>
 </head>
 <body>
 <div class="bodyMain">
@@ -26,7 +26,7 @@
     <div class="c-right" style="width:1070px">
         <div class="container" style=" margin-right: 27px; margin-top:60px;">
             <fieldset class="layui-elem-field" style="text-align: left;">
-                <legend>字典参数-官网行政区</legend>
+                <legend>字典参数-行政区</legend>
                 <jsp:include page="./partialDis.jsp"/>
             </fieldset>
             <div class="menuButton">

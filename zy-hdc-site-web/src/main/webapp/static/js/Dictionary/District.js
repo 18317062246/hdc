@@ -14,9 +14,10 @@ $(function () {
         OpenLoading();
         $.ajax({
             type: "POST",
-            url: "/dictionaryList/district/list",
+            url: "district/searchDistrict",
             dataType : 'json',
-            data: { "pageIndex": index, "pageSize": 10, "districtNameMatch": "" },
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify({ "pageIndex": index, "pageSize": 10, "districtNameMatch": "" }),
             success: function (res) {
                 if (res != null) {
                     if (res.message != null) {
@@ -58,13 +59,23 @@ $(function () {
 
     DIstrictLoab();
 
-    var checkzjbj = 0;
-    function AddDistrict(LinelModel) {
+    let checkzjbj = 0;
+    function AddDistrict(fields) {
         $.ajax({
             url: "district/addDistrict",
             type: "POST",
+            dataType : 'json',
+            contentType: "application/json;charset=utf-8",
             /*新增*/
-            data: LinelModel,
+            data: JSON.stringify({
+                "model": {
+                    "districtName": fields.districtName,
+                    "latitudes": fields.latitudes,
+                    "longitudes": fields.longitudes,
+                    "sequence": fields.sequence,
+                    "showInWeb": fields.showInWeb
+                }
+            }),
             success: function (res) {
                 if (res.result > "0") {
                     layer.msg('新增成功', { icon: 1 });
@@ -84,11 +95,24 @@ $(function () {
     /*编辑*/
     let updateKid = "";
     let deletekid = "";
-    function DistrictEtd(LinelModel) {
+    function DistrictEtd(fields) {
+        let updateTime = getNowFormatTime();
         $.ajax({
             type: "POST",
             url: "district/updateDistrict",
-            data: LinelModel,
+            dataType : 'json',
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify({
+                "model": {
+                    "districtID": fields.districtID,
+                    "districtName": fields.districtName,
+                    "latitudes": fields.latitudes,
+                    "longitudes": fields.longitudes,
+                    "sequence": fields.sequence,
+                    "showInWeb": fields.showInWeb,
+                    "updateTime": updateTime
+                }
+            }),
             success: function (res) {
                 if (res.result == "1") {
                     layer.msg('修改成功', { icon: 1 });
@@ -109,7 +133,9 @@ $(function () {
         $.ajax({
             type: "POST",
             url: "district/deleteDistrictById",
-            data: { "districtId": kid },
+            dataType : 'json',
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify({ "districtId": kid }),
             success: function (res) {
                 if (res.result == "1") {
                     layer.msg('删除成功', { icon: 1 });
@@ -125,17 +151,19 @@ $(function () {
     }
     /*根据ID查询出信息*/
     function GetDistInfoByID (DIsid) {
-        OpenLoading();
         if (DIsid == '') {
             layer.msg('编号ID为空，请检查数据！', { icon: 2 });
             return;
         }
+        OpenLoading();
         $.ajax({
             type: "POST",
             url: "district/getDisInfoById",
-            data: { "districtId": DIsid },
+            dataType : 'json',
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify({ "districtId": DIsid }),
             success: function (res) {
-                if (res.resultNo < 0) {
+                if (res.resultNo != 0) {
                     layer.msg(res.message, { icon: 3 });
                     CloseLoading();
                     return;
@@ -178,7 +206,9 @@ $(function () {
         $.ajax({
             type: "POST",
             url: "district/districtCheck",
-            data: { "cityId": cityId, "districtId": districtId, "districtName": districtName },
+            dataType : 'json',
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify({ "cityId": cityId, "districtId": districtId, "districtName": districtName }),
             success: function (res) {
                 if (!res.result) {
                     layer.msg("该行政区已经存在", { icon: 2 });
@@ -219,12 +249,6 @@ $(function () {
             showInWeb = false;
         })
         closeIndex = index;
-
-        /*
-        $(".districtName").eq(1).blur(function () {
-                    checkDis($(".districtName").eq(1).val(), updateKid);
-                });
-       */
     }
 
 
@@ -248,18 +272,18 @@ $(function () {
 
         /*新增更新提交*/
         form.on('submit(go)', function (data) {
-            var Model = data.field;
+            let fields = data.aFields;
             if (showInWeb == true) {
-                Model[7].value = true;
+                fields.showInWeb = true;
             }
             if (showInWeb == false) {
-                Model[7].value = false;
+                fields.showInWeb = false;
             }
             if (checkzjbj == 2) {
                 layer.confirm('确定要修改当前信息吗？', {
                     btn: ['确认', '取消']
                 }, function () {
-                    DistrictEtd(Model);
+                    DistrictEtd(fields);
                 }, function () {
                     layer.close();
                 });
@@ -268,7 +292,7 @@ $(function () {
                 layer.confirm('确定要新增当前信息吗？', {
                     btn: ['确认', '取消']
                 }, function () {
-                    AddDistrict(Model);/*调用新增*/
+                    AddDistrict(fields);/*调用新增*/
                 }, function () {
                     layer.close();
                 }

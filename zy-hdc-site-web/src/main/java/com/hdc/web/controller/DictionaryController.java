@@ -2,24 +2,18 @@ package com.hdc.web.controller;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
-import com.hdc.entity.dto.PagingResult;
-import com.hdc.entity.dto.request.businessZone.AddBusinessZoneRequest;
-import com.hdc.entity.dto.request.businessZone.CheckBusinessZoneNameRequest;
+import com.hdc.entity.dto.request.businessZone.*;
+import com.hdc.entity.dto.request.district.*;
 import com.hdc.entity.po.baseInfo.BusinessZonePo;
 import com.hdc.entity.po.baseInfo.DistrictPo;
-import com.hdc.entity.vo.BusinessZoneView;
-import com.hdc.entity.vo.CityView;
 import com.hdc.entity.vo.DistrictView;
-import com.hdc.entity.vo.GscopeView;
 import com.hdc.web.service.DictionaryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @Controller
 @RequestMapping("dictionaryList")
@@ -40,40 +34,40 @@ public class DictionaryController {
         return "dictionaryManage/dictionaryParameters";
     }
 
-    @PostMapping("district/list")
+    @PostMapping("district/searchDistrict")
     @ResponseBody
-    public DataResult<PageInfo<DistrictPo>> queryDistrictList(@RequestParam Map<String, String> paramMap){
-        return dictionaryService.queryDistricts(paramMap);
+    public DataResult<PageInfo<DistrictPo>> searchDistrict(@RequestBody SearchDistrictRequest request){
+        return dictionaryService.searchDistrict(request);
     }
 
     @PostMapping("district/getDisInfoById")
     @ResponseBody
-    public DataResult<DistrictView> getDisInfoById(@RequestParam Map<String, String> paramMap) {
-        return dictionaryService.getDisInfoById(paramMap);
+    public DataResult<DistrictView> getDisInfoById(@RequestBody GetDistrictByIdRequest request) {
+        return dictionaryService.getDisInfoById(request);
     }
 
     @PostMapping("district/districtCheck")
     @ResponseBody
-    public DataResult<Boolean> districtCheck(@RequestParam Map<String, String> paramMap) {
-        return dictionaryService.districtCheck(paramMap);
+    public DataResult<Boolean> districtCheck(@RequestBody CheckDistrictNameRequest request) {
+        return dictionaryService.districtCheck(request);
     }
 
     @PostMapping("district/deleteDistrictById")
     @ResponseBody
-    public DataResult<Integer> deleteDistrictById(@RequestParam Map<String, String> paramMap) {
-        return dictionaryService.deleteDistrictById(paramMap);
+    public DataResult<Integer> deleteDistrictById(@RequestBody DeleteDistrictByIdRequest request) {
+        return dictionaryService.deleteDistrictById(request);
     }
 
     @PostMapping("district/addDistrict")
     @ResponseBody
-    public DataResult<Integer> addDistrict(@RequestParam Map<String, String> paramMap) {
-        return dictionaryService.addDistrict(paramMap);
+    public DataResult<Integer> addDistrict(@RequestBody AddDistrictRequest request) {
+        return dictionaryService.addDistrict(request);
     }
 
     @PostMapping("district/updateDistrict")
     @ResponseBody
-    public DataResult<Integer> updateDistrict(@RequestParam Map<String, String> paramMap) {
-        return dictionaryService.updateDistrict(paramMap);
+    public DataResult<Integer> updateDistrict(@RequestBody UpdateDistrictRequest request) {
+        return dictionaryService.updateDistrict(request);
     }
 
     /**
@@ -85,19 +79,23 @@ public class DictionaryController {
     public String regions(Model model) {
         model.addAttribute("urlRouteName","dictionaryList");
         model.addAttribute("Title","字典参数");
+        GetAllDistrictRequest request = new GetAllDistrictRequest();
+        request.setDistrictNameMatch("");
+        DataResult<List<DistrictPo>> dataResult = dictionaryService.getAllDistrict(request);
+        model.addAttribute("districtViewModel", dataResult.getResult());
         return "dictionaryManage/businessZone";
     }
 
     @PostMapping("regions/list")
     @ResponseBody
-    public DataResult<PageInfo<BusinessZonePo>> searchBusinessZone(@RequestParam Map<String, String> paramMap) {
-        return dictionaryService.searchBusinessZone(paramMap);
+    public DataResult<PageInfo<BusinessZonePo>> searchBusinessZone(@RequestBody SearchBusinessZoneRequest request) {
+        return dictionaryService.searchBusinessZone(request);
     }
 
     @PostMapping("regions/checkBusinessZoneName")
     @ResponseBody
-    public DataResult<Boolean> checkBusinessZoneName(@RequestParam Map<String, String> paramMap) {
-        return dictionaryService.checkBusinessZoneName(paramMap);
+    public DataResult<Boolean> checkBusinessZoneName(@RequestBody CheckBusinessZoneNameRequest request) {
+        return dictionaryService.checkBusinessZoneName(request);
     }
 
     @PostMapping("regions/addBusinessZone")
@@ -105,4 +103,23 @@ public class DictionaryController {
     public DataResult<Integer> addBusinessZone(@RequestBody AddBusinessZoneRequest request) {
         return dictionaryService.addBusinessZone(request);
     }
+
+    @PostMapping("regions/deleteBusinessZone")
+    @ResponseBody
+    public DataResult<Integer> deleteBusinessZone(@RequestBody DeleteBusinessZoneRequest request) {
+        return dictionaryService.deleteBusinessZone(request);
+    }
+
+    @PostMapping("regions/getBusinessZoneById")
+    @ResponseBody
+    public DataResult<BusinessZonePo> getBusinessZoneById(@RequestBody GetBusinessZoneByIdRequest request) {
+        return dictionaryService.getBusinessZoneById(request);
+    }
+
+    @PostMapping("regions/updateBusinessZone")
+    @ResponseBody
+    public DataResult<Integer> updateBusinessZone(@RequestBody UpdateBusinessZoneRequest request) {
+        return dictionaryService.updateBusinessZone(request);
+    }
+
 }

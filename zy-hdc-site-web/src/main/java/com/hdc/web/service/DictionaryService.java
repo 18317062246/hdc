@@ -3,12 +3,10 @@ package com.hdc.web.service;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
-import com.hdc.entity.dto.PagingResult;
-import com.hdc.entity.dto.request.businessZone.AddBusinessZoneRequest;
-import com.hdc.entity.dto.request.district.UpdateDistrictRequest;
+import com.hdc.entity.dto.request.businessZone.*;
+import com.hdc.entity.dto.request.district.*;
 import com.hdc.entity.po.baseInfo.BusinessZonePo;
 import com.hdc.entity.po.baseInfo.DistrictPo;
-import com.hdc.entity.vo.CityView;
 import com.hdc.entity.vo.DistrictView;
 import com.hdc.web.utils.RestTemplateUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -27,9 +25,9 @@ public class DictionaryService {
      * 行政区
      * @return
      */
-    public DataResult<PageInfo<DistrictPo>> queryDistricts(Map<String, String> paramMap) {
+    public DataResult<PageInfo<DistrictPo>> searchDistrict(SearchDistrictRequest request) {
         DataResult<PageInfo<DistrictPo>> result = new DataResult<PageInfo<DistrictPo>>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_SEARCH_DISTRICT, paramMap, result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_SEARCH_DISTRICT, request, result.getClass());
         return result;
     }
 
@@ -38,9 +36,9 @@ public class DictionaryService {
      *
      * @return
      */
-    public DataResult<DistrictView> getDisInfoById(Map<String, String> paramMap) {
+    public DataResult<DistrictView> getDisInfoById(GetDistrictByIdRequest request) {
         DataResult<DistrictView> result = new DataResult<DistrictView>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_GTDISTRICTBYID, paramMap, result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_GTDISTRICTBYID, request, result.getClass());
         return result;
     }
 
@@ -49,9 +47,9 @@ public class DictionaryService {
      *
      * @return
      */
-    public DataResult<Boolean> districtCheck(Map<String, String> paramMap) {
+    public DataResult<Boolean> districtCheck(CheckDistrictNameRequest request) {
         DataResult<Boolean> result = new DataResult<Boolean>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_CHECKDISTRICTNAME, paramMap, result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_CHECKDISTRICTNAME, request, result.getClass());
         return result;
     }
 
@@ -60,9 +58,9 @@ public class DictionaryService {
      *
      * @return
      */
-    public DataResult<Integer> deleteDistrictById(Map<String, String> paramMap) {
+    public DataResult<Integer> deleteDistrictById(DeleteDistrictByIdRequest request) {
         DataResult<Integer> result = new DataResult<Integer>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_DELETEDISTRICTBYID, paramMap, result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_DELETEDISTRICTBYID, request, result.getClass());
         return result;
     }
 
@@ -71,9 +69,8 @@ public class DictionaryService {
      *
      * @return
      */
-    public DataResult<Integer> addDistrict(Map<String, String> paramMap) {
+    public DataResult<Integer> addDistrict(AddDistrictRequest request) {
         DataResult<Integer> result = new DataResult<Integer>();
-        UpdateDistrictRequest request = buildDistrictPoRequest(paramMap);
         result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_ADDDISTRICT, request, result.getClass());
         return result;
     }
@@ -83,9 +80,8 @@ public class DictionaryService {
      *
      * @return
      */
-    public DataResult<Integer> updateDistrict(Map<String, String> paramMap) {
+    public DataResult<Integer> updateDistrict(UpdateDistrictRequest request) {
         DataResult<Integer> result = new DataResult<Integer>();
-        UpdateDistrictRequest request = buildDistrictPoRequest(paramMap);
         result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_UPDATEDISTRICT, request, result.getClass());
         return result;
     }
@@ -122,9 +118,9 @@ public class DictionaryService {
      * 地理片区
      * @return
      */
-    public DataResult<PageInfo<BusinessZonePo>> searchBusinessZone(Map<String, String> paramMap) {
+    public DataResult<PageInfo<BusinessZonePo>> searchBusinessZone(SearchBusinessZoneRequest request) {
         DataResult<PageInfo<BusinessZonePo>> result = new DataResult<PageInfo<BusinessZonePo>>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_SEARCHBUSINESSZONE, paramMap, result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_SEARCHBUSINESSZONE, request, result.getClass());
         return result;
     }
 
@@ -133,9 +129,9 @@ public class DictionaryService {
      *
      * @return
      */
-    public DataResult<Boolean> checkBusinessZoneName(Map<String, String> paramMap) {
+    public DataResult<Boolean> checkBusinessZoneName(CheckBusinessZoneNameRequest request) {
         DataResult<Boolean> result = new DataResult<Boolean>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_CHECKBUSINESSZONENAME, paramMap, result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_CHECKBUSINESSZONENAME, request, result.getClass());
         return result;
     }
 
@@ -151,13 +147,42 @@ public class DictionaryService {
     }
 
     /**
-     * addBusinessZone
+     * deleteBusinessZone
      *
      * @return
      */
-//    public DataResult<Boolean> addBusinessZone(Map<String, String> paramMap) {
-//        DataResult<Boolean> result = new DataResult<Boolean>();
-//        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_CHECKBUSINESSZONENAME, paramMap, result.getClass());
-//        return result;
-//    }
+    public DataResult<Integer> deleteBusinessZone(DeleteBusinessZoneRequest request) {
+        DataResult<Integer> result = new DataResult<Integer>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_DELETEBUSINESSZONE, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * getBusinessZoneById
+     *
+     * @return
+     */
+    public DataResult<BusinessZonePo> getBusinessZoneById(GetBusinessZoneByIdRequest request) {
+        DataResult<BusinessZonePo> result = new DataResult<BusinessZonePo>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_GETBUSINESSZONEBYID, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * updateBusinessZone
+     *
+     * @return
+     */
+    public DataResult<Integer> updateBusinessZone(UpdateBusinessZoneRequest request) {
+        DataResult<Integer> result = new DataResult<Integer>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_UPDATEBUSINESSZONE, request, result.getClass());
+        return result;
+    }
+
+    public DataResult<List<DistrictPo>> getAllDistrict(GetAllDistrictRequest request) {
+        DataResult<List<DistrictPo>> result = new DataResult<List<DistrictPo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_GETALLDISTRICT, request, result.getClass());
+        return result;
+    }
+
 }

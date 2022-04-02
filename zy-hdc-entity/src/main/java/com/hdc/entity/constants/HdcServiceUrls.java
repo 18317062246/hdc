@@ -15,6 +15,7 @@ public class HdcServiceUrls {
     public static final String URL_DICTIONARY_DELETEDISTRICTBYID = "/district/deleteDistrictById";
     /** 添加行政区 */
     public static final String URL_DICTIONARY_ADDDISTRICT = "/district/addDistrict";
+    public static final String URL_DICTIONARY_GETALLDISTRICT = "/district/getAllDistrict";
     /** 根据ID更新行政区信息 */
     public static final String URL_DICTIONARY_UPDATEDISTRICT = "/district/updateDistrict";
     /** 添加地理片区 */

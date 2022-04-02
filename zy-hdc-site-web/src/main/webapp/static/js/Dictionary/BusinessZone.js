@@ -3,22 +3,26 @@
 $(function () {
     var checkzjbj = 0;
     var index = 1;
+    //地理片区
     var RegName = "";
+    //行政区
+    var DistrictSearchName = "";
     var closeIndex;
     var pagezt = 0;
     var pageCount = 0;
     var RegionName = "";
     var SchoolSeletype = "dlpq";
-    var DistrictSearchName = "";
     var dataCount = 0;
     $(".layui-field-box a").eq(1).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
     /*数据加载*/
-    var Regions = function () {
+    function Regions () {
         OpenLoading();
         $.ajax({
             type: "POST",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
             url: "regions/list",
-            data: { "pageIndex": index, "pageSize": 10, "zoneNameMatch": RegName, "districtNameMatch": DistrictSearchName },
+            data: JSON.stringify({ "pageIndex": index, "pageSize": 10, "zoneNameMatch": RegName, "districtNameMatch": DistrictSearchName }),
             success: function (res) {
                 if (res != null) {
                     if (res.message != null) {
@@ -30,10 +34,8 @@ $(function () {
                     let data = res.result.list;
                     if (data.length > 0) {
                         $("#RegiInfo").tmpl(data).appendTo("tbody");
-
                         $(".op-del").bind("click", RedDelete);
                         $(".op-edit").bind("click", RegEdit);
-
                     } else {
                         let notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
                         $(notHtml).appendTo("tbody");
@@ -55,18 +57,19 @@ $(function () {
     Regions();
 
     /*删除 */
-    var Regdele = function (Kieid) {
+    function Regdele (zoneId) {
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-regionsdelete",
-            data: { "regId": Kieid },
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            url: "regions/deleteBusinessZone",
+            data: JSON.stringify({ "zoneId": zoneId }),
             success: function (res) {
-                if (res == "0") {
+                if (res.result > 0) {
                     layer.msg('删除成功', { icon: 1 });
-
                     Regions();
                 } else {
-                    layer.msg(res.Message, { icon: 2 });
+                    layer.msg(res.message, { icon: 2 });
                 }
             },
             error: function () {
@@ -75,20 +78,29 @@ $(function () {
         });
     }
     /*编辑地理片区*/
-    var Keyid = "";
-
-    var RegionEdit = function (ViewModel) {
+    function RegionEdit (fields) {
+        let updateTime = getNowFormatTime();
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-regionsedit",
-            data: ViewModel,
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            url: "regions/updateBusinessZone",
+            data: JSON.stringify({
+                "model": {
+                    "businessDistrictID": fields.districtID,
+                    "sequence": fields.sequence,
+                    "zoneID": fields.zoneID,
+                    "zoneName": fields.zoneName,
+                    "updateTime": updateTime
+                }
+            }),
             success: function (res) {
-                if (res == "0") {
+                if (res.result > 0) {
                     layer.msg('修改成功', { icon: 1 });
                     Regions();
                     layer.close(closeIndex);
                 } else {
-                    layer.msg(res.Message, { icon: 2 });
+                    layer.msg(res.message, { icon: 2 });
                 }
             },
             error: function () {
@@ -113,7 +125,7 @@ $(function () {
                 }
             }),
             success: function (res) {
-                if (res.result > 0) {
+                if (res.resultNo == 0) {
                     layer.msg('新增成功', { icon: 1 });
                     layer.close(closeIndex);
                     Regions();
@@ -127,31 +139,33 @@ $(function () {
         });
     };
     /*根据ID查询出信息*/
-    var GetRecInfoByid = function (id) {
+    function GetRecInfoByid (zoneId) {
         OpenLoading();
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-regionsgetbyid",
-            data: { "recId": id },
+            url: "regions/getBusinessZoneById",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify({ "zoneId": zoneId }),
             success: function (res) {
-                if (res.ResultNo < 0) {
-                    layer.msg(res.Message, { icon: 3 });
+                if (res.resultNo != 0) {
+                    layer.msg(res.message, { icon: 3 });
                     CloseLoading();
                     return;
                 }
-                var obj = $.parseJSON(res);
-                $(".RegNames").val(obj.ZoneName);
-                $(".DisName").find("input").val(obj.DistrictName);
-                $(".District").val(obj.DistrictID);
+                let obj = res.result;
+                $(".RegNames").val(obj.zoneName);
+                $(".DisName").find("input").val(obj.districtName);
+                $(".District").val(obj.businessDistrictID);
 
-                $(".BusinSequence").find("input").val(obj.Sequence);
-                $(".MetroSort").val(obj.Sequence);
+                $(".BusinSequence").find("input").val(obj.sequence);
+                $(".MetroSort").val(obj.sequence);
 
-                $(".ZoneID").val(obj.ZoneID);
-                $(".CreateTime").val(obj.CreateTime);
-                $(".UpdateTime").val(obj.UpdateTime);
+                $(".ZoneID").val(obj.zoneID);
+                $(".CreateTime").val(obj.createTime);
+                $(".UpdateTime").val(obj.updateTime);
 
-                RegionName = obj.ZoneName;
+                RegionName = obj.zoneName;
                 layui.use('form', function () {
                     var $ = layui.jquery,
                         form = layui.form();
@@ -165,11 +179,13 @@ $(function () {
         });
     }
     /*检查地理片区是否存在*/
-    var CheckRegion = function (RegName, ZoID) {
+    function CheckRegion (RegName, ZoID) {
         $.ajax({
             type: "POST",
             url: "regions/checkBusinessZoneName",
-            data: { "zoneName": RegName, "zoneId": ZoID },
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify({ "zoneName": RegName, "zoneId": ZoID }),
             success: function (res) {
                 if (res.result) {
                     layer.msg("该地理片区已经存在", { icon: 2 });
@@ -182,25 +198,24 @@ $(function () {
     }
 
     /*地理片区 删除数据*/
-    var RedDelete = function () {
-        var id = $(this).attr("keyid");
+    function RedDelete () {
+        let zoneId = $(this).attr("zoneId");
         layer.confirm('确定要删除此条数据吗？', {
             btn: ['确认', '取消']
         }, function () {
             /*执行删除逻辑*/
-            Regdele(id);
-
+            Regdele(zoneId);
         }, function () {
             layer.close();
         });
     }
     /*数据编辑*/
-    var RegEdit = function () {
-        Keyid = $(this).attr("keyid");
+    function RegEdit () {
+        let zoneId = $(this).attr("zoneId");
         checkzjbj = 1;
-        GetRecInfoByid(Keyid)
-        var title = "编辑地理片区";
-        var index = layer.open({
+        GetRecInfoByid(zoneId)
+        let title = "编辑地理片区";
+        let index = layer.open({
             title: title,
             type: 1,
             skin: 'layui-layer-demo',
@@ -216,11 +231,6 @@ $(function () {
             layer.close(index);
         })
         closeIndex = index;
-        /*
-        $(".RegNames").eq(1).blur(function () {
-            CheckRegion($(".RegNames").eq(1).val(), Keyid);
-        });
-        */
     }
     /*搜索*/
     $(".btn-SearchShcool").click(function () {
@@ -276,7 +286,7 @@ $(function () {
     /*显示排序*/
     Sorting(".MetroSort")
     /*分页初始化*/
-    var FyCSH = function () {
+    function FyCSH () {
         pagezt = 1;
         layui.use(['laypage', 'layer'], function () {
             var laypage = layui.laypage,

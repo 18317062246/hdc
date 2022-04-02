@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <div class="layui-field-box DistrictList">
-    <a href="/dictionaryList/district" class="layui-btn layui-btn-primary">官网行政区</a>
+    <a href="/dictionaryList/district" class="layui-btn layui-btn-primary">行政区</a>
     <a href="/dictionaryList/regions" class="layui-btn layui-btn-primary">地理片区</a>
     <a href="" class="layui-btn layui-btn-primary">板块</a>
     <a href="" class="layui-btn layui-btn-primary">地铁路线</a>
