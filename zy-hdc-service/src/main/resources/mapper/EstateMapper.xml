@@ -29,6 +29,7 @@
       ,E.[GeneralAddress]
       ,E.[DetailAddress]
       ,E.[Developer]
+      ,E.[DeveloperOther]
       ,E.[PropertyCompany]
       ,E.[PropertyCompanyTel]
       ,E.[PropertyManagementFee]
@@ -137,6 +138,7 @@
       @GeneralAddress=#{generalAddress},
       @DetailAddress=#{detailAddress},
       @Developer=#{developer},
+      @DeveloperOther=#{developerOther},
       @PropertyCompany=#{propertyCompany},
       @PropertyCompanyTel=#{propertyCompanyTel},
       @PropertyManagementFee=#{propertyManagementFee},
