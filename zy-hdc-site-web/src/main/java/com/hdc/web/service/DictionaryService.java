@@ -6,7 +6,7 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.dto.request.district.*;
 import com.hdc.entity.dto.request.gscope.*;
-import com.hdc.entity.dto.request.line.SearchLineRequest;
+import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.po.baseInfo.BusinessZonePo;
 import com.hdc.entity.po.baseInfo.DistrictPo;
 import com.hdc.entity.po.baseInfo.GscopePo;
@@ -235,6 +235,61 @@ public class DictionaryService {
     public DataResult<PageInfo<LinePo>> searchLine(SearchLineRequest request) {
         DataResult<PageInfo<LinePo>> result = new DataResult<PageInfo<LinePo>>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_LINE_SEARCHLINE, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * addLine
+     *
+     * @return
+     */
+    public DataResult<Integer> addLine(AddLineRequest request) {
+        DataResult<Integer> result = new DataResult<Integer>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_LINE_ADDLINE, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * batchDeleteLine
+     *
+     * @return
+     */
+    public DataResult<Integer> batchDeleteLine(BatchDeleteLineRequest request) {
+        DataResult<Integer> result = new DataResult<Integer>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_LINE_BATCHDELETELINE, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * checkLineName
+     *
+     * @return
+     */
+    public DataResult<Boolean> checkLineName(CheckLineNameRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_LINE_CHECKLINENAME, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * getLineById
+     *
+     * @return
+     */
+    public DataResult<LinePo> getLineById(GetLineByIdRequest request) {
+        DataResult<LinePo> result = new DataResult<LinePo>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_LINE_GETLINEBYID, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * updateLine
+     *
+     * @return
+     */
+    public DataResult<Integer> updateLine(UpdateLineRequest request) {
+        DataResult<Integer> result = new DataResult<Integer>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_LINE_UPDATELINE, request, result.getClass());
         return result;
     }
 

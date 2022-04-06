@@ -47,13 +47,13 @@ public class LinePo {
      * 创建时间（时间戳）
      **/
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT, timezone = "GMT+8")
     public Date createTime;
 
     /**
      * 更新时间（时间戳）
      **/
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT, timezone = "GMT+8")
     public Date updateTime;
 }

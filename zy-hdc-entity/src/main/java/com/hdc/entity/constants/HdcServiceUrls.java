@@ -47,6 +47,16 @@ public class HdcServiceUrls {
 
     /** 地铁线搜索 */
     public static final String URL_LINE_SEARCHLINE = "/line/searchLine";
+    /** 添加地铁线 */
+    public static final String URL_LINE_ADDLINE = "/line/addLine";
+    /** 根据地铁线ID列表批量删除地铁线 */
+    public static final String URL_LINE_BATCHDELETELINE = "/line/batchDeleteLine";
+    /** 检查地铁线名字是否存在 */
+    public static final String URL_LINE_CHECKLINENAME = "/line/checkLineName";
+    /** 根据地铁线ID查找地铁线 */
+    public static final String URL_LINE_GETLINEBYID = "/line/getLineById";
+    /** 根据ID更新地铁线信息 */
+    public static final String URL_LINE_UPDATELINE = "/line/updateLine";
 
 
 

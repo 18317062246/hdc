@@ -5,7 +5,7 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.dto.request.district.*;
 import com.hdc.entity.dto.request.gscope.*;
-import com.hdc.entity.dto.request.line.SearchLineRequest;
+import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.po.baseInfo.BusinessZonePo;
 import com.hdc.entity.po.baseInfo.DistrictPo;
 import com.hdc.entity.po.baseInfo.GscopePo;
@@ -192,6 +192,36 @@ public class DictionaryController {
     @ResponseBody
     public DataResult<PageInfo<LinePo>> searchLine(@RequestBody SearchLineRequest request) {
         return dictionaryService.searchLine(request);
+    }
+
+    @PostMapping("line/addLine")
+    @ResponseBody
+    public DataResult<Integer> addLine(@RequestBody AddLineRequest request) {
+        return dictionaryService.addLine(request);
+    }
+
+    @PostMapping("line/batchDeleteLine")
+    @ResponseBody
+    public DataResult<Integer> batchDeleteLine(@RequestBody BatchDeleteLineRequest request) {
+        return dictionaryService.batchDeleteLine(request);
+    }
+
+    @PostMapping("line/checkLineName")
+    @ResponseBody
+    public DataResult<Boolean> checkLineName(@RequestBody CheckLineNameRequest request) {
+        return dictionaryService.checkLineName(request);
+    }
+
+    @PostMapping("line/getLineById")
+    @ResponseBody
+    public DataResult<LinePo> getLineById(@RequestBody GetLineByIdRequest request) {
+        return dictionaryService.getLineById(request);
+    }
+
+    @PostMapping("line/updateLine")
+    @ResponseBody
+    public DataResult<Integer> updateLine(@RequestBody UpdateLineRequest request) {
+        return dictionaryService.updateLine(request);
     }
 
     /**

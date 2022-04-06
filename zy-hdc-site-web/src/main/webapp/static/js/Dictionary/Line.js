@@ -6,16 +6,15 @@ $(function () {
     var closeIndex;
     var linename = "";
     /*路线ID*/
-    var kid = "";
-    var LineDeleid = "";
-    listqx = "";
+    var kid;
+    var listDeleteID = [];
+    var listqx = [];
     $(".layui-field-box a").eq(3).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
     var DeleteSta = function () {
         CheckDeleSch = "";
-        listqx = "";
-        LineDeleid = "";
+        listqx = [];
+        listDeleteID = [];
         LinecheckcheID = null;
-        var kid = "";
     };
     /*数据加载*/
     var loabLineInfo = function () {
@@ -28,8 +27,8 @@ $(function () {
             data: JSON.stringify(
                 {
                     // "orderBySQL": "",
-                    "pageIndex": 0,
-                    "pageSize": 0
+                    // "pageIndex": 0,
+                    // "pageSize": 0
                 }
             ),
             success: function (res) {
@@ -64,13 +63,22 @@ $(function () {
 
 
     /*新增线路*/
-    var AddLine = function (LinelModel) {
+    function AddLine (fields) {
         $.ajax({
-            url: "/DictionaryList/dic-lineadd",
+            url: "line/addLine",
             type: "POST",
-            data: LinelModel,
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify(
+                {
+                    "model": {
+                        "lineName": fields.lineName,
+                        "sequence": fields.sequence
+                    }
+                }
+            ),
             success: function (res) {
-                if (res == "0") {
+                if (res.resultNo == 0) {
                     layer.msg('新增线路成功', { icon: 1 });
                     DeleteSta();
                     loabLineInfo();
@@ -90,11 +98,14 @@ $(function () {
     var DeleLineInfo = function (lis) {
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-linedelete",
-            data: { "idList": lis },
+            url: "line/batchDeleteLine",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify({
+                "lineIdList": lis
+            }),
             success: function (res) {
-                var aaa = res;
-                if (res == "0") {
+                if (res.resultNo == 0) {
                     layer.msg('删除成功', { icon: 1 });
                     loabLineInfo();
                     DeleteSta();
@@ -109,13 +120,25 @@ $(function () {
     }
 
     /*更新*/
-    var UpdateLine = function (Model) {
+    var UpdateLine = function (fields) {
+        let updateTime = getNowFormatTime();
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-lineupdate",
-            data: Model,
+            url: "line/updateLine",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify(
+                {
+                    "model": {
+                        "lineID":fields.lineID,
+                        "lineName": fields.lineName,
+                        "sequence": fields.sequence,
+                        "updateTime": updateTime
+                    }
+                }
+            ),
             success: function (res) {
-                if (res == "0") {
+                if (res.resultNo == 0) {
                     layer.msg('修改成功', { icon: 1 });
                     loabLineInfo();
                     layer.close(closeIndex);
@@ -136,26 +159,31 @@ $(function () {
         OpenLoading();
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-linegetbyid",
-            data: { "lidId": id },
+            url: "line/getLineById",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify(
+                {
+                    "lineId": Number(id)
+                }
+            ),
             success: function (res) {
-                if (res.ResultNo < 0) {
+                if (res.resultNo != 0) {
                     layer.msg(res.message, { icon: 3 });
                     CloseLoading();
                     return;
                 }
-                var obj = $.parseJSON(res);
-                $(".LineName").val(obj.LineName);
-                $(".LintSqe").find("input").val(obj.Sequence)/*顺序*/
-                $(".MetroSort").val(obj.Sequence);
-                $(".LineID").val(obj.LineID);
-                $(".CreateTime").val(obj.CreateTime);
-                $(".UpdateTime").val(obj.UpdateTime);
-
-                linename = obj.LineName;
+                let obj = res.result;
+                $(".LineName").val(obj.lineName);
+                $(".LintSqe").find("input").val(obj.sequence)/*顺序*/
+                $(".MetroSort").val(obj.sequence);
+                $(".LineID").val(obj.lineID);
+                $(".CreateTime").val(obj.createTime);
+                $(".UpdateTime").val(obj.updateTime);
+                linename = obj.lineName;
 
                 layui.use('form', function () {
-                    var $ = layui.jquery,
+                    let $ = layui.jquery,
                         form = layui.form();
                     form.render('select'); /*刷新select选择框渲染*/
                 });
@@ -169,13 +197,20 @@ $(function () {
 
 
     /*检查地线是否存在*/
-    var checkLineName = function (LineName, LineID) {
+    function checkLineName(LineName, LineID) {
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-checkline",
-            data: { "lineName": LineName, "lineId": LineID },
+            url: "line/checkLineName",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify(
+                {
+                    "lineId": LineName,
+                    "lineName": LineID
+                }
+            ),
             success: function (res) {
-                if (res.Result) {
+                if (res.resultNo) {
                     layer.msg("该地铁线路已经存在", { icon: 2 });
                 }
             },
@@ -215,19 +250,19 @@ $(function () {
             var child = $(data.elem).parents('table').find('tbody input[type="checkbox"]');
             child.each(function (index, item) {
                 item.checked = data.elem.checked;
-                listqx += item.value + ",";
+                listqx.push(Number(item.value))
             });
             form.render('checkbox');
         });
 
         /*新增更新提交*/
         form.on('submit(go)', function (data) {
-            var Model = data.field;
+            let fields = data.aFields;
             if (checkzjbj == 1) {
                 layer.confirm('确定要新增当前信息吗？', {
                     btn: ['确认', '取消']
                 }, function () {
-                    AddLine(Model);/*调用新增*/
+                    AddLine(fields);/*调用新增*/
                 }, function () {
                     layer.close();
                 });
@@ -236,7 +271,7 @@ $(function () {
                 layer.confirm('确定要修改当前信息吗？', {
                     btn: ['确认', '取消']
                 }, function () {
-                    UpdateLine(Model)
+                    UpdateLine(fields)
                 }, function () {
                     layer.close();
                 });
@@ -247,10 +282,10 @@ $(function () {
         /*复选框监听事件*/
         form.on('checkbox(Linecheckche)', function (data) {
             DeleteSta();
-            var child = $(data.elem).parents('table').find('tbody input[type="checkbox"]');
+            let child = $(data.elem).parents('table').find('tbody input[type="checkbox"]');
             child.each(function (index, item) {
                 if (item.checked) {
-                    LineDeleid += item.value + ",";
+                    listDeleteID.push(Number(item.value));
                     LinecheckcheID = item.value
                 }
             });
@@ -373,10 +408,10 @@ $(function () {
                 btn: ['确认', '取消']
             }, function () {
                 /*执行删除逻辑*/
-                if (LineDeleid != "") {
-                    DeleLineInfo(LineDeleid);
+                if (listDeleteID.length > 0) {
+                    DeleLineInfo(listDeleteID);
                 } else {
-                    if (listqx != "") {
+                    if (listqx.length > 0) {
                         DeleLineInfo(listqx);
                     }
                 }

@@ -76,7 +76,6 @@
                     <label class="layui-form-label">显示排序</label>
                     <div class="layui-input-block LintSqe">
                         <select class="MetroSort" name="sequence">
-
                         </select>
                     </div>
                 </div>

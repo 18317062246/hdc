@@ -58,7 +58,7 @@ public class BusinessDistrictPo {
      * 创建时间
      */
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT, timezone = "GMT+8")
     public Date createTime;
 
     /**
@@ -73,7 +73,7 @@ public class BusinessDistrictPo {
      * 更新时间
      */
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT, timezone = "GMT+8")
     public Date updateTime;
     /**
      * 更新用户工号
