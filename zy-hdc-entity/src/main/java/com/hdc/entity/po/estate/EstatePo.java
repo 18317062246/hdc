@@ -152,6 +152,10 @@ public class EstatePo {
      * 开发商
      **/
     public String developer;
+    /**
+     * 其他开发商名称
+     **/
+    public String developerOther;
 
     /**
      * 物业公司
