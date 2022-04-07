@@ -3,16 +3,21 @@ package com.hdc.entity.dto.request.third;
 /**
 *根据housekeyid 获取房间信息
 **/
-import com.alibaba.fastjson.annotation.JSONField;
-import lombok.Data;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
-import java.util.UUID;
 
-@Data
 public class GetHouseByHouseKeyIdRequest {
     /**
      * houseKeyId
      **/
-    @JSONField(name = "housekeyid")
     public String housekeyid;
+
+    @JsonProperty("housekeyid")
+    public String getHousekeyid() {
+        return housekeyid;
+    }
+
+    public void setHousekeyid(String housekeyid) {
+        this.housekeyid = housekeyid;
+    }
 }

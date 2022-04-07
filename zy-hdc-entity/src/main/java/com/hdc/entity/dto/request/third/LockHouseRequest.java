@@ -1,33 +1,63 @@
 package com.hdc.entity.dto.request.third;
 
-import com.alibaba.fastjson.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
 import java.math.BigDecimal;
-import java.util.UUID;
 
 /**
 *房间信息操作
 **/
-@Data
 public class LockHouseRequest {
     /**
      * 对应A+房间keyid
      **/
-    @JSONField(name = "HouseKeyId")
     public String houseKeyId;
 
     /**
      * 建筑面积
      **/
-    @JSONField(name = "BuildingArea")
     public BigDecimal buildingArea;
 
     /**
      * 实用面积
      **/
-    @JSONField(name = "ActualArea")
     public BigDecimal actualArea;
-    @JSONField(name = "UserName")
     public String userName;
+
+    @JsonProperty("HouseKeyId")
+    public String getHouseKeyId() {
+        return houseKeyId;
+    }
+
+    public void setHouseKeyId(String houseKeyId) {
+        this.houseKeyId = houseKeyId;
+    }
+
+    @JsonProperty("BuildingArea")
+    public BigDecimal getBuildingArea() {
+        return buildingArea;
+    }
+
+    public void setBuildingArea(BigDecimal buildingArea) {
+        this.buildingArea = buildingArea;
+    }
+
+    @JsonProperty("ActualArea")
+    public BigDecimal getActualArea() {
+        return actualArea;
+    }
+
+    public void setActualArea(BigDecimal actualArea) {
+        this.actualArea = actualArea;
+    }
+
+    @JsonProperty("UserName")
+    public String getUserName() {
+        return userName;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
+    }
 }

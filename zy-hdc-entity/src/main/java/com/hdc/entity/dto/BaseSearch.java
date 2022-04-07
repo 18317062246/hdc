@@ -1,20 +1,37 @@
 package com.hdc.entity.dto;
 
-import lombok.Data;
 
 /**
  * 搜索基础类
  * */
-@Data
 public  abstract class BaseSearch {
 
     /**
-    *Gets or sets the page index.
-    **/
+     * Gets or sets the page index.
+     **/
     public Integer pageIndex;
 
     /**
-    *Gets or sets the page size.
-    **/
+     * Gets or sets the page size.
+     **/
     public Integer pageSize;
+
+    public Integer getPageIndex() {
+        return pageIndex;
+    }
+
+    public void setPageIndex(Integer pageIndex) {
+        this.pageIndex = pageIndex;
+    }
+
+    public Integer getPageSize() {
+        if (pageSize > 100) {
+            pageSize = 100;
+        }
+        return pageSize;
+    }
+
+    public void setPageSize(Integer pageSize) {
+        this.pageSize = pageSize;
+    }
 }

@@ -1,36 +1,67 @@
 package com.hdc.entity.dto;
 
 import com.alibaba.fastjson.annotation.JSONField;
-import lombok.Data;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 
-@Data
-public  class ApiDataResult<T>{
+public  class ApiDataResult<T> {
 
     /**
      * 返回值 成功:<see cref="ResultCode.Success"/>
      * 其他值 查看具体约定<see cref="ResultCode"/>
      **/
-    @JSONField(name = "ResultNo")
     private Integer resultNo;
 
     /**
      * 返回类型
      **/
-    @JSONField(name = "Result")
     private T result;
 
     /**
      * 描述
      **/
-    @JSONField(name = "Message")
     private String message;
 
     /**
      * 总记录数
      **/
-    @JSONField(name = "Total")
     public Integer total;
+
+    @JsonProperty("ResultNo")
+    public Integer getResultNo() {
+        return resultNo;
+    }
+
+    public void setResultNo(Integer resultNo) {
+        this.resultNo = resultNo;
+    }
+
+    @JsonProperty("Result")
+    public T getResult() {
+        return result;
+    }
+
+    public void setResult(T result) {
+        this.result = result;
+    }
+
+    @JsonProperty("Message")
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    @JsonProperty("Total")
+    public Integer getTotal() {
+        return total;
+    }
+
+    public void setTotal(Integer total) {
+        this.total = total;
+    }
 
     public ApiDataResult() {
     }

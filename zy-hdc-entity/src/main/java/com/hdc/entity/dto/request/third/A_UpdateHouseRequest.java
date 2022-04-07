@@ -1,68 +1,145 @@
 package com.hdc.entity.dto.request.third;
 
-import com.alibaba.fastjson.annotation.JSONField;
-import lombok.Data;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.math.BigDecimal;
-import java.util.UUID;
 
 /**
 *A+回写房间的建筑面积，实用面积
 **/
-@Data
 public class A_UpdateHouseRequest {
     /**
      * 对应A+房间keyid
      **/
-    @JSONField(name = "HouseKeyId")
     public String houseKeyId;
 
     /**
      * 建筑面积
      **/
-    @JSONField(name = "BuildingArea")
     public BigDecimal buildingArea;
 
     /**
      * 实用面积
      **/
-    @JSONField(name = "ActualArea")
     public BigDecimal actualArea;
 
 
     /**
      * 室
      **/
-    @JSONField(name = "RoomNumber")
     public Integer roomNumber;
 
     /**
      * 厅
      **/
-    @JSONField(name = "HallNumber")
     public Integer hallNumber;
 
     /**
      * 卫
      **/
-    @JSONField(name = "ToiletNumber")
     public Integer toiletNumber;
 
     /**
      * 阳台
      **/
-    @JSONField(name = "BalconyNumber")
     public Integer balconyNumber;
 
     /**
      * 朝向KEYID
      **/
-    @JSONField(name = "DirectionKeyId")
     public String directionKeyId;
 
-    @JSONField(name = "UserNo")
     public String userNo;
-    @JSONField(name = "UserName")
     public String userName;
 
+    @JsonProperty("HouseKeyId")
+    public String getHouseKeyId() {
+        return houseKeyId;
+    }
+
+    public void setHouseKeyId(String houseKeyId) {
+        this.houseKeyId = houseKeyId;
+    }
+
+    @JsonProperty("BuildingArea")
+    public BigDecimal getBuildingArea() {
+        return buildingArea;
+    }
+
+    public void setBuildingArea(BigDecimal buildingArea) {
+        this.buildingArea = buildingArea;
+    }
+
+    @JsonProperty("ActualArea")
+    public BigDecimal getActualArea() {
+        return actualArea;
+    }
+
+    public void setActualArea(BigDecimal actualArea) {
+        this.actualArea = actualArea;
+    }
+
+    @JsonProperty("RoomNumber")
+    public Integer getRoomNumber() {
+        return roomNumber;
+    }
+
+    public void setRoomNumber(Integer roomNumber) {
+        this.roomNumber = roomNumber;
+    }
+
+    @JsonProperty("HallNumber")
+    public Integer getHallNumber() {
+        return hallNumber;
+    }
+
+    public void setHallNumber(Integer hallNumber) {
+        this.hallNumber = hallNumber;
+    }
+
+    @JsonProperty("ToiletNumber")
+    public Integer getToiletNumber() {
+        return toiletNumber;
+    }
+
+    public void setToiletNumber(Integer toiletNumber) {
+        this.toiletNumber = toiletNumber;
+    }
+
+    @JsonProperty("BalconyNumber")
+    public Integer getBalconyNumber() {
+        return balconyNumber;
+    }
+
+    public void setBalconyNumber(Integer balconyNumber) {
+        this.balconyNumber = balconyNumber;
+    }
+
+    @JsonProperty("DirectionKeyId")
+    public String getDirectionKeyId() {
+        return directionKeyId;
+    }
+
+    public void setDirectionKeyId(String directionKeyId) {
+        this.directionKeyId = directionKeyId;
+    }
+
+    @JsonProperty("UserNo")
+    public String getUserNo() {
+        return userNo;
+    }
+
+    public void setUserNo(String userNo) {
+        this.userNo = userNo;
+    }
+
+    @JsonProperty("UserName")
+    public String getUserName() {
+        return userName;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
+    }
 }

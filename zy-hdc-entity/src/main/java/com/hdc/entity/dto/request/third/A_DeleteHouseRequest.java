@@ -1,23 +1,43 @@
 package com.hdc.entity.dto.request.third;
 
-import com.alibaba.fastjson.annotation.JSONField;
-import lombok.Data;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
-import java.util.UUID;
-
 /**
 *A+根据房源keyid删除房间
 **/
-@Data
 public class A_DeleteHouseRequest {
     /**
      * 对应A+房间keyids
      **/
-    @JSONField(name = "HouseKeyIds")
     public List<String> houseKeyIds;
-    @JSONField(name = "UserNo")
     public String userNo;
-    @JSONField(name = "UserName")
     public String userName;
+
+    @JsonProperty("HouseKeyIds")
+    public List<String> getHouseKeyIds() {
+        return houseKeyIds;
+    }
+
+    public void setHouseKeyIds(List<String> houseKeyIds) {
+        this.houseKeyIds = houseKeyIds;
+    }
+
+    @JsonProperty("UserNo")
+    public String getUserNo() {
+        return userNo;
+    }
+
+    public void setUserNo(String userNo) {
+        this.userNo = userNo;
+    }
+
+    @JsonProperty("UserName")
+    public String getUserName() {
+        return userName;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
+    }
 }

@@ -1,32 +1,63 @@
 package com.hdc.entity.dto.request.third;
 
-import com.alibaba.fastjson.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.hdc.entity.dto.BaseApiSearch;
 import com.hdc.entity.dto.BaseSearch;
-import lombok.Data;
 
 /**
 *根据条件搜索房源
 **/
-@Data
-public class GetHousesByCriteriaRequest extends BaseSearch {
+public class GetHousesByCriteriaRequest extends BaseApiSearch {
     /**
      * 房源code
      **/
-    @JSONField(name = "HouseCode")
     public String houseCode;
     /**
      * 楼盘名
      **/
-    @JSONField(name = "EstateName")
     public String estateName;
     /**
      * 栋座名
      **/
-    @JSONField(name = "BuildingName")
     public String buildingName;
     /**
      * 房间号
      **/
-    @JSONField(name = "RoomNo")
     public String roomNo;
+
+    @JsonProperty("HouseCode")
+    public String getHouseCode() {
+        return houseCode;
+    }
+
+    public void setHouseCode(String houseCode) {
+        this.houseCode = houseCode;
+    }
+
+    @JsonProperty("EstateName")
+    public String getEstateName() {
+        return estateName;
+    }
+
+    public void setEstateName(String estateName) {
+        this.estateName=estateName;
+    }
+
+    @JsonProperty("BuildingName")
+    public String getBuildingName() {
+        return buildingName;
+    }
+
+    public void setBuildingName(String buildingName) {
+        this.buildingName = buildingName;
+    }
+
+    @JsonProperty("RoomNo")
+    public String getRoomNo() {
+        return roomNo;
+    }
+
+    public void setRoomNo(String roomNo) {
+        this.roomNo = roomNo;
+    }
 }

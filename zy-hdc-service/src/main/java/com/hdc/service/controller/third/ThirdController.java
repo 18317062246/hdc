@@ -2,7 +2,6 @@ package com.hdc.service.controller.third;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.ApiDataResult;
-import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.third.AddSimpleEstateRequest;
 import com.hdc.entity.dto.request.third.GetHouseByHouseKeyIdRequest;
 import com.hdc.entity.dto.request.third.GetHousesByCriteriaRequest;
@@ -14,10 +13,7 @@ import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 
 /**
  *
@@ -43,7 +39,7 @@ public class ThirdController {
      * 根据housekeyid 获取house信息
      */
     @ApiOperation(value = " 根据housekeyid 获取house信息")
-    @PostMapping("GetHouseByHouseKeyIdRequest")
+    @GetMapping("GetHouseByHouseKeyIdRequest")
     @ResponseBody
     public ApiDataResult<HousePo> getHouseByHouseKeyId(@RequestBody GetHouseByHouseKeyIdRequest request) {
         return thirdService.getHouseByHouseKeyId(request);
@@ -53,7 +49,7 @@ public class ThirdController {
      * 根据筛选条件获取house信息
      */
     @ApiOperation(value = "根据筛选条件获取house信息")
-    @PostMapping("GetHousesByCriteriaRequest")
+    @GetMapping("GetHousesByCriteriaRequest")
     @ResponseBody
     public ApiDataResult<PageInfo<HouseByThirdPo>> getHousesByCriteria(@RequestBody GetHousesByCriteriaRequest request) {
         return thirdService.getHousesByCriteria(request);
