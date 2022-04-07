@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
  * */
 @Slf4j
 @Controller
-@RequestMapping("third")
+@RequestMapping("/json/reply/")
 public class ThirdController {
     @Autowired
     private ThirdService thirdService;
@@ -33,7 +33,7 @@ public class ThirdController {
      * A+/CCAI回写建筑面积，锁定房间
      */
     @ApiOperation(value = "A+/CCAI回写建筑面积，锁定房间")
-    @PostMapping("lockHouse")
+    @PostMapping("LockHouseRequest")
     @ResponseBody
     public ApiDataResult<Boolean> lockHouse(@RequestBody LockHouseRequest request) {
         return thirdService.lockHouse(request);
@@ -43,7 +43,7 @@ public class ThirdController {
      * 根据housekeyid 获取house信息
      */
     @ApiOperation(value = " 根据housekeyid 获取house信息")
-    @PostMapping("getHouseByHouseKeyId")
+    @PostMapping("GetHouseByHouseKeyIdRequest")
     @ResponseBody
     public ApiDataResult<HousePo> getHouseByHouseKeyId(@RequestBody GetHouseByHouseKeyIdRequest request) {
         return thirdService.getHouseByHouseKeyId(request);
@@ -53,7 +53,7 @@ public class ThirdController {
      * 根据筛选条件获取house信息
      */
     @ApiOperation(value = "根据筛选条件获取house信息")
-    @PostMapping("getHousesByCriteria")
+    @PostMapping("GetHousesByCriteriaRequest")
     @ResponseBody
     public ApiDataResult<PageInfo<HouseByThirdPo>> getHousesByCriteria(@RequestBody GetHousesByCriteriaRequest request) {
         return thirdService.getHousesByCriteria(request);
@@ -63,7 +63,7 @@ public class ThirdController {
      * A+/CCAI回写建筑面积，锁定房间
      */
     @ApiOperation(value = "A+/CCAI回写建筑面积，锁定房间")
-    @PostMapping("addSimpleEstate")
+    @PostMapping("AddSimpleEstateRequest")
     @ResponseBody
     public ApiDataResult<Boolean> addSimpleEstate(@RequestBody AddSimpleEstateRequest request) {
         return thirdService.addSimpleEstate(request);
