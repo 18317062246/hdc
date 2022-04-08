@@ -2,73 +2,68 @@
 
 $(function () {
     var StationCheckID;
-    var DistrictName = "";
     var kid = "";
-    var listqx = "";
+    var listqx = [];
     var checkzjbj = 0;
     var LineID = 0;
-    var Pageindex = 1;
-    var closeIndex;
+    var pageIndex = 1;
     var SiteName = "";
     var SiteNameUploab = "";
     $(".layui-field-box a").eq(4).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
     var pagezt = 0;
     var pagecount = "";
-    var StationDeleID = "";
-    var Stationid;
+    var StationDeleID = [];
     var DataCount = 0;
     var DeleteSta = function () {
-        StationDeleID = "";
-        listqx = "";
+        StationDeleID = [];
+        listqx = [];
         StationCheckID = null;
         kid = "";
     };
     /*数据加载*/
     var StationLoab = function () {
-        // OpenLoading();
-        // $(".allData").prop("checked", false);
-        // $.ajax({
-        //     type: "POST",
-        //     url: "/DictionaryList/dic-siteload",
-        //     data: { "lineId": LineID, "pageIndex": Pageindex },
-        //     success: function (res) {
-        //         if (res != null) {
-        //             if (res.Message != null) {
-        //                 layui.use(['layer', 'form'], function () { layer.msg(res.Message, { icon: 2 }); });
-        //                 CloseLoading();
-        //                 return;
-        //             }
-        //             $(".stationinfo").empty();
-        //             if (res["Data"].length > 0) {
-        //                 $(res["Data"]).each(function (index, value) {
-        //                     var time = res["Data"][index].UpdateTime;
-        //                     var timestr = new Date(parseInt(time) * 1000);
-        //                     var times = timestr.toLocaleString().replace(/年|月/g, "-").replace(/日/g, " ");
-        //                     res["Data"][index].UpdateTime = times;
-        //                 });
-        //
-        //                 $("#StationInfo").tmpl(res["Data"]).appendTo(".stationinfo");
-        //             } else {
-        //                 var notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
-        //                 $(notHtml).appendTo(".stationinfo");
-        //             }
-        //
-        //             pagecount = Math.ceil(res.TotalCount / 10);
-        //             DataCount = res.TotalCount;
-        //             if ($(".pageCount").text() != "") { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); };
-        //             if (pagezt == 0) {
-        //                 FyCSH();
-        //             }
-        //             CloseLoading();
-        //             layui.use('form', function () {
-        //                 var form = layui.form();
-        //                 form.render("checkbox");
-        //             })
-        //         }
-        //     },
-        //     error: function () {
-        //     }
-        // });
+        OpenLoading();
+        $(".allData").prop("checked", false);
+        $.ajax({
+            type: "POST",
+            url: "station/searchStation",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify(
+                { "lineId": LineID, "pageIndex": pageIndex, "pageSize": 10 }
+            ),
+            success: function (res) {
+                if (res != null) {
+                    if (res.message != null) {
+                        layui.use(['layer', 'form'], function () { layer.msg(res.message, { icon: 2 }); });
+                        CloseLoading();
+                        return;
+                    }
+                    $(".stationinfo").empty();
+                    let data = res.result.list;
+                    if (data.length > 0) {
+                        $("#StationInfo").tmpl(data).appendTo(".stationinfo");
+                    } else {
+                        let notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
+                        $(notHtml).appendTo(".stationinfo");
+                    }
+
+                    pagecount = Math.ceil(res.result.total / 10);
+                    DataCount = res.result.total;
+                    if ($(".pageCount").text() != "") { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); };
+                    if (pagezt == 0) {
+                        FyCSH();
+                    }
+                    CloseLoading();
+                    layui.use('form', function () {
+                        var form = layui.form();
+                        form.render("checkbox");
+                    })
+                }
+            },
+            error: function () {
+            }
+        });
     }
     StationLoab();
 
@@ -77,19 +72,33 @@ $(function () {
 
 
     /*新增站点*/
-    var AddStation = function (LinelModel) {
+    function AddStation(fields) {
         $.ajax({
-            url: "/DictionaryList/dic-siteadd",
+            url: "station/addStation",
             type: "POST",
-            data: LinelModel,
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify(
+                {
+                    "model": {
+                        "districtID": fields.districtID,
+                        "gscopeID": fields.gscopeID,
+                        "latitudes": fields.latitudes,
+                        "lineID": fields.lineID,
+                        "longitudes": fields.longitudes,
+                        "sequence": fields.sequence,
+                        "stationName": fields.stationName
+                    }
+                }
+            ),
             success: function (res) {
-                if (res == "0") {
+                if (res.resultNo == "0") {
                     layer.msg('新增成功', { icon: 1 });
                     StationLoab();
                     layer.close(closeindex);
                     DeleteSta();
                 } else {
-                    layer.msg(res.Message, { icon: 2 });
+                    layer.msg(res.message, { icon: 2 });
                     DeleteSta();
                 }
             },
@@ -101,18 +110,20 @@ $(function () {
     };
 
     /*批量删除*/
-    var DeleSchoolInfoPl = function (lis) {
+    function DeleSchoolInfoPl (lis) {
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-sitedelete",
-            data: { "idList": lis },
+            url: "station/batchDeleteStation",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify({ "stationIdList": lis }),
             success: function (res) {
-                if (res == "0") {
+                if (res.result > 0) {
                     layer.msg('删除成功', { icon: 1 });
                     StationLoab();
                     DeleteSta();
                 } else {
-                    layer.msg(res.Message, { icon: 2 });
+                    layer.msg(res.message, { icon: 2 });
                     DeleteSta();
                 }
             },
@@ -122,54 +133,58 @@ $(function () {
         });
     }
     /*根据ID查询站点信息*/
-    var GetStationInfoByID = function (id) {
+    function GetStationInfoByID (id) {
         OpenLoading();
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-sitegetbyid",
-            data: { "staId": id },
+            url: "station/getStationById",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify({ "stationId": id }),
             success: function (res) {
-                if (res.ResultNo < 0) {
-                    layer.msg(res.Message, { icon: 3 });
+                if (res.resultNo != 0) {
+                    layer.msg(res.message, { icon: 3 });
                     CloseLoading();
                     return;
                 }
-                var obj = $.parseJSON(res);
-                $(".StationName").val(obj.StationName);
-                $(".Longitudes").val(obj.Longitudes);
-                $(".Latitudes").val(obj.Latitudes);
+                let obj = res.result;
+                $(".StationName").val(obj.stationName);
+                $(".Longitudes").val(obj.longitudes);
+                $(".Latitudes").val(obj.latitudes);
 
-                $(".Linename").find("input").val(obj.LineName);
+                $(".Linename").find("input").val(obj.lineName);
 
-                $(".DisName").find("input").val(obj.DistrictName);
+                $(".DisName").find("input").val(obj.districtName);
 
-                $(".Linese").val(obj.LineID);
-                $(".DistrictName").val(obj.DistrictID);
+                $(".Linese").val(obj.lineID);
+                $(".DistrictName").val(obj.districtID);
 
-                $(".StationID").val(obj.StationID);
-                $(".CreateTime").val(obj.CreateTime);
-                $(".UpdateTime").val(obj.UpdateTime);
+                $(".StationID").val(obj.stationID);
+                $(".CreateTime").val(obj.createTime);
+                $(".UpdateTime").val(obj.updateTime);
 
-                $(".SeqStation").find("input").val(obj.Sequence);
-                $(".Sorting").val(obj.Sequence);
-                SiteName = obj.StationName;
-                SiteNameUploab = obj.StationName;
+                $(".SeqStation").find("input").val(obj.sequence);
+                $(".Sorting").val(obj.sequence);
+                SiteName = obj.stationName;
+                SiteNameUploab = obj.stationName;
 
 
 
-                var formL = $(".GscSele").parents("form")[0] || $();
-                var sectionItem = $(formL).find("select[name='GscopeID']")[0];
-                /*$(sectionItem).append("<option value='" + (obj.GscopeID || "") + "'>" + (obj.GscopeName || "") + "</option>");*/
+                let formL = $(".GscSele").parents("form")[0] || $();
+                let sectionItem = $(formL).find("select[name='gscopeID']")[0];
 
-                var Gscopefo = sysParam.Gscope;
-                $(Gscopefo).each(function (e, i) { if (obj.DistrictID == i.DistrictID) { $(sectionItem).append("<option value='" + (i.GscopeID || "") + "'>" + (i.GscopeName || "") + "</option>"); } });
-                $(".GscopeID").find("input").val(obj.GscopeName);
-                $(".GscSele").val(obj.GscopeID);
+                let Gscopefo = sysParam.Gscope;
+                $(Gscopefo).each(function (e, i) {
+                    if (obj.districtID == i.DistrictID) {
+                        $(sectionItem).append("<option value='" + (i.GscopeID || "") + "'>" + (i.GscopeName || "") + "</option>");
+                    }
+                });
+                $(".GscopeID").find("input").val(obj.gscopeName);
+                $(".GscSele").val(obj.gscopeID);
                 layui.use('form', function () {
                     var form = layui.form();
                     form.render("select");
                 })
-
                 CloseLoading();
             },
             error: function () {
@@ -178,19 +193,36 @@ $(function () {
         });
     }
     /*编辑站点*/
-    var StationEtid = function (ViewModel) {
+    function StationEtid (fields) {
+        let updateTime = getNowFormatTime();
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-siteedit",
-            data: ViewModel,
+            url: "station/updateStation",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify(
+                {
+                    "model": {
+                        "stationID": fields.stationID,
+                        "stationName": fields.stationName,
+                        "districtID": fields.districtID,
+                        "gscopeID": fields.gscopeID,
+                        "latitudes": fields.latitudes,
+                        "lineID": fields.lineID,
+                        "longitudes": fields.longitudes,
+                        "sequence": fields.sequence,
+                        "updateTime": updateTime
+                    }
+                }
+            ),
             success: function (res) {
-                if (res == "0") {
+                if (res.resultNo == 0) {
                     layer.msg('修改成功', { icon: 1 });
                     StationLoab();
                     layer.close(closeindex);
                     DeleteSta();
                 } else {
-                    layer.msg(res.Message, { icon: 2 });
+                    layer.msg(res.message, { icon: 2 });
                     DeleteSta();
                 }
             },
@@ -201,13 +233,21 @@ $(function () {
     }
 
     /*检查地铁站是否存在*/
-    var checkSiteName = function (SetName, LineID, StationID) {
+    function checkSiteName (SetName, LineID, StationID) {
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-sitcheck",
-            data: { "stieName": SetName, "lineId": LineID, "stationId": StationID },
+            url: "station/checkStationName",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify(
+                {
+                    "lineId": LineID,
+                    "stationId": StationID,
+                    "stationName": SetName
+                }
+            ),
             success: function (res) {
-                if (res.Result) {
+                if (!res.result) {
                     layer.msg("该地铁线路已经存在该地铁站名称", { icon: 2 });
                 }
             },
@@ -217,19 +257,41 @@ $(function () {
         });
     }
     /*设置板块*/
-    var DisSelect = function (sectionItem, id) {
+    function DisSelect (sectionItem, id) {
         $(sectionItem).empty();
-        var Gscope = sysParam.Gscope;
-        $(sectionItem).append("<option value='all'>请选择板块</option>");
-        $(Gscope).each(function (index, value) {
-            if (Gscope[index].DistrictID == id) {
-                $(sectionItem).append("<option value='" + (Gscope[index].GscopeID || "") + "'>" + (Gscope[index].GscopeName || "") + "</option>");
+        $.ajax({
+            type: "POST",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            url: "block/getGScopeByDistrictId",
+            data: JSON.stringify(
+                {
+                    "districtID": id
+                }
+            ),
+            success: function (res) {
+                if (res != null) {
+                    let data = res.result;
+                    if (data.length > 0) {
+                        $(sectionItem).append("<option value='all'>请选择板块</option>");
+                        $(data).each(function (index, value) {
+                            if (data[index].districtID == id) {
+                                $(sectionItem).append("<option value='" + (data[index].gscopeID || "") + "'>" + (data[index].gscopeName || "") + "</option>");
+                            }
+                        });
+                        layui.use('form', function () {
+                            var form = layui.form();
+                            form.render("select");
+                        })
+                    }
+                }
+            },
+            error: function () {
+                layer.msg('加载失败', { icon: 2 });
             }
+
         });
-        layui.use('form', function () {
-            var form = layui.form();
-            form.render("select");
-        })
+
     }
     /*控件初始化 表单、菜单、分页组件等*/
     layui.use('element', function () {
@@ -250,8 +312,8 @@ $(function () {
                 jump: function (obj, first) {
                     /*得到了当前页，用于向服务端请求对应数据*/
                     var curr = obj.curr;
-                    if (curr == Pageindex) { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); return; } /*阻止二次查询*/
-                    Pageindex = curr;
+                    if (curr == pageIndex) { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); return; } /*阻止二次查询*/
+                    pageIndex = curr;
                     StationLoab();
                     $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据");
                 }
@@ -267,10 +329,9 @@ $(function () {
         /*全选*/
         form.on('checkbox(allChoose)', function (data) {
             DeleteSta();
-            var child = $(data.elem).parents('table').find('tbody input[type="checkbox"]');
+            let child = $(data.elem).parents('table').find('tbody input[type="checkbox"]');
             child.each(function (index, item) {
-                item.checked = data.elem.checked;
-                listqx += item.value + ",";
+                listqx.push(item.value)
             });
             form.render('checkbox');
         });
@@ -291,12 +352,12 @@ $(function () {
 
         /*新增更新获取值*/
         form.on('submit(go)', function (data) {
-            var Model = data.field;
+            let fields = data.aFields;
             if (checkzjbj == 1) {
                 layer.confirm('确定要修改当前信息吗？', {
                     btn: ['确认', '取消']
                 }, function () {
-                    StationEtid(Model);
+                    StationEtid(fields);
                 }, function () {
                     layer.close();
                 });
@@ -304,7 +365,7 @@ $(function () {
                 layer.confirm('确定要新增当前信息吗？', {
                     btn: ['确认', '取消']
                 }, function () {
-                    AddStation(Model);/*调用新增*/
+                    AddStation(fields);/*调用新增*/
                 }, function () {
                     layer.close();
                 });
@@ -340,8 +401,8 @@ $(function () {
         });
         /*行政区下拉事件*/
         form.on('select(DisSelect)', function (data) {
-            var formL = $(this).parents("form")[0] || $();
-            var sectionItem = $(formL).find("select[name='GscopeID']")[0];
+            let formL = $(this).parents("form")[0] || $();
+            let sectionItem = $(formL).find("select[name='gscopeID']")[0];
             DisSelect(sectionItem, data.value);
         });
 
@@ -351,8 +412,7 @@ $(function () {
             var child = $(data.elem).parents('table').find('tbody input[type="checkbox"]');
             child.each(function (index, item) {
                 if (item.checked) {
-                    StationDeleID += item.value + ",";
-                    StationCheckID = item.value
+                    StationDeleID.push(item.value)
                 }
             });
             var len = $(".c-table .layui-form-checked").length;
@@ -493,15 +553,14 @@ $(function () {
             layer.confirm('确定要删除勾选的数据吗？', {
                 btn: ['确认', '取消']
             }, function () {
-                if (StationDeleID != "") {
+                if (StationDeleID.length > 0) {
                     DeleSchoolInfoPl(StationDeleID);
                 } else {
                     /*执行删除逻辑*/
-                    if (listqx != "") {
+                    if (listqx.length > 0) {
                         DeleSchoolInfoPl(listqx);
                     }
                 }
-
             }, function () {
                 layer.close();
             });

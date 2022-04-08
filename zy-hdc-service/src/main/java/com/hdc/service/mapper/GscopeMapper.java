@@ -42,4 +42,9 @@ public interface GscopeMapper {
      * 通过行政区ID获取板块
      */
     Integer getByDistrictAndGscope(@Param("districtId") Integer districtId, @Param("gscopeId") Integer gscopeId, @Param("gscopeName") String gscopeName);
+
+    /**
+     *
+     */
+    List<GscopePo> getGScopeByDistrictId(GscopeCriteria request);
 }

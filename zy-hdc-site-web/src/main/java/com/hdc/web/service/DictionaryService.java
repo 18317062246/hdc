@@ -7,10 +7,8 @@ import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.dto.request.district.*;
 import com.hdc.entity.dto.request.gscope.*;
 import com.hdc.entity.dto.request.line.*;
-import com.hdc.entity.po.baseInfo.BusinessZonePo;
-import com.hdc.entity.po.baseInfo.DistrictPo;
-import com.hdc.entity.po.baseInfo.GscopePo;
-import com.hdc.entity.po.baseInfo.LinePo;
+import com.hdc.entity.dto.request.station.*;
+import com.hdc.entity.po.baseInfo.*;
 import com.hdc.entity.vo.DistrictView;
 import com.hdc.web.utils.RestTemplateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -226,14 +224,19 @@ public class DictionaryService {
         return result;
     }
 
+    public DataResult<List<GscopePo>> getGScopeByDistrictId(GetGscopeByDistrictIdRequest request) {
+        DataResult<List<GscopePo>> result = new DataResult<List<GscopePo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_GSCOPE_GETGSCOPEBYDISTRICTID, request, result.getClass());
+        return result;
+    }
 
     /**
      * searchLine
      *
      * @return
      */
-    public DataResult<PageInfo<LinePo>> searchLine(SearchLineRequest request) {
-        DataResult<PageInfo<LinePo>> result = new DataResult<PageInfo<LinePo>>();
+    public DataResult<List<LinePo>> searchLine(SearchLineRequest request) {
+        DataResult<List<LinePo>> result = new DataResult<List<LinePo>>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_LINE_SEARCHLINE, request, result.getClass());
         return result;
     }
@@ -290,6 +293,72 @@ public class DictionaryService {
     public DataResult<Integer> updateLine(UpdateLineRequest request) {
         DataResult<Integer> result = new DataResult<Integer>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_LINE_UPDATELINE, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * searchStation
+     *
+     * @return
+     */
+    public DataResult<PageInfo<StationPo>> searchStation(SearchStationRequest request) {
+        DataResult<PageInfo<StationPo>> result = new DataResult<PageInfo<StationPo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_STATION_SEARCHSTATION, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * addStation
+     *
+     * @return
+     */
+    public DataResult<Integer> addStation(AddStationRequest request) {
+        DataResult<Integer> result = new DataResult<Integer>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_STATION_ADDSTATION, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * batchDeleteStation
+     *
+     * @return
+     */
+    public DataResult<Integer> batchDeleteStation(BatchDeleteStationRequest request) {
+        DataResult<Integer> result = new DataResult<Integer>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_STATION_BATCHDELETESTATION, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * checkStationName
+     *
+     * @return
+     */
+    public DataResult<Boolean> checkStationName(CheckStationNameRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_STATION_CHECKSTATIONNAME, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * getStationById
+     *
+     * @return
+     */
+    public DataResult<StationPo> getStationById(GetStationByIdRequest request) {
+        DataResult<StationPo> result = new DataResult<StationPo>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_STATION_GETSTATIONBYID, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * updateStation
+     *
+     * @return
+     */
+    public DataResult<Integer> updateStation(UpdateStationRequest request) {
+        DataResult<Integer> result = new DataResult<Integer>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_STATION_UPDATESTATION, request, result.getClass());
         return result;
     }
 

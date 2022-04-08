@@ -6,10 +6,8 @@ import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.dto.request.district.*;
 import com.hdc.entity.dto.request.gscope.*;
 import com.hdc.entity.dto.request.line.*;
-import com.hdc.entity.po.baseInfo.BusinessZonePo;
-import com.hdc.entity.po.baseInfo.DistrictPo;
-import com.hdc.entity.po.baseInfo.GscopePo;
-import com.hdc.entity.po.baseInfo.LinePo;
+import com.hdc.entity.dto.request.station.*;
+import com.hdc.entity.po.baseInfo.*;
 import com.hdc.entity.vo.DistrictView;
 import com.hdc.web.service.DictionaryService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,7 +33,7 @@ public class DictionaryController {
     public String district(Model model) {
         model.addAttribute("urlRouteName","dictionaryList");
         model.addAttribute("Title","字典参数");
-        return "dictionaryManage/dictionaryParameters";
+        return "dictionaryManage/district";
     }
 
     @PostMapping("district/searchDistrict")
@@ -87,7 +85,7 @@ public class DictionaryController {
         request.setDistrictNameMatch("");
         DataResult<List<DistrictPo>> dataResult = dictionaryService.getAllDistrict(request);
         model.addAttribute("districtViewModel", dataResult.getResult());
-        return "dictionaryManage/businessZone";
+        return "dictionaryManage/regions";
     }
 
     @PostMapping("regions/searchBusinessZone")
@@ -177,6 +175,12 @@ public class DictionaryController {
         return dictionaryService.updateGScope(request);
     }
 
+    @PostMapping("block/getGScopeByDistrictId")
+    @ResponseBody
+    public DataResult<List<GscopePo>> getGScopeByDistrictId(@RequestBody GetGscopeByDistrictIdRequest request) {
+        return dictionaryService.getGScopeByDistrictId(request);
+    }
+
     /**
      * 字典参数-地铁线路
      *
@@ -190,7 +194,7 @@ public class DictionaryController {
 
     @PostMapping("line/searchLine")
     @ResponseBody
-    public DataResult<PageInfo<LinePo>> searchLine(@RequestBody SearchLineRequest request) {
+    public DataResult<List<LinePo>> searchLine(@RequestBody SearchLineRequest request) {
         return dictionaryService.searchLine(request);
     }
 
@@ -232,7 +236,50 @@ public class DictionaryController {
     @GetMapping("station")
     public String station(Model model) {
         model.addAttribute("urlRouteName","dictionaryList");
+        GetAllDistrictRequest request = new GetAllDistrictRequest();
+        request.setDistrictNameMatch("");
+        DataResult<List<DistrictPo>> dataResult = dictionaryService.getAllDistrict(request);
+        model.addAttribute("districtViewModel", dataResult.getResult());
+        SearchLineRequest searchLineRequest = new SearchLineRequest();
+        DataResult<List<LinePo>> linePos = dictionaryService.searchLine(searchLineRequest);
+        model.addAttribute("linePos", linePos.getResult());
         return "dictionaryManage/station";
+    }
+
+    @PostMapping("station/searchStation")
+    @ResponseBody
+    public DataResult<PageInfo<StationPo>> searchStation(@RequestBody SearchStationRequest request) {
+        return dictionaryService.searchStation(request);
+    }
+
+    @PostMapping("station/addStation")
+    @ResponseBody
+    public DataResult<Integer> updateLine(@RequestBody AddStationRequest request) {
+        return dictionaryService.addStation(request);
+    }
+
+    @PostMapping("station/batchDeleteStation")
+    @ResponseBody
+    public DataResult<Integer> batchDeleteStation(@RequestBody BatchDeleteStationRequest request) {
+        return dictionaryService.batchDeleteStation(request);
+    }
+
+    @PostMapping("station/checkStationName")
+    @ResponseBody
+    public DataResult<Boolean> checkStationName(@RequestBody CheckStationNameRequest request) {
+        return dictionaryService.checkStationName(request);
+    }
+
+    @PostMapping("station/getStationById")
+    @ResponseBody
+    public DataResult<StationPo> getStationById(@RequestBody GetStationByIdRequest request) {
+        return dictionaryService.getStationById(request);
+    }
+
+    @PostMapping("station/updateStation")
+    @ResponseBody
+    public DataResult<Integer> updateStation(@RequestBody UpdateStationRequest request) {
+        return dictionaryService.updateStation(request);
     }
 
     /**

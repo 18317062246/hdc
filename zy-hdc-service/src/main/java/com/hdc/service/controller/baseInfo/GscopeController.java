@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import java.util.List;
+
 /**
  * 板块
  * */
@@ -85,5 +87,16 @@ public class GscopeController {
     public DataResult<Boolean> checkGscopeName(@RequestBody CheckGscopeNameRequest request) {
 
         return DataResult.Success(gscopeService.checkGscopeName(request));
+    }
+
+
+    /**
+     * 通过行政区ID查询版块信息
+     */
+    @ApiOperation(value = "通过行政区ID查询版块信息")
+    @PostMapping("getGScopeByDistrictId")
+    @ResponseBody
+    public DataResult<List<GscopePo>> getGScopeByDistrictId(@RequestBody GetGscopeByDistrictIdRequest request) {
+        return DataResult.Success(gscopeService.getGScopeByDistrictId(request));
     }
 }

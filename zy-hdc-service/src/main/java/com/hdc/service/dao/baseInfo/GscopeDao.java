@@ -5,6 +5,7 @@ import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.dto.request.gscope.CheckGscopeNameRequest;
+import com.hdc.entity.dto.request.gscope.GetGscopeByDistrictIdRequest;
 import com.hdc.entity.po.baseInfo.GscopePo;
 import com.hdc.entity.po.baseInfo.StationPo;
 import com.hdc.entity.po.criteria.GscopeCriteria;
@@ -88,5 +89,10 @@ public class GscopeDao implements IBaseDao<GscopePo, Integer> {
         List<GscopePo> resultList = gscopeMapper.searchGscope(request);
         PageInfo<GscopePo> pageResult = new PageInfo<GscopePo>(resultList);
         return pageResult;
+    }
+
+    public List<GscopePo> getGScopeByDistrictId(GscopeCriteria request) {
+        List<GscopePo> resultList = gscopeMapper.getGScopeByDistrictId(request);
+        return resultList;
     }
 }

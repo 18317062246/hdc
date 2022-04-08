@@ -48,12 +48,9 @@
                 <hr>
                 <div style="text-align: left;">
                     <input type="radio" name="metro" lay-filter="All" value="0" title="全部" checked="" />
-<%--                    @{--%>
-<%--                    for (int i = 0; i < ViewBag.xianlu.Data.Count; i++)--%>
-<%--                    {--%>
-<%--                    <input type="radio" lay-filter="Rd" name="metro" value="@ViewBag.xianlu.Data[i].LineID" title="@ViewBag.xianlu.Data[i].LineName" />--%>
-<%--                    }--%>
-<%--                    }--%>
+                    <c:forEach items="${linePos}" var="linePo">
+                        <input type="radio" lay-filter="Rd" name="metro" value="${linePo.lineID}" title="${linePo.lineName}" />
+                    </c:forEach>
                 </div>
             </form>
 
@@ -85,14 +82,13 @@
 
         <div class="AddDataHtml">
             <form class="layui-form layui-form-pane" action="" style=" width:90%;margin:auto;margin-top:35px;">
-
                 <table border="0" cellspacing="0" cellpadding="0" class="tb_addSchool">
                     <tr>
                         <td colspan="2">
                             <div class="layui-form-item">
                                 <label class="layui-form-label"><span class="icon-must">*</span>站点名称</label>
                                 <div class="layui-input-block">
-                                    <input type="text" maxlength="20" name="StationName" IsRequired placeholder="请输入站点名称" autocomplete="off" class="layui-input StationName">
+                                    <input type="text" maxlength="20" name="stationName" IsRequired placeholder="请输入站点名称" autocomplete="off" class="layui-input StationName">
                                 </div>
                             </div>
                         </td>
@@ -103,14 +99,11 @@
                             <div class="layui-form-item">
                                 <label class="layui-form-label"><span class="icon-must">*</span>地铁线路</label>
                                 <div class="layui-input-block Linename">
-                                    <select name="LineID" class="Linese" isrequired lay-filter="LineSelect">
+                                    <select name="lineID" class="Linese" isrequired lay-filter="LineSelect">
                                         <option value="all">请选择地铁线路</option>
-<%--                                        @{--%>
-<%--                                        for (int i = 0; i < ViewBag.xianlu.Data.Count; i++)--%>
-<%--                                        {--%>
-<%--                                        <option value="@ViewBag.xianlu.Data[i].LineID">@ViewBag.xianlu.Data[i].LineName</option>--%>
-<%--                                        }--%>
-<%--                                        }--%>
+                                        <c:forEach items="${linePos}" var="linePo">
+                                            <option value="${linePo.lineID}">${linePo.lineName}</option>
+                                        </c:forEach>
                                     </select>
                                 </div>
                             </div>
@@ -119,7 +112,7 @@
                             <div class="layui-form-item">
                                 <label class="layui-form-label">显示排序</label>
                                 <div class="layui-input-block SeqStation">
-                                    <select name="Sequence" id="Seq" class="Sorting"></select>
+                                    <select name="sequence" id="Seq" class="Sorting"></select>
                                 </div>
                             </div>
                         </td>
@@ -129,14 +122,11 @@
                             <div class="layui-form-item">
                                 <label class="layui-form-label"><span class="icon-must">*</span>行政区</label>
                                 <div class="layui-input-block DisName">
-                                    <select name="DistrictID" isrequired class="DistrictName" lay-filter="DisSelect">
+                                    <select name="districtID" isrequired class="DistrictName" lay-filter="DisSelect">
                                         <option value="all">请选择行政区</option>
-<%--                                        @{--%>
-<%--                                        for (int i = 0; i < ViewBag.xzq.Data.Count; i++)--%>
-<%--                                        {--%>
-<%--                                        <option value="@ViewBag.xzq.Data[i].DistrictID">@ViewBag.xzq.Data[i].DistrictName</option>--%>
-<%--                                        }--%>
-<%--                                        }--%>
+                                        <c:forEach items="${districtViewModel}" var="model">
+                                            <option value="${model.districtID}">${model.districtName}</option>
+                                        </c:forEach>
                                     </select>
                                 </div>
                             </div>
@@ -145,7 +135,7 @@
                             <div class="layui-form-item">
                                 <label class="layui-form-label"><span class="icon-must">*</span>板块</label>
                                 <div class="layui-input-block GscopeID">
-                                    <select name="GscopeID" class="GscSele" isrequired id="GsSele">
+                                    <select name="gscopeID" class="GscSele" isrequired id="GsSele">
                                         <option value="all">请选择板块</option>
                                     </select>
                                 </div>
@@ -158,7 +148,7 @@
                             <div class="layui-form-item">
                                 <label class="layui-form-label"><span class="icon-must">*</span>经度</label>
                                 <div class="layui-input-block">
-                                    <input type="text" maxlength="20" filters="float_range" filters-range="0-180" name="Longitudes" IsRequired placeholder="请输入纬度" autocomplete="off" class="layui-input Longitudes">
+                                    <input type="text" maxlength="20" filters="float_range" filters-range="0-180" name="longitudes" IsRequired placeholder="请输入纬度" autocomplete="off" class="layui-input Longitudes">
                                 </div>
                             </div>
                         </td>
@@ -166,15 +156,15 @@
                             <div class="layui-form-item">
                                 <label class="layui-form-label"><span class="icon-must">*</span>纬度</label>
                                 <div class="layui-input-block">
-                                    <input type="text" maxlength="20" filters="float_range" filters-range="0-90" name="Latitudes" IsRequired placeholder="请输入纬度" autocomplete="off" class="layui-input Latitudes">
+                                    <input type="text" maxlength="20" filters="float_range" filters-range="0-90" name="latitudes" IsRequired placeholder="请输入纬度" autocomplete="off" class="layui-input Latitudes">
                                 </div>
                             </div>
                         </td>
                     </tr>
                 </table>
-                <input type="hidden" name="StationID" autocomplete="off" class="layui-input StationID">
-                <input type="hidden" name="CreateTime" autocomplete="off" class="layui-input CreateTime">
-                <input type="hidden" name="UpdateTime" autocomplete="off" class="layui-input UpdateTime">
+                <input type="hidden" name="stationID" autocomplete="off" class="layui-input StationID">
+                <input type="hidden" name="createTime" autocomplete="off" class="layui-input CreateTime">
+                <input type="hidden" name="updateTime" autocomplete="off" class="layui-input UpdateTime">
                 <div class="btnGroup_opData">
                     <div class="layui-btn  cancelAdd" style="background-color: #BC0000;"> 取 消 </div>
                     <button class="layui-btn layui-btn-danger  Create" type="button" lay-submit lay-filter="go" style="background-color: #BC0000;" onclick="return false;"> 提 交 </button>

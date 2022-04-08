@@ -26,9 +26,6 @@ $(function () {
             contentType: "application/json;charset=utf-8",
             data: JSON.stringify(
                 {
-                    // "orderBySQL": "",
-                    // "pageIndex": 0,
-                    // "pageSize": 0
                 }
             ),
             success: function (res) {

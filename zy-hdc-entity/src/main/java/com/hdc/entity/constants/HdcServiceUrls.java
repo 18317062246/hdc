@@ -45,6 +45,10 @@ public class HdcServiceUrls {
     /** 根据城市ID和板块ID更新板块信息 */
     public static final String URL_GSCOPE_UPDATEGSCOPE = "/gscope/updateGscope";
 
+    public static final String URL_GSCOPE_GETGSCOPEBYDISTRICTID = "/gscope/getGScopeByDistrictId";
+
+
+
     /** 地铁线搜索 */
     public static final String URL_LINE_SEARCHLINE = "/line/searchLine";
     /** 添加地铁线 */
@@ -57,6 +61,23 @@ public class HdcServiceUrls {
     public static final String URL_LINE_GETLINEBYID = "/line/getLineById";
     /** 根据ID更新地铁线信息 */
     public static final String URL_LINE_UPDATELINE = "/line/updateLine";
+
+    /** 地铁站搜索 */
+    public static final String URL_STATION_SEARCHSTATION = "/station/searchStation";
+    /** 添加地铁站 */
+    public static final String URL_STATION_ADDSTATION = "/station/addStation";
+    /** 根据地铁站ID列表批量删除地铁站 */
+    public static final String URL_STATION_BATCHDELETESTATION = "/station/batchDeleteStation";
+    /** 检查地铁站名字是否存在 */
+    public static final String URL_STATION_CHECKSTATIONNAME = "/station/checkStationName";
+    /** 根据地铁站ID查找地铁站 */
+    public static final String URL_STATION_GETSTATIONBYID = "/station/getStationById";
+    /** 根据ID更新地铁站信息 */
+    public static final String URL_STATION_UPDATESTATION = "/station/updateStation";
+
+
+
+
 
 
 
