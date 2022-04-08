@@ -69,13 +69,14 @@ public class A_Service {
                 return ApiDataResult.Fail(0x00000001,  "房间请求参数错误!","00000000-0000-0000-0000-000000000000");
             }
 
+            HousePo dto =new HousePo();
+            BeanUtils.copyProperties(request.getModel(),dto);
             //根据栋座keyid 查找栋座id 和楼盘信息
             ORMBuildingID ormBuildingID = buildingDao.getOrmBuildingId(request.getBuildingKeyId());
             if (ormBuildingID == null) {
                 return ApiDataResult.Fail(0x00000020, "找不到A+中对应的栋座！","00000000-0000-0000-0000-000000000000");
             }
 
-            HousePo dto = request.getModel();
             //获取栋座类型对象（住宅）
             EnumItemCriteria enumItemCriteria = new EnumItemCriteria();
             enumItemCriteria.setEnumName(HDCEnumConstants.BUILDING_TYPE);
