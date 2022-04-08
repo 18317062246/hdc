@@ -1,7 +1,7 @@
 package com.hdc.entity.dto.request.third;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.hdc.entity.po.house.HousePo;
+import com.hdc.entity.po.third.HouseApiPo;
 
 /**
 * A+新增房源的时候新增楼盘字典房间
@@ -20,7 +20,7 @@ public class A_AddHouseRequest {
     /**
      * 房间信息
      **/
-    public HousePo model;
+    public HouseApiPo model;
 
     public String userNo;
     public String userName;
@@ -44,11 +44,11 @@ public class A_AddHouseRequest {
     }
 
     @JsonProperty("Model")
-    public HousePo getModel() {
+    public HouseApiPo getModel() {
         return model;
     }
 
-    public void setModel(HousePo model) {
+    public void setModel(HouseApiPo model) {
         this.model = model;
     }
 

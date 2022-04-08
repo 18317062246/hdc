@@ -1,7 +1,6 @@
 package com.hdc.entity.dto.request.third;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.Data;
 
 import java.math.BigDecimal;
 

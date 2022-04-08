@@ -333,30 +333,37 @@ public class HouseApiPo{
     }
 
     @JsonProperty("IsSpecialRoomNo")
-    public Boolean getSpecialRoomNo() {
+    public Boolean getIsSpecialRoomNo() {
         return isSpecialRoomNo;
     }
 
+    public void setIsSpecialRoomNo(Boolean specialRoomNoV) {
+        isSpecialRoomNo = specialRoomNoV;
+    }
+    @JsonProperty("SpecialRoomNo")
+    public String getSpecialRoomNo() {
+         return specialRoomNo;
+    }
     public void setSpecialRoomNo(String specialRoomNo) {
         this.specialRoomNo = specialRoomNo;
     }
 
     @JsonProperty("IsNewHouse")
-    public Boolean getNewHouse() {
+    public Boolean getIsNewHouse() {
         return isNewHouse;
     }
 
-    public void setNewHouse(Boolean isNewHouse) {
-        isNewHouse = isNewHouse;
+    public void setNewHouse(Boolean newHouse) {
+        isNewHouse = newHouse;
     }
 
     @JsonProperty("IsDuplexHouse")
-    public Boolean getDuplexHouse() {
+    public Boolean getIsDuplexHouse() {
         return isDuplexHouse;
     }
 
-    public void setDuplexHouse(Boolean isDuplexHouse) {
-        isDuplexHouse = isDuplexHouse;
+    public void setDuplexHouse(Boolean duplexHouse) {
+        isDuplexHouse = duplexHouse;
     }
 
     @JsonProperty("PropertyUsage")
@@ -549,40 +556,39 @@ public class HouseApiPo{
     }
 
     @JsonProperty("IsLock")
-    public Boolean getLock() {
+    public Boolean getIsLock() {
         return isLock;
     }
 
-    @JsonProperty("IsLock")
-    public void setLock(Boolean isLock) {
-        isLock = isLock;
+    public void setLock(Boolean lock) {
+        isLock = lock;
     }
 
     @JsonProperty("IsRecycleBin")
-    public Boolean getRecycleBin() {
+    public Boolean getIsRecycleBin() {
         return isRecycleBin;
     }
 
-    public void setRecycleBin(Boolean isRecycleBin) {
-        isRecycleBin = isRecycleBin;
+    public void setRecycleBin(Boolean recycleBin) {
+        isRecycleBin = recycleBin;
     }
 
     @JsonProperty("IsDelete")
-    public Boolean getDelete() {
+    public Boolean getIsDelete() {
         return isDelete;
     }
 
-    public void setDelete(Boolean isDelete) {
-        isDelete = isDelete;
+    public void setDelete(Boolean delete) {
+        isDelete = delete;
     }
 
     @JsonProperty("IsHouseTypeImgLinked")
-    public Boolean getHouseTypeImgLinked() {
+    public Boolean getIsHouseTypeImgLinked() {
         return isHouseTypeImgLinked;
     }
 
-    public void setHouseTypeImgLinked(Boolean isHouseTypeImgLinked) {
-        isHouseTypeImgLinked = isHouseTypeImgLinked;
+    public void setHouseTypeImgLinked(Boolean houseTypeImgLinked) {
+        isHouseTypeImgLinked = houseTypeImgLinked;
     }
 
     @JsonProperty("CreateUserNo")
@@ -640,12 +646,12 @@ public class HouseApiPo{
     }
 
     @JsonProperty("IsNotUpdateRoomNo")
-    public Boolean getNotUpdateRoomNo() {
+    public Boolean getIsNotUpdateRoomNo() {
         return isNotUpdateRoomNo;
     }
 
-    public void setNotUpdateRoomNo(Boolean isNotUpdateRoomNo) {
-        isNotUpdateRoomNo = isNotUpdateRoomNo;
+    public void setNotUpdateRoomNo(Boolean notUpdateRoomNo) {
+        isNotUpdateRoomNo = notUpdateRoomNo;
     }
 
     @JsonProperty("StartFloor")
@@ -658,12 +664,12 @@ public class HouseApiPo{
     }
 
     @JsonProperty("IsPublicHouse")
-    public Boolean getPublicHouse() {
+    public Boolean getIsPublicHouse() {
         return isPublicHouse;
     }
 
-    public void setPublicHouse(Boolean isPublicHouse) {
-        isPublicHouse = isPublicHouse;
+    public void setPublicHouse(Boolean publicHouse) {
+        isPublicHouse = publicHouse;
     }
 
     @JsonProperty("AreaNetRate")
@@ -693,9 +699,6 @@ public class HouseApiPo{
         this.floorID = floorID;
     }
 
-    public void setSpecialRoomNo(Boolean isSpecialRoomNo) {
-        isSpecialRoomNo = isSpecialRoomNo;
-    }
 
     @JsonProperty("HouseRightName")
     public String getHouseRightName() {

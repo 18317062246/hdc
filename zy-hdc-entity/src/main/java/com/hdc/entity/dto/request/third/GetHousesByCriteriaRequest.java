@@ -2,7 +2,6 @@ package com.hdc.entity.dto.request.third;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.hdc.entity.dto.BaseApiSearch;
-import com.hdc.entity.dto.BaseSearch;
 
 /**
 *根据条件搜索房源
