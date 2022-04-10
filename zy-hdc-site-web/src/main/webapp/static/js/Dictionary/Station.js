@@ -168,23 +168,9 @@ $(function () {
                 SiteName = obj.stationName;
                 SiteNameUploab = obj.stationName;
 
-
-
                 let formL = $(".GscSele").parents("form")[0] || $();
                 let sectionItem = $(formL).find("select[name='gscopeID']")[0];
-
-                let Gscopefo = sysParam.Gscope;
-                $(Gscopefo).each(function (e, i) {
-                    if (obj.districtID == i.DistrictID) {
-                        $(sectionItem).append("<option value='" + (i.GscopeID || "") + "'>" + (i.GscopeName || "") + "</option>");
-                    }
-                });
-                $(".GscopeID").find("input").val(obj.gscopeName);
-                $(".GscSele").val(obj.gscopeID);
-                layui.use('form', function () {
-                    var form = layui.form();
-                    form.render("select");
-                })
+                DisSelect(sectionItem, obj, false);
                 CloseLoading();
             },
             error: function () {
@@ -257,8 +243,9 @@ $(function () {
         });
     }
     /*设置板块*/
-    function DisSelect (sectionItem, id) {
+    function DisSelect (sectionItem, obj , isAddUi) {
         $(sectionItem).empty();
+        let id = isAddUi == true ? obj : obj.districtID;
         $.ajax({
             type: "POST",
             dataType: "json",
@@ -279,8 +266,12 @@ $(function () {
                                 $(sectionItem).append("<option value='" + (data[index].gscopeID || "") + "'>" + (data[index].gscopeName || "") + "</option>");
                             }
                         });
+                        if (isAddUi == false) {
+                            $(".GscopeID").find("input").val(obj.gscopeName);
+                            $(".GscSele").val(obj.gscopeID);
+                        }
                         layui.use('form', function () {
-                            var form = layui.form();
+                            let form = layui.form();
                             form.render("select");
                         })
                     }
@@ -403,7 +394,7 @@ $(function () {
         form.on('select(DisSelect)', function (data) {
             let formL = $(this).parents("form")[0] || $();
             let sectionItem = $(formL).find("select[name='gscopeID']")[0];
-            DisSelect(sectionItem, data.value);
+            DisSelect(sectionItem, data.value, true);
         });
 
         /*复选框监听事件*/
@@ -413,6 +404,7 @@ $(function () {
             child.each(function (index, item) {
                 if (item.checked) {
                     StationDeleID.push(item.value)
+                    StationCheckID = item.value
                 }
             });
             var len = $(".c-table .layui-form-checked").length;
@@ -430,7 +422,6 @@ $(function () {
     for (var i = 2; i <= 50; i++) {
         $(".MetroSort").append("<option>" + i + "</option>")
     }
-
 
     /*新增*/
     $(".AddData").click(function (e) {

@@ -15,9 +15,9 @@
     <script type="text/x-jquery-tmpl" id="StationInfo">
     <tr>
         <td>
-            <input type="checkbox" name="" lay-filter="Stationcheckche" lay-skin="primary" value="{{= stationID}}">
+            <input type="checkbox" name="" lay-filter="Stationcheckche" lay-skin="primary" value="{{= stationID}}" />
             <div class="layui-unselect layui-form-checkbox checkbox" StationInfoID="{{= stationID}}" lay-skin="primary">
-                <i class="layui-icon"></i>
+                <i class="layui-icon"></i>
             </div>
         </td>
         <td>{{= lineName}}</td>
