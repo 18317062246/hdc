@@ -30,6 +30,9 @@ public class StationDao implements IBaseDao<StationPo, Integer> {
     @Resource
     private AuthUserUtils authUserUtils;
 
+    /**
+     * 添加地铁点信息
+     */
     @Override
     public StationPo insert(StationPo t) {
         t.setCreateTime(new Date());
@@ -42,16 +45,25 @@ public class StationDao implements IBaseDao<StationPo, Integer> {
         return null;
     }
 
+    /**
+     * 更新地铁点信息
+     */
     @Override
     public Integer updateById(StationPo t) {
         return stationMapper.updateById(t);
     }
 
+    /**
+     * 根据id查找地铁点信息
+     */
     @Override
     public StationPo getById(Integer integer) {
         return stationMapper.getById(integer);
     }
 
+    /**
+     * 搜索地铁点
+     */
     public PageInfo<StationPo> searchStation(StationCriteria request) {
         request.setCityId(authUserUtils.getCurrentCityId());
         PageHelper.startPage(request.getPageIndex(), request.getPageSize());
@@ -60,10 +72,16 @@ public class StationDao implements IBaseDao<StationPo, Integer> {
         return pageResult;
     }
 
+    /**
+     * 根据地铁点id列表批量删除地铁点
+     */
     public Integer batchDeleteStation(BatchDeleteStationRequest request){
         return stationMapper.batchDeleteStation(request.getStationIdList());
     }
 
+    /**
+     * 检查是否重复
+     */
     public Boolean checkStationNameRequest(CheckStationNameRequest request){
         Integer integer = stationMapper.checkStationNameRequest(request.getLineId(),request.getStationId(),request.getStationName());
         return integer == 0;

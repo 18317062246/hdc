@@ -8,15 +8,15 @@
     <link href="/static/lib/jqueryUI/jquery-ui.min.css" rel="stylesheet" />
     <link href="/static/js/swfUpload/webuploader.css" rel="stylesheet" />
     <link href="/static/css/centanet.css" rel="stylesheet" />
-    <script src="/static/lib/jquery.min.js"></script>
-    <script src="/static/lib/jqueryUI/jquery-ui.min.js"></script>
-    <script src="/static/lib/jquery.tmpl.min.js"></script>
-    <script src="/static/lib/json2.js"></script>
-    <script src="/static/js/estate.base.js"></script>
-    <script src="/static/js/swfUpload/webuploader.min.js"></script>
-    <script src="/static/lib/layui/layui.js"></script>
-    <script src="/static/js/common.js"></script>
-    <script src="/static/js/head.js"></script>
+    <script type="text/javascript" src="/static/lib/jquery.min.js"></script>
+    <script type="text/javascript" src="/static/lib/jqueryUI/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="/static/lib/jquery.tmpl.min.js"></script>
+    <script type="text/javascript" src="/static/lib/json2.js"></script>
+    <script type="text/javascript" src="/static/js/estate.base.js"></script>
+    <script type="text/javascript" src="/static/js/swfUpload/webuploader.min.js"></script>
+    <script type="text/javascript" src="/static/lib/layui/layui.js"></script>
+    <script type="text/javascript" src="/static/js/common.js"></script>
+    <script type="text/javascript" src="/static/js/head.js"></script>
     <title>${Title}</title>
     <style>
         .layui-form-select dl { max-height:300px !important;}

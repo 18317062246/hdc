@@ -21,46 +21,46 @@ $(function () {
     $(".layui-field-box a").eq(6).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
     /*枚举*/
     var EnumGet = function () {
-        OpenLoading();
-        $.ajax({
-            type: "POST",
-            url: "/DictionaryList/dic-enumload",
-            success: function (res) {
-                if (res.Message != null) {
-                    layui.use(['layer', 'form'], function () { layer.msg(res.Message, { icon: 2 }); });
-                    CloseLoading();
-                    return;
-                }
-                $(".c-baseinfo").empty();
-
-                $("#BaseInfo").tmpl(res["Data"]).appendTo(".c-baseinfo");
-
-                /*拿到全部枚举项*/
-                $.ajax({
-                    type: "POST",
-                    url: "/DictionaryList/dic-enumitemload",
-                    async: false,
-                    success: function (resItem) {
-                        var ItemList = resItem["Data"];
-
-                        /*枚举ID*/
-                        $(res["Data"]).each(function (index, value) {
-                            var enumid = value.EnumID;
-                            var enumname = value.EnumName
-                            EnimID = enumid;
-                            ItemInfo(ItemList, enumid, enumname);
-                        });
-                    },
-                    error: function () {
-                        layer.msg('数据加载异常', { icon: 1 });
-                    }
-                });
-                $(".btnOpBaseInfo").bind("click", BtnBaseinfo);
-            },
-            error: function () {
-                layer.msg('数据加载异常', { icon: 1 });
-            }
-        });
+        // OpenLoading();
+        // $.ajax({
+        //     type: "POST",
+        //     url: "/DictionaryList/dic-enumload",
+        //     success: function (res) {
+        //         if (res.Message != null) {
+        //             layui.use(['layer', 'form'], function () { layer.msg(res.Message, { icon: 2 }); });
+        //             CloseLoading();
+        //             return;
+        //         }
+        //         $(".c-baseinfo").empty();
+        //
+        //         $("#BaseInfo").tmpl(res["Data"]).appendTo(".c-baseinfo");
+        //
+        //         /*拿到全部枚举项*/
+        //         $.ajax({
+        //             type: "POST",
+        //             url: "/DictionaryList/dic-enumitemload",
+        //             async: false,
+        //             success: function (resItem) {
+        //                 var ItemList = resItem["Data"];
+        //
+        //                 /*枚举ID*/
+        //                 $(res["Data"]).each(function (index, value) {
+        //                     var enumid = value.EnumID;
+        //                     var enumname = value.EnumName
+        //                     EnimID = enumid;
+        //                     ItemInfo(ItemList, enumid, enumname);
+        //                 });
+        //             },
+        //             error: function () {
+        //                 layer.msg('数据加载异常', { icon: 1 });
+        //             }
+        //         });
+        //         $(".btnOpBaseInfo").bind("click", BtnBaseinfo);
+        //     },
+        //     error: function () {
+        //         layer.msg('数据加载异常', { icon: 1 });
+        //     }
+        // });
     }
     //读取是否现在房型配置
     var IsShowRoomField = "";

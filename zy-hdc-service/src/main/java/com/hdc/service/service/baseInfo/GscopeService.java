@@ -88,6 +88,13 @@ public class GscopeService {
         return gscopeDao.searchGscope(gscopeCriteria);
     }
 
+    public List<GscopePo> getGScopeByDistrictId(GetGscopeByDistrictIdRequest request) {
+        GscopeCriteria gscopeCriteria = new GscopeCriteria();
+        BeanUtils.copyProperties(request,gscopeCriteria);
+        return gscopeDao.getGScopeByDistrictId(gscopeCriteria);
+    }
+
+
 
     /**
      * 根据城市ID和板块ID更新板块信息

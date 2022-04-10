@@ -1,13 +1,12 @@
 package com.hdc.entity.dto.request.third;
 
-import com.hdc.entity.dto.BaseSearch;
-import lombok.Data;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.hdc.entity.dto.BaseApiSearch;
 
 /**
 *根据条件搜索房源
 **/
-@Data
-public class GetHousesByCriteriaRequest extends BaseSearch {
+public class GetHousesByCriteriaRequest extends BaseApiSearch {
     /**
      * 房源code
      **/
@@ -24,4 +23,40 @@ public class GetHousesByCriteriaRequest extends BaseSearch {
      * 房间号
      **/
     public String roomNo;
+
+    @JsonProperty("HouseCode")
+    public String getHouseCode() {
+        return houseCode;
+    }
+
+    public void setHouseCode(String houseCode) {
+        this.houseCode = houseCode;
+    }
+
+    @JsonProperty("EstateName")
+    public String getEstateName() {
+        return estateName;
+    }
+
+    public void setEstateName(String estateName) {
+        this.estateName=estateName;
+    }
+
+    @JsonProperty("BuildingName")
+    public String getBuildingName() {
+        return buildingName;
+    }
+
+    public void setBuildingName(String buildingName) {
+        this.buildingName = buildingName;
+    }
+
+    @JsonProperty("RoomNo")
+    public String getRoomNo() {
+        return roomNo;
+    }
+
+    public void setRoomNo(String roomNo) {
+        this.roomNo = roomNo;
+    }
 }

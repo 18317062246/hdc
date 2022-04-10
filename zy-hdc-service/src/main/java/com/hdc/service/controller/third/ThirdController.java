@@ -1,7 +1,7 @@
 package com.hdc.service.controller.third;
 
 import com.github.pagehelper.PageInfo;
-import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.ApiDataResult;
 import com.hdc.entity.dto.request.third.AddSimpleEstateRequest;
 import com.hdc.entity.dto.request.third.GetHouseByHouseKeyIdRequest;
 import com.hdc.entity.dto.request.third.GetHousesByCriteriaRequest;
@@ -13,17 +13,14 @@ import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 
 /**
  *
  * */
 @Slf4j
 @Controller
-@RequestMapping("third")
+@RequestMapping("/json/reply/")
 public class ThirdController {
     @Autowired
     private ThirdService thirdService;
@@ -32,39 +29,39 @@ public class ThirdController {
      * A+/CCAI回写建筑面积，锁定房间
      */
     @ApiOperation(value = "A+/CCAI回写建筑面积，锁定房间")
-    @PostMapping("lockHouse")
+    @PostMapping("LockHouseRequest")
     @ResponseBody
-    public DataResult<Boolean> lockHouse(@RequestBody LockHouseRequest request) {
-        return DataResult.Success(thirdService.lockHouse(request));
+    public ApiDataResult<Boolean> lockHouse(@RequestBody LockHouseRequest request) {
+        return thirdService.lockHouse(request);
     }
 
     /**
      * 根据housekeyid 获取house信息
      */
     @ApiOperation(value = " 根据housekeyid 获取house信息")
-    @PostMapping("getHouseByHouseKeyId")
+    @GetMapping("GetHouseByHouseKeyIdRequest")
     @ResponseBody
-    public DataResult<HousePo> getHouseByHouseKeyId(@RequestBody GetHouseByHouseKeyIdRequest request) {
-        return DataResult.Success(thirdService.getHouseByHouseKeyId(request));
+    public ApiDataResult<HousePo> getHouseByHouseKeyId(@RequestBody GetHouseByHouseKeyIdRequest request) {
+        return thirdService.getHouseByHouseKeyId(request);
     }
 
     /**
      * 根据筛选条件获取house信息
      */
     @ApiOperation(value = "根据筛选条件获取house信息")
-    @PostMapping("getHousesByCriteria")
+    @GetMapping("GetHousesByCriteriaRequest")
     @ResponseBody
-    public DataResult<PageInfo<HouseByThirdPo>> getHousesByCriteria(@RequestBody GetHousesByCriteriaRequest request) {
-        return DataResult.Success(thirdService.getHousesByCriteria(request));
+    public ApiDataResult<PageInfo<HouseByThirdPo>> getHousesByCriteria(@RequestBody GetHousesByCriteriaRequest request) {
+        return thirdService.getHousesByCriteria(request);
     }
 
     /**
      * A+/CCAI回写建筑面积，锁定房间
      */
     @ApiOperation(value = "A+/CCAI回写建筑面积，锁定房间")
-    @PostMapping("addSimpleEstate")
+    @PostMapping("AddSimpleEstateRequest")
     @ResponseBody
-    public DataResult<Boolean> addSimpleEstate(@RequestBody AddSimpleEstateRequest request) {
-        return DataResult.Success(thirdService.addSimpleEstate(request));
+    public ApiDataResult<Boolean> addSimpleEstate(@RequestBody AddSimpleEstateRequest request) {
+        return thirdService.addSimpleEstate(request);
     }
 }

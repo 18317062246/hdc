@@ -92,4 +92,10 @@
             and G.GscopeId != #{gscopeId}
         </if>
     </select>
+
+    <select id="getGScopeByDistrictId" parameterType="com.hdc.entity.po.criteria.GscopeCriteria" resultType="com.hdc.entity.po.baseInfo.GscopePo">
+        <include refid="selectFromGscope"/>
+        <include refid="searchByCriteriaWhere"/>
+        order by ${orderBySQL}
+    </select>
 </mapper>

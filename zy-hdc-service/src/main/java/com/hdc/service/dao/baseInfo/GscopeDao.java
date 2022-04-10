@@ -5,6 +5,7 @@ import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.dto.request.gscope.CheckGscopeNameRequest;
+import com.hdc.entity.dto.request.gscope.GetGscopeByDistrictIdRequest;
 import com.hdc.entity.po.baseInfo.GscopePo;
 import com.hdc.entity.po.baseInfo.StationPo;
 import com.hdc.entity.po.criteria.GscopeCriteria;
@@ -23,6 +24,10 @@ public class GscopeDao implements IBaseDao<GscopePo, Integer> {
     private GscopeMapper gscopeMapper;
     @Resource
     private AuthUserUtils authUserUtils;
+
+    /**
+     * 添加板块信息
+     */
     @Override
     public GscopePo insert(GscopePo t) {
         t.setCreateTime(new Date());
@@ -34,11 +39,17 @@ public class GscopeDao implements IBaseDao<GscopePo, Integer> {
         return t;
     }
 
+    /**
+     * 根据板块id列表批量删除板块
+     */
     @Override
     public Integer markForDelete(Integer integer) {
         return gscopeMapper.deleteGscope(integer,authUserUtils.getCurrentUserInfo().getUserNo(),authUserUtils.getCurrentUserInfo().getUserName());
     }
 
+    /**
+     * 更新板块信息
+     */
     @Override
     public Integer updateById(GscopePo t)  {
         t.setUpdateTime(new Date());
@@ -47,24 +58,41 @@ public class GscopeDao implements IBaseDao<GscopePo, Integer> {
         return gscopeMapper.updateById(t);
     }
 
+    /**
+     * 根据id查找板块信息
+     */
     @Override
     public GscopePo getById(Integer integer) {
         return gscopeMapper.getById(integer);
     }
 
+    /**
+     * 检查是否可删除
+     */
     public List<String> checkDelete(Integer gscopeID) {
         return gscopeMapper.checkDelete(gscopeID);
     }
 
+    /**
+     * 通过行政区ID获取板块
+     */
     public Boolean getByDistrictAndGscope(CheckGscopeNameRequest request) {
         Integer byDistrictAndGscope = gscopeMapper.getByDistrictAndGscope(request.getDistrictId(), request.getGscopeId(), request.getGscopeName());
         return byDistrictAndGscope == 0;
     }
 
+    /**
+     * 搜索板块
+     */
     public PageInfo<GscopePo> searchGscope(GscopeCriteria request) {
         PageHelper.startPage(request.getPageIndex(), request.getPageSize());
         List<GscopePo> resultList = gscopeMapper.searchGscope(request);
         PageInfo<GscopePo> pageResult = new PageInfo<GscopePo>(resultList);
         return pageResult;
+    }
+
+    public List<GscopePo> getGScopeByDistrictId(GscopeCriteria request) {
+        List<GscopePo> resultList = gscopeMapper.getGScopeByDistrictId(request);
+        return resultList;
     }
 }

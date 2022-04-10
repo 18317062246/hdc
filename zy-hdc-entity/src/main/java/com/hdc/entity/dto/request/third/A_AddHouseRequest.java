@@ -1,36 +1,72 @@
 package com.hdc.entity.dto.request.third;
 
-import com.alibaba.fastjson.annotation.JSONField;
-import com.hdc.entity.po.house.HousePo;
-import lombok.Data;
-
-import java.util.UUID;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.hdc.entity.po.third.HouseApiPo;
 
 /**
 * A+新增房源的时候新增楼盘字典房间
 **/
-@Data
 public class A_AddHouseRequest {
     /**
      * 栋座KeyId
      **/
-    @JSONField(name = "BuildingKeyId")
     public String buildingKeyId;
 
     /**
      * 朝向KEYID
      **/
-    @JSONField(name = "DirectionKeyId")
     public String directionKeyId;
 
     /**
      * 房间信息
      **/
-    @JSONField(name = "Model")
-    public HousePo model;
+    public HouseApiPo model;
 
-    @JSONField(name = "UserNo")
     public String userNo;
-    @JSONField(name = "UserName")
     public String userName;
+
+    @JsonProperty("BuildingKeyId")
+    public String getBuildingKeyId() {
+        return buildingKeyId;
+    }
+
+    public void setBuildingKeyId(String buildingKeyId) {
+        this.buildingKeyId = buildingKeyId;
+    }
+
+    @JsonProperty("DirectionKeyId")
+    public String getDirectionKeyId() {
+        return directionKeyId;
+    }
+
+    public void setDirectionKeyId(String directionKeyId) {
+        this.directionKeyId = directionKeyId;
+    }
+
+    @JsonProperty("Model")
+    public HouseApiPo getModel() {
+        return model;
+    }
+
+    public void setModel(HouseApiPo model) {
+        this.model = model;
+    }
+
+    @JsonProperty("UserNo")
+    public String getUserNo() {
+        return userNo;
+    }
+
+    public void setUserNo(String userNo) {
+        this.userNo = userNo;
+    }
+
+    @JsonProperty("UserName")
+    public String getUserName() {
+        return userName;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
+    }
 }

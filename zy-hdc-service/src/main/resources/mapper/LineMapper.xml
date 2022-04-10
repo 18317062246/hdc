@@ -4,7 +4,6 @@
     <sql id="lineColumnL">
        L.[LineID]
        ,L.[CityID]
-       ,L.[CityName]
        ,L.[LineName]
        ,L.[Sequence]
        ,L.[IsDelete]
@@ -69,7 +68,7 @@
         </where>
     </select>
 
-    <insert id="insert" parameterType="com.hdc.entity.po.baseInfo.LinePo" useGeneratedKeys="true" keyProperty="sationID" keyColumn="LineID">
+    <insert id="insert" parameterType="com.hdc.entity.po.baseInfo.LinePo" useGeneratedKeys="true" keyProperty="lineID" keyColumn="lineID">
         INSERT INTO [dbo].[TFC_Line]  (
                           CityID,
                           LineName ,

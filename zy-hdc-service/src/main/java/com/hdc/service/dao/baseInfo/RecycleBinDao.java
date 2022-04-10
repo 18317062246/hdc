@@ -14,6 +14,7 @@ import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.RecycleBinMapper;
 import com.hdc.service.mapper.StoreMapper;
 import org.springframework.stereotype.Component;
+import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
 import java.util.Date;
@@ -27,22 +28,38 @@ import java.util.List;
  */
 @Component
 @DS("hdc")
-public class RecycleBinDao{
+public class RecycleBinDao {
     @Resource
     private RecycleBinMapper recycleBinMapper;
 
+    /**
+     *回收站列表
+     */
     public PageInfo<RecycleBinPo> searchByCriteria(RecycleBinCriteria request) {
         PageHelper.startPage(request.getPageIndex(), request.getPageSize());
         List<RecycleBinPo> resultList = recycleBinMapper.searchByCriteria(request);
         PageInfo<RecycleBinPo> pageResult = new PageInfo<RecycleBinPo>(resultList);
         return pageResult;
     }
-
+    /**
+     *批量删除回收站
+     */
     public Integer batchDeleteHouse(List<Long> houseIdList) {
-        return  recycleBinMapper.batchDeleteHouse(houseIdList);
+        return recycleBinMapper.batchDeleteHouse(houseIdList);
     }
 
+    /**
+     * 新增房间是否存在回收站
+     */
     public Integer batchRestoreHouse(List<Long> houseIdList) {
-        return  recycleBinMapper.batchRestoreHouse(houseIdList);
+        return recycleBinMapper.batchRestoreHouse(houseIdList);
+    }
+
+    /**
+     * 新增房间是否存在回收站
+     */
+    public Boolean isHouseExitsRecycle(Long buildingId, List<String> roomNos) {
+        List<RecycleBinPo> recycleBins = recycleBinMapper.isHouseExitsRecycle(buildingId, roomNos);
+        return CollectionUtils.isEmpty(recycleBins);
     }
 }

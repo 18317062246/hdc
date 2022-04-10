@@ -11,6 +11,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /**
  * 行政区
  * */
@@ -47,6 +49,12 @@ public class DistrictController {
     @ResponseBody
     public DataResult<PageInfo<DistrictPo>> searchDistrict(@RequestBody SearchDistrictRequest request) {
         return DataResult.Success(districtService.searchDistrict(request));
+    }
+    @ApiOperation(value = "获取行政区")
+    @PostMapping("getAllDistrict")
+    @ResponseBody
+    public DataResult<List<DistrictPo>> getAllDistrict(@RequestBody GetAllDistrictRequest request) {
+        return DataResult.Success(districtService.getAllDistrict(request));
     }
 
     @ApiOperation(value = "根据行政区ID删除行政区")

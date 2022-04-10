@@ -4,6 +4,6 @@ public class JwtConstants {
     public static final String JWT_KEY_USER_NAME = "username";
     public static final String JWT_KEY_USER_NO = "userno";
 
-    public static  final  String DATE_TIME_FORMAT="yyyy-MM-dd hh:mm:ss";
+    public static  final  String DATE_TIME_FORMAT="yyyy-MM-dd HH:mm:ss";
 
 }

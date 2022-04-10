@@ -102,6 +102,15 @@ public class DistrictService {
         districtCriteria.setCityId(authUserUtils.getCurrentCityId());
         return districtDao.searchDistrict(districtCriteria);
     }
+    /**
+     * 获取所有行政去
+     */
+    public List<DistrictPo> getAllDistrict(GetAllDistrictRequest request) {
+        DistrictCriteria districtCriteria = new DistrictCriteria();
+        BeanUtils.copyProperties(request,districtCriteria);
+        districtCriteria.setCityId(authUserUtils.getCurrentCityId());
+        return districtDao.getAllDistrict(districtCriteria);
+    }
 
     /**
      * 根据行政区ID删除行政区
@@ -125,6 +134,7 @@ public class DistrictService {
      * 检查行政区名字是否存在
      */
     public Boolean checkDistrictName(CheckDistrictNameRequest request) {
+        request.setCityId(authUserUtils.getCurrentCityId());
         return districtDao.checkDistrictNameRequest(request);
     }
 }

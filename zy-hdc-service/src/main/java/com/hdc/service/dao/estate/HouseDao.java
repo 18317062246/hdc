@@ -11,6 +11,7 @@ import com.hdc.entity.po.criteria.UniqueHouseNoCriteria;
 import com.hdc.entity.po.enumItem.ORMEnumItemIDPo;
 import com.hdc.entity.po.estate.EstateHouseTypeImgPo;
 import com.hdc.entity.po.house.*;
+import com.hdc.entity.po.third.HouseByThirdPo;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.HouseMapper;
 import org.apache.commons.lang3.StringUtils;

@@ -46,14 +46,14 @@ public class DistrictPo {
      * 创建时间
      */
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(locale="zh", timezone="GMT+8", pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date createTime;
 
     /**
      * 更新时间
      */
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(locale="zh", timezone="GMT+8", pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date updateTime;
 
     /**

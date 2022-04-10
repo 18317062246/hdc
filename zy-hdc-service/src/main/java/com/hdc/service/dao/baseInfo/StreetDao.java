@@ -1,0 +1,103 @@
+package com.hdc.service.dao.baseInfo;
+
+import com.baomidou.dynamic.datasource.annotation.DS;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
+import com.hdc.auth.AuthUserUtils;
+import com.hdc.entity.dto.request.store.CheckStoreNameRequest;
+import com.hdc.entity.dto.request.store.CheckStreetNameRequest;
+import com.hdc.entity.dto.request.street.DeleteStreetByIdRequest;
+import com.hdc.entity.po.baseInfo.StreetPo;
+import com.hdc.entity.po.criteria.StreetCriteria;
+import com.hdc.service.impl.IBaseDao;
+import com.hdc.service.mapper.StreetMapper;
+import org.springframework.stereotype.Component;
+
+import javax.annotation.Resource;
+import java.util.Date;
+import java.util.List;
+
+/**
+ * @author wbfancy
+ * @version 1.0
+ * @description: TODO
+ * @date 2022/3/8 11:14
+ */
+@Component
+@DS("hdc")
+public class StreetDao implements IBaseDao<StreetPo, Integer> {
+    @Resource
+    private StreetMapper streetMapper;
+    @Resource
+    private AuthUserUtils authUserUtils;
+
+    /**
+     * 添加街道信息
+     */
+    @Override
+    public StreetPo insert(StreetPo t) {
+        t.setCreateTime(new Date());
+        t.setCreateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+        t.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        Integer insert = streetMapper.insert(t);
+        t.setStreetID(insert);
+        return insert > 0 ? t : null;
+    }
+
+
+    @Override
+    public Integer markForDelete(Integer integer) {
+        return null;
+    }
+
+    /**
+     * 更新街道信息
+     */
+    @Override
+    public Integer updateById(StreetPo t) {
+        t.setUpdateTime(new Date());
+        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        return streetMapper.updateById(t);
+    }
+
+    /**
+     * 根据id查找街道信息
+     */
+    @Override
+    public StreetPo getById(Integer integer) {
+        StreetPo byId = streetMapper.getById(integer);
+        return byId;
+    }
+
+    /**
+     * 搜索街道
+     */
+    public PageInfo<StreetPo> searchStreet(StreetCriteria request) {
+        PageHelper.startPage(request.getPageIndex(), request.getPageSize());
+        List<StreetPo> resultList = streetMapper.searchStreet(request);
+        PageInfo<StreetPo> pageResult = new PageInfo<StreetPo>(resultList);
+        return pageResult;
+    }
+
+    /**
+     * 根据街道id列表删除街道
+     */
+    public Integer deleteStreetById(DeleteStreetByIdRequest request){
+        return streetMapper.deleteStreetById(request.getStreetId());
+    }
+
+    /**
+     * 检查是否重复
+     */
+    public Boolean checkStreetName(CheckStreetNameRequest request){
+        Integer integer = streetMapper.checkStreetName(request.getStreetId(),request.getStreetName(),request.getCityID());
+        if(integer > 0){
+            return false;
+        }else{
+            return true;
+        }
+    }
+}

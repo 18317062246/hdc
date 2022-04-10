@@ -1,16 +1,9 @@
 package com.hdc.entity.vo;
 
-import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 @Data
 public class DistrictView {
-    public DistrictView(Integer _districtID,String _districtName){
-        districtID=_districtID;
-        districtName=_districtName;
-
-    }
     /**
      * 行政区id
      */
@@ -19,7 +12,7 @@ public class DistrictView {
     /**
      * 行政区名字
      */
-    private String districtName ;
+    private String districtName;
     /**
      * 经度
      */
@@ -28,11 +21,11 @@ public class DistrictView {
     /**
      * 纬度
      */
-    private Double latitudes ;
+    private Double latitudes;
     /**
      * 顺序
      */
-    private Integer sequence ;
+    private Integer sequence;
 
     /**
      * 是否官网显示
@@ -40,12 +33,12 @@ public class DistrictView {
     private Boolean showInWeb;
 
     /**
-     * 创建时间（时间戳）
+     * 创建时间
      */
-    private Long createTime ;
+    private String createTime;
 
     /**
-     * 更新时间（时间戳）
+     * 更新时间
      */
-    private Long updateTime ;
+    private String updateTime;
 }

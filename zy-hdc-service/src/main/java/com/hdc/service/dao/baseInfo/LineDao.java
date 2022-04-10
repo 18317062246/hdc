@@ -23,7 +23,9 @@ public class LineDao implements IBaseDao<LinePo, Integer> {
     @Resource
     private AuthUserUtils authUserUtils;
 
-
+    /**
+     * 添加地铁线信息
+     */
     @Override
     public LinePo insert(LinePo t) {
         t.setCreateTime(new Date());
@@ -36,39 +38,61 @@ public class LineDao implements IBaseDao<LinePo, Integer> {
         return null;
     }
 
+    /**
+     * 更新地铁线信息
+     */
     @Override
     public Integer updateById(LinePo t) {
         t.setUpdateTime(new Date());
         return lineMapper.updateById(t);
     }
-
+    /**
+     * 根据地铁线ID查找地铁线
+     **/
     @Override
     public LinePo getById(Integer s) {
         return lineMapper.getById(s);
     }
 
-
+    /**
+     * 检查地铁线名字是否存在
+     * */
     public Boolean checkLineName(CheckLineNameRequest request) {
         Integer checkName = lineMapper.checkLineName(request.getLineName(),request.getLineId(),authUserUtils.getCurrentCityId());
         return checkName == 0;
     }
 
+    /**
+     * 根据城市查询地铁线
+     */
     public Integer getByCityAndLine(LinePo linePo) {
         return lineMapper.getByCityAndLine(linePo);
     }
 
+    /**
+     * 根据地铁线id列表批量删除地铁线
+     */
     public Integer batchDeleteLine(List<Integer> list) {
         return lineMapper.batchDeleteLine(list);
     }
 
+    /**
+     * 数据验证&去重
+     */
     public List<Integer> filterIds(List<Integer> collect) {
         return lineMapper.filterIds(collect);
     }
 
+    /**
+     * 检查是否可删除
+     */
     public List<String>  checkDelete(List<Integer> ids) {
         return  lineMapper.checkDelete(ids);
     }
 
+    /**
+     * 搜索地铁线
+     */
     public List<LinePo> SearchByCriteria(LineCriteria request){
         return  lineMapper.searchByCriteria(request);
     }

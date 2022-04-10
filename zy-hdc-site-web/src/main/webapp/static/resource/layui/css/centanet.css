@@ -58,8 +58,7 @@ html {
 
 .c-left {
 	height: 100%;
-	background: ;
-	float: 100%;
+	background: 100%;
 	float: left;
 	width: 10%;
 	min-width: 170px;
@@ -164,8 +163,7 @@ html {
 	color: white;
 	position: fixed;
 	top: 36px;
-	right;
-	10px
+	right: 10px;
 }
 
 .menu-info span {
