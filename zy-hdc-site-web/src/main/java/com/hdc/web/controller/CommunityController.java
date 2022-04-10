@@ -5,22 +5,17 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.dto.request.community.DeleteCommunityRequest;
 import com.hdc.entity.dto.request.community.QueryCommunityInfoListRequest;
-import com.hdc.entity.vo.BusinessZoneView;
 import com.hdc.entity.vo.CommunityDetailView;
 import com.hdc.entity.vo.CommunityInfoView;
-import com.hdc.entity.vo.DistrictView;
 import com.hdc.web.service.CommunityService;
 import com.hdc.web.service.DictionaryService;
-import lombok.Data;
-import lombok.var;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 
 @Controller
@@ -34,14 +29,14 @@ public class CommunityController {
     private CommunityService communityService;
 
     @RequestMapping("/manage/list")
-    public String queryManagelist(Model output) {
+    public String managelist(Model output) {
         output.addAttribute("Title","大盘列表");
         return "community/managelist";
     }
 
 
     @RequestMapping("/manage/edit")
-    public String editManageInfo(Model output,Integer estateID) {
+    public String manageEdit(Model output,Integer estateID) {
         output.addAttribute("Title",estateID==null?"大盘新增":"大盘编辑");
         return "community/manageedit";
     }

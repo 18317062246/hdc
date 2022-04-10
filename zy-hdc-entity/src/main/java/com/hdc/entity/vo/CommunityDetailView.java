@@ -1,7 +1,6 @@
 package com.hdc.entity.vo;
 
 import lombok.Data;
-import org.joda.time.DateTime;
 
 import java.util.Date;
 
@@ -14,6 +13,9 @@ public class CommunityDetailView {
         districtID=_districtID;
         cityID=_cityID;
     }
+
+    private Integer estateID;
+
     /**
      * 楼盘别名
      */

@@ -16,6 +16,7 @@ $(function () {
         var form = layui.form;
         var $ = layui.jquery;
         form.on("submit(manageEdit)", function (data) {
+            data.field["estateID"]=estateID;
             buttonConfirmAjax($("#manageEdit"), function (callback) {
                 ajaxDataResult($, "/community/detail/edit", data.field, function (data) {
                     callback(data);

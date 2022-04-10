@@ -1,21 +1,21 @@
 @font-face {
-	font-family: 'iconfont';
-	/* project id 260711 */
-	src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot');
-	src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot?#iefix') format('embedded-opentype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.woff') format('woff'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.ttf') format('truetype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.svg#iconfont') format('svg');
+    font-family: 'iconfont';
+    /* project id 260711 */
+    src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot');
+    src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot?#iefix') format('embedded-opentype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.woff') format('woff'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.ttf') format('truetype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.svg#iconfont') format('svg');
 }
 body {
     height: 2000px;
 }
 .iconfont {
-	font-family: "iconfont" !important;
-	font-size: 30px;
-	font-style: normal;
-	-webkit-font-smoothing: antialiased;
-	-webkit-text-stroke-width: 0.2px;
-	-moz-osx-font-smoothing: grayscale;
-	margin-right: 10px;
-	position: relative;
+    font-family: "iconfont" !important;
+    font-size: 30px;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-stroke-width: 0.2px;
+    -moz-osx-font-smoothing: grayscale;
+    margin-right: 10px;
+    position: relative;
 }
 body {
     background-color: #ECEFF2;
@@ -24,10 +24,10 @@ body {
     display: flex;
     flex-direction: row;
     /* width: 1500px;
-    /* height: 40px; */ 
+    /* height: 40px; */
     width: calc(110% - 89px);
     background-color: #fff;
- 
+
 }
 .maxPic {
     margin-left: 20px;
@@ -45,7 +45,7 @@ body {
     height: 26px;
     margin-left: 1050px;
     margin-top: 4px;
-    
+
 }
 .bubble {
     width: 32px;
@@ -95,12 +95,12 @@ body {
 
 /* left side */
 .layui-nav{
-   display: inline-block;
-   width: 30px;
-   height: 100%;
-   background-color: #fff !important;
-   color: #000;
-   overflow: hidden;
+    display: inline-block;
+    width: 30px;
+    height: 100%;
+    background-color: #fff !important;
+    color: #000;
+    overflow: hidden;
 }
 .layui-nav  {
     height: 1500 !important;
@@ -110,9 +110,9 @@ body {
     height: 855px ;
 }
 .c-left .layui-nav li{
-   display: flex;
-   flex-direction: column;
-   margin-bottom: -30px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: -30px;
 }
 .c-left .layui-nav li a {
     font-size: 13px;
@@ -123,7 +123,7 @@ body {
     display: inline-block;
     text-align: center;
     margin-bottom: -30px;
- }
+}
 .layui-nav li{
     margin-top: 10px;
     margin-left: 20px;
@@ -254,7 +254,7 @@ body {
     font-weight: Bold;
     font-size: 16px;
     color: #EE6B6B;
-    text-shadow: 0 2px 2px rgba(121,0,4,0.10);    
+    text-shadow: 0 2px 2px rgba(121,0,4,0.10);
 }
 .main-bottom-btns {
     display: flex;
@@ -276,19 +276,33 @@ body {
     text-align: center;
     line-height: 26px    ;
 }
+#main-bottom-btns-edit {
+    width: 80px;
+    height: 26px;
+    margin-right: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+}
 .main-bottom-btns-edit {
-   width: 80px;
-   height: 26px;
-   margin-right: 10px;
-   background: #FFFFFF;
-   border: 1px solid #E0E0E0;
-   border-radius: 6px;
-   font-family: MicrosoftYaHei;
-   font-size: 12px;
-   color: #333333;
-   letter-spacing: 0;
-   text-align: center;
-   line-height: 26px;
+    width: 80px;
+    height: 26px;
+    margin-right: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
 }
 .main-bottom-btns-add {
     width: 80px;
@@ -302,7 +316,7 @@ body {
     text-align: center;
     background: #EE6B6B;
     box-shadow: 0 2px 4px 0 rgba(238,107,107,0.25);
-    border-radius: 5px;    
+    border-radius: 5px;
 }
 .tableList {
     margin-top: 20px;
@@ -342,9 +356,9 @@ body {
     border: 1px solid #E0E0E0;
     border-radius: 6px;
     color: #333;
-    font-size: 12px;   
+    font-size: 12px;
     text-align: center;
-    line-height: 26px; 
+    line-height: 26px;
     margin-left: 14px;
     margin-right: 600px;
     font-weight: bold;
@@ -363,14 +377,14 @@ body {
 }
 .contentTop {
     width: 750px;
-    height: 170px;
+    height: 238px;
     background: #F3F3F3;
     border-radius: 6px;
     margin: 10px 10px 14px 14px;
 }
 .contentBottom {
     width: 750px;
-    height: 170px;
+    height: 238px;
     background: #F3F3F3;
     border-radius: 6px;
     margin: 10px 10px 10px 14px;
@@ -389,13 +403,21 @@ body {
     font-weight: bold;
     text-align: center;
     line-height: 26px;
-    margin-left: 238px;
+    margin-left: 253px;
     margin-top: 6px;
 }
 .borderNone {
     border: none !important;
     background: none !important;
-    font-size: 13px;
+    font-size: 10px !important;
+    margin-left: 10px !important;
+    margin-top: 3px;
+}
+.contentTop-one label{
+    font-size: 14px !important;
+}
+.layui-form-radio i {
+    font-size: 16px !important;
 }
 .contentTop-two {
     display: flex;
@@ -414,7 +436,7 @@ body {
     margin-bottom: 5px;
 }
 .contentTop-three input {
-    width: 160px !important;
+    width: 157px !important;
     height: 26px !important;
     border: 1px solid #E0E0E0 !important;
     border-radius: 6px !important;
@@ -425,15 +447,36 @@ body {
     color: #333;
     margin-bottom: 5px;
 }
+.contentTop-four input {
+    width: 675px !important;
+    height: 26px !important;
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
+    font-size: 10px;
+}
+.contentTop-four p {
+    font-size: 12px;
+    color: #333;
+    margin-bottom: 5px;
+}
 #inputWidthSize{
     width: 80px !important;
     height: 26px !important;
 }
+.opacity {
+    opacity: 0;
+}
 .twoBtn {
     display: flex;
     margin-left: 300px;
+    margin-top: 20px;
 }
-.twoBtn div {
+.TwoBtn-three {
+    display: flex;
+    margin-top: 20px;
+    margin-left: 90px;
+}
+.TwoBtn-three div {
     width: 92px;
     height: 40px;
     background: #FFFFFF;
@@ -445,13 +488,15 @@ body {
     margin-right: 15px;
     cursor: pointer;
 }
-#cancel {
+.TwoBtn-three #cancel {
     color: #EE6B6B;
     border: 1px solid #EE6B6B;
+
 }
-#save {
+.TwoBtn-three #save {
     background-color: #EE6B6B;
     color: #fff;
+
 }
 .batchEditHtml {
     display: none;
@@ -488,6 +533,25 @@ body {
 }
 .inputBox-one {
     display: flex;
+    flex-direction: column;
+}
+.CheckBox {
+    display: flex;
+    overflow: hidden;
+}
+.CheckBox-one {
+    display: flex;
+}
+#inpueCheckBoxSize-two {
+    display: inline-block;
+    width: 10px !important;
+    height: 10px !important;
+    margin-top: 13px !important;
+    margin-left: 29px !important;
+    margin-right: -23px !important;
+}
+.CheckBox-two {
+    display: flex;
 }
 .inputBox-two {
     display: flex;
@@ -512,6 +576,60 @@ body {
 .inputBox {
     overflow: hidden;
 }
+.electricityStyle {
+    margin-left: 13px !important;
+}
+.selectStyle {
+    border: none !important;
+    background: none !important;
+    font-size: 12px !important;
+    color: #333 !important;
+    margin-left: -16px !important;
+    margin-top: -10px !important;
+}
+.layui-form-select .layui-edge {
+    /* position: absolute !important;
+    right: 76px !important;
+    top: 72% !important; */
+    margin-right: 69px !important;
+    margin-top: 11px !important;
+    /* display: block !important;
+    float: right !important;
+    margin-right: 4px !important;
+    margin-top: 4px !important; */
+}
+.inputBoxTwo {
+    display: flex;
+}
+.square {
+    display: inline;
+    border-radius: 0 6px 6px 0;
+    width: 40px;
+    height: 24px;
+    background: #F3F3F3;
+    border: 1px solid #E0E0E0;
+    text-align: center;
+    line-height: 26px;
+    font-size: 13px;
+    margin-top: 2.2px;
+    position: absolute;
+    top: 36%;
+    left: 93%;
+}
+#inputStyleTwo {
+    width: 338px !important;
+    height: 26px !important;
+    background: #FFFFFF;
+    margin-top: 2px;
+    border: 1px solid #E0E0E0;
+}
+#inputStyle {
+    width: 300px !important;
+    height: 26px !important;
+    background: #FFFFFF;
+    margin-top: 2px;
+    border: 1px solid #E0E0E0;
+}
 .inputBox input {
     width: 160px !important;
     height: 26px !important;
@@ -519,8 +637,9 @@ body {
     border: 1px solid #E0E0E0 !important;
     border-radius: 6px !important;
     margin-left: 17px !important;
-    margin-top: 5px;    
+    margin-top: 5px;
 }
+
 .TwoBtn {
     display: flex;
     margin-left: 100px;
@@ -542,12 +661,24 @@ body {
     border: 1px solid #EE6B6B;
 }
 #save {
-    background-color: #EE6B6B;
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    text-align: center;
+    line-height: 40px;
+    margin-right: 15px;
+    cursor: pointer;
     color: #fff;
 }
 .inputBox span{
     font-size: 11px;
     color: #EE6B6B;
+}
+.spanToSpan {
+    margin-left: -28px;
 }
 .editFloorHtml {
     display: none;
@@ -567,6 +698,7 @@ body {
     line-height: 26px;
     color: #fff;
     font-size: 12px;
+    cursor: pointer;
 }
 .batchEdit {
     width: 80px;
@@ -579,6 +711,7 @@ body {
     color: #333;
     font-size: 12px;
     margin-left: 10px;
+    cursor: pointer;
 }
 .batchDel {
     width: 80px;
@@ -591,6 +724,7 @@ body {
     color: #333;
     font-size: 12px;
     margin-left: 10px;
+    cursor: pointer;
 }
 .editFloorHtml table {
     width: 760px;
@@ -656,4 +790,23 @@ body {
 .inputBox input{
     width: 360px !important;
     height: 26px !important;
+}
+#inputSize {
+    width: 160px !important;
+    height: 26px !important;
+    border-radius: 6px !important;
+    border: 1px solid #E0E0E0 !important;
+}
+.buildingAdress {
+    margin-left: 10px;
+}
+#inputSize-two {
+    width: 360px !important;
+    height: 26px !important;
+}
+.addEstateHtml {
+    display: none;
+}
+.batchEditTwoHtml {
+    display: none;
 }
