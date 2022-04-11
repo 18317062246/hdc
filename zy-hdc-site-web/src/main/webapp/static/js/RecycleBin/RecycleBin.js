@@ -16,7 +16,7 @@ layui.use(['element', 'laypage', 'layer', 'form'], function () {
             for (var i = 0; i < sysParam.District.length; i++) {
                 districtHtml += ('<option value="' + sysParam.District[i].DistrictID + '">' + sysParam.District[i].DistrictName + '</option>');
             };
-            $district = $('form [name=DistrictId]').empty().html(districtHtml);
+         $district = $('form [name=DistrictId]').empty().html(districtHtml);
             form.render('select');
 
             /*地理片区绑定*/
@@ -30,9 +30,9 @@ layui.use(['element', 'laypage', 'layer', 'form'], function () {
                 $('form [name=ZoneId]').empty().html(html);
                 form.render('select');
             });
-
+var btn= document.querySelector(".btn_lpSearch")
             /*搜索按钮*/
-            $(".btn_lpSearch").click(function () {
+            btn.click(function () {
                 var data = new Object;
                 $('#searchRecycleBin [name]').each(function (index, val) {
                     recycleBin.PageIndex = 1
@@ -177,13 +177,14 @@ layui.use(['element', 'laypage', 'layer', 'form'], function () {
             data['PageSize'] = recycleBin.PageSize;
             OpenLoading();
             $.ajax({
-                url: $('form[name="searchRecycleBin"]').attr('action'),
+                url: "recycleBin/searchRecycleBin",
                 type: 'post',
                 dataType: 'json',
-                data: data,
+                contentType: "application/json;charset=utf-8",
+                data: "",
                 success: function (result) {
-                    if (result.Message != null) {
-                        layui.use(['layer', 'form'], function () { layer.msg(result.Message, { icon: 2 }); });
+                    if (result.message != null) {
+                        layui.use(['layer', 'form'], function () { layer.msg(result.message, { icon: 2 }); });
                         CloseLoading();
                         return;
                     }
@@ -241,11 +242,11 @@ layui.use(['element', 'laypage', 'layer', 'form'], function () {
                 data['houseIdList[' + i + ']'] = ids[i];
             }
             $.ajax({
-                url: '/RecycleBin/BatchDelete',
+                url: 'recycleBin/batchDeleteHouse',
                 data: data,
                 type: 'post',
                 success: function (result) {
-                    if (result.Result > 0) {
+                    if (result.result > 0) {
                         recycleBin.Load();
                         layer.msg('删除成功', { icon: 1 });
                     } else {
@@ -266,11 +267,11 @@ layui.use(['element', 'laypage', 'layer', 'form'], function () {
                 data['houseIdList[' + i + ']'] = ids[i];
             }
             $.ajax({
-                url: '/RecycleBin/BatchRestore',
+                url: 'recycleBin/batchRestoreHouse',
                 data: data,
                 type: 'post',
                 success: function (result) {
-                    if (result.Result > 0) {
+                    if (result.result > 0) {
                         recycleBin.Load();
                         layer.msg('恢复成功', { icon: 1 });
                         CloseLoading();

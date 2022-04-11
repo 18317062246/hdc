@@ -76,6 +76,16 @@ public class HdcServiceUrls {
     public static final String URL_STATION_UPDATESTATION = "/station/updateStation";
 
 
+    /** 回收站搜索*/
+    public static final String URL_RECYCLEBIN_SEARCHRECYCLEBIN = "/recycleBin/searchRecycleBin";
+    /** 回收站删除*/
+    public static final String URL_RECYCLEBIN_BATCHDELETEHOUSE = "/recycleBin/batchDeleteHouse";
+    /** 回收站恢复*/
+    public static final String URL_RECYCLEBIN_BATCHRESTOREHOUSE = "/recycleBin/batchRestoreHouse";
+
+
+
+
 
 
 
