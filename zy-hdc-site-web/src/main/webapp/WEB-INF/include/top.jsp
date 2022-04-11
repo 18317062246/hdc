@@ -51,8 +51,8 @@
             <li class="layui-nav-item ${urlRouteName=='operatelog'?'layui-this':''}">
                 <a href='/OperateLog/OperateLog'><i class='iconfont'>&#xe611;</i><br /><span class="menuName">操作日志</span></a>
             </li>
-            <li class="layui-nav-item ${urlRouteName=='recyclebin'?'layui-this':''}">
-                 <a href='/RecycleBin/estate-recycle-bin'><i class='iconfont'>&#xe61d;</i><br /><span class="menuName">回收站</span></a>
+            <li class="layui-nav-item ${urlRouteName=='RecycleBin'?'layui-this':''}">
+                 <a href='/recycleBin/estate-recycle-bin'><i class='iconfont'>&#xe61d;</i><br /><span class="menuName">回收站</span></a>
             </li>
         </ul>
     </div>

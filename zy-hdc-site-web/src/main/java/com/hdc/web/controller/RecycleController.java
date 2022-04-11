@@ -10,17 +10,15 @@ import com.hdc.web.service.RecycleBinService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
+@RequestMapping("recycleBin")
 public class RecycleController {
     @Autowired
     private RecycleBinService recycleBinService;
 
-    @GetMapping("RecycleBin/estate-recycle-bin")
+    @GetMapping("estate-recycle-bin")
     public String recycleBin(Model model){
         model.addAttribute("urlRouteName","RecycleBin");
         model.addAttribute("Title","回收站");
@@ -28,19 +26,19 @@ public class RecycleController {
 
     }
 
-    @PostMapping("recycleBin/searchRecycleBin")
+    @PostMapping("searchRecycleBin")
     @ResponseBody
     public DataResult<PageInfo<RecycleBinPo>> searchByCriteria (@RequestBody SearchRecycleBinRequest request){
         return recycleBinService.searchByCriteria(request);
     }
 
-    @PostMapping("recycleBin/batchDeleteHouse")
+    @PostMapping("batchDeleteHouse")
     @ResponseBody
     public DataResult<Integer> batchDeleteHouse (@RequestBody BatchDeleteHouseRequest request){
         return recycleBinService.batchDeleteHouse(request);
     }
 
-    @PostMapping("recycleBin/batchRestoreHouse")
+    @PostMapping("batchRestoreHouse")
     @ResponseBody
     public DataResult<Integer> batchRestoreHouse (@RequestBody BatchRestoreHouseRequest request){
         return recycleBinService.batchRestoreHouse(request);
