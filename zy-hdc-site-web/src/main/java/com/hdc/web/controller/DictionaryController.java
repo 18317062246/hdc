@@ -2,14 +2,16 @@ package com.hdc.web.controller;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.businessDistrict.*;
 import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.dto.request.district.*;
+import com.hdc.entity.dto.request.estate.SearchEstateRequest;
 import com.hdc.entity.dto.request.gscope.*;
 import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.dto.request.station.*;
 import com.hdc.entity.dto.request.store.*;
 import com.hdc.entity.po.baseInfo.*;
-import com.hdc.entity.vo.DistrictView;
+import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.web.config.WebPageConfig;
 import com.hdc.web.service.DictionaryService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,7 +52,7 @@ public class DictionaryController {
 
     @PostMapping("district/getDisInfoById")
     @ResponseBody
-    public DataResult<DistrictView> getDisInfoById(@RequestBody GetDistrictByIdRequest request) {
+    public DataResult<DistrictPo> getDisInfoById(@RequestBody GetDistrictByIdRequest request) {
         return dictionaryService.getDisInfoById(request);
     }
 
@@ -350,4 +352,58 @@ public class DictionaryController {
         model.addAttribute("urlRouteName","dictionaryList");
         return "dictionaryManage/baseInfo";
     }
+
+    @PostMapping("store/searchEstate")
+    @ResponseBody
+    public DataResult<PageInfo<EstatePo>> searchEstate(@RequestBody SearchEstateRequest request) {
+        return dictionaryService.searchEstate(request);
+    }
+
+    /**
+     * 字典参数-业务行政区
+     *
+     * @return
+     */
+    @GetMapping("businessDistrict")
+    public String businessDistrict(Model model) {
+        model.addAttribute("urlRouteName","dictionaryList");
+        return "dictionaryManage/businessDistrict";
+    }
+
+    @PostMapping("businessDistrict/searchBusinessDistrict")
+    @ResponseBody
+    public DataResult<PageInfo<BusinessDistrictPo>> searchBusinessDistrict(@RequestBody SearchBusinessDistrictRequest request) {
+        return dictionaryService.searchBusinessDistrict(request);
+    }
+
+    @PostMapping("businessDistrict/addBusinessDistrict")
+    @ResponseBody
+    public DataResult<Boolean> addBusinessDistrict(@RequestBody AddBusinessDistrictRequest request) {
+        return dictionaryService.addBusinessDistrict(request);
+    }
+
+    @PostMapping("businessDistrict/deleteBusinessDistrict")
+    @ResponseBody
+    public DataResult<Boolean> deleteBusinessDistrict(@RequestBody DeleteBusinessDistrictRequest request) {
+        return dictionaryService.deleteBusinessDistrict(request);
+    }
+
+    @PostMapping("businessDistrict/checkBusinessDistrictName")
+    @ResponseBody
+    public DataResult<Boolean> checkBusinessDistrictName(@RequestBody CheckBusinessDistrictNameRequest request) {
+        return dictionaryService.checkBusinessDistrictName(request);
+    }
+
+    @PostMapping("businessDistrict/updateBusinessDistrict")
+    @ResponseBody
+    public DataResult<Boolean> updateBusinessDistrict(@RequestBody UpdateBusinessDistrictRequest request) {
+        return dictionaryService.updateBusinessDistrict(request);
+    }
+
+    @PostMapping("businessDistrict/getBusinessDistrictById")
+    @ResponseBody
+    public DataResult<BusinessDistrictPo> getBusinessDistrictById(@RequestBody GetBusinessDistrictByIdRequest request) {
+        return dictionaryService.getBusinessDistrictById(request);
+    }
+
 }
