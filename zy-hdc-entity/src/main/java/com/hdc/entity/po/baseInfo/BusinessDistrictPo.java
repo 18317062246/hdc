@@ -36,12 +36,12 @@ public class BusinessDistrictPo {
     /**
      * 经度
      */
-    public Float longitudes;
+    public Float longitudes = 0f;
 
     /**
      * 纬度
      */
-    public Float latitudes;
+    public Float latitudes = 0f;
 
     /**
      * 顺序
@@ -50,8 +50,7 @@ public class BusinessDistrictPo {
     /**
      * 是否标记删除
      */
-    public Boolean isDelete;
-
+    public Boolean isDelete = false;
 
 
     /**

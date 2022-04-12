@@ -2,6 +2,9 @@ package com.hdc.service.handler;
 
 import com.hdc.config.JwtInitProperties;
 import com.hdc.entity.dto.ResultCode;
+import com.hdc.entity.dto.request.third.A_AddHouseRequest;
+import com.hdc.entity.dto.request.third.A_HouseTypeImgReguest;
+import com.hdc.entity.dto.request.third.A_UpdateHouseRequest;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.utils.JwtUtils;
@@ -14,6 +17,10 @@ import org.springframework.web.servlet.HandlerInterceptor;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
 
 @Configuration
 @ToString
@@ -22,6 +29,13 @@ public   class MyInterceptor implements HandlerInterceptor {
     @Autowired
     private JwtInitProperties properties;
 
+    private static List<String> returnUrl = Arrays.asList("/authorizeduser/login",
+            "/json/reply/a_addhouserequest",
+            "/json/reply/a_deletehouserequest",
+            "/json/reply/a_lockhouserequest",
+            "/json/reply/    /json/reply/a_housetypeimgreguest");
+
+
     /**
      * 在请求处理之前进行调用（Controller方法调用之前
      */
@@ -29,9 +43,12 @@ public   class MyInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request, HttpServletResponse httpServletResponse, Object o) throws Exception {
         String token = request.getHeader(ConstantUtils.TOKEN);
         String cityid = request.getHeader(ConstantUtils.CITYID);
-        if (request.getRequestURI().equals("/authorizedUser/login")) {
-            return true;
+        for (String str : returnUrl) {
+            if (request.getRequestURI().toLowerCase(Locale.ROOT).contains(str)) {
+                return true;
+            }
         }
+
         if (StringUtils.isEmpty(token)) {
             token = request.getParameter(ConstantUtils.TOKEN);
             cityid = request.getParameter(ConstantUtils.CITYID);

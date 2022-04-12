@@ -60,7 +60,7 @@ public class BusinessZonePo {
     /**
      * 是否标记删除
      */
-    public Boolean isDelete;
+    public Boolean isDelete = false;
 
     /**
      * 创建时间

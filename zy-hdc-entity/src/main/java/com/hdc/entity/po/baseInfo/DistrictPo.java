@@ -25,12 +25,12 @@ public class DistrictPo {
     /**
      * 经度
      */
-    public Float longitudes;
+    public Float longitudes = 0f;
 
     /**
      * 纬度
      */
-    public Float latitudes;
+    public Float latitudes= 0f;
 
     /**
      * 顺序
@@ -79,7 +79,7 @@ public class DistrictPo {
     /**
      * 是否删除
      */
-    public Boolean isDelete;
+    public Boolean isDelete = false;
 
     /**
      * 更新用户工号

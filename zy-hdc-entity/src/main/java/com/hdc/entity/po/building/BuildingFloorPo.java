@@ -92,7 +92,7 @@ public class BuildingFloorPo {
     /**
      * 删除状态
      **/
-    public Boolean isDelete;
+    public Boolean isDelete = false;
     /**
      * 创建人工号
      **/

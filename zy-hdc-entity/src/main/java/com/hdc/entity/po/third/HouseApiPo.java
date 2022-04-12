@@ -202,7 +202,7 @@ public class HouseApiPo{
     /**
      * 是否标记删除
      **/
-    public Boolean isDelete;
+    public Boolean isDelete = false;
 
     /**
      * 是否关联户型图

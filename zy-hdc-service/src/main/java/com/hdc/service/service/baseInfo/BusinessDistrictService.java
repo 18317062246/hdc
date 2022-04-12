@@ -49,7 +49,8 @@ public class BusinessDistrictService {
 
 
         } catch (Exception ex) {
-            return false;
+            Throwable throwable = new Throwable(ex.getMessage());
+            throw new RuntimeException(throwable);
         }
         return result == null ? false : result.getBusinessDistrictID() > 0;
     }
