@@ -8,6 +8,7 @@ import com.hdc.entity.dto.request.district.*;
 import com.hdc.entity.dto.request.gscope.*;
 import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.dto.request.station.*;
+import com.hdc.entity.dto.request.store.*;
 import com.hdc.entity.po.baseInfo.*;
 import com.hdc.entity.vo.DistrictView;
 import com.hdc.web.utils.RestTemplateUtils;
@@ -293,6 +294,72 @@ public class DictionaryService {
     public DataResult<Integer> updateLine(UpdateLineRequest request) {
         DataResult<Integer> result = new DataResult<Integer>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_LINE_UPDATELINE, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * searchStore
+     *
+     * @return
+     */
+    public DataResult<PageInfo<StorePo>> searchStore(SearchStoreRequest request) {
+        DataResult<PageInfo<StorePo>> result = new DataResult<PageInfo<StorePo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_STORE_SEARCHSTORE, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * addStore
+     *
+     * @return
+     */
+    public DataResult<Integer> addStore(AddStoreRequest request) {
+        DataResult<Integer> result = new DataResult<Integer>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_STORE_ADDSTORE, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * deleteStore
+     *
+     * @return
+     */
+    public DataResult<Integer> deleteStore(DeleteStoreRequest request) {
+        DataResult<Integer> result = new DataResult<Integer>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_STORE_DELETESTORE, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * checkStoreName
+     *
+     * @return
+     */
+    public DataResult<Boolean> checkStoreName(CheckStoreNameRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_STORE_CHECKSTORENAME, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * getStoreById
+     *
+     * @return
+     */
+    public DataResult<StorePo> getStoreById(GetStoreByIdRequest request) {
+        DataResult<StorePo> result = new DataResult<StorePo>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_STORE_GETSTOREBYID, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * updateStore
+     *
+     * @return
+     */
+    public DataResult<Integer> updateStore(UpdateStoreRequest request) {
+        DataResult<Integer> result = new DataResult<Integer>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_STORE_UPDATESTORE, request, result.getClass());
         return result;
     }
 

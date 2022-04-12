@@ -75,6 +75,19 @@ public class HdcServiceUrls {
     /** 根据ID更新地铁站信息 */
     public static final String URL_STATION_UPDATESTATION = "/station/updateStation";
 
+    /** 门店搜索 */
+    public static final String URL_STORE_SEARCHSTORE = "/store/searchStore";
+    /** 添加门店信息 */
+    public static final String URL_STORE_ADDSTORE = "/store/addStore";
+    /** 根据门店id删除门店信息 */
+    public static final String URL_STORE_DELETESTORE = "/store/deleteStore";
+    /** 检查门店名是否重复 */
+    public static final String URL_STORE_CHECKSTORENAME = "/store/checkStoreName";
+    /** 根据id查找门店信息 */
+    public static final String URL_STORE_GETSTOREBYID = "/store/getStoreById";
+    /** 修改门店信息 */
+    public static final String URL_STORE_UPDATESTORE = "/store/updateStore";
+
 
     /** 回收站搜索*/
     public static final String URL_RECYCLEBIN_SEARCHRECYCLEBIN = "/recycleBin/searchRecycleBin";

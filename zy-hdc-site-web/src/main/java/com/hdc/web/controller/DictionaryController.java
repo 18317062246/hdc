@@ -7,14 +7,17 @@ import com.hdc.entity.dto.request.district.*;
 import com.hdc.entity.dto.request.gscope.*;
 import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.dto.request.station.*;
+import com.hdc.entity.dto.request.store.*;
 import com.hdc.entity.po.baseInfo.*;
 import com.hdc.entity.vo.DistrictView;
+import com.hdc.web.config.WebPageConfig;
 import com.hdc.web.service.DictionaryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import javax.annotation.Resource;
 import java.util.List;
 
 @Controller
@@ -23,6 +26,9 @@ public class DictionaryController {
 
     @Autowired
     private DictionaryService dictionaryService;
+
+    @Resource
+    private WebPageConfig webPageConfig;
 
     /**
      * 字典参数-官网行政区
@@ -254,7 +260,7 @@ public class DictionaryController {
 
     @PostMapping("station/addStation")
     @ResponseBody
-    public DataResult<Integer> updateLine(@RequestBody AddStationRequest request) {
+    public DataResult<Integer> addStation(@RequestBody AddStationRequest request) {
         return dictionaryService.addStation(request);
     }
 
@@ -290,7 +296,48 @@ public class DictionaryController {
     @GetMapping("store")
     public String store(Model model) {
         model.addAttribute("urlRouteName","dictionaryList");
+        GetAllDistrictRequest request = new GetAllDistrictRequest();
+        request.setDistrictNameMatch("");
+        DataResult<List<DistrictPo>> dataResult = dictionaryService.getAllDistrict(request);
+        model.addAttribute("districtViewModel", dataResult.getResult());
+        model.addAttribute("keyBoxState", webPageConfig.getKeyBoxState());
         return "dictionaryManage/store";
+    }
+
+    @PostMapping("store/searchStore")
+    @ResponseBody
+    public DataResult<PageInfo<StorePo>> searchStore(@RequestBody SearchStoreRequest request) {
+        return dictionaryService.searchStore(request);
+    }
+
+    @PostMapping("store/addStation")
+    @ResponseBody
+    public DataResult<Integer> addStore(@RequestBody AddStoreRequest request) {
+        return dictionaryService.addStore(request);
+    }
+
+    @PostMapping("store/deleteStore")
+    @ResponseBody
+    public DataResult<Integer> deleteStore(@RequestBody DeleteStoreRequest request) {
+        return dictionaryService.deleteStore(request);
+    }
+
+    @PostMapping("store/checkStoreName")
+    @ResponseBody
+    public DataResult<Boolean> checkStoreName(@RequestBody CheckStoreNameRequest request) {
+        return dictionaryService.checkStoreName(request);
+    }
+
+    @PostMapping("store/getStoreById")
+    @ResponseBody
+    public DataResult<StorePo> getStoreById(@RequestBody GetStoreByIdRequest request) {
+        return dictionaryService.getStoreById(request);
+    }
+
+    @PostMapping("store/updateStore")
+    @ResponseBody
+    public DataResult<Integer> updateStore(@RequestBody UpdateStoreRequest request) {
+        return dictionaryService.updateStore(request);
     }
 
     /**

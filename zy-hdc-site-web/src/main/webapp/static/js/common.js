@@ -516,8 +516,8 @@ function MoveEnd() {
 /*学校、门店文本ie8下输入限制*/
 function textareaStatistics(object, max) {
     $(object).bind("keyup mousedown", function() {
-        var temthis = $(this);
-        var n = temthis.val().length;
+        let temthis = $(this);
+        let n = temthis.val().length;
         if (n >= max) {
             temthis.val(temthis.val().substring(0, max));
         }

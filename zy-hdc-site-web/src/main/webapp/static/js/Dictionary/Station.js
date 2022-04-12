@@ -280,9 +280,7 @@ $(function () {
             error: function () {
                 layer.msg('加载失败', { icon: 2 });
             }
-
         });
-
     }
     /*控件初始化 表单、菜单、分页组件等*/
     layui.use('element', function () {
