@@ -1,0 +1,14 @@
+version: '2.4'
+services:
+  house730sync:
+    image: docker.centaline.com.cn/house730.sync-house730:v1.1.1
+    ports:
+      - 8036:8036
+    environment:
+      profile: uat-sz
+      JAVA_OPTS: -Xmx1g -Xmn512m -XX:+UseParallelGC
+    mem_limit: 2gb
+    memswap_limit: 2gb
+    cpus: 3
+    volumes:
+      - /opt/data/hdc/xml:/opt/data/hdc/xml
