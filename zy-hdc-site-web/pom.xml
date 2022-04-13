@@ -51,7 +51,7 @@
             <resource>
                 <directory>src/main/webapp</directory>
                 <!--这里必须是META-INF/resources-->
-                <targetPath>META-INF/resources</targetPath>
+                <targetPath>/META-INF/resources</targetPath>
                 <includes>
                     <include>**/**</include>
                 </includes>
