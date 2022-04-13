@@ -6,5 +6,5 @@ ENV profile=""
 ENV JAVA_OPTS ""
 ENV JMX_OPTS ""
 ENV appid="zy-hdc-service"
-EXPOSE 8089
+EXPOSE 8036
 ENTRYPOINT ["sh","-c","java $JAVA_OPTS $JMX_OPTS -Djava.security.egd=file:/dev/./urandom -jar /sync-house730.jar --spring.profiles.active=${profile}]
