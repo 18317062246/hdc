@@ -302,7 +302,7 @@ public class DictionaryController {
         request.setDistrictNameMatch("");
         DataResult<List<DistrictPo>> dataResult = dictionaryService.getAllDistrict(request);
         model.addAttribute("districtViewModel", dataResult.getResult());
-        model.addAttribute("keyBoxState", webPageConfig.getKeyBoxState());
+        model.addAttribute("keyBoxState", webPageConfig.keyBoxState);
         return "dictionaryManage/store";
     }
 

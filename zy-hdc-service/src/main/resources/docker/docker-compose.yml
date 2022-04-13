@@ -1,6 +1,6 @@
 version: '2.3'
 services:
-  house730sync:
+  hdcservicesync:
     image: docker.centaline.com.cn/hdc-java-service:v1.1.4
     ports:
       - 8036:8036

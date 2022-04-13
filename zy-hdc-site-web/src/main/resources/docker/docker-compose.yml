@@ -1,0 +1,14 @@
+version: '2.3'
+services:
+  hdcwebsync:
+    image: docker.centaline.com.cn/zy-hdc-site-web:v1.1.1
+    ports:
+      - 8038:8038
+    environment:
+      profile: uat-sz
+      JAVA_OPTS: -Xmx1g -Xmn512m -XX:+UseParallelGC
+    mem_limit: 2gb
+    memswap_limit: 2gb
+    cpus: 3
+    volumes:
+      - /opt/data/hdc/jwt:/opt/data/hdc/jwt
