@@ -88,6 +88,23 @@ public class HdcServiceUrls {
     /** 修改门店信息 */
     public static final String URL_STORE_UPDATESTORE = "/store/updateStore";
 
+    /** 楼盘列表分页查询 */
+    public static final String URL_ESTATE_SEARCHESTATE = "/estate/searchEstate";
+
+    /** 业务行政区搜索 */
+    public static final String URL_BUSINESSDISTRICT_SEARCHBUSINESSDISTRICT = "/businessDistrict/searchBusinessDistrict";
+    /** 添加业务行政区 */
+    public static final String URL_BUSINESSDISTRICT_ADDBUSINESSDISTRICT = "/businessDistrict/addBusinessDistrict";
+    /** 根据id业务行政区 */
+    public static final String URL_BUSINESSDISTRICT_DELETEBUSINESSDISTRICT = "/businessDistrict/deleteBusinessDistrict";
+    /** 检查业务行政区名字是否存在 */
+    public static final String URL_BUSINESSDISTRICT_CHECKBUSINESSDISTRICTNAME= "/businessDistrict/checkBusinessDistrictName";
+    /** 根据id查询业务行政区 */
+    public static final String URL_BUSINESSDISTRICT_GETBUSINESSDISTRICTBYID = "/businessDistrict/getBusinessDistrictById";
+    /** 更新业务行政区 */
+    public static final String URL_BUSINESSDISTRICT_UPDATEBUSINESSDISTRICT = "/businessDistrict/updateBusinessDistrict";
+
+
 
     /** 回收站搜索*/
     public static final String URL_RECYCLEBIN_SEARCHRECYCLEBIN = "/recycleBin/searchRecycleBin";

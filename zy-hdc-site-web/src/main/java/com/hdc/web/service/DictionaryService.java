@@ -3,14 +3,16 @@ package com.hdc.web.service;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.businessDistrict.*;
 import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.dto.request.district.*;
+import com.hdc.entity.dto.request.estate.SearchEstateRequest;
 import com.hdc.entity.dto.request.gscope.*;
 import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.dto.request.station.*;
 import com.hdc.entity.dto.request.store.*;
 import com.hdc.entity.po.baseInfo.*;
-import com.hdc.entity.vo.DistrictView;
+import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.web.utils.RestTemplateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -38,8 +40,8 @@ public class DictionaryService {
      *
      * @return
      */
-    public DataResult<DistrictView> getDisInfoById(GetDistrictByIdRequest request) {
-        DataResult<DistrictView> result = new DataResult<DistrictView>();
+    public DataResult<DistrictPo> getDisInfoById(GetDistrictByIdRequest request) {
+        DataResult<DistrictPo> result = new DataResult<DistrictPo>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_GTDISTRICTBYID, request, result.getClass());
         return result;
     }
@@ -426,6 +428,83 @@ public class DictionaryService {
     public DataResult<Integer> updateStation(UpdateStationRequest request) {
         DataResult<Integer> result = new DataResult<Integer>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_STATION_UPDATESTATION, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * searchBusinessDistrict
+     *
+     * @return
+     */
+    public DataResult<PageInfo<BusinessDistrictPo>> searchBusinessDistrict(SearchBusinessDistrictRequest request) {
+        DataResult<PageInfo<BusinessDistrictPo>> result = new DataResult<PageInfo<BusinessDistrictPo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSDISTRICT_SEARCHBUSINESSDISTRICT, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * addBusinessDistrict
+     *
+     * @return
+     */
+    public DataResult<Boolean> addBusinessDistrict(AddBusinessDistrictRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSDISTRICT_ADDBUSINESSDISTRICT, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * deleteBusinessDistrict
+     *
+     * @return
+     */
+    public DataResult<Boolean> deleteBusinessDistrict(DeleteBusinessDistrictRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSDISTRICT_DELETEBUSINESSDISTRICT, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * checkBusinessDistrictName
+     *
+     * @return
+     */
+    public DataResult<Boolean> checkBusinessDistrictName(CheckBusinessDistrictNameRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSDISTRICT_CHECKBUSINESSDISTRICTNAME, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * getBusinessDistrictById
+     *
+     * @return
+     */
+    public DataResult<BusinessDistrictPo> getBusinessDistrictById(GetBusinessDistrictByIdRequest request) {
+        DataResult<BusinessDistrictPo> result = new DataResult<BusinessDistrictPo>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSDISTRICT_GETBUSINESSDISTRICTBYID, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * updateBusinessDistrict
+     *
+     * @return
+     */
+    public DataResult<Boolean> updateBusinessDistrict(UpdateBusinessDistrictRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSDISTRICT_UPDATEBUSINESSDISTRICT, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * searchEstate
+     *
+     * @return
+     */
+    public DataResult<PageInfo<EstatePo>> searchEstate(SearchEstateRequest request) {
+        DataResult<PageInfo<EstatePo>> result = new DataResult<PageInfo<EstatePo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_SEARCHESTATE, request, result.getClass());
         return result;
     }
 
