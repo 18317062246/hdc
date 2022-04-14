@@ -126,8 +126,13 @@ public class HouseService {
             if (roomNoFrom == null || roomNoTo == null || roomNoFrom > roomNoTo) {
                 throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
             } else {
+                //新增车位
+                if(dto.getNamePrefix()==null)
+                {
+                    dto.setNamePrefix("");
+                }
                 for (Integer i = roomNoFrom; i <= roomNoTo; i++) {
-                    nos.add(i.toString());
+                    nos.add(dto.getNamePrefix()+i.toString());
                 }
             }
         } else {
