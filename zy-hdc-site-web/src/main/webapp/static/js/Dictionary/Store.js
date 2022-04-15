@@ -15,7 +15,7 @@ $(function () {
     var StoreSrarchName = "";
     var DataCount = 0;
 
-    $(".layui-field-box a").eq(5).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
+    $(".layui-field-box a").eq(6).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
     function StoreInfoLoab () {
         OpenLoading();
         $.ajax({

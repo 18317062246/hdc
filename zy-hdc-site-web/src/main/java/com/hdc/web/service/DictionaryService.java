@@ -6,12 +6,15 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.businessDistrict.*;
 import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.dto.request.district.*;
+import com.hdc.entity.dto.request.enumItem.*;
 import com.hdc.entity.dto.request.estate.SearchEstateRequest;
 import com.hdc.entity.dto.request.gscope.*;
 import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.dto.request.station.*;
 import com.hdc.entity.dto.request.store.*;
 import com.hdc.entity.po.baseInfo.*;
+import com.hdc.entity.po.enumItem.EnumItemPo;
+import com.hdc.entity.po.enumItem.EnumPo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.web.utils.RestTemplateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -494,6 +497,62 @@ public class DictionaryService {
     public DataResult<Boolean> updateBusinessDistrict(UpdateBusinessDistrictRequest request) {
         DataResult<Boolean> result = new DataResult<Boolean>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSDISTRICT_UPDATEBUSINESSDISTRICT, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * searchEnum
+     *
+     * @return
+     */
+    public DataResult<List<EnumPo>> searchEnum(SearchEnumRequest request) {
+        DataResult<List<EnumPo>> result = new DataResult<List<EnumPo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUM, request, result.getClass());
+        return result;
+    }
+
+
+    /**
+     * searchEnumItem
+     *
+     * @return
+     */
+    public DataResult<List<EnumItemPo>> searchEnumItem(SearchEnumItemRequest request) {
+        DataResult<List<EnumItemPo>> result = new DataResult<List<EnumItemPo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * batchAddEnumItem
+     *
+     * @return
+     */
+    public DataResult<Boolean> batchAddEnumItem(BatchAddEnumItemRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_BATCHADDENUMITEM, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * batchDeleteAndUpdateEnumItem
+     *
+     * @return
+     */
+    public DataResult<Boolean> batchDeleteAndUpdateEnumItem(BatchDeleteAndUpdateEnumItemRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_BATCHDELETEANDUPDATEENUMITEM, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * checkEnumItemName
+     *
+     * @return
+     */
+    public DataResult<Boolean> checkEnumItemName(CheckEnumItemNameRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_CHECKENUMITEMNAME, request, result.getClass());
         return result;
     }
 

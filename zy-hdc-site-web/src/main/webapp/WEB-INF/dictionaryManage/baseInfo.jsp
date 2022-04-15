@@ -171,7 +171,7 @@
     <!--选择字段编辑页面-->
     <div class="html_SelectField">
 
-        <form class="layui-form layui-form-pane base-item" action="" style=" width:90%;margin auto;margin-top 35px;">
+        <form class="layui-form layui-form-pane base-item" action="" style=" width:90%;margin: auto;margin-top: 35px;">
             <div class="fxList">
 
             </div>

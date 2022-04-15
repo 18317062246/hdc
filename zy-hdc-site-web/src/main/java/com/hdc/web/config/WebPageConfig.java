@@ -32,4 +32,7 @@ public class WebPageConfig {
     @Value("${hdc.isNewEstate}")
     public Boolean isNewEstate;
 
+    @Value("${hdc.isShowRoomField}")
+    public Boolean isShowRoomField;
+
 }

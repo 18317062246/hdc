@@ -6,7 +6,7 @@ $(function () {
     var pagezt = 0;
     var businessDistrictName = "";
     var dataCount = 0;
-    $(".layui-field-box a").eq(7).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
+    $(".layui-field-box a").eq(0).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
 
     /*数据加载*/
     function DataLoad () {

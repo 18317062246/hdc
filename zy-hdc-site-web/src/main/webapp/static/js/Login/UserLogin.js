@@ -1,32 +1,36 @@
 ﻿/// <reference path="../../lib/jquery.min.js" />
 $(function () {
-    var userLogin = function () {
-        $(".ErrorText").text("正在登录...").show();
-        var args={ userNo: $(".UserName").val(), passWord: $(".PassWord").val() };
+
+    function userLogin () {
+        let args={ userNo: $(".UserName").val(), passWord: $(".PassWord").val() };
         $.ajax({
             type: "POST",
             url: "/User/Login",
             dataType: "json",
             contentType : "application/json;charset=utf-8",
-            data:JSON.stringify(args),
+            data: JSON.stringify(args),
             success: function (res) {
                 if (res.resultNo == 0) {
                     location.href = "/EstateManage/estate";
                 } else {
-                    $(".ErrorText").text(res.Message).show();
-
+                    document.getElementById("ErrorText").innerHTML = res.message;
+                    $('#ErrorText').show()
                 }
             },
             error: function () {
-                $(".ErrorText").text("服务器异常").show();
+                document.getElementById("ErrorText").innerHTML = "服务器异常";
+                $('#ErrorText').show()
             }
         });
     }
-    $(".LoginBtn").click(function () {
+
+    $("#loginBtn").click(function () {
         if ($(".UserName").val() == "") {
-            $(".ErrorText").text("请输入用户名").show();
+            document.getElementById("ErrorText").innerHTML = "请输入用户名";
+            $('#ErrorText').show()
         } else if ($(".PassWord").val() == "") {
-            $(".ErrorText").text("请输入密码").show();
+            document.getElementById("ErrorText").innerHTML = "请输入密码";
+            $('#ErrorText').show()
         } else {
             userLogin();
         }

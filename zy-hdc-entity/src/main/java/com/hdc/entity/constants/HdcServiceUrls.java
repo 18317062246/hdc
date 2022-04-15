@@ -91,6 +91,11 @@ public class HdcServiceUrls {
     /** 楼盘列表分页查询 */
     public static final String URL_ESTATE_SEARCHESTATE = "/estate/searchEstate";
 
+
+
+
+
+
     /** 业务行政区搜索 */
     public static final String URL_BUSINESSDISTRICT_SEARCHBUSINESSDISTRICT = "/businessDistrict/searchBusinessDistrict";
     /** 添加业务行政区 */
@@ -103,6 +108,23 @@ public class HdcServiceUrls {
     public static final String URL_BUSINESSDISTRICT_GETBUSINESSDISTRICTBYID = "/businessDistrict/getBusinessDistrictById";
     /** 更新业务行政区 */
     public static final String URL_BUSINESSDISTRICT_UPDATEBUSINESSDISTRICT = "/businessDistrict/updateBusinessDistrict";
+    /** 枚举搜索 */
+    public static final String URL_ENUM_SEARCHENUM = "/enum/searchEnum";
+    /** 枚举项搜索 */
+    public static final String URL_ENUM_SEARCHENUMITEM = "/enumItem/searchEnumItem";
+
+    /** 批量添加枚举项 */
+    public static final String URL_ENUM_BATCHADDENUMITEM = "/enumItem/batchAddEnumItem";
+    /** 批量修改、删除枚举项 */
+    public static final String URL_ENUM_BATCHDELETEANDUPDATEENUMITEM = "/enumItem/batchDeleteAndUpdateEnumItem";
+    /** 检查枚举项名字是否存在 */
+    public static final String URL_ENUM_CHECKENUMITEMNAME = "/enumItem/checkEnumItemName";
+
+
+
+
+
+
 
 
 

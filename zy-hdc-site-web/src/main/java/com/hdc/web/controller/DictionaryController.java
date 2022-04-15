@@ -5,12 +5,15 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.businessDistrict.*;
 import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.dto.request.district.*;
+import com.hdc.entity.dto.request.enumItem.*;
 import com.hdc.entity.dto.request.estate.SearchEstateRequest;
 import com.hdc.entity.dto.request.gscope.*;
 import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.dto.request.station.*;
 import com.hdc.entity.dto.request.store.*;
 import com.hdc.entity.po.baseInfo.*;
+import com.hdc.entity.po.enumItem.EnumItemPo;
+import com.hdc.entity.po.enumItem.EnumPo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.web.config.WebPageConfig;
 import com.hdc.web.service.DictionaryService;
@@ -405,5 +408,36 @@ public class DictionaryController {
     public DataResult<BusinessDistrictPo> getBusinessDistrictById(@RequestBody GetBusinessDistrictByIdRequest request) {
         return dictionaryService.getBusinessDistrictById(request);
     }
+
+    @PostMapping("enum/searchEnum")
+    @ResponseBody
+    public DataResult<List<EnumPo>> searchEnum(@RequestBody SearchEnumRequest request) {
+        return dictionaryService.searchEnum(request);
+    }
+
+    @PostMapping("enum/searchEnumItem")
+    @ResponseBody
+    public DataResult<List<EnumItemPo>> searchEnumItem(@RequestBody SearchEnumItemRequest request) {
+        return dictionaryService.searchEnumItem(request);
+    }
+
+    @PostMapping("enum/batchAddEnumItem")
+    @ResponseBody
+    public DataResult<Boolean> batchAddEnumItem(@RequestBody BatchAddEnumItemRequest request) {
+        return dictionaryService.batchAddEnumItem(request);
+    }
+
+    @PostMapping("enum/batchDeleteAndUpdateEnumItem")
+    @ResponseBody
+    public DataResult<Boolean> batchDeleteAndUpdateEnumItem(@RequestBody BatchDeleteAndUpdateEnumItemRequest request) {
+        return dictionaryService.batchDeleteAndUpdateEnumItem(request);
+    }
+
+    @PostMapping("enum/checkEnumItemName")
+    @ResponseBody
+    public DataResult<Boolean> checkEnumItemName(@RequestBody CheckEnumItemNameRequest request) {
+        return dictionaryService.checkEnumItemName(request);
+    }
+
 
 }

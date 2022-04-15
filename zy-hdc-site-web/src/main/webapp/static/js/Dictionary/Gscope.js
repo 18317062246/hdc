@@ -13,7 +13,7 @@ $(function () {
     var SchoolSeletype = "bk";
     var DistrictSearchName = "";
     var DataCount = 0;
-    $(".layui-field-box a").eq(2).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
+    $(".layui-field-box a").eq(3).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
     /*数据加载*/
     function SectionLoab () {
         OpenLoading();
