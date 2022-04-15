@@ -1,11 +1,14 @@
 package com.hdc.entity.dto.request.estate;
 
+import com.hdc.entity.po.estate.ImportEstatePo;
 import lombok.Data;
 
+import java.util.List;
+
+/**
+ * 批量导入验证
+ * */
 @Data
 public class CheckImportEstateReguest {
-    /**
-     * 文件路径
-     **/
-    public String fileUrl;
+   public List<ImportEstatePo> estatePos;
 }

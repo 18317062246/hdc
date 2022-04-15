@@ -569,38 +569,13 @@ public class EstateService {
 
     public Boolean checkImportEstate(CheckImportEstateReguest request) {
         Boolean result = false;
-        if (StringUtils.isEmpty(request.getFileUrl()))
-        {
+        if (CollectionUtils.isEmpty(request.getEstatePos())) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
-//        String fileUrl = request.fileUrl;
-//        //将excel文件下载到本地
-//        DirectoryInfo dir = new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory);
-//        string localFilePath = Path.Combine(dir.FullName, "ImportEstate");
-//        if (!Directory.Exists(localFilePath))
-//        {
-//            Directory.CreateDirectory(localFilePath);
-//        }
-//
-//        string localFileName = Path.Combine(localFilePath, Path.GetFileName(fileUrl));
-//        Download.DownloadFile(fileUrl, localFileName);
-//        //读取刚下载的excel文件
-//        DataTable table = AsposeExcel.ExcelToDataTable(localFileName, 0);
-//        if (table.Columns.Count != 9)
-//        {
-//            return ApiResult.Fail<bool>(ErrorCode.EstateImportFormatErrorMsg, ErrorCode.EstateImportFormatError);
-//        }
-//        if (table.Rows.Count < 2)
-//        {
-//            return ApiResult.Fail<bool>(ErrorCode.EstateImportNoDataMsg, ErrorCode.EstateImportNoData);
-//        }
-//        else if (table.Rows.Count > 5000)
-//        {
-//            return ApiResult.Fail<bool>(ErrorCode.EstateImportMaxDataMsg, ErrorCode.EstateImportMaxData);
-//        }
-//        result = dao.CheckImportEstate(table, request.CityId);
-//        return ApiResult.Success(result);
-        return result;
+        if (request.getEstatePos().size() > 5000) {
+            throw new RuntimeException(ResultCode.EstateImportMaxData.getCode().toString());
+        }
+        return estateDao.checkImportEstate(request.getEstatePos());
     }
 
     /**
