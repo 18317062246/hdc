@@ -73,7 +73,6 @@ public class DistrictDao implements IBaseDao<DistrictPo, Integer> {
      * 搜索行政区
      */
     public PageInfo<DistrictPo> searchDistrict(DistrictCriteria request) {
-        request.setCityId(authUserUtils.getCurrentCityId());
         PageHelper.startPage(request.getPageIndex(), request.getPageSize());
         List<DistrictPo> resultList = districtMapper.searchDistrict(request);
         PageInfo<DistrictPo> pageResult = new PageInfo<DistrictPo>(resultList);

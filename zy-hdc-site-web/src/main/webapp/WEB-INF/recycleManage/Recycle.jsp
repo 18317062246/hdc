@@ -15,14 +15,8 @@
         <td><input type="checkbox" name="" lay-filter="Recycheckche" data-id="{{= houseID}}" lay-skin="primary" /></td>
         <td>{{= districtName}}</td>
         <td>{{= zoneName}}</td>
-<%--        {{if MarketLevel == @((int)MarketLevel.Ershoufang)}}--%>
-<%--        <td>--%>
-<%--            <a href="${Config.AplusDetailUrl.replace(Config.replaceValue,APlusId)}" target="_blank" class="LookDetails">{{= houseCode}}</a>--%>
-<%--        </td>--%>
-<%--        {{else}}--%>
-<%--        <td>{{= houseCode}}</td>--%>
-<%--        {{/if}}--%>
-        <td>{{= EstateName}}</td>
+        <td>{{= houseID}}</td>
+        <td>{{= estateName}}</td>
         <td>{{= buildingName}}</td>
         <td>{{= roomNo}}</td>
         <td>{{= updateTime}}</td>
@@ -40,19 +34,19 @@
                 <div class="layui-field-box">
                     <form class="layui-form" action="" name="searchRecycleBin" id="searchRecycleBin">
                         <div class="layui-inline">
-                            <select name="DistrictId" lay-filter="district">
-                                <option value="all">全部行政区</option>
+                            <select name="DistrictId" lay-filter="district" id="district">
+                                <option value="">全部行政区</option>
                             </select>
                         </div>
                         <div class="layui-inline">
-                            <select name="ZoneId" lay-filter="zone">
-                                <option value="all">全部地理片区</option>
+                            <select name="ZoneId" lay-filter="zone" id="zone">
+                                <option value="">全部地理片区</option>
                             </select>
                         </div>
 
                         <div class="layui-inline" style="width: 120px;">
-                            <select name="MarketLevel" lay-filter="MLevelId">
-                                <option value="all">全部</option>
+                            <select name="MarketLevel" lay-filter="MLevelId" id="MLevelId">
+                                <option value="">全部</option>
                                 @if (Config.Instance.BizUnit.DefControl.DisNewProp)
                                 {
                                 <option value="2">一手代理楼盘</option>
@@ -63,23 +57,23 @@
 
                         <span style="position:relative;top:-9px;margin-left:10px">&nbsp;&nbsp;房源keyid：</span>
                         <div class="layui-inline" style="width:250px">
-                            <input type="text" placeholder="请输入房源keyid" class="layui-input lpName AplusId" name="AplusId" />
+                            <input type="text" placeholder="请输入房源keyid" class="layui-input lpName AplusId" name="AplusId" id="AplusId"/>
                         </div>
 
                         <br />
                         <span style="position:relative;top:-9px">楼盘名：</span> <div class="layui-inline" style="width:120px">
-                        <input type="text" placeholder="请输入楼盘名称" class="layui-input lpName EstateNameMatch" name="EstateNameMatch" />
+                        <input type="text" placeholder="请输入楼盘名称" class="layui-input lpName EstateNameMatch" name="EstateNameMatch" id="EstateNameMatch"/>
                     </div><span style="position:relative;top:-9px;margin-left:10px">栋座单元：</span>
                         <div class="layui-inline" style="width:150px">
-                            <input type="text" placeholder="请输入栋座单元" class="layui-input lpName BuildingNameMatch" name="BuildingNameMatch" readonly="readonly" />
+                            <input type="text" placeholder="请输入栋座单元" class="layui-input lpName BuildingNameMatch" name="BuildingNameMatch" id="BuildingNameMatch"/>
                         </div><span style="position: relative; top: -9px; margin-left: 10px">房号：</span>
                         <div class="layui-inline" style="width:120px">
-                            <input type="text" placeholder="请输入房间号" class="layui-input lpName RoomNoMatch" name="RoomNoMatch" readonly="readonly" />
+                            <input type="text" placeholder="请输入房间号" class="layui-input lpName RoomNoMatch" name="RoomNoMatch" id="RoomNoMatch"/>
                         </div>
 
                         <div class="layui-inline" style="margin-left:10px">
                             <span class=" layui-btn-danger btn_lpSearch">搜索</span>
-                            <span class=" layui-btn-danger btn_lpReset">重置</span>
+                            <span class=" layui-btn-danger btn_lpReset" type="rest">重置</span>
                         </div>
                     </form>
                 </div>

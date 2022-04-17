@@ -27,7 +27,7 @@
     </sql>
     <sql id="searchByCriteriaWhere">
         <![CDATA[
-      WHERE CityId = #{cityId} AND IsDelete = 0
+      WHERE IsDelete = 0
       ]]>
         <if test="zoneNameMatch!=null and zoneNameMatch!=''">
             AND (ZoneName LIKE '%' + #{zoneNameMatch} + '%' OR FullPY LIKE '%' + #{zoneNameMatch} + '%' OR FirstPY LIKE '%' + #{zoneNameMatch} + '%')
