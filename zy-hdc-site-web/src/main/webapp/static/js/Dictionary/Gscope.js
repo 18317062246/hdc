@@ -229,15 +229,15 @@ $(function () {
 
     }
     /*检查板块名是否存在*/
-    function checkSectionName (SetName, DistrictID) {
+    function checkSectionName (gscopeName, districtId) {
         $.ajax({
             type: "POST",
             url: "block/checkGScopeName",
             dataType: "json",
             contentType: "application/json;charset=utf-8",
-            data: JSON.stringify({ "sectionName": SetName, "districtId": DistrictID }),
+            data: JSON.stringify({ "gscopeName": gscopeName, "districtId": districtId }),
             success: function (res) {
-                if (!res.result) {
+                if (res.result) {
                     layer.msg("该行政区下已经存在该板块名称", { icon: 2 });
                 }
             },
