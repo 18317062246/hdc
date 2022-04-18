@@ -85,7 +85,7 @@
                         <select name="districtID" filters="SelectRequired" class="District" isrequired>
                             <option value="all">请选择行政区</option>
                         <c:forEach items="${districtViewModel}" var="model">
-                            <option value="${model.districtID}">${model.districtName}</option>
+                            <option value="${model.businessDistrictID}">${model.businessDistrictName}</option>
                         </c:forEach>
                         </select>
                     </div>

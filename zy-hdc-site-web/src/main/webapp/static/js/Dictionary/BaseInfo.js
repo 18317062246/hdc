@@ -189,7 +189,7 @@ $(function () {
 
                     /*房型*/
                     if (InfoType > 0) {
-                        var Itvalue = "";
+                        let Itvalue = "";
                         if (InfoType > 0) {
                             if (value.ItemValue != null && value.ItemValue.length >= 3) {
                                 Itvalue = value.ItemValue.substring(0, value.ItemValue.length - 2);
@@ -231,7 +231,7 @@ $(function () {
                     ItemIDlist.push($(this).attr("KeyItemId"))
                 });
                 layui.use('form', function () {
-                    var form = layui.form();
+                    let form = layui.form();
                     form.render("select");
                 });
                 CloseLoading();

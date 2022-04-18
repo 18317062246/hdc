@@ -446,6 +446,17 @@ public class DictionaryService {
     }
 
     /**
+     * getAllBusinessDistrict
+     * 业务行政区
+     * @return
+     */
+    public DataResult<List<BusinessDistrictPo>> getAllBusinessDistrict(GetAllBusinessDistrictRequest request) {
+        DataResult<List<BusinessDistrictPo>> result = new DataResult<List<BusinessDistrictPo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSDISTRICT_GETALLBUSINESSDISTRICT, request, result.getClass());
+        return result;
+    }
+
+    /**
      * addBusinessDistrict
      *
      * @return

@@ -92,9 +92,9 @@ public class DictionaryController {
     public String regions(Model model) {
         model.addAttribute("urlRouteName","dictionaryList");
         model.addAttribute("Title","字典参数");
-        GetAllDistrictRequest request = new GetAllDistrictRequest();
-        request.setDistrictNameMatch("");
-        DataResult<List<DistrictPo>> dataResult = dictionaryService.getAllDistrict(request);
+        GetAllBusinessDistrictRequest request = new GetAllBusinessDistrictRequest();
+        request.setBusinessDistrictName("");
+        DataResult<List<BusinessDistrictPo>> dataResult = dictionaryService.getAllBusinessDistrict(request);
         model.addAttribute("districtViewModel", dataResult.getResult());
         return "dictionaryManage/regions";
     }

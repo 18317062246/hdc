@@ -187,7 +187,7 @@ $(function () {
             contentType: "application/json;charset=utf-8",
             data: JSON.stringify({ "zoneName": RegName, "zoneId": ZoID }),
             success: function (res) {
-                if (!res.result) {
+                if (res.result) {
                     layer.msg("该地理片区已经存在", { icon: 2 });
                 }
             },

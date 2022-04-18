@@ -15,6 +15,7 @@ public class HdcServiceUrls {
     public static final String URL_DICTIONARY_DELETEDISTRICTBYID = "/district/deleteDistrictById";
     /** 添加行政区 */
     public static final String URL_DICTIONARY_ADDDISTRICT = "/district/addDistrict";
+    /** 行政区下拉 */
     public static final String URL_DICTIONARY_GETALLDISTRICT = "/district/getAllDistrict";
     /** 根据ID更新行政区信息 */
     public static final String URL_DICTIONARY_UPDATEDISTRICT = "/district/updateDistrict";
@@ -98,6 +99,8 @@ public class HdcServiceUrls {
 
     /** 业务行政区搜索 */
     public static final String URL_BUSINESSDISTRICT_SEARCHBUSINESSDISTRICT = "/businessDistrict/searchBusinessDistrict";
+    /** 业务行政区下拉 */
+    public static final String URL_BUSINESSDISTRICT_GETALLBUSINESSDISTRICT = "/businessDistrict/getAllBusinessDistrict";
     /** 添加业务行政区 */
     public static final String URL_BUSINESSDISTRICT_ADDBUSINESSDISTRICT = "/businessDistrict/addBusinessDistrict";
     /** 根据id业务行政区 */
