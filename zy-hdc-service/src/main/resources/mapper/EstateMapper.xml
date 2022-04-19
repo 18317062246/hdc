@@ -568,7 +568,7 @@
     <select id="searchByCriteria"  parameterType="com.hdc.entity.po.criteria.EstateCriteria" resultType="com.hdc.entity.po.estate.EstatePo">
         SELECT
         <include refid="estateColumnS" />
-        FROM [dbo].[V_HDC_EST_Estate]
+        FROM [dbo].[V_HDC_EST_Estate] E
         <include refid="searchByCriteriaWhere" />
         ORDER BY ${orderBySQL}
     </select>
