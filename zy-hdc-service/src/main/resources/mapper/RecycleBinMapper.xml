@@ -91,4 +91,22 @@
             </foreach>
         </if>
     </select>
+    <!--查找回收站 栋座id或楼盘id-->
+    <select id="searchByEstateIdListAndBuildingIdList"  resultType="com.hdc.entity.po.baseInfo.RecycleBinPo">
+        <include refid="selectFromRecycleBin" />
+      WHERE IsDelete = 0 AND IsRecycleBin = 1
+        <if test="estateIdList!=null and estateIdList.size() >0">
+            AND R.EstateID IN
+            <foreach collection="estateIdList" item="item" index="index" open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+        <if test="buildingIdList!=null and buildingIdList.size() >0">
+            AND R.BuildingID IN
+            <foreach collection="buildingIdList" item="item" index="index" open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+
 </mapper>

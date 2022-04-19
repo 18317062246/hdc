@@ -452,4 +452,8 @@
             )
         order by Sequence asc
     </select>
+    <select id="getPrimaryId" parameterType="java.lang.String" resultType="java.lang.Long">
+        EXEC [dbo].[SP_GetID] @IDType=#{value }
+    </select>
+
 </mapper>

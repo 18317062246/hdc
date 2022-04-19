@@ -34,4 +34,8 @@ public interface RecycleBinMapper {
      * 新增房间是否存在回收站
      */
     List<RecycleBinPo> isHouseExitsRecycle(@Param("buildingId") Long buildingId, @Param("roomNos") List<String> roomNos);
+    /**
+     * 查找回收站 栋座id或楼盘id-
+     * */
+    List<RecycleBinPo> searchByEstateIdListAndBuildingIdList(@Param("estateIdList") List<Integer> estateIdList, @Param("buildingIdList") List<Long> buildingIdList);
 }

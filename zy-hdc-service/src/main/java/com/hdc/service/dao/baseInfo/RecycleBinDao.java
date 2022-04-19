@@ -3,21 +3,13 @@ package com.hdc.service.dao.baseInfo;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
-import com.hdc.auth.AuthUserUtils;
-import com.hdc.entity.dto.request.store.CheckStoreNameRequest;
-import com.hdc.entity.dto.request.store.DeleteStoreRequest;
 import com.hdc.entity.po.baseInfo.RecycleBinPo;
-import com.hdc.entity.po.baseInfo.StorePo;
 import com.hdc.entity.po.criteria.RecycleBinCriteria;
-import com.hdc.entity.po.criteria.StoreCriteria;
-import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.RecycleBinMapper;
-import com.hdc.service.mapper.StoreMapper;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -33,7 +25,7 @@ public class RecycleBinDao {
     private RecycleBinMapper recycleBinMapper;
 
     /**
-     *回收站列表
+     * 回收站列表
      */
     public PageInfo<RecycleBinPo> searchByCriteria(RecycleBinCriteria request) {
         PageHelper.startPage(request.getPageIndex(), request.getPageSize());
@@ -41,8 +33,9 @@ public class RecycleBinDao {
         PageInfo<RecycleBinPo> pageResult = new PageInfo<RecycleBinPo>(resultList);
         return pageResult;
     }
+
     /**
-     *批量删除回收站
+     * 批量删除回收站
      */
     public Integer batchDeleteHouse(List<Long> houseIdList) {
         return recycleBinMapper.batchDeleteHouse(houseIdList);
@@ -61,5 +54,12 @@ public class RecycleBinDao {
     public Boolean isHouseExitsRecycle(Long buildingId, List<String> roomNos) {
         List<RecycleBinPo> recycleBins = recycleBinMapper.isHouseExitsRecycle(buildingId, roomNos);
         return CollectionUtils.isEmpty(recycleBins);
+    }
+
+    /**
+     * 查找回收站 栋座id或楼盘id-
+     */
+    public List<RecycleBinPo> searchByEstateIdListAndBuildingIdList(List<Integer> estateIdList, List<Long> buildingIdList) {
+        return recycleBinMapper.searchByEstateIdListAndBuildingIdList(estateIdList, buildingIdList);
     }
 }

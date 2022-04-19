@@ -44,11 +44,6 @@ public interface BuildingMapper {
     Long getBuildingId(@Param("idType") String idType);
 
     /**
-     * 批量添加栋座
-     */
-    Boolean batchInsertBuilding(@Param("list") List<BuildingPo> list);
-
-    /**
      *
      */
     List<Long> batchGenerateBuilding(GenerateBuildingPo building);
@@ -135,4 +130,9 @@ public interface BuildingMapper {
      * 物业用途
      */
     List<EnumItemPo> getBuildingPropertyUsageByBuildingId(Long buildingId);
+
+    /**
+     * 获取总增长ID
+     */
+    Long getPrimaryId(String idType);
 }
