@@ -225,13 +225,6 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     }
 
     /**
-     * 批量获取houseid
-     */
-    public List<Long> getSpBatchHouseId(String idType, Integer idCount) {
-        return houseMapper.getBatchHouseId(idType, idCount);
-    }
-
-    /**
      * 根据房间id获取关联户型图，返回EST_HouseTypeImg类型
      */
     public List<HouseTypeImgPo> getHouseTypeImgs(Long houseId) {

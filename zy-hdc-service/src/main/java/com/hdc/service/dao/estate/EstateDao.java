@@ -4,23 +4,32 @@ import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.hdc.auth.AuthUserUtils;
+import com.hdc.entity.constants.HDCEnumConstants;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.po.building.BatchBuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
+import com.hdc.entity.po.building.ORMBuildingID;
 import com.hdc.entity.po.criteria.BuildingCriteria;
+import com.hdc.entity.po.criteria.EnumItemCriteria;
 import com.hdc.entity.po.criteria.EstateCriteria;
+import com.hdc.entity.po.criteria.HouseCriteria;
+import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.estate.*;
+import com.hdc.entity.po.house.HousePo;
 import com.hdc.entity.po.house.HouseTypeImgPo;
+import com.hdc.entity.po.house.ORMHouseIDPo;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.BuildingMapper;
 import com.hdc.service.mapper.EnumItemMapper;
 import com.hdc.service.mapper.EstateMapper;
 import com.hdc.service.mapper.HouseMapper;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
+import java.math.BigDecimal;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -175,13 +184,6 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     }
 
     /**
-     * 导入更新不一致楼层
-     */
-    public Integer batchEditBuildingFloor(List<BatchBuildingFloorPo> list) {
-        return estateMapper.batchEditBuildingFloor(list);
-    }
-
-    /**
      * 批量添加楼盘图片
      */
     public Integer batchInsertEstateImg(Integer estateId, Integer imageType, List<EstateImgPo> list) {
@@ -307,281 +309,239 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     /**
      * 导入楼盘数据
      */
-    public void importEstate(List<ImportEstatePo> estatePos, Integer cityId, List<String> logDetail) {
-        return;
-//        if (CollectionUtils.isEmpty(estatePos)) {
-//            Throwable throwable = new Throwable("导入楼盘清洗数据，参数错误");
-//            throw new RuntimeException(ResultCode.Fail.getCode().toString(), throwable);
-//        }
-//        List<String> estateCodes = new ArrayList<>();
-//        for (ImportEstatePo po : estatePos) {
-//            if (!estateCodes.contains(po.getEstateCode())) {
-//                estateCodes.add(po.getEstateCode());
-//            }
-//        }
-//        //根据estatecode 集合查询楼盘
-//        EstateCriteria estateCriteria = new EstateCriteria();
-//        estateCriteria.setEstateCodes(estateCodes);
-//        estateCriteria.setCityId(cityId);
-//        List<EstatePo> estates = estateMapper.searchEstateByCode(estateCriteria);
-//        if (CollectionUtils.isEmpty(estates)) {
-//            return ;
-//        }
-//
-//        //根据楼盘id 查询栋座信息
-//        BuildingCriteria buildingCriteria = new BuildingCriteria();
-//        buildingCriteria.setIncludedEstateId(estates.stream().map(x -> x.getEstateID()).collect(Collectors.toList()));
-//
-//        List<BuildingPo> buildings = buildingMapper.searchBuildingByEstateId(buildingCriteria);
-//        if (CollectionUtils.isEmpty(buildings)) {
-//            return;
-//        }
-//
-//
-//        //根据楼盘keyid 查询导入楼盘信息
-//        HouseCriteria houseCriteria = new HouseCriteria();
-//        houseCriteria.setIncludedEstateId(buildingCriteria.getIncludedEstateId());
-//        List<HousePo> houses = houseMapper.searchHouseByEstateId(houseCriteria);
-//        if (CollectionUtils.isEmpty(houses)) {
-//            return;
-//        }
-//        //获取栋座类型对象（住宅）
-//        EnumItemCriteria enumItemCriteria = new EnumItemCriteria();
-//        enumItemCriteria.setEnumName( "BuildingType");
-//        List<EnumItemPo> listEnumItem = enumItemMapper.searchByCriteria(enumItemCriteria);
-//        List<EnumItemPo> enumItems = listEnumItem.stream()
-//                .filter((x) -> x.getItemName().equals("住宅"))
-//                .collect(Collectors.toList());
-//        if (CollectionUtils.isEmpty(enumItems)) {
-//            return;
-//        }
-//        EnumItemPo  enumItem=enumItems.get(0);
-//
-//
-//
-//        //获取栋座、房间表架构
-//        DataTable buildingsToImport = this.GetTableSchema("EST_Building");
-//        DataTable housesToImport = this.GetTableSchema("EST_House");
-//
-//        DataTable ormBuilding = this.GetTableSchema("ORM_BuildingID");
-//        DataTable ormHouse = this.GetTableSchema("ORM_HouseID");
-//
-//        List<long> houseIdList = houseDao.GetSpBatchHouseId("House", table.Rows.Count - 1);
-//
-//        //成功导入的楼盘数据
-//        Dictionary<string, int> estatesDic = new Dictionary<string, int>();
-//        Dictionary<long, int> buildingFloor = new Dictionary<long, int>();
-//        //过滤非法数据，整理需要导入的栋座DataTable和房间DataTable
-//        for (int i = 1; i < table.Rows.Count; i++)
-//        {
-//            DataRow row = table.Rows[i];
-//            string estateCode = row[0].ToString().Trim();
-//            string estateName = row[1].ToString().Trim();
-//            string buildingName = row[2].ToString().Trim();
-//            string houseNo = row[3].ToString().Trim();
-//            int floor = Convert.ToInt32(row[4].ToString().Trim());
-//            int floorAll = Convert.ToInt32(row[5].ToString().Trim());
-//            bool isNewHouse = !(string.IsNullOrWhiteSpace(row[6].ToString().Trim()) || row[6].ToString().Trim().Equals("否"));
-//            decimal square = Convert.ToDecimal(row[7].ToString().Trim());
-//            decimal insideSquare = Convert.ToDecimal(row[8].ToString().Trim());
-//
-//            Estate estate = estates.Find(a => a.EstateCode.Equals(estateCode) && a.EstateName.Equals(estateName));
-//            long buildingId = 0;
-//            bool houseNotFound = false;
-//            Building building = buildings.Find(a => a.BuildingName.Equals(buildingName) && a.EstateID == estate.EstateID);
-//                #region 栋座不存在
-//            if (building == null)
-//            {
-//                DataRow buildingRow = null;
-//                DataRow ormBuildingRow = null;
-//                buildingRow = buildingsToImport.AsEnumerable().FirstOrDefault(a => a["BuildingName"].Equals(buildingName) && a["EstateID"].ToString().Equals(estate.EstateID.ToString()));
-//                if (buildingRow == null)
-//                {
-//                    buildingId = buildingDao.GetPrimaryId("Building");
-//                    buildingRow = buildingsToImport.NewRow();
-//                    buildingRow["BuildingID"] = buildingId;
-//                    buildingRow["EstateID"] = estate.EstateID;
-//                    buildingRow["BuildingName"] = buildingName;
-//                    buildingRow["CertName"] = "";
-//                    buildingRow["PropertyUsage"] = 0;//物业类型
-//                    buildingRow["BuildingType"] = enumItem.ItemID;//栋座类型
-//                    buildingRow["FloorHeightType"] = 0; //建筑层高类型
-//                    buildingRow["ArchitectureType"] = 0;//建筑类型
-//                    buildingRow["UnitNumber"] = 0;//单元数
-//                    buildingRow["RoomNumber"] = 0;//房间数
-//                    buildingRow["ElevatorNumber"] = 0;//电梯数
-//                    buildingRow["ElevatorRoomNumber"] = 0;//电梯对应的户数
-//                    buildingRow["TotalFloors"] = floorAll;//总层数
-//                    buildingRow["PropertyManagementFee"] = 0;//物业管理费
-//                    buildingRow["Longitudes"] = 0;
-//                    buildingRow["Latitudes"] = 0;
-//                    buildingRow["CompleteYear"] = DBNull.Value;
-//                    buildingRow["OwnHouseType"] = DBNull.Value;
-//                    buildingRow["StairType"] = 0;
-//                    buildingRow["StartFloor"] = DBNull.Value;
-//                    buildingRow["ArchitecturalStructure"] = 0;
-//                    buildingRow["BasementFloor"] = 0;
-//                    buildingRow["DataSource"] = 1;
-//                    buildingRow["DenyAdd"] = false;
-//                    buildingRow["DenyUpdate"] = false;
-//                    buildingRow["DenyDelete"] = false;
-//                    buildingRow["IsInheritUpdate"] = false;
-//                    buildingRow["IsRecycleBin"] = false;
-//                    buildingRow["IsDelete"] = false;
-//                    buildingRow["CreateUserNo"] = userno;
-//                    buildingRow["CreateUserName"] = username;
-//                    buildingRow["UpdateUserNo"] = userno;
-//                    buildingRow["UpdateUserName"] = username;
-//                    buildingRow["CreateTime"] = DateTime.Now;
-//                    buildingRow["UpdateTime"] = DateTime.Now;
-//
-//                    //orm_building
-//                    ormBuildingRow = ormBuilding.NewRow();
-//                    ormBuildingRow["BuildingID"] = buildingId;
-//                    ormBuildingRow["BuildingCode"] = "B" + cityid.ToString().Substring(0, 4) + this.Convert10To36(buildingId).PadLeft(6, '0');
-//                    ormBuildingRow["APlusID"] = Guid.NewGuid();
-//                    ormBuildingRow["CreateTime"] = DateTime.Now;
-//                    ormBuildingRow["UpdateTime"] = DateTime.Now;
-//
-//                    buildingsToImport.Rows.Add(buildingRow);
-//                    ormBuilding.Rows.Add(ormBuildingRow);
-//
-//
-//
-//                }
-//                else
-//                {
-//                    buildingId = Convert.ToInt64(buildingRow["BuildingID"]);
-//                }
-//                if (!housesToImport.AsEnumerable().Any(a => a["RoomNo"].Equals(houseNo) && a["BuildingID"].ToString().Equals(buildingRow["BuildingID"].ToString())))
-//                {
-//                    houseNotFound = true;
-//                }
-//            }
-//                #endregion
-//                #region 栋座已存在
-//                else
-//            {
-//                buildingId = building.BuildingID;
-//                //修改栋座不一致
-//                if (building.TotalFloors != floorAll && !buildingFloor.ContainsKey(building.BuildingID))
-//                {
-//                    buildingFloor.Add(building.BuildingID, floorAll);
-//                }
-//                if (!houses.Exists(a => a.RoomNo.Equals(houseNo) && a.BuildingID == building.BuildingID)
-//                        && !housesToImport.AsEnumerable().Any(a => a["RoomNo"].Equals(houseNo) && a["BuildingID"].ToString().Equals(building.BuildingID.ToString())))
-//                {
-//                    houseNotFound = true;
-//                }
-//            }
-//                #endregion
-//
-//            if (houseNotFound)
-//            {
-//                long houseid = houseIdList[i - 1];
-//                var houseRow = housesToImport.NewRow();
-//                houseRow["HouseID"] = houseid;
-//                houseRow["EstateID"] = estate.EstateID;
-//                houseRow["BuildingID"] = buildingId;
-//                houseRow["RoomNo"] = houseNo;
-//                houseRow["HouseRightName"] = houseNo;
-//                houseRow["UnitName"] = buildingName;
-//                houseRow["IsNewHouse"] = isNewHouse;
-//                houseRow["IsDuplexHouse"] = 0;
-//                houseRow["PropertyUsage"] = 0;
-//                houseRow["HouseTypeImgID"] = 0;
-//                houseRow["ShareArea"] = 0;
-//                houseRow["BuildingArea"] = square;//建筑面积
-//                houseRow["ActualArea"] = insideSquare;  //实用面积
-//                houseRow["HouseType"] = 0;
-//                houseRow["Floor"] = floor;
-//                houseRow["TotalFloor"] = floorAll;
-//                houseRow["FloorName"] = DBNull.Value;
-//                houseRow["Direction"] = DBNull.Value;
-//                houseRow["RoomNumber"] = 0;
-//                houseRow["HallNumber"] = 0;
-//                houseRow["ToiletNumber"] = 0;
-//                houseRow["BalconyNumber"] = 0;
-//                houseRow["KitchenNumber"] = 0;
-//                houseRow["Terrace"] = DBNull.Value;
-//                houseRow["Garden"] = DBNull.Value;
-//                houseRow["Parking"] = 0;
-//                houseRow["ParkingLocation"] = DBNull.Value;
-//                houseRow["DataSource"] = 1;
-//                houseRow["IsLock"] = false;
-//                houseRow["IsRecycleBin"] = false;
-//                houseRow["IsDelete"] = false;
-//                houseRow["IsHouseTypeImgLinked"] = false;
-//                houseRow["CreateUserNo"] = userno;
-//                houseRow["CreateUserName"] = username;
-//                houseRow["UpdateUserNo"] = userno;
-//                houseRow["UpdateUserName"] = username;
-//                houseRow["CreateTime"] = DateTime.Now;
-//                houseRow["UpdateTime"] = DateTime.Now;
-//                housesToImport.Rows.Add(houseRow);
-//
-//                var ormHouseRow = ormHouse.NewRow();
-//                ormHouseRow["HouseID"] = houseid;
-//                ormHouseRow["HouseCode"] = "H" + cityid.ToString().Substring(0, 4) + this.Convert10To36(houseid).PadLeft(6, '0');
-//                ormHouseRow["APlusID"] = Guid.NewGuid();
-//                ormHouseRow["CreateTime"] = DateTime.Now;
-//                ormHouseRow["UpdateTime"] = DateTime.Now;
-//                ormHouse.Rows.Add(ormHouseRow);
-//
-//                //将导入房间记录字典
-//                if (estatesDic.ContainsKey(estate.EstateCode + estate.EstateName))
-//                {
-//                    estatesDic[estate.EstateCode + estate.EstateName] += 1;
-//                }
-//                else
-//                {
-//                    estatesDic.Add(estate.EstateCode + estate.EstateName, 1);
-//                }
-//            }
-//        }
-//
-//
-//        //批量执行进入数据库
-//        this.BulkInsertAll(buildingsToImport, "EST_Building");
-//        this.BulkInsertAll(housesToImport, "EST_House");
-//
-//        this.BulkInsertAll(ormBuilding, "ORM_BuildingID");
-//        this.BulkInsertAll(ormHouse, "ORM_HouseID");
-//
-//        List<int> estatesids = estates.Select(i => i.EstateID).ToList();
-//
-//        this.CalcBuildingNumber(estatesids);
-//
-//        List<BatchBulidingFloor> batchListBuliding = new List<BatchBulidingFloor>();
-//        foreach (var item in buildingFloor)
-//        {
-//            BatchBulidingFloor f = new BatchBulidingFloor
-//            {
-//                BuildingID = item.Key,
-//                        TotalFloors = item.Value
-//            };
-//            batchListBuliding.Add(f);
-//        }
-//        if (batchListBuliding?.Count > 0)
-//        {
-//            this.BatachEditBuildingFloor(batchListBuliding);//更新不一致楼层
-//        }
-//
-//        //记录导入日志
-//        List<string> logList = new List<string>();
-//        foreach (var item in estatesDic)
-//        {
-//            logList.Add(string.Format("成功导入{0}{1}个房间。", item.Key, item.Value));
-//        }
-//        logDetail = logList;
+    @Transactional
+    public  List<String>  importEstate(List<ImportEstatePo> estatePos) {
+        if (CollectionUtils.isEmpty(estatePos)) {
+            Throwable throwable = new Throwable("导入楼盘清洗数据，参数错误");
+            throw new RuntimeException(ResultCode.Fail.getCode().toString(), throwable);
+        }
+        List<String> estateCodes = new ArrayList<>();
+        for (ImportEstatePo po : estatePos) {
+            if (!estateCodes.contains(po.getEstateCode())) {
+                estateCodes.add(po.getEstateCode());
+            }
+        }
+        //根据estatecode 集合查询楼盘
+        EstateCriteria estateCriteria = new EstateCriteria();
+        estateCriteria.setEstateCodes(estateCodes);
+        estateCriteria.setCityId(authUserUtils.getCurrentCityId());
+        List<EstatePo> estates = estateMapper.searchEstateByCode(estateCriteria);
+        if (CollectionUtils.isEmpty(estates)) {
+            return null;
+        }
 
+        //根据楼盘id 查询栋座信息
+        BuildingCriteria buildingCriteria = new BuildingCriteria();
+        buildingCriteria.setIncludedEstateId(estates.stream().map(x -> x.getEstateID()).collect(Collectors.toList()));
+
+        List<BuildingPo> buildings = buildingMapper.searchBuildingByEstateId(buildingCriteria);
+        if (CollectionUtils.isEmpty(buildings)) {
+            return null;
+        }
+
+
+        //根据楼盘keyid 查询导入楼盘信息
+        HouseCriteria houseCriteria = new HouseCriteria();
+        houseCriteria.setIncludedEstateId(buildingCriteria.getIncludedEstateId());
+        List<HousePo> houses = houseMapper.searchHouseByEstateId(houseCriteria);
+        if (CollectionUtils.isEmpty(houses)) {
+            return null;
+        }
+        //获取栋座类型对象（住宅）
+        EnumItemCriteria enumItemCriteria = new EnumItemCriteria();
+        enumItemCriteria.setEnumName(HDCEnumConstants.BUILDING_TYPE);
+        List<EnumItemPo> listEnumItem = enumItemMapper.searchByCriteria(enumItemCriteria);
+        List<EnumItemPo> enumItems = listEnumItem.stream()
+                .filter((x) -> x.getItemName().equals("住宅"))
+                .collect(Collectors.toList());
+        if (CollectionUtils.isEmpty(enumItems)) {
+            return null;
+        }
+        EnumItemPo enumItem = enumItems.get(0);
+
+
+        //成功导入的楼盘数据
+        HashMap<String, Integer> estatesDic = new HashMap<>();
+        HashMap<Long, Integer> buildingFloor = new HashMap<>();
+        List<Long> houseIdList = houseMapper.getBatchId("House", estatePos.size());
+        List<BuildingPo> importBuildings = new ArrayList<>();
+        List<ORMBuildingID> importORMBuildings = new ArrayList<>();
+        List<HousePo> importHouses = new ArrayList<>();
+        List<ORMHouseIDPo> importOrmHouses = new ArrayList<>();
+
+        //过滤非法数据，整理需要导入的栋座DataTable和房间DataTable
+        int index = 0;
+        for (ImportEstatePo temp : estatePos) {
+            String estateCode = temp.getEstateCode().trim();
+            String estateName = temp.getEstateName().trim();
+            String buildingName = temp.getBuildingName().trim();
+            String houseNo = temp.getHouseNo().trim();
+            Integer floor = Integer.parseInt(temp.getFloor());
+            Integer floorAll = Integer.parseInt(temp.getFloorAll());
+            Boolean isNewHouse = Boolean.getBoolean(temp.getIsNewHouse());
+            BigDecimal square = new BigDecimal(temp.getSquare());
+            BigDecimal insideSquare = new BigDecimal(temp.getInsideSquare());
+
+            List<EstatePo> estateFilter = estates.stream().filter((x) -> x.getEstateCode().equals(estateCode) &&
+                    x.getEstateName().equals(estateName)).collect(Collectors.toList());
+            if (CollectionUtils.isEmpty(estateFilter)) {
+                continue;
+            }
+            EstatePo estate = estateFilter.get(0);
+            Long buildingId = 0l;
+            Boolean houseNotFound = false;
+            BuildingPo building = null;
+            List<BuildingPo> buildingFilter = buildings.stream().filter(a -> a.getBuildingName().equals(buildingName) &&
+                    a.getEstateID().equals(estate.getEstateID())).collect(Collectors.toList());
+            if (!CollectionUtils.isEmpty(buildingFilter)) {
+                building = buildingFilter.get(0);
+            }
+            if (building == null) {
+                buildingId = buildingMapper.getBuildingId("Building");
+                building = new BuildingPo();
+                building.setBuildingID(buildingId);
+                building.setEstateID(estate.getEstateID());
+                building.setBuildingName(buildingName);
+                building.setCertName("");
+                building.setPropertyUsages(null);//物业类型
+                building.setBuildingType(enumItem.getItemID());//栋座类型
+                building.setFloorHeightType(0); //建筑层高类型
+                building.setArchitectureType(0);//建筑类型
+                building.setUnitNumber(0);//单元数
+                building.setRoomNumber(0);//房间数
+                building.setElevatorNumber(0);//电梯数
+                building.setElevatorRoomNumber(0);//电梯对应的户数
+                building.setTotalFloors(floorAll);//总层数
+                building.setPropertyManagementFee(new BigDecimal(0));//物业管理费
+                building.setLongitudes(0f);
+                building.setLatitudes(0f);
+                building.setCompleteYear(null);
+                building.setOwnHouseType(null);
+                building.setStairType(0);
+                building.setStartFloor(null);
+                building.setArchitecturalStructure(0);
+                building.setBasementFloor(0);
+                building.setDataSource("1");
+                building.setDenyAdd(false);
+                building.setDenyUpdate(false);
+                building.setDenyDelete(false);
+                building.setIsInheritUpdate(false);
+                building.setIsRecycleBin(false);
+                building.setIsDelete(false);
+                building.setCreateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+                building.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+                building.setUpdateUserNo(building.getCreateUserNo());
+                building.setUpdateUserName(building.getCreateUserName());
+                building.setCreateTime(new Date());
+                building.setUpdateTime(new Date());
+                importBuildings.add(building);
+                ORMBuildingID ormBuildingID = new ORMBuildingID();
+                ormBuildingID.setBuildingID(buildingId);
+                ormBuildingID.setBuildingCode("B" + String.valueOf(authUserUtils.getCurrentCityId()).substring(0, 4) +
+                        StringUtils.leftPad(convert10To36(buildingId), 6, '0'));
+                ormBuildingID.setAPlusID(UUID.randomUUID().toString());
+                ormBuildingID.setCreateTime(new Date());
+                ormBuildingID.setUpdateTime(new Date());
+                importORMBuildings.add(ormBuildingID);
+            } else {
+                buildingId = building.getBuildingID();
+                //修改栋座不一致
+                if (building.getTotalFloors() != floorAll && !buildingFloor.containsKey(building.getBuildingID())) {
+                    buildingFloor.put(building.getBuildingID(), floorAll);
+                }
+                Long finalBuildingId = buildingId;
+                if (CollectionUtils.isEmpty(houses.stream().filter(x -> x.getRoomNo().equals(houseNo)
+                        && finalBuildingId.equals(x.getBuildingID())).collect(Collectors.toList()))) {
+                    houseNotFound = true;
+                }
+            }
+            if (houseNotFound) {
+                HousePo housePo = new HousePo();
+                housePo.setHouseID(houseIdList.get(index));
+                housePo.setEstateID(estate.getEstateID());
+                housePo.setBuildingID(buildingId);
+                housePo.setRoomNo(houseNo);
+                housePo.setHouseRightName(houseNo);
+                housePo.setUnitName(buildingName);
+                housePo.setIsNewHouse(isNewHouse);
+                housePo.setIsDuplexHouse(false);
+                housePo.setPropertyUsage(0);
+                housePo.setHouseTypeImgID(0);
+                housePo.setShareArea(new BigDecimal(0));
+                housePo.setBuildingArea(square);//建筑面积
+                housePo.setActualArea(insideSquare);  //实用面积
+                housePo.setHouseType(0);
+                housePo.setFloor(floor);
+                housePo.setTotalFloor(floorAll);
+                housePo.setFloorName(null);
+                housePo.setDirection(null);
+                housePo.setRoomNumber(0);
+                housePo.setHallNumber(0);
+                housePo.setToiletNumber(0);
+                housePo.setBalconyNumber(0);
+                housePo.setKitchenNumber(0);
+                housePo.setTerrace(null);
+                housePo.setGarden(null);
+                housePo.setParking(0);
+                housePo.setParkingLocation(null);
+                housePo.setDataSource("1");
+                housePo.setIsLock(false);
+                housePo.setIsRecycleBin(false);
+                housePo.setIsDelete(false);
+                housePo.setIsHouseTypeImgLinked(false);
+                housePo.setCreateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+                housePo.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+                housePo.setUpdateUserNo(housePo.getCreateUserNo());
+                housePo.setUpdateUserName(housePo.getCreateUserName());
+                housePo.setCreateTime(new Date());
+                housePo.setUpdateTime(new Date());
+                importHouses.add(housePo);
+                ORMHouseIDPo ormHouseRow = new ORMHouseIDPo();
+                ormHouseRow.setHouseID(housePo.getHouseID());
+                ormHouseRow.setHouseCode("H" + String.valueOf(authUserUtils.getCurrentCityId()).substring(0, 4) +
+                        StringUtils.leftPad(convert10To36(buildingId), 6, '0'));
+                ormHouseRow.setAPlusID(UUID.randomUUID().toString());
+                ormHouseRow.setCreateTime(new Date());
+                ormHouseRow.setUpdateTime(new Date());
+                importOrmHouses.add(ormHouseRow);
+                //将导入房间记录字典
+                if (estatesDic.containsKey(estate.getEstateCode() + estate.getEstateName())) {
+                    estatesDic.put(estate.getEstateCode() + estate.getEstateName(),
+                            estatesDic.get(estate.getEstateCode() + estate.getEstateName()) + 1);
+                } else {
+                    estatesDic.put(estate.getEstateCode() + estate.getEstateName(), 1);
+                }
+                index++;
+            }
+        }
+
+        List<Integer> estatesids = estates.stream().map(x -> x.getEstateID()).collect(Collectors.toList());
+        estateMapper.calcBuildingNumber(estatesids);
+        List<BatchBuildingFloorPo> batchListBuliding = new ArrayList<>();
+        for (Map.Entry<Long, Integer> entry : buildingFloor.entrySet()) {
+            BatchBuildingFloorPo f = new BatchBuildingFloorPo();
+            f.setBuildingID(entry.getKey());
+            f.setTotalFloors(entry.getValue());
+            batchListBuliding.add(f);
+        }
+        if (!CollectionUtils.isEmpty(batchListBuliding)) {
+            estateMapper.batchEditBuildingFloor(batchListBuliding);//更新不一致楼层
+        }
+
+        //记录导入日志
+        List<String> logList = new ArrayList<>();
+        for (Map.Entry<String, Integer> entry : estatesDic.entrySet()) {
+            logList.add(String.format("成功导入%s%s个房间。", entry.getKey(), entry.getValue()));
+        }
+
+        return logList;
     }
 
 
     /**
      * 0进制转36进制
      */
-    private String Convert10To36(Long intNum10) {
+    private String convert10To36(Long intNum10) {
         HashMap<String, String> hashtable = new HashMap<String, String>();
         hashtable.put("0", "0");
         hashtable.put("1", "1");

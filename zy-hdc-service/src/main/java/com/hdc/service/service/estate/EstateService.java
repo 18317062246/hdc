@@ -6,14 +6,11 @@ import com.hdc.entity.constants.HDCEnumConstants;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.estate.*;
 import com.hdc.entity.dto.request.file.ImportEstateReguest;
+import com.hdc.entity.dto.response.clean.ImportEstateErrorData;
 import com.hdc.entity.dto.response.clean.ImportEstateResult;
-import com.hdc.entity.enums.FunctionModuleEnum;
-import com.hdc.entity.enums.OperationItemEnum;
-import com.hdc.entity.enums.OpertionTypeEnum;
-import com.hdc.entity.po.baseInfo.BusinessDistrictPo;
-import com.hdc.entity.po.baseInfo.BusinessZonePo;
-import com.hdc.entity.po.baseInfo.DistrictPo;
-import com.hdc.entity.po.baseInfo.GscopePo;
+import com.hdc.entity.dto.response.clean.OperateResult;
+import com.hdc.entity.enums.*;
+import com.hdc.entity.po.baseInfo.*;
 import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.building.BuildingSchoolPo;
 import com.hdc.entity.po.criteria.BuildingCriteria;
@@ -35,8 +32,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -64,8 +63,8 @@ public class EstateService {
     private EstateUplinkInfoDao estateUplinkInfoDao;
     @Autowired
     private OperationLogService operationLogService;
-
-
+    @Autowired
+    private RecycleBinDao recycleBinDao;
 
     @Resource
     private AuthUserUtils authUserUtils;
@@ -570,19 +569,191 @@ public class EstateService {
     public Boolean checkImportEstate(CheckImportEstateReguest request) {
         Boolean result = false;
         if (CollectionUtils.isEmpty(request.getEstatePos())) {
-            throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
+            throw new RuntimeException(ResultCode.EstateImportNoData.getCode().toString());
         }
-        if (request.getEstatePos().size() > 5000) {
+        if (request.getEstatePos().size() > 5000 ) {
             throw new RuntimeException(ResultCode.EstateImportMaxData.getCode().toString());
         }
         return estateDao.checkImportEstate(request.getEstatePos());
     }
 
+    private static  final  Object o=new Object();
     /**
      * 导入楼盘 ImportEstate
      */
     public ImportEstateResult importEstate(ImportEstateReguest request) {
-        return null;
+        if (CollectionUtils.isEmpty(request.getEstatePos())) {
+            throw new RuntimeException(ResultCode.EstateImportNoData.getCode().toString());
+        }
+        if (request.getEstatePos().size() > 5000 || request.getEstatePos().size() <= 0) {
+            throw new RuntimeException(ResultCode.EstateImportMaxData.getCode().toString());
+        }
+
+        List<String> estateCodes = new ArrayList<>();
+        for (ImportEstatePo po : request.getEstatePos()) {
+            if (!estateCodes.contains(po.getEstateCode())) {
+                estateCodes.add(po.getEstateCode());
+            }
+        }
+        ImportEstateResult ret = new ImportEstateResult();
+        //查询导入楼盘中所有存在的楼盘数据
+        EstateCriteria estateCriteria = new EstateCriteria();
+        estateCriteria.setEstateCodes(estateCodes);
+        List<EstatePo> estates = estateDao.searchByEstateCode(estateCriteria);
+
+        if (CollectionUtils.isEmpty(estates)) {
+            throw new RuntimeException(ResultCode.EstateImportNoData.getCode().toString());
+        }
+        List<RecycleBinPo> houses = new ArrayList<>();
+        //根据楼盘id 查询栋座信息
+        BuildingCriteria buildingCriteria = new BuildingCriteria();
+        buildingCriteria.setIncludedEstateId(estates.stream().map(x -> x.getEstateID()).collect(Collectors.toList()));
+
+        List<BuildingPo> buildings = buildingDao.searchBuildingByEstateId(buildingCriteria);
+
+        if (!CollectionUtils.isEmpty(buildings)) {
+            {
+                //根据楼盘id集合 栋座id集合查询回收站房间信息
+                houses = recycleBinDao.searchByEstateIdListAndBuildingIdList(
+                        buildingCriteria.getIncludedEstateId(),
+                        buildings.stream().map(x -> x.getBuildingID()).collect(Collectors.toList()));
+            }
+        }
+        ret.setErrorData(new ArrayList<>());
+        int i = 0;
+        for (ImportEstatePo po : request.getEstatePos()) {
+            i++;
+            if (ret.getErrorData().size() >= 15) {
+                break;
+            }
+            ImportEstateErrorData errorData = new ImportEstateErrorData();
+            errorData.setLineNo(i + 1);
+            errorData.setEstateCode(po.getEstateCode());
+            errorData.setEstateName(po.getEstateName());
+            errorData.setBuildingName(po.getBuildingName());
+            errorData.setHouseNo(po.getHouseNo());
+            errorData.setFloor(po.getFloor());
+            errorData.setFloorAll(po.getFloorAll());
+            errorData.setSquare(po.getSquare());
+            errorData.setInsideSquare(po.getInsideSquare());
+            if (StringUtils.isEmpty(po.getEstateCode())
+                    || StringUtils.isEmpty(po.getEstateName())
+                    || StringUtils.isEmpty(po.getBuildingName())
+                    || StringUtils.isEmpty(po.getHouseNo())
+                    || po.getFloor() == null
+                    || po.getFloorAll() == null
+                    || po.getInsideSquare() == null
+                    || po.getSquare() == null) //非空验证
+            {
+                if (StringUtils.isEmpty(po.getEstateCode())) {
+                    errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.EstateNoNull);
+                } else if (StringUtils.isEmpty(po.getEstateName())) {
+                    errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.EstateNameNull);
+                } else if (StringUtils.isEmpty(po.getBuildingName())) {
+                    errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.BuildingNameNull);
+                } else if (StringUtils.isEmpty(po.getHouseNo())) {
+                    errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.HouseNoNull);
+                } else if (StringUtils.isEmpty(po.getFloor())) {
+                    errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.FloorNull);
+                } else if (StringUtils.isEmpty(po.getFloorAll())) {
+                    errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.FloorAllNull);
+                } else if (StringUtils.isEmpty(po.getSquare())) {
+                    errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.SquareNull);
+                } else if (StringUtils.isEmpty(po.getInsideSquare())) {
+                    errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.InsideSquareNull);
+                }
+                ret.getErrorData().add(errorData);
+            } else {
+                //是否存在回收站中
+                for (RecycleBinPo house : houses) {
+                    if (house.getRoomNo().trim().toUpperCase(Locale.ROOT).equals(po.getHouseNo().trim().toUpperCase(Locale.ROOT))
+                            && house.getEstateCode().equals(po.getEstateCode()) && house.getBuildingName().equals(po.getBuildingName())) {
+                        errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.HouseNoNotMatch);
+                        ret.getErrorData().add(errorData);
+                    }
+                    if (ret.getErrorData().size() >= 15)
+                        break;
+                }
+                if (ret.getErrorData().size() >= 15) {
+                    break;
+                }
+                try {
+                    int floor = Integer.parseInt(po.getFloor());
+                    if (floor > 999 || floor < -99) {
+                        errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.FloorNotInRange);
+                        ret.getErrorData().add(errorData);
+                    }
+                } catch (Exception exception) {
+                    errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.FloorNotANumber);
+                    ret.getErrorData().add(errorData);
+                }
+                try {
+                    int floorAll = Integer.parseInt(po.getFloorAll());
+                    if (floorAll > 999 || floorAll <= 0) {
+                        errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.FloorAllNotInRange);
+                        ret.getErrorData().add(errorData);
+                    }
+                } catch (Exception exception) {
+
+                    errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.FloorAllNotANumber);
+                    ret.getErrorData().add(errorData);
+                }
+                try {
+                    BigDecimal floorAll = new BigDecimal(po.getSquare());
+                } catch (Exception exception) {
+                    errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.SquareNotANumber);
+                    ret.getErrorData().add(errorData);
+                }
+                try {
+                    BigDecimal floorAll = new BigDecimal(po.getInsideSquare());
+                } catch (Exception exception) {
+
+                    errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.InsideSquareNotANumber);
+                    ret.getErrorData().add(errorData);
+                }
+                //楼盘是否存在验证
+                List<EstatePo> estate = estates.stream().filter(x -> x.getEstateCode().equals(po.getEstateCode())
+                        && x.getEstateName().equals(po.getEstateName())).collect(Collectors.toList());
+                if (CollectionUtils.isEmpty(estate)) {
+                    errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.EstateNotExist);
+                    ret.getErrorData().add(errorData);
+                }
+                //楼盘名称是否相同
+                if (!estate.get(0).getEstateName().equals(po.getEstateName())) {
+                    errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.EstateNameNotMatch);
+                    ret.getErrorData().add(errorData);
+                }
+                if (estate.get(0).getMarketLevel().equals(MarketLevelEnum.XinFang.getValue())) {
+                    errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.NewPropDisableImport);
+                    ret.getErrorData().add(errorData);
+                }
+            }
+
+            //错误数据达到15条直接返回
+            if (ret.getErrorData().size() == 15) {
+                break;
+            }
+        }
+
+
+        OperateResult result = new OperateResult();
+        if (ret.getErrorData().size() > 0) {
+            result.setFaildReason("导入的楼盘数据存在错误数据");
+            result.setResult(false);
+            ret.setOperateResult(result);
+            return ret;
+        }
+        synchronized (o) //其他人导入必须等第一个人导入完毕
+        {
+            List<String> logDetail = estateDao.importEstate(request.getEstatePos());
+            //写日志
+            if (logDetail.size() > 0) {
+                operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.ImportEstateData, OpertionTypeEnum.Import, logDetail);
+            }
+        }
+        result.setResult(true);
+        ret.setOperateResult(result);
+        return ret;
     }
 
     /**

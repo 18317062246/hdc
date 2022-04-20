@@ -89,11 +89,6 @@ public interface HouseMapper {
 
 
      /**
-      * 取消户型图关联
-      */
-     Integer cancelHouseTypeImgLink(@Param("houseIDs") List<Long> houseIDs, @Param("houseTypeImgID") Long houseTypeImgID, @Param("marketLevel") Byte marketLevel);
-
-     /**
       * 关联户型图
       */
      Integer cancelHouseTypeImgLink(@Param("houseIds") List<Long> houseIDs);
@@ -142,7 +137,7 @@ public interface HouseMapper {
      /**
       * 批量获取houseid
       */
-     List<Long> getBatchHouseId(@Param("idType") String idType, @Param("idCount") Integer idCount);
+     List<Long> getBatchId(@Param("idType") String idType, @Param("idCount") Integer idCount);
 
      /**
       * 根据房间id获取关联户型图，返回EST_HouseTypeImg类型
