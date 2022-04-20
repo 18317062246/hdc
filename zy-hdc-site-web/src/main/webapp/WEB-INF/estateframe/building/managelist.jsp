@@ -4,9 +4,9 @@
 <html lang="en">
 <head>
 
-    <jsp:include page="../include/common.jsp"/>
-    <link rel="stylesheet" type="text/css" href="/static/css/estateframe/buildinglist.css"/>
-    <script type="text/javascript" src="/static/js/estateframe/buildinglist.js"></script>
+    <jsp:include page="../../include/common.jsp"/>
+    <link rel="stylesheet" type="text/css" href="/static/css/estateframe/building/managelist.css"/>
+    <script type="text/javascript" src="/static/js/estateframe/building/managelist.js"></script>
 
 
 </head>
@@ -138,7 +138,8 @@
                     <thead>
                     <tr>
                         <th>
-                            <input type="checkbox" name="" class="cbxChooseAllEstateFrameBuilding" lay-skin="primary" lay-filter="cbxChooseAllEstateFrameBuilding">
+                            <input type="checkbox" name="" class="cbxChooseAllEstateFrameBuilding" lay-skin="primary"
+                                   lay-filter="cbxChooseAllEstateFrameBuilding">
                         </th>
                         <th>栋座名称</th>
                         <th>物业用途</th>
@@ -164,8 +165,10 @@
                 </div>
             </div>
 
+            <div id="test"></div>
             <!-- 房间列表 -->
             <script type="text/x-jquery-tmpl" id="tableListtwoTmpl">
+            <tr class='trRoom'><td colspan='11' class='tdRoom' id='tdRoom'>
                 <div class="tableContent">
                     <!-- <p>房间信息</p> -->
                     <div class="main-bottom-btns-two">
@@ -173,7 +176,7 @@
                         <form class="layui-form" action="">
                             <div id="mainAddRoom" class="mainAddRoom">新增房间</div>
                         </form>
-                        <a href="./3-9 楼盘框架-栋座-列表-销控列表.html" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
+                        <a href="/estateframe/building/room/manage/list?buildingid={{= buildingid}}" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
                         <div id="main-bottom-btns-edit">导入</div>
                         <div id="main-bottom-btns-edit">导出</div>
                         <div id="main-bottom-btns-edit">转移</div>
@@ -206,10 +209,12 @@
 
                     </tbody>
                 </table>
+            </td></tr>
             </script>
 
             <!-- 车位列表 -->
             <script type="text/x-jquery-tmpl" id="tableListthreeTmpl">
+            <tr class='trRoom'><td colspan='11' class='tdRoom' id='tdRoom'>
                 <div class="tableContent">
                     <!-- <p>房间信息</p> -->
                     <div class="main-bottom-btns-two">
@@ -241,6 +246,7 @@
                     <tbody id="tdtableListthreeTmpl">
                     </tbody>
                 </table>
+            </td></tr>
             </script>
 
         </div>
@@ -327,6 +333,7 @@
                     <div id="roomSave"  class="roomSave" name="roomSave"  lay-submit lay-filter="roomSave">保存</div>
                 </div>
             </form>
+
         </script>
 
         <!-- 新增车位 -->
@@ -364,6 +371,7 @@
                     <div id="carportSave"  class="carportSave" name="carportSave"  lay-submit lay-filter="carportSave" >保存</div>
                 </div>
             </form>
+
         </script>
 
         <!-- 新增栋座 -->
@@ -386,6 +394,7 @@
                     <div name="saveAddBuildingHtml" id="saveAddBuildingHtml" lay-submit lay-filter="saveAddBuildingHtml">保存</div>
                 </div>
             </form>
+
 
         </script>
         <script type="text/x-jquery-tmpl" id="addBuildingHtmlContentTopTmpl">
@@ -450,6 +459,7 @@
                     </div>
                 </div>
 
+
         </script>
 
         <!-- 编辑栋座 -->
@@ -511,6 +521,7 @@
                 </div>
             </form>
 
+
         </script>
 
         <!-- 楼层列表 -->
@@ -558,6 +569,7 @@
                 </div>
             </form>
 
+
         </script>
 
         <!-- 楼层编辑 -->
@@ -598,18 +610,21 @@
                 </div>
             </form>
 
+
         </script>
 
         <!-- 新增楼层 -->
-        <div class="addEstateHtml">
+        <script type="text/x-jquery-tmpl"  class="addEstateHtml">
             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
                 <div class="CheckBox">
                     <div class="CheckBox-one">
-                        <input type="checkbox" id="cbx1" title="禁止放盘" name="cbx1" lay-filter="cbx1" lay-skin="primary" checked/>
+                        <input type="checkbox" id="cbx1" title="禁止放盘" name="cbx1" lay-filter="cbx1" lay-skin="primary"
+                               checked/>
                     </div>
 
                     <div class="CheckBox-two">
-                        <input type="checkbox" id="cbx2" title="只租不售" name="cbx1" lay-filter="cbx1" lay-skin="primary" checked/>
+                        <input type="checkbox" id="cbx2" title="只租不售" name="cbx1" lay-filter="cbx1" lay-skin="primary"
+                               checked/>
                     </div>
                 </div>
                 <div class="inputBox">
@@ -646,17 +661,20 @@
                             <p>房号规则</p>
                             <span>（必填）</span>
                             <div class="inputBoxTwo">
-                                <input type="text" name="roomNoRule" id="roomNoRule"  placeholder="楼层+房间号（1位字母）" class="layui-input"  />
+                                <input type="text" name="roomNoRule" id="roomNoRule" placeholder="楼层+房间号（1位字母）"
+                                       class="layui-input"/>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="TwoBtn">
                     <div id="cancel" class="cancelAdd">取消</div>
-                    <div name="addBuildingFloorDetail" id="addBuildingFloorDetail" lay-submit lay-filter="addBuildingFloorDetail">保存</div>
+                    <div name="addBuildingFloorDetail" id="addBuildingFloorDetail" lay-submit
+                         lay-filter="addBuildingFloorDetail">保存
+                    </div>
                 </div>
             </form>
-        </div>
+        </script>
 
 
         <!-- 批量编辑楼层 -->
@@ -698,6 +716,7 @@
                     <div name="batchEditBuildingFloorDetail" id="batchEditBuildingFloorDetail" lay-submit lay-filter="batchEditBuildingFloorDetail" >保存</div>
                 </div>
             </form>
+
         </script>
 
 
@@ -727,6 +746,7 @@
                                 </td>
                             </tr>
 
+
 </script>
 
 <script type="text/x-jquery-tmpl" id="tdEstateFrameBuildingInfoTmpl" length="11">
@@ -750,6 +770,7 @@
                         <td>99<a buildingid="{{= buildingID}}" propertyUsage="{{= propertyUsage}}" href="javascript:void(0);" id="tdRoomNum" ><img src="/static/img/展开箭头.png"></a></td>
                     </tr>
 
+
 </script>
 
 <script type="text/x-jquery-tmpl" id="tdtableListtwoTmplTmpl" length="8">
@@ -766,6 +787,7 @@
                             <div roomCode="{{= roomCode}}" id="roomDelete">删除</div>
                         </td>
                     </tr>
+
 </script>
 
 <script type="text/x-jquery-tmpl" id="tdtableListthreeTmplTmpl" length="8">
@@ -782,5 +804,6 @@
                             <div carportCode="{{= carportCode}}" id="carportDelete">删除</div>
                         </td>
                     </tr>
+
 </script>
 </html>

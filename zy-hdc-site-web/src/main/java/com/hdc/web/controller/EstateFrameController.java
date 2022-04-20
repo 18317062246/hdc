@@ -60,7 +60,7 @@ public class EstateFrameController {
     @RequestMapping("/building/manage/list")
     public String buildingmanagelist(Model output) {
         output.addAttribute("Title","楼盘框架栋座列表");
-        return "estateframe/buildinglist";
+        return "estateframe/building/managelist";
     }
 
     @PostMapping("/building/info/list")
@@ -184,5 +184,11 @@ public class EstateFrameController {
         DataResult<Boolean> dataResult = estateFrameService.deleteCarport(request);
 
         return dataResult;
+    }
+
+    @RequestMapping("/building/room/manage/list")
+    public String buildingroommanagelist(Model output) {
+        output.addAttribute("Title","销控列表");
+        return "estateframe/building/room/managelist";
     }
 }
