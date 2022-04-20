@@ -9,7 +9,7 @@ $(function () {
     var kid;
     var listDeleteID = [];
     var listqx = [];
-    $(".layui-field-box a").eq(3).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
+    $(".layui-field-box a").eq(4).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
     var DeleteSta = function () {
         CheckDeleSch = "";
         listqx = [];

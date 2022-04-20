@@ -1,10 +1,9 @@
 ﻿/// <reference path="../../lib/jquery.min.js" />
 $(function () {
-    var EnimID;
     var ItemId;
     var UpEnumID;
     var zjscType = 0;
-    var ItemIDlist = "";
+    var ItemIDlist = [];
     var closeindex;
     var EnumID = "";
     var Itemindex = 1;
@@ -12,73 +11,79 @@ $(function () {
     var InfoType = 0;
     var Common = function () {
         Itemindex = 1;
-        ItemIDlist = "";
+        ItemIDlist = [];
         HousTypeindex = 0;
         layersta = 0;
     };
-    var ItemValue = "=1";
     var layersta = 0;
-    $(".layui-field-box a").eq(6).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
+    $(".layui-field-box a").eq(7).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
     /*枚举*/
     var EnumGet = function () {
-        // OpenLoading();
-        // $.ajax({
-        //     type: "POST",
-        //     url: "/DictionaryList/dic-enumload",
-        //     success: function (res) {
-        //         if (res.Message != null) {
-        //             layui.use(['layer', 'form'], function () { layer.msg(res.Message, { icon: 2 }); });
-        //             CloseLoading();
-        //             return;
-        //         }
-        //         $(".c-baseinfo").empty();
-        //
-        //         $("#BaseInfo").tmpl(res["Data"]).appendTo(".c-baseinfo");
-        //
-        //         /*拿到全部枚举项*/
-        //         $.ajax({
-        //             type: "POST",
-        //             url: "/DictionaryList/dic-enumitemload",
-        //             async: false,
-        //             success: function (resItem) {
-        //                 var ItemList = resItem["Data"];
-        //
-        //                 /*枚举ID*/
-        //                 $(res["Data"]).each(function (index, value) {
-        //                     var enumid = value.EnumID;
-        //                     var enumname = value.EnumName
-        //                     EnimID = enumid;
-        //                     ItemInfo(ItemList, enumid, enumname);
-        //                 });
-        //             },
-        //             error: function () {
-        //                 layer.msg('数据加载异常', { icon: 1 });
-        //             }
-        //         });
-        //         $(".btnOpBaseInfo").bind("click", BtnBaseinfo);
-        //     },
-        //     error: function () {
-        //         layer.msg('数据加载异常', { icon: 1 });
-        //     }
-        // });
+        OpenLoading();
+        $.ajax({
+            type: "POST",
+            url: "enum/searchEnum",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify(
+                {
+                    "IsShow": true
+                }
+            ),
+            success: function (res) {
+                if (res.message != null) {
+                    layui.use(['layer', 'form'], function () { layer.msg(res.message, { icon: 2 }); });
+                    CloseLoading();
+                    return;
+                }
+                $(".c-baseinfo").empty();
+                $("#BaseInfo").tmpl(res.result).appendTo(".c-baseinfo");
+
+                /*拿到全部枚举项*/
+                $.ajax({
+                    type: "POST",
+                    url: "enum/searchEnumItem",
+                    dataType: "json",
+                    contentType: "application/json;charset=utf-8",
+                    async: false,
+                    data: JSON.stringify(
+                        {
+                            "isShow": true
+                        }
+                    ),
+                    success: function (resItem) {
+                        let ItemList = resItem.result;
+                        /*枚举ID*/
+                        $(ItemList).each(function (index, value) {
+                            let enumID = value.enumID;
+                            let enumName = value.enumName
+                            ItemInfo(ItemList, enumID, enumName);
+                        });
+                    },
+                    error: function () {
+                        layer.msg('数据加载异常', { icon: 1 });
+                    }
+                });
+                $(".btnOpBaseInfo").bind("click", BtnBaseinfo);
+            },
+            error: function () {
+                layer.msg('数据加载异常', { icon: 1 });
+            }
+        });
     }
     //读取是否现在房型配置
-    var IsShowRoomField = "";
-    $.get("/DictionaryList/isShowRoomField", function (result) {
-        IsShowRoomField = result;
-    });
+    let IsShowRoomField = "true";
     EnumGet();
-
-    var ItemInfo = function (data, id, EnumName) {
+    function ItemInfo(data, id, EnumName) {
         /*枚举ID*/
         $(data).each(function (index, value) {
-            if (data[index].EnumID == id) {
+            if (data[index].enumID == id) {
                 $("#BaseItem").tmpl(value).appendTo("#" + id + " .EnumItem");
             }
 
         });
         if (EnumName == "RoomNumber") {
-            if (IsShowRoomField == "True") {
+            if (IsShowRoomField == "true") {
                 $(".RoomNumber .EnumItem .xzzd").append('<span class=" editfx">选择字段</span>');
             }
             $(".acGroup span[EnumNameEn='RoomNumber']").attr("class", "layui-btn layui-btn-primary btnOpHouseType");
@@ -89,20 +94,26 @@ $(function () {
     }
 
     /*添加*/
-    var AddBaseItem = function (Modellist) {
+    function AddBaseItem (modelList) {
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-enumitemadd",
-            data: { "modeListitem": JSON.stringify(Modellist), "enumId": ItemId },
+            url: "enum/batchAddEnumItem",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify(
+                {
+                    "list": modelList
+                }
+            ),
             success: function (res) {
-                if (res == "0") {
+                if (res.result) {
                     layer.msg('新增成功', { icon: 1 });
                     $("#" + ItemId + " .EnumItem").empty();
                     EnumGet();
                     layer.close(closeindex);
                     Common();
                 } else {
-                    layer.msg(res.Message, { icon: 2 });
+                    layer.msg(res.message, { icon: 2 });
                 }
             },
             error: function () {
@@ -114,10 +125,12 @@ $(function () {
     var UpdateBaseItem = function (Modellistitem) {
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-enumitemeditanddelete",
-            data: { "modelListItem": JSON.stringify(Modellistitem), "enumId": UpEnumID, "itemDeleteIdList": ItemIDlist },
+            url: "enum/batchDeleteAndUpdateEnumItem",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: { "enumItemList": JSON.stringify(Modellistitem), "enumID": UpEnumID, "itemIdList": ItemIDlist },
             success: function (res) {
-                if (res == "0") {
+                if (res.result) {
                     layer.msg('提交成功', { icon: 1 });
                     $("#" + ItemId + " .EnumItem").empty();
                     Common();
@@ -126,7 +139,7 @@ $(function () {
                     layer.close(closeindex);
 
                 } else {
-                    layer.msg(res.Message, { icon: 2 });
+                    layer.msg(res.message, { icon: 2 });
                 }
             },
             error: function () {
@@ -141,10 +154,12 @@ $(function () {
         $.ajax({
             type: "POST",
             url: "/DictionaryList/dic-enumitemgetbyid",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
             data: { "enumIds": ItemIinfoID },
             success: function (res) {
                 if (res.ResultNo < 0) {
-                    layer.msg(res.Message, { icon: 3 });
+                    layer.msg(res.message, { icon: 3 });
                     CloseLoading();
                     return;
                 }
@@ -174,7 +189,7 @@ $(function () {
 
                     /*房型*/
                     if (InfoType > 0) {
-                        var Itvalue = "";
+                        let Itvalue = "";
                         if (InfoType > 0) {
                             if (value.ItemValue != null && value.ItemValue.length >= 3) {
                                 Itvalue = value.ItemValue.substring(0, value.ItemValue.length - 2);
@@ -213,10 +228,10 @@ $(function () {
 
                 /*ID列表*/
                 $(".item-operate").click(function () {
-                    ItemIDlist += $(this).attr("KeyItemId") + ",";
+                    ItemIDlist.push($(this).attr("KeyItemId"))
                 });
                 layui.use('form', function () {
-                    var form = layui.form();
+                    let form = layui.form();
                     form.render("select");
                 });
                 CloseLoading();
@@ -227,13 +242,21 @@ $(function () {
         });
     }
     /*检查枚举项是否存在*/
-    var checkBaseName = function (EnumID, ItemName) {
+    function checkBaseName (EnumID, ItemName) {
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-enumitemcheck",
-            data: { "enumId": EnumID, "itenName": ItemName },
+            url: "enum/checkEnumItemName",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify(
+                {
+                    "enumId": EnumID,
+                    "enumItemId": 0,
+                    "enumItemName": ItemName
+                }
+            ),
             success: function (res) {
-                if (res.Result) {
+                if (res.result) {
                     layer.msg("该枚举项名已存在", { icon: 2 });
                 }
             },
@@ -258,19 +281,18 @@ $(function () {
                     btn: ['确认', '取消']
                 }, function () {
                     /*更新*/
-                    var j = 1;
-                    var array = new Array();
-                    for (var i = 0; i < Itemindex; i++) {
+                    let j = 1;
+                    let array = new Array();
+                    for (let i = 0; i < Itemindex; i++) {
                         array.push({
-                            Sequence: $(".layui-layer-page .Sequence").eq(i).val(),
-                            ItemName: $(".layui-layer-page .ItemName").eq(i).val(),
+                            sequence: $(".layui-layer-page .Sequence").eq(i).val(),
+                            itemName: $(".layui-layer-page .ItemName").eq(i).val(),
                             EnumID: $(".layui-layer-page .EnumID").eq(i).val(),
                             ItemID: $(".layui-layer-page .ItemID").eq(i).val(),
                             UpdateTime: $(".layui-layer-page .UpTime").eq(i).val()
                         });
                         j++
                         if (j == Itemindex) {
-                            /*Itemindex = 0;*/
                             break;
                         }
                     }
@@ -284,11 +306,11 @@ $(function () {
                     btn: ['确认', '取消']
                 }, function () {
                     /*新增*/
-                    var array = new Array();
-                    for (var i = 0; i < Itemindex; i++) {
+                    let array = new Array();
+                    for (let i = 0; i < Itemindex; i++) {
                         array.push({
-                            Sequence: $(".layui-layer-page .Sequence").eq(i).val(),
-                            ItemName: $(".layui-layer-page .ItemName").eq(i).val()
+                            sequence: $(".layui-layer-page .Sequence").eq(i).val(),
+                            itemName: $(".layui-layer-page .ItemName").eq(i).val()
                         });
                     }
                     AddBaseItem(array);
@@ -309,12 +331,12 @@ $(function () {
                     var arrayHousType = new Array();
                     for (var i = 0; i < HousTypeindex; i++) {
                         arrayHousType.push({
-                            Sequence: $(".layui-layer-page .Sequence").eq(i).val(),
-                            ItemName: $(".layui-layer-page .ItemName").eq(i).val(),
-                            EnumID: $(".layui-layer-page .EnumID").eq(i).val(),
-                            ItemID: $(".layui-layer-page .ItemID").eq(i).val(),
-                            UpdateTime: $(".layui-layer-page .UpTime").eq(i).val(),
-                            ItemValue: $(".layui-layer-page .ItemValueInput").eq(i).val()
+                            sequence: $(".layui-layer-page .Sequence").eq(i).val(),
+                            itemName: $(".layui-layer-page .ItemName").eq(i).val(),
+                            enumID: $(".layui-layer-page .EnumID").eq(i).val(),
+                            itemID: $(".layui-layer-page .ItemID").eq(i).val(),
+                            updateTime: $(".layui-layer-page .UpTime").eq(i).val(),
+                            itemValue: $(".layui-layer-page .ItemValueInput").eq(i).val()
                         });
                     }
                     UpdateBaseItem(arrayHousType);
@@ -326,12 +348,12 @@ $(function () {
                     btn: ['确认', '取消']
                 }, function () {
                     /*新增*/
-                    var arrayHousType = new Array();
-                    for (var i = 0; i <= HousTypeindex; i++) {
+                    let arrayHousType = new Array();
+                    for (let i = 0; i <= HousTypeindex; i++) {
                         arrayHousType.push({
-                            Sequence: $(".layui-layer-page .Sequence").eq(i).val(),
-                            ItemName: $(".layui-layer-page .ItemName").eq(i).val(),
-                            ItemValue: $(".layui-layer-page .ItemValueInput").eq(i).val()
+                            sequence: $(".layui-layer-page .Sequence").eq(i).val(),
+                            itemName: $(".layui-layer-page .ItemName").eq(i).val(),
+                            itemValue: $(".layui-layer-page .ItemValueInput").eq(i).val()
                         });
                     }
                     AddBaseItem(arrayHousType);
@@ -343,17 +365,17 @@ $(function () {
 
         /*>  <  = 下拉*/
         form.on('select(ItemValueSelect)', function (data) {
-            var ItValue = $(this).parent().parent().parent().parent().next().find("input").val();
-            var ItValueNum = ItValue.replace(/[^0-9]/ig, "");
-            var value = data.value + ItValueNum;
+            let ItValue = $(this).parent().parent().parent().parent().next().find("input").val();
+            let ItValueNum = ItValue.replace(/[^0-9]/ig, "");
+            let value = data.value + ItValueNum;
             $(this).parent().parent().parent().next().attr("value", value);
 
         });
         /*房间类型下拉*/
         form.on('select(HouSelect)', function (data) {
-            var ItValue = $(this).parent().parent().parent().prev().find("input").val();
-            var ItValueNum = data.value.replace(/[^0-9]/ig, "");
-            var value = ItValue + ItValueNum;
+            let ItValue = $(this).parent().parent().parent().prev().find("input").val();
+            let ItValueNum = data.value.replace(/[^0-9]/ig, "");
+            let value = ItValue + ItValueNum;
             $(this).parent().parent().parent().prev().find("input[type='hidden']").attr("value", value);
 
         });
@@ -361,24 +383,23 @@ $(function () {
 
     /*控件初始化 表单、菜单、分页组件等*/
     layui.use('element', function () {
-        var element = layui.element();
+        let element = layui.element();
     });
 
     /*分页初始化*/
     layui.use(['layer'], function () {
-        var layer = layui.layer;
-
+        let layer = layui.layer;
     });
 
 
     /*新增编辑弹出层*/
-    var BtnBaseinfo = function (e) {
+    function BtnBaseinfo (e) {
         InfoType = 0;
         Itemindex = 1;
         /*因为弹出层是公用的，所以展示数据的时候，记得根据$(this).attr("types")来区分界面展示的数据类型*/
         if (e.currentTarget.childNodes[0].data == "编辑") {
 
-            var title = "编辑" + $(this).attr("enumtype");
+            let title = "编辑" + $(this).attr("enumtype");
             $(".html_baseInfo  .item-operate").html("<i class='layui-icon'>&#x1006;</i>").attr("isAdd", "false")
             zjscType = 1;
             UpEnumID = $(this).attr("keyid");
@@ -462,11 +483,13 @@ $(function () {
     }
 
     /*根据ID加载出房型信息*/
-    var SearchEnumItemByCriteria = function (Id) {
+    function SearchEnumItemByCriteria (Id) {
         OpenLoading();
         $.ajax({
             type: "POST",
             url: "/DictionaryList/dic-itemassociated",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
             data: { "itemId": Id },
             success: function (res) {
                 for (var i = 0; i < res["Data"].length; i++) {
@@ -484,7 +507,7 @@ $(function () {
 
     /*编辑字段*/
     var editfx = function () {
-        var keyidFx = $(this).parent().prev().attr("keyitemid");
+        let keyidFx = $(this).parent().prev().attr("keyitemid");
         var index = layer.open({
             title: "编辑字段",
             type: 1,
@@ -542,6 +565,8 @@ $(function () {
                     $.ajax({
                         type: "POST",
                         url: "/DictionaryList/dic-updateenumitemrelationt",
+                        dataType: "json",
+                        contentType: "application/json;charset=utf-8",
                         data: { "id": keyidFx, "itemIdList": ItemIDList },
                         success: function (res) {
                             if (res == "0") {
@@ -549,7 +574,7 @@ $(function () {
                                 layer.close(closeindex);
                                 ItemIDList = "";
                             } else {
-                                layer.msg(res.Message, { icon: 2 });
+                                layer.msg(res.message, { icon: 2 });
                             }
                         },
                         error: function () {

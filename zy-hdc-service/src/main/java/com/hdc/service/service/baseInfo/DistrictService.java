@@ -99,7 +99,6 @@ public class DistrictService {
     public PageInfo<DistrictPo> searchDistrict(SearchDistrictRequest request) {
         DistrictCriteria districtCriteria = new DistrictCriteria();
         BeanUtils.copyProperties(request,districtCriteria);
-        districtCriteria.setCityId(authUserUtils.getCurrentCityId());
         return districtDao.searchDistrict(districtCriteria);
     }
     /**

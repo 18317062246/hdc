@@ -28,7 +28,7 @@ public class ORMBuildingID {
     /**
      * 栋座keyid
      */
-    public UUID aPlusID;
+    public String aPlusID;
 
     /**
      * 创建日期

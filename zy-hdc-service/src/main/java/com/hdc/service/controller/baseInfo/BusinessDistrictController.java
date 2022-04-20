@@ -1,5 +1,6 @@
 package com.hdc.service.controller.baseInfo;
 
+import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.businessDistrict.*;
 import com.hdc.entity.po.baseInfo.BusinessDistrictPo;
@@ -58,6 +59,13 @@ public class BusinessDistrictController {
     @PostMapping("getAllBusinessDistrict")
     @ResponseBody
     public DataResult<List<BusinessDistrictPo>> getAllBusinessDistrict(@RequestBody GetAllBusinessDistrictRequest request) {
+        return DataResult.Success(businessDistrictService.searchBusinessDistrict(request));
+    }
+
+    @ApiOperation(value = "搜索所有业务行政区")
+    @PostMapping("searchBusinessDistrict")
+    @ResponseBody
+    public DataResult<PageInfo<BusinessDistrictPo>> searchBusinessDistrict(@RequestBody SearchBusinessDistrictRequest request) {
         return DataResult.Success(businessDistrictService.searchBusinessDistrict(request));
     }
 

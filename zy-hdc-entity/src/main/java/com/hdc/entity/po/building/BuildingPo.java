@@ -101,12 +101,12 @@ public class BuildingPo {
     /**
      * 经度
      **/
-    public Float longitudes;
+    public Float longitudes = 0f;
 
     /**
      * 纬度
      **/
-    public Float latitudes;
+    public Float latitudes = 0f;
 
     /**
      * 竣工年份
@@ -183,7 +183,7 @@ public class BuildingPo {
     /**
      * 是否删除
      **/
-    public Boolean isDelete;
+    public Boolean isDelete = false;
 
 
     /**

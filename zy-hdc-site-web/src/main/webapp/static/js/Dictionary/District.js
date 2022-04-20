@@ -7,7 +7,7 @@ $(function () {
     var districtName = "";
     var showInWeb = false;
     var dataCount = 0;
-    $(".layui-field-box a").eq(0).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
+    $(".layui-field-box a").eq(2).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
 
     /*数据加载*/
     var DIstrictLoab = function () {
@@ -83,7 +83,7 @@ $(function () {
                     showInWeb = false;
                     layer.close(closeIndex);
                 } else {
-                    layer.msg(res.Message, { icon: 2 });
+                    layer.msg(res.message, { icon: 2 });
                 }
 
             },
@@ -120,7 +120,7 @@ $(function () {
                     DIstrictLoab();
                     layer.close(closeIndex);
                 } else {
-                    layer.msg(res.Message, { icon: 2 });
+                    layer.msg(res.message, { icon: 2 });
                 }
             },
             error: function () {
@@ -141,7 +141,7 @@ $(function () {
                     layer.msg('删除成功', { icon: 1 });
                     DIstrictLoab();
                 } else {
-                    layer.msg(res.Message, { icon: 2 });
+                    layer.msg(res.message, { icon: 2 });
                 }
             },
             error: function () {

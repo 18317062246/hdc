@@ -1,5 +1,6 @@
 package com.hdc.service.service.baseInfo;
 
+import com.github.pagehelper.PageInfo;
 import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.businessDistrict.*;
@@ -48,7 +49,8 @@ public class BusinessDistrictService {
 
 
         } catch (Exception ex) {
-            return false;
+            Throwable throwable = new Throwable(ex.getMessage());
+            throw new RuntimeException(throwable);
         }
         return result == null ? false : result.getBusinessDistrictID() > 0;
     }
@@ -102,6 +104,14 @@ public class BusinessDistrictService {
         BeanUtils.copyProperties(request, criteria);
         return businessDistrictDao.searchByCriteria(criteria);
     }
+
+    public PageInfo<BusinessDistrictPo> searchBusinessDistrict(SearchBusinessDistrictRequest request) {
+        BusinessDistrictCriteria criteria = new BusinessDistrictCriteria();
+        BeanUtils.copyProperties(request, criteria);
+        return businessDistrictDao.searchByCriteriaForPage(criteria);
+    }
+
+
     /**
      * 获取业务行政区
      */

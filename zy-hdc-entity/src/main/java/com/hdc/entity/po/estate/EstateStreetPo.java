@@ -32,5 +32,5 @@ public class EstateStreetPo {
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date updateTime;
-    public Boolean isDelete;
+    public Boolean isDelete = false;
 }

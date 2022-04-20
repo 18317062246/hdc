@@ -4,20 +4,25 @@ import com.github.pagehelper.PageInfo;
 import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
+import com.hdc.entity.dto.request.businessDistrict.*;
 import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.dto.request.district.*;
+import com.hdc.entity.dto.request.enumItem.*;
+import com.hdc.entity.dto.request.estate.SearchEstateRequest;
 import com.hdc.entity.dto.request.gscope.*;
 import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.dto.request.station.*;
+import com.hdc.entity.dto.request.store.*;
 import com.hdc.entity.po.baseInfo.*;
+import com.hdc.entity.po.enumItem.EnumItemPo;
+import com.hdc.entity.po.enumItem.EnumPo;
+import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.vo.*;
 import com.hdc.web.utils.RestTemplateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import java.util.*;
 
 @Service
 public class DictionaryService {
@@ -40,8 +45,8 @@ public class DictionaryService {
      *
      * @return
      */
-    public DataResult<DistrictView> getDisInfoById(GetDistrictByIdRequest request) {
-        DataResult<DistrictView> result = new DataResult<DistrictView>();
+    public DataResult<DistrictPo> getDisInfoById(GetDistrictByIdRequest request) {
+        DataResult<DistrictPo> result = new DataResult<DistrictPo>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_GTDISTRICTBYID, request, result.getClass());
         return result;
     }
@@ -300,6 +305,72 @@ public class DictionaryService {
     }
 
     /**
+     * searchStore
+     *
+     * @return
+     */
+    public DataResult<PageInfo<StorePo>> searchStore(SearchStoreRequest request) {
+        DataResult<PageInfo<StorePo>> result = new DataResult<PageInfo<StorePo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_STORE_SEARCHSTORE, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * addStore
+     *
+     * @return
+     */
+    public DataResult<Integer> addStore(AddStoreRequest request) {
+        DataResult<Integer> result = new DataResult<Integer>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_STORE_ADDSTORE, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * deleteStore
+     *
+     * @return
+     */
+    public DataResult<Integer> deleteStore(DeleteStoreRequest request) {
+        DataResult<Integer> result = new DataResult<Integer>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_STORE_DELETESTORE, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * checkStoreName
+     *
+     * @return
+     */
+    public DataResult<Boolean> checkStoreName(CheckStoreNameRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_STORE_CHECKSTORENAME, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * getStoreById
+     *
+     * @return
+     */
+    public DataResult<StorePo> getStoreById(GetStoreByIdRequest request) {
+        DataResult<StorePo> result = new DataResult<StorePo>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_STORE_GETSTOREBYID, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * updateStore
+     *
+     * @return
+     */
+    public DataResult<Integer> updateStore(UpdateStoreRequest request) {
+        DataResult<Integer> result = new DataResult<Integer>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_STORE_UPDATESTORE, request, result.getClass());
+        return result;
+    }
+
+    /**
      * searchStation
      *
      * @return
@@ -362,6 +433,150 @@ public class DictionaryService {
     public DataResult<Integer> updateStation(UpdateStationRequest request) {
         DataResult<Integer> result = new DataResult<Integer>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_STATION_UPDATESTATION, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * searchBusinessDistrict
+     *
+     * @return
+     */
+    public DataResult<PageInfo<BusinessDistrictPo>> searchBusinessDistrict(SearchBusinessDistrictRequest request) {
+        DataResult<PageInfo<BusinessDistrictPo>> result = new DataResult<PageInfo<BusinessDistrictPo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSDISTRICT_SEARCHBUSINESSDISTRICT, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * getAllBusinessDistrict
+     * 业务行政区
+     * @return
+     */
+    public DataResult<List<BusinessDistrictPo>> getAllBusinessDistrict(GetAllBusinessDistrictRequest request) {
+        DataResult<List<BusinessDistrictPo>> result = new DataResult<List<BusinessDistrictPo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSDISTRICT_GETALLBUSINESSDISTRICT, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * addBusinessDistrict
+     *
+     * @return
+     */
+    public DataResult<Boolean> addBusinessDistrict(AddBusinessDistrictRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSDISTRICT_ADDBUSINESSDISTRICT, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * deleteBusinessDistrict
+     *
+     * @return
+     */
+    public DataResult<Boolean> deleteBusinessDistrict(DeleteBusinessDistrictRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSDISTRICT_DELETEBUSINESSDISTRICT, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * checkBusinessDistrictName
+     *
+     * @return
+     */
+    public DataResult<Boolean> checkBusinessDistrictName(CheckBusinessDistrictNameRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSDISTRICT_CHECKBUSINESSDISTRICTNAME, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * getBusinessDistrictById
+     *
+     * @return
+     */
+    public DataResult<BusinessDistrictPo> getBusinessDistrictById(GetBusinessDistrictByIdRequest request) {
+        DataResult<BusinessDistrictPo> result = new DataResult<BusinessDistrictPo>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSDISTRICT_GETBUSINESSDISTRICTBYID, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * updateBusinessDistrict
+     *
+     * @return
+     */
+    public DataResult<Boolean> updateBusinessDistrict(UpdateBusinessDistrictRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSDISTRICT_UPDATEBUSINESSDISTRICT, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * searchEnum
+     *
+     * @return
+     */
+    public DataResult<List<EnumPo>> searchEnum(SearchEnumRequest request) {
+        DataResult<List<EnumPo>> result = new DataResult<List<EnumPo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUM, request, result.getClass());
+        return result;
+    }
+
+
+    /**
+     * searchEnumItem
+     *
+     * @return
+     */
+    public DataResult<List<EnumItemPo>> searchEnumItem(SearchEnumItemRequest request) {
+        DataResult<List<EnumItemPo>> result = new DataResult<List<EnumItemPo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * batchAddEnumItem
+     *
+     * @return
+     */
+    public DataResult<Boolean> batchAddEnumItem(BatchAddEnumItemRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_BATCHADDENUMITEM, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * batchDeleteAndUpdateEnumItem
+     *
+     * @return
+     */
+    public DataResult<Boolean> batchDeleteAndUpdateEnumItem(BatchDeleteAndUpdateEnumItemRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_BATCHDELETEANDUPDATEENUMITEM, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * checkEnumItemName
+     *
+     * @return
+     */
+    public DataResult<Boolean> checkEnumItemName(CheckEnumItemNameRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_CHECKENUMITEMNAME, request, result.getClass());
+        return result;
+    }
+
+    /**
+     * searchEstate
+     *
+     * @return
+     */
+    public DataResult<PageInfo<EstatePo>> searchEstate(SearchEstateRequest request) {
+        DataResult<PageInfo<EstatePo>> result = new DataResult<PageInfo<EstatePo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_SEARCHESTATE, request, result.getClass());
         return result;
     }
 
@@ -478,5 +693,4 @@ public class DictionaryService {
         result = restTemplateUtils.post("", paramMap, result.getClass());
         return result;
     }
-
 }

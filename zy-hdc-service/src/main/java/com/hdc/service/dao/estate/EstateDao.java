@@ -253,7 +253,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     /**
      * 校验导入楼盘数据
      */
-    public Boolean checkImportEstate(List<ImportEstatePo> estatePos, Integer cityId) {
+    public Boolean checkImportEstate(List<ImportEstatePo> estatePos) {
         if (CollectionUtils.isEmpty(estatePos)) {
             Throwable throwable = new Throwable("导入楼盘清洗数据，参数错误");
             throw new RuntimeException(ResultCode.Fail.getCode().toString(), throwable);
@@ -267,7 +267,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         //根据estatecode 集合查询楼盘
         EstateCriteria estateCriteria = new EstateCriteria();
         estateCriteria.setEstateCodes(estateCodes);
-        estateCriteria.setCityId(cityId);
+        estateCriteria.setCityId(authUserUtils.getCurrentCityId());
         List<EstatePo> estates = estateMapper.searchEstateByCode(estateCriteria);
         if (CollectionUtils.isEmpty(estates)) {
             return false;

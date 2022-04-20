@@ -34,7 +34,7 @@
           @UserName = #{userName}
     </sql>
     <sql id="searchByCriteriaWhere">
-        WHERE CityId = #{cityId} AND IsDelete = 0
+        WHERE IsDelete = 0
         <if test="districtNameMatch != null and districtNameMatch != ''">
             AND DistrictName LIKE concat('%',#{districtNameMatch},'%')
         </if>

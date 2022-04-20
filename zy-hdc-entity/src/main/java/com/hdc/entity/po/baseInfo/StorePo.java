@@ -73,12 +73,12 @@ public class StorePo<StoreStatusEnum> {
     /**
      * 经度
      **/
-    public Float longitudes;
+    public Float longitudes = 0f;
 
     /**
      * 纬度
      **/
-    public Float latitudes;
+    public Float latitudes = 0f;
 
     /**
      * 门店图片地址

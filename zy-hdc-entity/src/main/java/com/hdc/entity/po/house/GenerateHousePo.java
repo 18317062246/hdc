@@ -10,6 +10,10 @@ import java.math.BigDecimal;
 @Data
 public class GenerateHousePo {
     /**
+     * 前缀
+     **/
+    public String namePrefix;
+    /**
      * 楼盘id
      **/
     public Integer estateID;

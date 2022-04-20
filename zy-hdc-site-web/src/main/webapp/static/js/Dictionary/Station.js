@@ -9,7 +9,7 @@ $(function () {
     var pageIndex = 1;
     var SiteName = "";
     var SiteNameUploab = "";
-    $(".layui-field-box a").eq(4).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
+    $(".layui-field-box a").eq(5).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
     var pagezt = 0;
     var pagecount = "";
     var StationDeleID = [];
@@ -280,9 +280,7 @@ $(function () {
             error: function () {
                 layer.msg('加载失败', { icon: 2 });
             }
-
         });
-
     }
     /*控件初始化 表单、菜单、分页组件等*/
     layui.use('element', function () {

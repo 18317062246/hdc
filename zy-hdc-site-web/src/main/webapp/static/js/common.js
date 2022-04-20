@@ -35,7 +35,7 @@
         $(".RefreshMenu").css("color", "#C9C9C9");
         layui.use(['layer'], function () {
             $.ajax({
-                url: "/DictionaryList/SetSysParam",
+                url: "/APlus/APlusRefreshSysParam",
                 type: "post",
                 success: function () {
                     layer.alert("任务已提交,系统后台正在处理！", { icon: 1 });
@@ -516,8 +516,8 @@ function MoveEnd() {
 /*学校、门店文本ie8下输入限制*/
 function textareaStatistics(object, max) {
     $(object).bind("keyup mousedown", function() {
-        var temthis = $(this);
-        var n = temthis.val().length;
+        let temthis = $(this);
+        let n = temthis.val().length;
         if (n >= max) {
             temthis.val(temthis.val().substring(0, max));
         }

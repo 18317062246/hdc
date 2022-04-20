@@ -4,6 +4,42 @@ layui.use(['element', 'laypage', 'layer', 'form'], function () {
     var form = layui.form();
     var laypage = layui.laypage,
         layer = layui.layer;
+    $.ajax({
+        type: "POST",
+        url: "/dictionaryList/district/searchDistrict",
+        dataType : 'json',
+        contentType: "application/json;charset=utf-8",
+        data: JSON.stringify({ "pageIndex": 1, "pageSize": 1000, "districtNameMatch": "" }),
+        success: function (res) {
+            var html = '<option value="">全部行政区</option>';
+            for (var i = 0; i < res.result.list.length; i++) {
+                html += ('<option value="' + res.result.list[i].districtID + '">' + res.result.list[i].districtName + '</option>');
+            };
+            $('form [name=DistrictId]').empty().html(html);
+            form.render('select');
+        },
+        error: function () {
+            layer.msg('加载失败', { icon: 2 });
+        }
+    });
+    $.ajax({
+        type: "POST",
+        url: "/dictionaryList/regions/searchBusinessZone",
+        dataType : 'json',
+        contentType: "application/json;charset=utf-8",
+        data: JSON.stringify({ "pageIndex": 1, "pageSize": 1000}),
+        success: function (res) {
+            var html = '<option value="">全部地理片区</option>';
+            for (var i = 0; i < res.result.list.length; i++) {
+                html += ('<option value="' + res.result.list[i].zoneID + '">' + res.result.list[i].zoneName + '</option>');
+            };
+            $('form [name=ZoneId]').empty().html(html);
+            form.render('select');
+        },
+        error: function () {
+            layer.msg('加载失败', { icon: 2 });
+        }
+    });
     var ajaxUrl = "";
     var recycleBin = {
         PageSize: 10,
@@ -11,34 +47,14 @@ layui.use(['element', 'laypage', 'layer', 'form'], function () {
         /*页面初始化*/
         Init: function () {
             recycleBin.Load();
-            /*行政区绑定*/
-            var districtHtml = '<option value="all">全部行政区</option>';
-            for (var i = 0; i < sysParam.District.length; i++) {
-                districtHtml += ('<option value="' + sysParam.District[i].DistrictID + '">' + sysParam.District[i].DistrictName + '</option>');
-            };
-            $district = $('form [name=DistrictId]').empty().html(districtHtml);
-            form.render('select');
-
-            /*地理片区绑定*/
-            form.on('select(district)', function (data) {
-                var html = '<option value="all">全部地理片区</option>';
-                for (var i = 0; i < sysParam.Zone.length; i++) {
-                    if (sysParam.Zone[i].DistrictID == data.value) {
-                        html += ('<option value="' + sysParam.Zone[i].ZoneID + '">' + sysParam.Zone[i].ZoneName + '</option>');
-                    }
-                };
-                $('form [name=ZoneId]').empty().html(html);
-                form.render('select');
-            });
-
             /*搜索按钮*/
             $(".btn_lpSearch").click(function () {
-                var data = new Object;
-                $('#searchRecycleBin [name]').each(function (index, val) {
-                    recycleBin.PageIndex = 1
-                    data[val.name] = val.value;
-                });
-                $('#searchRecycleBin').data('search', data);
+                // var data = new Object;
+                // $('#searchRecycleBin [name]').each(function (index, val) {
+                //     recycleBin.PageIndex = 1
+                //     data[val.name] = val.val();
+                // });
+                // $('#searchRecycleBin').data('search', data);
                 recycleBin.Load();
             });
 
@@ -48,9 +64,9 @@ layui.use(['element', 'laypage', 'layer', 'form'], function () {
                 $(".layui-elem-field select").val("all");
                 $(".lpName").val("");
                 $('#searchRecycleBin').removeData('search');
-                $(".BuildingNameMatch").attr("readonly", "true");
-                $(".RoomNoMatch").attr("readonly", "true");
-                $('form [name=ZoneId]').empty().html('<option value="all">全部地理片区</option>');
+                // $(".BuildingNameMatch").attr("readonly", "true");
+                // $(".RoomNoMatch").attr("readonly", "true");
+                // $('form [name=ZoneId]').empty().html('<option value="all">全部地理片区</option>');
                 form.render('select');
             });
 
@@ -121,21 +137,21 @@ layui.use(['element', 'laypage', 'layer', 'form'], function () {
             });
 
 
-            /*搜索框不可编辑状态转变*/
-            $(".EstateNameMatch,.BuildingNameMatch").keyup(function () {
-                if ($(".EstateNameMatch").eq(0).val() != "") {
-                    $(".BuildingNameMatch").removeAttr("readonly", "false");
-                } else {
-                    $(".BuildingNameMatch").eq(0).val("");
-                    $(".BuildingNameMatch").attr("readonly", "true");
-                }
-                if ($(".BuildingNameMatch").eq(0).val() != "") {
-                    $(".RoomNoMatch").removeAttr("readonly", "false");
-                } else {
-                    $(".RoomNoMatch").eq(0).val("");
-                    $(".RoomNoMatch").attr("readonly", "true");
-                }
-            });
+            // /*搜索框不可编辑状态转变*/
+            // $(".EstateNameMatch,.BuildingNameMatch").keyup(function () {
+            //     if ($(".EstateNameMatch").eq(0).val() != "") {
+            //         $(".BuildingNameMatch").removeAttr("readonly", "false");
+            //     } else {
+            //         $(".BuildingNameMatch").eq(0).val("");
+            //         $(".BuildingNameMatch").attr("readonly", "true");
+            //     }
+            //     if ($(".BuildingNameMatch").eq(0).val() != "") {
+            //         $(".RoomNoMatch").removeAttr("readonly", "false");
+            //     } else {
+            //         $(".RoomNoMatch").eq(0).val("");
+            //         $(".RoomNoMatch").attr("readonly", "true");
+            //     }
+            // });
             recycleBin.Autocomplete($(".EstateNameMatch"), 'EstateName');
             recycleBin.Autocomplete($(".BuildingNameMatch"), 'BuildingName');
             recycleBin.Autocomplete($(".RoomNoMatch"), 'RoomNo');
@@ -172,38 +188,51 @@ layui.use(['element', 'laypage', 'layer', 'form'], function () {
         /*数据加载*/
         Load: function () {
             $(".allData").prop("checked", false);
-            var data = $('#searchRecycleBin').data('search') || {};
-            data['PageIndex'] = recycleBin.PageIndex;
-            data['PageSize'] = recycleBin.PageSize;
+            // 需要自己获取jsp页面输入字段值
+            let aplusId = 0;
+            let buildingNameMatch = $('#searchRecycleBin').data('search') || "";
+            let districtId = "";
+            let estateNameMatch = $('#searchRecycleBin').data('search') || "";
+            let marketLevel = $('#searchRecycleBin').data('search') || "";
+            let roomNoMatch = "";
+            let zoneId = "";
             OpenLoading();
             $.ajax({
-                url: $('form[name="searchRecycleBin"]').attr('action'),
-                type: 'post',
+                url: "searchRecycleBin",
+                type: 'POST',
                 dataType: 'json',
-                data: data,
-                success: function (result) {
-                    if (result.Message != null) {
-                        layui.use(['layer', 'form'], function () { layer.msg(result.Message, { icon: 2 }); });
+                contentType: "application/json;charset=utf-8",
+                data: JSON.stringify(
+                    {
+                        "aplusId": $("#AplusId").val(),
+                        "buildingNameMatch": $("#BuildingNameMatch").val(),
+                        "districtId": $("#district").val(),
+                        "estateNameMatch": $("#EstateNameMatch").val(),
+                        "marketLevel": $("#MLevelId").val(),
+                        "pageIndex": recycleBin.PageIndex,
+                        "pageSize": recycleBin.PageSize,
+                        "roomNoMatch": $("#RoomNoMatch").val(),
+                        "zoneId": $("#zone").val()
+                    }
+                ),
+                success: function (res) {
+                    if (res.message != null) {
+                        layui.use(['layer', 'form'], function () { layer.msg(res.message, { icon: 2 }); });
                         CloseLoading();
                         return;
                     }
                     $('tbody').empty();
-                    if ($(result["Data"]).length > 0) {
-                        $(result["Data"]).each(function (index, val) {
-                            var time = val.UpdateTime;
-                            var timestr = new Date(parseInt(time) * 1000);
-                            var times = timestr.toLocaleString().replace(/年|月/g, "-").replace(/日/g, " ");
-                            val.UpdateTime = times;
-                        });
-                        $('#recycleBinList').tmpl(result['Data']).appendTo('tbody');
+                    let data = res.result.list
+                    if (data.length > 0) {
+                        $('#recycleBinList').tmpl(data).appendTo('tbody');
                         layui.form().render('checkbox');
-                        recycleBin.PagesInit(result.TotalCount);
-                        if ($(".pageCount").text() != "") { $(".pageCount").text("共" + Math.ceil(result.TotalCount / 10) + "页，" + result.TotalCount + "条数据"); };
+                        recycleBin.PagesInit(res.result.total);
+                        if ($(".pageCount").text() != "") { $(".pageCount").text("共" + Math.ceil(res.result.total / 10) + "页，" + res.result.total + "条数据"); };
                         recycleBin.InitBtnEvent();
                     } else {
                         var notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
                         $(notHtml).appendTo("tbody");
-                        recycleBin.PagesInit(result.TotalCount);
+                        recycleBin.PagesInit(res.result.total);
                     }
                     CloseLoading();
                 },

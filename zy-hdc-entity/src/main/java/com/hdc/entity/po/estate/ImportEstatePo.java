@@ -28,17 +28,18 @@ public class ImportEstatePo {
     /**
      *floor
      **/
-    public Integer floor;
+    public String floor;
     /**
      *floorAll
      **/
-    public Integer floorAll;
+    public String floorAll;
     /**
      *square
      **/
-    public BigDecimal square;
+    public String square;
     /**
      *insideSquare
      **/
-    public BigDecimal insideSquare;
+    public String insideSquare;
+    public String isNewHouse;
 }

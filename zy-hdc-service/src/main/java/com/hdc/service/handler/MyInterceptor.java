@@ -2,18 +2,28 @@ package com.hdc.service.handler;
 
 import com.hdc.config.JwtInitProperties;
 import com.hdc.entity.dto.ResultCode;
+import com.hdc.entity.dto.request.third.A_AddHouseRequest;
+import com.hdc.entity.dto.request.third.A_HouseTypeImgReguest;
+import com.hdc.entity.dto.request.third.A_UpdateHouseRequest;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
+import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.utils.JwtUtils;
 import lombok.ToString;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.tomcat.util.codec.binary.Base64;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
 
 @Configuration
 @ToString
@@ -21,17 +31,50 @@ import javax.servlet.http.HttpServletResponse;
 public   class MyInterceptor implements HandlerInterceptor {
     @Autowired
     private JwtInitProperties properties;
+    private static final String authKey = "Authorization";
+    private static final String authReplaceKey = "Basic ";
+    @Autowired
+    private ServiceAppConfig serviceAppConfig;
+
+    //无需验证URL
+    private static List<String> returnUrl = Arrays.asList("/authorizeduser/login",
+            "/json/reply/a_addhouserequest",
+            "/json/reply/a_deletehouserequest",
+            "/json/reply/a_lockhouserequest",
+            "/json/reply/a_housetypeimgreguest");
+
 
     /**
      * 在请求处理之前进行调用（Controller方法调用之前
      */
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse httpServletResponse, Object o) throws Exception {
+        //无需验证URL
+        for (String str : returnUrl) {
+            if (request.getRequestURI().toLowerCase(Locale.ROOT).contains(str)) {
+                return true;
+            }
+        }
+        //第三方认证
+        HandlerMethod handlerMethod = (HandlerMethod) o;
+        BasicAuthorizationCheck permission = findBasicAuthorizationCheck(handlerMethod);
+        if (permission != null && !StringUtils.isEmpty(permission.value())) {
+            String authorization = request.getHeader(authKey);
+            if (StringUtils.isEmpty(authorization)) {
+                return false;
+            }
+
+            String plainCreds = String.format("%s:%s", serviceAppConfig.THIRD_AUTH_USERNAME, serviceAppConfig.THIRD_AUTH_PASSWORD);
+            byte[] plainCredsBytes = plainCreds.getBytes();
+            byte[] base64CredsBytes = Base64.encodeBase64(plainCredsBytes);
+            String base64Creds = new String(base64CredsBytes);
+            return authorization.replace(authReplaceKey,"").equals(base64Creds);
+        }
+        //本项目验证
         String token = request.getHeader(ConstantUtils.TOKEN);
         String cityid = request.getHeader(ConstantUtils.CITYID);
-        if (request.getRequestURI().equals("/authorizedUser/login")) {
-            return true;
-        }
+
+
         if (StringUtils.isEmpty(token)) {
             token = request.getParameter(ConstantUtils.TOKEN);
             cityid = request.getParameter(ConstantUtils.CITYID);
@@ -57,5 +100,12 @@ public   class MyInterceptor implements HandlerInterceptor {
     @Override
     public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) {
 
+    }
+
+
+    private BasicAuthorizationCheck findBasicAuthorizationCheck(HandlerMethod handlerMethod) {
+        // 在方法上寻找注解
+        // 判断这个方法是否被注解注释了
+        return handlerMethod.getMethodAnnotation(BasicAuthorizationCheck.class);
     }
 }

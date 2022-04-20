@@ -1,8 +1,11 @@
 package com.hdc.service.dao.baseInfo;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.po.baseInfo.BusinessDistrictPo;
+import com.hdc.entity.po.baseInfo.DistrictPo;
 import com.hdc.entity.po.criteria.BusinessDistrictCriteria;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.BusinessDistrictMapper;
@@ -61,6 +64,18 @@ public class BusinessDistrictDao implements IBaseDao<BusinessDistrictPo, Integer
         search.setCityId(authUserUtils.getCurrentCityId());
         return businessDistrictMapper.searchByCriteria(search);
     }
+    /**
+     * 搜索片区
+     */
+    public PageInfo<BusinessDistrictPo> searchByCriteriaForPage(BusinessDistrictCriteria search) {
+        search.setCityId(authUserUtils.getCurrentCityId());
+        PageHelper.startPage(search.getPageIndex(), search.getPageSize());
+        List<BusinessDistrictPo> resultList = businessDistrictMapper.searchByCriteria(search);
+        PageInfo<BusinessDistrictPo> pageResult = new PageInfo<BusinessDistrictPo>(resultList);
+        return pageResult;
+    }
+
+
 
     /**
      * 检查能否删除

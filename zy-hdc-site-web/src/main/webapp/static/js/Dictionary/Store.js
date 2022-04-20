@@ -1,7 +1,6 @@
 ﻿/// <reference path="../../lib/jquery.min.js" />
 $(function () {
 
-    var storeAddorEdit = "";
     var pagecount = "";
     var index = 1;/*初始化页码*/
     var pagezt = 0;
@@ -16,52 +15,55 @@ $(function () {
     var StoreSrarchName = "";
     var DataCount = 0;
 
-    $(".layui-field-box a").eq(5).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
-    var StoreInfoLoab = function () {
-        // OpenLoading();
-        // $.ajax({
-        //     type: "POST",
-        //     url: "/DictionaryList/dic-storeinfoload",
-        //     data: { "index": index, "storeName": StoreSrarchName, "pageSize": 10, "districtName": DistrictSearchName, "gscopeName": GscopeSearchName },
-        //     success: function (res) {
-        //         if (res != null) {
-        //             if (res.Message != null) {
-        //                 layui.use(['layer', 'form'], function () { layer.msg(res.Message, { icon: 2 }); });
-        //                 CloseLoading();
-        //                 return;
-        //             }
-        //             $(".StoreInfo").empty();
-        //             if ($(res["Data"]).length > 0) {
-        //                 $(res["Data"]).each(function (index, value) {
-        //                     var time = res["Data"][index].UpdateTime;
-        //                     var timestr = new Date(parseInt(time) * 1000);
-        //                     var times = timestr.toLocaleString().replace(/年|月/g, "-").replace(/日/g, " ");
-        //                     res["Data"][index].UpdateTime = times;
-        //                 });
-        //
-        //                 $("#StoreLoadtmp").tmpl(res["Data"]).appendTo(".StoreInfo");
-        //
-        //                 $(".op-del").bind("click", StoreDele);
-        //                 $(".op-edit").bind("click", StoreEdit);
-        //                 $(".LookDetails").bind("click", LookDetails)
-        //
-        //             } else {
-        //                 var notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
-        //                 $(notHtml).appendTo(".StoreInfo");
-        //             }
-        //             pagecount = Math.ceil(res.TotalCount / 10);
-        //             DataCount = res.TotalCount;
-        //             if ($(".pageCount").text() != "") { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); };
-        //             if (pagezt == 0) {
-        //                 FyCSH();
-        //             }
-        //             CloseLoading();
-        //         }
-        //     },
-        //     error: function () {
-        //         layer.msg('加载失败', { icon: 2 });
-        //     }
-        // });
+    $(".layui-field-box a").eq(6).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
+    function StoreInfoLoab () {
+        OpenLoading();
+        $.ajax({
+            type: "POST",
+            url: "store/searchStore",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify(
+                {
+                    "districtNameMatch": DistrictSearchName,
+                    "gscopeNameMatch": GscopeSearchName,
+                    "pageIndex": index,
+                    "pageSize": 10,
+                    "storeNameMatch": StoreSrarchName
+                }
+            ),
+            success: function (res) {
+                if (res != null) {
+                    if (res.message != null) {
+                        layui.use(['layer', 'form'], function () { layer.msg(res.message, { icon: 2 }); });
+                        CloseLoading();
+                        return;
+                    }
+                    $(".StoreInfo").empty();
+                    let data = res.result.list;
+                    if (data.length > 0) {
+                        $("#StoreLoadtmp").tmpl(data).appendTo(".StoreInfo");
+                        $(".op-del").bind("click", StoreDele);
+                        $(".op-edit").bind("click", StoreEdit);
+                        $(".LookDetails").bind("click", LookDetails)
+
+                    } else {
+                        let notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
+                        $(notHtml).appendTo(".StoreInfo");
+                    }
+                    pagecount = Math.ceil(res.result.total / 10);
+                    DataCount = res.result.total;
+                    if ($(".pageCount").text() != "") { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); };
+                    if (pagezt == 0) {
+                        FyCSH();
+                    }
+                    CloseLoading();
+                }
+            },
+            error: function () {
+                layer.msg('加载失败', { icon: 2 });
+            }
+        });
     }
     StoreInfoLoab();
 
@@ -90,21 +92,22 @@ $(function () {
 
     });
 
-
     /*门店新增*/
-    var StoreAdd = function (StoreModelJson) {
+    function StoreAdd (StoreModelJson) {
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-storeadd",
+            url: "store/addStation",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
             data: StoreModelJson,
             success: function (res) {
-                if (res.ResultNo == "0") {
+                if (res.resultNo == 0) {
                     layer.msg('新增门店成功', { icon: 1 });
                     Sto_EstateIndex = 1;
                     layer.close(closeindex);
                     StoreInfoLoab();
                 } else {
-                    layer.msg(res.Message, { icon: 2 });
+                    layer.msg(res.message, { icon: 2 });
                 }
             },
             error: function () {
@@ -114,17 +117,19 @@ $(function () {
     }
 
     /*门店删除*/
-    var DeleteStore = function (StoreID) {
+    function DeleteStore(StoreID) {
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-storedelete",
-            data: { "storeId": StoreID },
+            url: "store/deleteStore",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify({ "storeId": StoreID }),
             success: function (res) {
-                if (res == "0") {
+                if (res.result > 0) {
                     layer.msg('删除成功', { icon: 1 });
                     StoreInfoLoab();
                 } else {
-                    layer.msg(res.Message, { icon: 2 });
+                    layer.msg(res.message, { icon: 2 });
                 }
             },
             error: function () {
@@ -132,87 +137,110 @@ $(function () {
             }
         });
     }
+
     /*设置板块*/
-    var GscopeSelect = function (sectionItem, id) {
+    function GscopeSelect (sectionItem, id) {
         $(sectionItem).empty();
-        var Gscope = sysParam.Gscope;
-        $(sectionItem).append("<option value='all'>请选择板块</option>");
-        $(Gscope).each(function (index, value) {
-            if (Gscope[index].DistrictID == id) {
-                $(sectionItem).append("<option value='" + (Gscope[index].GscopeID || "") + "'>" + (Gscope[index].GscopeName || "") + "</option>");
+        $.ajax({
+            type: "POST",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            url: "block/getGScopeByDistrictId",
+            data: JSON.stringify(
+                {
+                    "districtID": id
+                }
+            ),
+            success: function (res) {
+                if (res != null) {
+                    let data = res.result;
+                    if (data.length > 0) {
+                        $(sectionItem).append("<option value='all'>请选择板块</option>");
+                        $(data).each(function (index, value) {
+                            if (data[index].districtID == id) {
+                                $(sectionItem).append("<option value='" + (data[index].gscopeID || "") + "'>" + (data[index].gscopeName || "") + "</option>");
+                            }
+                        });
+                        layui.use('form', function () {
+                            let form = layui.form();
+                            form.render("select");
+                        })
+                    }
+                }
+            },
+            error: function () {
+                layer.msg('加载失败', { icon: 2 });
             }
         });
-        layui.use('form', function () {
-            var form = layui.form();
-            form.render("select");
-        })
     }
 
     /*根据门店ID查询出门店信息*/
-    var GetStoreInfoByID = function (StoreID) {
+    function GetStoreInfoByID(StoreID) {
         OpenLoading();
         Sto_EstateIndex = 1;
         $.ajax({
-            type: "GET",
-            url: "/DictionaryList/dic-getstoreinfobyid",
-            data: { "storeId": StoreID },
+            type: "POST",
+            url: "store/getStoreById",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify({ "storeId": StoreID }),
             success: function (res) {
                 if (res != null) {
-                    if (res.ResultNo < 0) {
-                        layer.msg(res.Message, { icon: 3 });
+                    if (res.resultNo != 0) {
+                        layer.msg(res.message, { icon: 3 });
                         CloseLoading();
                         return;
                     }
-                    $(".StoreName").val(res.StoreName);
-                    $(".StoreTEL").val(res.StoreTEL);
-                    $(".Longitudes").val(res.Longitudes);
-                    $(".Latitudes").val(res.Latitudes);
-                    $(".StoreAddress").val(res.StoreAddress);
-                    $(".StorInfo").val(res.StoreInfo);
-                    $(".StoreHonor").val(res.StoreHonor);
-                    $('.Status').val(res.Status);
-                    $('.CentaBoxSwitch').val(res.CentaBoxSwitch == 1 ? "true" : "false");
-                    $(".DIsName").find("input").val(res.DistrictName);
-                    $(".Disnames").val(res.DistrictID);
-
+                    let obj = res.result;
+                    $(".StoreName").val(obj.storeName);
+                    $(".StoreTEL").val(obj.storeTEL);
+                    $(".Longitudes").val(obj.longitudes);
+                    $(".Latitudes").val(obj.latitudes);
+                    $(".StoreAddress").val(obj.storeAddress);
+                    $(".StorInfo").val(obj.storeInfo);
+                    $(".StoreHonor").val(obj.storeHonor);
+                    $('.Status').val(obj.status);
+                    $('.CentaBoxSwitch').val(obj.centaBoxSwitch == 1 ? "true" : "false");
+                    $(".DIsName").find("input").val(obj.districtName);
+                    $(".Disnames").val(obj.districtID);
                     $(".StoreID").val(StoreID);
-                    $(".CreateTime").val(res.CreateTime);
-                    $(".UpdateTime").val(res.UpdateTime);
+                    $(".CreateTime").val(obj.createTime);
+                    $(".UpdateTime").val(obj.updateTime);
+                    $(".StoName").text(obj.storeName);
+                    $(".StorePhone").text(obj.storeTEL);
+                    $(".District").text(obj.districtName);
+                    $(".Gscope").text(obj.gscopeName);
+                    $(".StoreLongitudes").text(obj.longitudes);
+                    $(".StoreLatitudes").text(obj.latitudes);
+                    $(".StoAddress").text(obj.storeAddress);
+                    $('.StoStatus').text(obj.status == "0" ? "营运" : obj.status == "1" ? "休眠" : obj.status == "1" ? "撤铺" : "");
+                    $('.StoCentaBoxSwitch').text(obj.centaBoxSwitch == 1 ? "开启" :"关闭");
+                    (obj.storeInfo != null ? $(".StoreIntroduce").text(obj.storeInfo) : $(".StoreIntroduce").text("暂无简介"));
+                    (obj.StoreHonor != null ? $(".Stohonor").text(obj.storeHonor) : $(".Stohonor").text("暂无荣誉"));
 
-                    $(".StoName").text(res.StoreName);
-                    $(".StorePhone").text(res.StoreTEL);
-                    $(".District").text(res.DistrictName);
-                    $(".Gscope").text(res.GscopeName);
-                    $(".StoreLongitudes").text(res.Longitudes);
-                    $(".StoreLatitudes").text(res.Latitudes);
-                    $(".StoAddress").text(res.StoreAddress);
-                    $('.StoStatus').text(res.Status == "0" ? "营运" : res.Status == "1" ? "休眠" : res.Status == "1" ? "撤铺" : "");
-                    $('.StoCentaBoxSwitch').text(res.CentaBoxSwitch == 1 ? "开启" :"关闭");
-                    (res.StoreInfo != null ? $(".StoreIntroduce").text(res.StoreInfo) : $(".StoreIntroduce").text("暂无简介"));
-                    (res.StoreHonor != null ? $(".Stohonor").text(res.StoreHonor) : $(".Stohonor").text("暂无荣誉"));
-
-
-                    if (res.HouseList.length > 0) {
-                        var EsName = res.HouseList[0].EstateName + "　";
+                    if (obj.houseList.length > 0) {
+                        var EsName = obj.houseList[0].estateName + "　";
                     } else {
                         $(".Estate").text("暂无主营小区");
                     }
-                    if (res.StoreInfo != null) {
-                        $(".num_jj").eq(1).text((500 - res.StoreInfo.length));
+                    if (obj.storeInfo != null) {
+                        $(".num_jj").eq(1).text((500 - obj.storeInfo.length));
                     }
-                    if (res.StoreHonor != null) {
-                        $(".num_ry").eq(1).text((500 - res.StoreHonor.length));
+                    if (obj.storeHonor != null) {
+                        $(".num_ry").eq(1).text((500 - obj.storeHonor.length));
                     }
 
-
-                    if (res.HouseList.length > 0) {
+                    if (obj.houseList.length > 0) {
                         $(".item-group .EsName").eq(1).attr("isselect", "true");
-                        $(".item-group .EsName").eq(1).val(res.HouseList[0].EstateName);
-                        $(".item-group .EsName").next().val(res.HouseList[0].EstateID)
-                        for (var i = 1; i < res.HouseList.length; i++) {
+                        $(".item-group .EsName").eq(1).val(obj.houseList[0].estateName);
+                        $(".item-group .EsName").next().val(obj.houseList[0].estateID)
+                        for (var i = 1; i < obj.houseList.length; i++) {
                             Sto_EstateIndex += 1;
-                            $(".layui-layer-page .StoreText").parent().parent().append('<div><input isselect="true" type="text" filters="fromDrop" placeholder="请输入小区名称.." value="' + res.HouseList[i].EstateName + '" autocomplete="off" class="layui-input StoreText"><input type="hidden" name="HouseIdList" value="' + res.HouseList[i].EstateID + '" autocomplete="off" class="layui-input StoreIDList"><span class="layui-btn item-operate   item-del"><i class="layui-icon">&#x1006;</i></span></div>');
-                            EsName += res.HouseList[i].EstateName + "　";
+                            $(".layui-layer-page .StoreText").parent().parent().append('<div>' +
+                                '<input isselect="true" type="text" filters="fromDrop" placeholder="请输入小区名称.." value="' + obj.HouseList[i].EstateName + '" autocomplete="off" class="layui-input StoreText">' +
+                                '<input type="hidden" name="HouseIdList" value="' + obj.HouseList[i].EstateID + '" autocomplete="off" class="layui-input StoreIDList">' +
+                                '<span class="layui-btn item-operate   item-del"><i class="layui-icon">&#x1006;</i></span></div>');
+                            EsName += obj.houseList[i].estateName + "　";
                         }
                         $(".Estate").text(EsName);
 
@@ -223,18 +251,17 @@ $(function () {
                         });
                     }
 
-                    var formL = $(".GsID").parents("form")[0] || $();
-                    var sectionItem = $(formL).find("select[name='GscopeID']")[0];
-                    /*$(sectionItem).append("<option value='" + (res.GscopeID || "") + "'>" + (res.GscopeName || "") + "</option>");*/
-                    var Gscopefo = sysParam.Gscope;
-                    $(Gscopefo).each(function (e, i) { if (res.DistrictID == i.DistrictID) { $(sectionItem).append("<option value='" + (i.GscopeID || "") + "'>" + (i.GscopeName || "") + "</option>"); } });
-                    $(".GsName").find("input").val(res.GscopeName);
-                    $(".GsID").val(res.GscopeID);
+                    // var formL = $(".GsID").parents("form")[0] || $();
+                    // var sectionItem = $(formL).find("select[name='GscopeID']")[0];
+                    // var Gscopefo = sysParam.Gscope;
+                    // $(Gscopefo).each(function (e, i) { if (obj.DistrictID == i.DistrictID) { $(sectionItem).append("<option value='" + (i.GscopeID || "") + "'>" + (i.GscopeName || "") + "</option>"); } });
+
+                    $(".GsName").find("input").val(obj.gscopeName);
+                    $(".GsID").val(obj.gscopeID);
                     layui.use('form', function () {
                         var form = layui.form();
                         form.render("select");
                     })
-
                     CloseLoading();
                 } else {
                     layer.msg("门店数据加载失败", { icon: 2 });
@@ -246,31 +273,35 @@ $(function () {
         });
     }
     /*修改门店信息*/
-    var StoreInfoEdit = function (UpdateStoreModel) {
+    function StoreInfoEdit (UpdateStoreModel) {
         $.ajax({
             type: "POST",
             url: "/DictionaryList/dic-updatestore",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
             data: UpdateStoreModel,
             success: function (res) {
-                if (res.ResultNo == "0") {
+                if (res.resultNo == "0") {
                     layer.msg("修改成功", { icon: 1 });
                     layer.close(closeindex);
                     Sto_EstateIndex = 1;
                     StoreInfoLoab();
                 } else {
-                    layer.msg(res.Message, { icon: 2 });
+                    layer.msg(res.message, { icon: 2 });
                 }
             }
         });
     }
     /*检查门店是否存在*/
-    var checkStoreName = function (storeName, storeId) {
+    function checkStoreName(storeName, storeId) {
         $.ajax({
             type: "POST",
-            url: "/DictionaryList/dic-checkstorename",
-            data: { "storeName": storeName, "storeId": storeId },
+            url: "store/checkStoreName",
+            dataType: "json",
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify({ "storeName": storeName, "storeId": storeId }),
             success: function (res) {
-                if (res.Result == "True") {
+                if (res.result) {
                     layer.msg("该门店已经存在", { icon: 2 });
                 }
             },
@@ -280,26 +311,20 @@ $(function () {
         });
     }
 
-    /*控件初始化 表单、菜单、分页组件等*/
-    layui.use('element', function () {
-        var element = layui.element();
-    });
-
 
     /*分页初始化*/
-    var FyCSH = function () {
+    function FyCSH() {
         pagezt = 1;
         layui.use(['laypage', 'layer'], function () {
             var laypage = layui.laypage,
                 layer = layui.layer;
-
             laypage({
                 cont: 'page',
                 pages: pagecount,
                 skin: '#BC0000',
                 jump: function (obj, first) {
                     /*得到了当前页，用于向服务端请求对应数据*/
-                    var curr = obj.curr;
+                    let curr = obj.curr;
                     if (curr == index) { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); return; } /*阻止二次查询*/
                     index = curr;
                     StoreInfoLoab();
@@ -311,7 +336,7 @@ $(function () {
 
     var esname;
     /*修改弹窗*/
-    var StoreEdit = function () {
+    function StoreEdit() {
         Editstate = 1;
         StoreKeyID = $(this).attr("keyid");
         var index = layer.open({
@@ -335,9 +360,10 @@ $(function () {
                 $.ajax({
                     type: "POST",
                     url: "/EstateManage/estate-list",
+                    dataType: "json",
+                    contentType: "application/json;charset=utf-8",
                     data: request,
                     success: function (res) {
-                        var obj = res["Data"];
                         response($.map(res["Data"], function (item) {
                             return { label: item.EstateName + "-" + item.DistrictName, value: item.EstateName, EstID: item.EstateID }
                         }));
@@ -362,9 +388,10 @@ $(function () {
                     $.ajax({
                         type: "POST",
                         url: "/EstateManage/estate-list",
+                        dataType: "json",
+                        contentType: "application/json;charset=utf-8",
                         data: request,
                         success: function (res) {
-                            var obj = res["Data"];
                             response($.map(res["Data"], function (item) {
                                 return { label: item.EstateName + "-" + item.DistrictName, value: item.EstateName, EstID: item.EstateID }
                             }));
@@ -404,7 +431,6 @@ $(function () {
             });
         }
 
-
         $(".layui-layer-content").on("click", ".item-del", function () {
             Sto_EstateIndex -= 1;
             layer.close($(this).prev().prev().attr("tipsid"))
@@ -416,17 +442,7 @@ $(function () {
                 form = layui.form();
             form.render('select'); /*刷新select选择框渲染*/
         });
-
-
-
         closeindex = index;
-
-        /*检查门店是否存在*/
-        /*
-        $(".StoreName").eq(1).blur(function () {
-            checkStoreName($(".StoreName").eq(1).val(), StoreKeyID);
-        });*/
-
         /*取消添加门店*/
         $(".cancelAdd").click(function () {
             layer.close(index);
@@ -458,6 +474,8 @@ $(function () {
                 $.ajax({
                     type: "POST",
                     url: "/EstateManage/estate-list",
+                    dataType: "json",
+                    contentType: "application/json;charset=utf-8",
                     data: request,
                     success: function (res) {
                         var obj = res["Data"];
@@ -484,6 +502,8 @@ $(function () {
                     $.ajax({
                         type: "POST",
                         url: "/EstateManage/estate-list",
+                        dataType: "json",
+                        contentType: "application/json;charset=utf-8",
                         data: request,
                         success: function (res) {
                             var obj = res["Data"];
@@ -565,6 +585,7 @@ $(function () {
         /*新增-修改获取值*/
         form.on('submit(go)', function (data) {
             var Model = data.field;
+            let fields = data.aFields;
             if (Editstate == 1) {
                 layer.confirm('确定要修改当前信息吗？', {
                     btn: ['确认', '取消']

@@ -6,7 +6,7 @@ import lombok.Data;
  * DB 搜索实体
  * */
 @Data
-public class BusinessDistrictCriteria {
+public class BusinessDistrictCriteria extends BaseCriteria {
 
     public Integer cityId;
     /**
@@ -20,5 +20,10 @@ public class BusinessDistrictCriteria {
     /**
      * 行政区id
      */
-    public String orderBySQL = " Sequence ASC ,UpdateTime DESC ";
+    public String orderBySQL = orderBySQL();
+
+    @Override
+    public String orderBySQL() {
+        return " Sequence ASC ,UpdateTime DESC ";
+    }
 }

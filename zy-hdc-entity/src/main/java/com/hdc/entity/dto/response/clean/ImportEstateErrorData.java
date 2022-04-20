@@ -2,6 +2,8 @@ package com.hdc.entity.dto.response.clean;
 
 import lombok.Data;
 
+import java.math.BigDecimal;
+
 /**
 *导入楼盘数据错误数据Dto定义
 **/

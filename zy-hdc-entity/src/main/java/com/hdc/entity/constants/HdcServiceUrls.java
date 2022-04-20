@@ -15,6 +15,7 @@ public class HdcServiceUrls {
     public static final String URL_DICTIONARY_DELETEDISTRICTBYID = "/district/deleteDistrictById";
     /** 添加行政区 */
     public static final String URL_DICTIONARY_ADDDISTRICT = "/district/addDistrict";
+    /** 行政区下拉 */
     public static final String URL_DICTIONARY_GETALLDISTRICT = "/district/getAllDistrict";
     /** 根据ID更新行政区信息 */
     public static final String URL_DICTIONARY_UPDATEDISTRICT = "/district/updateDistrict";
@@ -74,6 +75,70 @@ public class HdcServiceUrls {
     public static final String URL_STATION_GETSTATIONBYID = "/station/getStationById";
     /** 根据ID更新地铁站信息 */
     public static final String URL_STATION_UPDATESTATION = "/station/updateStation";
+
+    /** 门店搜索 */
+    public static final String URL_STORE_SEARCHSTORE = "/store/searchStore";
+    /** 添加门店信息 */
+    public static final String URL_STORE_ADDSTORE = "/store/addStore";
+    /** 根据门店id删除门店信息 */
+    public static final String URL_STORE_DELETESTORE = "/store/deleteStore";
+    /** 检查门店名是否重复 */
+    public static final String URL_STORE_CHECKSTORENAME = "/store/checkStoreName";
+    /** 根据id查找门店信息 */
+    public static final String URL_STORE_GETSTOREBYID = "/store/getStoreById";
+    /** 修改门店信息 */
+    public static final String URL_STORE_UPDATESTORE = "/store/updateStore";
+
+    /** 楼盘列表分页查询 */
+    public static final String URL_ESTATE_SEARCHESTATE = "/estate/searchEstate";
+
+
+
+
+
+
+    /** 业务行政区搜索 */
+    public static final String URL_BUSINESSDISTRICT_SEARCHBUSINESSDISTRICT = "/businessDistrict/searchBusinessDistrict";
+    /** 业务行政区下拉 */
+    public static final String URL_BUSINESSDISTRICT_GETALLBUSINESSDISTRICT = "/businessDistrict/getAllBusinessDistrict";
+    /** 添加业务行政区 */
+    public static final String URL_BUSINESSDISTRICT_ADDBUSINESSDISTRICT = "/businessDistrict/addBusinessDistrict";
+    /** 根据id业务行政区 */
+    public static final String URL_BUSINESSDISTRICT_DELETEBUSINESSDISTRICT = "/businessDistrict/deleteBusinessDistrict";
+    /** 检查业务行政区名字是否存在 */
+    public static final String URL_BUSINESSDISTRICT_CHECKBUSINESSDISTRICTNAME= "/businessDistrict/checkBusinessDistrictName";
+    /** 根据id查询业务行政区 */
+    public static final String URL_BUSINESSDISTRICT_GETBUSINESSDISTRICTBYID = "/businessDistrict/getBusinessDistrictById";
+    /** 更新业务行政区 */
+    public static final String URL_BUSINESSDISTRICT_UPDATEBUSINESSDISTRICT = "/businessDistrict/updateBusinessDistrict";
+    /** 枚举搜索 */
+    public static final String URL_ENUM_SEARCHENUM = "/enum/searchEnum";
+    /** 枚举项搜索 */
+    public static final String URL_ENUM_SEARCHENUMITEM = "/enumItem/searchEnumItem";
+
+    /** 批量添加枚举项 */
+    public static final String URL_ENUM_BATCHADDENUMITEM = "/enumItem/batchAddEnumItem";
+    /** 批量修改、删除枚举项 */
+    public static final String URL_ENUM_BATCHDELETEANDUPDATEENUMITEM = "/enumItem/batchDeleteAndUpdateEnumItem";
+    /** 检查枚举项名字是否存在 */
+    public static final String URL_ENUM_CHECKENUMITEMNAME = "/enumItem/checkEnumItemName";
+
+
+
+
+
+
+
+
+
+    /** 回收站搜索*/
+    public static final String URL_RECYCLEBIN_SEARCHRECYCLEBIN = "/recycleBin/searchRecycleBin";
+    /** 回收站删除*/
+    public static final String URL_RECYCLEBIN_BATCHDELETEHOUSE = "/recycleBin/batchDeleteHouse";
+    /** 回收站恢复*/
+    public static final String URL_RECYCLEBIN_BATCHRESTOREHOUSE = "/recycleBin/batchRestoreHouse";
+
+
 
 
 

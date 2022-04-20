@@ -1,0 +1,14 @@
+version: '2.3'
+services:
+  hdcservicesync:
+    image: docker.centaline.com.cn/hdc-java-service:v1.1.4
+    ports:
+      - 8036:8036
+    environment:
+      profile: uat-sz
+      JAVA_OPTS: -Xmx1g -Xmn512m -XX:+UseParallelGC
+    mem_limit: 2gb
+    memswap_limit: 2gb
+    cpus: 3
+    volumes:
+      - /opt/data/hdc/jwt:/opt/data/hdc/jwt

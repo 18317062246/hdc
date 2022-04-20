@@ -79,7 +79,7 @@ window.onload = function () {
         if (e.target.innerHTML == '恢复') {
             bg.style.display = "block";
             recovery.style.display = 'block';
-            // remove.style.display = 'none';
+            remove.style.display = 'none';
             sure.addEventListener('click', function () {
                 bg.style.display = 'none'
             })
@@ -93,7 +93,7 @@ window.onload = function () {
         if (e.target.innerHTML == '删除') {
             bg.style.display = 'block';
             remove.style.display = 'block';
-            // recovery.style.display = "none";
+            recovery.style.display = "none";
 
             sure.addEventListener('click', function () {
                 e.target.parentNode.parentNode.remove()
@@ -107,6 +107,5 @@ window.onload = function () {
             })
         }
     })
-
 
 }

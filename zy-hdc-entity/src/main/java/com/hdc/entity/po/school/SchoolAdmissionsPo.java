@@ -36,7 +36,7 @@ public class SchoolAdmissionsPo {
     /**
      * 是否删除
      **/
-    public Boolean isDelete;
+    public Boolean isDelete = false;
 
 
     /**

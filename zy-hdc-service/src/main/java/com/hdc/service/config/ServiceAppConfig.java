@@ -27,4 +27,14 @@ public class ServiceAppConfig {
     @Value("${hdc.server.api.aPlusRoleApi}")
     public String URL_APlusRoleApi;
 
+    /**
+     * 第三方认证
+     * */
+    @Value("${hdc.third.auth.username}")
+    public String THIRD_AUTH_USERNAME;
+    /**
+     * 第三方认证
+     * */
+    @Value("${hdc.third.auth.password}")
+    public String THIRD_AUTH_PASSWORD;
 }

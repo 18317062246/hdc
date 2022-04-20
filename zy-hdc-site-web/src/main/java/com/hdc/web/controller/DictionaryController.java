@@ -2,19 +2,27 @@ package com.hdc.web.controller;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.businessDistrict.*;
 import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.dto.request.district.*;
+import com.hdc.entity.dto.request.enumItem.*;
+import com.hdc.entity.dto.request.estate.SearchEstateRequest;
 import com.hdc.entity.dto.request.gscope.*;
 import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.dto.request.station.*;
+import com.hdc.entity.dto.request.store.*;
 import com.hdc.entity.po.baseInfo.*;
-import com.hdc.entity.vo.DistrictView;
+import com.hdc.entity.po.enumItem.EnumItemPo;
+import com.hdc.entity.po.enumItem.EnumPo;
+import com.hdc.entity.po.estate.EstatePo;
+import com.hdc.web.config.WebPageConfig;
 import com.hdc.web.service.DictionaryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import javax.annotation.Resource;
 import java.util.List;
 
 @Controller
@@ -23,6 +31,9 @@ public class DictionaryController {
 
     @Autowired
     private DictionaryService dictionaryService;
+
+    @Resource
+    private WebPageConfig webPageConfig;
 
     /**
      * 字典参数-官网行政区
@@ -44,7 +55,7 @@ public class DictionaryController {
 
     @PostMapping("district/getDisInfoById")
     @ResponseBody
-    public DataResult<DistrictView> getDisInfoById(@RequestBody GetDistrictByIdRequest request) {
+    public DataResult<DistrictPo> getDisInfoById(@RequestBody GetDistrictByIdRequest request) {
         return dictionaryService.getDisInfoById(request);
     }
 
@@ -81,9 +92,9 @@ public class DictionaryController {
     public String regions(Model model) {
         model.addAttribute("urlRouteName","dictionaryList");
         model.addAttribute("Title","字典参数");
-        GetAllDistrictRequest request = new GetAllDistrictRequest();
-        request.setDistrictNameMatch("");
-        DataResult<List<DistrictPo>> dataResult = dictionaryService.getAllDistrict(request);
+        GetAllBusinessDistrictRequest request = new GetAllBusinessDistrictRequest();
+        request.setBusinessDistrictName("");
+        DataResult<List<BusinessDistrictPo>> dataResult = dictionaryService.getAllBusinessDistrict(request);
         model.addAttribute("districtViewModel", dataResult.getResult());
         return "dictionaryManage/regions";
     }
@@ -254,7 +265,7 @@ public class DictionaryController {
 
     @PostMapping("station/addStation")
     @ResponseBody
-    public DataResult<Integer> updateLine(@RequestBody AddStationRequest request) {
+    public DataResult<Integer> addStation(@RequestBody AddStationRequest request) {
         return dictionaryService.addStation(request);
     }
 
@@ -290,7 +301,48 @@ public class DictionaryController {
     @GetMapping("store")
     public String store(Model model) {
         model.addAttribute("urlRouteName","dictionaryList");
+        GetAllDistrictRequest request = new GetAllDistrictRequest();
+        request.setDistrictNameMatch("");
+        DataResult<List<DistrictPo>> dataResult = dictionaryService.getAllDistrict(request);
+        model.addAttribute("districtViewModel", dataResult.getResult());
+        model.addAttribute("keyBoxState", webPageConfig.keyBoxState);
         return "dictionaryManage/store";
+    }
+
+    @PostMapping("store/searchStore")
+    @ResponseBody
+    public DataResult<PageInfo<StorePo>> searchStore(@RequestBody SearchStoreRequest request) {
+        return dictionaryService.searchStore(request);
+    }
+
+    @PostMapping("store/addStation")
+    @ResponseBody
+    public DataResult<Integer> addStore(@RequestBody AddStoreRequest request) {
+        return dictionaryService.addStore(request);
+    }
+
+    @PostMapping("store/deleteStore")
+    @ResponseBody
+    public DataResult<Integer> deleteStore(@RequestBody DeleteStoreRequest request) {
+        return dictionaryService.deleteStore(request);
+    }
+
+    @PostMapping("store/checkStoreName")
+    @ResponseBody
+    public DataResult<Boolean> checkStoreName(@RequestBody CheckStoreNameRequest request) {
+        return dictionaryService.checkStoreName(request);
+    }
+
+    @PostMapping("store/getStoreById")
+    @ResponseBody
+    public DataResult<StorePo> getStoreById(@RequestBody GetStoreByIdRequest request) {
+        return dictionaryService.getStoreById(request);
+    }
+
+    @PostMapping("store/updateStore")
+    @ResponseBody
+    public DataResult<Integer> updateStore(@RequestBody UpdateStoreRequest request) {
+        return dictionaryService.updateStore(request);
     }
 
     /**
@@ -303,4 +355,89 @@ public class DictionaryController {
         model.addAttribute("urlRouteName","dictionaryList");
         return "dictionaryManage/baseInfo";
     }
+
+    @PostMapping("store/searchEstate")
+    @ResponseBody
+    public DataResult<PageInfo<EstatePo>> searchEstate(@RequestBody SearchEstateRequest request) {
+        return dictionaryService.searchEstate(request);
+    }
+
+    /**
+     * 字典参数-业务行政区
+     *
+     * @return
+     */
+    @GetMapping("businessDistrict")
+    public String businessDistrict(Model model) {
+        model.addAttribute("urlRouteName","dictionaryList");
+        return "dictionaryManage/businessDistrict";
+    }
+
+    @PostMapping("businessDistrict/searchBusinessDistrict")
+    @ResponseBody
+    public DataResult<PageInfo<BusinessDistrictPo>> searchBusinessDistrict(@RequestBody SearchBusinessDistrictRequest request) {
+        return dictionaryService.searchBusinessDistrict(request);
+    }
+
+    @PostMapping("businessDistrict/addBusinessDistrict")
+    @ResponseBody
+    public DataResult<Boolean> addBusinessDistrict(@RequestBody AddBusinessDistrictRequest request) {
+        return dictionaryService.addBusinessDistrict(request);
+    }
+
+    @PostMapping("businessDistrict/deleteBusinessDistrict")
+    @ResponseBody
+    public DataResult<Boolean> deleteBusinessDistrict(@RequestBody DeleteBusinessDistrictRequest request) {
+        return dictionaryService.deleteBusinessDistrict(request);
+    }
+
+    @PostMapping("businessDistrict/checkBusinessDistrictName")
+    @ResponseBody
+    public DataResult<Boolean> checkBusinessDistrictName(@RequestBody CheckBusinessDistrictNameRequest request) {
+        return dictionaryService.checkBusinessDistrictName(request);
+    }
+
+    @PostMapping("businessDistrict/updateBusinessDistrict")
+    @ResponseBody
+    public DataResult<Boolean> updateBusinessDistrict(@RequestBody UpdateBusinessDistrictRequest request) {
+        return dictionaryService.updateBusinessDistrict(request);
+    }
+
+    @PostMapping("businessDistrict/getBusinessDistrictById")
+    @ResponseBody
+    public DataResult<BusinessDistrictPo> getBusinessDistrictById(@RequestBody GetBusinessDistrictByIdRequest request) {
+        return dictionaryService.getBusinessDistrictById(request);
+    }
+
+    @PostMapping("enum/searchEnum")
+    @ResponseBody
+    public DataResult<List<EnumPo>> searchEnum(@RequestBody SearchEnumRequest request) {
+        return dictionaryService.searchEnum(request);
+    }
+
+    @PostMapping("enum/searchEnumItem")
+    @ResponseBody
+    public DataResult<List<EnumItemPo>> searchEnumItem(@RequestBody SearchEnumItemRequest request) {
+        return dictionaryService.searchEnumItem(request);
+    }
+
+    @PostMapping("enum/batchAddEnumItem")
+    @ResponseBody
+    public DataResult<Boolean> batchAddEnumItem(@RequestBody BatchAddEnumItemRequest request) {
+        return dictionaryService.batchAddEnumItem(request);
+    }
+
+    @PostMapping("enum/batchDeleteAndUpdateEnumItem")
+    @ResponseBody
+    public DataResult<Boolean> batchDeleteAndUpdateEnumItem(@RequestBody BatchDeleteAndUpdateEnumItemRequest request) {
+        return dictionaryService.batchDeleteAndUpdateEnumItem(request);
+    }
+
+    @PostMapping("enum/checkEnumItemName")
+    @ResponseBody
+    public DataResult<Boolean> checkEnumItemName(@RequestBody CheckEnumItemNameRequest request) {
+        return dictionaryService.checkEnumItemName(request);
+    }
+
+
 }

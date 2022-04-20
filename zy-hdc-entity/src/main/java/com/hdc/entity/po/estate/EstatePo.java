@@ -271,18 +271,20 @@ public class EstatePo {
     /**
      * 竣工年份
      **/
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date completedYear;
 
     /**
      * 经度
      **/
-    public Float longitudes;
+    public Float longitudes = 0f;
 
 
     /**
      * 纬度
      **/
-    public Float latitudes;
+    public Float latitudes = 0f;
 
     /**
      * 栋座总数

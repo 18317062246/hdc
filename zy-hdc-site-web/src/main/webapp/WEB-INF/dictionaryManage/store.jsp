@@ -14,22 +14,20 @@
     <jsp:include page="../include/top.jsp"/>
     <script type="text/x-jquery-tmpl" id="StoreLoadtmp">
         <tr>
-            <td style="width:160px;white-space:inherit;"><a class="LookDetails" keyid="${StoreID}">${StoreName}</a></td>
-            <td>${DistrictName}</td>
-            <td>${GscopeName}</td>
-            <td style="width:300px;white-space:inherit;">${StoreAddress}</td>
-            <td>${StoreTEL}</td>
-            <td>${UpdateTime}</td>
+            <td style="width:160px;white-space:inherit;"><a class="LookDetails" keyid="{{= storeID}}">{{= storeName}}</a></td>
+            <td>{{= districtName}}</td>
+            <td>{{= gscopeName}}</td>
+            <td style="width:300px;white-space:inherit;">{{= storeAddress}}</td>
+            <td>{{= storeTEL}}</td>
+            <td>{{= updateTime}}</td>
             <td class="nowarp">
-                <button class="layui-btn layui-btn-primary layui-btn-small op-edit" keyid="${StoreID}">编辑</button>
-                <button class="layui-btn layui-btn-primary  layui-btn-small op-del" keyid="${StoreID}">删除</button>
+                <button class="layui-btn layui-btn-primary layui-btn-small op-edit" keyid="{{= storeID}}">编辑</button>
+                <button class="layui-btn layui-btn-primary  layui-btn-small op-del" keyid="{{= storeID}}">删除</button>
             </td>
         </tr>
     </script>
     <div class="c-right">
-
         <div class="container">
-
             <fieldset class="layui-elem-field" style="text-align: left;">
                 <legend>字典参数- 门店</legend>
                 <jsp:include page="./partialDis.jsp"/>
@@ -107,12 +105,9 @@
                                 <div class="layui-input-block DIsName">
                                     <select name="DistrictID" isrequired id="DistrictName" class="Disnames" lay-filter="DiName">
                                         <option value="all">请选择行政区</option>
-                                        @{
-                                        for (int i = 0; i < ViewBag.xzq.Data.Count; i++)
-                                        {
-                                        <option value="@ViewBag.xzq.Data[i].DistrictID">@ViewBag.xzq.Data[i].DistrictName</option>
-                                        }
-                                        }
+                                        <c:forEach items="${districtViewModel}" var="model">
+                                            <option value="${model.districtID}">${model.districtName}</option>
+                                        </c:forEach>
                                     </select>
                                 </div>
                             </div>
@@ -176,18 +171,17 @@
                             </div>
                         </td>
                         <td>
-                            @if (Config.Instance.BizUnit.DefControl.KeyBoxState)
-                            {
-                            <div class="layui-form-item">
-                                <label class="layui-form-label">钥匙箱状态</label>
-                                <div class="layui-input-block">
-                                    <select name="CentaBoxSwitch" class="CentaBoxSwitch">
-                                        <option value="false">关闭</option>
-                                        <option value="true">开启</option>
-                                    </select>
+                            <c:if test="${keyBoxState}">
+                                <div class="layui-form-item">
+                                    <label class="layui-form-label">钥匙箱状态</label>
+                                    <div class="layui-input-block">
+                                        <select name="CentaBoxSwitch" class="CentaBoxSwitch">
+                                            <option value="false">关闭</option>
+                                            <option value="true">开启</option>
+                                        </select>
+                                    </div>
                                 </div>
-                            </div>
-                            }
+                            </c:if>
                         </td>
                     </tr>
                     <tr>
@@ -259,26 +253,24 @@
                     <td class="StoreLatitudes"></td>
                 </tr>
                 <tr>
-
-                    @if (Config.Instance.BizUnit.DefControl.KeyBoxState)
-                    {
-                    <td>
-                        运营状态：
-                    </td>
-                    <td class="StoStatus"></td>
-                    <td>
-                        钥匙箱状态
-                    </td>
-                    <td class="StoCentaBoxSwitch"></td>
-
-                    }
-                    else
-                    {
-                    <td>
-                        运营状态：
-                    </td>
-                    <td colspan="3" class="StoStatus"></td>
-                    }
+                    <c:choose>
+                        <c:when test="${keyBoxState}">
+                            <td>
+                                运营状态：
+                            </td>
+                            <td class="StoStatus"></td>
+                            <td>
+                                钥匙箱状态
+                            </td>
+                            <td class="StoCentaBoxSwitch"></td>
+                        </c:when>
+                        <c:otherwise>
+                            <td>
+                                运营状态：
+                            </td>
+                            <td colspan="3" class="StoStatus"></td>
+                        </c:otherwise>
+                    </c:choose>
                 </tr>
                 <tr>
                     <td>主营小区：</td>

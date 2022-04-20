@@ -107,12 +107,12 @@ public class SchoolPo {
     /**
      * 经度
      **/
-    public Float longitudes;
+    public Float longitudes = 0f;
 
     /**
      * 纬度
      **/
-    public Float latitudes;
+    public Float latitudes = 0f;
 
     /**
      * 创建时间（时间戳）

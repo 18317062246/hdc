@@ -66,7 +66,6 @@ public class BusinessZoneDao implements IBaseDao<BusinessZonePo, Integer> {
      * 搜索片区
      */
     public PageInfo<BusinessZonePo> searchByCriteria(BusinessZoneCriteria search) {
-        search.setCityId(authUserUtils.getCurrentCityId());
         PageHelper.startPage(search.getPageIndex(), search.getPageSize());
         List<BusinessZonePo> resultList = businessZoneMapper.searchByCriteria(search);
         PageInfo<BusinessZonePo> pageResult = new PageInfo<BusinessZonePo>(resultList);
