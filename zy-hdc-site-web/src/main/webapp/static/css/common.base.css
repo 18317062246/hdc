@@ -14,3 +14,8 @@
 .c-left .layui-nav .layui-nav-item a {
     padding: 0px 0px !important;
 }
+
+.selects-div{
+    width: 180px;
+    height: 25px;
+}

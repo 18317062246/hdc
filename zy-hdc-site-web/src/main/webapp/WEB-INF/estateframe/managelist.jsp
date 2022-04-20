@@ -38,7 +38,7 @@
     <div class="quitBtn">退出</div>
 </div>
 <!-- left side-->
-<div class="c-center">
+<div class="c-center layui-form">
     <div class="c-left">
         <ul class="layui-nav layui-nav-tree" lay-filter="test">
             <li class="layui-nav-item">
@@ -85,68 +85,67 @@
                 <li>通盘房源</li>
                 <li>房源详情</li>
             </ul>
-            <!-- 内容展开部分 需要再打开注释-->
-            <!-- <div class="layui-tab-content">
-              <div class="layui-tab-item layui-show">内容1</div>
-              <div class="layui-tab-item">内容2</div>
-              <div class="layui-tab-item">内容3</div>
-            </div> -->
         </div>
 
         <div class="font-one">楼盘框架</div>
         <!-- 各种表单选择框 -->
         <div class="main-top">
-            <select class="selects" name="city" lay-verify="" style="width: 120px; height: 26px;">
-                <option value="">全部城区</option>
-                <option value="010">北京</option>
-                <option value="021">上海</option>
-                <option value="0571">杭州</option>
-            </select>
-            <select class="selects" name="city" lay-verify="" style="width: 120px; height: 26px;">
-                <option value="">全部城区类型</option>
-                <option value="010">北京</option>
-                <option value="021">上海</option>
-                <option value="0571">杭州</option>
-            </select>
-            <select class="selects-three" name="city" lay-verify="" style="width: 120px; height: 26px;">
-                <option value="">全部地理片区</option>
-                <option value="010">北京</option>
-                <option value="021">上海</option>
-                <option value="0571">杭州</option>
-            </select>
-            <select class="selects-four" name="city" lay-verify="" style="width: 120px; height: 26px;">
-                <option value="">全部锁定</option>
-                <option value="010">北京</option>
-                <option value="021">上海</option>
-                <option value="0571">杭州</option>
-            </select>
-            <select class="selects" name="city" lay-verify="">
-                <option value="">全部物业类型</option>
-                <option value="010">北京</option>
-                <option value="021">上海</option>
-                <option value="0571">杭州</option>
-            </select>
-            <select class="selects" name="city" lay-verify="" style="width: 270px; height: 26px;">
-                <option value="">大盘名</option>
-                <option value="010">北京</option>
-                <option value="021">上海</option>
-                <option value="0571">杭州</option>
-            </select>
+            <div class="layui-inline selects-div">
+                <select class="selects"  name="selectCity" lay-verify="" lay-filter="selectCity">
+                    <option value="-1">城市</option>
+                </select>
+            </div>
+            <div class="layui-inline selects-div" >
+                <select class="selects" name="selectDistrict" id="selectDistrict" lay-verify="" lay-filter="selectDistrict">
+                    <option value="-1">行政区</option>
+                </select>
+            </div>
+            <div class="layui-inline selects-div" >
+                <select class="selects" name="selectRegionSectionChange" id="selectRegionSectionChange" lay-verify="" lay-filter="selectRegionSectionChange">
+                    <option value="region">地理片区</option>
+                    <option value="section">板块</option>
+                </select>
+            </div>
+            <div class="layui-inline selects-div" >
+                <select class="selects" name="selectRegionSection" id="selectRegionSection" lay-verify="" lay-filter="selectRegionSection">
+                    <option value="-1">地理片区</option>
+                </select>
+            </div>
+            <div class="layui-inline selects-div" >
+                <select class="selects" name="selectLock" id="selectLock" lay-verify="" lay-filter="selectLock">
+                    <option value="-1">锁定</option>
+                    <option value="1">是</option>
+                    <option value="2">否</option>
+                </select>
+            </div>
+            <div class="layui-inline selects-div" >
+                <select class="selects" name="selectPropertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
+                    <option value="-1">物业类型</option>
+                </select>
+            </div>
+            <div class="layui-inline selects-div" >
+                <select class="selects" name="communityName" lay-verify="">
+                    <option value="communityName">大盘名</option>
+                </select>
+            </div>
+            <div class="layui-inline selects-div">
+                <input type="text" placeholder="" id="communityName" class="layui-input" />
+            </div>
 
             <!-- 2个按钮 -->
             <div class="btns">
-                <button class="search">搜索</button>
-                <button class="reset">重置</button>
+                <input type="button" class="search" id="btnSearch"  value="搜索"/>
+                <input type="button" class="reset" id="btnReset"  value="重置"/>
             </div>
         </div>
 
         <!-- 下方表格 -->
         <div class="main-bottom">
             <div class="main-bottom-btns">
-                <div>导入</div>
-                <div>全部导出</div>
-                <div id="addFramework">新增一手框架</div>
-                <div id="addFramework">新增二手框架</div>
+                <div id="import">导入</div>
+                <div id="export">全部导出</div>
+                <div id="addFramework"><a href="/estateframe/manage/edit"  target="_blank">新增一手框架</a></div>
+                <div id="addFramework"><a href="/estateframe/manage/edit"  target="_blank">新增二手框架</a></div>
             </div>
             <table class="layui-table" lay-even="" lay-skin="nob">
                 <thead>
@@ -164,156 +163,7 @@
                     <th>操作</th>
                 </tr>
                 </thead>
-                <tbody>
-                <tr>
-                    <td>万峰嘉苑</td>
-                    <td>宝安区</td>
-                    <td>凉城江湾片区</td>
-                    <td>福田</td>
-                    <td>福荣路与滨河路交汇</td>
-                    <td>8</td>
-                    <td>1000</td>
-                    <td>是</td>
-                    <td>10/20</td>
-                    <td>1990</td>
-                    <td class="nowarp">
-                        <div>图片</div>
-                        <div>栋座</div>
-                        <div>转移区域</div>
-                        <div>删除</div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>万峰嘉苑</td>
-                    <td>宝安区</td>
-                    <td>凉城江湾片区</td>
-                    <td>福田</td>
-                    <td>福荣路与滨河路交汇</td>
-                    <td>8</td>
-                    <td>1000</td>
-                    <td>是</td>
-                    <td>10/20</td>
-                    <td>1990</td>
-                    <td class="nowarp">
-                        <div>图片</div>
-                        <div>栋座</div>
-                        <div>转移区域</div>
-                        <div>删除</div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>万峰嘉苑</td>
-                    <td>宝安区</td>
-                    <td>凉城江湾片区</td>
-                    <td>福田</td>
-                    <td>福荣路与滨河路交汇</td>
-                    <td>8</td>
-                    <td>1000</td>
-                    <td>是</td>
-                    <td>10/20</td>
-                    <td>1990</td>
-                    <td class="nowarp">
-                        <div>图片</div>
-                        <div>栋座</div>
-                        <div>转移区域</div>
-                        <div>删除</div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>万峰嘉苑</td>
-                    <td>宝安区</td>
-                    <td>凉城江湾片区</td>
-                    <td>福田</td>
-                    <td>福荣路与滨河路交汇</td>
-                    <td>8</td>
-                    <td>1000</td>
-                    <td>是</td>
-                    <td>10/20</td>
-                    <td>1990</td>
-                    <td class="nowarp">
-                        <div>图片</div>
-                        <div>栋座</div>
-                        <div>转移区域</div>
-                        <div>删除</div>
-                    </td>
-                </tr>
-
-
-                <tr>
-                    <td>万峰嘉苑</td>
-                    <td>宝安区</td>
-                    <td>凉城江湾片区</td>
-                    <td>福田</td>
-                    <td>福荣路与滨河路交汇</td>
-                    <td>8</td>
-                    <td>1000</td>
-                    <td>是</td>
-                    <td>10/20</td>
-                    <td>1990</td>
-                    <td class="nowarp">
-                        <div>图片</div>
-                        <div>栋座</div>
-                        <div>转移区域</div>
-                        <div>删除</div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>万峰嘉苑</td>
-                    <td>宝安区</td>
-                    <td>凉城江湾片区</td>
-                    <td>福田</td>
-                    <td>福荣路与滨河路交汇</td>
-                    <td>8</td>
-                    <td>1000</td>
-                    <td>是</td>
-                    <td>10/20</td>
-                    <td>1990</td>
-                    <td class="nowarp">
-                        <div>图片</div>
-                        <div>栋座</div>
-                        <div>转移区域</div>
-                        <div>删除</div>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>万峰嘉苑</td>
-                    <td>宝安区</td>
-                    <td>凉城江湾片区</td>
-                    <td>福田</td>
-                    <td>福荣路与滨河路交汇</td>
-                    <td>8</td>
-                    <td>1000</td>
-                    <td>是</td>
-                    <td>10/20</td>
-                    <td>1990</td>
-                    <td class="nowarp">
-                        <div>图片</div>
-                        <div>栋座</div>
-                        <div>转移区域</div>
-                        <div>删除</div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>万峰嘉苑</td>
-                    <td>宝安区</td>
-                    <td>凉城江湾片区</td>
-                    <td>福田</td>
-                    <td>福荣路与滨河路交汇</td>
-                    <td>8</td>
-                    <td>1000</td>
-                    <td>是</td>
-                    <td>10/20</td>
-                    <td>1990</td>
-                    <td class="nowarp">
-                        <div>图片</div>
-                        <div>栋座</div>
-                        <div>转移区域</div>
-                        <div>删除</div>
-                    </td>
-                </tr>
-
-
+                <tbody id="tdEstateFrameInfo">
 
                 </tbody>
             </table>
@@ -329,4 +179,22 @@
     </div>
 </div>
 </body>
+    <script type="text/x-jquery-tmpl" id="tdEstateFrameInfoTmpl" length="11">
+
+                <tr>
+                    <td><a href="/estateframe/building/manage/list?estateID={{= estateID}}">{{= estateName}}</a></td>
+                    <td>{{= districtName}}</td>
+                    <td>{{= businessZoneName}}</td>
+                    <td>{{= gscopeName}}</td>
+                    <td>{{= detailAddress}}</td>
+                    <td>{{= propertyUsage}}</td>
+                    <td>{{= buildingNum}}</td>
+                    <td>{{= propertyNumber}}</td>
+                    <td>{{= imgNum}}</td>
+                    <td>{{= estateSchoolNum}}</td>
+                    <td  class="nowarp">
+                        <div><a target="_blank" href="edit?estateID={{= estateID}}">编辑</a></div>
+                    </td>
+                </tr>
+    </script>
 </html>

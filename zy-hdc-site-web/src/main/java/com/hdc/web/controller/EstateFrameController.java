@@ -2,9 +2,9 @@ package com.hdc.web.controller;
 
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
-import com.hdc.entity.dto.request.estateFrame.QueryEstateFrameBuildingInfoListRequest;
-import com.hdc.entity.vo.EstateFrameDetailView;
-import com.hdc.entity.vo.EstateFrameInfoView;
+import com.hdc.entity.dto.request.community.QueryEstateFrameInfoListRequest;
+import com.hdc.entity.dto.request.estateFrame.*;
+import com.hdc.entity.vo.*;
 import com.hdc.web.service.EstateFrameService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
+
+import java.util.List;
 
 @Controller
 @RequestMapping("/estateframe")
@@ -26,6 +28,14 @@ public class EstateFrameController {
         output.addAttribute("Title","楼盘框架列表");
         return "estateframe/managelist";
     }
+
+    @RequestMapping("/info/list")
+    @ResponseBody
+    public PagingResult<EstateFrameInfoView> queryEstateFrameInfolist(@RequestBody QueryEstateFrameInfoListRequest request) {
+        PagingResult<EstateFrameInfoView> estateFrameInfos= estateFrameService.queryEstateFrameInfos(request);
+        return estateFrameInfos;
+    }
+
 
     @RequestMapping("/manage/edit")
     public String manageEdit(Model output,Integer estateID) {
@@ -42,21 +52,137 @@ public class EstateFrameController {
 
     @PostMapping("/detail/edit")
     @ResponseBody
-    public DataResult<Boolean> editCommunityDetail(@RequestBody EstateFrameDetailView estateFrameDetailView) {
+    public DataResult<Boolean> editEstateFrameDetail(@RequestBody EstateFrameDetailView estateFrameDetailView) {
         DataResult<Boolean> dataResult = estateFrameService.editEstateFrameDetail(estateFrameDetailView);
         return dataResult;
     }
 
-    @RequestMapping("/building/list")
-    public String buildinglist(Model output) {
+    @RequestMapping("/building/manage/list")
+    public String buildingmanagelist(Model output) {
         output.addAttribute("Title","楼盘框架栋座列表");
         return "estateframe/buildinglist";
     }
 
     @PostMapping("/building/info/list")
     @ResponseBody
-    public PagingResult<EstateFrameInfoView> queryEstateFrameBuildingInfoList(@RequestBody QueryEstateFrameBuildingInfoListRequest request) {
-        PagingResult<EstateFrameInfoView> pagingResult = estateFrameService.queryEstateFrameBuildingInfoList(request);
+    public PagingResult<EstateFrameBuildingInfoView> queryEstateFrameBuildingInfoList(@RequestBody QueryEstateFrameBuildingInfoListRequest request) {
+        PagingResult<EstateFrameBuildingInfoView> pagingResult = estateFrameService.queryEstateFrameBuildingInfoList(request);
         return pagingResult;
+    }
+
+    @PostMapping("/building/detail/edit")
+    @ResponseBody
+    public DataResult<Boolean> editEstateFrameBuildingDetail(@RequestBody List<EstateFrameBuildingDetailView> views) {
+        DataResult<Boolean> dataResult = estateFrameService.editEstateFrameBuildingDetail(views);
+        return dataResult;
+    }
+
+    @PostMapping("/building/detail")
+    @ResponseBody
+    public DataResult<EstateFrameBuildingDetailView> queryEstateFrameBuildingDetail(Integer buildingID) {
+        DataResult<EstateFrameBuildingDetailView> dataResult = estateFrameService.queryEstateFrameBuildingDetail(buildingID);
+        return dataResult;
+    }
+
+    @PostMapping("/building/delete")
+    @ResponseBody
+    public DataResult<Boolean> deleteEstateFrameBuilding(@RequestBody DelEstateFrameBuildingRequest request) {
+        DataResult<Boolean> dataResult = estateFrameService.deleteEstateFrameBuilding(request);
+        return dataResult;
+    }
+
+
+    @PostMapping("/building/floor/info/list")
+    @ResponseBody
+    public PagingResult<BuildingFloorInfoView> queryBuildingFloorInfoList(@RequestBody QueryBuildingFloorInfoListRequest request) {
+        PagingResult<BuildingFloorInfoView> pagingResult = estateFrameService.queryBuildingFloorInfoList(request);
+        return pagingResult;
+    }
+
+
+    @PostMapping("/building/floor/detail")
+    @ResponseBody
+    public DataResult<BuildingFloorDetailView> queryBuildingFloorDetail(Integer floorID) {
+        DataResult<BuildingFloorDetailView> dataResult = estateFrameService.queryBuildingFloorDetail(floorID);
+        return dataResult;
+    }
+
+    @PostMapping("/building/floor/detail/edit")
+    @ResponseBody
+    public DataResult<Boolean> editBuildingFloorDetail(@RequestBody BuildingFloorDetailView view) {
+        DataResult<Boolean> dataResult = estateFrameService.editBuildingFloorDetail(view);
+        return dataResult;
+    }
+
+    @PostMapping("/building/floor/detail/batch/edit")
+    @ResponseBody
+    public DataResult<Boolean> batchEditBuildingFloorDetail(@RequestBody BatchEditBuildingFloorDetailRequest request) {
+        DataResult<Boolean> dataResult = estateFrameService.batchEditBuildingFloorDetail(request);
+        return dataResult;
+    }
+
+    @PostMapping("/building/floor/delete")
+    @ResponseBody
+    public DataResult<Boolean> deleteBuildingFloor(@RequestBody DelBuildingFloorRequest request) {
+        DataResult<Boolean> dataResult = estateFrameService.deleteBuildingFloor(request);
+
+        return dataResult;
+    }
+
+    @PostMapping("/room/info/list")
+    @ResponseBody
+    public PagingResult<RoomInfoView> queryRoomInfoList(@RequestBody QueryRoomInfoListRequest request) {
+        PagingResult<RoomInfoView> pagingResult = estateFrameService.queryRoomInfoList(request);
+        return pagingResult;
+    }
+
+    @PostMapping("/room/detail")
+    @ResponseBody
+    public DataResult<RoomDetailView> queryRoomDetail(String roomCode) {
+        DataResult<RoomDetailView> dataResult = estateFrameService.queryRoomDetail(roomCode);
+        return dataResult;
+    }
+
+    @PostMapping("/room/detail/edit")
+    @ResponseBody
+    public DataResult<Boolean> editRoomDetail(@RequestBody RoomDetailView view) {
+        DataResult<Boolean> dataResult = estateFrameService.editRoomDetail(view);
+        return dataResult;
+    }
+
+    @PostMapping("/room/delete")
+    @ResponseBody
+    public DataResult<Boolean> deleteRoom(@RequestBody DelRoomRequest request) {
+        DataResult<Boolean> dataResult = estateFrameService.deleteRoom(request);
+        return dataResult;
+    }
+
+    @PostMapping("/carport/info/list")
+    @ResponseBody
+    public PagingResult<CarportInfoView> queryCarportInfoList(@RequestBody QueryCarportInfoListRequest request) {
+        PagingResult<CarportInfoView> pagingResult = estateFrameService.queryCarportInfoList(request);
+        return pagingResult;
+    }
+
+    @PostMapping("/carport/detail")
+    @ResponseBody
+    public DataResult<CarportDetailView> queryCarportDetail(String carportCode) {
+        DataResult<CarportDetailView> dataResult = estateFrameService.queryCarportDetail(carportCode);
+        return dataResult;
+    }
+
+    @PostMapping("/carport/detail/edit")
+    @ResponseBody
+    public DataResult<Boolean> editCarportDetail(@RequestBody CarportDetailView view) {
+        DataResult<Boolean> dataResult = estateFrameService.editCarportDetail(view);
+        return dataResult;
+    }
+
+    @PostMapping("/carport/delete")
+    @ResponseBody
+    public DataResult<Boolean> deleteCarport(@RequestBody DelCarportRequest request) {
+        DataResult<Boolean> dataResult = estateFrameService.deleteCarport(request);
+
+        return dataResult;
     }
 }

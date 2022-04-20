@@ -5,7 +5,7 @@ import lombok.Data;
 @Data
 public class EstateFrameDetailView {
 
-    public EstateFrameDetailView(String _estateName,Integer _districtID, Integer _cityID,Boolean _cbx1){
+    public EstateFrameDetailView(String _estateName,Integer _districtID, Integer _cityID,String _cbx1){
         estateName=_estateName;
         cityID=_cityID;
         districtID=_districtID;
@@ -77,9 +77,9 @@ public class EstateFrameDetailView {
     private String sofangName;
     private String anjukeName;
 
-    private Boolean cbx1;
-    private Boolean cbx2;
-    private Boolean cbx3;
-    private Boolean cbx4;
-    private Boolean cbx5;
+    private String cbx1;
+    private String cbx2;
+    private String cbx3;
+    private String cbx4;
+    private String cbx5;
 }

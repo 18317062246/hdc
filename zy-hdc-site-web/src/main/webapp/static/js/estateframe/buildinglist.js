@@ -15,54 +15,461 @@ $(document).ready(function() {
         ChangeWindow();
     }
 })
-
 //刷新字典参数
 $(".RefreshMenu").click(function(){
 
 //执行刷新逻辑。。。
-
     layer.alert("任务已提交,系统后台正在处理！",{icon:1})
-
-
 })
 
+var isFirstRoomList=true;
 var pageIndex=1;
 var pageSize=5;
 var tempTotalCount = -1;
-
-// 新增栋座
+var radioIndex=0
 $(function () {
     //分页初始化
     layui.use(['laypage', 'layer'], function() {
         var laypage = layui.laypage,
             layer = layui.layer;
+        var form = layui.form;
 
-
+        form.on('checkbox(cbxChooseAllEstateFrameBuilding)', function (data) {
+            var child = $(data.elem).parents('table').find('tbody input[type="checkbox"]');
+            child.each(function (index, item) {
+                item.checked = data.elem.checked;
+            });
+            form.render('checkbox');
+        });
     });
     var estateID = getQueryString("estateID");
     if (estateID != null) {
         queryEstateFrameDetail(estateID, function (data) {
-            renderDetail(data);
+            renderEstateFrameDetail(data);
         });
     }
-    else {
-        return;
-    }
+    queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
 
-    queryEstateFrameBuildingInfoList(null, null, render);
+    //房间列表或者车位列表
+    $(".tableList").on("click", "#tdRoomNum", function (){
+        var pageIndex=1;
+        var pageSize=5;
+        var tempTotalCount = -1;
+        var queryRoomInfoList= function (data,first,callback) {
+            if(first==true){
+                callback(data);
+            }
+            else{
+                console.log("first " + first);
+                var $ = layui.jquery;
+                ajaxPagingResult($, "/estateframe/room/info/list", {
+                    "pageIndex": pageIndex,
+                    "pageSize": pageSize,
+                    "buildingID": buildingID
+                }, function (data) {
+                    callback(data);
+                })
+            }
+        }
+        var renderRoom=function (data) {
+            var laypage = layui.laypage;
+            layui.use(['laypage'], function () {
+                laypage.render({
+                    elem: 'pageRoom' //注意，这里的 test1 是 ID，不用加 # 号
+                    , count: data.totalCount //数据总数，从服务端得到
+                    , limit: pageSize
+                    , last: '末页'
+                    , curr:pageIndex
+                    , first: '首页'
+                    , prev: '上一页'
+                    , next: '下一页'
+                    , jump: function (obj, first) {
+                        jumpRoom(obj,first,data);
+                    }
+                });
+            });
+        }
+        var jumpRoom=function (obj,first,data) {
+            pageIndex = obj.curr;
+            pageSize = obj.limit
+            queryRoomInfoList(data,first, function (data) {
+                var obj= $(thisObj).parents("tr:eq(0)").next().find("#tdtableListtwoTmpl:eq(0)")
+                $(obj).empty();
+                if (data.data.length > 0) {
+
+                    /*console.log("1111")
+                    console.log($(obj[0]))*/
+
+                    $("#tdtableListtwoTmplTmpl").tmpl(data.data).appendTo(obj);
+
+                } else {
+                    var notHtml = "<tr><td align='center' colspan=" + ($("#tdtableListtwoTmplTmpl").attr("length")) + ">暂无数据</td></tr>";
+                    $(notHtml).appendTo(obj);
+                }
+                layui.use('form', function () {
+                    var form = layui.form;
+                    form.render("checkbox");
+                });
+                checkRoom(first,data);
+            });
+        }
+        var checkRoom=function (first,data) {
+            console.log("数量对比 " + (tempTotalCount - data.totalCount));
+            if ((tempTotalCount - data.totalCount) == 0) {
+                console.log("数量无变化 " + tempTotalCount + " " + data.totalCount);
+            } else {
+                if (first != true) {
+                    console.log("数量有变化 " + tempTotalCount + " " + data.totalCount);
+                    queryRoomInfoList(null,null, render);
+                } else {
+                    console.log("数量有变化但第一次 " + tempTotalCount + " " + data.totalCount);
+                }
+                tempTotalCount = data.totalCount;
+            }
+        }
+
+        var queryCarportInfoList= function (data,first,callback) {
+            if(first==true){
+                callback(data);
+            }
+            else{
+                console.log("first " + first);
+                var $ = layui.jquery;
+                ajaxPagingResult($, "/estateframe/carport/info/list", {
+                    "pageIndex": pageIndex,
+                    "pageSize": pageSize,
+                    "buildingID": buildingID
+                }, function (data) {
+                    callback(data);
+                })
+            }
+        }
+        var renderCarport=function (data) {
+            var laypage = layui.laypage;
+            layui.use(['laypage'], function () {
+                laypage.render({
+                    elem: 'pageCarport' //注意，这里的 test1 是 ID，不用加 # 号
+                    , count: data.totalCount //数据总数，从服务端得到
+                    , limit: pageSize
+                    , last: '末页'
+                    , curr:pageIndex
+                    , first: '首页'
+                    , prev: '上一页'
+                    , next: '下一页'
+                    , jump: function (obj, first) {
+                        jumpCarport(obj,first,data);
+                    }
+                });
+            });
+        }
+        var jumpCarport=function (obj,first,data) {
+            pageIndex = obj.curr;
+            pageSize = obj.limit
+            queryCarportInfoList(data,first, function (data) {
+                var obj= $(thisObj).parents("tr:eq(0)").next().find("#tdtableListthreeTmpl:eq(0)")
+                $(obj).empty();
+                if (data.data.length > 0) {
+                    $("#tdtableListthreeTmplTmpl").tmpl(data.data).appendTo(obj);
+
+                } else {
+                    var notHtml = "<tr><td align='center' colspan=" + ($("#tdtableListthreeTmplTmpl").attr("length")) + ">暂无数据</td></tr>";
+                    $(notHtml).appendTo(obj);
+                }
+                layui.use('form', function () {
+                    var form = layui.form;
+                    form.render("checkbox");
+                });
+                checkCarport(first,data);
+            });
+        }
+        var checkCarport=function (first,data) {
+            console.log("数量对比 " + (tempTotalCount - data.totalCount));
+            if ((tempTotalCount - data.totalCount) == 0) {
+                console.log("数量无变化 " + tempTotalCount + " " + data.totalCount);
+            } else {
+                if (first != true) {
+                    console.log("数量有变化 " + tempTotalCount + " " + data.totalCount);
+                    queryCarportInfoList(null,null, render);
+                } else {
+                    console.log("数量有变化但第一次 " + tempTotalCount + " " + data.totalCount);
+                }
+                tempTotalCount = data.totalCount;
+            }
+        }
+
+        var buildingID=$(this).attr("buildingID");
+        var propertyUsage=$(this).attr("propertyUsage");
+        var thisObj = $(this);
+        var thisNext = $(thisObj).parents("tr:eq(0)").next();
+        if (thisNext.hasClass("trRoom")) {
+            $(thisNext).remove();
+        }
+        else{
+            if(propertyUsage==1){
+                $(thisObj).parents("tr:eq(0)").after("<tr class='trRoom'><td colspan='11' class='tdRoom' id='tdRoom'>"+$("#tableListthreeTmpl").html()+"</td></tr>");
+                queryCarportInfoList(null, null, renderCarport);
+            }
+            else {
+                $(thisObj).parents("tr:eq(0)").after("<tr class='trRoom'><td colspan='11' class='tdRoom' id='tdRoom'>"+$("#tableListtwoTmpl").html()+"</td></tr>");
+                queryRoomInfoList(null, null, renderRoom);
+            }
+        }
+
+        if (isFirstRoomList) {
+            //搜索房间
+            $(".tableList").on("click", "#tableContentSearch", function () {
+                queryRoomInfoList(null, null, renderRoom);
+            })
+
+            //删除房间
+            $(".tableList").on("click", "#roomDelete", function (e){
+                var roomCode=$(this).attr("roomCode");
+                var ids=[];
+                ids.push(roomCode)
+
+                buttonAjax(e.target, function (callback) {
+                    ajaxDataResult($,"/estateframe/room/delete", {"roomCodes":ids},function (data) {
+                        callback();
+                        queryRoomInfoList(null, null, renderRoom);
+                    })
+
+                })
+            })
+
+            //删除车位
+            $(".tableList").on("click", "#carportDelete", function (e){
+                var carport=$(this).attr("carport");
+                var ids=[];
+                ids.push(carport)
+
+                buttonAjax(e.target, function (callback) {
+                    ajaxDataResult($,"/estateframe/carport/delete", {"carportCodes":ids},function (data) {
+                        callback();
+                        queryCarportInfoList(null, null, renderCarport);
+                    })
+
+                })
+            })
+
+            isFirstRoomList = false;
+        }
+
+        layui.use('form', function() {
+            var $ = layui.jquery,
+                form = layui.form;
+            form.render('select'); //刷新select选择框渲染
+            form.render('checkbox');
+            form.render('radio');
+        })
+    })
+
+    //新增房间
+    $(".tableList").on("click", ".mainAddRoom", function (){
+        var obj=$(this).parents("tr:eq(0)").prev();
+        var buildingID=$(obj).attr("buildingid");
+        var index = layer.open({
+            title: "新增房间",
+            type: 1,
+            skin: 'layui-layer-demo', //样式类名
+            anim: 2,
+            scrollbar: false,
+            area: ['600px', '385px'],
+            content: $(".addRoomHtml").html()
+        });
+
+        //取消添加地理片区
+        $(".roomCancel").click(function() {
+            layer.close(index);
+        })
+
+
+        layui.use('form', function() {
+            var $ = layui.jquery,
+                form = layui.form;
+
+            form.on("submit(roomSave)", function (data) {
+                data.field["buildingID"]=buildingID;
+                buttonConfirmAjax($("#roomSave"), function (callback) {
+                    ajaxDataResult($, "/estateframe/room/detail/edit", data.field, function (data) {
+                        callback(data);
+                    })
+                })
+
+                return false;
+            })
+
+            form.render('select'); //刷新select选择框渲染
+            form.render('checkbox');
+            form.render('radio');
+        })
+
+    })
+
+    //编辑房间
+    $(".tableList").on("click", "#roomEdit", function (){
+        var queryRoomDetail=function (roomCode,callback) {
+            ajaxDataResult($,"/estateframe/room/detail", {"roomCode":roomCode},function (data) {
+                callback(data);
+            })
+        }
+        var renderRoomDetail=function (data){
+            $("#roomCode").val(data.result.roomCode);
+        }
+
+        var index = layer.open({
+            title: "修改房间",
+            type: 1,
+            skin: 'layui-layer-demo', //样式类名
+            anim: 2,
+            scrollbar: false,
+            area: ['600px', '385px'],
+            content: $(".addRoomHtml").html()
+        });
+
+        //取消添加地理片区
+        $(".roomCancel").click(function() {
+            layer.close(index);
+        })
+
+
+        var roomCode=$(this).attr("roomCode");
+        queryRoomDetail(roomCode, function (data) {
+            renderRoomDetail(data);
+        });
+
+        layui.use('form', function() {
+            var $ = layui.jquery,
+                form = layui.form;
+
+            form.on("submit(roomSave)", function (data) {
+                data.field["roomCode"]=roomCode;
+                buttonConfirmAjax($("#roomSave"), function (callback) {
+                    ajaxDataResult($, "/estateframe/room/detail/edit", data.field, function (data) {
+                        callback(data);
+                    })
+                })
+
+                return false;
+            })
+
+            form.render('select'); //刷新select选择框渲染
+            form.render('checkbox');
+            form.render('radio');
+        })
+    })
 
 
 
+    //新增车位
+    $(".tableList").on("click", ".addaddCrport", function (){
+        var obj=$(this).parents("tr:eq(0)").prev();
+        var buildingID=$(obj).attr("buildingid");
+        var index = layer.open({
+            title: "新增车位",
+            type: 1,
+            skin: 'layui-layer-demo', //样式类名
+            anim: 2,
+            scrollbar: false,
+            area: ['600px', '385px'],
+            content: $(".addCarportHtml").html()
+        });
+
+        //取消添加地理片区
+        $(".carportCancel").click(function() {
+            layer.close(index);
+        })
 
 
+        layui.use('form', function() {
+            var $ = layui.jquery,
+                form = layui.form;
+
+            form.on("submit(carportSave)", function (data) {
+                data.field["buildingID"]=buildingID;
+                buttonConfirmAjax($("#carportSave"), function (callback) {
+                    ajaxDataResult($, "/estateframe/carport/detail/edit", data.field, function (data) {
+                        callback(data);
+                    })
+                })
+
+                return false;
+            })
+
+            form.render('select'); //刷新select选择框渲染
+            form.render('checkbox');
+            form.render('radio');
+        })
+
+    })
+
+    //编辑车位
+    $(".tableList").on("click", "#carportEdit", function (){
+        var queryCarportDetail=function (carportCode,callback) {
+            ajaxDataResult($,"/estateframe/carport/detail", {"carportCode":carportCode},function (data) {
+                callback(data);
+            })
+        }
+        var renderCarportDetail=function (data){
+        }
+
+        var index = layer.open({
+            title: "修改车位",
+            type: 1,
+            skin: 'layui-layer-demo', //样式类名
+            anim: 2,
+            scrollbar: false,
+            area: ['600px', '385px'],
+            content: $(".addCarportHtml").html()
+        });
+
+        //取消添加地理片区
+        $(".carportCancel").click(function() {
+            layer.close(index);
+        })
 
 
+        var carportCode=$(this).attr("carportCode");
+        queryCarportDetail(carportCode, function (data) {
+            renderCarportDetail(data);
+        });
 
+        layui.use('form', function() {
+            var $ = layui.jquery,
+                form = layui.form;
 
+            form.on("submit(carportSave)", function (data) {
+                data.field["carportCode"]=carportCode;
+                buttonConfirmAjax($("#carportSave"), function (callback) {
+                    ajaxDataResult($, "/estateframe/carport/detail/edit", data.field, function (data) {
+                        callback(data);
+                    })
+                })
 
+                return false;
+            })
 
+            form.render('select'); //刷新select选择框渲染
+            form.render('checkbox');
+            form.render('radio');
+        })
+    })
+
+    //批量删除building
+    $("#delEstateBuilding").click(function (e) {
+        var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseEstateFrameBuilding");
+        cbxButtonAjax(e.target, checked, function (item) {
+            return item.attr("buildingID");
+        }, function (ids, callback) {
+            ajaxDataResult($,"/estateframe/building/delete", {"buildingIDs":ids},function (data) {
+                callback();
+                queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+            })
+        })
+    })
+
+    //新增building
     $(".main-bottom-btns-add").click(function(e) {
-        console.log('获取元素111123123123123',$(".main-bottom-btns-add"));
+
         var index = layer.open({
             title: "新增栋座",
             type: 1,
@@ -70,25 +477,66 @@ $(function () {
             anim: 2,
             scrollbar: false,
             area: ['786px', '663px'],
-            content: $(".addBuildingHtml").html(),
+            content: $(".addBuildingHtmlTmpl").html(),
             shade: [0.8, '#393D49']
         });
 
-        //取消添加地理片区
+        addBuildingHtmlPic();
+
         $(".cancelAdd").click(function() {
             layer.close(index);
         })
 
-        layui.use('form', function() {
-            var $ = layui.jquery,
-                form = layui.form;
+        $(".popHeader").on("click", "#addBuildingHtmlPic", function (){
+            addBuildingHtmlPic();
+        })
+
+        $(".addBuildingHtmlContent").on("click", ".jianhao", function () {
+            $(this).parent().parent().remove();
+        })
+
+        layui.use('form', function () {
+            var form = layui.form;
+            var $ = layui.jquery;
+            form.on("submit(saveAddBuildingHtml)", function (data) {
+                var arr = Object.entries(data.field).reduce(function (acc, [key, val]) {
+                    var reg = new RegExp(/\[\d*\]$/);
+                    var index = /\[(\d?)\]$/.exec(key)[1];
+                    if(!acc[index]){
+                        acc[index] = {};
+                    }
+                    acc[index][key.replace(reg, '')] = val
+                    return acc;
+                }, []);
+
+                var field = [];
+                for (var i = 0; i < arr.length; i++) {
+                    var obj = arr[i];
+                    if (obj != null)
+                        field.push(obj);
+                }
+
+                buttonConfirmAjax($("#saveAddBuildingHtml"), function (callback) {
+                    ajaxDataResult($, "/estateframe/building/detail/edit", field, function (data) {
+                        callback(data);
+                    })
+                })
+                return false;
+            })
+
             form.render('select'); //刷新select选择框渲染
+            form.render('radio');
         });
     })
 
-//批量编辑
-    $(".editFloor").click(function(e) {
-        console.log('获取元素111123123123123',$(".editFloor"));
+    //修改building
+    $(".tableList").on("click", ".editFloor", function (){
+        console.log(this)
+        var buildingID=$(this).attr("buildingID");
+        queryEstateFrameBuildingDetail(buildingID, function (data) {
+            renderEstateFrameBuildingDetail(data);
+        });
+
         var index = layer.open({
             title: "编辑栋座",
             type: 1,
@@ -106,12 +554,103 @@ $(function () {
         layui.use('form', function() {
             var $ = layui.jquery,
                 form = layui.form;
+
+            form.on("submit(editEstateFrameBuildingDetail)", function (data) {
+
+                data.field["buildingID"]=buildingID;
+                buttonConfirmAjax($("#editEstateFrameBuildingDetail"), function (callback) {
+                    ajaxDataResult($, "/estateframe/building/detail/edit", data.field, function (data) {
+                        callback(data);
+                    })
+                })
+
+                return false;
+            })
+
             form.render('select'); //刷新select选择框渲染
+            form.render('checkbox');
         });
     })
-// 3-6 楼栋编辑楼层
-    $(".sumFloor").click(function(e) {
-        console.log('获取元素111123123123123',$(".sumFloor"));
+
+
+
+    //floor列表
+    $(".tableList").on("click", ".sumFloor", function (){
+        //楼层列表
+        var pageIndex=1;
+        var pageSize=1000;
+        var tempTotalCount = -1;
+        var queryBuildingFloorList= function (data,first,callback) {
+            if(first==true){
+                callback(data);
+            }
+            else{
+                console.log("first " + first);
+                var $ = layui.jquery;
+                ajaxPagingResult($, "/estateframe/building/floor/info/list", {
+                    "pageIndex": pageIndex,
+                    "pageSize": pageSize,
+                    "buildingID": buildingID
+                }, function (data) {
+                    callback(data);
+                })
+            }
+        }
+        var renderBuildingFloorList=function (data) {
+            var laypage = layui.laypage;
+            layui.use(['laypage'], function () {
+                laypage.render({
+                    elem: 'pageBuildingFloor' //注意，这里的 test1 是 ID，不用加 # 号
+                    , count: data.totalCount //数据总数，从服务端得到
+                    , limit: pageSize
+                    , last: '末页'
+                    , curr:pageIndex
+                    , first: '首页'
+                    , prev: '上一页'
+                    , next: '下一页'
+                    , jump: function (obj, first) {
+                        jumpBuildingFloorList(obj,first,data);
+                    }
+                });
+            });
+        }
+        var jumpBuildingFloorList=function (obj,first,data) {
+            pageIndex = obj.curr;
+            pageSize = obj.limit
+            queryBuildingFloorList(data,first, function (data) {
+                if (data.data.length > 0) {
+                    $("#tdBuildingFloorInfo").empty();
+                    $("#tdBuildingFloorInfoTmpl").tmpl(data.data).appendTo("#tdBuildingFloorInfo");
+                } else {
+                    var notHtml = "<tr><td align='center' colspan=" + ($("#tdBuildingFloorInfoTmpl").attr("length")) + ">暂无数据</td></tr>";
+                    $(notHtml).appendTo("#tdBuildingFloorInfo");
+                }
+                layui.use('form', function () {
+                    var form = layui.form;
+                    form.render("checkbox");
+                });
+                checkBuildingFloorList(first,data);
+            });
+        }
+        var checkBuildingFloorList=function (first,data) {
+            console.log("数量对比 " + (tempTotalCount - data.totalCount));
+            if ((tempTotalCount - data.totalCount) == 0) {
+                console.log("数量无变化 " + tempTotalCount + " " + data.totalCount);
+            } else {
+                if (first != true) {
+                    console.log("数量有变化 " + tempTotalCount + " " + data.totalCount);
+                    queryBuildingFloorList(null,null, render);
+                } else {
+                    console.log("数量有变化但第一次 " + tempTotalCount + " " + data.totalCount);
+                }
+                tempTotalCount = data.totalCount;
+            }
+        }
+        //楼层列表
+
+        var buildingID=$(this).attr("buildingID");
+        queryBuildingFloorList(null, null, renderBuildingFloorList);
+
         var index = layer.open({
             title: "编辑楼层",
             type: 1,
@@ -129,13 +668,37 @@ $(function () {
         layui.use('form', function() {
             var $ = layui.jquery,
                 form = layui.form;
+
+            form.on('checkbox(cbxChooseAllBuildingFloor)', function (data) {
+                var child = $(data.elem).parents('table').find('tbody input[type="checkbox"]');
+                child.each(function (index, item) {
+                    item.checked = data.elem.checked;
+                });
+                form.render('checkbox');
+            });
+
             form.render('select'); //刷新select选择框渲染
+            form.render('checkbox');
         });
 
 
-        // 3-7 表格中操作中的编辑楼层
-        $(".tableEdit1").click(function(e) {
-            console.log('获取元素111123123123123',$(".tableEdit1"));
+        //编辑楼层
+        $(".tableList").on("click", ".tableEdit1", function (){
+            var queryBuildingFloorDetail=function (floorID,callback) {
+                ajaxDataResult($,"/estateframe/building/floor/detail", {"floorID":floorID},function (data) {
+                    callback(data);
+                })
+            }
+            var renderBuildingFloorDetail=function (data){
+                $("#roomNoRule").val(data.result.roomNoRule);
+                console.log("aaaaaaaaaa")
+                console.log(data.result.roomNoRule)
+            }
+
+            var floorID=$(this).attr("floorID");
+            queryBuildingFloorDetail(floorID, function (data) {
+                renderBuildingFloorDetail(data);
+            });
             var index = layer.open({
                 title: "编辑楼层",
                 type: 1,
@@ -153,36 +716,25 @@ $(function () {
             layui.use('form', function() {
                 var $ = layui.jquery,
                     form = layui.form;
+
+                form.on("submit(editBuildingFloorDetail)", function (data) {
+                    data.field["floorID"]=floorID;
+                    buttonConfirmAjax($("#editBuildingFloorDetail"), function (callback) {
+                        ajaxDataResult($, "/estateframe/building/floor/detail/edit", data.field, function (data) {
+                            callback(data);
+                        })
+                    })
+
+                    return false;
+                })
+
                 form.render('select'); //刷新select选择框渲染
+                form.render('checkbox');
             });
         })
 
-        // 3-7批量编辑
-        $(".batchEdit").click(function(e) {
-            console.log('批量编辑',$(".batchEdit"));
-            var index = layer.open({
-                title: "批量编辑楼层",
-                type: 1,
-                skin: 'layui-layer-demo', //样式类名
-                anim: 2,
-                scrollbar: false,
-                area: ['460px', '353px'],
-                content: $(".batchEditTwoHtml").html()
-            });
-
-            //取消添加地理片区
-            $(".cancelAdd").click(function() {
-                layer.close(index);
-            })
-            layui.use('form', function() {
-                var $ = layui.jquery,
-                    form = layui.form;
-                form.render('select'); //刷新select选择框渲染
-            });
-        })
-        // 3-8新增楼层
+        //新增楼层
         $(".addFloor").click(function(e) {
-            console.log('新增楼层',$(".addFloor"));
             var index = layer.open({
                 title: "新增楼层",
                 type: 1,
@@ -200,28 +752,141 @@ $(function () {
             layui.use('form', function() {
                 var $ = layui.jquery,
                     form = layui.form;
+
+                form.on("submit(addBuildingFloorDetail)", function (data) {
+                    data.field["buildingID"]=buildingID;
+                    buttonConfirmAjax($("#addBuildingFloorDetail"), function (callback) {
+                        ajaxDataResult($, "/estateframe/building/floor/detail/edit", data.field, function (data) {
+                            callback(data);
+                        })
+                    })
+
+                    return false;
+                })
+
                 form.render('select'); //刷新select选择框渲染
+                form.render('checkbox');
             });
         })
+
+        //批量编辑楼层
+        $(".batchEdit").click(function(e) {
+
+            var index = layer.open({
+                title: "批量编辑楼层",
+                type: 1,
+                skin: 'layui-layer-demo', //样式类名
+                anim: 2,
+                scrollbar: false,
+                area: ['460px', '353px'],
+                content: $(".batchEditTwoHtml").html()
+            });
+
+            //取消添加地理片区
+            $(".cancelAdd").click(function() {
+                layer.close(index);
+            })
+            layui.use('form', function() {
+                var $ = layui.jquery,
+                    form = layui.form;
+
+                form.on("submit(batchEditBuildingFloorDetail)", function (data) {
+                    var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseBuildingFloor");
+                    cbxButtonAjax(e.target, checked, function (item) {
+                        return item.attr("floorID");
+                    }, function (ids, callback) {
+                        data.field["floorIDs"]=ids;
+                        ajaxDataResult($,"/estateframe/building/floor/detail/batch/edit",data.field,function (data) {
+                            callback();
+                            queryBuildingFloorList(null, null, renderBuildingFloorList);
+                        })
+                    })
+                    return false;
+                })
+
+                form.render('select'); //刷新select选择框渲染
+                form.render('checkbox');
+            });
+        })
+
+        //批量删除楼层
+        $("#batchDelBuildingFloor").click(function (e) {
+            var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseBuildingFloor");
+            cbxButtonAjax(e.target, checked, function (item) {
+                return item.attr("floorID");
+            }, function (ids, callback) {
+                ajaxDataResult($,"/estateframe/building/floor/delete", {"floorIDs":ids},function (data) {
+                    callback();
+                    queryBuildingFloorList(null, null, renderBuildingFloorList);
+                })
+            })
+        })
+
+        //删除楼层
+        $(".tableList").on("click", "#delBuildingFloor", function (e){
+            var floorID=$(this).attr("floorID");
+            var ids=[];
+            ids.push(floorID)
+
+            buttonAjax(e.target, function (callback) {
+                ajaxDataResult($,"/estateframe/building/floor/delete", {"floorIDs":ids},function (data) {
+                    callback();
+                    queryBuildingFloorList(null, null, renderBuildingFloorList);
+                })
+
+            })
+        })
+
+
     })
-    console.log(888,$('.sumFloor'));
-    console.log(9999,$('.tableEdit'));
+
 })
 
 
-var renderDetail=function (data){
 
 
-    $("#estateName").text(data.result.estateName);
 
 
+//栋作详情
+var renderEstateFrameBuildingDetail=function (data){
+    $("#buildingName").val(data.result.buildingName);
 }
+var queryEstateFrameBuildingDetail=function (buildingID,callback) {
+    ajaxDataResult($,"/estateframe/building/detail", {"buildingID":buildingID},function (data) {
+        callback(data);
+    })
+}
+var addBuildingHtmlPic=function (){
+    var addBuildingHtmlContent=$(".addBuildingHtmlContent:eq(0)");
+/*    var contentTops= addBuildingHtmlContent.find(".contentTop");
+    var addBuildingHtmlContentTopTmpl = $($("#addBuildingHtmlContentTopTmpl").html());*/
 
+    addBuildingHtmlContent.append($("#addBuildingHtmlContentTopTmpl").tmpl({"id":radioIndex}));
+    radioIndex=radioIndex+1;
+    layui.use('form', function() {
+        var $ = layui.jquery,
+            form = layui.form;
+        form.render('select'); //刷新select选择框渲染
+        form.render('radio');
+    });
+}
+//栋作详情
+
+
+//楼盘框架详情
+var renderEstateFrameDetail=function (data){
+    $("#estateName").text(data.result.estateName);
+}
 var queryEstateFrameDetail=function (estateID,callback) {
     ajaxDataResult($,"/estateframe/detail", {"estateID":estateID},function (data) {
         callback(data);
     })
 }
+//楼盘框架详情
+
+
+
+//栋座列表
 var queryEstateFrameBuildingInfoList= function (data, first, callback) {
     var estateID = getQueryString("estateID");
     if(first==true){
@@ -239,8 +904,7 @@ var queryEstateFrameBuildingInfoList= function (data, first, callback) {
         })
     }
 }
-
-var render=function (data) {
+var renderEstateFrameBuildingInfoList=function (data) {
     var laypage = layui.laypage;
     layui.use(['laypage'], function () {
         laypage.render({
@@ -253,13 +917,12 @@ var render=function (data) {
             , prev: '上一页'
             , next: '下一页'
             , jump: function (obj, first) {
-                jump(obj,first,data);
+                jumpEstateFrameBuildingInfoList(obj,first,data);
             }
         });
     });
 }
-
-var jump=function (obj,first,data) {
+var jumpEstateFrameBuildingInfoList=function (obj, first, data) {
     pageIndex = obj.curr;
     pageSize = obj.limit
     queryEstateFrameBuildingInfoList(data,first, function (data) {
@@ -274,21 +937,21 @@ var jump=function (obj,first,data) {
             var form = layui.form;
             form.render("checkbox");
         });
-        check(first,data);
+        checkEstateFrameBuildingInfoList(first,data);
     });
 }
-
-var check=function (first,data) {
+var checkEstateFrameBuildingInfoList=function (first, data) {
     console.log("数量对比 " + (tempTotalCount - data.totalCount));
     if ((tempTotalCount - data.totalCount) == 0) {
         console.log("数量无变化 " + tempTotalCount + " " + data.totalCount);
     } else {
         if (first != true) {
             console.log("数量有变化 " + tempTotalCount + " " + data.totalCount);
-            queryEstateFrameBuildingInfoList(null,null, render);
+            queryEstateFrameBuildingInfoList(null,null, renderEstateFrameBuildingInfoList);
         } else {
             console.log("数量有变化但第一次 " + tempTotalCount + " " + data.totalCount);
         }
         tempTotalCount = data.totalCount;
     }
 }
+//栋座列表

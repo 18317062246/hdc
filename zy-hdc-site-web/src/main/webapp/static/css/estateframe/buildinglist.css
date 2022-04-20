@@ -7,6 +7,32 @@
 body {
     height: 2000px;
 }
+
+.tableContent {
+    width: 1180px;
+    height: 30px;
+    background-color: #fff;
+    display: flex;
+}
+
+.main-bottom-btns-two {
+    display: flex;
+    margin-left: 250px;
+}
+
+.mainAddRoom {
+    width: 80px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    border-radius: 6px;
+    line-height: 26px;
+    text-align: center;
+    color: #EE6B6B;
+}
+
+
+
 .iconfont {
     font-family: "iconfont" !important;
     font-size: 30px;
@@ -277,6 +303,43 @@ body {
     text-align: center;
     line-height: 26px    ;
 }
+#tableContentSearch {
+    width: 88px;
+    height: 26px;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.25);
+    border-radius: 6px;
+    font-weight: bold;
+    color: #fff;
+    text-align: center;
+    line-height: 26px;
+    cursor: pointer;
+}
+
+#tableContentInput {
+    width: 200px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+}
+
+
+#delEstateBuilding {
+    width: 56px;
+    height: 26px;
+    margin-right: 10px;
+    background: #F3F3F3;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #999999;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px    ;
+}
+
 #main-bottom-btns-edit {
     width: 80px;
     height: 26px;
@@ -334,7 +397,30 @@ body {
 }
 .laypage {
     margin-top: 30px;
-    margin-left: 500px;
+
+}
+
+.carportCancel {
+    color: #EE6B6B;
+    width: 92px;
+    height: 40px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    line-height: 40px;
+    text-align: center;
+    margin-right: 15px;
+}
+.carportSave {
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B !important;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    color: #fff !important;
+    line-height: 40px;
+    text-align: center;
 }
 .addBuildingHtml {
     display: none;
@@ -349,6 +435,55 @@ body {
     margin-left: -20px;
     margin-top: 6px;
     color: #333;
+}
+.contentTop-one2 {
+    display: flex;
+    margin-left: 20px;
+    margin-top: -30px;
+}
+.roomBtns {
+    display: flex;
+    margin-top: 13px;
+    margin-left: 180px;
+}
+
+
+.roomCancel {
+    width: 92px;
+    height: 40px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    line-height: 40px;
+    text-align: center;
+    color: #EE6B6B;
+    cursor: pointer;
+}
+
+#roomSave {
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    line-height: 40px;
+    text-align: center;
+    color: #fff;
+    margin-left: 20px;
+    cursor: pointer;
+
+}
+.addaddCrport {
+    width: 80px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    border-radius: 6px;
+    line-height: 26px;
+    text-align: center;
+    color: #EE6B6B;
+    margin-left: 10px;
 }
 .addSomeBuild {
     width: 104px;
@@ -421,8 +556,13 @@ body {
     font-size: 16px !important;
 }
 .contentTop-two {
-    display: flex;
-    margin-bottom: -10px;
+
+}
+.contentTop-three {
+
+}
+.contentTop-three2 {
+    margin-left: 15px !important;
 }
 .contentTop-two input {
     width: 160px !important;
@@ -505,8 +645,12 @@ body {
 .CheckBox {
     display: flex;
 }
+.CheckBox2 {
+    display: flex;
+    overflow: hidden;
+}
 .CheckBox {
-    margin-top: -20px;
+    margin-left: 10px;
 }
 .CheckBox-one input {
     width: 16px !important;
@@ -536,12 +680,16 @@ body {
     display: flex;
     flex-direction: column;
 }
+.inputBox-one2 {
+    display: flex;
+}
 .CheckBox {
     display: flex;
     overflow: hidden;
 }
 .CheckBox-one {
     display: flex;
+
 }
 #inpueCheckBoxSize-two {
     display: inline-block;
@@ -553,12 +701,31 @@ body {
 }
 .CheckBox-two {
     display: flex;
+
+}
+.CheckBox-three {
+    display: flex;
+
+}
+.CheckBox-four {
+    display: flex;
+
 }
 .inputBox-two {
     display: flex;
 }
 .inputBox-three {
     display: flex;
+}
+#RoomStyle {
+    display: flex;
+}
+#roomInputStyle{
+    width: 82px !important;
+    height: 26px !important;
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
+    background-color: #fff !important;
 }
 .inputBox p {
     display: inline;
@@ -624,6 +791,15 @@ body {
     margin-top: 2px;
     border: 1px solid #E0E0E0;
 }
+
+#roomNoRule {
+    width: 338px !important;
+    height: 26px !important;
+    background: #FFFFFF;
+    margin-top: 2px;
+    border: 1px solid #E0E0E0;
+}
+
 #inputStyle {
     width: 300px !important;
     height: 26px !important;
@@ -645,6 +821,11 @@ body {
     display: flex;
     margin-left: 100px;
 }
+.TwoBtn2 {
+    display: flex;
+    margin-left: 150px;
+    margin-top: 15px;
+}
 .TwoBtn div {
     width: 92px;
     height: 40px;
@@ -661,6 +842,21 @@ body {
     color: #EE6B6B;
     border: 1px solid #EE6B6B;
 }
+
+#saveAddBuildingHtml{
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    text-align: center;
+    line-height: 40px;
+    margin-right: 15px;
+    cursor: pointer;
+    color: #fff;
+}
+
 #save {
     width: 92px;
     height: 40px;
@@ -674,6 +870,63 @@ body {
     cursor: pointer;
     color: #fff;
 }
+
+#batchEditBuildingFloorDetail {
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    text-align: center;
+    line-height: 40px;
+    margin-right: 15px;
+    cursor: pointer;
+    color: #fff;
+}
+
+#editBuildingFloorDetail{
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    text-align: center;
+    line-height: 40px;
+    margin-right: 15px;
+    cursor: pointer;
+    color: #fff;
+}
+
+#addBuildingFloorDetail{
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    text-align: center;
+    line-height: 40px;
+    margin-right: 15px;
+    cursor: pointer;
+    color: #fff;
+}
+
+#editEstateFrameBuildingDetail {
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    text-align: center;
+    line-height: 40px;
+    margin-right: 15px;
+    cursor: pointer;
+    color: #fff;
+}
+
 .inputBox span{
     font-size: 11px;
     color: #EE6B6B;
@@ -727,6 +980,21 @@ body {
     margin-left: 10px;
     cursor: pointer;
 }
+
+.batchDelBuildingFloor{
+    width: 80px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    text-align: center;
+    line-height: 26px;
+    color: #333;
+    font-size: 12px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
 .editFloorHtml table {
     width: 760px;
     height: 228px;
@@ -788,10 +1056,7 @@ body {
 .tableEditHtml {
     display: none;
 }
-.inputBox input{
-    width: 360px !important;
-    height: 26px !important;
-}
+
 #inputSize {
     width: 160px !important;
     height: 26px !important;
@@ -799,7 +1064,7 @@ body {
     border: 1px solid #E0E0E0 !important;
 }
 .buildingAdress {
-    margin-left: 10px;
+
 }
 #inputSize-two {
     width: 360px !important;
@@ -810,4 +1075,9 @@ body {
 }
 .batchEditTwoHtml {
     display: none;
+}
+
+.main-bottom-btns-two div{
+    margin-right: 16px !important;
+    cursor: pointer;
 }

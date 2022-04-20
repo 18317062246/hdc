@@ -86,61 +86,55 @@
                     <li>通盘房源</li>
                     <li>房源详情</li>
                 </ul>
-                <!-- 内容展开部分 需要再打开注释-->
-                <!-- <div class="layui-tab-content">
-                  <div class="layui-tab-item layui-show">内容1</div>
-                  <div class="layui-tab-item">内容2</div>
-                  <div class="layui-tab-item">内容3</div>
-                </div> -->
             </div>
 
             <div class="font-one">大盘管理</div>
 
             <!-- 各种表单选择框 -->
             <div class="main-top">
-                <div class="layui-inline" >
+                <div class="layui-inline selects-div" >
                     <select class="selects-three" name="selectCity" lay-verify="" lay-filter="selectCity">
                         <option value="-1">城市</option>
                     </select>
                 </div>
-                <div class="layui-inline" >
+                <div class="layui-inline selects-div" >
                     <select class="selects" name="selectDistrict" id="selectDistrict" lay-verify="" lay-filter="selectDistrict">
                         <option value="-1">行政区</option>
                     </select>
                 </div>
-                <div class="layui-inline" >
+                <div class="layui-inline selects-div" >
                     <select class="selects" name="selectRegionSectionChange" id="selectRegionSectionChange" lay-verify="" lay-filter="selectRegionSectionChange">
                         <option value="region">地理片区</option>
                         <option value="section">板块</option>
                     </select>
                 </div>
-                <div class="layui-inline" >
+                <div class="layui-inline selects-div" >
                     <select class="selects" name="selectRegionSection" id="selectRegionSection" lay-verify="" lay-filter="selectRegionSection">
                         <option value="-1">地理片区</option>
                     </select>
                 </div>
-                <div class="layui-inline" >
-                    <select class="selects" name="businessZone" lay-verify="">
+                <div class="layui-inline selects-div" >
+                    <select class="selects" name="communityName" lay-verify="">
                         <option value="communityName">大盘名</option>
                     </select>
                 </div>
-                <div class="layui-inline">
+                <div class="layui-inline selects-div">
                     <input type="text" placeholder="" id="communityName" class="layui-input" />
                 </div>
 
                 <div class="layui-inline" >
-                <!-- 2个按钮 -->
-                <div class="btns">
-                    <input type="button" class="search" id="btnSearch"  value="搜索"/>
-                    <input type="button" class="reset" id="btnReset"  value="重置"/>
-                </div>
+                    <!-- 2个按钮 -->
+                    <div class="btns">
+                        <input type="button" class="search" id="btnSearch"  value="搜索"/>
+                        <input type="button" class="reset" id="btnReset"  value="重置"/>
+                    </div>
                 </div>
             </div>
 
             <!-- 下方表格 -->
             <div class="main-bottom">
                 <div class="main-bottom-btns">
-                    <a href="./2-2 大盘管理-列表-新增-编辑.html" target="view_window"><div id="main-bottom-btns-add">新增大盘</div> </a>
+                    <a href="/community/manage/edit" target="view_window"><div id="main-bottom-btns-add">新增大盘</div> </a>
                     <div id="main-bottom-btns-export">全部导出</div>
                     <div id="main-bottom-btns-del">删除</div>
                 </div>
@@ -174,7 +168,6 @@
             <!-- 分页 -->
             <div class="laypage">
                 <div id="page">
-
                 </div>
             </div>
 
@@ -183,7 +176,7 @@
 </form>
 
 </body>
-    <script type="text/x-jquery-tmpl" id="tdCommunityInfoTmpl" length="9">
+<script type="text/x-jquery-tmpl" id="tdCommunityInfoTmpl" length="9">
 
                 <tr>
                     <td>
@@ -192,7 +185,7 @@
                             <i class="layui-icon layui-icon-ok"></i>
                         </div>
                     </td>
-                    <td>{{= estateName}}</td>
+                    <td><a href="/estateframe/manage/list?estateID={{= estateID}}">{{= estateName}}</a></td>
                     <td>{{= districtName}}</td>
                     <td>{{= businessZoneName}}</td>
                     <td>{{= detailAddress}}</td>

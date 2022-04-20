@@ -1,8 +1,10 @@
 package com.hdc.entity.vo;
 
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
+@NoArgsConstructor
 public class BusinessZoneView {
     public BusinessZoneView(Integer _zoneID,String _zoneName){
         zoneID=_zoneID;

@@ -1,9 +1,16 @@
 package com.hdc.entity.vo;
 
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
+@NoArgsConstructor
 public class DistrictView {
+    public DistrictView(Integer _districtID,String _districtName){
+        districtID=_districtID;
+        districtName=_districtName;
+
+    }
     /**
      * 行政区id
      */
