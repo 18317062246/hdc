@@ -14,6 +14,7 @@ import com.hdc.service.dao.clean.CleanDao;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import java.util.HashMap;
 import java.util.List;
@@ -41,7 +42,7 @@ public class CleanService {
      * 导入清洗数据 ImportCleanData
      */
     public ImportEstateResult importCleanData(ImportCleanDataRequest request) {
-        return null;
+        return cleanDao.importCleanData(request);
     }
 
     /**

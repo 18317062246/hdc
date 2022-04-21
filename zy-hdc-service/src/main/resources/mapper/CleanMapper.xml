@@ -36,5 +36,18 @@
             ,@EndNum = #{pageSize}
         </if>
     </select>
-
+    <select id="batchDeleteByEstateCode">
+        DELETE FROM EST_Clean WHERE EstateCode IN
+        <foreach collection="list" item="id" index="index" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </select>
+    <select id="importCleanData">
+        DECLARE @list [dbo].[TYPE_TABLE_EstateClean]
+        <foreach collection="list" item="obj" index="index" separator=";">
+            INSERT INTO  @list (EstateCode, BuildingName, RoomNo, Floor, FloorAll) VALUES(#{obj.estateCode},#{obj.buildingName},#{obj.roomNo},#{obj.floor},#{obj.floorAll})
+        </foreach>
+      EXEC [dbo].[SP_HDC_EDIT_EST_Clean]
+          @EstateCleanRecords = @list
+    </select>
 </mapper>

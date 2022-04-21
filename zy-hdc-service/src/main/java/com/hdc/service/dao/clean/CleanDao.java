@@ -3,17 +3,27 @@ package com.hdc.service.dao.clean;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.hdc.entity.dto.request.clean.ImportCleanDataRequest;
+import com.hdc.entity.dto.response.clean.ImportEstateResult;
 import com.hdc.entity.po.clean.CleanDataDifferentPo;
 import com.hdc.entity.po.clean.CleanPo;
+import com.hdc.entity.po.clean.ImportCleanDataPo.ImportCleanDataPo;
 import com.hdc.entity.po.criteria.CleanCriteria;
 import com.hdc.entity.po.criteria.CleanDataDifferentResultCriteria;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.CleanMapper;
+import org.apache.ibatis.session.SqlSession;
+import org.apache.ibatis.session.SqlSessionFactory;
+import org.apache.ibatis.session.SqlSessionFactoryBuilder;
+import org.apache.ibatis.session.defaults.DefaultSqlSessionFactory;
+import org.mybatis.spring.SqlSessionFactoryBean;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.Collectors;
+
+import static org.apache.ibatis.session.ExecutorType.BATCH;
 
 /**
  * @author wbfancy
@@ -63,5 +73,20 @@ public class CleanDao  implements IBaseDao<CleanPo, Long> {
             request.setPageIndex(request.getPageIndex() - 1 * request.getPageSize());
         }
         return cleanMapper.cleanDataDifferent(request.getEstateCode(), request.getContrastType(), request.getDifferentType(),request.getPageIndex(),request.getPageSize());
+    }
+
+    public ImportEstateResult importCleanData(ImportCleanDataRequest request) {
+        ImportEstateResult importEstateResult = new ImportEstateResult();
+        ImportCleanDataRequest importCleanDataRequest = request;
+        request.getImportCleanDataPos().stream().collect(
+                Collectors.collectingAndThen(
+                        Collectors.toCollection(() ->
+                                new TreeSet<>(Comparator.comparing(ImportCleanDataPo::getEstateCode))), ArrayList::new)
+        );
+        List<String> estateCodeList = request.getImportCleanDataPos().stream().map(ImportCleanDataPo::getEstateCode).collect(Collectors.toList());
+        cleanMapper.batchDeleteByEstateCode(estateCodeList);
+        cleanMapper.importCleanData(importCleanDataRequest.getImportCleanDataPos());
+        importEstateResult.operateResult.setResult(true);
+        return importEstateResult;
     }
 }
