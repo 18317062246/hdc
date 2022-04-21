@@ -28,6 +28,7 @@
       ,G.[UpdateUserNo]
       ,G.[UpdateUserName]
       ,G.[UpdateTime]
+      ,G.[EstateBusinessType]
     </sql>
     <sql id="selectFromFloor">
         SELECT
@@ -55,7 +56,8 @@
 		@NoPublic=#{noPublic},
 		@IsDelete=#{isDelete},
 		@UserNo=#{updateUserNo},
-		@UserName=#{updateUserName}
+        @UserName=#{updateUserName},
+        @EstateBusinessType=#{estateBusinessType}
     </sql>
     <select id="insert" parameterType="com.hdc.entity.po.building.BuildingFloorPo" resultType="java.lang.Integer">
         EXEC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]

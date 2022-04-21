@@ -30,4 +30,8 @@ public class SearchBuildingRequest extends BaseSearch {
      * 栋座id集合
      **/
     public List<Long> includedBuildingId;
+    /**
+     * 楼盘业务类型1：住宅，2：写字楼，3：商铺
+     **/
+    public Integer estateBusinessType;
 }
