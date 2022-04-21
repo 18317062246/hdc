@@ -151,4 +151,9 @@ public interface HouseMapper {
       * 获取栋座下的所有房源的单元名
       */
      List<String> getUnitNamesByBuildingId(Long buildingId);
+
+     /**
+      * 批量导入新增
+      */
+     Integer batchInsert(@Param("houses") List<HousePo> houses, @Param("ormHouseIds") List<ORMHouseIDPo> ormHouseIds);
 }

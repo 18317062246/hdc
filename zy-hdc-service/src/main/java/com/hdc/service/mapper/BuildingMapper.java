@@ -132,7 +132,7 @@ public interface BuildingMapper {
     List<EnumItemPo> getBuildingPropertyUsageByBuildingId(Long buildingId);
 
     /**
-     * 获取总增长ID
+     * 批量插入栋座信息
      */
-    Long getPrimaryId(String idType);
+    Integer batchInsert(@Param("buildings") List<BuildingPo> buildings, @Param("ormBuildings") List<ORMBuildingID> buildingIDS);
 }
