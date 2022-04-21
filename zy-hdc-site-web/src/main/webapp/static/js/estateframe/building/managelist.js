@@ -181,10 +181,8 @@ $(function () {
                 $(thisObj).parents("tr:eq(0)").after($("#tableListthreeTmpl").html());
                 queryCarportInfoList(null, null, renderCarport);
             } else {
-
                 var tr=$(thisObj).parents("tr:eq(0)");
                 $(tr).after($("#tableListtwoTmpl").tmpl([{"buildingid":buildingID}]))
-
                 queryRoomInfoList(null, null, renderRoom);
             }
         }
@@ -192,8 +190,44 @@ $(function () {
         if (isFirstRoomList) {
             //搜索房间
             $(".tableList").on("click", "#tableContentSearch", function () {
+                buildingID = $(this).attr("buildingID");
                 queryRoomInfoList(null, null, renderRoom);
             })
+
+            //导出房间
+            $(".tableList").on("click", ".exportRoom", function (e) {
+                buildingID = $(this).attr("buildingID");
+                buttonAjax(e.target, function (callback) {
+                    var tempPageIndex=pageIndex;
+                    var temPageSize=pageSize;
+                    pageIndex=1;
+                    pageSize=100000;
+                    queryRoomInfoList(null,null,function (data) {
+
+                        pageIndex=tempPageIndex;
+                        pageSize=temPageSize;
+
+                        callback();
+                    })
+                })
+            })
+
+            //导入房间
+            layui.use('upload', function(){
+                var upload = layui.upload;
+                buildingID = $(this).attr("buildingID");
+                //执行实例
+                var uploadInst = upload.render({
+                    elem: '.importRoom' //绑定元素
+                    ,url: '/upload/' //上传接口
+                    ,done: function(res){
+                        //上传完毕回调
+                    }
+                    ,error: function(){
+                        //请求异常回调
+                    }
+                });
+            });
 
             //删除房间
             $(".tableList").on("click", "#roomDelete", function (e) {

@@ -177,8 +177,8 @@
                             <div id="mainAddRoom" class="mainAddRoom">新增房间</div>
                         </form>
                         <a href="/estateframe/building/room/manage/list?buildingid={{= buildingid}}" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
-                        <div id="main-bottom-btns-edit">导入</div>
-                        <div id="main-bottom-btns-edit">导出</div>
+                        <div buildingid={{= buildingid}} class="importRoom" name="importRoom" id="main-bottom-btns-edit">导入</div>
+                        <div buildingid={{= buildingid}} class="exportRoom" name="exportRoom" id="main-bottom-btns-edit">导出</div>
                         <div id="main-bottom-btns-edit">转移</div>
                         <div id="main-bottom-btns-del">合并</div>
                         <div id="main-bottom-btns-del">锁定</div>

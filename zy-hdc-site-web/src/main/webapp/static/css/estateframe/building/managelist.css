@@ -368,6 +368,21 @@ body {
     text-align: center;
     line-height: 26px;
 }
+.exportRoom {
+    width: 80px;
+    height: 26px;
+    margin-right: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+}
+
 .main-bottom-btns-add {
     width: 80px;
     height: 26px;
