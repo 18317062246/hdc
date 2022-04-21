@@ -1,12 +1,13 @@
 package com.hdc.entity.po.criteria;
 
+import com.hdc.entity.dto.BaseSearch;
 import lombok.Data;
 
 /**
 *清洗工具对比结果查询条件
 **/
 @Data
-public class CleanDataDifferentResultCriteria {
+public class CleanDataDifferentResultCriteria   extends BaseSearch {
     /**
      * 房源编码
      **/
@@ -21,4 +22,9 @@ public class CleanDataDifferentResultCriteria {
      * 对比类型  0房号 1栋座
      **/
     public Integer contrastType;
+
+    /**
+     * 排序
+     **/
+    public String orderBySQL = "UpdateTime DESC";
 }

@@ -25,7 +25,8 @@ public  abstract class BaseSearch {
     }
 
     public Integer getPageSize() {
-        if (pageSize > 100) {
+
+        if (pageSize != null && pageSize > 100) {
             pageSize = 100;
         }
         return pageSize;

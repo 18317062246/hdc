@@ -1,12 +1,13 @@
 package com.hdc.entity.dto.request.clean;
 
+import com.hdc.entity.po.criteria.BaseCriteria;
 import lombok.Data;
 
 /**
 *查找对比结果
 **/
 @Data
-public class CleanDataDifferentRequest {
+public class CleanDataDifferentRequest extends BaseCriteria {
     /**
     *房源编码
     **/
@@ -21,5 +22,10 @@ public class CleanDataDifferentRequest {
     *对比类型  0房号 1栋座
     **/
     public Integer contrastType ;
+
+    @Override
+    public String orderBySQL() {
+        return null;
+    }
 }
 

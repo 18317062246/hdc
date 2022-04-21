@@ -21,4 +21,17 @@ public class CleanDataDifferentPo {
      * 对比结果
      **/
     public String compareResult;
+
+    /**
+     * 楼层
+     **/
+    public String floor;
+
+    /**
+     * 总条数
+     */
+    public Integer totalCount;
+
+
+    public Integer totalFloor;
 }
