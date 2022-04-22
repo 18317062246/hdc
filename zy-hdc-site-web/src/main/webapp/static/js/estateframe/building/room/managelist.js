@@ -22,7 +22,6 @@ $(function () {
 
     // 关联户型图
     $(".layoutPic").click(function(e) {
-        console.log('获取元素111123123123123',$(".layoutPic"));
         var index = layer.open({
             title: "户型图关联",
             type: 1,
@@ -54,7 +53,47 @@ $(function () {
                 }
             });
         });
+    })
 
+    //批量编辑
+    $(".main-bottom-btns-add").click(function(e) {
+        var index = layer.open({
+            title: "批量编辑",
+            type: 1,
+            skin: 'layui-layer-demo', //样式类名
+            anim: 2,
+            scrollbar: false,
+            area: ['810px', '500px'],
+            content: $(".batchEditHtml").html()
+        });
+
+        //取消添加地理片区
+        $(".btnClose").click(function() {
+            layer.close(index);
+        })
+        layui.use('form', function() {
+            var $ = layui.jquery,
+                form = layui.form;
+
+            form.on("submit(batchedit)", function (data) {
+                var roomCodes=[]
+                var child = $('body').find('.cellCheckRoom');
+                child.each(function (index, item) {
+                    if(item.checked==true){
+                        var roomCode = $(this).attr("roomCode");
+                        roomCodes.push(roomCode)
+                    }
+                });
+                data.field["roomCodes"]=roomCodes;
+
+                buttonConfirmAjax($("#manageEdit"), function (callback) {
+                    ajaxDataResult($, "/estateframe/room/batch/edit", data.field, function (data) {
+                        callback(data);
+                    })
+                })
+                return false;
+            })
+        })
     })
 
     //取消绑定户型图
@@ -325,8 +364,6 @@ var jumpRoomGroupByFloorList=function (obj,first,data) {
 
             //var users = [{ floor: '1层', room: [{'roomCode':'101','area':11}, {'roomCode':'102','area':12}] }, { floor: '2层', room:[{'roomCode':'201','area':21}]}];
             //$("#tmpl1").tmpl(users).appendTo('#tmpl');
-
-
             $("#tmpl1").tmpl(data.data).appendTo('#tbodyRoomList');
 
             $("#tmpl3").tmpl(data.data[0]).appendTo('#theadRoomList');

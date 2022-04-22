@@ -205,4 +205,11 @@ public class EstateFrameController {
         DataResult<Boolean> dataResult = estateFrameService.bindHouseModelImage(request);
         return dataResult;
     }
+
+    @PostMapping("/room/batch/edit")
+    @ResponseBody
+    public DataResult<Boolean> batchEditRoomDetail(@RequestBody BatchEditRoomRequest request) {
+        DataResult<Boolean> dataResult = estateFrameService.batchEditRoomDetail(request);
+        return dataResult;
+    }
 }

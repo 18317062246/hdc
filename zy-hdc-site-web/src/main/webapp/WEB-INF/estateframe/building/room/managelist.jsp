@@ -105,9 +105,7 @@
                 <form class="layui-form" action="">
                     <div class="layoutPic">关联户型图</div>
                 </form>
-                <!-- <form class="layui-form" action="">
-                 <div class="main-bottom-btns-add">新增车位</div>
-                </form> -->
+
 
                 <div class="layoutImgCancel" id="layoutImgCancel">取消户型图</div>
             </div>
@@ -130,7 +128,7 @@
         </div>
 
 
-        <!-- 第二个弹层 3-11 户型图关联 -->
+        <!-- 户型图关联 -->
         <script type="text/x-jquery-tmpl" class="layoutPicHtml" >
             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
                 <div class="selectBox">
@@ -169,6 +167,39 @@
             </form>
         </script>
 
+        <!-- 批量编辑 -->
+        <script type="text/x-jquery-tmpl" class="batchEditHtml" >
+            <form action="" class="layui-form layui-form-pane" style="width: 96%; margin: auto; margin-top: 30px;" screen-scroll-box="">
+                <table border="0" cellspacing="0" cellpadding="0" class="tb_addSchool">
+                    <tr>
+                        <td>
+
+                            <div class="layui-form-item">
+                                <label class="layui-form-label">建筑面积</label>
+                                <div class="layui-input-block">
+                                    <input type="text" id="buildingArea" name="buildingArea" maxlength="10" value="" lay-verify="float_num" placeholder="请输入面积(m²)..." autocomplete="off" class="layui-input">
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="layui-form-item">
+                                <label class="layui-form-label">实用面积</label>
+                                <div class="layui-input-block">
+                                    <input type="text" id="actualArea" name="actualArea" maxlength="10" value="" lay-verify="float_num" placeholder="请输入面积(m²)..." autocomplete="off" class="layui-input">
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+
+                    </tr>
+                </table>
+                <div style="text-align:center; margin:30px auto;">
+                    <div class="layui-btn  btnClose" style="background-color: #E5E5E5; color: black;">取 消 </div>
+                    <button class="layui-btn layui-btn-danger " lay-submit_ext=""  lay-submit name="batchedit" id="batchedit" lay-filter="batchedit" style="background-color: #BC0000;">提 交 </button>
+                </div>
+            </form>
+        </script>
     </div>
 </div>
 </div>

@@ -462,4 +462,14 @@ public class EstateFrameService {
         result = restTemplateUtils.post("", paramMap, result.getClass());
         return result;
     }
+
+    public DataResult<Boolean> batchEditRoomDetail(BatchEditRoomRequest request){
+        if (true) {
+            return DataResult.Success(true);
+        }
+        HashMap<String, String> paramMap = new HashMap<>();
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post("", paramMap, result.getClass());
+        return result;
+    }
 }
