@@ -198,9 +198,11 @@ $(function () {
         var check=$(this).attr('check');
         if(check=="1"){
             $(this).attr('check','0')
+            $(this).css("border","0px solid red");
         }
         else {
             $(this).attr('check','1')
+            $(this).css("border","1px solid red");
         }
 
 
