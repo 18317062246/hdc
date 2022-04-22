@@ -538,5 +538,14 @@ ALTER TABLE [dbo].[EDU_School] ADD EnrollmentYear     [date]  NULL
 
 --入学积分
 ALTER TABLE [dbo].[EDU_School] ADD EnrollmentScore    [decimal](18, 2) NULL  DEFAULT ((0))
+
+--楼盘 开发商名称其他
+ALTER TABLE [dbo].[EST_Estate] ADD DeveloperOther  NVARCHAR(100) NULL 
+
+--栋座 楼盘商业类型(1:住宅,2:商业:3写字楼)
+ALTER TABLE [dbo].[EST_Building] ADD EstateBusinessType [int] NOT NULL DEFAULT ((0))
+
+--楼层 楼盘商业类型(1:住宅,2:商业:3写字楼)
+ALTER TABLE [dbo].[EST_BuildingFloor] ADD EstateBusinessType [int] NOT NULL DEFAULT ((0))
  
  

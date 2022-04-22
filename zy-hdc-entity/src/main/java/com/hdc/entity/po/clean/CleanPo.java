@@ -2,6 +2,8 @@ package com.hdc.entity.po.clean;
 
 import lombok.Data;
 
+import java.util.Date;
+
 /**
 *清洗楼盘实体
 **/
@@ -55,7 +57,7 @@ public class CleanPo {
     /**
      * 导入时间(时间戳)
      **/
-    public Long importTime;
+    public Date importTime;
 
     /**
      * 是否差异

@@ -293,4 +293,8 @@ public class BuildingPo {
      * 附加工商写字楼信息
      **/
     public BuildingUplinkInfoPo uplinkInfo;
+    /**
+     * 楼盘业务类型1：住宅，2：写字楼，3：商铺
+     **/
+    public Integer estateBusinessType;
 }

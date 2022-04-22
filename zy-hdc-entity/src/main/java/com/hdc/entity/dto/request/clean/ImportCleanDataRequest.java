@@ -1,7 +1,10 @@
 package com.hdc.entity.dto.request.clean;
 
+import com.hdc.entity.po.clean.ImportCleanDataPo.ImportCleanDataPo;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+
+import java.util.List;
 
 /**
 *导入清洗数据
@@ -9,8 +12,8 @@ import lombok.Data;
 @Data
 public class ImportCleanDataRequest {
     /**
-     * excel文件url
+     * excel文件数据集
      **/
-    @ApiModelProperty(value = "excel文件url", required = true)
-    public String fileUrl;
+    @ApiModelProperty(value = "excel文件数据行", required = true)
+    public List<ImportCleanDataPo> importCleanDataPos;
 }

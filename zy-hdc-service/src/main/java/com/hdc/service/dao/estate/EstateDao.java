@@ -527,6 +527,8 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         if (!CollectionUtils.isEmpty(batchListBuliding)) {
             estateMapper.batchEditBuildingFloor(batchListBuliding);//更新不一致楼层
         }
+        buildingMapper.batchInsert(importBuildings, importORMBuildings);
+        houseMapper.batchInsert(importHouses, importOrmHouses);
 
         //记录导入日志
         List<String> logList = new ArrayList<>();

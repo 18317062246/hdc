@@ -31,6 +31,11 @@ public class BuildingCriteria extends BaseCriteria {
      **/
     public List<Long> includedBuildingId;
 
+    /**
+     *  楼盘商业类型(1:住宅,2:商业:3写字楼) 
+     **/
+    public Integer estateBusinessType;
+
     public String orderBySQL=orderBySQL();
     @Override
     public String orderBySQL() {

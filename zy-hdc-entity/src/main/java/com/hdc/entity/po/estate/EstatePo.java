@@ -29,7 +29,7 @@ public class EstatePo {
      **/
     public String cityName;
     /**
-     * 行政区id
+     * 行政区idEstateBusinessType
      **/
     public Integer districtID;
 

@@ -52,6 +52,7 @@
       ,B.BuildingNameFirstPY
       ,B.CertNameFirstPY
       ,B.PropertyManagementFeeDesc
+      ,B.EstateBusinessType
     </sql>
     <sql id="selectFromBuilding">
         SELECT
@@ -62,6 +63,9 @@
         WHERE  [IsDelete] = 0 AND [IsRecycleBin] = 0
         <if test="buildingName!=null and buildingName!=''">
             AND BuildingName LIKE '%' + #{buildingName} + '%'
+        </if>
+        <if test="estateBusinessType!=null">
+            AND EstateBusinessType=#{estateBusinessType}
         </if>
         <if test="estateID!=null and estateID>0">
             AND  EstateID = #{estateID}
@@ -118,7 +122,8 @@
         @DenyUpdateFloor = #{denyUpdateFloor},
         @BuildingNameFirstPY= #{buildingNameFirstPY},
         @CertNameFirstPY= #{certNameFirstPY},
-        @PropertyManagementFeeDesc= #{propertyManagementFeeDesc}
+        @PropertyManagementFeeDesc= #{propertyManagementFeeDesc},
+        @EstateBusinessType=#{estateBusinessType}
     </sql>
     <delete id="deleteBatchUpdateBuildingSchool" >
         DELETE FROM [dbo].[ORM_Building_School] WHERE  BuildingID IN
@@ -188,6 +193,7 @@
         @BuildingNameFirstPY = #{buildingNameFirstPY},
         @CertNameFirstPY=#{certNameFirstPY},
         @PropertyManagementFeeDesc= #{propertyManagementFeeDesc},
+        @EstateBusinessType= #{estateBusinessType},
         @SchoolIds = @schoolIds
     </select>
     <select id="existsBuilding" resultType="java.lang.Integer"  >
@@ -452,8 +458,80 @@
             )
         order by Sequence asc
     </select>
-    <select id="getPrimaryId" parameterType="java.lang.String" resultType="java.lang.Long">
-        EXEC [dbo].[SP_GetID] @IDType=#{value }
-    </select>
+    <insert id="batchInsert">
+        <if test="buildings!=null and buildings.size() >0">
+             <foreach collection="buildings" item="item" index="index" open="" close="" separator=";">
+            INSERT INTO [dbo].[EST_Building]
+            (
+            BuildingID,
+            EstateID, BuildingName, CertName, BuildingType, FloorHeightType,
+            ArchitectureType, UnitNumber, RoomNumber, ElevatorNumber, ElevatorRoomNumber,TotalFloors, PropertyManagementFee,
+            Longitudes, Latitudes, CompleteYear,  OwnHouseType, StairType, StartFloor,
+            ArchitecturalStructure, HeatingType,DataSource, Sequence,BasementFloor,DenyAdd, DenyUpdate, DenyDelete, IsInheritUpdate, IsRecycleBin,
+            IsDelete, CreateUserNo, CreateUserName, CreateTime, UpdateUserNo, UpdateUserName, UpdateTime,RoomNoRule,PropertyRightYears,ElectricityType,WaterType,IsPublicHouse,BuildingNameFullPY,BuildingArea,DenyUpdateFloor,
+            BuildingNameFirstPY,CertNameFirstPY,PropertyManagementFeeDesc,EstateBusinessType
+            )
+            values  (
+              #{item.buildingID},
+              #{item.estateID},
+              #{item.buildingName},
+              #{item.certName},
+              #{item.buildingType},
+              #{item.floorHeightType},
+              #{item.architectureType},
+              #{item.unitNumber},
+              #{item.roomNumber},
+              #{item.elevatorNumber},
+              #{item.elevatorRoomNumber},
+              #{item.totalFloors},
+              #{item.propertyManagementFee},
+              #{item.longitudes},
+              #{item.latitudes},
+              #{item.completeYear},
+              #{item.ownHouseType},
+              #{item.stairType},
+              #{item.startFloor},
+              #{item.architecturalStructure},
+              #{item.heatingType},
+              #{item.dataSource},
+              #{item.sequence},
+              #{item.basementFloor},
+              #{item.denyAdd},
+              #{item.denyUpdate},
+              #{item.denyDelete},
+              #{item.isInheritUpdate},
+              0,0,
+              #{item.userNo},
+              #{item.userName},
+              GETDATE(),
+              #{item.userNo},
+              #{item.userName},
+              GETDATE(),
+              #{item.roomNoRule},
+              #{item.propertyRightYears},
+              #{item.electricityType},
+              #{item.waterType},
+              #{item.isPublicHouse},
+             [dbo].[F_GetFullPY](#{item.buildingName}),
+              #{item.buildingArea},
+              #{item.denyUpdateFloor},
+            [dbo].[F_GetPYSX](#{item.buildingName}),
+            [dbo].[F_GetPYSX](#{item.certName}),
+              #{item.propertyManagementFeeDesc},
+              #{item.estateBusinessType}
+            )
+        </foreach>
+        </if>
 
+        <if test="ormBuildings!=null and ormBuildings.size() >0">
+            <foreach collection="ormBuildings " item="item" index="index" open="" close="" separator=";">
+            INSERT INTO [dbo].[ORM_BuildingID]
+            (BuildingID, BuildingCode, APlusID, CreateTime, UpdateTime)
+            VALUES
+            (#{item.batchBuildingID},
+            #{item.buildingCode},
+            NEWID(), GETDATE(), GETDATE())
+        </foreach>
+        </if>
+    </insert>
 </mapper>

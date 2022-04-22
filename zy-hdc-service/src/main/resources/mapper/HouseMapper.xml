@@ -551,4 +551,43 @@
     <select id="getBatchId"   resultType="java.lang.Long">
         EXEC [dbo].[SP_GetBatchID] @IDType=#{idType},@IDCount =#{idCount}
     </select>
+    <insert id="batchInsert">
+        <if test="houses!=null and houses.size() >0">
+            <foreach collection="houses" item="item" index="index" open="" close="" separator=";">
+                INSERT INTO dbo.EST_House
+                (HouseID,
+                EstateID, BuildingID, RoomNo, UnitName, SpecialRoomNo, IsSpecialRoomNo,HouseRightName,IsNewHouse, IsDuplexHouse,
+                PropertyUsage, HouseTypeImgID, ShareArea, BuildingArea, ActualArea, HouseType, Floor, TotalFloor,
+                FloorName, Direction, RoomNumber, HallNumber, ToiletNumber, BalconyNumber, KitchenNumber, Terrace,
+                Garden, GardenNumber,
+                Parking, ParkingLocation, DataSource, IsLock, IsRecycleBin, IsDelete,IsHouseTypeImgLinked,CreateUserNo,CreateUserName, CreateTime,UpdateUserNo,UpdateUserName, UpdateTime,
+                RoomSequence,IsPublicHouse,AreaNetRate,FloorHeight,FloorID
+                )
+                VALUES
+                (
+                #{item.houseID}
+                #{item.estateID} #{item.buildingID} #{item.roomNo} #{item.unitName} #{item.specialRoomNo},#{item.isSpecialRoomNo},#{item.houseRightName},#{item.isNewHouse},#{item.isDuplexHouse},
+                #{item.propertyUsage},#{item.houseTypeImgID}, ISNULL(#{item.shareArea},0), ISNULL(#{item.buildingArea},0), ISNULL(#{item.actualArea},0),#{item.houseType},#{item.floor},#{item.totalFloor},
+                #{item.floorName},#{item.direction},#{item.roomNumber},#{item.hallNumber},#{item.toiletNumber},#{item.balconyNumber},#{item.kitchenNumber},#{item.terrace},
+                #{item.garden,#{item.gardenNumber},
+                #{item.parking},#{item.parkingLocation},#{item.dataSource},#{item.isLock}, 0, 0,#{item.isHouseTypeImgLinked},#{item.userNo},#{item.userName}, GETDATE(),#{item.userNo},#{item.userName},GETDATE(),
+                CASE WHEN #{item.buildingType}='车位' THEN #{item.roomNo} ELSE
+                (CASE WHEN LEN(#{item.roomNo})>3 THEN SUBSTRING(#{item.roomNo},3,10)
+                ELSE CASE WHEN  LEN(#{item.roomNo})=3 THEN SUBSTRING(#{item.roomNo},2,10) ELSE #{item.roomNo} END END ) END,#{item.isPublicHouse},#{item.areaNetRate},#{item.floorHeight},#{item.floorID}
+                )
+            </foreach>
+        </if>
+        <if test="ormHouseIds!=null and houses.size() >0">
+            <foreach collection="ormHouseIds" item="item" index="index" open="" close="" separator=";">
+                INSERT INTO [dbo].[ORM_HouseID]
+                (HouseID,[HouseCode], APlusID, CreateTime, UpdateTime)
+                VALUES
+                (#{item.houseID},
+                #{item.houseCode}
+                NEWID(),
+                GETDATE(), GETDATE()
+                )
+            </foreach>
+        </if>
+    </insert>
 </mapper>
