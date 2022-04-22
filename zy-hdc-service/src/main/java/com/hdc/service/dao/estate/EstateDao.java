@@ -255,10 +255,9 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     /**
      * 校验导入楼盘数据
      */
-    public Boolean checkImportEstate(List<ImportEstatePo> estatePos) {
+    public String checkImportEstate(List<ImportEstatePo> estatePos) {
         if (CollectionUtils.isEmpty(estatePos)) {
-            Throwable throwable = new Throwable("导入楼盘清洗数据，参数错误");
-            throw new RuntimeException(ResultCode.Fail.getCode().toString(), throwable);
+            return "导入楼盘数据为空";
         }
         List<String> estateCodes = new ArrayList<>();
         for (ImportEstatePo po : estatePos) {
@@ -272,7 +271,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         estateCriteria.setCityId(authUserUtils.getCurrentCityId());
         List<EstatePo> estates = estateMapper.searchEstateByCode(estateCriteria);
         if (CollectionUtils.isEmpty(estates)) {
-            return false;
+            return "找不到导入的楼盘数据";
         }
 
         //根据楼盘id 查询栋座信息
@@ -281,7 +280,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
 
         List<BuildingPo> buildings = buildingMapper.searchBuildingByEstateId(buildingCriteria);
         if (CollectionUtils.isEmpty(buildings)) {
-            return false;
+            return "栋座信息查询为空";
         }
 
         //过滤非法数据，整理需要导入的栋座DataTable和房间DataTable
@@ -291,19 +290,19 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
                     .collect(Collectors.toList());
 
             if (CollectionUtils.isEmpty(estate)) {
-                return false;
+                return "找不到楼盘：编号为"+po.getEstateCode();
             }
             List<BuildingPo> building = buildings.stream()
                     .filter((x) -> x.getEstateID().equals(estate.get(0).getEstateID()) && x.getBuildingName().equals(po.getBuildingName()))
                     .collect(Collectors.toList());
             if (CollectionUtils.isEmpty(building)) {
-                return false;
+                return "找不到栋座："+po.getBuildingName();
             }
-            if (!building.get(0).getTotalFloors().equals(po.getFloorAll())) {
-                return true;
+            if (building.get(0).getTotalFloors().equals(po.getFloorAll())) {
+                return "栋座名称为："+po.getBuildingName()+"总楼层为："+building.get(0).getTotalFloors()+"导入为："+po.getFloorAll()+"错误";
             }
         }
-        return false;
+        return null;
     }
 
     /**
@@ -312,7 +311,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     @Transactional
     public  List<String>  importEstate(List<ImportEstatePo> estatePos) {
         if (CollectionUtils.isEmpty(estatePos)) {
-            Throwable throwable = new Throwable("导入楼盘清洗数据，参数错误");
+            Throwable throwable = new Throwable("导入楼盘数据为空");
             throw new RuntimeException(ResultCode.Fail.getCode().toString(), throwable);
         }
         List<String> estateCodes = new ArrayList<>();
@@ -480,6 +479,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
                 housePo.setToiletNumber(0);
                 housePo.setBalconyNumber(0);
                 housePo.setKitchenNumber(0);
+                housePo.setGardenNumber(0);
                 housePo.setTerrace(null);
                 housePo.setGarden(null);
                 housePo.setParking(0);

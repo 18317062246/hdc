@@ -566,13 +566,12 @@ public class EstateService {
 
 
 
-    public Boolean checkImportEstate(CheckImportEstateReguest request) {
-        Boolean result = false;
+    public String checkImportEstate(CheckImportEstateReguest request) {
         if (CollectionUtils.isEmpty(request.getEstatePos())) {
-            throw new RuntimeException(ResultCode.EstateImportNoData.getCode().toString());
+            return ResultCode.EstateImportNoData.getMessage();
         }
-        if (request.getEstatePos().size() > 5000 ) {
-            throw new RuntimeException(ResultCode.EstateImportMaxData.getCode().toString());
+        if (request.getEstatePos().size() > 5000) {
+            return ResultCode.EstateImportMaxData.getMessage();
         }
         return estateDao.checkImportEstate(request.getEstatePos());
     }
@@ -699,13 +698,13 @@ public class EstateService {
                     ret.getErrorData().add(errorData);
                 }
                 try {
-                    BigDecimal floorAll = new BigDecimal(po.getSquare());
+                    BigDecimal square = new BigDecimal(po.getSquare());
                 } catch (Exception exception) {
                     errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.SquareNotANumber);
                     ret.getErrorData().add(errorData);
                 }
                 try {
-                    BigDecimal floorAll = new BigDecimal(po.getInsideSquare());
+                    BigDecimal insideSquare = new BigDecimal(po.getInsideSquare());
                 } catch (Exception exception) {
 
                     errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.InsideSquareNotANumber);
