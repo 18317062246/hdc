@@ -455,7 +455,7 @@ body {
     margin-top: 13px;
 }
 .layui-form-checkbox i {
-    display: none !important;
+    /*display: none !important;*/
 }
 .borderNone {
     border: none !important;
@@ -635,7 +635,7 @@ body {
     display: none;
 }
 .layoutPicHtml {
-    display: none;
+    /*display: none;*/
 }
 .selectBox input {
     display: block;
@@ -675,15 +675,17 @@ body {
     color: #333;
 }
 .layoutImg-top {
-    display: flex;
+
     margin-left: 20px;
     margin-top: 10px;
+    width: 700px;
 }
 .layoutCard-one {
     width: 146px;
     height: 146px;
     background-color: #EE6B6B;
     margin-right: 10px;
+    float: left;
 }
 .layoutCard-two {
     width: 146px;
@@ -707,6 +709,7 @@ body {
     width: 146px;
     height: 146px;
     background-color: #EE6B6B;
+    margin-right: 10px;
 }
 .layoutCardImg {
     width: 146px;

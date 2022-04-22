@@ -693,4 +693,50 @@ public class DictionaryService {
         result = restTemplateUtils.post("", paramMap, result.getClass());
         return result;
     }
+
+    public PagingResult<HouseModelTypeView> queryHouseModelTypeList() {
+        List<HouseModelTypeView> houseModelTypeViews = new ArrayList<>();
+        houseModelTypeViews.add(new HouseModelTypeView("户型类别1"));
+        houseModelTypeViews.add(new HouseModelTypeView("户型类别2"));
+        if (true) {
+            PagingResult<HouseModelTypeView> pagingResult = new PagingResult<>();
+            pagingResult.setData(houseModelTypeViews);
+            return pagingResult;
+        }
+        HashMap<String, String> paramMap = new HashMap<>();
+        PagingResult<HouseModelTypeView> result = new PagingResult<>();
+        result = restTemplateUtils.post("", paramMap, result.getClass());
+        return result;
+    }
+
+    public PagingResult<RoomTypeView> queryRoomTypeList() {
+        List<RoomTypeView> roomTypeViews = new ArrayList<>();
+        roomTypeViews.add(new RoomTypeView("房型1"));
+        roomTypeViews.add(new RoomTypeView("房型2"));
+        if (true) {
+            PagingResult<RoomTypeView> pagingResult = new PagingResult<>();
+            pagingResult.setData(roomTypeViews);
+            return pagingResult;
+        }
+        HashMap<String, String> paramMap = new HashMap<>();
+        PagingResult<RoomTypeView> result = new PagingResult<>();
+        result = restTemplateUtils.post("", paramMap, result.getClass());
+        return result;
+    }
+
+    public PagingResult<HouseModelInfoView> queryHouseModelInfoList(String houseModelType,String roomtype) {
+        List<HouseModelInfoView> houseModelInfoViews = new ArrayList<>();
+        houseModelInfoViews.add(new HouseModelInfoView("三室一厅","https://img0.baidu.com/it/u=2862534777,914942650&fm=253&f=JPEG"));
+        houseModelInfoViews.add(new HouseModelInfoView("四室一厅","https://img0.baidu.com/it/u=2862534777,914942650&fm=253&f=JPEG"));
+        houseModelInfoViews.add(new HouseModelInfoView("四室3厅","https://img0.baidu.com/it/u=2862534777,914942650&fm=253&f=JPEG"));
+        if (true) {
+            PagingResult<HouseModelInfoView> pagingResult = new PagingResult<>();
+            pagingResult.setData(houseModelInfoViews);
+            return pagingResult;
+        }
+        HashMap<String, String> paramMap = new HashMap<>();
+        PagingResult<HouseModelInfoView> result = new PagingResult<>();
+        result = restTemplateUtils.post("", paramMap, result.getClass());
+        return result;
+    }
 }

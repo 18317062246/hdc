@@ -58,4 +58,25 @@ public class DictController {
         PagingResult<PropertyUsageView> pagingResults= dictionaryService.queryPropertyUsages();
         return pagingResults;
     }
+
+    @PostMapping("/housemodeltype/list")
+    @ResponseBody
+    public PagingResult<HouseModelTypeView> queryHouseModelTypeList(){
+        PagingResult<HouseModelTypeView> pagingResults= dictionaryService.queryHouseModelTypeList();
+        return pagingResults;
+    }
+
+    @PostMapping("/roomtype/list")
+    @ResponseBody
+    public PagingResult<RoomTypeView> queryRoomTypeList(){
+        PagingResult<RoomTypeView> pagingResults= dictionaryService.queryRoomTypeList();
+        return pagingResults;
+    }
+
+    @PostMapping("/housemodel/info/list")
+    @ResponseBody
+    public PagingResult<HouseModelInfoView> queryHouseModelInfoList(String houseModelType,String roomtype){
+        PagingResult<HouseModelInfoView> pagingResults= dictionaryService.queryHouseModelInfoList(houseModelType,roomtype);
+        return pagingResults;
+    }
 }

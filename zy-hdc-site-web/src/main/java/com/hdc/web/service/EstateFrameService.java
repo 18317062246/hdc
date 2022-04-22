@@ -431,4 +431,35 @@ public class EstateFrameService {
         result = restTemplateUtils.post("", paramMap, result.getClass());
         return result;
     }
+
+    public PagingResult<RoomGroupByFloorView> queryRoomGroupByFloorList(QueryRoomGroupByFloorListRequest request){
+        List<RoomGroupByFloorView> views = new ArrayList<>();
+        List<RoomGroupByFloorView.RoomView> roomViews=new ArrayList<>();
+        roomViews.add(new RoomGroupByFloorView.RoomView("101","76",1));
+        roomViews.add(new RoomGroupByFloorView.RoomView("102","71",2));
+        views.add(new RoomGroupByFloorView("1层",roomViews));
+        roomViews=new ArrayList<>();
+        roomViews.add(new RoomGroupByFloorView.RoomView("201","86",1));
+        views.add(new RoomGroupByFloorView("2层",roomViews));
+        PagingResult<RoomGroupByFloorView> pagingResult = new PagingResult<>();
+        pagingResult.setData(views);
+        if(true){
+            return pagingResult;
+        }
+
+        HashMap<String, String> paramMap = new HashMap<>();
+        PagingResult<RoomGroupByFloorView> result = new PagingResult<>();
+        result = restTemplateUtils.post("", paramMap, result.getClass());
+        return result;
+    }
+
+    public DataResult<Boolean> bindHouseModelImage(BindHouseModelImageRequest request){
+        if (true) {
+            return DataResult.Success(true);
+        }
+        HashMap<String, String> paramMap = new HashMap<>();
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post("", paramMap, result.getClass());
+        return result;
+    }
 }

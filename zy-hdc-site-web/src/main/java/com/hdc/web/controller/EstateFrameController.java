@@ -191,4 +191,18 @@ public class EstateFrameController {
         output.addAttribute("Title","销控列表");
         return "estateframe/building/room/managelist";
     }
+
+    @PostMapping("/room/groupbyfloor/list")
+    @ResponseBody
+    public PagingResult<RoomGroupByFloorView> queryRoomGroupByFloorList(@RequestBody QueryRoomGroupByFloorListRequest request){
+        PagingResult<RoomGroupByFloorView> pagingResult = estateFrameService.queryRoomGroupByFloorList(request);
+        return pagingResult;
+    }
+
+    @PostMapping("/housemodel/bindimage")
+    @ResponseBody
+    public DataResult<Boolean> bindHouseModelImage(@RequestBody BindHouseModelImageRequest request) {
+        DataResult<Boolean> dataResult = estateFrameService.bindHouseModelImage(request);
+        return dataResult;
+    }
 }
