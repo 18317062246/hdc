@@ -1,6 +1,7 @@
 package com.hdc.service.mapper;
 
 import com.hdc.entity.po.building.BuildingFloorPo;
+import com.hdc.entity.po.building.GenerateBuildingFloorPo;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
 
@@ -24,5 +25,7 @@ public interface BuildingFloorMapper {
     BuildingFloorPo getById(Integer integer);
 
     Integer checkFloorName(@Param("buildingID") Long buildingID, @Param("floorName") String floorName);
+
+    List<Integer> bacthAdd(GenerateBuildingFloorPo po);
 
 }

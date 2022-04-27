@@ -4,6 +4,7 @@ import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.buildingFloor.*;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.service.dao.estate.*;
+import io.swagger.models.auth.In;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -97,5 +98,45 @@ public class BuildingFloorService {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
         }
         return buildingFloorDao.checkFloorName(request.getBuildingID(), request.getFloorName()) > 0;
+    }
+
+
+    /**
+     * 批量新增栋座楼层 按起始楼层来
+     */
+    public Boolean batchGenerateBuildingFloor(BatchGenerateBuildingFloorRequest request) {
+        if (request.getModel() == null || request.getModel().getStartFloor() == null || request.getModel().getTotalFloors() == null || request.getModel().getBuildingID() == null) {
+            throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
+        }
+        buildingFloorDao.batchAdd(request.getModel());
+        return true;
+    }
+    /**
+     * 批量新增栋座楼层 按起始楼层来
+     */
+    public Boolean updateBuildingFloor(UpdateBuildingFloorRequest request) {
+        if (request.getModel() == null || request.getModel().getBuildingID() == null || request.getModel().getFloorID() == null ||StringUtils.isEmpty(request.getModel().getFloorName())) {
+            throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
+        }
+        return buildingFloorDao.updateById(request.getModel())>0;
+    }
+    /**
+     * 批量新增栋座楼层 按起始楼层来
+     */
+    public Boolean addBuildingFloor(AddBuildingFloorRequest request) {
+        if (request.getModel() == null || request.getModel().getBuildingID() == null || StringUtils.isEmpty(request.getModel().getFloorName())) {
+            throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
+        }
+        List<BuildingFloorPo> floorPos = buildingFloorDao.getByBuildingId(request.getModel().getBuildingID());
+        if (!CollectionUtils.isEmpty(floorPos)) {
+            floorPos.forEach(x -> {
+                if (x.getFloorName().equals(request.getModel().getFloorName())) {
+                    Throwable throwable = new Throwable(String.format("栋座已存在楼层名称为：%s", request.getModel().getFloorName()));
+                    throw new RuntimeException(throwable);
+                }
+            });
+        }
+        buildingFloorDao.insert(request.getModel());
+        return true;
     }
 }
