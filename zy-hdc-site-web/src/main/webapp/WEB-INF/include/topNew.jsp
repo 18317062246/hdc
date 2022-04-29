@@ -24,16 +24,16 @@
                         </a>
                     </div>
                     <div class="menu-wrapper">
-                        <a href="">
-                            <li class="el-menu-item submenu-title-noDropdown">
-                                <div class="menu-title">写字楼</div>
+                        <a href="/community/manage/list">
+                            <li class="el-menu-item">
+                                <div class="menu-title">大盘列表</div>
                             </li>
                         </a>
                     </div>
                     <div class="menu-wrapper">
-                        <a href="">
-                            <li class="el-menu-item submenu-title-noDropdown">
-                                <div class="menu-title">商铺</div>
+                        <a href="/estateframe/manage/list">
+                            <li class="el-menu-item">
+                                <div class="menu-title">楼盘框架列表</div>
                             </li>
                         </a>
                     </div>
