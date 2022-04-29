@@ -35,6 +35,9 @@
     </sql>
     <sql id="searchByCriteriaWhere">
         WHERE IsDelete = 0
+        <if test="cityID != null ">
+            AND CityID = #{cityID}
+        </if>
         <if test="districtNameMatch != null and districtNameMatch != ''">
             AND DistrictName LIKE concat('%',#{districtNameMatch},'%')
         </if>

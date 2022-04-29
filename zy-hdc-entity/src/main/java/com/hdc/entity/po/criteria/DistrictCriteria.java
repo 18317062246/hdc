@@ -13,7 +13,7 @@ public class DistrictCriteria extends BaseSearch {
      */
     public String districtNameMatch;
 
-    public Integer cityId;
+    public Integer cityID;
 
 
     /**

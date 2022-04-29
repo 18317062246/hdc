@@ -8,7 +8,7 @@ import lombok.Data;
 @Data
 public class BusinessDistrictCriteria extends BaseCriteria {
 
-    public Integer cityId;
+    public Integer cityID;
     /**
      * 片区名字匹配
      */

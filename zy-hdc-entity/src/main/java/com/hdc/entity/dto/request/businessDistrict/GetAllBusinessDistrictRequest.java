@@ -16,4 +16,8 @@ public class GetAllBusinessDistrictRequest {
      * 行政区id
      */
     public Integer businessDistrictID;
+    /**
+     * 城市ID
+     */
+    public  Integer cityID;
 }

@@ -8,4 +8,8 @@ import lombok.Data;
 @Data
 public class GetAllDistrictRequest {
     public String districtNameMatch;
+    /**
+     * 城市ID
+     * */
+    public Integer cityID;;
 }

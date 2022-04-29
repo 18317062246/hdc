@@ -107,7 +107,6 @@ public class DistrictService {
     public List<DistrictPo> getAllDistrict(GetAllDistrictRequest request) {
         DistrictCriteria districtCriteria = new DistrictCriteria();
         BeanUtils.copyProperties(request,districtCriteria);
-        districtCriteria.setCityId(authUserUtils.getCurrentCityId());
         return districtDao.getAllDistrict(districtCriteria);
     }
 
