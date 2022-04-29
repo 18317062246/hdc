@@ -34,9 +34,7 @@ $(function () {
                         let notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
                         $(notHtml).appendTo("tbody");
                     }
-                    pageCount = Math.ceil(res.result.total / 10);
-                    dataCount = res.result.total;
-                    if ($(".pageCount").text() != "") { $(".pageCount").text("共" + pageCount + "页，" + dataCount + "条数据"); };
+                    pageCount = res.result.total;
                     if (pagezt == 0) {
                         FyCSH();
                     }
@@ -282,22 +280,25 @@ $(function () {
         layui.use(['laypage', 'layer'], function () {
             var laypage = layui.laypage,
                 layer = layui.layer;
+
             laypage.render({
                 elem: 'page',
-                pages: pageCount,
-                skin: '#BC0000',
+                count: pageCount,
+                theme: '#BC0000',
+                limit: 10,
+                layout: ['count', 'prev', 'page', 'next', 'skip'],
                 jump: function (obj, first) {
-                    /*得到了当前页，用于向服务端请求对应数据*/
+                    //得到了当前页，用于向服务端请求对应数据
                     var curr = obj.curr;
-                    if (curr == index) { $(".pageCount").text("共" + pageCount + "页，" + dataCount + "条数据"); return; } /*阻止二次查询*/
+                    if (curr == index) {
+                        return;
+                    }
                     index = curr;
                     DataLoad();
-                    $(".pageCount").text("共" + pageCount + "页，" + dataCount + "条数据");
                 }
             });
         });
     }
-
     /*新增*/
     $(".AddData").click(function () {
         $(".AddDataHtml .layui-form-item").find("input[type='text']").val("");

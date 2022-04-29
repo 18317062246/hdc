@@ -318,7 +318,7 @@ $(function () {
                 count: pageCount,
                 theme: '#BC0000',
                 limit: 10,
-                layout: ['count', 'prev', 'page', 'next', 'limit', 'skip'],
+                layout: ['count', 'prev', 'page', 'next', 'skip'],
                 jump: function (obj, first) {
                     //得到了当前页，用于向服务端请求对应数据
                     var curr = obj.curr;

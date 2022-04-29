@@ -49,7 +49,7 @@ $(function () {
                     }
 
                     pagecount = Math.ceil(res.result.total / 10);
-                    DataCount = res.result.total;
+                    pagecount = res.result.total;
                     if ($(".pageCount").text() != "") { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); };
                     if (pagezt == 0) {
                         FyCSH();
@@ -299,7 +299,7 @@ $(function () {
                 count: pagecount,
                 theme: '#BC0000',
                 limit: 10,
-                layout: ['count', 'prev', 'page', 'next', 'limit', 'skip'],
+                layout: ['count', 'prev', 'page', 'next', 'skip'],
                 jump: function (obj, first) {
                     //得到了当前页，用于向服务端请求对应数据
                     var curr = obj.curr;
