@@ -1,0 +1,318 @@
+package com.hdc.web.utils;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.github.pagehelper.PageInfo;
+import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.PagingResult;
+import com.hdc.entity.po.baseInfo.BusinessZonePo;
+import com.hdc.entity.po.baseInfo.DistrictPo;
+import com.hdc.entity.po.baseInfo.GscopePo;
+import com.hdc.entity.po.building.BuildingFloorPo;
+import com.hdc.entity.po.building.BuildingPo;
+import com.hdc.entity.po.enumItem.EnumItemPo;
+import com.hdc.entity.po.estate.EstatePo;
+import com.hdc.entity.po.house.HousePo;
+import com.hdc.entity.vo.*;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+public class ConvertUtils {
+    @FunctionalInterface
+    private interface Function<J, K> {
+        K nextFunction(J j);
+    }
+
+    private static <T, K,J> PagingResult<K> DataResultPageInfoToPagingResult(DataResult<PageInfo<T>> dataResult, Function<J, K> callbackFunction) {
+        if (dataResult != null) {
+            PagingResult<K> pagingResult = new PagingResult<>();
+            pagingResult.setResultNo(dataResult.getResultNo());
+            pagingResult.setMessage(dataResult.getMessage());
+            List<K> ks = new ArrayList<>();
+
+            if(dataResult.getResult()!=null){
+                Map<String,Object> temp=(Map<String,Object>)dataResult.getResult();
+                ObjectMapper objectMapper = new ObjectMapper();
+                PageInfo<T> pageInfo = objectMapper.convertValue(temp,PageInfo.class);
+
+                if (pageInfo != null) {
+                    pagingResult.setTotalCount(Math.toIntExact(pageInfo.getTotal()));
+                    List<T> ts = pageInfo.getList();
+                    if (ts != null) {
+                        for (T t : ts) {
+                            if (t != null) {
+                                K k = callbackFunction.nextFunction((J)t);
+                                ks.add(k);
+                            }
+                        }
+                    }
+                }
+            }
+
+            pagingResult.setData(ks);
+            return pagingResult;
+        }
+        return null;
+    }
+
+    private static <T, K,J> PagingResult<K> DataResultListToPagingResult(DataResult<List<T>> dataResult, Function<J, K> callbackFunction) {
+        if (dataResult != null) {
+            PagingResult<K> pagingResult = new PagingResult<>();
+            pagingResult.setResultNo(dataResult.getResultNo());
+            pagingResult.setMessage(dataResult.getMessage());
+            List<K> ks = new ArrayList<>();
+
+            if(dataResult.getResult()!=null){
+
+                List<T> ts = dataResult.getResult();
+                if (ts != null) {
+                    for (T t : ts) {
+                        if (t != null) {
+                            K k = callbackFunction.nextFunction((J) t);
+                            ks.add(k);
+                        }
+                    }
+                }
+            }
+            pagingResult.setData(ks);
+            return pagingResult;
+        }
+        return null;
+    }
+
+    private static <T, K,J> DataResult<K> DataResultObjectToPagingResult(DataResult<T> dataResult, Function<J, K> callbackFunction) {
+        if (dataResult != null) {
+            DataResult<K> dataResultReturn=new DataResult<>();
+            dataResultReturn.setResultNo(dataResult.getResultNo());
+            dataResultReturn.setMessage(dataResult.getMessage());
+
+            if(dataResult.getResult()!=null){
+                T t = dataResult.getResult();
+                K k = callbackFunction.nextFunction((J) t);
+                dataResultReturn.setResult(k);
+            }
+
+            return dataResultReturn;
+        }
+        return null;
+    }
+
+    private static <T, K> PagingResult<K> PagingResultToPagingResult(PagingResult<T> pagingResult, Function<T,K> callbackFunction) {
+        if (pagingResult != null) {
+            PagingResult<K> pagingResultReturn=new PagingResult<>();
+            pagingResultReturn.setResultNo(pagingResult.getResultNo());
+            pagingResultReturn.setTotalCount(pagingResult.getTotalCount());
+            pagingResultReturn.setMessage(pagingResult.getMessage());
+            List<K> ks = new ArrayList<>();
+            List<T> ts = pagingResult.getData();
+            if(ts!=null){
+                for (T t : ts) {
+                    if (t != null) {
+                        K k = callbackFunction.nextFunction(t);
+                        ks.add(k);
+                    }
+                }
+            }
+            pagingResultReturn.setData(ks);
+            return pagingResultReturn;
+        }
+        return null;
+    }
+
+    public static PagingResult<CommunityInfoView> EstatePosToCommunityInfoViews(DataResult<PageInfo<EstatePo>> dataResult) {
+        Function<LinkedHashMap, CommunityInfoView> callbackFunction = (hashmap) -> {
+            ObjectMapper objectMapper = new ObjectMapper();
+            EstatePo model=objectMapper.convertValue(hashmap,EstatePo.class);
+
+            CommunityInfoView view = new CommunityInfoView();
+            view.setEstateID(model.getEstateID());
+            view.setEstateName(model.getEstateName());
+            view.setDistrictName(model.getDistrictName());
+            view.setDetailAddress(model.getGeneralAddress());
+            view.setPropertyUsage(PropertyUsagesToString(model.getPropertyUsages()));
+            view.setBuildingNum(model.getBuildingNum());
+            view.setPropertyNumber(model.getPropertyNumber());
+            view.setImgNum(model.getImgNum());
+            view.setEstateSchoolNum(model.getSchoolIds().size());
+            return view;
+        };
+        PagingResult<CommunityInfoView> pagingResult = DataResultPageInfoToPagingResult(dataResult, callbackFunction);
+        return pagingResult;
+    }
+
+    public static PagingResult<DistrictView> DistrictPosToDistrictViews(DataResult<PageInfo<DistrictPo>> dataResult){
+
+        Function<LinkedHashMap, DistrictView> callbackFunction = (hashmap) -> {
+            ObjectMapper objectMapper = new ObjectMapper();
+            DistrictPo model=objectMapper.convertValue(hashmap,DistrictPo.class);
+
+            DistrictView view = new DistrictView();
+            view.setDistrictID(model.getDistrictID());
+            view.setDistrictName(model.getDistrictName());
+            return view;
+        };
+        return DataResultPageInfoToPagingResult(dataResult, callbackFunction);
+    }
+
+    public static PagingResult<BusinessZoneView> BusinessZonePosToBusinessZoneViews(DataResult<PageInfo<BusinessZonePo>> dataResult){
+
+        Function<LinkedHashMap, BusinessZoneView> callbackFunction = (hashmap) -> {
+            ObjectMapper objectMapper = new ObjectMapper();
+            BusinessZonePo model=objectMapper.convertValue(hashmap,BusinessZonePo.class);
+
+            BusinessZoneView view = new BusinessZoneView();
+            view.setZoneID(model.getZoneID());
+            view.setZoneName(model.getZoneName());
+            return view;
+        };
+        return DataResultPageInfoToPagingResult(dataResult, callbackFunction);
+    }
+
+    public static PagingResult<GscopeView> GscopePosToGscopeViews(DataResult<PageInfo<GscopePo>> dataResult){
+
+        Function<LinkedHashMap, GscopeView> callbackFunction = (hashmap) -> {
+            ObjectMapper objectMapper = new ObjectMapper();
+            GscopePo model=objectMapper.convertValue(hashmap,GscopePo.class);
+
+            GscopeView view = new GscopeView();
+            view.setGscopeID(model.getGscopeID());
+            view.setGscopeName(model.getGscopeName());
+            return view;
+        };
+        return DataResultPageInfoToPagingResult(dataResult, callbackFunction);
+    }
+
+    public static PagingResult<PropertyUsageView> EnumItemPosToPropertyUsageViews(DataResult<List<EnumItemPo>> dataResult){
+        Function<LinkedHashMap, PropertyUsageView> callbackFunction = (hashmap) -> {
+            ObjectMapper objectMapper = new ObjectMapper();
+            EnumItemPo model=objectMapper.convertValue(hashmap,EnumItemPo.class);
+
+            PropertyUsageView view = new PropertyUsageView();
+            view.setPropertyUsageID(model.getItemID());
+            view.setPropertyUsageName(model.getItemName());
+            return view;
+        };
+        return DataResultListToPagingResult(dataResult, callbackFunction);
+    }
+
+    public static DataResult<EstateFrameDetailView>  EstatePoToEstateFrameDetailView(DataResult<EstatePo> dataResult){
+        Function<LinkedHashMap, EstateFrameDetailView> callbackFunction = (hashmap) -> {
+            ObjectMapper objectMapper = new ObjectMapper();
+            EstatePo model=objectMapper.convertValue(hashmap,EstatePo.class);
+
+            EstateFrameDetailView view = new EstateFrameDetailView();
+            view.setEstateName(model.getEstateName());
+            view.setCertName(model.getCertName());
+            view.setDistrictName(model.getDistrictName());
+            view.setZoneName(model.getZoneName());
+            view.setEstateCode(model.getEstateCode());
+            view.setEstateAlias(model.getEstateAlias());
+            view.setCompleteYear(model.getCompletedYear());
+            view.setDetailAddress(model.getDetailAddress());
+            view.setLandNumber(model.getLandNumber());
+            view.setDistrictID(model.getDistrictID());
+            view.setZoneID(model.getZoneID());
+            view.setGscopeID(model.getGscopeID());
+            return view;
+        };
+        return DataResultObjectToPagingResult(dataResult, callbackFunction);
+    }
+
+    public static PagingResult<EstateFrameBuildingInfoView> BuildingPosToEstateFrameBuildingInfoViews(DataResult<PageInfo<BuildingPo>> dataResult){
+        Function<LinkedHashMap, EstateFrameBuildingInfoView> callbackFunction = (hashmap) -> {
+            ObjectMapper objectMapper = new ObjectMapper();
+            BuildingPo model=objectMapper.convertValue(hashmap,BuildingPo.class);
+
+            EstateFrameBuildingInfoView view = new EstateFrameBuildingInfoView();
+            view.setBuildingID(model.getBuildingID());
+            view.setBuildingName(model.getBuildingName());
+            view.setPropertyUsage(PropertyUsagesToString(model.getPropertyUsages()));
+            view.setStartFloor(model.getStartFloor());
+            view.setTotalFloors(model.getTotalFloors());
+            view.setElevatorNumber(model.getElevatorNumber());
+            view.setElevatorRoomNumber(model.getElevatorRoomNumber());
+            view.setCompleteYear(model.getCompleteYear());
+            view.setStairTypeName(model.getStairTypeName());
+            view.setDenyAdd(model.getDenyAdd());
+            view.setDenyDelete(model.getDenyDelete());
+            view.setRoomNumber(model.getRoomNumber());
+            return view;
+        };
+        return DataResultPageInfoToPagingResult(dataResult, callbackFunction);
+    }
+    public static PagingResult<BuildingFloorInfoView> BuildingFloorPosToBuildingFloorInfoViews(DataResult<List<BuildingFloorPo>> dataResult) {
+        Function<LinkedHashMap, BuildingFloorInfoView> callbackFunction = (hashmap) -> {
+            ObjectMapper objectMapper = new ObjectMapper();
+            BuildingFloorPo model = objectMapper.convertValue(hashmap, BuildingFloorPo.class);
+
+            BuildingFloorInfoView view = new BuildingFloorInfoView();
+            view.setFloorID(model.getFloorID());
+            view.setFloor(model.getFloorName());
+            view.setPropertyUsage(String.valueOf(model.getPropertyUsage()));
+            view.setFloorDESC(model.getFloorDESC());
+            view.setNoPublic(model.getNoPublic() ? "是" : "否");
+            view.setIsOnlyRent(model.getIsOnlyRent() ? "是" : "否");
+            view.setRoomNoRule(model.getRoomNoRule());
+            return view;
+        };
+        return DataResultListToPagingResult(dataResult, callbackFunction);
+    }
+
+    public static PagingResult<RoomInfoView>  HousePosToRoomInfoViews(DataResult<PageInfo<HousePo>> dataResult){
+        Function<LinkedHashMap, RoomInfoView> callbackFunction = (hashmap) -> {
+            ObjectMapper objectMapper = new ObjectMapper();
+            HousePo model=objectMapper.convertValue(hashmap,HousePo.class);
+
+            RoomInfoView view = new RoomInfoView();
+            view.setRoomCode(model.getRoomNo());
+            view.setBuildingArea(model.getBuildingArea());
+            view.setHouseRightName(model.getHouseRightName());
+            view.setHouseType(model.getHouseType().toString());
+            view.setIsLock(model.getIsLock() ? "是" : "否");
+            return view;
+        };
+        return DataResultPageInfoToPagingResult(dataResult, callbackFunction);
+    }
+
+    public static  PagingResult<CarportInfoView> RoomInfoViewsToCarportInfoViews(PagingResult<RoomInfoView> dataResult){
+        Function<RoomInfoView, CarportInfoView> callbackFunction = (model) -> {
+            CarportInfoView view = new CarportInfoView();
+            view.setCarportCode(model.getRoomCode());
+            view.setBuildingArea(model.getBuildingArea());
+            view.setHouseRightName(model.getHouseRightName());
+            view.setHouseType(model.getHouseType());
+            view.setIsLock(model.getIsLock());
+            return view;
+        };
+
+        return PagingResultToPagingResult(dataResult, callbackFunction);
+    }
+
+    public static DataResult<EstateFrameBuildingDetailView> BuildingPoToEstateFrameBuildingDetailView(DataResult<BuildingPo> dataResult){
+        Function<LinkedHashMap, EstateFrameBuildingDetailView> callbackFunction = (hashmap) -> {
+            ObjectMapper objectMapper = new ObjectMapper();
+            BuildingPo model=objectMapper.convertValue(hashmap,BuildingPo.class);
+
+            EstateFrameBuildingDetailView view = new EstateFrameBuildingDetailView();
+            view.setEstateID(model.getEstateID());
+            view.setBuildingName(model.getBuildingName());
+            view.setRoomCount(model.getRoomNumber());
+            return view;
+        };
+        return DataResultObjectToPagingResult(dataResult, callbackFunction);
+    }
+
+    private static String PropertyUsagesToString(List<EnumItemPo> enumItemPos) {
+        String str = "";
+        if(enumItemPos!=null){
+            for (EnumItemPo enumItemPo : enumItemPos) {
+                str = enumItemPo.itemName + "/";
+            }
+            str = str.substring(0, str.length() - 1);
+        }
+
+        return str;
+    }
+}

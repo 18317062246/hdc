@@ -10,5 +10,5 @@ public class QueryCommunityInfoListRequest {
     private Integer zoneID;
     private Integer gscopeID;
     private Integer cityID;
-    private String communityName;
+    private String estateName;
 }

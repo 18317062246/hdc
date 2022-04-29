@@ -1,18 +1,71 @@
 package com.hdc.entity.vo;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.util.Date;
 
 @Data
+@NoArgsConstructor
 public class EstateFrameBuildingInfoView {
-    public EstateFrameBuildingInfoView(Integer _buildingID, String _buildingName,Integer _propertyUsage){
-        buildingID=_buildingID;
-        buildingName=_buildingName;
-        propertyUsage=_propertyUsage;
-    }
 
-    private Integer buildingID;
+
+    private Long buildingID;
 
     private String buildingName;
 
-    private Integer propertyUsage;
+    private String propertyUsage;
+
+    /**
+     * 起始层
+     **/
+    public Integer startFloor;
+
+    /**
+     * 总层数
+     **/
+    public Integer totalFloors;
+
+    /**
+     * 电梯数
+     **/
+    public Integer elevatorNumber;
+
+    /**
+     * 电梯对应的户数
+     **/
+    public Integer elevatorRoomNumber;
+
+    /**
+     * 竣工年份
+     **/
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date completeYear;
+
+    /**
+     * 楼梯类型 名称
+     **/
+    public String stairTypeName;
+
+    /**
+     * 禁止新增
+     **/
+    public Boolean denyAdd;
+
+
+
+    /**
+     * 禁止删除
+     **/
+    public Boolean denyDelete;
+
+
+    /**
+     * 房间数
+     **/
+    public Integer roomNumber;
 }

@@ -1,10 +1,22 @@
 package com.hdc.web.service;
 
+import com.github.pagehelper.PageInfo;
+import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
+import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
+import com.hdc.entity.dto.request.building.SearchBuildingRequest;
+import com.hdc.entity.dto.request.buildingFloor.GetBuildingFloorByBuildingIdRequest;
 import com.hdc.entity.dto.request.community.QueryEstateFrameInfoListRequest;
+import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
 import com.hdc.entity.dto.request.estateFrame.*;
+import com.hdc.entity.dto.request.house.SearchHouseRequest;
+import com.hdc.entity.po.building.BuildingFloorPo;
+import com.hdc.entity.po.building.BuildingPo;
+import com.hdc.entity.po.estate.EstatePo;
+import com.hdc.entity.po.house.HousePo;
 import com.hdc.entity.vo.*;
+import com.hdc.web.utils.ConvertUtils;
 import com.hdc.web.utils.RestTemplateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -13,6 +25,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+
+import static com.hdc.entity.constants.HdcServiceUrls.URL_BUILDING_GETBUILDINGBYID;
 
 @Service
 public class EstateFrameService {
@@ -73,14 +87,11 @@ public class EstateFrameService {
     }
 
 
-    public DataResult<EstateFrameDetailView> queryEstateFrameDetail(Integer estateID){
-        if (true) {
-            return DataResult.Success(new EstateFrameDetailView("大盘名",1,1,"true"));
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        DataResult<EstateFrameDetailView> result = new DataResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
+    public DataResult<EstateFrameDetailView> queryEstateFrameDetail(GetEstateByIdRequest request){
+
+        DataResult<EstatePo> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_GETESTATEBYID, request, result.getClass());
+        return ConvertUtils.EstatePoToEstateFrameDetailView(result) ;
     }
 
     public DataResult<Boolean> editEstateFrameDetail(@RequestBody EstateFrameDetailView estateFrameDetailView){
@@ -94,56 +105,12 @@ public class EstateFrameService {
     }
 
     static int num=1;
-    public PagingResult<EstateFrameBuildingInfoView> queryEstateFrameBuildingInfoList(QueryEstateFrameBuildingInfoListRequest request){
-        List<EstateFrameBuildingInfoView> views = new ArrayList<>();
-        views.add(new EstateFrameBuildingInfoView(1,"大盘1"+num,1));
-        views.add(new EstateFrameBuildingInfoView(2,"大盘2"+num,2));
-        views.add(new EstateFrameBuildingInfoView(3,"大盘3"+num,3));
-        views.add(new EstateFrameBuildingInfoView(4,"大盘4"+num,4));
-        views.add(new EstateFrameBuildingInfoView(5,"大盘5"+num,5));
-        if (true) {
-            PagingResult<EstateFrameBuildingInfoView> pagingResult = new PagingResult<>();
-            pagingResult.setData(views);
-            if(num==1){
-                pagingResult.setTotalCount(10);
-            }
-            if(num==2){
-                pagingResult.setTotalCount(10);
-            }
-            if(num==3){
-                pagingResult.setTotalCount(10);
-            }
-            if(num==4){
-                pagingResult.setTotalCount(10);
-            }
-            if(num==5){
-                pagingResult.setTotalCount(10);
-            }
-            if(num==6){
-                pagingResult.setTotalCount(20);
-            }
-            if(num==7){
-                pagingResult.setTotalCount(20);
-            }
-            if(num==8){
-                pagingResult.setTotalCount(20);
-            }
-            if(num==9){
-                pagingResult.setTotalCount(20);
-            }
-            if(num==10){
-                pagingResult.setTotalCount(20);
-            }
-            num=num+1;
-            if(num>10){
-                num=1;
-            }
-            return pagingResult;
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        PagingResult<EstateFrameBuildingInfoView> result = new PagingResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
+    public PagingResult<EstateFrameBuildingInfoView> queryEstateFrameBuildingInfoList(SearchBuildingRequest request){
+
+
+        DataResult<PageInfo<BuildingPo>> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_SEARCHBUILDING, request, result.getClass());
+        return ConvertUtils.BuildingPosToEstateFrameBuildingInfoViews(result) ;
     }
 
     public DataResult<Boolean> editEstateFrameBuildingDetail(List<EstateFrameBuildingDetailView> views){
@@ -156,14 +123,30 @@ public class EstateFrameService {
         return result;
     }
 
-    public DataResult<EstateFrameBuildingDetailView> queryEstateFrameBuildingDetail(Integer buildingID){
-        if (true) {
+    public DataResult<EstateFrameBuildingDetailView> queryEstateFrameBuildingDetail(GetBuildingByIdRequest request){
+/*        if (true) {
             return DataResult.Success(new EstateFrameBuildingDetailView("大盘名","1","1"));
+        }*/
+
+        DataResult<BuildingPo> result = new DataResult<>();
+        result = restTemplateUtils.post(URL_BUILDING_GETBUILDINGBYID, request, result.getClass());
+        DataResult<EstateFrameBuildingDetailView> estateFrameBuildingDetailViewDataResult= ConvertUtils.BuildingPoToEstateFrameBuildingDetailView(result) ;
+
+        if(estateFrameBuildingDetailViewDataResult.getResultNo()==0){
+            if(estateFrameBuildingDetailViewDataResult.getResult()!=null){
+                GetEstateByIdRequest getEstateByIdRequest=new GetEstateByIdRequest();
+                getEstateByIdRequest.setEstateId(estateFrameBuildingDetailViewDataResult.getResult().getEstateID());
+                DataResult<EstateFrameDetailView> estateFrameDetailViewDataResult= queryEstateFrameDetail(getEstateByIdRequest);
+                if(estateFrameDetailViewDataResult.getResultNo()==0){
+                    if(estateFrameDetailViewDataResult.getResult()!=null){
+                        estateFrameBuildingDetailViewDataResult.getResult().setEstateName(estateFrameDetailViewDataResult.getResult().getEstateName());
+                        estateFrameBuildingDetailViewDataResult.getResult().setDistrictName(estateFrameDetailViewDataResult.getResult().getDistrictName());
+                        estateFrameBuildingDetailViewDataResult.getResult().setZoneName(estateFrameDetailViewDataResult.getResult().getZoneName());
+                    }
+                }
+            }
         }
-        HashMap<String, String> paramMap = new HashMap<>();
-        DataResult<EstateFrameBuildingDetailView> result = new DataResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
+        return estateFrameBuildingDetailViewDataResult;
     }
 
     public DataResult<Boolean> deleteEstateFrameBuilding(DelEstateFrameBuildingRequest request){
@@ -178,56 +161,12 @@ public class EstateFrameService {
 
 
 
-    public PagingResult<BuildingFloorInfoView> queryBuildingFloorInfoList(QueryBuildingFloorInfoListRequest request){
-        List<BuildingFloorInfoView> views = new ArrayList<>();
-        views.add(new BuildingFloorInfoView(1,"1","大盘1"+num));
-        views.add(new BuildingFloorInfoView(2,"2","大盘2"+num));
-        views.add(new BuildingFloorInfoView(3,"3","大盘3"+num));
-        views.add(new BuildingFloorInfoView(4,"4","大盘4"+num));
-        views.add(new BuildingFloorInfoView(5,"5","大盘5"+num));
-        if (true) {
-            PagingResult<BuildingFloorInfoView> pagingResult = new PagingResult<>();
-            pagingResult.setData(views);
-            if(num==1){
-                pagingResult.setTotalCount(10);
-            }
-            if(num==2){
-                pagingResult.setTotalCount(10);
-            }
-            if(num==3){
-                pagingResult.setTotalCount(10);
-            }
-            if(num==4){
-                pagingResult.setTotalCount(10);
-            }
-            if(num==5){
-                pagingResult.setTotalCount(10);
-            }
-            if(num==6){
-                pagingResult.setTotalCount(20);
-            }
-            if(num==7){
-                pagingResult.setTotalCount(20);
-            }
-            if(num==8){
-                pagingResult.setTotalCount(20);
-            }
-            if(num==9){
-                pagingResult.setTotalCount(20);
-            }
-            if(num==10){
-                pagingResult.setTotalCount(20);
-            }
-            num=num+1;
-            if(num>10){
-                num=1;
-            }
-            return pagingResult;
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        PagingResult<BuildingFloorInfoView> result = new PagingResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
+    public PagingResult<BuildingFloorInfoView> queryBuildingFloorInfoList(GetBuildingFloorByBuildingIdRequest request){
+
+
+        DataResult<List<BuildingFloorPo>> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_GETBUILDINGFLOORBUILDINGID, request, result.getClass());
+        return ConvertUtils.BuildingFloorPosToBuildingFloorInfoViews(result) ;
     }
 
     public DataResult<Boolean> editBuildingFloorDetail(@RequestBody BuildingFloorDetailView view){
@@ -270,8 +209,8 @@ public class EstateFrameService {
         return result;
     }
 
-    public PagingResult<RoomInfoView> queryRoomInfoList(QueryRoomInfoListRequest request){
-        List<RoomInfoView> views = new ArrayList<>();
+    public PagingResult<RoomInfoView> queryRoomInfoList(SearchHouseRequest request){
+        /*List<RoomInfoView> views = new ArrayList<>();
         views.add(new RoomInfoView("大盘1"+num));
         views.add(new RoomInfoView("大盘2"+num));
         views.add(new RoomInfoView("大盘3"+num));
@@ -314,11 +253,11 @@ public class EstateFrameService {
                 num=1;
             }
             return pagingResult;
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        PagingResult<RoomInfoView> result = new PagingResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
+        }*/
+
+        DataResult<PageInfo<HousePo>> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_SEARCHHOUSE, request, result.getClass());
+        return ConvertUtils.HousePosToRoomInfoViews(result) ;
     }
 
     public DataResult<RoomDetailView> queryRoomDetail(String roomCode){
@@ -341,8 +280,8 @@ public class EstateFrameService {
         return result;
     }
 
-    public PagingResult<CarportInfoView> queryCarportInfoList(QueryCarportInfoListRequest request){
-        List<CarportInfoView> views = new ArrayList<>();
+    public PagingResult<CarportInfoView> queryCarportInfoList(SearchHouseRequest request){
+        /*List<CarportInfoView> views = new ArrayList<>();
         views.add(new CarportInfoView("大盘1"+num));
         views.add(new CarportInfoView("大盘2"+num));
         views.add(new CarportInfoView("大盘3"+num));
@@ -385,11 +324,10 @@ public class EstateFrameService {
                 num=1;
             }
             return pagingResult;
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        PagingResult<CarportInfoView> result = new PagingResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
+        }*/
+
+        PagingResult<RoomInfoView> result=queryRoomInfoList(request);
+        return  ConvertUtils.RoomInfoViewsToCarportInfoViews(result) ;
     }
 
     public DataResult<CarportDetailView> queryCarportDetail(String carportCode){

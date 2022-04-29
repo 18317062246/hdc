@@ -91,8 +91,8 @@
             <p>框架列表</p>
         </div>
         <div class="main-top">
-            <p class="main-top-one">XX区 - 体育中心街 - 271医院宿舍区 - <span id="buildingName">15号楼2门</span></p>
-            <p class="main-top-two">共12间房</p>
+            <p class="main-top-one"><span id="districtName"></span> - <span id="zoneName"></span> - <span id="estateName"></span> - <span id="buildingName">15号楼2门</span></p>
+            <p class="main-top-two" id="roomCount"></p>
         </div>
 
         <!-- 内容框卡片部分 -->

@@ -96,18 +96,18 @@
         <div class="main-top">
             <div class="main-title">
                 <p>
-                <div id="estateName" class="font-one">中海康城花园</div>
+                <div id="estateName" class="font-one"></div>
                 </p>
                 <p>
-                <div id="certName" class="font-two">楼盘产证名：中海康城花园一期</div>
+                <div class="font-two">楼盘产证名：<span id="certName"></span></div>
                 </p>
             </div>
 
             <div class="title">
                 <div class="one-font">
-                    <span>城区：<span id="">福田南区</span></span>
-                    <span class="loupanNo">地理片区：福荣路海景片区</span>
-                    <span class="loupanNo">楼盘编号：L200911161711000005716</span>
+                    <span>城区：<span id="districtName">福田南区</span></span>
+                    <span class="loupanNo">地理片区：<span id="zoneName"></span></span>
+                    <span class="loupanNo">楼盘编号：<span id="estateCode"></span></span>
                 </div>
             </div>
         </div>
@@ -691,9 +691,10 @@
                 </div>
                 <div class="inputBox">
                     <div class="inputBox-one">
-                        <div class="layui-form-item electricityStyle">
-                            <label class="layui-form-label selectStyle">用电类型</label>
-                            <select name="interest" lay-filter="aihao">
+                        <div class="layui-form-item">
+                        <p>用电类型</p>
+
+                            <select name="electricityType" id="electricityType" class="electricityType"  lay-verify="" lay-filter="electricityType">
                                 <option value="0">请选择</option>
                             </select>
                         </div>
@@ -701,7 +702,7 @@
                     <div class="inputBox-two">
                         <div class="layui-inline inputWidth">
                             <p>物业用途</p>
-                            <input type="text" placeholder="住宅" class="layui-input inputWidth"/>
+                            <input type="text" name="propertyUsage" id="propertyUsage" placeholder="住宅" class="layui-input inputWidth"/>
                         </div>
                     </div>
                     <div class="inputBox-three">
@@ -736,10 +737,10 @@
                                 </td>
                                 <td>{{= floor}}</td>
                                 <td>{{= propertyUsage}}</td>
-                                <td>凉城江湾片区</td>
-                                <td>是</td>
-                                <td>是</td>
-                                <td>字母、数字、字符任意组合</td>
+                                <td>{{= floorDESC}}</td>
+                                <td>{{= noPublic}}</td>
+                                <td>{{= isOnlyRent}}</td>
+                                <td>{{= roomNoRule}}</td>
                                 <td class="nowarp">
                                     <div floorID="{{= floorID}}" class="tableEdit1">编辑</div>
                                     <div floorID="{{= floorID}}" id="delBuildingFloor">删除</div>
@@ -759,15 +760,15 @@
 
                         </td>
                         <td class="editFloor" buildingid="{{= buildingID}}">{{= buildingName}}</td>
-                        <td>车位</td>
-                        <td>1</td>
-                        <td class="sumFloor" buildingid="{{= buildingID}}">20</td>
-                        <td>2/6</td>
-                        <td>2001</td>
-                        <td>电梯</td>
-                        <td>是</td>
-                        <td>是</td>
-                        <td>99<a buildingid="{{= buildingID}}" propertyUsage="{{= propertyUsage}}" href="javascript:void(0);" id="tdRoomNum" ><img src="/static/img/展开箭头.png"></a></td>
+                        <td>{{= propertyUsage}}</td>
+                        <td>{{= startFloor}}</td>
+                        <td class="sumFloor" buildingid="{{= buildingID}}">{{= totalFloors}}</td>
+                        <td>{{= elevatorNumber}}/{{= elevatorRoomNumber}}</td>
+                        <td>{{= completeYear}}</td>
+                        <td>{{= stairTypeName}}</td>
+                        <td>{{= denyAdd}}</td>
+                        <td>{{= denyDelete}}</td>
+                        <td>{{= roomNumber}}<a buildingid="{{= buildingID}}" propertyUsage="{{= propertyUsage}}" href="javascript:void(0);" id="tdRoomNum" ><img src="/static/img/展开箭头.png"></a></td>
                     </tr>
 
 
@@ -775,13 +776,13 @@
 
 <script type="text/x-jquery-tmpl" id="tdtableListtwoTmplTmpl" length="8">
                     <tr>
-                        <td><input type="checkbox" name="" class="cbxChooseRoom" lay-skin="primary" lay-filter="cbxChooseRoom"></td>
+                        <td><input type="checkbox" roomCode="{{= roomCode}}" name="" class="cbxChooseRoom" lay-skin="primary" lay-filter="cbxChooseRoom"></td>
                         <td>{{= roomCode}}</td>
-                        <td>1</td>
-                        <td>200</td>
-                        <td>1001</td>
-                        <td>3-2-2-1</td>
-                        <td>是</td>
+                        <td>{{= floor}}</td>
+                        <td>{{= buildingArea}}</td>
+                        <td>{{= houseRightName}}</td>
+                        <td>{{= houseType}}</td>
+                        <td>{{= isLock}}</td>
                         <td class="nowarp">
                              <div roomCode="{{= roomCode}}" class="tableEdit" id="roomEdit">编辑</div>
                             <div roomCode="{{= roomCode}}" id="roomDelete">删除</div>
@@ -792,13 +793,13 @@
 
 <script type="text/x-jquery-tmpl" id="tdtableListthreeTmplTmpl" length="8">
                     <tr>
-                        <td><input type="checkbox" name="" class="cbxChooseCarport" lay-skin="primary" lay-filter="cbxChooseCarport"></td>
+                        <td><input type="checkbox" carportCode="{{= carportCode}}" name="" class="cbxChooseCarport" lay-skin="primary" lay-filter="cbxChooseCarport"></td>
                         <td>{{= carportCode}}</td>
-                        <td>1</td>
-                        <td>200</td>
-                        <td>1001</td>
-                        <td>3-2-2-1</td>
-                        <td>是</td>
+                        <td>{{= floor}}</td>
+                        <td>{{= buildingArea}}</td>
+                        <td>{{= houseRightName}}</td>
+                        <td>{{= houseType}}</td>
+                        <td>{{= isLock}}</td>
                         <td class="nowarp">
                             <div carportCode="{{= carportCode}}" class="tableEdit" id="carportEdit">编辑</div>
                             <div carportCode="{{= carportCode}}" id="carportDelete">删除</div>

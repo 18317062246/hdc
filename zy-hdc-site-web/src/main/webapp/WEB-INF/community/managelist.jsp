@@ -93,7 +93,7 @@
             <!-- 各种表单选择框 -->
             <div class="main-top">
                 <div class="layui-inline selects-div" >
-                    <select class="selects-three" name="selectCity" lay-verify="" lay-filter="selectCity">
+                    <select class="selects-three" name="selectCity" id="selectCity" lay-verify="" lay-filter="selectCity">
                         <option value="-1">城市</option>
                     </select>
                 </div>

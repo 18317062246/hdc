@@ -70,10 +70,6 @@ $(function () {
                 var obj = $(thisObj).parents("tr:eq(0)").next().find("#tdtableListtwoTmpl:eq(0)")
                 $(obj).empty();
                 if (data.data.length > 0) {
-
-                    /*console.log("1111")
-                    console.log($(obj[0]))*/
-
                     $("#tdtableListtwoTmplTmpl").tmpl(data.data).appendTo(obj);
 
                 } else {
@@ -177,7 +173,7 @@ $(function () {
         if (thisNext.hasClass("trRoom")) {
             $(thisNext).remove();
         } else {
-            if (propertyUsage == 1) {
+            if (propertyUsage == 1||true) {
                 $(thisObj).parents("tr:eq(0)").after($("#tableListthreeTmpl").html());
                 queryCarportInfoList(null, null, renderCarport);
             } else {
@@ -595,7 +591,7 @@ $(function () {
                 ajaxPagingResult($, "/estateframe/building/floor/info/list", {
                     "pageIndex": pageIndex,
                     "pageSize": pageSize,
-                    "buildingID": buildingID
+                    "buildingId": buildingID
                 }, function (data) {
                     callback(data);
                 })
@@ -623,8 +619,8 @@ $(function () {
             pageIndex = obj.curr;
             pageSize = obj.limit
             queryBuildingFloorList(data, first, function (data) {
+                $("#tdBuildingFloorInfo").empty();
                 if (data.data.length > 0) {
-                    $("#tdBuildingFloorInfo").empty();
                     $("#tdBuildingFloorInfoTmpl").tmpl(data.data).appendTo("#tdBuildingFloorInfo");
                 } else {
                     var notHtml = "<tr><td align='center' colspan=" + ($("#tdBuildingFloorInfoTmpl").attr("length")) + ">暂无数据</td></tr>";
@@ -877,9 +873,14 @@ var addBuildingHtmlPic = function () {
 //楼盘框架详情
 var renderEstateFrameDetail = function (data) {
     $("#estateName").text(data.result.estateName);
+    $("#certName").text(data.result.certName);
+    $("#districtName").text(data.result.districtName);
+    $("#zoneName").text(data.result.zoneName);
+    $("#estateCode").text(data.result.estateCode);
+
 }
 var queryEstateFrameDetail = function (estateID, callback) {
-    ajaxDataResult($, "/estateframe/detail", {"estateID": estateID}, function (data) {
+    ajaxDataResult($, "/estateframe/detail", {"estateId": estateID}, function (data) {
         callback(data);
     })
 }

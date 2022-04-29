@@ -91,7 +91,7 @@
         <!-- 各种表单选择框 -->
         <div class="main-top">
             <div class="layui-inline selects-div">
-                <select class="selects"  name="selectCity" lay-verify="" lay-filter="selectCity">
+                <select class="selects"  name="selectCity" id="selectCity"  lay-verify="" lay-filter="selectCity">
                     <option value="-1">城市</option>
                 </select>
             </div>
@@ -114,8 +114,8 @@
             <div class="layui-inline selects-div" >
                 <select class="selects" name="selectLock" id="selectLock" lay-verify="" lay-filter="selectLock">
                     <option value="-1">锁定</option>
-                    <option value="1">是</option>
-                    <option value="2">否</option>
+                    <option value="true">是</option>
+                    <option value="false">否</option>
                 </select>
             </div>
             <div class="layui-inline selects-div" >
@@ -125,7 +125,7 @@
             </div>
             <div class="layui-inline selects-div" >
                 <select class="selects" name="communityName" lay-verify="">
-                    <option value="communityName">大盘名</option>
+                    <option value="communityName">楼盘名</option>
                 </select>
             </div>
             <div class="layui-inline selects-div">

@@ -4,7 +4,7 @@ package com.hdc.web.controller;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.dto.request.community.DeleteCommunityRequest;
-import com.hdc.entity.dto.request.community.QueryCommunityInfoListRequest;
+import com.hdc.entity.dto.request.estate.SearchEstateRequest;
 import com.hdc.entity.vo.CommunityDetailView;
 import com.hdc.entity.vo.CommunityInfoView;
 import com.hdc.web.service.CommunityService;
@@ -28,6 +28,7 @@ public class CommunityController {
     @Autowired
     private CommunityService communityService;
 
+
     @RequestMapping("/manage/list")
     public String managelist(Model output) {
         output.addAttribute("Title","大盘列表");
@@ -43,7 +44,7 @@ public class CommunityController {
 
     @PostMapping("/info/list")
     @ResponseBody
-    public PagingResult<CommunityInfoView> queryCommunityInfoList(@RequestBody QueryCommunityInfoListRequest request) {
+    public PagingResult<CommunityInfoView> queryCommunityInfoList(@RequestBody SearchEstateRequest request) {
         PagingResult<CommunityInfoView> pagingResult = communityService.queryCommunityInfos(request);
         return pagingResult;
     }

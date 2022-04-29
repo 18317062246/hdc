@@ -308,13 +308,17 @@ var bindRoomType=function(){
 }
 
 var queryEstateFrameBuildingDetail = function (buildingID, callback) {
-    ajaxDataResult($, "/estateframe/building/detail", {"buildingID": buildingID}, function (data) {
+    ajaxDataResult($, "/estateframe/building/detail", {"buildingId": buildingID}, function (data) {
         callback(data);
     })
 }
 
 var renderEstateFrameBuildingDetail = function (data) {
     $("#buildingName").text(data.result.buildingName);
+    $("#districtName").text(data.result.districtName);
+    $("#zoneName").text(data.result.zoneName);
+    $("#estateName").text(data.result.estateName);
+    $("#roomCount").text(data.result.roomCount);
 }
 
 

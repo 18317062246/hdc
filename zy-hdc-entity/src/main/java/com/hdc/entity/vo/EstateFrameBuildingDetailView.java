@@ -1,8 +1,10 @@
 package com.hdc.entity.vo;
 
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
+@NoArgsConstructor
 public class EstateFrameBuildingDetailView {
 
     public EstateFrameBuildingDetailView(String _buildingName, String _floorNum, String _propertyUsage){
@@ -12,8 +14,17 @@ public class EstateFrameBuildingDetailView {
 
     }
 
+    private String districtName;
+
+    private String zoneName;
+
+    private String estateName;
+
+    private Integer estateID;
 
     private String buildingName;
+
+    private Integer roomCount;
 
     private String floorNum;
 

@@ -136,10 +136,7 @@
                         楼盘地址：
                         <input type="text" name="detailAddress" id="detailAddress" placeholder="" class="layui-input" />
                     </div>
-                    <div class="layui-inline">
-                        关联楼盘：
-                        <input type="text" placeholder="" class="layui-input" />
-                    </div>
+
                     <div class="layui-inline urbanRow">
                         <p id="lableTop">官网城区：</p>
                         <select class="selects" name="webDistrictID" id="webDistrictID" lay-verify="" lay-filter="webDistrictID">

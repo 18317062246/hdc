@@ -18,6 +18,7 @@ import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.enumItem.EnumPo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.vo.*;
+import com.hdc.web.utils.ConvertUtils;
 import com.hdc.web.utils.RestTemplateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -580,6 +581,11 @@ public class DictionaryService {
         return result;
     }
 
+
+    /**
+     * 城市
+     * @return
+     */
     public PagingResult<CityView> queryCities() {
         List<CityView> cityViews=new ArrayList<>();
         cityViews.add(new CityView(1, "上海"));
@@ -600,19 +606,20 @@ public class DictionaryService {
      *
      * @return
      */
-    public PagingResult<DistrictView> queryDistricts(String cityID) {
-        List<DistrictView> districtViews = new ArrayList<>();
+    public PagingResult<DistrictView> queryDistricts(SearchDistrictRequest request) {
+        /*List<DistrictView> districtViews = new ArrayList<>();
         districtViews.add(new DistrictView(1, "杨浦区"));
         districtViews.add(new DistrictView(2, "虹口区"));
         if (true) {
             PagingResult<DistrictView> pagingResult = new PagingResult<>();
             pagingResult.setData(districtViews);
             return pagingResult;
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        PagingResult<DistrictView> result = new PagingResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
+        }*/
+
+        DataResult<PageInfo<DistrictPo>> result = new DataResult<PageInfo<DistrictPo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_SEARCH_DISTRICT, request, result.getClass());
+        return ConvertUtils.DistrictPosToDistrictViews(result) ;
+
     }
 
     /**
@@ -640,19 +647,19 @@ public class DictionaryService {
      *
      * @return
      */
-    public PagingResult<BusinessZoneView> queryBusinessZones(String districtID) {
-        List<BusinessZoneView> businessZoneViews = new ArrayList<>();
+    public PagingResult<BusinessZoneView> queryBusinessZones(SearchBusinessZoneRequest request) {
+/*        List<BusinessZoneView> businessZoneViews = new ArrayList<>();
         businessZoneViews.add(new BusinessZoneView(1, "世博园片区1"));
         businessZoneViews.add(new BusinessZoneView(2, "世博园片区2"));
         if (true) {
             PagingResult<BusinessZoneView> pagingResult = new PagingResult<>();
             pagingResult.setData(businessZoneViews);
             return pagingResult;
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        PagingResult<BusinessZoneView> result = new PagingResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
+        }*/
+
+        DataResult<PageInfo<BusinessZonePo>> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_SEARCHBUSINESSZONE, request, result.getClass());
+        return ConvertUtils.BusinessZonePosToBusinessZoneViews(result) ;
     }
 
     /**
@@ -660,38 +667,38 @@ public class DictionaryService {
      *
      * @return
      */
-    public PagingResult<GscopeView> queryGscopes(String districtID) {
-        List<GscopeView> gscopeViews = new ArrayList<>();
+    public PagingResult<GscopeView> queryGscopes(SearchGscopeRequest request) {
+/*        List<GscopeView> gscopeViews = new ArrayList<>();
         gscopeViews.add(new GscopeView(1, "新闸路板块1"));
         gscopeViews.add(new GscopeView(2, "新闸路板块2"));
         if (true) {
             PagingResult<GscopeView> pagingResult = new PagingResult<>();
             pagingResult.setData(gscopeViews);
             return pagingResult;
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        PagingResult<GscopeView> result = new PagingResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
+        }*/
+
+        DataResult<PageInfo<GscopePo>>  result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_GSCOPE_SEARCHGSCOPE, request, result.getClass());
+        return ConvertUtils.GscopePosToGscopeViews(result) ;
     }
 
     /**
      * 物业类型
      * @return
      */
-    public PagingResult<PropertyUsageView> queryPropertyUsages() {
-        List<PropertyUsageView> propertyUsageViews = new ArrayList<>();
+    public PagingResult<PropertyUsageView> queryPropertyUsages(SearchEnumItemRequest request) {
+/*        List<PropertyUsageView> propertyUsageViews = new ArrayList<>();
         propertyUsageViews.add(new PropertyUsageView(1, "物业类型1"));
         propertyUsageViews.add(new PropertyUsageView(2, "物业类型2"));
         if (true) {
             PagingResult<PropertyUsageView> pagingResult = new PagingResult<>();
             pagingResult.setData(propertyUsageViews);
             return pagingResult;
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        PagingResult<PropertyUsageView> result = new PagingResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
+        }*/
+
+        DataResult<List<EnumItemPo>> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
+        return ConvertUtils.EnumItemPosToPropertyUsageViews(result) ;
     }
 
     public PagingResult<HouseModelTypeView> queryHouseModelTypeList() {

@@ -1,8 +1,10 @@
 package com.hdc.entity.vo;
 
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
+@NoArgsConstructor
 public class CommunityInfoView {
     public CommunityInfoView(Integer _estateID, String _estateName, Integer _estateSchoolNum){
         estateName=_estateName;

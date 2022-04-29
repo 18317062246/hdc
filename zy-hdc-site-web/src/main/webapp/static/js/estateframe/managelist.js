@@ -72,7 +72,8 @@ $(function () {
                 clearSelect("selectCity");
                 return;
             }
-            ajaxPagingResult($,"/dictionary/district/list",{ "cityID": selectCity.value },function (data) {
+            var request={ "pageIndex": 1, "pageSize": 100,"cityID": selectCity.value};
+            ajaxPagingResult($,"/dictionary/district/list",request,function (data) {
                 var selectDistrict =$("select[name='selectDistrict']")[0];
                 $(selectDistrict).html("<option value='-1'>行政区</opton>");
                 $(data.data).each(function (i, e) {
@@ -98,7 +99,8 @@ $(function () {
                 return;
             }
             if(data.value=="region"){
-                ajaxPagingResult($,"/dictionary/businessZone/list",{ "districtID": selectDistrict.value },function (data) {
+                var request={ "pageIndex": 1, "pageSize": 100,"cityID": selectCity.value,"districtID": selectDistrict.value};
+                ajaxPagingResult($,"/dictionary/businessZone/list",request,function (data) {
                     var selectRegionSection =$("select[name='selectRegionSection']")[0];
                     $(selectRegionSection).html("<option value='-1'>地理片区</opton>");
                     $(data.data).each(function (i, e) {
@@ -111,7 +113,8 @@ $(function () {
                 })
             }
             else{
-                ajaxPagingResult($,"/dictionary/gscope/list",{ "districtID": data.value },function (data) {
+                var request={ "pageIndex": 1, "pageSize": 100,"districtID": selectDistrict.value};
+                ajaxPagingResult($,"/dictionary/gscope/list",request,function (data) {
                     var selectRegionSection =$("select[name='selectRegionSection']")[0];
                     $(selectRegionSection).html("<option value='-1'>板块</opton>");
                     $(data.data).each(function (i, e) {
@@ -140,7 +143,8 @@ $(function () {
                 return;
             }
             if(selectRegionSectionChange.value=="region"){
-                ajaxPagingResult($,"/dictionary/businessZone/list",{ "districtID": data.value },function (data) {
+                var request={ "pageIndex": 1, "pageSize": 100,"districtID": data.value};
+                ajaxPagingResult($,"/dictionary/businessZone/list",request,function (data) {
                     var selectRegionSection =$("select[name='selectRegionSection']")[0];
                     $(selectRegionSection).html("<option value='-1'>地理片区</opton>");
                     $(data.data).each(function (i, e) {
@@ -153,7 +157,8 @@ $(function () {
                 })
             }
             else{
-                ajaxPagingResult($,"/dictionary/gscope/list",{ "districtID": data.value },function (data) {
+                var request={ "pageIndex": 1, "pageSize": 100,"districtID": data.value};
+                ajaxPagingResult($,"/dictionary/gscope/list",request,function (data) {
                     var selectRegionSection =$("select[name='selectRegionSection']")[0];
                     $(selectRegionSection).html("<option value='-1'>板块</opton>");
                     $(data.data).each(function (i, e) {
@@ -201,6 +206,7 @@ var queryEstateFrameInfoList= function (data,first,callback) {
         var estateID = getQueryString("estateID");
         var $ = layui.jquery;
         var districtID = $("#selectDistrict").val();
+        var cityID = $("#selectCity").val();
         var zoneID, gscopeID;
         var regionSectionChange = $("#selectRegionSectionChange").val();
         if (regionSectionChange == "region") {
@@ -209,19 +215,24 @@ var queryEstateFrameInfoList= function (data,first,callback) {
             gscopeID = $("#selectRegionSection").val();
         }
         var communityName = $("#communityName").val();
-        var lockID = $("#selectLock").val();
         var propertyUsageID = $("#selectPropertyUsage").val();
-        ajaxPagingResult($, "/estateframe/info/list", {
+        var request={
             "pageIndex": pageIndex,
             "pageSize": pageSize,
             "districtID": districtID,
             "zoneID": zoneID,
             "gscopeID": gscopeID,
-            "communityName": communityName,
-            "lockID": lockID,
+            "estateName": communityName,
+            "cityId": cityID,
             "propertyUsageID": propertyUsageID,
-            "estateID":estateID
-        }, function (data) {
+            "parentEstateID":estateID
+        };
+        var lockID = $("#selectLock").val();
+        if(lockID!='-1'){
+            request["isLock"]=lockID;
+        }
+
+        ajaxPagingResult($, "/community/info/list", request, function (data) {
             callback(data);
         })
     }
@@ -231,8 +242,9 @@ var jump=function (obj,first,data) {
     pageIndex = obj.curr;
     pageSize = obj.limit
     queryEstateFrameInfoList(data,first, function (data) {
+        $("#tdEstateFrameInfo").empty();
         if (data.data.length > 0) {
-            $("#tdEstateFrameInfo").empty();
+
             $("#tdEstateFrameInfoTmpl").tmpl(data.data).appendTo("#tdEstateFrameInfo");
         } else {
             var notHtml = "<tr><td align='center' colspan=" + ($("#tdEstateFrameInfoTmpl").attr("length")) + ">暂无数据</td></tr>";
@@ -274,7 +286,8 @@ var bindSelectCity=function(){
 }
 
 var bindSelectPropertyUsage=function () {
-    ajaxPagingResult($,"/dictionary/propertyusage/list",null,function (data) {
+    var request={enumName: "PropertyUsage", isShow: true};
+    ajaxPagingResult($,"/dictionary/propertyusage/list",request,function (data) {
         var selectCity =$("select[name='selectPropertyUsage']")[0];
         $(selectCity).html("<option value='-1'>物业类型</opton>");
         $(data.data).each(function (i, e) {
@@ -317,10 +330,10 @@ var clearSelect=function(obj){
         selectPropertyUsage.value="-1";
         $("#selectDistrict option:gt(0)").remove();
         $("#selectRegionSection option:gt(0)").remove();
-        $("#selectCity option:gt(0)").remove();
+        //$("#selectCity option:gt(0)").remove();
         $(selectRegionSection).html("<option value='-1'>地理片区</opton>");
-        $("#selectLock option:gt(0)").remove();
-        $("#selectPropertyUsage option:gt(0)").remove();
+        //$("#selectLock option:gt(0)").remove();
+        //$("#selectPropertyUsage option:gt(0)").remove();
         tempSelectCity="-1";
         tempSelectDistrict="-1";
         tempSelectRegionSectionChange="region";

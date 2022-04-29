@@ -1,29 +1,31 @@
 package com.hdc.web.service;
 
 
+import com.github.pagehelper.PageInfo;
+import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.dto.request.community.DeleteCommunityRequest;
-import com.hdc.entity.dto.request.community.QueryCommunityInfoListRequest;
-import com.hdc.entity.vo.*;
+import com.hdc.entity.dto.request.estate.SearchEstateRequest;
+import com.hdc.entity.po.estate.EstatePo;
+import com.hdc.entity.vo.CommunityDetailView;
+import com.hdc.entity.vo.CommunityInfoView;
+import com.hdc.web.utils.ConvertUtils;
 import com.hdc.web.utils.RestTemplateUtils;
-import org.springframework.beans.factory.FactoryBean;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 
 @Service
 public class CommunityService {
     @Autowired
     private RestTemplateUtils restTemplateUtils;
 
-    static int num=1;
-    public PagingResult<CommunityInfoView> queryCommunityInfos(QueryCommunityInfoListRequest queryCommunityInfoListRequest){
-        List<CommunityInfoView> communityInfoViews = new ArrayList<>();
+    //static int num=1;
+    public PagingResult<CommunityInfoView> queryCommunityInfos(SearchEstateRequest queryCommunityInfoListRequest){
+/*        List<CommunityInfoView> communityInfoViews = new ArrayList<>();
         communityInfoViews.add(new CommunityInfoView(1,"大盘1"+num, 1+num));
         communityInfoViews.add(new CommunityInfoView(2,"大盘2"+num, 2+num));
         communityInfoViews.add(new CommunityInfoView(3,"大盘3"+num, 3+num));
@@ -67,12 +69,15 @@ public class CommunityService {
                 num=1;
             }
             return pagingResult;
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        PagingResult<CommunityInfoView> result = new PagingResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
+        }*/
+
+        DataResult<PageInfo<EstatePo>> result =new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_SEARCHESTATE, queryCommunityInfoListRequest, result.getClass());
+
+        return ConvertUtils.EstatePosToCommunityInfoViews(result) ;
     }
+
+
 
     public DataResult<CommunityDetailView> queryCommunityDetail(Integer estateID){
         if (true) {

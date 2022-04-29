@@ -1,8 +1,16 @@
 package com.hdc.entity.vo;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.util.Date;
+import java.util.List;
 
 @Data
+@NoArgsConstructor
 public class EstateFrameDetailView {
 
     public EstateFrameDetailView(String _estateName,Integer _districtID, Integer _cityID,String _cbx1){
@@ -32,14 +40,20 @@ public class EstateFrameDetailView {
     private String estateName;
 
     /**
-     * 物业用途
-     */
-    private Integer propertyUsage ;
-
-    /**
      * 楼盘产证名
      */
     private String certName ;
+
+    private String districtName;
+
+    /**
+     * 地理片区名称
+     **/
+    public String zoneName;
+    /**
+     * 楼盘编码
+     **/
+    public String estateCode;
 
     /**
      * 大盘名称
@@ -66,12 +80,18 @@ public class EstateFrameDetailView {
      */
     private String estateExpert;
 
+    private String detailAddress;
+
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    private Date completeYear;
+
     private Integer districtID;
     private Integer zoneID;
     private Integer gscopeID;
     private Integer cityID;
     private Integer webDistrictID;
-    private Integer propertyUsageID;
+    private List<Integer> propertyUsageIDs;
 
     private String sinaName;
     private String sofangName;

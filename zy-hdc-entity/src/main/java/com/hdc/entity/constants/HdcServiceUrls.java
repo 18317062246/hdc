@@ -92,9 +92,16 @@ public class HdcServiceUrls {
     /** 楼盘列表分页查询 */
     public static final String URL_ESTATE_SEARCHESTATE = "/estate/searchEstate";
 
+    public static final String URL_ESTATE_GETESTATEBYID = "/estate/getEstateById";
 
 
+    public static final String URL_BUILDING_SEARCHBUILDING = "/building/searchBuilding";
 
+    public static final String URL_BUILDING_GETBUILDINGBYID = "/building/getBuildingById";
+
+    public static final String URL_BUILDINGFLOOR_GETBUILDINGFLOORBUILDINGID = "/buildingFloor/getBuildingFloorByBuildingId";
+
+    public static final String URL_HOUSE_SEARCHHOUSE = "/house/searchHouse";
 
 
     /** 业务行政区搜索 */

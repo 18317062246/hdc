@@ -10,4 +10,8 @@ public class PagingResult<T> implements Serializable {
     private Integer TotalCount ;
 
     private List<T> Data ;
+
+    private Integer resultNo=0;
+
+    private String message;
 }

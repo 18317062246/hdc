@@ -5,7 +5,7 @@ $(function () {
     var estateID = getQueryString("estateID");
     if (estateID != null) {
         queryCommunityDetail(estateID, function (data) {
-            render(data);
+            renderCommunityDetail(data);
         });
     }
     else {
@@ -93,10 +93,10 @@ var clearSelect=function(obj){
     });
 }
 
-var render=function (data){
+var renderCommunityDetail=function (data){
     $("#estateName").val(data.result.estateName);
     $("#estateAlias").val(data.result.estateAlias);
-    $("#propertyUsage").val(data.result.propertyUsage);
+
     $("#completeYear").val(data.result.completeYear);
     $("#detailAddress").val(data.result.detailAddress);
     $("#landNumber").val(data.result.landNumber);
@@ -111,7 +111,8 @@ var bindGscope=function(data,value){
     if(data.value=="-1"){
         return;
     }
-    ajaxPagingResult($, "/dictionary/gscope/list", {"districtID": data.value}, function (data) {
+    var request={ "pageIndex": 1, "pageSize": 100,"districtID": data.value};
+    ajaxPagingResult($, "/dictionary/gscope/list", request, function (data) {
         var gscopeID = $("select[name='gscopeID']")[0];
         $(gscopeID).html("<option value='-1'>板块</opton>");
         $(data.data).each(function (i, e) {
@@ -131,7 +132,8 @@ var bindBusinessZone=function (data,value) {
     if(data.value=="-1"){
         return;
     }
-    ajaxPagingResult($, "/dictionary/businessZone/list", {"districtID": data.value}, function (data) {
+    var request={ "pageIndex": 1, "pageSize": 100,"districtID": data.value};
+    ajaxPagingResult($, "/dictionary/businessZone/list", request, function (data) {
         var zoneID = $("select[name='zoneID']")[0];
         $(zoneID).html("<option value='-1'>地理片区</opton>");
         $(data.data).each(function (i, e) {
@@ -151,7 +153,8 @@ var bindDistrict=function (data,value) {
     if(data.value=="-1"){
         return;
     }
-    ajaxPagingResult($, "/dictionary/district/list", {"cityID": data.value}, function (data) {
+    var request={ "pageIndex": 1, "pageSize": 100,"cityID": data.value};
+    ajaxPagingResult($, "/dictionary/district/list", request, function (data) {
         var districtID = $("select[name='districtID']")[0];
         $(districtID).html("<option value='-1'>行政区</opton>");
         $(data.data).each(function (i, e) {
@@ -207,7 +210,7 @@ var bindCity=function(value){
 }
 
 var queryCommunityDetail=function (estateID,callback) {
-    ajaxDataResult($,"/community/detail", {"estateID":estateID},function (data) {
+    ajaxDataResult($,"/estateframe/detail", {"estateId":estateID},function (data) {
         callback(data);
     })
 }

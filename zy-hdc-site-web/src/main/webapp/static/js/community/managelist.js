@@ -68,7 +68,8 @@ $(function () {
 				clearSelect("selectCity");
 				return;
 			}
-			ajaxPagingResult($,"/dictionary/district/list",{ "cityID": selectCity.value },function (data) {
+			var request={ "pageIndex": 1, "pageSize": 100,"cityID": selectCity.value};
+			ajaxPagingResult($,"/dictionary/district/list",request,function (data) {
 				var selectDistrict =$("select[name='selectDistrict']")[0];
 				$(selectDistrict).html("<option value='-1'>行政区</opton>");
 				$(data.data).each(function (i, e) {
@@ -94,7 +95,8 @@ $(function () {
 				return;
 			}
 			if(data.value=="region"){
-				ajaxPagingResult($,"/dictionary/businessZone/list",{ "districtID": selectDistrict.value },function (data) {
+				var request={ "pageIndex": 1, "pageSize": 100,"cityID": selectCity.value,"districtID": selectDistrict.value};
+				ajaxPagingResult($,"/dictionary/businessZone/list",request,function (data) {
 					var selectRegionSection =$("select[name='selectRegionSection']")[0];
 					$(selectRegionSection).html("<option value='-1'>地理片区</opton>");
 					$(data.data).each(function (i, e) {
@@ -107,7 +109,8 @@ $(function () {
 				})
 			}
 			else{
-				ajaxPagingResult($,"/dictionary/gscope/list",{ "districtID": data.value },function (data) {
+				var request={ "pageIndex": 1, "pageSize": 100,"districtID": selectDistrict.value};
+				ajaxPagingResult($,"/dictionary/gscope/list",request,function (data) {
 					var selectRegionSection =$("select[name='selectRegionSection']")[0];
 					$(selectRegionSection).html("<option value='-1'>板块</opton>");
 					$(data.data).each(function (i, e) {
@@ -136,7 +139,9 @@ $(function () {
 				return;
 			}
 			if(selectRegionSectionChange.value=="region"){
-				ajaxPagingResult($,"/dictionary/businessZone/list",{ "districtID": data.value },function (data) {
+
+				var request={ "pageIndex": 1, "pageSize": 100,"districtID": data.value};
+				ajaxPagingResult($,"/dictionary/businessZone/list",request,function (data) {
 					var selectRegionSection =$("select[name='selectRegionSection']")[0];
 					$(selectRegionSection).html("<option value='-1'>地理片区</opton>");
 					$(data.data).each(function (i, e) {
@@ -149,7 +154,8 @@ $(function () {
 				})
 			}
 			else{
-				ajaxPagingResult($,"/dictionary/gscope/list",{ "districtID": data.value },function (data) {
+				var request={ "pageIndex": 1, "pageSize": 100,"districtID": data.value};
+				ajaxPagingResult($,"/dictionary/gscope/list",request,function (data) {
 					var selectRegionSection =$("select[name='selectRegionSection']")[0];
 					$(selectRegionSection).html("<option value='-1'>板块</opton>");
 					$(data.data).each(function (i, e) {
@@ -214,7 +220,7 @@ var clearSelect=function(obj){
 		selectRegionSectionChange.value="region";
         $("#selectDistrict option:gt(0)").remove();
         $("#selectRegionSection option:gt(0)").remove();
-        $("#selectCity option:gt(0)").remove();
+        //$("#selectCity option:gt(0)").remove();
         $(selectRegionSection).html("<option value='-1'>地理片区</opton>");
         tempSelectCity="-1";
         tempSelectDistrict="-1";
@@ -255,6 +261,7 @@ var queryCommunityInfoList= function (data,first,callback) {
 		console.log("first " + first);
 		var $ = layui.jquery;
 		var districtID = $("#selectDistrict").val();
+		var cityID = $("#selectCity").val();
 		var zoneID, gscopeID;
 		var regionSectionChange = $("#selectRegionSectionChange").val();
 		if (regionSectionChange == "region") {
@@ -262,6 +269,7 @@ var queryCommunityInfoList= function (data,first,callback) {
 		} else {
 			gscopeID = $("#selectRegionSection").val();
 		}
+
 		var communityName = $("#communityName").val();
 		ajaxPagingResult($, "/community/info/list", {
 			"pageIndex": pageIndex,
@@ -269,7 +277,9 @@ var queryCommunityInfoList= function (data,first,callback) {
 			"districtID": districtID,
 			"zoneID": zoneID,
 			"gscopeID": gscopeID,
-			"communityName": communityName
+			"estateName": communityName,
+			"cityId": cityID,
+			"isBigEstate":true
 		}, function (data) {
 			callback(data);
 		})
@@ -280,8 +290,8 @@ var jump=function (obj,first,data) {
 	pageIndex = obj.curr;
 	pageSize = obj.limit
 	queryCommunityInfoList(data,first, function (data) {
+		$("#tdCommunityInfo").empty();
 		if (data.data.length > 0) {
-			$("#tdCommunityInfo").empty();
 			$("#tdCommunityInfoTmpl").tmpl(data.data).appendTo("#tdCommunityInfo");
 		} else {
 			var notHtml = "<tr><td align='center' colspan=" + ($("#tdCommunityInfoTmpl").attr("length")) + ">暂无数据</td></tr>";

@@ -96,16 +96,21 @@ var ajaxDataResult=function($,url,data,callback){
         contentType: "application/json",
         success: function (data) {
             console.log(data);
-            if(data.resultNo==0) {
-                callback(data);
+            if(data!=null){
+                if(data.resultNo==0) {
+                    callback(data);
+                }
+                else{
+                    layer.msg("请求错误:" + data.message, { icon: 2 });
+                }
             }
-            else{
-                layer.msg("请求错误:" + data.message, { icon: 2 });
+            else {
+                layer.msg("请求错误:data为空", { icon: 2 });
             }
             CloseLoading();
         },
         error: function () {
-            layer.msg("请求错误:"+ data.message, { icon: 2 });
+            layer.msg("请求错误", { icon: 2 });
             CloseLoading();
         }
     });
@@ -121,15 +126,20 @@ var ajaxPagingResult=function($,url,data,callback){
         success: function (data) {
             console.log(data);
             if(data!=null) {
-                callback(data);
+                if(data.resultNo==0) {
+                    callback(data);
+                }
+                else{
+                    layer.msg("请求错误:" + data.message, { icon: 2 });
+                }
             }
             else{
-                layer.msg("请求错误:" + data.message, { icon: 2 });
+                layer.msg("请求错误:data为空", { icon: 2 });
             }
             CloseLoading();
         },
         error: function () {
-            layer.msg("请求错误:"+ data.message, { icon: 2 });
+            layer.msg("请求错误", { icon: 2 });
             CloseLoading();
         }
     });

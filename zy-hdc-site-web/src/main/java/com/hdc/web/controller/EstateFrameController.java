@@ -2,8 +2,13 @@ package com.hdc.web.controller;
 
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
+import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
+import com.hdc.entity.dto.request.building.SearchBuildingRequest;
+import com.hdc.entity.dto.request.buildingFloor.GetBuildingFloorByBuildingIdRequest;
 import com.hdc.entity.dto.request.community.QueryEstateFrameInfoListRequest;
+import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
 import com.hdc.entity.dto.request.estateFrame.*;
+import com.hdc.entity.dto.request.house.SearchHouseRequest;
 import com.hdc.entity.vo.*;
 import com.hdc.web.service.EstateFrameService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,14 +44,19 @@ public class EstateFrameController {
 
     @RequestMapping("/manage/edit")
     public String manageEdit(Model output,Integer estateID) {
-        output.addAttribute("Title",estateID==null?"楼盘框架新增":"楼盘框架编辑");
+        output.addAttribute("Title", estateID == null ? "楼盘框架新增" : "楼盘框架编辑");
         return "estateframe/manageedit";
     }
 
+    /**
+     * 楼盘详情
+     * @param request
+     * @return
+     */
     @PostMapping("/detail")
     @ResponseBody
-    public DataResult<EstateFrameDetailView> queryEstateFrameDetail(Integer estateID) {
-        DataResult<EstateFrameDetailView> dataResult = estateFrameService.queryEstateFrameDetail(estateID);
+    public DataResult<EstateFrameDetailView> queryEstateFrameDetail(@RequestBody GetEstateByIdRequest request) {
+        DataResult<EstateFrameDetailView> dataResult = estateFrameService.queryEstateFrameDetail(request);
         return dataResult;
     }
 
@@ -65,7 +75,7 @@ public class EstateFrameController {
 
     @PostMapping("/building/info/list")
     @ResponseBody
-    public PagingResult<EstateFrameBuildingInfoView> queryEstateFrameBuildingInfoList(@RequestBody QueryEstateFrameBuildingInfoListRequest request) {
+    public PagingResult<EstateFrameBuildingInfoView> queryEstateFrameBuildingInfoList(@RequestBody SearchBuildingRequest request) {
         PagingResult<EstateFrameBuildingInfoView> pagingResult = estateFrameService.queryEstateFrameBuildingInfoList(request);
         return pagingResult;
     }
@@ -79,8 +89,8 @@ public class EstateFrameController {
 
     @PostMapping("/building/detail")
     @ResponseBody
-    public DataResult<EstateFrameBuildingDetailView> queryEstateFrameBuildingDetail(Integer buildingID) {
-        DataResult<EstateFrameBuildingDetailView> dataResult = estateFrameService.queryEstateFrameBuildingDetail(buildingID);
+    public DataResult<EstateFrameBuildingDetailView> queryEstateFrameBuildingDetail(@RequestBody GetBuildingByIdRequest request) {
+        DataResult<EstateFrameBuildingDetailView> dataResult = estateFrameService.queryEstateFrameBuildingDetail(request);
         return dataResult;
     }
 
@@ -94,7 +104,7 @@ public class EstateFrameController {
 
     @PostMapping("/building/floor/info/list")
     @ResponseBody
-    public PagingResult<BuildingFloorInfoView> queryBuildingFloorInfoList(@RequestBody QueryBuildingFloorInfoListRequest request) {
+    public PagingResult<BuildingFloorInfoView> queryBuildingFloorInfoList(@RequestBody GetBuildingFloorByBuildingIdRequest request) {
         PagingResult<BuildingFloorInfoView> pagingResult = estateFrameService.queryBuildingFloorInfoList(request);
         return pagingResult;
     }
@@ -131,7 +141,7 @@ public class EstateFrameController {
 
     @PostMapping("/room/info/list")
     @ResponseBody
-    public PagingResult<RoomInfoView> queryRoomInfoList(@RequestBody QueryRoomInfoListRequest request) {
+    public PagingResult<RoomInfoView> queryRoomInfoList(@RequestBody SearchHouseRequest request) {
         PagingResult<RoomInfoView> pagingResult = estateFrameService.queryRoomInfoList(request);
         return pagingResult;
     }
@@ -159,7 +169,7 @@ public class EstateFrameController {
 
     @PostMapping("/carport/info/list")
     @ResponseBody
-    public PagingResult<CarportInfoView> queryCarportInfoList(@RequestBody QueryCarportInfoListRequest request) {
+    public PagingResult<CarportInfoView> queryCarportInfoList(@RequestBody SearchHouseRequest request) {
         PagingResult<CarportInfoView> pagingResult = estateFrameService.queryCarportInfoList(request);
         return pagingResult;
     }

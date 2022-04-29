@@ -693,7 +693,7 @@ body {
 }
 .inputBox-one {
     display: flex;
-    flex-direction: column;
+    /*flex-direction: column;*/
 }
 .inputBox-one2 {
     display: flex;
@@ -774,12 +774,13 @@ body {
     /* position: absolute !important;
     right: 76px !important;
     top: 72% !important; */
-    margin-right: 69px !important;
-    margin-top: 11px !important;
+/*    margin-right: 69px !important;
+    margin-top: 11px !important;*/
     /* display: block !important;
     float: right !important;
     margin-right: 4px !important;
     margin-top: 4px !important; */
+
 }
 .inputBoxTwo {
     display: flex;
@@ -815,6 +816,16 @@ body {
     border: 1px solid #E0E0E0;
 }
 
+#propertyUsage {
+    width: 338px !important;
+    height: 26px !important;
+    background: #FFFFFF;
+    margin-top: 2px;
+    border: 1px solid #E0E0E0;
+}
+
+
+
 #inputStyle {
     width: 300px !important;
     height: 26px !important;
@@ -823,6 +834,7 @@ body {
     border: 1px solid #E0E0E0;
 }
 .inputBox input {
+    /*width: 338px !important;*/
     width: 160px !important;
     height: 26px !important;
     background: #FFFFFF !important;
@@ -831,6 +843,7 @@ body {
     margin-left: 17px !important;
     margin-top: 5px;
 }
+
 
 .TwoBtn {
     display: flex;

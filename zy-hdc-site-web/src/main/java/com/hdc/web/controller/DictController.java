@@ -1,11 +1,16 @@
 package com.hdc.web.controller;
 
 import com.hdc.entity.dto.PagingResult;
+import com.hdc.entity.dto.request.businessZone.SearchBusinessZoneRequest;
+import com.hdc.entity.dto.request.district.SearchDistrictRequest;
+import com.hdc.entity.dto.request.enumItem.SearchEnumItemRequest;
+import com.hdc.entity.dto.request.gscope.SearchGscopeRequest;
 import com.hdc.entity.vo.*;
 import com.hdc.web.service.DictionaryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
@@ -26,8 +31,8 @@ public class DictController {
 
     @PostMapping("/district/list")
     @ResponseBody
-    public PagingResult<DistrictView> queryDistrictList(String cityID){
-        PagingResult<DistrictView> districts= dictionaryService.queryDistricts("cityID");
+    public PagingResult<DistrictView> queryDistrictList(@RequestBody SearchDistrictRequest request){
+        PagingResult<DistrictView> districts= dictionaryService.queryDistricts(request);
         return districts;
     }
 
@@ -38,24 +43,34 @@ public class DictController {
         return districts;
     }
 
+    /**
+     * 地理片区
+     * @param
+     * @return
+     */
     @PostMapping("/businessZone/list")
     @ResponseBody
-    public PagingResult<BusinessZoneView> queryBusinessZoneList(String distinctID){
-        PagingResult<BusinessZoneView> businessZones= dictionaryService.queryBusinessZones("distinctID");
+    public PagingResult<BusinessZoneView> queryBusinessZoneList(@RequestBody SearchBusinessZoneRequest request){
+        PagingResult<BusinessZoneView> businessZones= dictionaryService.queryBusinessZones(request);
         return businessZones;
     }
 
+    /**
+     * 板块
+     * @param request
+     * @return
+     */
     @PostMapping("/gscope/list")
     @ResponseBody
-    public PagingResult<GscopeView> queryGscopeList(String distinctID){
-        PagingResult<GscopeView> gscopes= dictionaryService.queryGscopes("distinctID");
+    public PagingResult<GscopeView> queryGscopeList(@RequestBody SearchGscopeRequest request){
+        PagingResult<GscopeView> gscopes= dictionaryService.queryGscopes(request);
         return gscopes;
     }
 
     @PostMapping("/propertyusage/list")
     @ResponseBody
-    public PagingResult<PropertyUsageView> queryPropertyUsageList(){
-        PagingResult<PropertyUsageView> pagingResults= dictionaryService.queryPropertyUsages();
+    public PagingResult<PropertyUsageView> queryPropertyUsageList(@RequestBody SearchEnumItemRequest request){
+        PagingResult<PropertyUsageView> pagingResults= dictionaryService.queryPropertyUsages(request);
         return pagingResults;
     }
 
