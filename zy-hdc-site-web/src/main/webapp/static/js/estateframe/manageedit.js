@@ -123,7 +123,7 @@ var render=function (data){
 }
 
 var queryEstateFrameDetail=function (estateID,callback) {
-    ajaxDataResult($,"/estateframe/detail", {"estateID":estateID},function (data) {
+    ajaxDataResult($,"/estateframe/detail", {"estateId":estateID},function (data) {
         callback(data);
     })
 }

@@ -8,7 +8,8 @@
 </head>
 <body>
 <jsp:include page="../include/topNew.jsp"/>
-<div class="layui-body" style="left: 70px">
+
+    <div class="layui-body layui-form" style="left: 70px">
             <div class="layui-tab">
                 <ul class="layui-tab-title">
                     <li class="layui-this">首页</li>
@@ -100,9 +101,8 @@
                 </div>
             </div>
 
-        </div>
     </div>
-</form>
+
 
 </body>
 <script type="text/x-jquery-tmpl" id="tdCommunityInfoTmpl" length="9">

@@ -173,7 +173,7 @@ $(function () {
         if (thisNext.hasClass("trRoom")) {
             $(thisNext).remove();
         } else {
-            if (propertyUsage == 1||true) {
+            if (propertyUsage == 1) {
                 $(thisObj).parents("tr:eq(0)").after($("#tableListthreeTmpl").html());
                 queryCarportInfoList(null, null, renderCarport);
             } else {
