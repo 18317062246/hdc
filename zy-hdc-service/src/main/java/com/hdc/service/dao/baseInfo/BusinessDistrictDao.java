@@ -61,14 +61,12 @@ public class BusinessDistrictDao implements IBaseDao<BusinessDistrictPo, Integer
      * 搜索片区
      */
     public List<BusinessDistrictPo> searchByCriteria(BusinessDistrictCriteria search) {
-        search.setCityId(authUserUtils.getCurrentCityId());
         return businessDistrictMapper.searchByCriteria(search);
     }
     /**
      * 搜索片区
      */
     public PageInfo<BusinessDistrictPo> searchByCriteriaForPage(BusinessDistrictCriteria search) {
-        search.setCityId(authUserUtils.getCurrentCityId());
         PageHelper.startPage(search.getPageIndex(), search.getPageSize());
         List<BusinessDistrictPo> resultList = businessDistrictMapper.searchByCriteria(search);
         PageInfo<BusinessDistrictPo> pageResult = new PageInfo<BusinessDistrictPo>(resultList);

@@ -10,4 +10,5 @@ import lombok.Data;
 @Data
 public class SearchBusinessDistrictRequest  extends BaseSearch {
     public String businessDistrictName;
+    public Integer cityID;
 }

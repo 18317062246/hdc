@@ -8,4 +8,9 @@ import lombok.Data;
 @Data
 public class SearchDistrictRequest extends BaseSearch {
     public String districtNameMatch;
+
+    /**
+     * 城市ID
+     * */
+    public Integer cityID;;
 }

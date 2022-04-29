@@ -74,4 +74,34 @@ public class BuildingFloorController {
     public DataResult<Boolean> checkBuildingFloor(@RequestBody CheckBuildingFloorRequest request) {
         return DataResult.Success(buildingFloorService.checkBuildingFloor(request));
     }
+
+    /**
+     * 批量新增栋座楼层 按起始楼层来
+     */
+    @ApiOperation(value = "批量新增栋座楼层 按起始楼层来")
+    @PostMapping("batchGenerateBuildingFloor")
+    @ResponseBody
+    public DataResult<Boolean> batchGenerateBuildingFloor(@RequestBody BatchGenerateBuildingFloorRequest request) {
+        return DataResult.Success(buildingFloorService.batchGenerateBuildingFloor(request));
+    }
+
+    /**
+     * 新增栋座楼层
+     */
+    @ApiOperation(value = "新增栋座楼层")
+    @PostMapping("addBuildingFloor")
+    @ResponseBody
+    public DataResult<Boolean> addBuildingFloor(@RequestBody AddBuildingFloorRequest request) {
+        return DataResult.Success(buildingFloorService.addBuildingFloor(request));
+    }
+
+    /**
+     * 修改栋座楼层
+     */
+    @ApiOperation(value = "修改栋座楼层")
+    @PostMapping("updateBuildingFloor")
+    @ResponseBody
+    public DataResult<Boolean> updateBuildingFloor(@RequestBody UpdateBuildingFloorRequest request) {
+        return DataResult.Success(buildingFloorService.updateBuildingFloor(request));
+    }
 }

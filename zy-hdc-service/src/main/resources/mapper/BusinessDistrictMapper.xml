@@ -36,7 +36,11 @@
         FROM [dbo].[GEO_BusinessDistrict] G
     </sql>
     <sql id="searchByCriteriaWhere">
-        WHERE CityId = #{cityId} AND IsDelete = 0
+        WHERE
+        <if test="cityID != null ">
+            AND CityID = #{cityID}
+        </if>
+        AND IsDelete = 0
         <if test="businessDistrictName!=null and businessDistrictName!=''">
             AND (BusinessDistrictName LIKE '%' + #{businessDistrictName} + '%' OR FullPY LIKE '%' + #{businessDistrictName} + '%' OR FirstPY LIKE '%' + #{businessDistrictName} + '%')
         </if>

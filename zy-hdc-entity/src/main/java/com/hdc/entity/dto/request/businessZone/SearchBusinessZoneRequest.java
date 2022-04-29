@@ -21,7 +21,7 @@ public class SearchBusinessZoneRequest extends BaseSearch {
     /**
     *城市iD
     **/
-    public Integer cityId;
+    public Integer cityID;
 
     /**
     *行政区id

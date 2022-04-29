@@ -29,6 +29,9 @@
         <![CDATA[
       WHERE IsDelete = 0
       ]]>
+        <if test="cityID != null ">
+            AND CityID = #{cityID}
+        </if>
         <if test="zoneNameMatch!=null and zoneNameMatch!=''">
             AND (ZoneName LIKE '%' + #{zoneNameMatch} + '%' OR FullPY LIKE '%' + #{zoneNameMatch} + '%' OR FirstPY LIKE '%' + #{zoneNameMatch} + '%')
         </if>

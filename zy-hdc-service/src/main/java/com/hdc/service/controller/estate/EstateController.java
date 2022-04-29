@@ -2,6 +2,7 @@ package com.hdc.service.controller.estate;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.estate.*;
 import com.hdc.entity.dto.request.file.ImportEstateReguest;
 import com.hdc.entity.dto.response.clean.ImportEstateResult;
@@ -14,6 +15,7 @@ import com.hdc.entity.po.house.HouseTypeImgPo;
 import com.hdc.service.service.estate.EstateService;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -194,7 +196,11 @@ public class EstateController {
     @PostMapping("checkImportEstate")
     @ResponseBody
     public DataResult<Boolean> checkImportEstate(@RequestBody CheckImportEstateReguest request) {
-        return DataResult.Success(estateService.checkImportEstate(request));
+        String message = estateService.checkImportEstate(request);
+        if (StringUtils.isEmpty(message)) {
+            return DataResult.Success(true);
+        }
+        return DataResult.Fail(ResultCode.Fail.getCode(), message, false);
     }
 
     /**

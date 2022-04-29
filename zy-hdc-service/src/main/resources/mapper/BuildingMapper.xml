@@ -460,7 +460,7 @@
     </select>
     <insert id="batchInsert">
         <if test="buildings!=null and buildings.size() >0">
-             <foreach collection="buildings" item="item" index="index" open="" close="" separator=";">
+             <foreach collection="buildings" item="item" index="index" open="" close="" separator="">
             INSERT INTO [dbo].[EST_Building]
             (
             BuildingID,
@@ -501,11 +501,11 @@
               #{item.denyDelete},
               #{item.isInheritUpdate},
               0,0,
-              #{item.userNo},
-              #{item.userName},
+              #{item.createUserNo},
+              #{item.createUserName},
               GETDATE(),
-              #{item.userNo},
-              #{item.userName},
+              #{item.createUserNo},
+              #{item.createUserName},
               GETDATE(),
               #{item.roomNoRule},
               #{item.propertyRightYears},
@@ -519,18 +519,18 @@
             [dbo].[F_GetPYSX](#{item.certName}),
               #{item.propertyManagementFeeDesc},
               #{item.estateBusinessType}
-            )
+            );
         </foreach>
         </if>
 
         <if test="ormBuildings!=null and ormBuildings.size() >0">
-            <foreach collection="ormBuildings " item="item" index="index" open="" close="" separator=";">
+            <foreach collection="ormBuildings " item="item" index="index" open="" close="" separator="">
             INSERT INTO [dbo].[ORM_BuildingID]
             (BuildingID, BuildingCode, APlusID, CreateTime, UpdateTime)
             VALUES
             (#{item.batchBuildingID},
             #{item.buildingCode},
-            NEWID(), GETDATE(), GETDATE())
+            NEWID(), GETDATE(), GETDATE());
         </foreach>
         </if>
     </insert>
