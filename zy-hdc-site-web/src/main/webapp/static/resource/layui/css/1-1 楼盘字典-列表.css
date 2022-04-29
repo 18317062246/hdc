@@ -17,6 +17,7 @@
 }
 body {
     background-color: #ECEFF2;
+    position: relative;
 }
 .header {
     display: flex;
@@ -24,8 +25,8 @@ body {
     width: calc(110% - 89px);
     height: 40px;
     background-color: #fff;
- 
 }
+
 .maxPic {
     margin-left: 20px;
 }
@@ -38,7 +39,7 @@ body {
     position: relative;
 }
 .messagePic img{
-    
+
     width: 26px;
     height: 26px;
     margin-left: 1050px;
@@ -46,19 +47,13 @@ body {
     
 }
 .bubble {
-    float: right;
-    width: 32px;
-    height: 18px;
-    background-color: #FFB158;
-    border-radius: 8px;
-    margin-left: 940px;
+    height: 16px;
+    line-height: 14px;
+    padding: 0 4px;
+    background-color: #ffb158;
     position: absolute;
-    top: -1%;
-    left: 11%;
-    color: #fff;
-    font-size: 12px;
-    text-align: center;
-    font-weight: bold;
+    right: 48px;
+    top: 10px;
 }
 .toolPic img{
     width: 26px;
@@ -102,11 +97,14 @@ body {
     overflow: hidden;
  }
  .layui-nav  {
-     height: 1500 !important;
+     height: 1500px !important;
  }
- /* .c-left {
+ .c-left {
+     width: 60px;
      height: 200px !important;
- } */
+     background: #FFFFFF;
+     box-shadow: 1px 0 2px 0 rgba(224,224,224,0.50);
+ }
 .c-left ul{
     width: 80px !important;
 }
@@ -132,6 +130,11 @@ body {
 .layui-nav-item a {
     color: #000 !important;
 }
+
+.pageCount {
+    margin-top: 1px !important;
+}
+
 .c-center {
     /* float: left; */
     display: flex;
@@ -248,4 +251,54 @@ body {
 #page {
     margin-top: 20px;
     margin-left: 500px;
+}
+/* 弹出层样式 */
+.addofficeBuildingHtml {
+    display: none;
+}
+.tabPop{
+    width: 190px;
+    height: 290px;
+    background: #EE6B6B;
+    position: absolute;
+    left: 68px;
+    top: 99px;
+    z-index: 99999;
+    box-shadow: 0 0 8px 0 rgba(0,0,0,0.15);
+    border-radius: 6px;
+    display: none;
+}
+
+.boxs {
+    width: 190px;
+    height: 290px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #FFFFFF;
+    text-align: center;
+    padding-top: 20px;
+    box-sizing: border-box;
+}
+.boxs li{
+    display: inline-block;
+    line-height: 30px;
+    height: 32px;
+    width: 80px;
+}
+.hoverBox {
+    background: #B33136;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+/* .hoverNav {
+    background: #EE6B6B;
+} */
+.addHover {
+    width: 80px;
+    height: 30px;
+    color: #fff;
+    font-weight: bold;
+    background: #B33136;
+    border-radius: 4px;
 }

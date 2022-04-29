@@ -1,21 +1,21 @@
 @font-face {
-    font-family: 'iconfont';
-    /* project id 260711 */
-    src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot');
-    src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot?#iefix') format('embedded-opentype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.woff') format('woff'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.ttf') format('truetype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.svg#iconfont') format('svg');
+	font-family: 'iconfont';
+	/* project id 260711 */
+	src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot');
+	src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot?#iefix') format('embedded-opentype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.woff') format('woff'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.ttf') format('truetype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.svg#iconfont') format('svg');
 }
 body {
     height: 2000px;
 }
 .iconfont {
-    font-family: "iconfont" !important;
-    font-size: 30px;
-    font-style: normal;
-    -webkit-font-smoothing: antialiased;
-    -webkit-text-stroke-width: 0.2px;
-    -moz-osx-font-smoothing: grayscale;
-    margin-right: 10px;
-    position: relative;
+	font-family: "iconfont" !important;
+	font-size: 30px;
+	font-style: normal;
+	-webkit-font-smoothing: antialiased;
+	-webkit-text-stroke-width: 0.2px;
+	-moz-osx-font-smoothing: grayscale;
+	margin-right: 10px;
+	position: relative;
 }
 body {
     background-color: #ECEFF2;
@@ -24,10 +24,10 @@ body {
     display: flex;
     flex-direction: row;
     /* width: 1500px;
-    /* height: 40px; */
+    /* height: 40px; */ 
     width: calc(110% - 89px);
     background-color: #fff;
-
+ 
 }
 .maxPic {
     margin-left: 20px;
@@ -45,7 +45,7 @@ body {
     height: 26px;
     margin-left: 1050px;
     margin-top: 4px;
-
+    
 }
 .bubble {
     width: 32px;
@@ -95,12 +95,12 @@ body {
 
 /* left side */
 .layui-nav{
-    display: inline-block;
-    width: 30px;
-    height: 100%;
-    background-color: #fff !important;
-    color: #000;
-    overflow: hidden;
+   display: inline-block;
+   width: 30px;
+   height: 100%;
+   background-color: #fff !important;
+   color: #000;
+   overflow: hidden;
 }
 .layui-nav  {
     height: 1500 !important;
@@ -110,9 +110,9 @@ body {
     height: 855px ;
 }
 .c-left .layui-nav li{
-    display: flex;
-    flex-direction: column;
-    margin-bottom: -30px;
+   display: flex;
+   flex-direction: column;
+   margin-bottom: -30px;
 }
 .c-left .layui-nav li a {
     font-size: 13px;
@@ -123,7 +123,7 @@ body {
     display: inline-block;
     text-align: center;
     margin-bottom: -30px;
-}
+ }
 .layui-nav li{
     margin-top: 10px;
     margin-left: 20px;
@@ -254,7 +254,7 @@ body {
     font-weight: Bold;
     font-size: 16px;
     color: #EE6B6B;
-    text-shadow: 0 2px 2px rgba(121,0,4,0.10);
+    text-shadow: 0 2px 2px rgba(121,0,4,0.10);    
 }
 .main-bottom-btns {
     display: flex;
@@ -277,32 +277,32 @@ body {
     line-height: 26px    ;
 }
 #main-bottom-btns-edit {
-    width: 80px;
-    height: 26px;
-    margin-right: 10px;
-    background: #FFFFFF;
-    border: 1px solid #E0E0E0;
-    border-radius: 6px;
-    font-family: MicrosoftYaHei;
-    font-size: 12px;
-    color: #333333;
-    letter-spacing: 0;
-    text-align: center;
-    line-height: 26px;
+   width: 80px;
+   height: 26px;
+   margin-right: 10px;
+   background: #FFFFFF;
+   border: 1px solid #E0E0E0;
+   border-radius: 6px;
+   font-family: MicrosoftYaHei;
+   font-size: 12px;
+   color: #333333;
+   letter-spacing: 0;
+   text-align: center;
+   line-height: 26px;
 }
 .main-bottom-btns-edit {
-    width: 80px;
-    height: 26px;
-    margin-right: 10px;
-    background: #FFFFFF;
-    border: 1px solid #E0E0E0;
-    border-radius: 6px;
-    font-family: MicrosoftYaHei;
-    font-size: 12px;
-    color: #333333;
-    letter-spacing: 0;
-    text-align: center;
-    line-height: 26px;
+   width: 80px;
+   height: 26px;
+   margin-right: 10px;
+   background: #FFFFFF;
+   border: 1px solid #E0E0E0;
+   border-radius: 6px;
+   font-family: MicrosoftYaHei;
+   font-size: 12px;
+   color: #333333;
+   letter-spacing: 0;
+   text-align: center;
+   line-height: 26px;
 }
 .main-bottom-btns-add {
     width: 80px;
@@ -316,7 +316,7 @@ body {
     text-align: center;
     background: #EE6B6B;
     box-shadow: 0 2px 4px 0 rgba(238,107,107,0.25);
-    border-radius: 5px;
+    border-radius: 5px;    
 }
 .tableList {
     margin-top: 20px;
@@ -356,9 +356,9 @@ body {
     border: 1px solid #E0E0E0;
     border-radius: 6px;
     color: #333;
-    font-size: 12px;
+    font-size: 12px;   
     text-align: center;
-    line-height: 26px;
+    line-height: 26px; 
     margin-left: 14px;
     margin-right: 600px;
     font-weight: bold;
@@ -491,7 +491,7 @@ body {
 .TwoBtn-three #cancel {
     color: #EE6B6B;
     border: 1px solid #EE6B6B;
-
+   
 }
 .TwoBtn-three #save {
     background-color: #EE6B6B;
@@ -525,7 +525,7 @@ body {
     font-size: 12px !important;
     color: #333 !important;
     margin-right: -10px !important;
-}
+} 
 .inputBox {
     display: flex;
     flex-direction: column;
@@ -534,7 +534,7 @@ body {
 .inputBox-one {
     display: flex;
     flex-direction: column;
-}
+} 
 .CheckBox {
     display: flex;
     overflow: hidden;
@@ -637,7 +637,7 @@ body {
     border: 1px solid #E0E0E0 !important;
     border-radius: 6px !important;
     margin-left: 17px !important;
-    margin-top: 5px;
+    margin-top: 5px;    
 }
 
 .TwoBtn {

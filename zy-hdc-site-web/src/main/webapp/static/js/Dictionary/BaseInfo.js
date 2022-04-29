@@ -231,7 +231,7 @@ $(function () {
                     ItemIDlist.push($(this).attr("KeyItemId"))
                 });
                 layui.use('form', function () {
-                    let form = layui.form();
+                    let form = layui.form;
                     form.render("select");
                 });
                 CloseLoading();
@@ -272,7 +272,7 @@ $(function () {
     var list = "";
     layui.use('form', function () {
         var $ = layui.jquery,
-            form = layui.form();
+            form = layui.form;
 
         /*新增更新提交*/
         form.on('submit(go)', function (data) {
@@ -383,7 +383,7 @@ $(function () {
 
     /*控件初始化 表单、菜单、分页组件等*/
     layui.use('element', function () {
-        let element = layui.element();
+        let element = layui.element;
     });
 
     /*分页初始化*/
@@ -537,7 +537,7 @@ $(function () {
         closeindex = index;
         layui.use('form', function () {
             var $ = layui.jquery,
-                form = layui.form();
+                form = layui.form;
             form.render();
             //字段选择监听
             /*
@@ -618,7 +618,7 @@ $(function () {
             });
             layui.use('form', function () {
                 var $ = layui.jquery,
-                    form = layui.form();
+                    form = layui.form;
                 form.render();
             });
             if (layersta == 0) {
@@ -668,7 +668,7 @@ $(function () {
                 $(".layui-layer-content .item-operate").last().html("<i class='layui-icon'>&#x1006;</i>").attr("isAdd", "flase");
 
                 layui.use('form', function () {
-                    var form = layui.form();
+                    var form = layui.form;
                     form.render("select");
                 });
                 /*

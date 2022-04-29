@@ -1,12 +1,12 @@
 /// <reference path="../../lib/jquery.min.js" />
 $(function () {
     var index = 1;
+    var pagezt = 0;
     var pageCount = 0;
     var closeIndex;
-    var pagezt = 0;
+    var pageSize = 10;
     var districtName = "";
     var showInWeb = false;
-    var dataCount = 0;
     $(".layui-field-box a").eq(2).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
 
     /*数据加载*/
@@ -17,7 +17,7 @@ $(function () {
             url: "district/searchDistrict",
             dataType : 'json',
             contentType: "application/json;charset=utf-8",
-            data: JSON.stringify({ "pageIndex": index, "pageSize": 10, "districtNameMatch": "" }),
+            data: JSON.stringify({ "pageIndex": index, "pageSize": pageSize, "districtNameMatch": "" }),
             success: function (res) {
                 if (res != null) {
                     if (res.message != null) {
@@ -42,9 +42,7 @@ $(function () {
                         let notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
                         $(notHtml).appendTo("tbody");
                     }
-                    pageCount = Math.ceil(res.result.total / 10);
-                    dataCount = res.result.total;
-                    if ($(".pageCount").text() != "") { $(".pageCount").text("共" + pageCount + "页，" + dataCount + "条数据"); };
+                    pageCount = res.result.total;
                     if (pagezt == 0) {
                         FyCSH();
                     }
@@ -189,7 +187,7 @@ $(function () {
                 }
                 layui.use('form', function () {
                     var $ = layui.jquery,
-                        form = layui.form();
+                        form = layui.form;
                     form.render('select'); /*刷新select选择框渲染*/
                 });
                 CloseLoading();
@@ -240,7 +238,7 @@ $(function () {
         });
         layui.use('form', function () {
             let $ = layui.jquery,
-                form = layui.form();
+                form = layui.form;
             form.render(); /*刷新select选择框渲染*/
         });
         /*取消添加楼盘数据*/
@@ -268,7 +266,7 @@ $(function () {
 
     layui.use('form', function () {
         var $ = layui.jquery,
-            form = layui.form();
+            form = layui.form;
 
         /*新增更新提交*/
         form.on('submit(go)', function (data) {
@@ -304,30 +302,32 @@ $(function () {
 
     /*控件初始化 表单、菜单、分页组件等*/
     layui.use('element', function () {
-        var element = layui.element();
+        var element = layui.element;
     });
 
     /*显示排序*/
     Sorting(".metroSort")
 
-    /*分页初始化*/
+    //分页初始化
     var FyCSH = function () {
-        pagezt = 1;
         layui.use(['laypage', 'layer'], function () {
             var laypage = layui.laypage,
                 layer = layui.layer;
 
-            laypage({
-                cont: 'page',
-                pages: pageCount,
-                skin: '#BC0000',
+            laypage.render({
+                elem: 'page',
+                count: pageCount,
+                theme: '#BC0000',
+                limit: 10,
+                layout: ['count', 'prev', 'page', 'next', 'limit', 'skip'],
                 jump: function (obj, first) {
-                    /*得到了当前页，用于向服务端请求对应数据*/
+                    //得到了当前页，用于向服务端请求对应数据
                     var curr = obj.curr;
-                    if (curr == index) { $(".pageCount").text("共" + pageCount + "页，" + dataCount + "条数据"); return; } /*阻止二次查询*/
+                    if (curr == index) {
+                        return;
+                    }
                     index = curr;
                     DIstrictLoab();
-                    $(".pageCount").text("共" + pageCount + "页，" + dataCount + "条数据");
                 }
             });
         });
@@ -359,7 +359,7 @@ $(function () {
 
         layui.use('form', function () {
             var $ = layui.jquery,
-                form = layui.form();
+                form = layui.form;
             form.render();
         });
 
@@ -372,7 +372,7 @@ $(function () {
     /*是否官网显示*/
     layui.use('form', function () {
         var $ = layui.jquery,
-            form = layui.form();
+            form = layui.form;
         form.on('checkbox(CheckShowWeb)', function (data) {
             showInWeb = data.elem.checked;
         });

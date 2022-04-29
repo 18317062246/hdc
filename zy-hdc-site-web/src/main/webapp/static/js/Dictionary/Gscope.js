@@ -217,7 +217,7 @@ $(function () {
 
                 layui.use('form', function () {
                     var $ = layui.jquery,
-                        form = layui.form();
+                        form = layui.form;
                     form.render("select"); /*重新渲染表单*/
                 });
                 CloseLoading();
@@ -300,7 +300,7 @@ $(function () {
         });
         layui.use('form', function () {
             var $ = layui.jquery,
-                form = layui.form();
+                form = layui.form;
             form.render(); /*重新渲染表单*/
         });
         /*取消添加板块*/
@@ -322,7 +322,7 @@ $(function () {
 
     layui.use('form', function () {
         var $ = layui.jquery,
-            form = layui.form();
+            form = layui.form;
         /*新增更新提交*/
         form.on('submit(go)', function (data) {
             let fields = data.aFields;
@@ -380,7 +380,7 @@ $(function () {
 
     /*控件初始化 表单、菜单、分页组件等*/
     layui.use('element', function () {
-        var element = layui.element();
+        var element = layui.element;
     });
     /*显示排序*/
     Sorting(".MetroSort");
@@ -391,25 +391,24 @@ $(function () {
             var laypage = layui.laypage,
                 layer = layui.layer;
 
-            laypage({
-                cont: 'page',
-                pages: pagecount,
-                skin: '#BC0000',
+            laypage.render({
+                elem: 'page',
+                count: pagecount,
+                theme: '#BC0000',
+                limit: 10,
+                layout: ['count', 'prev', 'page', 'next', 'limit', 'skip'],
                 jump: function (obj, first) {
-                    /*得到了当前页，用于向服务端请求对应数据*/
+                    //得到了当前页，用于向服务端请求对应数据
                     var curr = obj.curr;
-                    if (curr == index) { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); return; } /*阻止二次查询*/
+                    if (curr == index) {
+                        return;
+                    }
                     index = curr;
                     SectionLoab();
-                    $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据");
                 }
             });
         });
     }
-
-
-
-
     /*楼盘字典--新增板块*/
     $(".AddData").click(function (e) {
         $(".AddDataHtml .layui-form-item").find("input[type='text']").val("");
@@ -438,7 +437,7 @@ $(function () {
         $(".layui-layer-page .MetroSort").val("1");
         layui.use('form', function () {
             var $ = layui.jquery,
-                form = layui.form();
+                form = layui.form;
             form.render();
         });
 

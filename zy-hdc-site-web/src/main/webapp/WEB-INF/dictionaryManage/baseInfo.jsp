@@ -10,8 +10,8 @@
     <script type="text/javascript" src="/static/js/Dictionary/BaseInfo.js"></script>
 </head>
 <body>
-<div class="bodyMain">
-    <jsp:include page="../include/top.jsp"/>
+<jsp:include page="../include/topNew.jsp"/>
+<div class="layui-body" style="left: 50px">
     <script type="text/x-jquery-tmpl" id="BaseInfo">
         <div class="Basegroup">
             <div class="baseName" keyid="{{= enumID}}">{{= enumDescription}}</div>

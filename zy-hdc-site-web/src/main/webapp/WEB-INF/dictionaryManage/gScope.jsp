@@ -9,8 +9,8 @@
     <script type="text/javascript" src="/static/js/Dictionary/Gscope.js"></script>
 </head>
 <body>
-<div class="bodyMain">
-    <jsp:include page="../include/top.jsp"/>
+<jsp:include page="../include/topNew.jsp"/>
+<div class="layui-body" style="left: 50px">
     <script type="text/html" id="sectionInfo">
         <tr>
             <td>{{= gscopeID}}</td>

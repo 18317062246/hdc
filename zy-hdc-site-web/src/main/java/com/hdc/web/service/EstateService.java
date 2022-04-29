@@ -1,0 +1,29 @@
+package com.hdc.web.service;
+
+import com.github.pagehelper.PageInfo;
+import com.hdc.entity.constants.HdcServiceUrls;
+import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.estate.SearchEstateRequest;
+import com.hdc.entity.po.estate.EstatePo;
+import com.hdc.web.utils.RestTemplateUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class EstateService {
+
+    @Autowired
+    private RestTemplateUtils restTemplateUtils;
+
+    /**
+     * searchEstate
+     *
+     * @return
+     */
+    public DataResult<PageInfo<EstatePo>> searchEstate(SearchEstateRequest request) {
+        DataResult<PageInfo<EstatePo>> result = new DataResult<PageInfo<EstatePo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_SEARCHESTATE, request, result.getClass());
+        return result;
+    }
+
+}

@@ -11,9 +11,10 @@ estate.estateNameDimBind = function (estObj) {
             $.ajax({
                 type: "POST",
                 url: "/EstateManage/estate-list",
+                dataType : 'json',
+                contentType: "application/json;charset=utf-8",
                 data: { SearchStrTypeCode: typeCodeVal, SearchTypeText: request.term },
                 success: function (res) {
-                    var obj = res["Data"];
                     response($.map(res["Data"], function (item) {
                         if (typeCodeVal == 1) {
                             return { label: (item.EstateName + " " + item.DistrictName + " " + item.ZoneName), value: item.EstateName, EstID: item.EstateID }
@@ -40,6 +41,8 @@ estate.SchoolNameDimBind = function (schoolObj) {
             $.ajax({
                 type: "POST",
                 url: "/SchoolManage/dic-searchschool-list",
+                dataType : 'json',
+                contentType: "application/json;charset=utf-8",
                 data: { index: 1,  SchoolNameM: request.term },
                 success: function (res) {
                     var data = res["Data"];
@@ -74,184 +77,223 @@ estate.btnSetDisStyle = function (lis) {
 
 $(function () {
     var index = 1; //默认初始化当前第几页,可以不填默认为1  
-    //var pagezt = 0;//是否已初始化分页 0当前没有初始化分页 1已初始化分页 
     var pagecount = 0;
     var pagesize = 10;
     var tempTotalCount = 0;
     var searchFormD = {};
     var tempSeltD = {};
 
-    estate.estateNameDimBind('#estateSearch input[name="SearchTypeText"]');
-    estate.SchoolNameDimBind('#estateSearch input[name="SearchSchoolText"]');
-    //设置地理片区
-    var setRegionByDistrict = function (regionObj, id) {
-        var data = {};
-        var districtId = parseInt(id);
-        if (!(districtId > 0)) {
-            layer.msg("此项值无效，请刷新重试！", { icon: 2 });
-            return;
-        }
-        $.ajax({
-            type: "POST",
-            url: "/DictionaryList/dic-regions-bydistrict",
-            data: { "districtId": districtId },
-            success: function (data) {
-                if (typeof data == "object") {
-                    if (data.length > 0) {
-
-                        $(data).each(function (i, e) {
-                            $(regionObj).append("<option value='" + (e.ZoneID || "") + "'>" + (e.ZoneName || "") + "</option>");
-                        });
-                        layui.use('form', function () {
-                            var form = layui.form();
-                            form.render("select");
-                        });
-                    }
-
-                } else {
-                    layer.msg("获取片区错误:" + data, { icon: 2 });
-                }
-            },
-            error: function () {
-                layer.msg('获取片区,请求异常错误', { icon: 3 });
-            }
-        });
-    }
-
-    //设置板块
-    var setSectionByDistrict = function (sectionObj, id) {
-        var districtId = parseInt(id);
-        if (!(districtId > 0)) {
-            layer.msg("此项值无效，请刷新重试！", { icon: 2 });
-            return;
-        }
-        $.ajax({
-            type: "POST",
-            url: "/DictionaryList/dic-section-bydistrict",
-            data: { "districtId": districtId },
-            success: function (data) {
-                if (typeof data == "object") {
-                    if (data.length > 0) {
-
-                        $(data).each(function (i, e) {
-                            $(sectionObj).append("<option value='" + (e.GscopeID || "") + "'>" + (e.GscopeName || "") + "</option>");
-                        });
-                        layui.use('form', function () {
-                            var form = layui.form();
-                            form.render("select");
-                        });
-                    }
-                } else {
-                    layer.msg("获取板块错误:" + res.Message, { icon: 2 });
-                }
-            },
-            error: function () {
-                layer.msg('获取板块,请求异常错误', { icon: 3 });
-            }
-        });
-    }
-
-    //设置站点
-    var setStationByLine = function (stationObj, id) {
-        var lineId = parseInt(id);
-        if (!(lineId > 0)) {
-            layer.msg("此项值无效，请刷新重试！", { icon: 2 });
-            return;
-        }
-        $.ajax({
-            type: "POST",
-            url: "/DictionaryList/dic-siteload-byline",
-            data: { "lineId": lineId },
-            success: function (data) {
-                if (typeof data == "object") {
-                    if (data.length > 0) {
-                        $(data).each(function (i, e) {
-                            $(stationObj).append("<option value='" + (e.StationID || "") + "'>" + (e.StationName || "") + "</option>");
-                        });
-                        layui.use('form', function () {
-                            var form = layui.form();
-                            form.render("select");
-                        });
-                    }
-                } else {
-                    layer.msg("获取站点错误:" + res.Message, { icon: 2 });
-                }
-            },
-            error: function () {
-                layer.msg('获取站点,请求异常错误', { icon: 3 });
-            }
-        });
-    }
-
-    var estateSeltChecked = function () { }
+    // estate.estateNameDimBind('#estateSearch input[name="SearchTypeText"]');
+    // estate.SchoolNameDimBind('#estateSearch input[name="SearchSchoolText"]');
+    // //设置地理片区
+    // var setRegionByDistrict = function (regionObj, id) {
+    //     var data = {};
+    //     var districtId = parseInt(id);
+    //     if (!(districtId > 0)) {
+    //         layer.msg("此项值无效，请刷新重试！", { icon: 2 });
+    //         return;
+    //     }
+    //     $.ajax({
+    //         type: "POST",
+    //         url: "/DictionaryList/dic-regions-bydistrict",
+    //         dataType : 'json',
+    //         contentType: "application/json;charset=utf-8",
+    //         data: { "districtId": districtId },
+    //         success: function (data) {
+    //             if (typeof data == "object") {
+    //                 if (data.length > 0) {
+    //
+    //                     $(data).each(function (i, e) {
+    //                         $(regionObj).append("<option value='" + (e.ZoneID || "") + "'>" + (e.ZoneName || "") + "</option>");
+    //                     });
+    //                     layui.use('form', function () {
+    //                         var form = layui.form();
+    //                         form.render("select");
+    //                     });
+    //                 }
+    //
+    //             } else {
+    //                 layer.msg("获取片区错误:" + data, { icon: 2 });
+    //             }
+    //         },
+    //         error: function () {
+    //             layer.msg('获取片区,请求异常错误', { icon: 3 });
+    //         }
+    //     });
+    // }
+    //
+    // //设置板块
+    // var setSectionByDistrict = function (sectionObj, id) {
+    //     var districtId = parseInt(id);
+    //     if (!(districtId > 0)) {
+    //         layer.msg("此项值无效，请刷新重试！", { icon: 2 });
+    //         return;
+    //     }
+    //     $.ajax({
+    //         type: "POST",
+    //         url: "/DictionaryList/dic-section-bydistrict",
+    //         dataType : 'json',
+    //         contentType: "application/json;charset=utf-8",
+    //         data: { "districtId": districtId },
+    //         success: function (data) {
+    //             if (typeof data == "object") {
+    //                 if (data.length > 0) {
+    //
+    //                     $(data).each(function (i, e) {
+    //                         $(sectionObj).append("<option value='" + (e.GscopeID || "") + "'>" + (e.GscopeName || "") + "</option>");
+    //                     });
+    //                     layui.use('form', function () {
+    //                         var form = layui.form();
+    //                         form.render("select");
+    //                     });
+    //                 }
+    //             } else {
+    //                 layer.msg("获取板块错误:" + res.Message, { icon: 2 });
+    //             }
+    //         },
+    //         error: function () {
+    //             layer.msg('获取板块,请求异常错误', { icon: 3 });
+    //         }
+    //     });
+    // }
+    //
+    // //设置站点
+    // var setStationByLine = function (stationObj, id) {
+    //     var lineId = parseInt(id);
+    //     if (!(lineId > 0)) {
+    //         layer.msg("此项值无效，请刷新重试！", { icon: 2 });
+    //         return;
+    //     }
+    //     $.ajax({
+    //         type: "POST",
+    //         url: "/DictionaryList/dic-siteload-byline",
+    //         dataType : 'json',
+    //         contentType: "application/json;charset=utf-8",
+    //         data: { "lineId": lineId },
+    //         success: function (data) {
+    //             if (typeof data == "object") {
+    //                 if (data.length > 0) {
+    //                     $(data).each(function (i, e) {
+    //                         $(stationObj).append("<option value='" + (e.StationID || "") + "'>" + (e.StationName || "") + "</option>");
+    //                     });
+    //                     layui.use('form', function () {
+    //                         var form = layui.form();
+    //                         form.render("select");
+    //                     });
+    //                 }
+    //             } else {
+    //                 layer.msg("获取站点错误:" + res.Message, { icon: 2 });
+    //             }
+    //         },
+    //         error: function () {
+    //             layer.msg('获取站点,请求异常错误', { icon: 3 });
+    //         }
+    //     });
+    // }
 
     //数据加载
     var Estates = function (data) {
         // OpenLoading();
-        // var data = data || {};
-        // data["PageIndex"] = index;
-        // data["PageSize"] = pagesize;
-        // $.ajax({
-        //     type: "POST",
-        //     url: "/EstateManage/estate-list",
-        //     data: data,
-        //     success: function (res) {
-        //         if (res != null) {
-        //             $("tbody").empty();
-        //             if($(res["Data"]).length > 0)
-        //             {
-        //                 $(res["Data"]).each(function (index, value) {
-        //                     var time = res["Data"][index].CompletedYear;
-        //                     var timestr = new Date(parseInt(time.replace("/Date(", "").replace(")/", "")));
-        //                     var times = timestr.Format("yyyy");
-        //                     res["Data"][index].CompletedYear = times;
-        //                     var isLock = res["Data"][index].IsLock;
-        //                     res["Data"][index].IsLock = isLock?"已锁定":"未锁定";
-        //                 })
-        //                 $("#EstateMgrHomeTD").tmpl(res["Data"]).appendTo("tbody");
-        //                 $(".op-del").bind("click",delEstateItems);
-        //                 layui.use('form', function () {
-        //                     var form = layui.form();
-        //                     form.render("checkbox");
-        //                 });
-        //             }else{
-        //                 var notHtml = "<tr><td colspan=" + ($("#EstateMgrHomeTD").attr("length")) +">暂无数据</td></tr>";
-        //                 $(notHtml).appendTo("tbody");
-        //             }
-        //             pagecount = Math.ceil(res.TotalCount / pagesize);
-        //             if (tempTotalCount != res.TotalCount) {
-        //                 tempTotalCount = res.TotalCount;
-        //                 FyCSH(res.TotalCount);
-        //             }
-        //             estate.btnSetDisStyle();
-        //         }
-        //         CloseLoading();
-        //     },
-        //     error: function () {
-        //         layer.msg('异常错误', { icon: 3 });
-        //         CloseLoading();
-        //     }
-        // });
+        $.ajax({
+            type: "POST",
+            url: "/estateManage/searchEstate",
+            dataType : 'json',
+            contentType: "application/json;charset=utf-8",
+            data: JSON.stringify(
+                {
+                    // "businessDistrictID": 0,
+                    // "cityId": 0,
+                    // "districtID": 0,
+                    // "estateBusinessType": 0,
+                    // "estateID": 0,
+                    // "gscopeID": 0,
+                    // "isBigEstate": true,
+                    // "isHouseTypeImgLock": true,
+                    // "isLock": true,
+                    // "isPublic": true,
+                    // "lineID": 0,
+                    // "marketLevel": 0,
+                    // "parentEstateID": 0,
+                    // "schoolID": 0,
+                    // "stationID": 0,
+                    // "zoneID": 0,
+                    "pageIndex": index,
+                    "pageSize": pagesize
+                }
+            ),
+            success: function (res) {
+                if (res != null) {
+                    $("tbody").empty();
+                    let data = res.result.list;
+                    if(data.length > 0)
+                    {
+                        $("#estateTmpl").tmpl(data).appendTo("#rows");
+                        // $(".op-del").bind("click",delEstateItems);
+                        layui.use('form', function () {
+                            let form = layui.form();
+                            form.render("checkbox");
+                        });
+                    }else{
+                        let notHtml = "<tr><td colspan=" + ($("#estateTmpl").attr("length")) +">暂无数据</td></tr>";
+                        $(notHtml).appendTo("#rows");
+                    }
+                    let totalCount = res.result.total;
+                    pagecount = Math.ceil(totalCount / pagesize);
+                    if ($(".pageCount").text() != "") { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); };
+                    if (tempTotalCount != totalCount) {
+                        tempTotalCount = totalCount;
+                        FyCSH(totalCount);
+                    }
+                    estate.btnSetDisStyle();
+                }
+                // CloseLoading();
+            },
+            error: function () {
+                layer.msg('异常错误', { icon: 3 });
+                // CloseLoading();
+            }
+        });
     }
 
     Estates();  
     //分页初始化
-    var FyCSH = function (totalCount) {
+    // var FyCSH = function () {
+    //     layui.use(['laypage', 'layer'], function () {
+    //         var laypage = layui.laypage,
+    //             layer = layui.layer;
+    //
+    //         laypage.render({
+    //             elem: 'page',
+    //             count: pagecount,
+    //             theme: '#BC0000',
+    //             limit: 10,
+    //             layout: ['count', 'prev', 'page', 'next', 'limit', 'skip'],
+    //             jump: function (obj, first) {
+    //                 //得到了当前页，用于向服务端请求对应数据
+    //                 var curr = obj.curr;
+    //                 if (curr == index) {
+    //                     return;
+    //                 }
+    //                 index = curr;
+    //                 Estates();
+    //             }
+    //         });
+    //     });
+    // }
+    var FyCSH = function () {
         layui.use(['laypage', 'layer'], function () {
             var laypage = layui.laypage,
                 layer = layui.layer;
-
             laypage({
                 cont: 'page',
                 pages: pagecount,
-                totalcount:totalCount,
                 skin: '#BC0000',
                 jump: function (obj, first) {
                     //得到了当前页，用于向服务端请求对应数据
                     var curr = obj.curr;
                     if (curr == index) { return; } //阻止二次查询
                     index = curr;
-                    Estates(searchFormD);
+                    Estates();
                 }
             });
         });
@@ -441,6 +483,8 @@ $(function () {
                     $.ajax({
                         type: "POST",
                         url: "/EstateManage/estate-onechangetwo",
+                        dataType : 'json',
+                        contentType: "application/json;charset=utf-8",
                         data: JSON.stringify({ IdList: estateIds}),
                         contentType: 'application/json', 
                         success: function (res) {
@@ -513,6 +557,8 @@ $(function () {
                     $.ajax({
                         type: "POST",
                         url: "/EstateManage/estate-items-move",
+                        dataType : 'json',
+                        contentType: "application/json;charset=utf-8",
                         data: data ,
                         success: function (res) {
                             CloseLoading();
@@ -581,6 +627,8 @@ $(function () {
                     $.ajax({
                         type: "POST",
                         url: "/EstateManage/estate-set-ispublic",
+                        dataType : 'json',
+                        contentType: "application/json;charset=utf-8",
                         data: data ,
                         success: function (res) {
                             CloseLoading();
@@ -619,6 +667,8 @@ $(function () {
                 $.ajax({
                     type: "POST",
                     url: "/EstateManage/estate-items-delete",
+                    dataType : 'json',
+                    contentType: "application/json;charset=utf-8",
                     data: { IdList: estateId },
                     success: function (res) {
                         CloseLoading();
@@ -699,6 +749,8 @@ $(function () {
         $.ajax({
             type: "POST",
             url: "/EstateManage/import-estate-p",
+            dataType : 'json',
+            contentType: "application/json;charset=utf-8",
             data: { fileUrl: url },
             success: function (res) {
                 var result = res.Result;

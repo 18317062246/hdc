@@ -426,7 +426,12 @@ body {
 }
 .CheckBox-one {
     display: flex;
-
+}
+#inpueCheckBoxSize-two {
+    display: inline-block;
+    width: 10px !important;
+    height: 10px !important;
+    margin-top: 10px !important;
 }
 .CheckBox-two {
     display: flex;
@@ -653,7 +658,7 @@ body {
     line-height: 26px;
     text-align: center;
     color: #EE6B6B;
-    margin-left: 10px;
+    margin-left: 1px;
 }
 .addCrportHtml {
     display: none;
@@ -785,6 +790,6 @@ body {
     display: none;
 }
 .inputBox input{
-    width: 360px !important;
+    /* width: 360px !important; */
     height: 26px !important;
 }

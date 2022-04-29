@@ -46,7 +46,7 @@ $(function () {
                 }
                 CloseLoading();
                 layui.use('form', function () {
-                    var form = layui.form();
+                    var form = layui.form;
                     form.render("checkbox");
                 })
             },
@@ -181,7 +181,7 @@ $(function () {
 
                 layui.use('form', function () {
                     let $ = layui.jquery,
-                        form = layui.form();
+                        form = layui.form;
                     form.render('select'); /*刷新select选择框渲染*/
                 });
                 CloseLoading();
@@ -220,7 +220,7 @@ $(function () {
 
     /*控件初始化 表单、菜单、分页组件等*/
     layui.use('element', function () {
-        var element = layui.element();
+        var element = layui.element;
     });
 
     /*分页初始化*/
@@ -239,7 +239,7 @@ $(function () {
 
     layui.use('form', function () {
         var $ = layui.jquery,
-            form = layui.form();
+            form = layui.form;
 
         /*全选*/
         form.on('checkbox(allChoose)', function (data) {
@@ -290,7 +290,7 @@ $(function () {
             if (len <= 1) {
                 $(".allData").prop("checked", false);
                 layui.use('form', function () {
-                    var form = layui.form();
+                    var form = layui.form;
                     form.render("checkbox");
                 });
             }
@@ -322,7 +322,7 @@ $(function () {
         $(".layui-layer-page .MetroSort").val("1");
         layui.use('form', function () {
             var $ = layui.jquery,
-                form = layui.form();
+                form = layui.form;
             form.render('select'); /*刷新select选择框渲染*/
         });
         closeIndex = index;

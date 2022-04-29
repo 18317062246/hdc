@@ -163,7 +163,7 @@ $(function () {
 
                 layui.use('form', function () {
                     var $ = layui.jquery,
-                        form = layui.form();
+                        form = layui.form;
                     form.render('select'); /*刷新select选择框渲染*/
                 });
                 CloseLoading();
@@ -213,7 +213,7 @@ $(function () {
         });
         layui.use('form', function () {
             let $ = layui.jquery,
-                form = layui.form();
+                form = layui.form;
             form.render(); /*刷新select选择框渲染*/
         });
         /*取消添加楼盘数据*/
@@ -240,7 +240,7 @@ $(function () {
 
     layui.use('form', function () {
         var $ = layui.jquery,
-            form = layui.form();
+            form = layui.form;
 
         /*新增更新提交*/
         form.on('submit(go)', function (data) {
@@ -270,7 +270,7 @@ $(function () {
 
     /*控件初始化 表单、菜单、分页组件等*/
     layui.use('element', function () {
-        var element = layui.element();
+        var element = layui.element;
     });
 
     /*显示排序*/
@@ -282,9 +282,8 @@ $(function () {
         layui.use(['laypage', 'layer'], function () {
             var laypage = layui.laypage,
                 layer = layui.layer;
-
-            laypage({
-                cont: 'page',
+            laypage.render({
+                elem: 'page',
                 pages: pageCount,
                 skin: '#BC0000',
                 jump: function (obj, first) {
@@ -324,7 +323,7 @@ $(function () {
 
         layui.use('form', function () {
             var $ = layui.jquery,
-                form = layui.form();
+                form = layui.form;
             form.render();
         });
 

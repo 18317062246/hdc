@@ -1,7 +1,6 @@
 ﻿/// <reference path="../../lib/jquery.min.js" />
 $(function () {
 
-    var pagecount = "";
     var index = 1;/*初始化页码*/
     var pagezt = 0;
     var Editstate = 0;
@@ -13,7 +12,7 @@ $(function () {
     var DistrictSearchName = "";
     var GscopeSearchName = "";
     var StoreSrarchName = "";
-    var DataCount = 0;
+    var pageCount = 0;
 
     $(".layui-field-box a").eq(6).attr("class", "layui-btn layui-btn-primary  layui-btnCheck");
     function StoreInfoLoab () {
@@ -51,9 +50,7 @@ $(function () {
                         let notHtml = "<tr><td colspan='13'>提示：没有查找到相关数据！</td></tr>";
                         $(notHtml).appendTo(".StoreInfo");
                     }
-                    pagecount = Math.ceil(res.result.total / 10);
-                    DataCount = res.result.total;
-                    if ($(".pageCount").text() != "") { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); };
+                    pageCount = res.result.total;
                     if (pagezt == 0) {
                         FyCSH();
                     }
@@ -162,7 +159,7 @@ $(function () {
                             }
                         });
                         layui.use('form', function () {
-                            let form = layui.form();
+                            let form = layui.form;
                             form.render("select");
                         })
                     }
@@ -259,7 +256,7 @@ $(function () {
                     $(".GsName").find("input").val(obj.gscopeName);
                     $(".GsID").val(obj.gscopeID);
                     layui.use('form', function () {
-                        var form = layui.form();
+                        var form = layui.form;
                         form.render("select");
                     })
                     CloseLoading();
@@ -310,25 +307,26 @@ $(function () {
             }
         });
     }
-
-
-    /*分页初始化*/
-    function FyCSH() {
+    var FyCSH = function () {
         pagezt = 1;
         layui.use(['laypage', 'layer'], function () {
             var laypage = layui.laypage,
                 layer = layui.layer;
-            laypage({
-                cont: 'page',
-                pages: pagecount,
-                skin: '#BC0000',
+
+            laypage.render({
+                elem: 'page',
+                count: pageCount,
+                theme: '#BC0000',
+                limit: 10,
+                layout: ['count', 'prev', 'page', 'next', 'limit', 'skip'],
                 jump: function (obj, first) {
-                    /*得到了当前页，用于向服务端请求对应数据*/
-                    let curr = obj.curr;
-                    if (curr == index) { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); return; } /*阻止二次查询*/
+                    //得到了当前页，用于向服务端请求对应数据
+                    var curr = obj.curr;
+                    if (curr == index) {
+                        return;
+                    }
                     index = curr;
                     StoreInfoLoab();
-                    $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据");
                 }
             });
         });
@@ -439,7 +437,7 @@ $(function () {
 
         layui.use('form', function () {
             var $ = layui.jquery,
-                form = layui.form();
+                form = layui.form;
             form.render('select'); /*刷新select选择框渲染*/
         });
         closeindex = index;
@@ -557,7 +555,7 @@ $(function () {
         $(".layui-layer-page .Disnames,.layui-layer-page .GsID").val("all");
         layui.use('form', function () {
             var $ = layui.jquery,
-                form = layui.form();
+                form = layui.form;
             form.render('select');
         });
 
@@ -578,7 +576,7 @@ $(function () {
 
     layui.use('form', function () {
         var $ = layui.jquery,
-            form = layui.form();
+            form = layui.form;
         form.render('select');
 
 
@@ -696,7 +694,7 @@ $(function () {
 
     layui.use('form', function () {
         var $ = layui.jquery,
-            form = layui.form();
+            form = layui.form;
         form.render('select');
 
         /*门店搜索条件下拉*/

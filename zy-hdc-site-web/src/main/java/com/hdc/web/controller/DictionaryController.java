@@ -356,12 +356,6 @@ public class DictionaryController {
         return "dictionaryManage/baseInfo";
     }
 
-    @PostMapping("store/searchEstate")
-    @ResponseBody
-    public DataResult<PageInfo<EstatePo>> searchEstate(@RequestBody SearchEstateRequest request) {
-        return dictionaryService.searchEstate(request);
-    }
-
     /**
      * 字典参数-业务行政区
      *

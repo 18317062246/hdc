@@ -1,27 +1,35 @@
 package com.hdc.web.controller;
 
+import com.github.pagehelper.PageInfo;
+import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.estate.SearchEstateRequest;
+import com.hdc.entity.po.estate.EstatePo;
+import com.hdc.web.service.EstateService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
+
+/**
+ * @author wbluokang
+ */
 @Controller
-@RequestMapping("/EstateManage")
+@RequestMapping("estateManage")
 public class EstateController {
-    @RequestMapping("/estate")
-    public String EstateMgrHome(Model model) {
-        model.addAttribute("urlRouteName","estatemanage");
-        model.addAttribute("Title","楼盘管理");
-        return "EstateManage/EstateMgrHome";
+
+    @Resource
+    private EstateService estateService;
+
+    @GetMapping("index")
+    public String index() {
+        return "houseManage/index";
     }
 
-    @RequestMapping("/test")
-    public String test(Model model) {
-        return "dictionaryManage/DictionaryParameters";
+    @PostMapping("searchEstate")
+    @ResponseBody
+    public DataResult<PageInfo<EstatePo>> searchEstate(@RequestBody SearchEstateRequest request) {
+        return estateService.searchEstate(request);
     }
-
-    @RequestMapping("/estate-list")
-    public String queryList(Model model) {
-        return "dictionaryManage/DictionaryParameters";
-    }
-    
 
 }

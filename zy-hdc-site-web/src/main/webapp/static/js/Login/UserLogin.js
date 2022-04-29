@@ -11,7 +11,7 @@ $(function () {
             data: JSON.stringify(args),
             success: function (res) {
                 if (res.resultNo == 0) {
-                    location.href = "/EstateManage/estate";
+                    location.href = "/estateManage/index";
                 } else {
                     document.getElementById("ErrorText").innerHTML = res.message;
                     $('#ErrorText').show()

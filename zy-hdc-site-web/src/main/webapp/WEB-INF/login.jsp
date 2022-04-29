@@ -9,17 +9,6 @@
     <script src="/static/lib/layui/layui.js"></script>
     <script src="/static/js/Login/UserLogin.js"></script>
 </head>
-<%--<body>--%>
-<%--<img src="/static/img/LoginBG.jpg" class="Bg"/>--%>
-<%--<div class="LoginPanel">--%>
-<%--    <img src="/static/img/hdc.png" class="HdcLogo"/>--%>
-<%--    <img src="/static/img/icon_user.png" class="icon_user" /><input class="UserName" type="text" placeholder=" 请输入用户名..."/> <br>--%>
-<%--    <img src="/static/img/icon_pwd.png" class="icon_pwd"/><input class="PassWord" type="password" placeholder=" 请输入密码..." />--%>
-<%--    <div class="ErrorText">登录失败！</div>--%>
-<%--    <img src="/static/img/LoginBtn.png" class="LoginBtn" />--%>
-<%--</div>--%>
-<%--</body>--%>
-
 <body>
 <div id="shangpu">
     <div class="login-content">

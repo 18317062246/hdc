@@ -3,7 +3,11 @@ layui.use(['laypage', 'layer'], function() {
 	var laypage = layui.laypage,
 		layer = layui.layer;
 
-
+	laypage({
+		cont: 'page',
+		pages: 10,
+		skin: '#BC0000'
+	});
 });
 layui.use('element', function(){
 	var element = layui.element;

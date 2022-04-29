@@ -56,7 +56,7 @@ $(function () {
                     }
                     CloseLoading();
                     layui.use('form', function () {
-                        var form = layui.form();
+                        var form = layui.form;
                         form.render("checkbox");
                     })
                 }
@@ -271,7 +271,7 @@ $(function () {
                             $(".GscSele").val(obj.gscopeID);
                         }
                         layui.use('form', function () {
-                            let form = layui.form();
+                            let form = layui.form;
                             form.render("select");
                         })
                     }
@@ -284,7 +284,7 @@ $(function () {
     }
     /*控件初始化 表单、菜单、分页组件等*/
     layui.use('element', function () {
-        var element = layui.element();
+        var element = layui.element;
     });
 
     /*分页初始化*/
@@ -294,26 +294,28 @@ $(function () {
             var laypage = layui.laypage,
                 layer = layui.layer;
 
-            laypage({
-                cont: 'page',
-                pages: pagecount,
-                skin: '#BC0000',
+            laypage.render({
+                elem: 'page',
+                count: pagecount,
+                theme: '#BC0000',
+                limit: 10,
+                layout: ['count', 'prev', 'page', 'next', 'limit', 'skip'],
                 jump: function (obj, first) {
-                    /*得到了当前页，用于向服务端请求对应数据*/
+                    //得到了当前页，用于向服务端请求对应数据
                     var curr = obj.curr;
-                    if (curr == pageIndex) { $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据"); return; } /*阻止二次查询*/
-                    pageIndex = curr;
+                    if (curr == index) {
+                        return;
+                    }
+                    index = curr;
                     StationLoab();
-                    $(".pageCount").text("共" + pagecount + "页，" + DataCount + "条数据");
                 }
             });
         });
     }
 
-
     layui.use('form', function () {
         var $ = layui.jquery,
-            form = layui.form();
+            form = layui.form;
 
         /*全选*/
         form.on('checkbox(allChoose)', function (data) {
@@ -409,7 +411,7 @@ $(function () {
             if (len <= 1) {
                 $(".allData").prop("checked", false);
                 layui.use('form', function () {
-                    var form = layui.form();
+                    var form = layui.form;
                     form.render("checkbox");
                 });
             }
@@ -446,7 +448,7 @@ $(function () {
         $(".layui-layer-page .Sorting").val("1");
         layui.use('form', function () {
             var $ = layui.jquery,
-                form = layui.form();
+                form = layui.form;
             form.render('select');
         });
 
@@ -505,7 +507,7 @@ $(function () {
             /*动态加载后 重新渲染from控件*/
             layui.use('form', function () {
                 var $ = layui.jquery,
-                    form = layui.form();
+                    form = layui.form;
                 form.render('select'); /*刷新select选择框渲染*/
             });
 
