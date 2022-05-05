@@ -26,6 +26,7 @@ public interface BuildingFloorMapper {
 
     Integer checkFloorName(@Param("buildingID") Long buildingID, @Param("floorName") String floorName);
 
-    List<Integer> bacthAdd(GenerateBuildingFloorPo po);
+    List<Integer> batchAdd(GenerateBuildingFloorPo po);
 
+    Integer batchAddByBuildingId(@Param("buildingID") Long buildingID);
 }

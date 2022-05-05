@@ -40,9 +40,8 @@ public class BuildingFloorDao implements IBaseDao<BuildingFloorPo, Integer> {
     public List<Integer> batchAdd(GenerateBuildingFloorPo t) {
         t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
         t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
-        return buildingFloorMapper.bacthAdd(t);
+        return buildingFloorMapper.batchAdd(t);
     }
-
     @Override
     public Integer markForDelete(Integer integer) {
         return null;

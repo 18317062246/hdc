@@ -107,12 +107,15 @@
     <select id="checkFloorName" resultType="java.lang.Integer">
        SELECT count(1) FROM [dbo].[V_HDC_EDU_BuildingFloor] WHERE FloorName=#{floorName} AND IsDelete=0 AND BuildingID=#{buildingID}
     </select>
-    <select id="bacthAdd" parameterType="com.hdc.entity.po.building.GenerateBuildingFloorPo" resultType="java.lang.Integer">
+    <select id="batchAdd" parameterType="com.hdc.entity.po.building.GenerateBuildingFloorPo" resultType="java.lang.Integer">
         EXEC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
         @OperationType = 'BATCHADD',
         @StartFloor=#{startFloor},
         @TotalFloors=#{totalFloors},
         <include refid="spParams" />
     </select>
-
+    <select id="batchAddByBuildingId" parameterType="java.lang.Long" resultType="java.lang.Integer">
+        EXEC [dbo].[SP_HDC_BATCHADD_BuildingFloor]
+        @BuildingID = #{buildingID}
+    </select>
 </mapper>

@@ -9,6 +9,7 @@ import com.hdc.entity.po.criteria.BuildingByEstatePeerCompanyCriteria;
 import com.hdc.entity.po.criteria.BuildingCriteria;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.service.impl.IBaseDao;
+import com.hdc.service.mapper.BuildingFloorMapper;
 import com.hdc.service.mapper.BuildingMapper;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,16 +27,19 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
     @Resource
     private BuildingMapper buildingMapper;
     @Resource
+    private BuildingFloorMapper buildingFloorMapper;
+    @Resource
     private AuthUserUtils authUserUtils;
 
 
     @Override
     public BuildingPo insert(BuildingPo t) {
-        t.setCreateTime(new Date());
-        t.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
-        t.setCreateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        Long id = buildingMapper.insert(t);
-        t.setBuildingID(id);
+//        t.setCreateTime(new Date());
+//        t.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+//        t.setCreateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+//        Long id = buildingMapper.insert(t);
+//        t.setBuildingID(id);
+        buildingFloorMapper.batchAddByBuildingId(1000L);
         return t;
     }
 
