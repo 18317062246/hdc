@@ -261,6 +261,15 @@
             where buildingSchool.SchoolID=#{schoolID}
             )
         </if>
+        <if test="propertyUsages!=null  and propertyUsages.size()>0">
+            AND EstateID IN (
+            SELECT DISTINCT (EstateID) from [dbo].[EST_EstatePropertyUsage] WHERE PropertyUsage IN
+                <foreach collection="propertyUsages" item="item" index="index" open="(" close=")" separator=",">
+                    #{item}
+                </foreach>
+            )
+        </if>
+
         <if test="isHouseTypeImgLock!=null ">
             AND  IsHouseTypeImgLock = #{isHouseTypeImgLock}
         </if>

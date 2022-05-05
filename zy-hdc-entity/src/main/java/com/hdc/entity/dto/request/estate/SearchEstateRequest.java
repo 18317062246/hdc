@@ -108,4 +108,8 @@ public class SearchEstateRequest extends BaseSearch {
      * 业务行政区ID
      **/
     public Integer businessDistrictID;
+    /**
+     * 物业用途
+     **/
+    public List<Integer> propertyUsages;
 }

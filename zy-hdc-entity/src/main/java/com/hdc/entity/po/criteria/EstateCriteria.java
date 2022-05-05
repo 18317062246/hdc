@@ -108,6 +108,10 @@ public class EstateCriteria extends  BaseCriteria {
      * 业务行政区ID
      **/
     public Integer businessDistrictID;
+    /**
+     * 物业用途
+     **/
+    public List<Integer> propertyUsages;
     public String orderBySQL=orderBySQL();
 
     @Override

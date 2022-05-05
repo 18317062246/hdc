@@ -82,6 +82,14 @@
                 #{item}
             </foreach>
         </if>
+        <if test="propertyUsages!=null  and propertyUsages.size()>0">
+            AND BuildingID IN (
+            SELECT DISTINCT (BuildingID) from [dbo].[EST_BuildingPropertyUsage] WHERE PropertyUsage IN
+            <foreach collection="propertyUsages" item="item" index="index" open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+            )
+        </if>
     </sql>
     <sql id="spParams">
         @EstateID = #{estateID},
