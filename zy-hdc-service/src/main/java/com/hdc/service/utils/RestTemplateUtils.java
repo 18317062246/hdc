@@ -4,12 +4,22 @@ package com.hdc.service.utils;
 import com.alibaba.fastjson.JSONObject;
 import com.hdc.entity.dto.ResultCode;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.io.FileUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.File;
+import java.io.IOException;
+
 
 @Slf4j
 @Component
@@ -36,7 +46,7 @@ public class RestTemplateUtils {
 
         } catch (Exception ex) {
             log.error("请求url：" + url + ",参数" + JSONObject.toJSON(data) + "异常:" + ex.getMessage());
-            Throwable throwable=new Throwable(ex.getMessage());
+            Throwable throwable = new Throwable(ex.getMessage());
             throw new RuntimeException(throwable);
         }
     }
@@ -53,10 +63,11 @@ public class RestTemplateUtils {
             return resp.getBody();
         } catch (Exception ex) {
             log.error("请求url：" + url + ",参数" + JSONObject.toJSON(data) + "异常:" + ex.getMessage());
-            Throwable throwable=new Throwable(ex.getMessage());
+            Throwable throwable = new Throwable(ex.getMessage());
             throw new RuntimeException(throwable);
         }
     }
+
     public String postReturnString(String url, String data) {
         try {
             HttpHeaders headers = new HttpHeaders();
@@ -70,7 +81,7 @@ public class RestTemplateUtils {
 
         } catch (Exception ex) {
             log.error("请求url：" + url + ",参数" + JSONObject.toJSON(data) + "异常:" + ex.getMessage());
-            Throwable throwable=new Throwable(ex.getMessage());
+            Throwable throwable = new Throwable(ex.getMessage());
             throw new RuntimeException(throwable);
         }
     }
@@ -87,5 +98,29 @@ public class RestTemplateUtils {
             log.error("请求url：" + url + "异常:" + ex.getMessage());
             throw new RuntimeException(ResultCode.Fail.getCode().toString());
         }
+    }
+
+    public String uploadFile(String url, MultipartFile mulFile) throws IOException {
+        File file = new File(mulFile.getOriginalFilename());
+        FileUtils.copyInputStreamToFile(mulFile.getInputStream(), file);
+        FileSystemResource resource = new FileSystemResource(file.getPath());
+        MultiValueMap<String, Object> form = new LinkedMultiValueMap<>();
+        form.add("file", resource); //这里file是取决于 接收端取文件的字段定义是什么。
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+
+        HttpEntity<MultiValueMap<String, Object>> files = new HttpEntity<>(form, headers);
+
+        String filePath = null;
+        try {
+            filePath = restTemplate.postForObject(url, files, String.class); //这里根据实际返回的结果来设置返回类型。
+        } catch (Exception e) {
+            throw e;
+        }
+        if (file.exists()) {
+            file.delete();
+        }
+        return filePath;
     }
 }
