@@ -2,14 +2,20 @@ package com.hdc.web.controller;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.district.GetAllDistrictRequest;
 import com.hdc.entity.dto.request.estate.SearchEstateRequest;
+import com.hdc.entity.dto.request.line.SearchLineRequest;
+import com.hdc.entity.po.baseInfo.DistrictPo;
+import com.hdc.entity.po.baseInfo.LinePo;
 import com.hdc.entity.po.estate.EstatePo;
+import com.hdc.web.service.DictionaryService;
 import com.hdc.web.service.EstateService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * @author wbluokang
@@ -21,8 +27,18 @@ public class EstateController {
     @Resource
     private EstateService estateService;
 
+    @Resource
+    private DictionaryService dictionaryService;
+
     @GetMapping("index")
-    public String index() {
+    public String index(Model model) {
+        GetAllDistrictRequest request = new GetAllDistrictRequest();
+        request.setDistrictNameMatch("");
+        DataResult<List<DistrictPo>> dataResult = dictionaryService.getAllDistrict(request);
+        model.addAttribute("districtViewModel", dataResult.getResult());
+        SearchLineRequest searchLineRequest = new SearchLineRequest();
+        DataResult<List<LinePo>> linePos = dictionaryService.searchLine(searchLineRequest);
+        model.addAttribute("linePos", linePos.getResult());
         return "houseManage/index";
     }
 

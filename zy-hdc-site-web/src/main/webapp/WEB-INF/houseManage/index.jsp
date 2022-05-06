@@ -7,122 +7,155 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>楼盘字典列表</title>
-    <jsp:include page="../include/head.jsp"/>
-    <link rel="stylesheet" href="/static/resource/layui/css/1-1%20楼盘字典-列表.css">
-    <script type="text/javascript" src="/static/js/Estate/EstateMgrHome.js"></script>
+    <!-- 1. 引入vue -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+    <!-- 2. 引入样式 -->
+    <link rel="stylesheet" href="https://unpkg.com/element-ui/lib/theme-chalk/index.css">
+    <!-- 3. 引入组件库 -->
+    <script src="https://unpkg.com/element-ui/lib/index.js"></script>
 
+<%--    <jsp:include page="../include/common.jsp"/>--%>
+<%--    <link rel="stylesheet" href="/static/resource/layui/css/1-1%20楼盘字典-列表.css">--%>
+<%--    <script type="text/javascript" src="/static/js/Estate/EstateMgrHome.js"></script>--%>
 </head>
 
 <body>
-<jsp:include page="../include/topNew.jsp"/>
-<div class="layui-body" style="left: 50px">
-    <div style="padding: 15px;">
-        <script type="text/x-jquery-tmpl"  id="estateTmpl">
-            <tr>
-                <td>{{= estateName}}</td>
-                <td>{{= districtName}}</td>
-                <td>{{= zoneName}}</td>
-                <td>{{= detailAddress}}</td>
-                <td>{{= propertyUsages}}</td>
-                <td>{{= buildingNum}}</td>
-                <td>{{= houseNum}}</td>
-                <td>{{= imgNum}}</td>
-                <td style="display:none" id="estateID">{{= estateID}}</td>
-            </tr>
-        </script>
-        <div class="layui-tab">
-            <ul class="layui-tab-title">
-                <li class="layui-this">首页</li>
-                <li>通盘房源</li>
-                <li>房源详情</li>
-            </ul>
-        </div>
+<div id="app">
+<%--<jsp:include page="../include/topNew.jsp"/>--%>
+    <el-container>
+        <el-header style="height: 30px;">
+            <img src="/static/img/maxPic.png" style="width: 40px">
+        </el-header>
+        <el-container style="border: 1px solid #eee">
+            <jsp:include page="../include/aside.jsp"/>
+            <el-container>
+                <el-main style="border: 1px solid #eee">
+                    <div>
+                        <div class="font-one">楼盘字典</div>
+                        <!-- 各种表单选择框 -->
+                        <div>
+                            <el-select size="mini" clearable placeholder="城市">
+                                <el-option value="010" label="北京"></el-option>
+                                <el-option value="021" label="上海"></el-option>
+                            </el-select>
+                            <el-select size="mini" clearable placeholder="行政区">
+                                <c:forEach items="${districtViewModel}" var="model">
+                                    <el-option value="${model.districtID}" label="${model.districtName}"></el-option>
+                                </c:forEach>
+                            </el-select>
+                            <el-select size ="mini" clearable placeholder="地理片区">
+                                <el-option value="010" label="北京"></el-option>
+                                <el-option value="021" label="上海"></el-option>
+                            </el-select>
+                            <el-select size="mini" clearable placeholder="类型">
+                                <el-option value="010" label="北京"></el-option>
+                                <el-option value="021" label="上海"></el-option>
+                            </el-select>
+                            <el-select size="mini" clearable placeholder="物业类型">
+                                <el-option value="010" label="北京"></el-option>
+                                <el-option value="021" label="上海"></el-option>
+                            </el-select>
+                            <el-select size="mini" clearable placeholder="地铁线路">
+                                <c:forEach items="${linePos}" var="linePo">
+                                    <el-option value="${linePo.lineID}" label="${linePo.lineName}"></el-option>
+                                </c:forEach>
+                            </el-select>
+                            <el-select size="mini" clearable placeholder="楼盘名">
+                                <el-option value="010" label="北京"></el-option>
+                                <el-option value="021" label="上海"></el-option>
+                            </el-select>
 
-        <div class="font-one">楼盘字典</div>
-        <!-- 各种表单选择框 -->
-        <div class="main-top">
-            <select class="selects" name="city" lay-verify="">
-                <option value="">城市</option>
-                <option value="010">北京</option>
-                <option value="021">上海</option>
-                <option value="0571">杭州</option>
-            </select>
-            <select class="selects" name="city" lay-verify="">
-                <option value="">行政区</option>
-                <option value="010">北京</option>
-                <option value="021">上海</option>
-                <option value="0571">杭州</option>
-            </select>
-            <select class="selects-three" name="city" lay-verify="">
-                <option value="">地理片区</option>
-                <option value="010">北京</option>
-                <option value="021">上海</option>
-                <option value="0571">杭州</option>
-            </select>
-            <select class="selects" name="city" lay-verify="">
-                <option value="">全部类型</option>
-                <option value="010">北京</option>
-                <option value="021">上海</option>
-                <option value="0571">杭州</option>
-            </select>
-            <select class="selects" name="city" lay-verify="">
-                <option value="">物业类型</option>
-                <option value="010">北京</option>
-                <option value="021">上海</option>
-                <option value="0571">杭州</option>
-            </select>
-            <select class="selects" name="city" lay-verify="">
-                <option value="">地铁线路</option>
-                <option value="010">北京</option>
-                <option value="021">上海</option>
-                <option value="0571">杭州</option>
-            </select>
-            <!-- 2个按钮 -->
-            <button  class="search">搜索</button>
-            <button  class="reset">重置</button>
-            <br>
-            <select class="selects-three" name="city" lay-verify="">
-                <option value="">楼盘名</option>
-                <option value="010">北京</option>
-                <option value="021">上海</option>
-                <option value="0571">杭州</option>
-            </select>
-            <select class="selects-three" name="city" lay-verify="">
-                <option value="">对口学校</option>
-                <option value="010">北京</option>
-                <option value="021">上海</option>
-                <option value="0571">杭州</option>
-            </select>
-        </div>
+                            <el-select size="mini" clearable placeholder="对口学校">
+                                <el-option value="010" label="北京"></el-option>
+                                <el-option value="021" label="上海"></el-option>
+                            </el-select>
 
-        <!-- 下方表格 -->
-        <div class="main-bottom">
-            <table class="layui-table" lay-even lay-skin="nob">
-                <thead>
-                <tr>
-                    <th>楼盘名称</th>
-                    <th>城区</th>
-                    <th>地理片区</th>
-                    <th>地址</th>
-                    <th>物业用途</th>
-                    <th>栋座数</th>
-                    <th>总户数</th>
-                    <th>照片</th>
-                </tr>
-                </thead>
-                <tbody id="rows">
-                </tbody>
-            </table>
-        </div>
-
-        <!-- 分页 -->
-        <div id="page">
-
-        </div>
-    </div>
+                            <el-button type="danger" size="mini">搜索</el-button>
+                            <el-button type="primary" size="mini">重置</el-button>
+                        </div>
+                        <!-- 下方表格 -->
+                        <div>
+                            <el-table :data="tableData" stripe style="width: 100%" size="mini">
+                                <el-table-column prop="estateName" label="楼盘名称"></el-table-column>
+                                <el-table-column prop="districtName" label="城区"></el-table-column>
+                                <el-table-column prop="zoneName" label="地理片区"></el-table-column>
+                                <el-table-column prop="detailAddress" label="地址"></el-table-column>
+                                <el-table-column prop="propertyUsages" label="物业用途"></el-table-column>
+                                <el-table-column prop="buildingNum" label="栋座数"></el-table-column>
+                                <el-table-column prop="houseNum" label="总户数"></el-table-column>
+                                <el-table-column prop="imgNum" label="照片"></el-table-column>
+                            </el-table>
+                        </div>
+                    </div>
+                </el-main>
+                <el-footer style="text-align: center;margin-top: 10px">
+                    <!-- 分页 -->
+                    <el-pagination
+                            @size-change="handleSizeChange"
+                            @current-change="handleCurrentChange"
+                            :current-page="currentPage"
+                            :page-sizes="[20, 30, 40, 50]"
+                            :page-size="pageSize"
+                            layout="total, sizes, prev, pager, next, jumper"
+                            :total="total">
+                    </el-pagination>
+                </el-footer>
+            </el-container>
+        </el-container>
+    </el-container>
 </div>
-<script type="text/javascript" src="/static/resource/layui/layui.js"></script>
-<script type="text/javascript" src="/static/resource/layui/js/Estate.js"></script>
-<script src="/static/resource/layui/js/common.js"></script>
 </body>
+
+<script>
+    new Vue({
+        el: '#app',
+        data() {
+            return {
+                currentPage: 1,  // 当前页码
+                pageSize: 20,  // 每页显示的行数
+                tableData: ''
+            }
+        },
+
+        mounted() {
+            this.jurisdictionApi()
+        },
+        methods: {
+            //请求列表数据接口
+            jurisdictionApi() {
+                let datas = {
+                    pageIndex: this.currentPage,
+                    pageSize: this.pageSize
+                }
+                // 发ajax请求，用以获取数据
+                const url = '/estateManage/searchEstate';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        this.tableData = result.list;
+                        this.total = result.total;
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
+            // size-change	pageSize 改变时会触发	每页条数size
+            handleSizeChange: function (size) {
+                this.pageSize = size
+                console.log(this.pageSize) // 每页下拉显示数据
+                this.jurisdictionApi();
+            },
+            // current-change	currentPage 改变时会触发	当前页currentPage
+            handleCurrentChange: function (currentPage) {
+                this.currentPage = currentPage
+                console.log(this.currentPage) // 点击第几页
+                this.jurisdictionApi();
+            },
+        },
+    })
+</script>
+
 </html>
