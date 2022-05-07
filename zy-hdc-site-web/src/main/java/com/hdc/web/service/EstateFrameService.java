@@ -7,9 +7,11 @@ import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.dto.request.building.DeleteBuildingRequest;
 import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
 import com.hdc.entity.dto.request.building.SearchBuildingRequest;
-import com.hdc.entity.dto.request.buildingFloor.GetBuildingFloorByBuildingIdRequest;
+import com.hdc.entity.dto.request.buildingFloor.*;
 import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
-import com.hdc.entity.dto.request.estateFrame.*;
+import com.hdc.entity.dto.request.estateFrame.BatchEditRoomRequest;
+import com.hdc.entity.dto.request.estateFrame.BindHouseModelImageRequest;
+import com.hdc.entity.dto.request.estateFrame.QueryRoomGroupByFloorListRequest;
 import com.hdc.entity.dto.request.house.*;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
@@ -147,47 +149,40 @@ public class EstateFrameService {
 
 
         DataResult<List<BuildingFloorPo>> result = new DataResult<>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_GETBUILDINGFLOORBUILDINGID, request, result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_GETBUILDINGFLOORBYBUILDINGID, request, result.getClass());
         return ConvertUtils.BuildingFloorPosToBuildingFloorInfoViews(result) ;
     }
 
-    public DataResult<Boolean> editBuildingFloorDetail(@RequestBody BuildingFloorDetailView view){
-        if (true) {
-            return DataResult.Success(true);
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
+    public DataResult<Boolean> editBuildingFloorDetail(@RequestBody AddBuildingFloorRequest request){
         DataResult<Boolean> result = new DataResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
+        if(request.getModel().getFloorID()>0){
+            result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_UPDATEBUILDINGFLOOR, request, result.getClass());
+        }
+        else{
+            result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_ADDBUILDINGFLOOR, request, result.getClass());
+        }
+
         return result;
     }
 
-    public DataResult<BuildingFloorDetailView> queryBuildingFloorDetail(Integer floorID){
-        if (true) {
-            return DataResult.Success(new BuildingFloorDetailView("1"));
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        DataResult<BuildingFloorDetailView> result = new DataResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
+    public DataResult<BuildingFloorPo> queryBuildingFloorDetail(GetBuildingFloorByFloorIdRequest request){
+
+        DataResult<BuildingFloorPo> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_GETBUILDINGFLOORBYFLOORID, request, result.getClass());
+        return ConvertUtils.BuildingFloorPoToBuildingFloorDetailView(result);
+    }
+
+    public DataResult<Boolean> batchEditBuildingFloorDetail(BatchAddOrUpdateBuildingFloorRequest request){
+
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_BATCHADDORUPDATEBUILDINGFLOOR, request, result.getClass());
         return result;
     }
 
-    public DataResult<Boolean> batchEditBuildingFloorDetail(BatchEditBuildingFloorDetailRequest view){
-        if (true) {
-            return DataResult.Success(true);
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        DataResult<Boolean> result = new DataResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
-    }
+    public DataResult<Boolean> deleteBuildingFloor(DeleteBuildingFloorRequest request){
 
-    public DataResult<Boolean> deleteBuildingFloor(DelBuildingFloorRequest request){
-        if (true) {
-            return DataResult.Success(true);
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
         DataResult<Boolean> result = new DataResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_DELETEBUILDINGFLOOR, request, result.getClass());
         return result;
     }
 

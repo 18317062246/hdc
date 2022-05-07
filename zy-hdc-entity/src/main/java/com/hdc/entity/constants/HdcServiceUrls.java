@@ -108,7 +108,16 @@ public class HdcServiceUrls {
     public static final String URL_BUILDING_DELETEBUILDINGBYID = "/building/deleteBuilding";
 
 
-    public static final String URL_BUILDINGFLOOR_GETBUILDINGFLOORBUILDINGID = "/buildingFloor/getBuildingFloorByBuildingId";
+    public static final String URL_BUILDINGFLOOR_GETBUILDINGFLOORBYBUILDINGID = "/buildingFloor/getBuildingFloorByBuildingId";
+    public static final String URL_BUILDINGFLOOR_GETBUILDINGFLOORBYFLOORID = "/buildingFloor/getBuildingFloorByFloorId";
+
+    public static final String URL_BUILDINGFLOOR_ADDBUILDINGFLOOR= "/buildingFloor/addBuildingFloor";
+    public static final String URL_BUILDINGFLOOR_UPDATEBUILDINGFLOOR= "/buildingFloor/updateBuildingFloor";
+
+    public static final String URL_BUILDINGFLOOR_BATCHADDORUPDATEBUILDINGFLOOR= "/buildingFloor/batchAddOrUpdateBuildingFloor";
+    public static final String URL_BUILDINGFLOOR_DELETEBUILDINGFLOOR= "/buildingFloor/deleteBuildingFloor";
+
+
 
 
     public static final String URL_HOUSE_SEARCHHOUSE = "/house/searchHouse";

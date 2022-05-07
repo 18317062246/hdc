@@ -5,12 +5,15 @@ import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.dto.request.building.DeleteBuildingRequest;
 import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
 import com.hdc.entity.dto.request.building.SearchBuildingRequest;
-import com.hdc.entity.dto.request.buildingFloor.GetBuildingFloorByBuildingIdRequest;
+import com.hdc.entity.dto.request.buildingFloor.*;
 import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
-import com.hdc.entity.dto.request.estateFrame.*;
+import com.hdc.entity.dto.request.estateFrame.BatchEditRoomRequest;
+import com.hdc.entity.dto.request.estateFrame.BindHouseModelImageRequest;
+import com.hdc.entity.dto.request.estateFrame.QueryRoomGroupByFloorListRequest;
 import com.hdc.entity.dto.request.house.DeleteHouseRequest;
 import com.hdc.entity.dto.request.house.GetHouseByIdRequest;
 import com.hdc.entity.dto.request.house.SearchHouseRequest;
+import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.vo.*;
 import com.hdc.web.service.EstateFrameService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -100,28 +103,28 @@ public class EstateFrameController {
 
     @PostMapping("/building/floor/detail")
     @ResponseBody
-    public DataResult<BuildingFloorDetailView> queryBuildingFloorDetail(Integer floorID) {
-        DataResult<BuildingFloorDetailView> dataResult = estateFrameService.queryBuildingFloorDetail(floorID);
+    public DataResult<BuildingFloorPo> queryBuildingFloorDetail(@RequestBody GetBuildingFloorByFloorIdRequest request) {
+        DataResult<BuildingFloorPo> dataResult = estateFrameService.queryBuildingFloorDetail(request);
         return dataResult;
     }
 
     @PostMapping("/building/floor/detail/edit")
     @ResponseBody
-    public DataResult<Boolean> editBuildingFloorDetail(@RequestBody BuildingFloorDetailView view) {
+    public DataResult<Boolean> editBuildingFloorDetail(@RequestBody AddBuildingFloorRequest view) {
         DataResult<Boolean> dataResult = estateFrameService.editBuildingFloorDetail(view);
         return dataResult;
     }
 
     @PostMapping("/building/floor/detail/batch/edit")
     @ResponseBody
-    public DataResult<Boolean> batchEditBuildingFloorDetail(@RequestBody BatchEditBuildingFloorDetailRequest request) {
+    public DataResult<Boolean> batchEditBuildingFloorDetail(@RequestBody BatchAddOrUpdateBuildingFloorRequest request) {
         DataResult<Boolean> dataResult = estateFrameService.batchEditBuildingFloorDetail(request);
         return dataResult;
     }
 
     @PostMapping("/building/floor/delete")
     @ResponseBody
-    public DataResult<Boolean> deleteBuildingFloor(@RequestBody DelBuildingFloorRequest request) {
+    public DataResult<Boolean> deleteBuildingFloor(@RequestBody DeleteBuildingFloorRequest request) {
         DataResult<Boolean> dataResult = estateFrameService.deleteBuildingFloor(request);
 
         return dataResult;

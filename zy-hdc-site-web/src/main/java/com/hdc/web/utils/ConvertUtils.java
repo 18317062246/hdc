@@ -258,6 +258,7 @@ public class ConvertUtils {
         };
         return DataResultPageInfoToPagingResult(dataResult, callbackFunction);
     }
+
     public static PagingResult<BuildingFloorInfoView> BuildingFloorPosToBuildingFloorInfoViews(DataResult<List<BuildingFloorPo>> dataResult) {
         Function<LinkedHashMap, BuildingFloorInfoView> callbackFunction = (hashmap) -> {
             ObjectMapper objectMapper = new ObjectMapper();
@@ -331,6 +332,15 @@ public class ConvertUtils {
             view.setBuildingName(model.getBuildingName());
             view.setRoomCount(model.getRoomNumber());
             return view;
+        };
+        return DataResultObjectToPagingResult(dataResult, callbackFunction);
+    }
+
+    public static DataResult<BuildingFloorPo> BuildingFloorPoToBuildingFloorDetailView(DataResult<BuildingFloorPo> dataResult){
+        Function<LinkedHashMap, BuildingFloorPo> callbackFunction = (hashmap) -> {
+            ObjectMapper objectMapper = new ObjectMapper();
+            BuildingFloorPo model=objectMapper.convertValue(hashmap,BuildingFloorPo.class);
+            return model;
         };
         return DataResultObjectToPagingResult(dataResult, callbackFunction);
     }

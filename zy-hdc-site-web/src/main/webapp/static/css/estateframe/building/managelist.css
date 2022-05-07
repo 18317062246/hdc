@@ -816,6 +816,13 @@ body {
     border: 1px solid #E0E0E0;
 }
 
+.inputStyleTwo {
+    width: 338px !important;
+    height: 26px !important;
+    background: #FFFFFF;
+    margin-top: 2px;
+    border: 1px solid #E0E0E0;
+}
 #roomNoRule {
     width: 338px !important;
     height: 26px !important;
@@ -831,7 +838,13 @@ body {
     margin-top: 2px;
     border: 1px solid #E0E0E0;
 }
-
+.inputStyle {
+    width: 300px !important;
+    height: 26px !important;
+    background: #FFFFFF;
+    margin-top: 2px;
+    border: 1px solid #E0E0E0;
+}
 
 
 #inputStyle {

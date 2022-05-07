@@ -699,14 +699,17 @@ $(function () {
         //编辑楼层
         $(".tableList").on("click", ".tableEdit1", function () {
             var queryBuildingFloorDetail = function (floorID, callback) {
-                ajaxDataResult($, "/estateframe/building/floor/detail", {"floorID": floorID}, function (data) {
+                ajaxDataResult($, "/estateframe/building/floor/detail", {"floorId": floorID}, function (data) {
                     callback(data);
                 })
             }
             var renderBuildingFloorDetail = function (data) {
                 $("#roomNoRule").val(data.result.roomNoRule);
-                console.log("aaaaaaaaaa")
-                console.log(data.result.roomNoRule)
+                $('#isOnlyRent').prop("checked", data.result.isOnlyRent);
+                $('#noPublic').prop("checked", data.result.noPublic);
+                $("#floorName").val(data.result.floorName);
+                $("#floorHight").val(data.result.floorHight);
+
             }
 
             var floorID = $(this).attr("floorID");
@@ -734,7 +737,7 @@ $(function () {
                 form.on("submit(editBuildingFloorDetail)", function (data) {
                     data.field["floorID"] = floorID;
                     buttonConfirmAjax($("#editBuildingFloorDetail"), function (callback) {
-                        ajaxDataResult($, "/estateframe/building/floor/detail/edit", data.field, function (data) {
+                        ajaxDataResult($, "/estateframe/building/floor/detail/edit",{"BuildingFloorPo":data.field} , function (data) {
                             callback(data);
                         })
                     })
@@ -809,8 +812,13 @@ $(function () {
                     cbxButtonAjax(e.target, checked, function (item) {
                         return item.attr("floorID");
                     }, function (ids, callback) {
-                        data.field["floorIDs"] = ids;
-                        ajaxDataResult($, "/estateframe/building/floor/detail/batch/edit", data.field, function (data) {
+                        var list = [];
+                        ids.forEach(function (value,index){
+                            data.field["floorID"] = value;
+                            list.push(data.field);
+                        });
+
+                        ajaxDataResult($, "/estateframe/building/floor/detail/batch/edit", list, function (data) {
                             callback();
                             queryBuildingFloorList(null, null, renderBuildingFloorList);
                         })
@@ -829,7 +837,7 @@ $(function () {
             cbxButtonAjax(e.target, checked, function (item) {
                 return item.attr("floorID");
             }, function (ids, callback) {
-                ajaxDataResult($, "/estateframe/building/floor/delete", {"floorIDs": ids}, function (data) {
+                ajaxDataResult($, "/estateframe/building/floor/delete", {"floorIds": ids}, function (data) {
                     callback();
                     queryBuildingFloorList(null, null, renderBuildingFloorList);
                 })
@@ -843,7 +851,7 @@ $(function () {
             ids.push(floorID)
 
             buttonAjax(e.target, function (callback) {
-                ajaxDataResult($, "/estateframe/building/floor/delete", {"floorIDs": ids}, function (data) {
+                ajaxDataResult($, "/estateframe/building/floor/delete", {"floorIds": ids}, function (data) {
                     callback();
                     queryBuildingFloorList(null, null, renderBuildingFloorList);
                 })

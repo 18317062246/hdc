@@ -503,18 +503,18 @@
             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
                 <div class="CheckBox">
                     <div class="CheckBox-one">
-                        <input type="checkbox" id="cbx1" title="禁止放盘" name="cbx1" lay-filter="cbx1" lay-skin="primary" checked/>
+                        <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary" checked/>
                     </div>
 
                     <div class="CheckBox-two">
-                        <input type="checkbox" id="cbx2" title="只租不售" name="cbx1" lay-filter="cbx1" lay-skin="primary" checked/>
+                        <input type="checkbox" id="isOnlyRent" title="只租不售" name="isOnlyRent" lay-filter="isOnlyRent" lay-skin="primary" checked/>
                     </div>
                 </div>
                 <div class="inputBox">
                     <div class="inputBox-one">
                         <div class="layui-inline inputWidth">
                             <p>描述</p>
-                            <input type="text" placeholder="请输入" class="layui-input inputWidth" />
+                            <input type="text" placeholder="请输入" class="layui-input inputWidth" id="floorDESC" name="floorDESC"/>
                         </div>
                     </div>
                     <div class="inputBox-two">
@@ -544,12 +544,12 @@
             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
                 <div class="CheckBox">
                     <div class="CheckBox-one">
-                        <input type="checkbox" id="cbx1" title="禁止放盘" name="cbx1" lay-filter="cbx1" lay-skin="primary"
+                        <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary"
                                checked/>
                     </div>
 
                     <div class="CheckBox-two">
-                        <input type="checkbox" id="cbx2" title="只租不售" name="cbx1" lay-filter="cbx1" lay-skin="primary"
+                        <input type="checkbox" id="isOnlyRent" title="只租不售" name="isOnlyRent" lay-filter="isOnlyRent" lay-skin="primary"
                                checked/>
                     </div>
                 </div>
@@ -559,7 +559,7 @@
                             <p>生成楼层</p>
                             <span>（必填）</span>
                             <div class="inputBoxTwo">
-                                <input type="text" placeholder="" class="layui-input" id="inputStyle"/>
+                                <input type="text" placeholder="" class="layui-input inputStyle" id="floorName" name="floorName"/>
                                 <p class="square">层</p>
                             </div>
                         </div>
@@ -569,7 +569,7 @@
                             <p>物业用途</p>
                             <span>（必填）</span>
                             <div class="inputBoxTwo">
-                                <input type="text" placeholder="住宅" class="layui-input" id="inputStyleTwo"/>
+                                <input type="text" placeholder="住宅" class="layui-input inputStyleTwo" id="propertyUsage" name="propertyUsage"/>
                             </div>
                         </div>
                     </div>
@@ -577,7 +577,7 @@
                         <div class="layui-inline inputWidth">
                             <p>层高</p>
                             <div class="inputBoxTwo">
-                                <input type="text" placeholder="住宅" class="layui-input" id="inputStyle"/>
+                                <input type="text" placeholder="住宅" class="layui-input inputStyle" id="floorHight" name="floorHight"/>
                                 <p class="square">米</p>
                             </div>
                         </div>
@@ -608,11 +608,11 @@
             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
                 <div class="CheckBox">
                     <div class="CheckBox-one">
-                        <input type="checkbox" id="cbx1" title="禁止放盘" name="cbx1" lay-filter="cbx1" lay-skin="primary" checked/>
+                        <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary" checked/>
                     </div>
 
                     <div class="CheckBox-two">
-                        <input type="checkbox" id="cbx2" title="只租不售" name="cbx1" lay-filter="cbx1" lay-skin="primary" checked/>
+                        <input type="checkbox" id="isOnlyRent" title="只租不售" name="isOnlyRent" lay-filter="isOnlyRent" lay-skin="primary" checked/>
                     </div>
                 </div>
                 <div class="inputBox">
