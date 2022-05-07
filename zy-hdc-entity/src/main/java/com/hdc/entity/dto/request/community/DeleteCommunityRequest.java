@@ -6,6 +6,6 @@ import java.util.List;
 
 @Data
 public class DeleteCommunityRequest {
-    private List<String> estateIds;
+    private List<Integer> estateIds;
 
 }

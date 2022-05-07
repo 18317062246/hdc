@@ -8,11 +8,11 @@ import java.math.BigDecimal;
 @Data
 @NoArgsConstructor
 public class RoomInfoView {
-    public RoomInfoView(String _roomCode){
-        roomCode=_roomCode;
-    }
-    private String roomCode;
 
+    private Long roomCode;
+
+
+    private String roomNo;
     /**
      * 所在楼层
      **/

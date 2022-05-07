@@ -232,7 +232,7 @@ var queryEstateFrameInfoList= function (data,first,callback) {
             request["isLock"]=lockID;
         }
 
-        ajaxPagingResult($, "/community/info/list", request, function (data) {
+        ajaxPagingResult($, "/bigestate/info/list", request, function (data) {
             callback(data);
         })
     }

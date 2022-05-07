@@ -742,6 +742,14 @@ body {
     border-radius: 6px !important;
     background-color: #fff !important;
 }
+
+.roomInputStyle{
+    width: 82px !important;
+    height: 26px !important;
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
+    background-color: #fff !important;
+}
 .inputBox p {
     display: inline;
     font-size: 12px !important;

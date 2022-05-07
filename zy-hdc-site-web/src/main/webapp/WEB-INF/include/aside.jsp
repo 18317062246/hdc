@@ -17,7 +17,7 @@
                 </a>
             </div>
             <div class="menu-wrapper">
-                <a href="/community/manage/list">
+                <a href="/bigestate/manage/list">
                     <li class="el-menu-item">
                         <i class="el-icon-office-building" title="大盘列表"></i>
                     </li>

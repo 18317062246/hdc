@@ -3,8 +3,8 @@
 <html lang="en">
 <head>
     <jsp:include page="../include/common.jsp"/>
-    <link rel="stylesheet" type="text/css" href="/static/css/community/manageedit.css" />
-    <script type="text/javascript" src="/static/js/community/manageedit.js"></script>
+    <link rel="stylesheet" type="text/css" href="/static/css/bigestate/manageedit.css" />
+    <script type="text/javascript" src="/static/js/bigestate/manageedit.js"></script>
 </head>
 <body>
 <jsp:include page="../include/topNew.jsp"/>

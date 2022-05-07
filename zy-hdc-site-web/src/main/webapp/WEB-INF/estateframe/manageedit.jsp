@@ -36,7 +36,9 @@
                     </div>
                     <div class="layui-inline">
                         大盘名称：
-                        <input id="communityName" name="communityName" type="text" placeholder="" class="layui-input" />
+                        <select class="selects" name="communityID" id="communityID" lay-verify="" lay-filter="communityID">
+                            <option value="-1">大盘</option>
+                        </select>
                     </div>
                     <div class="selectStyle">
                         <div class="layui-inline marginRight">
@@ -111,9 +113,14 @@
                             <select class="selects" name="webDistrictID" id="webDistrictID" lay-verify="" lay-filter="webDistrictID">
                                 <option value="-1">城区</option>
                             </select>
-                            <div class="layui-inline">
+                            <div>
                                 <p>房号规则：</p>
                                 <input type="text" id="roomNoRule" name="roomNoRule" placeholder="" class="layui-input inputWidth" />
+                            </div>
+                            <div style="visibility: hidden ">
+                                占位：
+                                <select class="selects" >
+                                </select>
                             </div>
                         </div>
 
@@ -122,9 +129,15 @@
                             <select class="selects" name="gscopeID" id="gscopeID" lay-verify="" lay-filter="gscopeID">
                                 <option value="-1">板块</option>
                             </select>
-                            <div class="layui-inline">
+
+                            <div >
                                 <p>行家对应楼盘：</p>
                                 <input type="text" id="estateExpert" name="estateExpert" placeholder="" class="layui-input inputWidth" />
+                            </div>
+                            <div style="visibility: hidden ">
+                                占位：
+                                <select class="selects" >
+                                </select>
                             </div>
                         </div>
 

@@ -20,6 +20,9 @@ public class HdcServiceUrls {
     /** 根据ID更新行政区信息 */
     public static final String URL_DICTIONARY_UPDATEDISTRICT = "/district/updateDistrict";
 
+    public static final String URL_DICTIONARY_GETALLCITYINFO = "/city/getAllCityInfo";
+
+
     /** 添加地理片区 */
     public static final String URL_BUSINESSZONE_ADDBUSINESSZONE = "/businessZone/addBusinessZone";
     /** 搜索地理片区 */
@@ -93,6 +96,9 @@ public class HdcServiceUrls {
     public static final String URL_ESTATE_SEARCHESTATE = "/estate/searchEstate";
 
     public static final String URL_ESTATE_GETESTATEBYID = "/estate/getEstateById";
+    public static final String URL_ESTATE_ADDESTATE = "/estate/addEstate";
+    public static final String URL_ESTATE_EDITESTATE = "/estate/editEstate";
+    public static final String URL_ESTATE_DELETEESTATE = "/estate/deleteEstate";
 
 
     public static final String URL_BUILDING_SEARCHBUILDING = "/building/searchBuilding";
@@ -103,6 +109,10 @@ public class HdcServiceUrls {
 
     public static final String URL_HOUSE_SEARCHHOUSE = "/house/searchHouse";
 
+    public static final String URL_HOUSE_ADDHOUSE = "/house/addHouse";
+    public static final String URL_HOUSE_EDITHOUSE = "/house/editHouse";
+    public static final String URL_HOUSE_BATCHGENERATEHOUSE = "/house/batchGenerateHouse";
+    public static final String URL_HOUSE_DELETEHOUSE = "/house/deleteHouse";
 
     /** 业务行政区搜索 */
     public static final String URL_BUSINESSDISTRICT_SEARCHBUSINESSDISTRICT = "/businessDistrict/searchBusinessDistrict";

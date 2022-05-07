@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
@@ -13,13 +14,6 @@ import java.util.List;
 @NoArgsConstructor
 public class EstateFrameDetailView {
 
-    public EstateFrameDetailView(String _estateName,Integer _districtID, Integer _cityID,String _cbx1){
-        estateName=_estateName;
-        cityID=_cityID;
-        districtID=_districtID;
-        cbx1=_cbx1;
-
-    }
 
     private Integer estateID;
 
@@ -29,15 +23,42 @@ public class EstateFrameDetailView {
     private String estateAlias;
 
     /**
+     * 大盘名称
+     */
+    private String estateName;
+
+
+    /**
+     * 竣工年代
+     */
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd" , timezone = "GMT+8")
+    public Date completeYear ;
+
+    /**
+     * 楼盘地址
+     */
+    private String detailAddress;
+
+    /**
+     * 宗地号
+     */
+    public String landNumber;
+
+    private Integer districtID;
+    private Integer zoneID;
+    private Integer gscopeID;
+    private Integer cityID;
+    private Integer webDistrictID;
+
+
+
+
+    /**
      * 官网名称
      */
     private String webEstateName;
 
-
-    /**
-     * 楼盘名称
-     */
-    private String estateName;
 
     /**
      * 楼盘产证名
@@ -60,46 +81,35 @@ public class EstateFrameDetailView {
      */
     private String communityName;
 
-    /**
-     * 宗地号
-     */
-    private String landNumber;
+
 
     /**
      * 指导均价
      */
-    private Double avgPrice;
+    private BigDecimal avgPrice;
 
     /**
      * 房号规则
      */
-    private String roomNoRule;
+    private Integer roomNoRule;
 
     /**
      * 行家对应楼盘
      */
     private String estateExpert;
 
-    private String detailAddress;
 
-    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    private Date completeYear;
 
-    private Integer districtID;
-    private Integer zoneID;
-    private Integer gscopeID;
-    private Integer cityID;
-    private Integer webDistrictID;
+
     private List<Integer> propertyUsageIDs;
 
     private String sinaName;
     private String sofangName;
     private String anjukeName;
 
-    private String cbx1;
-    private String cbx2;
-    private String cbx3;
-    private String cbx4;
-    private String cbx5;
+    private Boolean cbx1;
+    private Boolean cbx2;
+    private Boolean cbx3;
+    private Boolean cbx4;
+    private Boolean cbx5;
 }

@@ -7,13 +7,13 @@ import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
 import com.hdc.entity.dto.request.building.SearchBuildingRequest;
 import com.hdc.entity.dto.request.buildingFloor.GetBuildingFloorByBuildingIdRequest;
-import com.hdc.entity.dto.request.community.QueryEstateFrameInfoListRequest;
 import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
 import com.hdc.entity.dto.request.estateFrame.*;
-import com.hdc.entity.dto.request.house.SearchHouseRequest;
+import com.hdc.entity.dto.request.house.*;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.estate.EstatePo;
+import com.hdc.entity.po.house.GenerateHousePo;
 import com.hdc.entity.po.house.HousePo;
 import com.hdc.entity.vo.*;
 import com.hdc.web.utils.ConvertUtils;
@@ -26,7 +26,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-import static com.hdc.entity.constants.HdcServiceUrls.URL_BUILDING_GETBUILDINGBYID;
 
 @Service
 public class EstateFrameService {
@@ -34,7 +33,7 @@ public class EstateFrameService {
     @Autowired
     private RestTemplateUtils restTemplateUtils;
 
-    public PagingResult<EstateFrameInfoView> queryEstateFrameInfos(QueryEstateFrameInfoListRequest request){
+/*    public PagingResult<EstateFrameInfoView> queryEstateFrameInfos(QueryEstateFrameInfoListRequest request){
         List<EstateFrameInfoView> estateFrameInfoViews = new ArrayList<>();
         estateFrameInfoViews.add(new EstateFrameInfoView(1,"楼盘1"+num));
         estateFrameInfoViews.add(new EstateFrameInfoView(2,"楼盘2"+num));
@@ -84,30 +83,18 @@ public class EstateFrameService {
         PagingResult<EstateFrameInfoView> result = new PagingResult<>();
         result = restTemplateUtils.post("", paramMap, result.getClass());
         return result;
-    }
+    }*/
 
 
     public DataResult<EstateFrameDetailView> queryEstateFrameDetail(GetEstateByIdRequest request){
 
         DataResult<EstatePo> result = new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_GETESTATEBYID, request, result.getClass());
-        return ConvertUtils.EstatePoToEstateFrameDetailView(result) ;
+        return ConvertUtils.EstatePoToCommunityDetailView(result) ;
     }
 
-    public DataResult<Boolean> editEstateFrameDetail(@RequestBody EstateFrameDetailView estateFrameDetailView){
-        if (true) {
-            return DataResult.Success(true);
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        DataResult<Boolean> result = new DataResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
-    }
 
-    static int num=1;
     public PagingResult<EstateFrameBuildingInfoView> queryEstateFrameBuildingInfoList(SearchBuildingRequest request){
-
-
         DataResult<PageInfo<BuildingPo>> result = new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_SEARCHBUILDING, request, result.getClass());
         return ConvertUtils.BuildingPosToEstateFrameBuildingInfoViews(result) ;
@@ -124,19 +111,16 @@ public class EstateFrameService {
     }
 
     public DataResult<EstateFrameBuildingDetailView> queryEstateFrameBuildingDetail(GetBuildingByIdRequest request){
-/*        if (true) {
-            return DataResult.Success(new EstateFrameBuildingDetailView("大盘名","1","1"));
-        }*/
 
         DataResult<BuildingPo> result = new DataResult<>();
-        result = restTemplateUtils.post(URL_BUILDING_GETBUILDINGBYID, request, result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_GETBUILDINGBYID, request, result.getClass());
         DataResult<EstateFrameBuildingDetailView> estateFrameBuildingDetailViewDataResult= ConvertUtils.BuildingPoToEstateFrameBuildingDetailView(result) ;
 
         if(estateFrameBuildingDetailViewDataResult.getResultNo()==0){
             if(estateFrameBuildingDetailViewDataResult.getResult()!=null){
                 GetEstateByIdRequest getEstateByIdRequest=new GetEstateByIdRequest();
                 getEstateByIdRequest.setEstateId(estateFrameBuildingDetailViewDataResult.getResult().getEstateID());
-                DataResult<EstateFrameDetailView> estateFrameDetailViewDataResult= queryEstateFrameDetail(getEstateByIdRequest);
+                DataResult<EstateFrameDetailView> estateFrameDetailViewDataResult=  queryEstateFrameDetail(getEstateByIdRequest);
                 if(estateFrameDetailViewDataResult.getResultNo()==0){
                     if(estateFrameDetailViewDataResult.getResult()!=null){
                         estateFrameBuildingDetailViewDataResult.getResult().setEstateName(estateFrameDetailViewDataResult.getResult().getEstateName());
@@ -210,165 +194,83 @@ public class EstateFrameService {
     }
 
     public PagingResult<RoomInfoView> queryRoomInfoList(SearchHouseRequest request){
-        /*List<RoomInfoView> views = new ArrayList<>();
-        views.add(new RoomInfoView("大盘1"+num));
-        views.add(new RoomInfoView("大盘2"+num));
-        views.add(new RoomInfoView("大盘3"+num));
-        views.add(new RoomInfoView("大盘4"+num));
-        if (true) {
-            PagingResult<RoomInfoView> pagingResult = new PagingResult<>();
-            pagingResult.setData(views);
-            if(num==1){
-                pagingResult.setTotalCount(10);
-            }
-            if(num==2){
-                pagingResult.setTotalCount(10);
-            }
-            if(num==3){
-                pagingResult.setTotalCount(10);
-            }
-            if(num==4){
-                pagingResult.setTotalCount(10);
-            }
-            if(num==5){
-                pagingResult.setTotalCount(10);
-            }
-            if(num==6){
-                pagingResult.setTotalCount(20);
-            }
-            if(num==7){
-                pagingResult.setTotalCount(20);
-            }
-            if(num==8){
-                pagingResult.setTotalCount(20);
-            }
-            if(num==9){
-                pagingResult.setTotalCount(20);
-            }
-            if(num==10){
-                pagingResult.setTotalCount(20);
-            }
-            num=num+1;
-            if(num>10){
-                num=1;
-            }
-            return pagingResult;
-        }*/
-
         DataResult<PageInfo<HousePo>> result = new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_SEARCHHOUSE, request, result.getClass());
         return ConvertUtils.HousePosToRoomInfoViews(result) ;
     }
 
-    public DataResult<RoomDetailView> queryRoomDetail(String roomCode){
-        if (true) {
-            return DataResult.Success(new RoomDetailView("1",1));
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        DataResult<RoomDetailView> result = new DataResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
+    public DataResult<RoomDetailView> queryRoomDetail(GetHouseByIdRequest request){
+
+        DataResult<HousePo> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_SEARCHHOUSE, request, result.getClass());
+        return ConvertUtils.HousePoToRoomDetailView(result);
     }
 
     public DataResult<Boolean> editRoomDetail(RoomDetailView view){
-        if (true) {
-            return DataResult.Success(true);
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
         DataResult<Boolean> result = new DataResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
+        if(view.getRoomSingle()){
+            HousePo housePo=new HousePo();
+            housePo.setFloor(view.getFloor());
+            housePo.setRoomNumber(view.getRoomNumber());
+            housePo.setBalconyNumber(view.getBalconyNumber());
+            housePo.setHallNumber(view.getHallNumber());
+            housePo.setToiletNumber(view.getToiletNumber());
+            housePo.setActualArea(view.getActualArea());
+            housePo.setBuildingArea(view.getBuildingArea());
+            housePo.setBuildingID(view.getBuildingID());
+            housePo.setHouseRightName(view.getHouseRightName());
+            housePo.setRoomNo(view.getRoomNo());
+            housePo.setFloor(view.getFloor());
+            housePo.setIsNewHouse(view.getIsNewHouse());
+            housePo.setIsDuplexHouse(view.getIsDuplexHouse());
+            housePo.setIsLock(view.getIsLock());
+            housePo.setIsSpecialRoomNo(view.getIsSpecialRoomNo());
+
+
+            if(view.getRoomCode()>0){
+                AddHouseRequest addHouseRequest=new AddHouseRequest();
+                addHouseRequest.setModel(housePo);
+                result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_ADDHOUSE, addHouseRequest, result.getClass());
+            }
+            else{
+                EditHouseRequest editHouseRequest=new EditHouseRequest();
+                editHouseRequest.setModel(housePo);
+                result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_EDITHOUSE, editHouseRequest, result.getClass());
+            }
+        }
+        else{
+            BatchGenerateHouseRequest batchGenerateHouseRequest=new BatchGenerateHouseRequest();
+            GenerateHousePo generateHousePo=new GenerateHousePo();
+            generateHousePo.setFloor(view.getFloor());
+            generateHousePo.setRoomNumber(view.getRoomNumber());
+            generateHousePo.setBalconyNumber(view.getBalconyNumber());
+            generateHousePo.setHallNumber(view.getHallNumber());
+            generateHousePo.setToiletNumber(view.getToiletNumber());
+            generateHousePo.setActualArea(view.getActualArea());
+            generateHousePo.setBuildingArea(view.getBuildingArea());
+            generateHousePo.setBuildingID(view.getBuildingID());
+            generateHousePo.setFloor(view.getFloor());
+            generateHousePo.setIsNewHouse(view.getIsNewHouse());
+            generateHousePo.setIsLock(view.getIsLock());
+            batchGenerateHouseRequest.setModel(generateHousePo);
+            result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_BATCHGENERATEHOUSE, batchGenerateHouseRequest, result.getClass());
+        }
+
+
+
         return result;
     }
 
-    public PagingResult<CarportInfoView> queryCarportInfoList(SearchHouseRequest request){
-        /*List<CarportInfoView> views = new ArrayList<>();
-        views.add(new CarportInfoView("大盘1"+num));
-        views.add(new CarportInfoView("大盘2"+num));
-        views.add(new CarportInfoView("大盘3"+num));
-        views.add(new CarportInfoView("大盘4"+num));
-        if (true) {
-            PagingResult<CarportInfoView> pagingResult = new PagingResult<>();
-            pagingResult.setData(views);
-            if(num==1){
-                pagingResult.setTotalCount(10);
-            }
-            if(num==2){
-                pagingResult.setTotalCount(10);
-            }
-            if(num==3){
-                pagingResult.setTotalCount(10);
-            }
-            if(num==4){
-                pagingResult.setTotalCount(10);
-            }
-            if(num==5){
-                pagingResult.setTotalCount(10);
-            }
-            if(num==6){
-                pagingResult.setTotalCount(20);
-            }
-            if(num==7){
-                pagingResult.setTotalCount(20);
-            }
-            if(num==8){
-                pagingResult.setTotalCount(20);
-            }
-            if(num==9){
-                pagingResult.setTotalCount(20);
-            }
-            if(num==10){
-                pagingResult.setTotalCount(20);
-            }
-            num=num+1;
-            if(num>10){
-                num=1;
-            }
-            return pagingResult;
-        }*/
 
-        PagingResult<RoomInfoView> result=queryRoomInfoList(request);
-        return  ConvertUtils.RoomInfoViewsToCarportInfoViews(result) ;
-    }
 
-    public DataResult<CarportDetailView> queryCarportDetail(String carportCode){
-        if (true) {
-            return DataResult.Success(new CarportDetailView("1",1));
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        DataResult<CarportDetailView> result = new DataResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
-    }
+    public DataResult<Boolean> deleteRoom(DeleteHouseRequest request){
 
-    public DataResult<Boolean> editCarportDetail(CarportDetailView view){
-        if (true) {
-            return DataResult.Success(true);
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
         DataResult<Boolean> result = new DataResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_DELETEHOUSE, request, result.getClass());
         return result;
     }
 
-    public DataResult<Boolean> deleteRoom(DelRoomRequest request){
-        if (true) {
-            return DataResult.Success(true);
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        DataResult<Boolean> result = new DataResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
-    }
 
-    public DataResult<Boolean> deleteCarport(DelCarportRequest request){
-        if (true) {
-            return DataResult.Success(true);
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        DataResult<Boolean> result = new DataResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
-    }
 
     public PagingResult<RoomGroupByFloorView> queryRoomGroupByFloorList(QueryRoomGroupByFloorListRequest request){
         List<RoomGroupByFloorView> views = new ArrayList<>();

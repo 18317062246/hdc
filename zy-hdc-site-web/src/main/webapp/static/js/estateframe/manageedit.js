@@ -7,6 +7,7 @@ $(function () {
     }
     else {
         bindCity();
+        bindCommunity();
     }
 
     layui.use('form', function () {
@@ -16,7 +17,7 @@ $(function () {
             data.field["estateID"]=estateID;
             console.log(data.field);
             buttonConfirmAjax($("#manageEdit"), function (callback) {
-                ajaxDataResult($, "/estateframe/detail/edit", data.field, function (data) {
+                ajaxDataResult($, "/bigestate/detail/edit", data.field, function (data) {
                     callback(data);
                 })
             })
@@ -222,6 +223,38 @@ var bindCity=function(value){
         if(value!=null){
             $(cityID).val(value);
             tempCityID=value;
+        }
+        layui.use('form', function () {
+            var form = layui.form;
+            form.render("select");
+        });
+    })
+}
+
+var bindCommunity=function(value){
+    var districtID = $("#districtID").val();
+    var cityID = $("#cityID").val();
+    var zoneID, gscopeID;
+    zoneID = $("#zoneID").val();
+    gscopeID = $("#gscopeID").val();
+
+
+    ajaxPagingResult($,"/bigestate/info/list",{
+        "pageIndex": 1,
+        "pageSize": 10000,
+        "districtID": districtID,
+        "zoneID": zoneID,
+        "gscopeID": gscopeID,
+        "cityId": cityID,
+        "isBigEstate":true
+    },function (data) {
+        var communityID =$("select[name='communityID']")[0];
+        $(communityID).html("<option value='-1'>大盘</opton>");
+        $(data.data).each(function (i, e) {
+            $(communityID).append("<option value='" + e.estateID + "'>" +e.estateName + "</option>");
+        });
+        if(value!=null){
+            $(communityID).val(value);
         }
         layui.use('form', function () {
             var form = layui.form;

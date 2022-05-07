@@ -187,10 +187,10 @@
 
                 <div class="contentTop-one2">
                     <div class="layui-form-item">
-                        <input type="radio" name="type" value="住宅" title="生成单个" checked>
+                        <input type="radio" name="roomSingle" id="roomSingle" value="住宅" title="生成单个" checked>
                     </div>
                     <div class="layui-form-item">
-                        <input type="radio" name="type" value="住宅" title="批量生成房间">
+                        <input type="radio" name="roomBatch" id="roomBatch" value="住宅" title="批量生成房间">
                     </div>
                 </div>
 
@@ -200,39 +200,35 @@
                             <div class="layui-inline inputWidth">
                                 <p>房间号</p>
                                 <span>（必填）</span>
-                                <input type="text" name="roomCode" id="roomCode" placeholder="" class="layui-input inputWidth" />
+                                <input type="text" name="roomNo" id="roomNo" placeholder="" class="layui-input inputWidth" />
                             </div>
                             <div class="layui-inline inputWidth">
                                 <p>楼层</p>
                                 <span>（必填）</span>
-                                <input type="text" placeholder="" class="layui-input inputWidth" />
-                            </div>
-                            <div class="layui-inline inputWidth">
-                                <p>楼层</p>
-                                <input type="text" placeholder="" class="layui-input inputWidth" />
+                                <input type="text"  name="floor" id="floor" placeholder="" class="layui-input inputWidth" />
                             </div>
                         </div>
                         <div class="inputBox-two">
                             <div class="layui-inline inputWidth">
                                 <p>建筑面积</p>
-                                <input type="text" placeholder="" class="layui-input inputWidth" />
+                                <input type="text" name="buildingArea" id="buildingArea" placeholder="" class="layui-input inputWidth" />
                             </div>
                             <div class="layui-inline inputWidth">
                                 <p>实用面积</p>
-                                <input type="text" placeholder="" class="layui-input inputWidth" />
+                                <input type="text" name="actualArea" id="actualArea"  placeholder="" class="layui-input inputWidth" />
                             </div>
                             <div class="layui-inline inputWidth">
                                 <p>房号产证名</p>
-                                <input type="text" placeholder="" class="layui-input inputWidth" />
+                                <input type="text" name="houseRightName" id="houseRightName"  placeholder="" class="layui-input inputWidth" />
                             </div>
                         </div>
                         <div class="inputBox-three">
                             <div class="layui-inline" id="RoomStyle">
                                 <p>房型</p>
-                                <input type="text" placeholder="" class="layui-input" id="roomInputStyle"/><span>室</span>
-                                <input type="text" placeholder="" class="layui-input" id="roomInputStyle"/><span>厅</span>
-                                <input type="text" placeholder="" class="layui-input" id="roomInputStyle"/><span>卫</span>
-                                <input type="text" placeholder="" class="layui-input" id="roomInputStyle"/><span>阳台</span>
+                                <input type="text" id="roomNumber" name="roomNumber" placeholder="" class="layui-input roomInputStyle" /><span>室</span>
+                                <input type="text" id="hallNumber" name="hallNumber" placeholder="" class="layui-input roomInputStyle"  /><span>厅</span>
+                                <input type="text" id="toiletNumber" name="toiletNumber" placeholder="" class="layui-input roomInputStyle"  /><span>卫</span>
+                                <input type="text" id="balconyNumber" name="balconyNumber" placeholder="" class="layui-input roomInputStyle" /><span>阳台</span>
                             </div>
                         </div>
                     </div>
@@ -241,19 +237,19 @@
                 <div class="contentTop-three2">
                     <div class="CheckBox2">
                         <div class="CheckBox-one">
-                            <input id="cbxRoom1" name="cbxRoom1" type="checkbox" name="" title="锁定" lay-skin="primary" >
+                            <input id="isLock" name="isLock" type="checkbox" name="" title="锁定" lay-skin="primary" >
                         </div>
 
                         <div class="CheckBox-two">
-                            <input id="cbxRoom2" name="cbxRoom2" type="checkbox" name="" title="一手房源" lay-skin="primary" >
+                            <input id="isNewHouse" name="isNewHouse" type="checkbox" name="" title="一手房源" lay-skin="primary" >
                         </div>
 
                         <div class="CheckBox-three">
-                            <input id="cbxRoom3" name="cbxRoom3" type="checkbox" name="" title="特殊符号" lay-skin="primary" >
+                            <input id="isSpecialRoomNo" name="isSpecialRoomNo" type="checkbox" name="" title="特殊符号" lay-skin="primary" >
                         </div>
 
                         <div class="CheckBox-four">
-                            <input id="cbxRoom4" name="cbxRoom4" type="checkbox" name="" title="是否双拼" lay-skin="primary" >
+                            <input id="isDuplexHouse" name="isDuplexHouse" type="checkbox" name="" title="是否双拼" lay-skin="primary" >
                         </div>
                     </div>
                 </div>
@@ -723,16 +719,16 @@
 
 <script type="text/x-jquery-tmpl" id="tdtableListthreeTmplTmpl" length="8">
                     <tr>
-                        <td><input type="checkbox" carportCode="{{= carportCode}}" name="" class="cbxChooseCarport" lay-skin="primary" lay-filter="cbxChooseCarport"></td>
-                        <td>{{= carportCode}}</td>
+                        <td><input type="checkbox" roomCode="{{= roomCode}}" name="" class="cbxChooseCarport" lay-skin="primary" lay-filter="cbxChooseCarport"></td>
+                        <td>{{= roomCode}}</td>
                         <td>{{= floor}}</td>
                         <td>{{= buildingArea}}</td>
                         <td>{{= houseRightName}}</td>
                         <td>{{= houseType}}</td>
                         <td>{{= isLock}}</td>
                         <td class="nowarp">
-                            <div carportCode="{{= carportCode}}" class="tableEdit" id="carportEdit">编辑</div>
-                            <div carportCode="{{= carportCode}}" id="carportDelete">删除</div>
+                            <div roomCode="{{= roomCode}}" class="tableEdit" id="carportEdit">编辑</div>
+                            <div roomCode="{{= roomCode}}" id="carportDelete">删除</div>
                         </td>
                     </tr>
 

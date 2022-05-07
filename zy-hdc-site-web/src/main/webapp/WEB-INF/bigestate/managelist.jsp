@@ -3,8 +3,8 @@
 <html lang="en">
 <head>
     <jsp:include page="../include/common.jsp"/>
-    <link rel="stylesheet" type="text/css" href="/static/css/community/managelist.css" />
-    <script type="text/javascript" src="/static/js/community/managelist.js"></script>
+    <link rel="stylesheet" type="text/css" href="/static/css/bigestate/managelist.css" />
+    <script type="text/javascript" src="/static/js/bigestate/managelist.js"></script>
 </head>
 <body>
 <jsp:include page="../include/topNew.jsp"/>
@@ -64,7 +64,7 @@
             <!-- 下方表格 -->
             <div class="main-bottom">
                 <div class="main-bottom-btns">
-                    <a href="/community/manage/edit" target="view_window"><div id="main-bottom-btns-add">新增大盘</div> </a>
+                    <a href="/bigestate/manage/edit" target="view_window"><div id="main-bottom-btns-add">新增大盘</div> </a>
                     <div id="main-bottom-btns-export">全部导出</div>
                     <div id="main-bottom-btns-del">删除</div>
                 </div>

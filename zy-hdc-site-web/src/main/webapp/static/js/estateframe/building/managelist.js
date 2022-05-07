@@ -229,10 +229,10 @@ $(function () {
             $(".tableList").on("click", "#roomDelete", function (e) {
                 var roomCode = $(this).attr("roomCode");
                 var ids = [];
-                ids.push(roomCode)
+                ids.push(parseInt(roomCode) )
 
                 buttonAjax(e.target, function (callback) {
-                    ajaxDataResult($, "/estateframe/room/delete", {"roomCodes": ids}, function (data) {
+                    ajaxDataResult($, "/estateframe/room/delete", {"ids": ids}, function (data) {
                         callback();
                         queryRoomInfoList(null, null, renderRoom);
                     })
@@ -242,12 +242,12 @@ $(function () {
 
             //删除车位
             $(".tableList").on("click", "#carportDelete", function (e) {
-                var carport = $(this).attr("carport");
+                var roomCode = $(this).attr("roomCode");
                 var ids = [];
-                ids.push(carport)
+                ids.push(roomCode)
 
                 buttonAjax(e.target, function (callback) {
-                    ajaxDataResult($, "/estateframe/carport/delete", {"carportCodes": ids}, function (data) {
+                    ajaxDataResult($, "/estateframe/room/delete", {"ids": ids}, function (data) {
                         callback();
                         queryCarportInfoList(null, null, renderCarport);
                     })
@@ -312,12 +312,25 @@ $(function () {
     //编辑房间
     $(".tableList").on("click", "#roomEdit", function () {
         var queryRoomDetail = function (roomCode, callback) {
-            ajaxDataResult($, "/estateframe/room/detail", {"roomCode": roomCode}, function (data) {
+            ajaxDataResult($, "/estateframe/room/detail", {"houseId": roomCode}, function (data) {
                 callback(data);
             })
         }
         var renderRoomDetail = function (data) {
-            $("#roomCode").val(data.result.roomCode);
+            $("#roomNo").val(data.result.roomNo);
+            $("#floor").val(data.result.floor);
+            $("#buildingArea").val(data.result.buildingArea);
+            $("#actualArea").val(data.result.actualArea);
+            $("#houseRightName").val(data.result.houseRightName);
+            $("#roomNumber").val(data.result.roomNumber);
+            $("#hallNumber").val(data.result.hallNumber);
+            $("#toiletNumber").val(data.result.toiletNumber);
+            $("#balconyNumber").val(data.result.balconyNumber);
+
+            $('#isLock').prop("checked", data.result.isLock);
+            $('#isNewHouse').prop("checked", data.result.isNewHouse);
+            $('#isSpecialRoomNo').prop("checked", data.result.isSpecialRoomNo);
+            $('#isDuplexHouse').prop("checked", data.result.isDuplexHouse);
         }
 
         var index = layer.open({
@@ -346,7 +359,7 @@ $(function () {
                 form = layui.form;
 
             form.on("submit(roomSave)", function (data) {
-                data.field["roomCode"] = roomCode;
+                data.field["houseId"] = roomCode;
                 buttonConfirmAjax($("#roomSave"), function (callback) {
                     ajaxDataResult($, "/estateframe/room/detail/edit", data.field, function (data) {
                         callback(data);
@@ -390,7 +403,7 @@ $(function () {
             form.on("submit(carportSave)", function (data) {
                 data.field["buildingID"] = buildingID;
                 buttonConfirmAjax($("#carportSave"), function (callback) {
-                    ajaxDataResult($, "/estateframe/carport/detail/edit", data.field, function (data) {
+                    ajaxDataResult($, "/estateframe/room/detail/edit", data.field, function (data) {
                         callback(data);
                     })
                 })
@@ -407,8 +420,8 @@ $(function () {
 
     //编辑车位
     $(".tableList").on("click", "#carportEdit", function () {
-        var queryCarportDetail = function (carportCode, callback) {
-            ajaxDataResult($, "/estateframe/carport/detail", {"carportCode": carportCode}, function (data) {
+        var queryCarportDetail = function (roomCode, callback) {
+            ajaxDataResult($, "/estateframe/room/detail", {"houseId": roomCode}, function (data) {
                 callback(data);
             })
         }
@@ -431,8 +444,8 @@ $(function () {
         })
 
 
-        var carportCode = $(this).attr("carportCode");
-        queryCarportDetail(carportCode, function (data) {
+        var roomCode = $(this).attr("roomCode");
+        queryCarportDetail(roomCode, function (data) {
             renderCarportDetail(data);
         });
 
@@ -441,9 +454,9 @@ $(function () {
                 form = layui.form;
 
             form.on("submit(carportSave)", function (data) {
-                data.field["carportCode"] = carportCode;
+                data.field["houseId"] = roomCode;
                 buttonConfirmAjax($("#carportSave"), function (callback) {
-                    ajaxDataResult($, "/estateframe/carport/detail/edit", data.field, function (data) {
+                    ajaxDataResult($, "/estateframe/room/detail/edit", data.field, function (data) {
                         callback(data);
                     })
                 })

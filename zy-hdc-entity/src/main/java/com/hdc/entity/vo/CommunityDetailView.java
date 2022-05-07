@@ -1,18 +1,18 @@
 package com.hdc.entity.vo;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
+import java.util.List;
 
 @Data
+@NoArgsConstructor
 public class CommunityDetailView {
 
-    public CommunityDetailView(String _estateName,String _detailAddress,Integer _districtID,Integer _cityID){
-        estateName=_estateName;
-        detailAddress=_detailAddress;
-        districtID=_districtID;
-        cityID=_cityID;
-    }
 
     private Integer estateID;
 
@@ -28,13 +28,10 @@ public class CommunityDetailView {
 
 
     /**
-     * 物业用途
-     */
-    public Integer propertyUsage ;
-
-    /**
      * 竣工年代
      */
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd" , timezone = "GMT+8")
     public Date completeYear ;
 
     /**
@@ -52,4 +49,66 @@ public class CommunityDetailView {
     private Integer gscopeID;
     private Integer cityID;
     private Integer webDistrictID;
+
+
+
+
+    /**
+     * 官网名称
+     */
+    private String webEstateName;
+
+
+    /**
+     * 楼盘产证名
+     */
+    private String certName ;
+
+    private String districtName;
+
+    /**
+     * 地理片区名称
+     **/
+    public String zoneName;
+    /**
+     * 楼盘编码
+     **/
+    public String estateCode;
+
+    /**
+     * 大盘名称
+     */
+    private String communityName;
+
+
+
+    /**
+     * 指导均价
+     */
+    private Double avgPrice;
+
+    /**
+     * 房号规则
+     */
+    private String roomNoRule;
+
+    /**
+     * 行家对应楼盘
+     */
+    private String estateExpert;
+
+
+
+
+    private List<Integer> propertyUsageIDs;
+
+    private String sinaName;
+    private String sofangName;
+    private String anjukeName;
+
+    private String cbx1;
+    private String cbx2;
+    private String cbx3;
+    private String cbx4;
+    private String cbx5;
 }

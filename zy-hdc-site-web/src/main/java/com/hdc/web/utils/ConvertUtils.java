@@ -5,11 +5,13 @@ import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.po.baseInfo.BusinessZonePo;
+import com.hdc.entity.po.baseInfo.CityPo;
 import com.hdc.entity.po.baseInfo.DistrictPo;
 import com.hdc.entity.po.baseInfo.GscopePo;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.enumItem.EnumItemPo;
+import com.hdc.entity.po.estate.EstatePeerCompanyEstatePo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.house.HousePo;
 import com.hdc.entity.vo.*;
@@ -156,6 +158,20 @@ public class ConvertUtils {
         return DataResultPageInfoToPagingResult(dataResult, callbackFunction);
     }
 
+    public static  PagingResult<CityView>  CityPosToCityViews(DataResult<List<CityPo>> dataResult){
+
+        Function<LinkedHashMap, CityView> callbackFunction = (hashmap) -> {
+            ObjectMapper objectMapper = new ObjectMapper();
+            CityPo model=objectMapper.convertValue(hashmap,CityPo.class);
+
+            CityView view = new CityView();
+            view.setCityID(model.getCityID());
+            view.setCityName(model.getCityName());
+            return view;
+        };
+        return DataResultListToPagingResult(dataResult, callbackFunction);
+    }
+
     public static PagingResult<BusinessZoneView> BusinessZonePosToBusinessZoneViews(DataResult<PageInfo<BusinessZonePo>> dataResult){
 
         Function<LinkedHashMap, BusinessZoneView> callbackFunction = (hashmap) -> {
@@ -197,7 +213,7 @@ public class ConvertUtils {
         return DataResultListToPagingResult(dataResult, callbackFunction);
     }
 
-    public static DataResult<EstateFrameDetailView>  EstatePoToEstateFrameDetailView(DataResult<EstatePo> dataResult){
+    public static DataResult<EstateFrameDetailView>  EstatePoToCommunityDetailView(DataResult<EstatePo> dataResult){
         Function<LinkedHashMap, EstateFrameDetailView> callbackFunction = (hashmap) -> {
             ObjectMapper objectMapper = new ObjectMapper();
             EstatePo model=objectMapper.convertValue(hashmap,EstatePo.class);
@@ -266,7 +282,8 @@ public class ConvertUtils {
             HousePo model=objectMapper.convertValue(hashmap,HousePo.class);
 
             RoomInfoView view = new RoomInfoView();
-            view.setRoomCode(model.getRoomNo());
+            view.setRoomNo(model.getRoomNo());
+            view.setRoomCode(model.getHouseID());
             view.setBuildingArea(model.getBuildingArea());
             view.setHouseRightName(model.getHouseRightName());
             view.setHouseType(model.getHouseType().toString());
@@ -276,19 +293,33 @@ public class ConvertUtils {
         return DataResultPageInfoToPagingResult(dataResult, callbackFunction);
     }
 
-    public static  PagingResult<CarportInfoView> RoomInfoViewsToCarportInfoViews(PagingResult<RoomInfoView> dataResult){
-        Function<RoomInfoView, CarportInfoView> callbackFunction = (model) -> {
-            CarportInfoView view = new CarportInfoView();
-            view.setCarportCode(model.getRoomCode());
+    public static DataResult<RoomDetailView>  HousePoToRoomDetailView(DataResult<HousePo> dataResult){
+        Function<LinkedHashMap, RoomDetailView> callbackFunction = (hashmap) -> {
+            ObjectMapper objectMapper = new ObjectMapper();
+            HousePo model=objectMapper.convertValue(hashmap,HousePo.class);
+
+            RoomDetailView view = new RoomDetailView();
+            view.setRoomCode(model.getHouseID());
+            view.setRoomNo(model.getRoomNo());
+            view.setBuildingID(model.getBuildingID());
+            view.setFloor(model.getFloor());
             view.setBuildingArea(model.getBuildingArea());
+            view.setActualArea(model.getActualArea());
             view.setHouseRightName(model.getHouseRightName());
-            view.setHouseType(model.getHouseType());
+            view.setRoomNumber(model.getRoomNumber());
+            view.setBalconyNumber(model.getBalconyNumber());
+            view.setHallNumber(model.getHallNumber());
+            view.setToiletNumber(model.getToiletNumber());
+            view.setIsDuplexHouse(model.getIsDuplexHouse());
+            view.setIsNewHouse(model.getIsNewHouse());
+            view.setIsSpecialRoomNo(model.getIsSpecialRoomNo());
             view.setIsLock(model.getIsLock());
             return view;
         };
-
-        return PagingResultToPagingResult(dataResult, callbackFunction);
+        return DataResultObjectToPagingResult(dataResult, callbackFunction);
     }
+
+
 
     public static DataResult<EstateFrameBuildingDetailView> BuildingPoToEstateFrameBuildingDetailView(DataResult<BuildingPo> dataResult){
         Function<LinkedHashMap, EstateFrameBuildingDetailView> callbackFunction = (hashmap) -> {
@@ -314,5 +345,21 @@ public class ConvertUtils {
         }
 
         return str;
+    }
+
+    public static List<EstatePeerCompanyEstatePo> toEstatePeerCompanyEstatePos(String sinaName, String sofangName, String anjukeName) {
+        List<EstatePeerCompanyEstatePo> estatePeerCompanyEstatePos = new ArrayList<>();
+
+        EstatePeerCompanyEstatePo estatePo1 = new EstatePeerCompanyEstatePo();
+        estatePo1.setItemName(sinaName);
+        EstatePeerCompanyEstatePo estatePo2 = new EstatePeerCompanyEstatePo();
+        estatePo2.setItemName(sofangName);
+        EstatePeerCompanyEstatePo estatePo3 = new EstatePeerCompanyEstatePo();
+        estatePo3.setItemName(anjukeName);
+
+        estatePeerCompanyEstatePos.add(estatePo1);
+        estatePeerCompanyEstatePos.add(estatePo2);
+        estatePeerCompanyEstatePos.add(estatePo3);
+        return estatePeerCompanyEstatePos;
     }
 }

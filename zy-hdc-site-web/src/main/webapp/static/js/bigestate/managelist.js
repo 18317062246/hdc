@@ -27,9 +27,9 @@ $(function () {
 	$("#main-bottom-btns-del").click(function (e) {
 		var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChoose");
 		cbxButtonAjax(e.target, checked, function (item) {
-			return item.attr("estateId");
+			return parseInt(item.attr("estateId"));
 		}, function (ids, callback) {
-			ajaxDataResult($,"/community/delete",{ "estateIds": ids},function (data) {
+			ajaxDataResult($,"/bigestate/delete",{ "estateIds": ids},function (data) {
 				callback();
 				queryCommunityInfoList(null, null, render);
 			})
@@ -271,7 +271,7 @@ var queryCommunityInfoList= function (data,first,callback) {
 		}
 
 		var communityName = $("#communityName").val();
-		ajaxPagingResult($, "/community/info/list", {
+		ajaxPagingResult($, "/bigestate/info/list", {
 			"pageIndex": pageIndex,
 			"pageSize": pageSize,
 			"districtID": districtID,
