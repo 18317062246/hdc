@@ -474,9 +474,9 @@ $(function () {
     $("#delEstateBuilding").click(function (e) {
         var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseEstateFrameBuilding");
         cbxButtonAjax(e.target, checked, function (item) {
-            return item.attr("buildingID");
+            return parseInt(item.attr("buildingID"));
         }, function (ids, callback) {
-            ajaxDataResult($, "/estateframe/building/delete", {"buildingIDs": ids}, function (data) {
+            ajaxDataResult($, "/estateframe/building/delete", {"ids": ids}, function (data) {
                 callback();
                 queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
             })

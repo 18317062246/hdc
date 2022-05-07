@@ -105,7 +105,11 @@ public class HdcServiceUrls {
 
     public static final String URL_BUILDING_GETBUILDINGBYID = "/building/getBuildingById";
 
+    public static final String URL_BUILDING_DELETEBUILDINGBYID = "/building/deleteBuilding";
+
+
     public static final String URL_BUILDINGFLOOR_GETBUILDINGFLOORBUILDINGID = "/buildingFloor/getBuildingFloorByBuildingId";
+
 
     public static final String URL_HOUSE_SEARCHHOUSE = "/house/searchHouse";
 

@@ -2,6 +2,7 @@ package com.hdc.web.controller;
 
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
+import com.hdc.entity.dto.request.building.DeleteBuildingRequest;
 import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
 import com.hdc.entity.dto.request.building.SearchBuildingRequest;
 import com.hdc.entity.dto.request.buildingFloor.GetBuildingFloorByBuildingIdRequest;
@@ -83,7 +84,7 @@ public class EstateFrameController {
 
     @PostMapping("/building/delete")
     @ResponseBody
-    public DataResult<Boolean> deleteEstateFrameBuilding(@RequestBody DelEstateFrameBuildingRequest request) {
+    public DataResult<Boolean> deleteEstateFrameBuilding(@RequestBody DeleteBuildingRequest request) {
         DataResult<Boolean> dataResult = estateFrameService.deleteEstateFrameBuilding(request);
         return dataResult;
     }

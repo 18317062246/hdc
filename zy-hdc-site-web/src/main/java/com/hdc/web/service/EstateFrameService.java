@@ -4,6 +4,7 @@ import com.github.pagehelper.PageInfo;
 import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
+import com.hdc.entity.dto.request.building.DeleteBuildingRequest;
 import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
 import com.hdc.entity.dto.request.building.SearchBuildingRequest;
 import com.hdc.entity.dto.request.buildingFloor.GetBuildingFloorByBuildingIdRequest;
@@ -133,13 +134,10 @@ public class EstateFrameService {
         return estateFrameBuildingDetailViewDataResult;
     }
 
-    public DataResult<Boolean> deleteEstateFrameBuilding(DelEstateFrameBuildingRequest request){
-        if (true) {
-            return DataResult.Success(true);
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
+    public DataResult<Boolean> deleteEstateFrameBuilding(DeleteBuildingRequest request){
+
         DataResult<Boolean> result = new DataResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_DELETEBUILDINGBYID, request, result.getClass());
         return result;
     }
 
