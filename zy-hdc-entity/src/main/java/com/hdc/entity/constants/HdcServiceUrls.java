@@ -141,8 +141,8 @@ public class HdcServiceUrls {
     public static final String URL_ENUM_CHECKENUMITEMNAME = "/enumItem/checkEnumItemName";
 
 
-
-
+    /** 日志搜索*/
+    public static final String URL_OPEARTIONLOG_SEARCHOPEARTIONLOG = "/operationLog/searchByCriteria";
 
 
 
