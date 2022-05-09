@@ -6,5 +6,5 @@ import lombok.Data;
 public class QueryRoomGroupByFloorListRequest {
     private Integer pageIndex;
     private Integer pageSize;
-    private Integer buildingID;
+    private Long buildingID;
 }

@@ -4,10 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
-import com.hdc.entity.po.baseInfo.BusinessZonePo;
-import com.hdc.entity.po.baseInfo.CityPo;
-import com.hdc.entity.po.baseInfo.DistrictPo;
-import com.hdc.entity.po.baseInfo.GscopePo;
+import com.hdc.entity.po.baseInfo.*;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.enumItem.EnumItemPo;
@@ -186,6 +183,20 @@ public class ConvertUtils {
         return DataResultPageInfoToPagingResult(dataResult, callbackFunction);
     }
 
+    public static PagingResult<DistrictView> BusinessDistrictPosToDistrictViews(DataResult<PageInfo<BusinessDistrictPo>> dataResult){
+
+        Function<LinkedHashMap, DistrictView> callbackFunction = (hashmap) -> {
+            ObjectMapper objectMapper = new ObjectMapper();
+            BusinessDistrictPo model=objectMapper.convertValue(hashmap,BusinessDistrictPo.class);
+
+            DistrictView view = new DistrictView();
+            view.setDistrictID(model.getBusinessDistrictID());
+            view.setDistrictName(model.getBusinessDistrictName());
+            return view;
+        };
+        return DataResultPageInfoToPagingResult(dataResult, callbackFunction);
+    }
+
     public static PagingResult<GscopeView> GscopePosToGscopeViews(DataResult<PageInfo<GscopePo>> dataResult){
 
         Function<LinkedHashMap, GscopeView> callbackFunction = (hashmap) -> {
@@ -208,6 +219,32 @@ public class ConvertUtils {
             PropertyUsageView view = new PropertyUsageView();
             view.setPropertyUsageID(model.getItemID());
             view.setPropertyUsageName(model.getItemName());
+            return view;
+        };
+        return DataResultListToPagingResult(dataResult, callbackFunction);
+    }
+
+    public static PagingResult<HouseModelTypeView> EnumItemPosToHouseModelTypeViews(DataResult<List<EnumItemPo>> dataResult){
+        Function<LinkedHashMap, HouseModelTypeView> callbackFunction = (hashmap) -> {
+            ObjectMapper objectMapper = new ObjectMapper();
+            EnumItemPo model=objectMapper.convertValue(hashmap,EnumItemPo.class);
+
+            HouseModelTypeView view = new HouseModelTypeView();
+            view.setHouseModelTypeID(model.getItemID());
+            view.setHouseModelTypeName(model.getItemName());
+            return view;
+        };
+        return DataResultListToPagingResult(dataResult, callbackFunction);
+    }
+
+    public static PagingResult<RoomTypeView> EnumItemPosToRoomTypeViews(DataResult<List<EnumItemPo>> dataResult){
+        Function<LinkedHashMap, RoomTypeView> callbackFunction = (hashmap) -> {
+            ObjectMapper objectMapper = new ObjectMapper();
+            EnumItemPo model=objectMapper.convertValue(hashmap,EnumItemPo.class);
+
+            RoomTypeView view = new RoomTypeView();
+            view.setRoomTypeID(model.getItemID());
+            view.setRoomTypeName(model.getItemName());
             return view;
         };
         return DataResultListToPagingResult(dataResult, callbackFunction);

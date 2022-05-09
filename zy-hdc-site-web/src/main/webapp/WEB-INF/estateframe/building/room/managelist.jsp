@@ -155,7 +155,7 @@
 </script>
 <script id="tmpl2" type="type/x-jquery-tmpl">
 
-    {{each(i,room) rooms}} <td><input column="{{= room.column}}" roomCode="{{= room.roomCode}}" class="cellCheckRoom" name="cellCheckRoom" type="checkbox" lay-skin="primary" lay-filter="cellCheckRoom"/>{{= room.roomCode}} {{= room.area}}</td>  {{/each}}
+    {{each(i,room) rooms}} <td><input column="{{= room.column}}" roomCode="{{= room.roomCode}}" class="cellCheckRoom" name="cellCheckRoom" type="checkbox" lay-skin="primary" lay-filter="cellCheckRoom"/>{{= room.roomCode}} {{= room.buildingArea}}</td>  {{/each}}
 </script>
 
 

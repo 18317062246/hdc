@@ -119,13 +119,15 @@ public class HdcServiceUrls {
 
 
 
-
     public static final String URL_HOUSE_SEARCHHOUSE = "/house/searchHouse";
 
     public static final String URL_HOUSE_ADDHOUSE = "/house/addHouse";
     public static final String URL_HOUSE_EDITHOUSE = "/house/editHouse";
     public static final String URL_HOUSE_BATCHGENERATEHOUSE = "/house/batchGenerateHouse";
     public static final String URL_HOUSE_DELETEHOUSE = "/house/deleteHouse";
+    public static final String URL_HOUSE_CANCELHOUSETYPEIMGLINK = "/house/cancelHouseTypeImgLink";
+    public static final String URL_HOUSE_BATCHUPDATEHOUSE = " /house/batchUpdateHouse";
+
 
     /** 业务行政区搜索 */
     public static final String URL_BUSINESSDISTRICT_SEARCHBUSINESSDISTRICT = "/businessDistrict/searchBusinessDistrict";

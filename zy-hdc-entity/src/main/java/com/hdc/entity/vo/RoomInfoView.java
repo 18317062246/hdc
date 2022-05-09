@@ -9,6 +9,8 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 public class RoomInfoView {
 
+    private Integer column;
+
     private Long roomCode;
 
 

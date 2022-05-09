@@ -7,9 +7,9 @@ import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
 import com.hdc.entity.dto.request.building.SearchBuildingRequest;
 import com.hdc.entity.dto.request.buildingFloor.*;
 import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
-import com.hdc.entity.dto.request.estateFrame.BatchEditRoomRequest;
 import com.hdc.entity.dto.request.estateFrame.BindHouseModelImageRequest;
 import com.hdc.entity.dto.request.estateFrame.QueryRoomGroupByFloorListRequest;
+import com.hdc.entity.dto.request.house.BatchUpdateHouseRequest;
 import com.hdc.entity.dto.request.house.DeleteHouseRequest;
 import com.hdc.entity.dto.request.house.GetHouseByIdRequest;
 import com.hdc.entity.dto.request.house.SearchHouseRequest;
@@ -184,7 +184,7 @@ public class EstateFrameController {
 
     @PostMapping("/room/batch/edit")
     @ResponseBody
-    public DataResult<Boolean> batchEditRoomDetail(@RequestBody BatchEditRoomRequest request) {
+    public DataResult<Boolean> batchEditRoomDetail(@RequestBody BatchUpdateHouseRequest request) {
         DataResult<Boolean> dataResult = estateFrameService.batchEditRoomDetail(request);
         return dataResult;
     }

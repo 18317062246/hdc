@@ -9,7 +9,7 @@ import java.util.List;
 public class BindHouseModelImageRequest {
     private List<Integer> ids;
 
-    private List<String> roomCodes;
+    private List<Long> roomCodes;
 
     private Integer state;
 }

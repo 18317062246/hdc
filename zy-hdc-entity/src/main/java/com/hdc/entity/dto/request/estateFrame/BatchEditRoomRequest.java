@@ -2,13 +2,14 @@ package com.hdc.entity.dto.request.estateFrame;
 
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Data
 public class BatchEditRoomRequest {
-    private List<String> roomCodes;
+    private List<Long> roomCodes;
 
-    private String buildingArea;
+    private BigDecimal buildingArea;
 
-    private String actualArea;
+    private BigDecimal actualArea;
 }

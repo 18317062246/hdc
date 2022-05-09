@@ -81,10 +81,10 @@ $(function () {
                 child.each(function (index, item) {
                     if(item.checked==true){
                         var roomCode = $(this).attr("roomCode");
-                        roomCodes.push(roomCode)
+                        roomCodes.push(parseInt(roomCode))
                     }
                 });
-                data.field["roomCodes"]=roomCodes;
+                data.field["houseIds"]=roomCodes;
 
                 buttonConfirmAjax($("#manageEdit"), function (callback) {
                     ajaxDataResult($, "/estateframe/room/batch/edit", data.field, function (data) {

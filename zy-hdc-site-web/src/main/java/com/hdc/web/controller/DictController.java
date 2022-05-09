@@ -1,6 +1,7 @@
 package com.hdc.web.controller;
 
 import com.hdc.entity.dto.PagingResult;
+import com.hdc.entity.dto.request.businessDistrict.SearchBusinessDistrictRequest;
 import com.hdc.entity.dto.request.businessZone.SearchBusinessZoneRequest;
 import com.hdc.entity.dto.request.district.SearchDistrictRequest;
 import com.hdc.entity.dto.request.enumItem.SearchEnumItemRequest;
@@ -38,8 +39,8 @@ public class DictController {
 
     @PostMapping("/webDistrict/list")
     @ResponseBody
-    public PagingResult<DistrictView> queryWebDistrictList(String cityID){
-        PagingResult<DistrictView> districts= dictionaryService.queryWebDistricts("cityID");
+    public PagingResult<DistrictView> queryWebDistrictList(@RequestBody SearchBusinessDistrictRequest request){
+        PagingResult<DistrictView> districts= dictionaryService.queryWebDistricts(request);
         return districts;
     }
 
@@ -76,15 +77,15 @@ public class DictController {
 
     @PostMapping("/housemodeltype/list")
     @ResponseBody
-    public PagingResult<HouseModelTypeView> queryHouseModelTypeList(){
-        PagingResult<HouseModelTypeView> pagingResults= dictionaryService.queryHouseModelTypeList();
+    public PagingResult<HouseModelTypeView> queryHouseModelTypeList(@RequestBody SearchEnumItemRequest request){
+        PagingResult<HouseModelTypeView> pagingResults= dictionaryService.queryHouseModelTypeList(request);
         return pagingResults;
     }
 
     @PostMapping("/roomtype/list")
     @ResponseBody
-    public PagingResult<RoomTypeView> queryRoomTypeList(){
-        PagingResult<RoomTypeView> pagingResults= dictionaryService.queryRoomTypeList();
+    public PagingResult<RoomTypeView> queryRoomTypeList(@RequestBody SearchEnumItemRequest request){
+        PagingResult<RoomTypeView> pagingResults= dictionaryService.queryRoomTypeList(request);
         return pagingResults;
     }
 

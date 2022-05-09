@@ -606,22 +606,14 @@ public class DictionaryService {
 
     /**
      * 官网城区
-     * @param cityID
+     * @param
      * @return
      */
-    public PagingResult<DistrictView> queryWebDistricts(String cityID) {
-        List<DistrictView> districtViews = new ArrayList<>();
-        districtViews.add(new DistrictView(1, "杨浦区"));
-        districtViews.add(new DistrictView(2, "虹口区"));
-        if (true) {
-            PagingResult<DistrictView> pagingResult = new PagingResult<>();
-            pagingResult.setData(districtViews);
-            return pagingResult;
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        PagingResult<DistrictView> result = new PagingResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
+    public PagingResult<DistrictView> queryWebDistricts(SearchBusinessDistrictRequest request) {
+
+        DataResult<PageInfo<BusinessDistrictPo>> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSDISTRICT_SEARCHBUSINESSDISTRICT, request, result.getClass());
+        return ConvertUtils.BusinessDistrictPosToDistrictViews(result) ;
     }
 
     /**
@@ -656,34 +648,17 @@ public class DictionaryService {
         return ConvertUtils.EnumItemPosToPropertyUsageViews(result) ;
     }
 
-    public PagingResult<HouseModelTypeView> queryHouseModelTypeList() {
-        List<HouseModelTypeView> houseModelTypeViews = new ArrayList<>();
-        houseModelTypeViews.add(new HouseModelTypeView("户型类别1"));
-        houseModelTypeViews.add(new HouseModelTypeView("户型类别2"));
-        if (true) {
-            PagingResult<HouseModelTypeView> pagingResult = new PagingResult<>();
-            pagingResult.setData(houseModelTypeViews);
-            return pagingResult;
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        PagingResult<HouseModelTypeView> result = new PagingResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
+    public PagingResult<HouseModelTypeView> queryHouseModelTypeList(SearchEnumItemRequest request) {
+
+        DataResult<List<EnumItemPo>> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
+        return ConvertUtils.EnumItemPosToHouseModelTypeViews(result);
     }
 
-    public PagingResult<RoomTypeView> queryRoomTypeList() {
-        List<RoomTypeView> roomTypeViews = new ArrayList<>();
-        roomTypeViews.add(new RoomTypeView("房型1"));
-        roomTypeViews.add(new RoomTypeView("房型2"));
-        if (true) {
-            PagingResult<RoomTypeView> pagingResult = new PagingResult<>();
-            pagingResult.setData(roomTypeViews);
-            return pagingResult;
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        PagingResult<RoomTypeView> result = new PagingResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
+    public PagingResult<RoomTypeView> queryRoomTypeList(SearchEnumItemRequest request) {
+        DataResult<List<EnumItemPo>> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
+        return ConvertUtils.EnumItemPosToRoomTypeViews(result);
     }
 
     public PagingResult<HouseModelInfoView> queryHouseModelInfoList(String houseModelType,String roomtype) {
