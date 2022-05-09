@@ -4,106 +4,279 @@
 <head>
     <meta charset="utf-8">
     <title>字典参数-行政区</title>
-    <jsp:include page="../include/head.jsp"/>
-    <script type="text/javascript" src="/static/js/Dictionary/District.js?${version}"></script>
+    <!-- 1. 引入vue -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+    <!-- 2. 引入样式 -->
+    <link rel="stylesheet" href="https://unpkg.com/element-ui/lib/theme-chalk/index.css">
+    <!-- 3. 引入组件库 -->
+    <script src="https://unpkg.com/element-ui/lib/index.js"></script>
+<%--    <jsp:include page="../include/head.jsp"/>--%>
+<%--    <script type="text/javascript" src="/static/js/Dictionary/District.js?${version}"></script>--%>
 </head>
 <body>
-<jsp:include page="../include/topNew.jsp"/>
-<div class="layui-body" style="left: 50px">
-    <script type="text/x-jquery-tmpl" id="districtInfo">
-        <tr>
-            <td>{{= districtID}}</td>
-            <td>{{= districtName}}</td>
-            <td>{{= sequence}}</td>
-            <td>{{= showInWeb}}</td>
-            <td>{{= updateTime}}</td>
-            <td>
-                <button class="layui-btn layui-btn-primary layui-btn-small op-edit" keyid='{{= districtID}}'>编辑</button>
-                <button class="layui-btn layui-btn-primary  layui-btn-small op-del" keyid='{{= districtID}}'>删除</button>
-            </td>
-        </tr>
-    </script>
-    <div class="c-right" style="width:1070px">
-        <div class="container">
-            <fieldset class="layui-elem-field" style="text-align: left;">
-                <legend>字典参数-行政区</legend>
-                <jsp:include page="./partialDis.jsp"/>
-            </fieldset>
-            <div class="menuButton">
-                <button class="layui-btn layui-btn-danger AddData">新增行政区</button>
-            </div>
-            <hr>
-            <div class="c-table">
-                <table class="layui-table" lay-even="" lay-skin="nob">
-                    <thead>
-                    <tr>
-                        <th>编号</th>
-                        <th>行政区</th>
-                        <th>显示顺序</th>
-                        <th>官网显示</th>
-                        <th>更新时间</th>
-                        <th>操作</th>
-                    </tr>
-                    </thead>
-                    <tbody id="rows">
+<div id="app">
+    <%--<jsp:include page="../include/topNew.jsp"/>--%>
+    <el-container>
+        <el-header style="height: 30px;">
+            <img src="/static/img/maxPic.png" style="width: 40px">
+        </el-header>
+        <el-container style="border: 1px solid #eee">
+            <jsp:include page="../include/aside.jsp"/>
+            <el-container>
+                <el-main style="border: 1px solid #eee">
+                    <el-tabs v-model="activeName" type="card" @tab-click="handleClick">
+                        <el-tab-pane label="行政区" name="first">
+                            <div>
+                                <!-- 各种表单选择框 -->
+                                <div>
+                                    <el-button type="danger" size="mini" @click="dialogFormVisible = true">新增</el-button>
+                                </div>
+                                <!-- 下方表格 -->
+                                <div>
+                                    <el-table :data="tableData" stripe style="width: 100%" size="mini">
+                                        <el-table-column prop="districtID" label="编号"></el-table-column>
+                                        <el-table-column prop="districtName" label="行政区"></el-table-column>
+                                        <el-table-column prop="sequence" label="显示顺序"></el-table-column>
+                                        <el-table-column prop="showInWeb" label="官网显示" :formatter="showInWebFormat"></el-table-column>
+                                        <el-table-column prop="updateTime" label="更新时间"></el-table-column>
+                                        <el-table-column fixed="right" label="操作" width="100">
+                                            <template slot-scope="scope">
+                                                <el-button type="text" size="small" @click="dialogFormVisible = true">编辑</el-button>
+                                                <el-button @click="deleteDistrict(scope.row.districtID)" type="text" size="small">删除</el-button>
+                                            </template>
+                                        </el-table-column>
+                                    </el-table>
+                                </div>
+                                <el-dialog title="新增行政区" :visible.sync="dialogFormVisible">
+                                    <el-form :model="districtForm">
+                                        <el-form-item label="行政区名称" :label-width="formLabelWidth">
+                                            <el-input v-model="districtForm.districtName" autocomplete="off"></el-input>
+                                        </el-form-item>
+                                        <el-form-item label="行政区经度" :label-width="formLabelWidth">
+                                            <el-input v-model="districtForm.longitudes" autocomplete="off"></el-input>
+                                        </el-form-item>
+                                        <el-form-item label="行政区纬度" :label-width="formLabelWidth">
+                                            <el-input v-model="districtForm.latitudes" autocomplete="off"></el-input>
+                                            <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
+                                        </el-form-item>
 
-                    </tbody>
-                </table>
-            </div>
-
-            <div id="page">
-
-            </div>
-        </div>
-
-        <div class="AddDataHtml">
-
-            <form class="layui-form layui-form-pane" action="" style=" width:90%;margin:auto;margin-top:35px;">
-
-                <div class="layui-form-item">
-                    <label class="layui-form-label"><span class="icon-must">*</span>行政区名称</label>
-                    <div class="layui-input-block">
-                        <input type="text" maxlength="20" name="districtName" isRequired placeholder="请输入行政区名称" autocomplete="off" class="layui-input districtName">
-                    </div>
-                </div>
-                <div class="layui-form-item">
-                    <label class="layui-form-label"><span class="icon-must">*</span>行政区经度</label>
-                    <div class="layui-input-block">
-                        <input type="text" maxlength="20" isRequired filters="float_range" filters-range="0-180" name="longitudes" placeholder="请输入经度" autocomplete="off" class="layui-input longitudes">
-                    </div>
-                </div>
-                <div class="layui-form-item">
-                    <label class="layui-form-label"><span class="icon-must">*</span>行政区纬度</label>
-                    <div class="layui-input-block">
-                        <input type="text" maxlength="20"  filters="float_range" min="0" max="90" isRequired filters-range="0-90" name="latitudes" placeholder="请输入纬度" autocomplete="off" class="layui-input latitudes">
-                    </div>
-                </div>
-                <div class="layui-form-item">
-                    <label class="layui-form-label">可选项</label>
-                    <div class="layui-input-block grayBorder">
-                        <input type="checkbox" lay-filter="CheckShowWeb" lay-skin="primary" class="showWeb" title="是否官网显示">
-                    </div>
-                </div>
-                <div class="layui-form-item">
-                    <label class="layui-form-label">显示排序</label>
-                    <div class="layui-input-block Dissequence">
-                        <select class="metroSort" name="sequence" id="Seq"></select>
-                    </div>
-                    <span class="getLatDis"><a href="http://api.map.baidu.com/lbsapi/getpoint/index.html" target="_blank">获取坐标</a></span>
-                </div>
-                <input type="hidden" name="districtID" autocomplete="off" class="layui-input districtID">
-                <input type="hidden" name="createTime" autocomplete="off" class="layui-input createTime">
-                <input type="hidden" name="updateTime" autocomplete="off" class="layui-input updateTime">
-                <input type="hidden" name="showInWeb" autocomplete="off" class="layui-input showInWeb">
-                <div class="btnGroup_opData">
-                    <div class="layui-btn cancelAdd" style="background-color: #BC0000;"> 取 消 </div>
-                    <button class="layui-btn layui-btn-danger Create" type="button" lay-submit lay-filter="go" style="background-color: #BC0000;" onclick="return false"> 提 交 </button>
-                </div>
-            </form>
-        </div>
-
-    </div>
-
+                                        <el-form-item label="可选项" :label-width="formLabelWidth">
+                                            <el-checkbox v-model="districtForm.showInWeb">是否官网显示</el-checkbox>
+                                        </el-form-item>
+                                        <el-form-item label="显示排序" :label-width="formLabelWidth">
+                                            <el-select clearable placeholder="请选择" v-model="districtForm.sequence">
+                                                <el-option
+                                                        v-for="item in sequenceOptions"
+                                                        :key="item.value"
+                                                        :label="item.label"
+                                                        :value="item.value">
+                                                </el-option>
+                                            </el-select>
+                                        </el-form-item>
+                                    </el-form>
+                                    <div slot="footer" class="dialog-footer">
+                                        <el-button size="small" @click="dialogFormVisible = false">取消</el-button>
+                                        <el-button type="danger" @click="addDistrictApi(districtForm)" size="mini">确定</el-button>
+                                    </div>
+                                </el-dialog>
+                                <el-footer style="text-align: center;margin-top: 10px">
+                                    <!-- 分页 -->
+                                    <el-pagination
+                                            @size-change="handleSizeChange"
+                                            @current-change="handleCurrentChange"
+                                            :current-page="currentPage"
+                                            :page-sizes="[20, 30, 40, 50]"
+                                            :page-size="pageSize"
+                                            layout="total, sizes, prev, pager, next, jumper"
+                                            :total="total">
+                                    </el-pagination>
+                                </el-footer>
+                            </div>
+                        </el-tab-pane>
+                        <el-tab-pane label="地理片区" name="regions">
+                            <jsp:include page="../dictionaryManage/regions.jsp"/>
+                        </el-tab-pane>
+                        <el-tab-pane label="版块" name="block">
+                            <jsp:include page="../dictionaryManage/regions.jsp"/>
+                        </el-tab-pane>
+                        <el-tab-pane label="地铁路线" name="line">
+                            <jsp:include page="../dictionaryManage/regions.jsp"/>
+                        </el-tab-pane>
+                        <el-tab-pane label="地铁站点" name="station">
+                            <jsp:include page="../dictionaryManage/regions.jsp"/>
+                        </el-tab-pane>
+                        <el-tab-pane label="门店" name="store">
+                            <jsp:include page="../dictionaryManage/regions.jsp"/>
+                        </el-tab-pane>
+                        <el-tab-pane label="楼盘基本信息" name="baseinfo">
+                            <jsp:include page="../dictionaryManage/regions.jsp"/>
+                        </el-tab-pane>
+                    </el-tabs>
+                </el-main>
+            </el-container>
+        </el-container>
+    </el-container>
 </div>
 </body>
+<script>
+    new Vue({
+        el: '#app',
+        data() {
+            return {
+                currentPage: 1,  // 当前页码
+                pageSize: 20,  // 每页显示的行数
+                tableData: '',
+                districtForm: {
+                    districtName: '',
+                    longitudes: '',
+                    latitudes: '',
+                    showInWeb: false,
+                    sequence: []
+                },
+                dialogFormVisible: false,
+                formLabelWidth: '120px',
+                sequenceOptions: [],
+                activeName: 'first',
+            }
+        },
+
+        mounted() {
+            this.searchDistrictApi(),
+            this.metroSort()
+        },
+        methods: {
+            //请求列表数据接口
+            searchDistrictApi() {
+                let datas = {
+                    pageIndex: this.currentPage,
+                    pageSize: this.pageSize,
+                    districtNameMatch: ""
+                }
+                // 发ajax请求，用以获取数据
+                const url = 'district/searchDistrict';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        this.tableData = result.list;
+                        this.total = result.total;
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
+
+            // 新增保存
+            addDistrictApi(fields) {
+                let datas = {
+                    model: {
+                        districtName: fields.districtName,
+                        latitudes: fields.latitudes,
+                        longitudes: fields.longitudes,
+                        sequence: fields.sequence,
+                        showInWeb: fields.showInWeb
+                    }
+                }
+                // 发ajax请求，用以获取数据
+                const url = 'district/addDistrict';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data;
+                        if (result.resultNo == 0) {
+                            this.dialogFormVisible = false;
+                            this.$message({
+                                type: 'success',
+                                message: '保存成功!',
+                                onClose: this.reload()
+                            });
+
+                        } else {
+                            this.$message({
+                                type: 'error',
+                                message: result.message
+                            });
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
+            // size-change	pageSize 改变时会触发	每页条数size
+            handleSizeChange: function (size) {
+                this.pageSize = size
+                console.log(this.pageSize) // 每页下拉显示数据
+                this.searchDistrictApi();
+            },
+            // current-change	currentPage 改变时会触发	当前页currentPage
+            handleCurrentChange: function (currentPage) {
+                this.currentPage = currentPage
+                console.log(this.currentPage) // 点击第几页
+                this.searchDistrictApi();
+            },
+            // 官网显示格式化显示
+            showInWebFormat(row) {
+                return row.showInWeb == true ? "是" : "否";
+            },
+
+            reload(){
+                window.location.reload();
+            },
+            // 显示排序
+            metroSort() {
+                let sequences = [];
+                for (let i = 1; i <= 50; i++) {
+                    sequences.push({'value': i, 'label': i})
+                }
+                this.sequenceOptions = sequences;
+            },
+            // 删除方法
+            deleteDistrict: function (districtId) {
+                this.$confirm('此操作将删除该数据, 是否继续?', '提示', {
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
+                }).then(() => {
+                    let datas = {
+                        districtId: districtId
+                    }
+                    // 发ajax请求，用以获取数据
+                    const url = 'district/deleteDistrictById';
+                    axios.post(url, datas).then(
+                        response => {
+                            const result = response.data.result;
+                            if (result == "1") {
+                                this.$message({
+                                    type: 'success',
+                                    message: '删除成功!',
+                                    onClose: this.reload()
+                                });
+                                this.reload();
+                            } else {
+                                this.$message({
+                                    type: 'error',
+                                    message: response.data.message
+                                });
+                            }
+                        }
+                    ).catch(
+                        response => {
+                            alert('接口请求失败');
+                        },
+                    );
+
+                }).catch(() => {
+                    this.$message({
+                        type: 'info',
+                        message: '已取消删除'
+                    });
+                });
+            },
+
+        },
+    })
+</script>
 </html>
