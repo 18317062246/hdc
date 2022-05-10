@@ -3,12 +3,15 @@ package com.hdc.web.controller;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.district.GetAllDistrictRequest;
+import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
 import com.hdc.entity.dto.request.estate.SearchEstateRequest;
 import com.hdc.entity.dto.request.line.SearchLineRequest;
 import com.hdc.entity.po.baseInfo.DistrictPo;
 import com.hdc.entity.po.baseInfo.LinePo;
 import com.hdc.entity.po.estate.EstatePo;
+import com.hdc.entity.vo.EstateFrameDetailView;
 import com.hdc.web.service.DictionaryService;
+import com.hdc.web.service.EstateFrameService;
 import com.hdc.web.service.EstateService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -30,6 +33,7 @@ public class EstateController {
     @Resource
     private DictionaryService dictionaryService;
 
+
     @GetMapping("index")
     public String index(Model model) {
         GetAllDistrictRequest request = new GetAllDistrictRequest();
@@ -47,5 +51,15 @@ public class EstateController {
     public DataResult<PageInfo<EstatePo>> searchEstate(@RequestBody SearchEstateRequest request) {
         return estateService.searchEstate(request);
     }
+
+    @GetMapping("getEstateById")
+    public String getEstateById(@RequestParam("estateId") Integer estateId, Model model) {
+        GetEstateByIdRequest request = new GetEstateByIdRequest();
+        request.setEstateId(estateId);
+        DataResult<EstatePo> estatePo= estateService.queryEstateDetail(request);
+        model.addAttribute("estatePo", estatePo.getResult());
+        return "houseManage/estateDetail";
+    }
+
 
 }

@@ -1,22 +1,22 @@
 @font-face {
-	font-family: 'iconfont';
-	/* project id 260711 */
-	src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot');
-	src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot?#iefix') format('embedded-opentype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.woff') format('woff'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.ttf') format('truetype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.svg#iconfont') format('svg');
+    font-family: 'iconfont';
+    /* project id 260711 */
+    src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot');
+    src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot?#iefix') format('embedded-opentype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.woff') format('woff'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.ttf') format('truetype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.svg#iconfont') format('svg');
 }
 /* body {
    position: relative;
    height: 3000px;
 } */
 .iconfont {
-	font-family: "iconfont" !important;
-	font-size: 30px;
-	font-style: normal;
-	-webkit-font-smoothing: antialiased;
-	-webkit-text-stroke-width: 0.2px;
-	-moz-osx-font-smoothing: grayscale;
-	margin-right: 10px;
-	position: relative;
+    font-family: "iconfont" !important;
+    font-size: 30px;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-stroke-width: 0.2px;
+    -moz-osx-font-smoothing: grayscale;
+    margin-right: 10px;
+    position: relative;
 }
 body {
     background-color: #ECEFF2;
@@ -25,10 +25,10 @@ body {
     display: flex;
     flex-direction: row;
     /* width: 1500px;
-    /* height: 40px; */ 
+    /* height: 40px; */
     width: calc(110% - 89px);
     background-color: #fff;
- 
+
 }
 .maxPic {
     margin-left: 20px;
@@ -46,7 +46,7 @@ body {
     height: 26px;
     margin-left: 1050px;
     margin-top: 4px;
-    
+
 }
 .bubble {
     width: 32px;
@@ -96,12 +96,12 @@ body {
 
 /* left side */
 .layui-nav{
-   display: inline-block;
-   width: 30px;
-   height: 100%;
-   background-color: #fff !important;
-   color: #000;
-   overflow: hidden;
+    display: inline-block;
+    width: 30px;
+    height: 100%;
+    background-color: #fff !important;
+    color: #000;
+    overflow: hidden;
 }
 .layui-nav  {
     height: 1500 !important;
@@ -111,9 +111,9 @@ body {
     height: 855px ;
 }
 .c-left .layui-nav li{
-   display: flex;
-   flex-direction: column;
-   margin-bottom: -30px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: -30px;
 }
 .c-left .layui-nav li a {
     font-size: 13px;
@@ -124,7 +124,7 @@ body {
     display: inline-block;
     text-align: center;
     margin-bottom: -30px;
- }
+}
 .layui-nav li{
     margin-top: 10px;
     margin-left: 20px;
@@ -150,7 +150,7 @@ body {
     margin-top: 10px;
 } */
 .main-top {
-    /* width: 1410px; */
+    width: 100%;
     height: 93px;
     background-color: #fff;
     border-radius: 6px;
@@ -240,7 +240,7 @@ body {
 
 /* 内容框卡片部分 */
 .main-middle {
-    /* width: 1410px; */
+    width: 100%;
     height: 278px;
     background-color: #fff;
     border-radius: 6px;
@@ -249,14 +249,14 @@ body {
 }
 /* 内容tabs栏部分 */
 .main-bottom {
-    /* width: auto; */
+    width: 100%;
     height: 400px;
     background-color: #fff;
     border-radius: 6px;
     margin-left: 10px;
     margin-top: 10px;
- 
-    
+
+
 }
 .sampleImg img {
     width: 320px;
@@ -422,9 +422,9 @@ body {
     line-height: 20px;
 }
 .layui-tab-content {
-   height: auto;
-   /* padding: 0px  !important; */
-   margin-top: 10px;
+    height: auto;
+    /* padding: 0px  !important; */
+    margin-top: 10px;
 }
 .tabs-select {
     display: flex;
@@ -581,7 +581,7 @@ body {
     margin-left: 48px;
     font-size: 11px;
     color: #333;
-    
+
 }
 #school-textarea-input {
     width: 460px !important;
@@ -864,7 +864,7 @@ body {
     border: 1px solid #E0E0E0 !important;
     border-radius: 6px !important;
     margin-left: 17px !important;
-    margin-top: 5px;   
+    margin-top: 5px;
 }
 .selectStyleThree {
     width: 192px !important;
@@ -873,7 +873,7 @@ body {
     border: 1px solid #E0E0E0 !important;
     border-radius: 6px !important;
     margin-left: 17px !important;
-    margin-top: 5px;   
+    margin-top: 5px;
 }
 .inputOne {
     display: flex;
@@ -945,7 +945,7 @@ body {
     border: 1px solid #E0E0E0;
     border-radius: 6px;
     margin-left: 17px;
-    margin-top: 5px;    
+    margin-top: 5px;
 }
 .TwoBtn {
     display: flex;
@@ -1016,13 +1016,13 @@ body {
 .marginTopThree {
     margin-top: -9px !important;
 }
-.tabs-select-two { 
+.tabs-select-two {
     margin-left: 130px;
 }
-.tabs-select-three { 
+.tabs-select-three {
     margin-left: 130px;
 }
-.tabs-select-four { 
+.tabs-select-four {
     margin-left: 130px;
 }
 #remarks {
@@ -1308,7 +1308,7 @@ body {
     line-height: 26px;
     font-size: 13px;
     border-radius: 0 6px 6px 0;
-  
+
 }
 .squareFive {
     display: inline;
@@ -1324,6 +1324,6 @@ body {
     margin-left: -2px;
 }
 .styleBoxTwo {
-    display: flex; 
+    display: flex;
     margin-left: 170px !important;
 }
