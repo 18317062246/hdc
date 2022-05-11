@@ -3,20 +3,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>楼盘字典概况</title>
-    <!-- 1. 引入vue -->
-    <script src="/static/plugin/axios.min.js"></script>
-    <script src="/static/plugin/vue.js"></script>
-    <!-- 2. 引入样式 -->
-    <link rel="stylesheet" href="/static/plugin/element-ui/index.css">
-    <!-- 3. 引入组件库 -->
-    <script src="/static/plugin/element-ui/index.js"></script>
+    <jsp:include page="../include/headNew.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/resource/layui/css/1-2 楼盘字段-概况.css" />
     <link rel="stylesheet" type="text/css" href="/static/resource/layui/css/layui.css" />
     <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+</head>
 </head>
 
 <body>

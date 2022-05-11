@@ -2,16 +2,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <html>
 <head>
-    <meta charset="utf-8">
     <title>字典参数-行政区</title>
-    <!-- 1. 引入vue -->
-    <script src="/static/plugin/axios.min.js"></script>
-    <script src="/static/plugin/vue.js"></script>
-    <!-- 2. 引入样式 -->
-    <link rel="stylesheet" href="/static/plugin/element-ui/index.css">
-    <!-- 3. 引入组件库 -->
-    <script src="/static/plugin/element-ui/index.js"></script>
-<%--    <jsp:include page="../include/head.jsp"/>--%>
+    <jsp:include page="../include/headNew.jsp"/>
 <%--    <script type="text/javascript" src="/static/js/Dictionary/District.js?${version}"></script>--%>
 </head>
 <body>
