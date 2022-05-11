@@ -3,6 +3,7 @@ package com.hdc.web.service;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
 import com.hdc.entity.dto.request.estate.SearchEstateRequest;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.web.utils.RestTemplateUtils;
@@ -23,6 +24,13 @@ public class EstateService {
     public DataResult<PageInfo<EstatePo>> searchEstate(SearchEstateRequest request) {
         DataResult<PageInfo<EstatePo>> result = new DataResult<PageInfo<EstatePo>>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_SEARCHESTATE, request, result.getClass());
+        return result;
+    }
+
+    public DataResult<EstatePo> queryEstateDetail(GetEstateByIdRequest request){
+
+        DataResult<EstatePo> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_GETESTATEBYID, request, result.getClass());
         return result;
     }
 

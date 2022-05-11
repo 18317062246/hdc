@@ -36,48 +36,40 @@
                         <!-- 各种表单选择框 -->
                         <div>
                             <el-select size="mini" clearable placeholder="城市">
-                                <el-option value="010" label="北京"></el-option>
-                                <el-option value="021" label="上海"></el-option>
                             </el-select>
-                            <el-select size="mini" clearable placeholder="行政区">
+                            <el-select size="mini" clearable placeholder="行政区" v-model="districtID">
                                 <c:forEach items="${districtViewModel}" var="model">
                                     <el-option value="${model.districtID}" label="${model.districtName}"></el-option>
                                 </c:forEach>
                             </el-select>
                             <el-select size ="mini" clearable placeholder="地理片区">
-                                <el-option value="010" label="北京"></el-option>
-                                <el-option value="021" label="上海"></el-option>
                             </el-select>
                             <el-select size="mini" clearable placeholder="类型">
-                                <el-option value="010" label="北京"></el-option>
-                                <el-option value="021" label="上海"></el-option>
                             </el-select>
                             <el-select size="mini" clearable placeholder="物业类型">
-                                <el-option value="010" label="北京"></el-option>
-                                <el-option value="021" label="上海"></el-option>
                             </el-select>
-                            <el-select size="mini" clearable placeholder="地铁线路">
+                            <el-select size="mini" clearable placeholder="地铁线路" v-model="lineID">
                                 <c:forEach items="${linePos}" var="linePo">
                                     <el-option value="${linePo.lineID}" label="${linePo.lineName}"></el-option>
                                 </c:forEach>
                             </el-select>
                             <el-select size="mini" clearable placeholder="楼盘名">
-                                <el-option value="010" label="北京"></el-option>
-                                <el-option value="021" label="上海"></el-option>
                             </el-select>
 
                             <el-select size="mini" clearable placeholder="对口学校">
-                                <el-option value="010" label="北京"></el-option>
-                                <el-option value="021" label="上海"></el-option>
                             </el-select>
 
-                            <el-button type="danger" size="mini">搜索</el-button>
+                            <el-button type="danger" size="mini" @click="searchEstateApi">搜索</el-button>
                             <el-button type="primary" size="mini">重置</el-button>
                         </div>
                         <!-- 下方表格 -->
                         <div>
                             <el-table :data="tableData" stripe style="width: 100%" size="mini">
-                                <el-table-column prop="estateName" label="楼盘名称"></el-table-column>
+                                <el-table-column prop="estateName" label="楼盘名称">
+                                    <template slot-scope="tableData">
+                                        <a :href="'/estateManage/getEstateById?estateId='+tableData.row.estateID+''" target="_blank">{{tableData.row.estateName}}</a>
+                                    </template>
+                                </el-table-column>
                                 <el-table-column prop="districtName" label="城区"></el-table-column>
                                 <el-table-column prop="zoneName" label="地理片区"></el-table-column>
                                 <el-table-column prop="detailAddress" label="地址"></el-table-column>
@@ -112,6 +104,8 @@
         el: '#app',
         data() {
             return {
+                districtID: '',
+                lineID: '',
                 currentPage: 1,  // 当前页码
                 pageSize: 20,  // 每页显示的行数
                 tableData: ''
@@ -119,12 +113,14 @@
         },
 
         mounted() {
-            this.jurisdictionApi()
+            this.searchEstateApi()
         },
         methods: {
             //请求列表数据接口
-            jurisdictionApi() {
+            searchEstateApi() {
                 let datas = {
+                    districtID: this.districtID,
+                    lineID: this.lineID,
                     pageIndex: this.currentPage,
                     pageSize: this.pageSize
                 }
@@ -146,13 +142,13 @@
             handleSizeChange: function (size) {
                 this.pageSize = size
                 console.log(this.pageSize) // 每页下拉显示数据
-                this.jurisdictionApi();
+                this.searchEstateApi();
             },
             // current-change	currentPage 改变时会触发	当前页currentPage
             handleCurrentChange: function (currentPage) {
                 this.currentPage = currentPage
                 console.log(this.currentPage) // 点击第几页
-                this.jurisdictionApi();
+                this.searchEstateApi();
             },
         },
     })
