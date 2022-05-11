@@ -23,7 +23,7 @@ import com.hdc.web.utils.RestTemplateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
+import java.util.List;
 
 @Service
 public class DictionaryService {
@@ -648,32 +648,5 @@ public class DictionaryService {
         return ConvertUtils.EnumItemPosToPropertyUsageViews(result) ;
     }
 
-    public PagingResult<HouseModelTypeView> queryHouseModelTypeList(SearchEnumItemRequest request) {
 
-        DataResult<List<EnumItemPo>> result = new DataResult<>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
-        return ConvertUtils.EnumItemPosToHouseModelTypeViews(result);
-    }
-
-    public PagingResult<RoomTypeView> queryRoomTypeList(SearchEnumItemRequest request) {
-        DataResult<List<EnumItemPo>> result = new DataResult<>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
-        return ConvertUtils.EnumItemPosToRoomTypeViews(result);
-    }
-
-    public PagingResult<HouseModelInfoView> queryHouseModelInfoList(String houseModelType,String roomtype) {
-        List<HouseModelInfoView> houseModelInfoViews = new ArrayList<>();
-        houseModelInfoViews.add(new HouseModelInfoView("三室一厅","https://img0.baidu.com/it/u=2862534777,914942650&fm=253&f=JPEG"));
-        houseModelInfoViews.add(new HouseModelInfoView("四室一厅","https://img0.baidu.com/it/u=2862534777,914942650&fm=253&f=JPEG"));
-        houseModelInfoViews.add(new HouseModelInfoView("四室3厅","https://img0.baidu.com/it/u=2862534777,914942650&fm=253&f=JPEG"));
-        if (true) {
-            PagingResult<HouseModelInfoView> pagingResult = new PagingResult<>();
-            pagingResult.setData(houseModelInfoViews);
-            return pagingResult;
-        }
-        HashMap<String, String> paramMap = new HashMap<>();
-        PagingResult<HouseModelInfoView> result = new PagingResult<>();
-        result = restTemplateUtils.post("", paramMap, result.getClass());
-        return result;
-    }
 }

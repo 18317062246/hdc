@@ -99,6 +99,8 @@ public class HdcServiceUrls {
     public static final String URL_ESTATE_ADDESTATE = "/estate/addEstate";
     public static final String URL_ESTATE_EDITESTATE = "/estate/editEstate";
     public static final String URL_ESTATE_DELETEESTATE = "/estate/deleteEstate";
+    public static final String URL_ESTATE_GETHOUSETYPEIMG = "/estate/getHouseTypeImg";
+
 
 
     public static final String URL_BUILDING_SEARCHBUILDING = "/building/searchBuilding";
@@ -106,6 +108,10 @@ public class HdcServiceUrls {
     public static final String URL_BUILDING_GETBUILDINGBYID = "/building/getBuildingById";
 
     public static final String URL_BUILDING_DELETEBUILDINGBYID = "/building/deleteBuilding";
+
+    public static final String URL_BUILDING_BATCHADDBUILDING = "/building/batchAddBuilding";
+
+    public static final String URL_BUILDING_EDITBUILDING = "/building/editBuilding";
 
 
     public static final String URL_BUILDINGFLOOR_GETBUILDINGFLOORBYBUILDINGID = "/buildingFloor/getBuildingFloorByBuildingId";
@@ -126,7 +132,9 @@ public class HdcServiceUrls {
     public static final String URL_HOUSE_BATCHGENERATEHOUSE = "/house/batchGenerateHouse";
     public static final String URL_HOUSE_DELETEHOUSE = "/house/deleteHouse";
     public static final String URL_HOUSE_CANCELHOUSETYPEIMGLINK = "/house/cancelHouseTypeImgLink";
-    public static final String URL_HOUSE_BATCHUPDATEHOUSE = " /house/batchUpdateHouse";
+    public static final String URL_HOUSE_BATCHUPDATEHOUSE = "/house/batchUpdateHouse";
+    public static final String URL_HOUSE_SETHOUSETYPEIMGLINK = "/house/setHouseTypeImgLink";
+
 
 
     /** 业务行政区搜索 */

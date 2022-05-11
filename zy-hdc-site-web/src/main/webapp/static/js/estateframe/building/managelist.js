@@ -528,8 +528,10 @@ $(function () {
                 var field = [];
                 for (var i = 0; i < arr.length; i++) {
                     var obj = arr[i];
-                    if (obj != null)
+                    if (obj != null){
+                        obj["estateID"]=estateID;
                         field.push(obj);
+                    }
                 }
 
                 buttonConfirmAjax($("#saveAddBuildingHtml"), function (callback) {
@@ -572,10 +574,12 @@ $(function () {
                 form = layui.form;
 
             form.on("submit(editEstateFrameBuildingDetail)", function (data) {
-
                 data.field["buildingID"] = buildingID;
+                var list=[];
+                list.push(data.field);
+
                 buttonConfirmAjax($("#editEstateFrameBuildingDetail"), function (callback) {
-                    ajaxDataResult($, "/estateframe/building/detail/edit", data.field, function (data) {
+                    ajaxDataResult($, "/estateframe/building/detail/edit", list, function (data) {
                         callback(data);
                     })
                 })
@@ -868,9 +872,16 @@ $(function () {
 //栋作详情
 var renderEstateFrameBuildingDetail = function (data) {
     $("#buildingName").val(data.result.buildingName);
+    $("#certName").val(data.result.certName);
+    $("#startFloor").val(data.result.startFloor);
+    $("#totalFloors").val(data.result.totalFloors);
+    $("#completeYear").val(data.result.completeYear);
+    $("#roomNoRule").val(data.result.roomNoRule);
+    $('#denyAdd').prop("checked", data.result.denyAdd);
+    $('#denyDelete').prop("checked", data.result.denyDelete);
 }
 var queryEstateFrameBuildingDetail = function (buildingID, callback) {
-    ajaxDataResult($, "/estateframe/building/detail", {"buildingID": buildingID}, function (data) {
+    ajaxDataResult($, "/estateframe/building/detail", {"buildingId": buildingID}, function (data) {
         callback(data);
     })
 }

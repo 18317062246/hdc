@@ -4,13 +4,12 @@ import com.github.pagehelper.PageInfo;
 import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
-import com.hdc.entity.dto.request.building.DeleteBuildingRequest;
-import com.hdc.entity.dto.request.building.EditBuildingRequest;
-import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
-import com.hdc.entity.dto.request.building.SearchBuildingRequest;
+import com.hdc.entity.dto.request.building.*;
 import com.hdc.entity.dto.request.buildingFloor.*;
 import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
-import com.hdc.entity.dto.request.estateFrame.BindHouseModelImageRequest;
+import com.hdc.entity.dto.request.estate.GetHouseTypeImgReguest;
+import com.hdc.entity.dto.request.estateFrame.BindHouseTypeImageRequest;
+import com.hdc.entity.dto.request.estateFrame.QueryHouseTypeImageListRequest;
 import com.hdc.entity.dto.request.estateFrame.QueryRoomGroupByFloorListRequest;
 import com.hdc.entity.dto.request.house.*;
 import com.hdc.entity.po.building.BuildingFloorPo;
@@ -18,6 +17,8 @@ import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.house.GenerateHousePo;
 import com.hdc.entity.po.house.HousePo;
+import com.hdc.entity.po.house.HouseTypeImgPo;
+import com.hdc.entity.po.house.SetHouseTypeImgLinkPo;
 import com.hdc.entity.vo.*;
 import com.hdc.web.utils.ConvertUtils;
 import com.hdc.web.utils.RestTemplateUtils;
@@ -54,18 +55,48 @@ public class EstateFrameService {
 
     public DataResult<Boolean> editEstateFrameBuildingDetail(List<EstateFrameBuildingDetailView> views){
         DataResult<Boolean> result = new DataResult<>();
+        BatchAddBuildingRequest batchAddBuildingRequest=new BatchAddBuildingRequest();
+        List<BuildingPo> buildings=new ArrayList<>();
+        Boolean isEdit=false;
         for (EstateFrameBuildingDetailView view : views){
-            if(view.getEstateID()>0){
+            if(view.getBuildingID()>0){
+                isEdit=true;
                 EditBuildingRequest editBuildingRequest=new EditBuildingRequest();
                 BuildingPo buildingPo=new BuildingPo();
                 buildingPo.setBuildingName(view.getBuildingName());
-
+                buildingPo.setCertName(view.getCertName());
+                buildingPo.setStartFloor(view.getStartFloor());
+                buildingPo.setTotalFloors(view.getTotalFloors());
+                buildingPo.setCompleteYear(view.getCompleteYear());
+                buildingPo.setRoomNoRule(view.getRoomNoRule());
+                buildingPo.setDenyAdd(view.getDenyAdd());
+                buildingPo.setDenyDelete(view.getDenyDelete());
+                buildingPo.setBuildingID(view.getBuildingID());
+                buildingPo.setEstateID(view.getEstateID());
                 editBuildingRequest.setModel(buildingPo);
 
-                result = restTemplateUtils.post("", editBuildingRequest, result.getClass());
+                result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_EDITBUILDING, editBuildingRequest, result.getClass());
+            }
+            else{
+                BuildingPo buildingPo=new BuildingPo();
+                buildingPo.setBuildingName(view.getBuildingName());
+                buildingPo.setCertName(view.getCertName());
+                buildingPo.setStartFloor(view.getStartFloor());
+                buildingPo.setTotalFloors(view.getTotalFloors());
+                buildingPo.setCompleteYear(view.getCompleteYear());
+                buildingPo.setRoomNoRule(view.getRoomNoRule());
+                buildingPo.setDenyAdd(view.getDenyAdd());
+                buildingPo.setDenyDelete(view.getDenyDelete());
+                buildingPo.setBuildingID(view.getBuildingID());
+                buildingPo.setEstateID(view.getEstateID());
+                buildings.add(buildingPo);
             }
         }
 
+        if(isEdit==false){
+            batchAddBuildingRequest.setBuildings(buildings);
+            result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_BATCHADDBUILDING, batchAddBuildingRequest, result.getClass());
+        }
 
 
         return result;
@@ -257,13 +288,25 @@ public class EstateFrameService {
 
     }
 
-    public DataResult<Boolean> bindHouseModelImage(BindHouseModelImageRequest request){
+    public DataResult<Boolean> bindHouseTypeImage(BindHouseTypeImageRequest request) {
         DataResult<Boolean> result = new DataResult<>();
-        if(request.getState()==1){
+        if (request.getState() == 1) {
+            SetHouseTypeImgLinkRequest setHouseTypeImgLinkRequest=new SetHouseTypeImgLinkRequest();
+            List<SetHouseTypeImgLinkPo> setHouseTypeImgLinkPos=new ArrayList<>();
 
-        }
-        else{
-            CancelHouseTypeImgLinkRequest cancelHouseTypeImgLinkRequest=new CancelHouseTypeImgLinkRequest();
+            for (Long roomCode :request.getRoomCodes()){
+                for (Long houseTypeImgID  :request.getHouseTypeImgIDs()){
+                    SetHouseTypeImgLinkPo setHouseTypeImgLinkPo=new SetHouseTypeImgLinkPo();
+                    setHouseTypeImgLinkPo.setHouseID(roomCode);
+                    setHouseTypeImgLinkPo.setHouseTypeImgID(houseTypeImgID);
+                    setHouseTypeImgLinkPos.add(setHouseTypeImgLinkPo);
+                }
+
+            }
+            setHouseTypeImgLinkRequest.setHouseTypeImgs(setHouseTypeImgLinkPos);
+            result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_CANCELHOUSETYPEIMGLINK, setHouseTypeImgLinkRequest, result.getClass());
+        } else {
+            CancelHouseTypeImgLinkRequest cancelHouseTypeImgLinkRequest = new CancelHouseTypeImgLinkRequest();
             cancelHouseTypeImgLinkRequest.setHouseIds(request.getRoomCodes());
             result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_CANCELHOUSETYPEIMGLINK, cancelHouseTypeImgLinkRequest, result.getClass());
         }
@@ -276,5 +319,34 @@ public class EstateFrameService {
         DataResult<Boolean> result = new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_BATCHUPDATEHOUSE, request, result.getClass());
         return result;
+    }
+
+    public PagingResult<HouseTypeImgView> queryHouseTypeImageList(QueryHouseTypeImageListRequest request) {
+        GetHouseTypeImgReguest getHouseTypeImgReguest=new GetHouseTypeImgReguest();
+        getHouseTypeImgReguest.setEstateId(request.getEstateId());
+
+        DataResult<List<HouseTypeImgPo>> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_GETHOUSETYPEIMG, getHouseTypeImgReguest, result.getClass());
+        return ConvertUtils.HouseTypeImgPoPosToHouseTypeImgViews(result, request);
+    }
+
+    public  PagingResult<HouseTypeImageGroupView> queryHouseTypeImageGroupList(QueryHouseTypeImageListRequest request){
+        PagingResult<HouseTypeImgView> houseTypeImgViewPagingResult= queryHouseTypeImageList(request);
+        if(houseTypeImgViewPagingResult.getResultNo()==0){
+
+            List<HouseTypeImageGroupView> houseTypeImageGroupViews=new ArrayList<>();
+            Map<String, List<HouseTypeImgView>> stringListMap= houseTypeImgViewPagingResult.getData().stream().collect(Collectors.groupingBy(HouseTypeImgView::getHouseTypeName));
+            stringListMap.forEach((String key, List<HouseTypeImgView> values) ->
+            {
+                HouseTypeImageGroupView houseTypeImageGroupView=new HouseTypeImageGroupView();
+                houseTypeImageGroupView.setHouseTypeName(key);
+                houseTypeImageGroupViews.add(houseTypeImageGroupView);
+            });
+
+            return PagingResult.Success(houseTypeImageGroupViews);
+        }
+        else{
+            return PagingResult.Fail(houseTypeImgViewPagingResult);
+        }
     }
 }

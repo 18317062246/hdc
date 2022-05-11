@@ -13,6 +13,7 @@ $(function () {
         layer.msg("缺少参数", { icon: 2 });
         return;
     }
+    var estateID = getQueryString("estateID");
     queryEstateFrameBuildingDetail(buildingID, function (data) {
         renderEstateFrameBuildingDetail(data);
     });
@@ -31,13 +32,13 @@ $(function () {
             area: ['810px', '500px'],
             content: $(".layoutPicHtml").html()
         });
-        bindHouseModelType();
-        bindRoomType();
+        bindHouseTypeImageGroup();
+        //bindRoomType();
         //取消添加地理片区
         $(".layoutPicCancel").click(function() {
             layer.close(index);
         })
-        queryHouseModelInfoList(null, null, renderHouseModelInfoList);
+        queryHouseTypeImageList(null, null, renderHouseTypeImageList);
         layui.use('upload', function(){
             var upload = layui.upload;
 
@@ -109,7 +110,7 @@ $(function () {
         var data={'roomCodes':roomCodes,'state':0};
 
         buttonConfirmAjax($("#manageEdit"), function (callback) {
-            ajaxDataResult($, "/estateframe/housemodel/bindimage", data, function (data) {
+            ajaxDataResult($, "/estateframe/housetype/bindimage", data, function (data) {
                 callback(data);
             })
         })
@@ -118,7 +119,7 @@ $(function () {
 
 
     var tempTotalCount = -1;
-    var queryHouseModelInfoList = function (data, first, callback) {
+    var queryHouseTypeImageList = function (data, first, callback) {
         if (first == true) {
             callback(data);
         } else {
@@ -126,17 +127,16 @@ $(function () {
             var $ = layui.jquery;
             var selectHousemodeltype = $("#selectHousemodeltype").val();
             var selectRoomType = $("#selectRoomType").val();
-            ajaxPagingResult($, "/dictionary/housemodel/info/list", {
-                "pageIndex": 1,
-                "pageSize": 100,
-                "houseModelType": selectHousemodeltype,
+            ajaxPagingResult($, "/estateframe/housetype/image/list", {
+                "estateId": estateID,
+                "houseTypeName": selectHousemodeltype,
                 "roomtype": selectRoomType
             }, function (data) {
                 callback(data);
             })
         }
     }
-    var renderHouseModelInfoList = function (data) {
+    var renderHouseTypeImageList = function (data) {
         var laypage = layui.laypage;
         layui.use(['laypage'], function () {
             laypage.render({
@@ -149,15 +149,15 @@ $(function () {
                 , prev: '上一页'
                 , next: '下一页'
                 , jump: function (obj, first) {
-                    jumpHouseModelInfoList(obj, first, data);
+                    jumpHouseTypeImageList(obj, first, data);
                 }
             });
         });
     }
-    var jumpHouseModelInfoList = function (obj, first, data) {
+    var jumpHouseTypeImageList = function (obj, first, data) {
         pageIndex = obj.curr;
         pageSize = obj.limit
-        queryHouseModelInfoList(data, first, function (data) {
+        queryHouseTypeImageList(data, first, function (data) {
 
             if (data.data.length > 0) {
                 $("#layoutImg-top").empty();
@@ -169,17 +169,17 @@ $(function () {
                 var form = layui.form;
                 form.render("checkbox");
             });
-            checkHouseModelInfoList(first, data);
+            checkHouseTypeImageList(first, data);
         });
     }
-    var checkHouseModelInfoList = function (first, data) {
+    var checkHouseTypeImageList = function (first, data) {
         console.log("数量对比 " + (tempTotalCount - data.totalCount));
         if ((tempTotalCount - data.totalCount) == 0) {
             console.log("数量无变化 " + tempTotalCount + " " + data.totalCount);
         } else {
             if (first != true) {
                 console.log("数量有变化 " + tempTotalCount + " " + data.totalCount);
-                queryHouseModelInfoList(null, null, render);
+                queryHouseTypeImageList(null, null, render);
             } else {
                 console.log("数量有变化但第一次 " + tempTotalCount + " " + data.totalCount);
             }
@@ -190,7 +190,7 @@ $(function () {
     //搜索户型图
     $("body").on("click", "#selectSearch", function () {
         pageIndex = 1;
-        queryHouseModelInfoList(null, null, renderHouseModelInfoList);
+        queryHouseTypeImageList(null, null, renderHouseTypeImageList);
     })
 
     //点击户型图
@@ -245,15 +245,15 @@ $(function () {
             data.field["buildingID"]=buildingID;
             data.field["state"]=1;
             var child = $(data.elem).parents('form').find('.layoutCard-one');
-            var ids=[];
+            var houseTypeImgIDs=[];
             child.each(function (index, item) {
                 var check = $(this).attr("check");
                 if(check=="1"){
-                    var id = $(this).attr("id");
-                    ids.push(id)
+                    var houseTypeImgID = $(this).attr("houseTypeImgID");
+                    houseTypeImgIDs.push(houseTypeImgID)
                 }
             });
-            data.field["ids"]=ids;
+            data.field["houseTypeImgIDs"]=houseTypeImgIDs;
 
             var roomCodes=[]
             var child = $('body').find('.cellCheckRoom');
@@ -266,7 +266,7 @@ $(function () {
             data.field["roomCodes"]=roomCodes;
 
             buttonConfirmAjax($("#manageEdit"), function (callback) {
-                ajaxDataResult($, "/estateframe/housemodel/bindimage", data.field, function (data) {
+                ajaxDataResult($, "/estateframe/housetype/bindimage", data.field, function (data) {
                     callback(data);
                 })
             })
@@ -279,12 +279,13 @@ $(function () {
     });
 })
 
-var bindHouseModelType=function(){
-    ajaxPagingResult($,"/dictionary/housemodeltype/list",null,function (data) {
+var bindHouseTypeImageGroup=function(){
+    var estateID = getQueryString("estateID");
+    ajaxPagingResult($,"/estateframe/housetype/image/group/list", {"estateId":estateID},function (data) {
         var selectHousemodeltype =$("select[name='selectHousemodeltype']")[0];
-        $(selectHousemodeltype).html("<option value='-1'>请选择</opton>");
+        $(selectHousemodeltype).html("<option value='-1'>-全部-</opton>");
         $(data.data).each(function (i, e) {
-            $(selectHousemodeltype).append("<option value='" + e.houseModelTypeName + "'>" +e.houseModelTypeName + "</option>");
+            $(selectHousemodeltype).append("<option value='" + e.houseTypeName + "'>" +e.houseTypeName + "</option>");
         });
         layui.use('form', function () {
             var form = layui.form;
@@ -293,7 +294,7 @@ var bindHouseModelType=function(){
     })
 }
 
-var bindRoomType=function(){
+/*var bindRoomType=function(){
     ajaxPagingResult($,"/dictionary/roomtype/list",null,function (data) {
         var selectRoomType =$("select[name='selectRoomType']")[0];
         $(selectRoomType).html("<option value='-1'>请选择</opton>");
@@ -305,7 +306,7 @@ var bindRoomType=function(){
             form.render("select");
         });
     })
-}
+}*/
 
 var queryEstateFrameBuildingDetail = function (buildingID, callback) {
     ajaxDataResult($, "/estateframe/building/detail", {"buildingId": buildingID}, function (data) {

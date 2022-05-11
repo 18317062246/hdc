@@ -6,8 +6,8 @@ import lombok.Data;
 import java.util.List;
 
 @Data
-public class BindHouseModelImageRequest {
-    private List<Integer> ids;
+public class BindHouseTypeImageRequest {
+    private List<Long> houseTypeImgIDs;
 
     private List<Long> roomCodes;
 

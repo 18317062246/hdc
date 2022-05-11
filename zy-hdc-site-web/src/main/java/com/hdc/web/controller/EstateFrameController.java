@@ -7,7 +7,8 @@ import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
 import com.hdc.entity.dto.request.building.SearchBuildingRequest;
 import com.hdc.entity.dto.request.buildingFloor.*;
 import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
-import com.hdc.entity.dto.request.estateFrame.BindHouseModelImageRequest;
+import com.hdc.entity.dto.request.estateFrame.BindHouseTypeImageRequest;
+import com.hdc.entity.dto.request.estateFrame.QueryHouseTypeImageListRequest;
 import com.hdc.entity.dto.request.estateFrame.QueryRoomGroupByFloorListRequest;
 import com.hdc.entity.dto.request.house.BatchUpdateHouseRequest;
 import com.hdc.entity.dto.request.house.DeleteHouseRequest;
@@ -175,10 +176,10 @@ public class EstateFrameController {
         return pagingResult;
     }
 
-    @PostMapping("/housemodel/bindimage")
+    @PostMapping("/housetype/bindimage")
     @ResponseBody
-    public DataResult<Boolean> bindHouseModelImage(@RequestBody BindHouseModelImageRequest request) {
-        DataResult<Boolean> dataResult = estateFrameService.bindHouseModelImage(request);
+    public DataResult<Boolean> bindHouseTypeImage(@RequestBody BindHouseTypeImageRequest request) {
+        DataResult<Boolean> dataResult = estateFrameService.bindHouseTypeImage(request);
         return dataResult;
     }
 
@@ -187,5 +188,19 @@ public class EstateFrameController {
     public DataResult<Boolean> batchEditRoomDetail(@RequestBody BatchUpdateHouseRequest request) {
         DataResult<Boolean> dataResult = estateFrameService.batchEditRoomDetail(request);
         return dataResult;
+    }
+
+    @PostMapping("/housetype/image/list")
+    @ResponseBody
+    public PagingResult<HouseTypeImgView> queryHouseTypeImageList(@RequestBody QueryHouseTypeImageListRequest request){
+        PagingResult<HouseTypeImgView> pagingResults= estateFrameService.queryHouseTypeImageList(request);
+        return pagingResults;
+    }
+
+    @PostMapping("/housetype/image/group/list")
+    @ResponseBody
+    public PagingResult<HouseTypeImageGroupView> queryHouseTypeImageGroupList(@RequestBody QueryHouseTypeImageListRequest request){
+        PagingResult<HouseTypeImageGroupView> pagingResults= estateFrameService.queryHouseTypeImageGroupList(request);
+        return pagingResults;
     }
 }

@@ -1112,6 +1112,13 @@ body {
     border-radius: 6px !important;
     border: 1px solid #E0E0E0 !important;
 }
+.inputSize {
+    width: 160px !important;
+    height: 26px !important;
+    border-radius: 6px !important;
+    border: 1px solid #E0E0E0 !important;
+}
+
 .buildingAdress {
 
 }

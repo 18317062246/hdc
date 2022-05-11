@@ -75,24 +75,4 @@ public class DictController {
         return pagingResults;
     }
 
-    @PostMapping("/housemodeltype/list")
-    @ResponseBody
-    public PagingResult<HouseModelTypeView> queryHouseModelTypeList(@RequestBody SearchEnumItemRequest request){
-        PagingResult<HouseModelTypeView> pagingResults= dictionaryService.queryHouseModelTypeList(request);
-        return pagingResults;
-    }
-
-    @PostMapping("/roomtype/list")
-    @ResponseBody
-    public PagingResult<RoomTypeView> queryRoomTypeList(@RequestBody SearchEnumItemRequest request){
-        PagingResult<RoomTypeView> pagingResults= dictionaryService.queryRoomTypeList(request);
-        return pagingResults;
-    }
-
-    @PostMapping("/housemodel/info/list")
-    @ResponseBody
-    public PagingResult<HouseModelInfoView> queryHouseModelInfoList(String houseModelType,String roomtype){
-        PagingResult<HouseModelInfoView> pagingResults= dictionaryService.queryHouseModelInfoList(houseModelType,roomtype);
-        return pagingResults;
-    }
 }

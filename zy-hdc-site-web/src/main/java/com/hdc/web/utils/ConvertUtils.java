@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
+import com.hdc.entity.dto.request.estateFrame.QueryHouseTypeImageListRequest;
 import com.hdc.entity.po.baseInfo.*;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
@@ -11,6 +12,7 @@ import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.estate.EstatePeerCompanyEstatePo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.house.HousePo;
+import com.hdc.entity.po.house.HouseTypeImgPo;
 import com.hdc.entity.vo.*;
 
 import java.util.ArrayList;
@@ -70,7 +72,9 @@ public class ConvertUtils {
                     for (T t : ts) {
                         if (t != null) {
                             K k = callbackFunction.nextFunction((J) t);
-                            ks.add(k);
+                            if(k!=null){
+                                ks.add(k);
+                            }
                         }
                     }
                 }
@@ -224,31 +228,7 @@ public class ConvertUtils {
         return DataResultListToPagingResult(dataResult, callbackFunction);
     }
 
-    public static PagingResult<HouseModelTypeView> EnumItemPosToHouseModelTypeViews(DataResult<List<EnumItemPo>> dataResult){
-        Function<LinkedHashMap, HouseModelTypeView> callbackFunction = (hashmap) -> {
-            ObjectMapper objectMapper = new ObjectMapper();
-            EnumItemPo model=objectMapper.convertValue(hashmap,EnumItemPo.class);
 
-            HouseModelTypeView view = new HouseModelTypeView();
-            view.setHouseModelTypeID(model.getItemID());
-            view.setHouseModelTypeName(model.getItemName());
-            return view;
-        };
-        return DataResultListToPagingResult(dataResult, callbackFunction);
-    }
-
-    public static PagingResult<RoomTypeView> EnumItemPosToRoomTypeViews(DataResult<List<EnumItemPo>> dataResult){
-        Function<LinkedHashMap, RoomTypeView> callbackFunction = (hashmap) -> {
-            ObjectMapper objectMapper = new ObjectMapper();
-            EnumItemPo model=objectMapper.convertValue(hashmap,EnumItemPo.class);
-
-            RoomTypeView view = new RoomTypeView();
-            view.setRoomTypeID(model.getItemID());
-            view.setRoomTypeName(model.getItemName());
-            return view;
-        };
-        return DataResultListToPagingResult(dataResult, callbackFunction);
-    }
 
     public static DataResult<EstateFrameDetailView>  EstatePoToCommunityDetailView(DataResult<EstatePo> dataResult){
         Function<LinkedHashMap, EstateFrameDetailView> callbackFunction = (hashmap) -> {
@@ -408,5 +388,29 @@ public class ConvertUtils {
         estatePeerCompanyEstatePos.add(estatePo2);
         estatePeerCompanyEstatePos.add(estatePo3);
         return estatePeerCompanyEstatePos;
+    }
+
+
+    public static PagingResult<HouseTypeImgView> HouseTypeImgPoPosToHouseTypeImgViews(DataResult<List<HouseTypeImgPo>> dataResult, QueryHouseTypeImageListRequest request ) {
+        Function<LinkedHashMap, HouseTypeImgView> callbackFunction = (hashmap) -> {
+            ObjectMapper objectMapper = new ObjectMapper();
+            HouseTypeImgPo model = objectMapper.convertValue(hashmap, HouseTypeImgPo.class);
+
+            if(request.getRoomtype()!=null&&request.getRoomtype()!="-1" && Integer.parseInt(request.getRoomtype())!=model.getRoomNumber()){
+                return null;
+            }
+
+            if(request.getHouseTypeName()!=null&&request.getHouseTypeName()!="-1" && request.getHouseTypeName()!=model.getHouseTypeName()){
+                return null;
+            }
+
+            HouseTypeImgView view = new HouseTypeImgView();
+            view.setImageUrl(model.getImgPath());
+            view.setRoomNumber("房型："+model.getRoomNumber()+"室"+model.getToiletNumber()+"卫"+model.getHallNumber()+"厅"+model.getBalconyNumber()+"阳");
+            view.setHouseTypeImgID(model.getHouseTypeImgID());
+            view.setHouseTypeName(model.getHouseTypeName());
+            return view;
+        };
+        return DataResultListToPagingResult(dataResult, callbackFunction);
     }
 }

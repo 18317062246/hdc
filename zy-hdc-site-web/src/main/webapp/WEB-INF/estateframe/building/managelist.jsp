@@ -393,11 +393,11 @@
             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
                 <div class="CheckBox">
                     <div class="CheckBox-one">
-                        <input type="checkbox" id="cbx1" title="禁增新增" name="cbx1" lay-filter="cbx1" lay-skin="primary" checked/>
+                        <input type="checkbox" id="denyAdd" title="禁增新增" name="denyAdd" lay-filter="denyAdd" lay-skin="primary" checked/>
                     </div>
 
                     <div class="CheckBox-two">
-                        <input type="checkbox" id="cbx2" title="禁增删除" name="cbx2" lay-filter="cbx2" lay-skin="primary" checked/>
+                        <input type="checkbox" id="denyDelete" title="禁增删除" name="denyDelete" lay-filter="denyDelete" lay-skin="primary" checked/>
                     </div>
                 </div>
                 <div class="inputBox">
@@ -409,31 +409,31 @@
                         </div>
                         <div class="layui-inline">
                             <p>栋座产证名</p>
-                            <input type="text" placeholder="" id="inputSize" class="layui-input" />
+                            <input type="text" placeholder="" id="certName" name="certName" class="layui-input inputSize" />
                         </div>
                     </div>
                     <div class="inputBox-two">
                         <div class="layui-inline">
                             <p>起始层</p>
                             <span>（必填）</span>
-                            <input type="text" placeholder="" id="inputSize" class="layui-input" />
+                            <input type="text" placeholder="" id="startFloor" name="startFloor" class="layui-input inputSize" />
                         </div>
 
                         <div class="layui-inline">
                             <p>总层数</p>
                             <span>（必填）</span>
-                            <input type="text" placeholder="" id="inputSize" class="layui-input" />
+                            <input type="text" placeholder="" id="totalFloors" class="layui-input inputSize" />
                         </div>
                     </div>
                     <div class="inputBox-three">
                         <div class="layui-inline">
                             <p>竣工年代</p>
-                            <input type="text" placeholder="" id="inputSize" class="layui-input" />
+                            <input type="text" placeholder="" id="completeYear" class="layui-input inputSize" />
                         </div>
                         <div class="layui-inline">
                             <p>房号规则</p>
                             <span>（必填）</span>
-                            <input type="text" placeholder="" id="inputSize" class="layui-input" />
+                            <input type="text" placeholder="" id="roomNoRule" class="layui-input inputSize" />
                         </div>
                     </div>
                     <div class="buildingAdress">

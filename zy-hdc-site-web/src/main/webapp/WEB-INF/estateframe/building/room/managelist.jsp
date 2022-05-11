@@ -73,6 +73,15 @@
                         <label class="layui-form-label borderNone">房型</label>
                         <div class="layui-input-block">
                             <select name="selectRoomType" id="selectRoomType" lay-verify="required"  lay-filter="selectRoomType">
+                                        <option value="-1">全部</option>
+                                        <option value="1">一室</option>
+                                        <option value="2">二室</option>
+                                        <option value="3">三室</option>
+                                        <option value="4">四室</option>
+                                        <option value="5">五室</option>
+                                        <option value="6">六室</option>
+                                        <option value="7">七室</option>
+                                        <option value="8">八室</option>
                             </select>
                         </div>
                     </div>
@@ -136,7 +145,7 @@
 
 <script id="tmplImage" type="text/x-jquery-tmpl">
 
-                        <div class="layoutCard-one" id=1 id="layoutCard-one">
+                        <div class="layoutCard-one" houseTypeImgID="{{= houseTypeImgID}}" id="layoutCard-one">
                             <div class="layoutCardImg">
                                 <img src="{{= imageUrl}}">
                                 <p class="layoutFont">房型：{{= roomNumber}}</p>
