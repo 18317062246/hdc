@@ -17,7 +17,7 @@
                         </a>
                     </div>
                     <div class="menu-wrapper">
-                        <a href="/dictionaryList/district">
+                        <a href="/dictionaryManage/district">
                             <li class="el-menu-item">
                                 <div class="menu-title">字典参数</div>
                             </li>

@@ -6,7 +6,7 @@ layui.use(['element', 'laypage', 'layer', 'form'], function () {
         layer = layui.layer;
     $.ajax({
         type: "POST",
-        url: "/dictionaryList/district/searchDistrict",
+        url: "/dictionaryManage/district/searchDistrict",
         dataType : 'json',
         contentType: "application/json;charset=utf-8",
         data: JSON.stringify({ "pageIndex": 1, "pageSize": 1000, "districtNameMatch": "" }),
@@ -24,7 +24,7 @@ layui.use(['element', 'laypage', 'layer', 'form'], function () {
     });
     $.ajax({
         type: "POST",
-        url: "/dictionaryList/regions/searchBusinessZone",
+        url: "/dictionaryManage/regions/searchBusinessZone",
         dataType : 'json',
         contentType: "application/json;charset=utf-8",
         data: JSON.stringify({ "pageIndex": 1, "pageSize": 1000}),

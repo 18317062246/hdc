@@ -26,7 +26,7 @@ import javax.annotation.Resource;
 import java.util.List;
 
 @Controller
-@RequestMapping("dictionaryList")
+@RequestMapping("dictionaryManage")
 public class DictionaryController {
 
     @Autowired
@@ -40,11 +40,13 @@ public class DictionaryController {
      *
      * @return
      */
-    @GetMapping("district")
-    public String district(Model model) {
-        model.addAttribute("urlRouteName","dictionaryList");
-        model.addAttribute("Title","字典参数");
-        return "dictionaryManage/district";
+    @GetMapping("index")
+    public String index(Model model) {
+        GetAllBusinessDistrictRequest request = new GetAllBusinessDistrictRequest();
+        request.setBusinessDistrictName("");
+        DataResult<List<BusinessDistrictPo>> dataResult = dictionaryService.getAllBusinessDistrict(request);
+        model.addAttribute("businessDistrictPos", dataResult.getResult());
+        return "dictionaryManage/index";
     }
 
     @PostMapping("district/searchDistrict")
@@ -90,7 +92,7 @@ public class DictionaryController {
      */
     @GetMapping("regions")
     public String regions(Model model) {
-        model.addAttribute("urlRouteName","dictionaryList");
+        model.addAttribute("urlRouteName","dictionaryManage");
         model.addAttribute("Title","字典参数");
         GetAllBusinessDistrictRequest request = new GetAllBusinessDistrictRequest();
         request.setBusinessDistrictName("");
@@ -142,7 +144,7 @@ public class DictionaryController {
      */
     @GetMapping("block")
     public String block(Model model) {
-        model.addAttribute("urlRouteName","dictionaryList");
+        model.addAttribute("urlRouteName","dictionaryManage");
         GetAllDistrictRequest request = new GetAllDistrictRequest();
         request.setDistrictNameMatch("");
         DataResult<List<DistrictPo>> dataResult = dictionaryService.getAllDistrict(request);
@@ -199,7 +201,7 @@ public class DictionaryController {
      */
     @GetMapping("line")
     public String line(Model model) {
-        model.addAttribute("urlRouteName","dictionaryList");
+        model.addAttribute("urlRouteName","dictionaryManage");
         return "dictionaryManage/line";
     }
 
@@ -246,7 +248,7 @@ public class DictionaryController {
      */
     @GetMapping("station")
     public String station(Model model) {
-        model.addAttribute("urlRouteName","dictionaryList");
+        model.addAttribute("urlRouteName","dictionaryManage");
         GetAllDistrictRequest request = new GetAllDistrictRequest();
         request.setDistrictNameMatch("");
         DataResult<List<DistrictPo>> dataResult = dictionaryService.getAllDistrict(request);
@@ -300,7 +302,7 @@ public class DictionaryController {
      */
     @GetMapping("store")
     public String store(Model model) {
-        model.addAttribute("urlRouteName","dictionaryList");
+        model.addAttribute("urlRouteName","dictionaryManage");
         GetAllDistrictRequest request = new GetAllDistrictRequest();
         request.setDistrictNameMatch("");
         DataResult<List<DistrictPo>> dataResult = dictionaryService.getAllDistrict(request);
@@ -352,7 +354,7 @@ public class DictionaryController {
      */
     @GetMapping("baseInfo")
     public String baseInfo(Model model) {
-        model.addAttribute("urlRouteName","dictionaryList");
+        model.addAttribute("urlRouteName","dictionaryManage");
         return "dictionaryManage/baseInfo";
     }
 
@@ -363,7 +365,7 @@ public class DictionaryController {
      */
     @GetMapping("businessDistrict")
     public String businessDistrict(Model model) {
-        model.addAttribute("urlRouteName","dictionaryList");
+        model.addAttribute("urlRouteName","dictionaryManage");
         return "dictionaryManage/businessDistrict";
     }
 
