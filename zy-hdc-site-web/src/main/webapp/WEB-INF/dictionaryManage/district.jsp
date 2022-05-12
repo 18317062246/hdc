@@ -8,24 +8,23 @@
 </head>
 <body>
 <div id="app">
-    <%--<jsp:include page="../include/topNew.jsp"/>--%>
     <el-container>
         <el-header style="height: 30px;">
             <img src="/static/img/maxPic.png" style="width: 40px">
         </el-header>
-        <el-container style="border: 1px solid #eee">
+        <el-container class="el-container">
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
-                <el-main style="border: 1px solid #eee">
+                <el-main class="main">
                     <el-tabs v-model="activeName" type="card" @tab-click="handleClick">
                         <el-tab-pane label="行政区" name="first">
                             <div>
                                 <!-- 各种表单选择框 -->
-                                <div>
-                                    <el-button type="danger" size="mini" @click="dialogFormVisible = true">新增</el-button>
+                                <div class="main-head">
+                                    <el-button type="danger" size="mini" @click="addDistrictFormVisible">新增</el-button>
                                 </div>
                                 <!-- 下方表格 -->
-                                <div>
+                                <div class="main-middle">
                                     <el-table :data="tableData" stripe style="width: 100%" size="mini">
                                         <el-table-column prop="districtID" label="编号"></el-table-column>
                                         <el-table-column prop="districtName" label="行政区"></el-table-column>
@@ -34,13 +33,13 @@
                                         <el-table-column prop="updateTime" label="更新时间"></el-table-column>
                                         <el-table-column fixed="right" label="操作" width="100">
                                             <template slot-scope="scope">
-                                                <el-button type="text" size="small" @click="dialogFormVisible = true">编辑</el-button>
+                                                <el-button type="text" size="small" @click="editDistrict(scope.row.districtID)">编辑</el-button>
                                                 <el-button @click="deleteDistrict(scope.row.districtID)" type="text" size="small">删除</el-button>
                                             </template>
                                         </el-table-column>
                                     </el-table>
                                 </div>
-                                <el-dialog title="新增行政区" :visible.sync="dialogFormVisible">
+                                <el-dialog :title="districtForm.districtID?'修改行政区':'新增行政区'" :visible.sync="districtFormVisible">
                                     <el-form :model="districtForm">
                                         <el-form-item label="行政区名称" :label-width="formLabelWidth">
                                             <el-input v-model="districtForm.districtName" autocomplete="off"></el-input>
@@ -68,8 +67,8 @@
                                         </el-form-item>
                                     </el-form>
                                     <div slot="footer" class="dialog-footer">
-                                        <el-button size="small" @click="dialogFormVisible = false">取消</el-button>
-                                        <el-button type="danger" @click="addDistrictApi(districtForm)" size="mini">确定</el-button>
+                                        <el-button size="small" @click="districtFormVisible = false">取消</el-button>
+                                        <el-button type="danger" @click="saveOrUpdateDistrictApi(districtForm)" size="mini">确定</el-button>
                                     </div>
                                 </el-dialog>
                                 <el-footer style="text-align: center;margin-top: 10px">
@@ -120,19 +119,27 @@
                 pageSize: 20,  // 每页显示的行数
                 tableData: '',
                 districtForm: {
+                    districtID: '',
                     districtName: '',
                     longitudes: '',
                     latitudes: '',
                     showInWeb: false,
                     sequence: []
                 },
-                dialogFormVisible: false,
+                districtFormVisible: false,
                 formLabelWidth: '120px',
                 sequenceOptions: [],
                 activeName: 'first',
+                regionsForm: {
+                    districtName: '',
+                    longitudes: '',
+                    latitudes: '',
+                    showInWeb: false,
+                    sequence: []
+                },
+                addFormRegions: false,
             }
         },
-
         mounted() {
             this.searchDistrictApi(),
             this.metroSort()
@@ -159,7 +166,6 @@
                     },
                 );
             },
-
             // 新增保存
             addDistrictApi(fields) {
                 let datas = {
@@ -177,11 +183,14 @@
                     response => {
                         const result = response.data;
                         if (result.resultNo == 0) {
-                            this.dialogFormVisible = false;
+                            this.districtFormVisible = false;
                             this.$message({
                                 type: 'success',
                                 message: '保存成功!',
-                                onClose: this.reload()
+                                duration: 800,
+                                onClose:()=>{
+                                    this.reload()
+                                }
                             });
 
                         } else {
@@ -225,6 +234,42 @@
                 }
                 this.sequenceOptions = sequences;
             },
+            addDistrictFormVisible:function () {
+                this.districtForm = {
+                    districtID: '',
+                    districtName: '',
+                    longitudes: '',
+                    latitudes: '',
+                    showInWeb: false,
+                    sequence: []
+                };
+                this.districtFormVisible = true;
+            },
+
+            editDistrict: function (districtId) {
+                if (districtId == '') {
+                    return this.$message({type: 'warning',message: '编号ID为空，请检查数据！'});
+                }
+                this.districtFormVisible = true;
+                let datas = {
+                    districtId: districtId
+                }
+                // 发ajax请求，用以获取数据
+                const url = 'district/getDisInfoById';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.districtForm = data.result
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                );
+            },
+
             // 删除方法
             deleteDistrict: function (districtId) {
                 this.$confirm('此操作将删除该数据, 是否继续?', '提示', {
@@ -244,9 +289,11 @@
                                 this.$message({
                                     type: 'success',
                                     message: '删除成功!',
-                                    onClose: this.reload()
+                                    duration: 800,
+                                    onClose:()=>{
+                                        this.reload()
+                                    }
                                 });
-                                this.reload();
                             } else {
                                 this.$message({
                                     type: 'error',
@@ -266,6 +313,83 @@
                         message: '已取消删除'
                     });
                 });
+            },
+
+            deleteRegionsApi() {
+                let datas = {
+                    pageIndex: this.currentPage,
+                    pageSize: this.pageSize,
+                    districtNameMatch: ""
+                }
+                // 发ajax请求，用以获取数据
+                const url = 'district/searchDistrict';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        this.tableData = result.list;
+                        this.total = result.total;
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
+
+            // 保存或者更新
+            saveOrUpdateDistrictApi(fields) {
+                let updateTime = getNowFormatTime();
+                let datas = {
+                    model: {
+                        districtID: fields.districtID,
+                        districtName: fields.districtName,
+                        latitudes: fields.latitudes,
+                        longitudes: fields.longitudes,
+                        sequence: fields.sequence,
+                        showInWeb: fields.showInWeb,
+                        updateTime: updateTime
+                    }
+                }
+                const url = datas.model.districtID != '' ? 'district/updateDistrict' : 'district/addDistrict';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (datas.model.districtID != '' && data.result == 1) {
+                            this.$message({
+                                type: 'success',
+                                message: '修改成功!',
+                                duration: 800,
+                                onClose:()=>{
+                                    this.reload()
+                                }
+                            });
+                            this.districtFormVisible = false;
+                        } else if (datas.model.districtID == '' && data.resultNo == 0) {
+                            this.districtFormVisible = false;
+                            this.$message({
+                                type: 'success',
+                                message: '保存成功!',
+                                duration: 800,
+                                onClose:()=>{
+                                    this.reload()
+                                }
+                            });
+                        } else {
+                            this.$message({
+                                type: 'error',
+                                message: data.message
+                            });
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
+
+            handleClick(tab, event) {
+                console.log(tab, event);
             },
 
         },

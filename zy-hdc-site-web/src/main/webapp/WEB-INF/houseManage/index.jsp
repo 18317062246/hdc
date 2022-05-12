@@ -7,50 +7,7 @@
     <jsp:include page="../include/headNew.jsp"/>
 <%--    <script type="text/javascript" src="/static/js/Estate/EstateMgrHome.js"></script>--%>
     <style>
-        .main-top {
-            height: 93px;
-            background-color: #fff;
-            border-radius: 4px;
-            margin-left: 0px;
-            margin-top: 10px;
-            display: flex;
-            flex-direction: column;
-        }
 
-        .header-search-left {
-            float: left;
-            font-weight: 700;
-            font-size: 16px;
-            color: rgb(238, 107, 107);
-            text-shadow: rgb(121 0 410) 0px 2px 2px;
-        }
-        /* 内容框卡片部分 */
-        .main-middle {
-            width: auto;
-            background-color: #fff;
-            border-radius: 4px;
-            padding: 10px;
-            /*margin-left: 0px;*/
-            margin-top: 10px;
-        }
-
-        .main-bottom {
-            width: 100%;
-            height: 400px;
-            background-color: #fff;
-            border-radius: 4px;
-            margin-left: 10px;
-            margin-top: 10px;
-        }
-
-        .element-style {
-            margin-top: 10px;
-        }
-        .main-head {
-            background-color: #fff;
-            padding: 10px;
-            border-radius: 4px;
-        }
     </style>
 </head>
 <body>
@@ -59,41 +16,40 @@
         <el-header style="height: 30px;">
             <img src="/static/img/maxPic.png" style="width: 40px">
         </el-header>
-        <el-container style="border: 1px solid #eee">
+        <el-container class="el-container">
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
-                <el-main style="background: #ECEFF2">
+                <el-main class="main">
                     <div>
-                        <div class="main-top">
-                            <!-- 各种表单选择框 -->
-                            <div class="main-head">
-                                <el-select size="mini" clearable placeholder="城市">
-                                </el-select>
-                                <el-select size="mini" clearable placeholder="行政区" v-model="districtID">
-                                    <c:forEach items="${districtViewModel}" var="model">
-                                        <el-option value="${model.districtID}" label="${model.districtName}"></el-option>
-                                    </c:forEach>
-                                </el-select>
-                                <el-select size ="mini" clearable placeholder="地理片区">
-                                </el-select>
-                                <el-select size="mini" clearable placeholder="类型">
-                                </el-select>
-                                <el-select size="mini" clearable placeholder="物业类型">
-                                </el-select>
-                                <el-select size="mini" clearable placeholder="地铁线路" v-model="lineID">
-                                    <c:forEach items="${linePos}" var="linePo">
-                                        <el-option value="${linePo.lineID}" label="${linePo.lineName}"></el-option>
-                                    </c:forEach>
-                                </el-select>
-                                <el-select size="mini" clearable placeholder="楼盘名" class="element-style">
-                                </el-select>
+                        <div class="main-top"><span class="header-search-left">楼盘字典</span></div>
+                        <!-- 各种表单选择框 -->
+                        <div class="main-head">
+                            <el-select size="mini" clearable placeholder="城市">
+                            </el-select>
+                            <el-select size="mini" clearable placeholder="行政区" v-model="districtID">
+                                <c:forEach items="${districtViewModel}" var="model">
+                                    <el-option value="${model.districtID}" label="${model.districtName}"></el-option>
+                                </c:forEach>
+                            </el-select>
+                            <el-select size ="mini" clearable placeholder="地理片区">
+                            </el-select>
+                            <el-select size="mini" clearable placeholder="类型">
+                            </el-select>
+                            <el-select size="mini" clearable placeholder="物业类型">
+                            </el-select>
+                            <el-select size="mini" clearable placeholder="地铁线路" v-model="lineID">
+                                <c:forEach items="${linePos}" var="linePo">
+                                    <el-option value="${linePo.lineID}" label="${linePo.lineName}"></el-option>
+                                </c:forEach>
+                            </el-select>
+                            <el-select size="mini" clearable placeholder="楼盘名" class="element-style">
+                            </el-select>
 
-                                <el-select size="mini" clearable placeholder="对口学校" class="element-style">
-                                </el-select>
+                            <el-select size="mini" clearable placeholder="对口学校" class="element-style">
+                            </el-select>
 
-                                <el-button type="danger" size="mini" @click="searchEstateApi">搜索</el-button>
-                                <el-button type="primary" size="mini">重置</el-button>
-                            </div>
+                            <el-button type="danger" size="mini" @click="searchEstateApi">搜索</el-button>
+                            <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
                         </div>
                         <!-- 下方表格 -->
                         <div class="main-middle">
@@ -149,6 +105,10 @@
             this.searchEstateApi()
         },
         methods: {
+            // 重置
+            resetEstateForm() {
+                // this.$refs.loginFormRef.resetFields();
+            },
             //请求列表数据接口
             searchEstateApi() {
                 let datas = {
