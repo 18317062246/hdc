@@ -3,38 +3,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>楼盘字典列表</title>
-    <!-- 1. 引入vue -->
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
-    <!-- 2. 引入样式 -->
-    <link rel="stylesheet" href="https://unpkg.com/element-ui/lib/theme-chalk/index.css">
-    <!-- 3. 引入组件库 -->
-    <script src="https://unpkg.com/element-ui/lib/index.js"></script>
-
-<%--    <jsp:include page="../include/common.jsp"/>--%>
-<%--    <link rel="stylesheet" href="/static/resource/layui/css/1-1%20楼盘字典-列表.css">--%>
+    <jsp:include page="../include/headNew.jsp"/>
 <%--    <script type="text/javascript" src="/static/js/Estate/EstateMgrHome.js"></script>--%>
-</head>
+    <style>
 
+    </style>
+</head>
 <body>
 <div id="app">
-<%--<jsp:include page="../include/topNew.jsp"/>--%>
     <el-container>
         <el-header style="height: 30px;">
             <img src="/static/img/maxPic.png" style="width: 40px">
         </el-header>
-        <el-container style="border: 1px solid #eee">
+        <el-container class="el-container">
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
-                <el-main style="border: 1px solid #eee">
+                <el-main class="main">
                     <div>
-                        <div class="font-one">楼盘字典</div>
+                        <div class="main-top"><span class="header-search-left">楼盘字典</span></div>
                         <!-- 各种表单选择框 -->
-                        <div>
+                        <div class="main-head">
                             <el-select size="mini" clearable placeholder="城市">
                             </el-select>
                             <el-select size="mini" clearable placeholder="行政区" v-model="districtID">
@@ -53,17 +42,17 @@
                                     <el-option value="${linePo.lineID}" label="${linePo.lineName}"></el-option>
                                 </c:forEach>
                             </el-select>
-                            <el-select size="mini" clearable placeholder="楼盘名">
+                            <el-select size="mini" clearable placeholder="楼盘名" class="element-style">
                             </el-select>
 
-                            <el-select size="mini" clearable placeholder="对口学校">
+                            <el-select size="mini" clearable placeholder="对口学校" class="element-style">
                             </el-select>
 
                             <el-button type="danger" size="mini" @click="searchEstateApi">搜索</el-button>
-                            <el-button type="primary" size="mini">重置</el-button>
+                            <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
                         </div>
                         <!-- 下方表格 -->
-                        <div>
+                        <div class="main-middle">
                             <el-table :data="tableData" stripe style="width: 100%" size="mini">
                                 <el-table-column prop="estateName" label="楼盘名称">
                                     <template slot-scope="tableData">
@@ -116,6 +105,10 @@
             this.searchEstateApi()
         },
         methods: {
+            // 重置
+            resetEstateForm() {
+                // this.$refs.loginFormRef.resetFields();
+            },
             //请求列表数据接口
             searchEstateApi() {
                 let datas = {

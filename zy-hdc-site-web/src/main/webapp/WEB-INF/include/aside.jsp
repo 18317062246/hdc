@@ -10,7 +10,7 @@
                 </a>
             </div>
             <div class="menu-wrapper">
-                <a href="/dictionaryList/district">
+                <a href="/dictionaryManage/index">
                     <li class="el-menu-item">
                         <i class="el-icon-date" title="字典参数"></i>
                     </li>

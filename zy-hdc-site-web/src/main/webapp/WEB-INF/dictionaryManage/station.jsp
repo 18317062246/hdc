@@ -1,179 +1,67 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-
 <!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8">
-    <title>字典参数-地铁站点</title>
-    <jsp:include page="../include/head.jsp"/>
-    <script type="text/javascript" src="/static/js/Dictionary/Station.js"></script>
-</head>
-<body>
-<jsp:include page="../include/topNew.jsp"/>
-<div class="layui-body" style="left: 50px">
-    <script type="text/x-jquery-tmpl" id="StationInfo">
-    <tr>
-        <td>
-            <input type="checkbox" name="" lay-filter="Stationcheckche" lay-skin="primary" value="{{= stationID}}" />
-            <div class="layui-unselect layui-form-checkbox checkbox" StationInfoID="{{= stationID}}" lay-skin="primary">
-                <i class="layui-icon"></i>
-            </div>
-        </td>
-        <td>{{= lineName}}</td>
-        <td>{{= stationName}}</td>
-        <td>{{= longitudes}}</td>
-        <td>{{= latitudes}}</td>
-        <td>{{= updateTime}}</td>
-        <td>{{= sequence}}</td>
-    </tr>
-    </script>
-
-    <div class="c-right">
-
-        <div class="container">
-
-            <fieldset class="layui-elem-field" style="text-align: left;">
-                <legend>字典参数-地铁站点</legend>
-                <jsp:include page="./partialDis.jsp"/>
-            </fieldset>
-
-            <form class="layui-form" action="">
-                <div class="menuButton">
-                    <span class="layui-btn layui-btn-danger AddData" style="background-color: #BC0000;">新增</span>
-                    <span class="layui-btn layui-btn-danger EditData" style="background-color: #BC0000;">编辑</span>
-                    <span class="layui-btn layui-btn-danger DelData" style="background-color: #BC0000;">删除</span>
-                </div>
-
-                <hr>
-                <div style="text-align: left;">
-                    <input type="radio" name="metro" lay-filter="All" value="0" title="全部" checked="" />
-                    <c:forEach items="${linePos}" var="linePo">
-                        <input type="radio" lay-filter="Rd" name="metro" value="${linePo.lineID}" title="${linePo.lineName}" />
-                    </c:forEach>
-                </div>
-            </form>
-
-            <hr>
-            <div class="c-table">
-                <div class="layui-form">
-                    <table class="layui-table" lay-even="" lay-skin="nob">
-                        <thead>
-                        <tr>
-                            <th><input type="checkbox" class="allData" name="" lay-skin="primary" lay-filter="allChoose"></th>
-                            <th>地铁线路</th>
-                            <th>地铁站点</th>
-                            <th>经度</th>
-                            <th>纬度</th>
-                            <th>更新时间</th>
-                            <th>显示顺序</th>
-                        </tr>
-                        </thead>
-                        <tbody class="stationinfo"></tbody>
-
-                    </table>
-                </div>
-            </div>
-            <div id="page">
-
-            </div>
-
-        </div>
-
-        <div class="AddDataHtml">
-            <form class="layui-form layui-form-pane" action="" style=" width:90%;margin:auto;margin-top:35px;">
-                <table border="0" cellspacing="0" cellpadding="0" class="tb_addSchool">
-                    <tr>
-                        <td colspan="2">
-                            <div class="layui-form-item">
-                                <label class="layui-form-label"><span class="icon-must">*</span>站点名称</label>
-                                <div class="layui-input-block">
-                                    <input type="text" maxlength="20" name="stationName" IsRequired placeholder="请输入站点名称" autocomplete="off" class="layui-input StationName">
-                                </div>
-                            </div>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>
-                            <div class="layui-form-item">
-                                <label class="layui-form-label"><span class="icon-must">*</span>地铁线路</label>
-                                <div class="layui-input-block Linename">
-                                    <select name="lineID" class="Linese" isrequired lay-filter="LineSelect">
-                                        <option value="all">请选择地铁线路</option>
-                                        <c:forEach items="${linePos}" var="linePo">
-                                            <option value="${linePo.lineID}">${linePo.lineName}</option>
-                                        </c:forEach>
-                                    </select>
-                                </div>
-                            </div>
-                        </td>
-                        <td>
-                            <div class="layui-form-item">
-                                <label class="layui-form-label">显示排序</label>
-                                <div class="layui-input-block SeqStation">
-                                    <select name="sequence" id="Seq" class="Sorting"></select>
-                                </div>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="layui-form-item">
-                                <label class="layui-form-label"><span class="icon-must">*</span>行政区</label>
-                                <div class="layui-input-block DisName">
-                                    <select name="districtID" isrequired class="DistrictName" lay-filter="DisSelect">
-                                        <option value="all">请选择行政区</option>
-                                        <c:forEach items="${districtViewModel}" var="model">
-                                            <option value="${model.districtID}">${model.districtName}</option>
-                                        </c:forEach>
-                                    </select>
-                                </div>
-                            </div>
-                        </td>
-                        <td>
-                            <div class="layui-form-item">
-                                <label class="layui-form-label"><span class="icon-must">*</span>板块</label>
-                                <div class="layui-input-block GscopeID">
-                                    <select name="gscopeID" class="GscSele" isrequired id="GsSele">
-                                        <option value="all">请选择板块</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>
-                            <div class="layui-form-item">
-                                <label class="layui-form-label"><span class="icon-must">*</span>经度</label>
-                                <div class="layui-input-block">
-                                    <input type="text" maxlength="20" filters="float_range" filters-range="0-180" name="longitudes" IsRequired placeholder="请输入纬度" autocomplete="off" class="layui-input Longitudes">
-                                </div>
-                            </div>
-                        </td>
-                        <td>
-                            <div class="layui-form-item">
-                                <label class="layui-form-label"><span class="icon-must">*</span>纬度</label>
-                                <div class="layui-input-block">
-                                    <input type="text" maxlength="20" filters="float_range" filters-range="0-90" name="latitudes" IsRequired placeholder="请输入纬度" autocomplete="off" class="layui-input Latitudes">
-                                </div>
-                            </div>
-                        </td>
-                    </tr>
-                </table>
-                <input type="hidden" name="stationID" autocomplete="off" class="layui-input StationID">
-                <input type="hidden" name="createTime" autocomplete="off" class="layui-input CreateTime">
-                <input type="hidden" name="updateTime" autocomplete="off" class="layui-input UpdateTime">
-                <div class="btnGroup_opData">
-                    <div class="layui-btn  cancelAdd" style="background-color: #BC0000;"> 取 消 </div>
-                    <button class="layui-btn layui-btn-danger  Create" type="button" lay-submit lay-filter="go" style="background-color: #BC0000;" onclick="return false;"> 提 交 </button>
-                </div>
-            </form>
-
-        </div>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!-- 字典参数-地铁站点 -->
+<div>
+    <!-- 各种表单选择框 -->
+    <div class="main-head">
+        <el-button type="danger" size="mini">新增</el-button>
+        <el-button type="danger" size="mini">编辑</el-button>
+        <el-button type="danger" size="mini">删除</el-button>
     </div>
+    <!-- 下方表格 -->
+    <div class="main-middle">
+        <el-table :data="tableStationData" stripe style="width: 100%" size="mini">
+            <el-table-column prop="stationID" type="selection" width="55" ></el-table-column>
+            <el-table-column prop="lineName" label="地铁线路"></el-table-column>
+            <el-table-column prop="stationName" label="地铁站点"></el-table-column>
+            <el-table-column prop="longitudes" label="经度"></el-table-column>
+            <el-table-column prop="latitudes" label="纬度"></el-table-column>
+            <el-table-column prop="updateTime" label="更新时间"></el-table-column>
+            <el-table-column prop="sequence" label="显示顺序"></el-table-column>
+        </el-table>
+    </div>
+    <%--    <el-dialog :title="districtForm.districtID?'修改行政区':'新增行政区'" :visible.sync="districtFormVisible">--%>
+    <%--        <el-form :model="districtForm">--%>
+    <%--            <el-form-item label="行政区名称" :label-width="formLabelWidth">--%>
+    <%--                <el-input v-model="districtForm.districtName" autocomplete="off"></el-input>--%>
+    <%--            </el-form-item>--%>
+    <%--            <el-form-item label="行政区经度" :label-width="formLabelWidth">--%>
+    <%--                <el-input v-model="districtForm.longitudes" autocomplete="off"></el-input>--%>
+    <%--            </el-form-item>--%>
+    <%--            <el-form-item label="行政区纬度" :label-width="formLabelWidth">--%>
+    <%--                <el-input v-model="districtForm.latitudes" autocomplete="off"></el-input>--%>
+    <%--                <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>--%>
+    <%--            </el-form-item>--%>
 
+    <%--            <el-form-item label="可选项" :label-width="formLabelWidth">--%>
+    <%--                <el-checkbox v-model="districtForm.showInWeb">是否官网显示</el-checkbox>--%>
+    <%--            </el-form-item>--%>
+    <%--            <el-form-item label="显示排序" :label-width="formLabelWidth">--%>
+    <%--                <el-select clearable placeholder="请选择" v-model="districtForm.sequence">--%>
+    <%--                    <el-option--%>
+    <%--                            v-for="item in sequenceOptions"--%>
+    <%--                            :key="item.value"--%>
+    <%--                            :label="item.label"--%>
+    <%--                            :value="item.value">--%>
+    <%--                    </el-option>--%>
+    <%--                </el-select>--%>
+    <%--            </el-form-item>--%>
+    <%--        </el-form>--%>
+    <%--        <div slot="footer" class="dialog-footer">--%>
+    <%--            <el-button size="small" @click="districtFormVisible = false">取消</el-button>--%>
+    <%--            <el-button type="danger" @click="saveOrUpdateDistrictApi(districtForm)" size="mini">确定</el-button>--%>
+    <%--        </div>--%>
+    <%--    </el-dialog>--%>
+    <el-footer style="text-align: center;margin-top: 10px">
+        <!-- 分页 -->
+        <el-pagination
+                @size-change="stationSizeChange"
+                @current-change="stationCurrentChange"
+                :current-page="currentPage"
+                :page-sizes="[20, 30, 40, 50]"
+                :page-size="pageSize"
+                layout="total, sizes, prev, pager, next, jumper"
+                :total="stationTotal">
+        </el-pagination>
+    </el-footer>
 </div>
-</body>
-</html>
