@@ -288,10 +288,10 @@ var bindSelectCity=function(){
 var bindSelectPropertyUsage=function () {
     var request={enumName: "PropertyUsage", isShow: true};
     ajaxPagingResult($,"/dictionary/propertyusage/list",request,function (data) {
-        var selectCity =$("select[name='selectPropertyUsage']")[0];
-        $(selectCity).html("<option value='-1'>物业类型</opton>");
+        var selectPropertyUsage =$("select[name='selectPropertyUsage']")[0];
+        $(selectPropertyUsage).html("<option value='-1'>物业类型</opton>");
         $(data.data).each(function (i, e) {
-            $(selectCity).append("<option value='" + e.propertyUsageID + "'>" +e.propertyUsageName + "</option>");
+            $(selectPropertyUsage).append("<option value='" + e.propertyUsageID + "'>" +e.propertyUsageName + "</option>");
         });
         layui.use('form', function () {
             var form = layui.form;

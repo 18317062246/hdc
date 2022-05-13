@@ -105,7 +105,7 @@ body {
    overflow: hidden;
 }
 .layui-nav  {
-    height: 1500 !important;
+    height: 1500px !important;
 }
 .c-left ul{
     width: 81px !important;
@@ -244,8 +244,14 @@ body {
     margin-top: 6px;
 }
 .urban {
-    width: 200px !important;
-    height: 26px !important;
+    width: 195px !important;
+}
+
+.completeYear-p{
+    margin-left: 38px !important;
+}
+.multiple{
+    width:  213px !important;
 }
 .urbanRow {
     display: flex !important; 
@@ -296,3 +302,4 @@ body {
     border: 1px solid #E0E0E0;
     border-radius: 6px;
 }
+

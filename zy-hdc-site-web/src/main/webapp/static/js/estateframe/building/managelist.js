@@ -178,7 +178,7 @@ $(function () {
                 queryCarportInfoList(null, null, renderCarport);
             } else {
                 var tr=$(thisObj).parents("tr:eq(0)");
-                $(tr).after($("#tableListtwoTmpl").tmpl([{"buildingid":buildingID}]))
+                $(tr).after($("#tableListtwoTmpl").tmpl([{"buildingid":buildingID,"estateID":estateID}]))
                 queryRoomInfoList(null, null, renderRoom);
             }
         }
@@ -533,7 +533,7 @@ $(function () {
                         field.push(obj);
                     }
                 }
-
+                console.log(field)
                 buttonConfirmAjax($("#saveAddBuildingHtml"), function (callback) {
                     ajaxDataResult($, "/estateframe/building/detail/edit", field, function (data) {
                         callback(data);
@@ -575,6 +575,7 @@ $(function () {
 
             form.on("submit(editEstateFrameBuildingDetail)", function (data) {
                 data.field["buildingID"] = buildingID;
+                console.log(data.field)
                 var list=[];
                 list.push(data.field);
 
@@ -599,6 +600,20 @@ $(function () {
         var pageIndex = 1;
         var pageSize = 1000;
         var tempTotalCount = -1;
+        var bindSelectPropertyUsage=function () {
+            var request={enumName: "PropertyUsage", isShow: true};
+            ajaxPagingResult($,"/dictionary/propertyusage/list",request,function (data) {
+                var selectPropertyUsage =$("select[name='selectPropertyUsage']")[0];
+                $(selectPropertyUsage).html("<option value='-1'>物业类型</opton>");
+                $(data.data).each(function (i, e) {
+                    $(selectPropertyUsage).append("<option value='" + e.propertyUsageID + "'>" +e.propertyUsageName + "</option>");
+                });
+                layui.use('form', function () {
+                    var form = layui.form;
+                    form.render("select");
+                });
+            })
+        }
         var queryBuildingFloorList = function (data, first, callback) {
             if (first == true) {
                 callback(data);
@@ -665,7 +680,6 @@ $(function () {
             }
         }
         //楼层列表
-
         var buildingID = $(this).attr("buildingID");
         queryBuildingFloorList(null, null, renderBuildingFloorList);
 
@@ -729,7 +743,7 @@ $(function () {
                 area: ['400px', '353px'],
                 content: $(".tableEditHtml").html()
             });
-
+            bindSelectPropertyUsage();
             //取消添加地理片区
             $(".cancelAdd").click(function () {
                 layer.close(index);
@@ -765,7 +779,7 @@ $(function () {
                 area: ['420px', '430px'],
                 content: $(".addEstateHtml").html()
             });
-
+            bindSelectPropertyUsage();
             //取消添加地理片区
             $(".cancelAdd").click(function () {
                 layer.close(index);
@@ -776,6 +790,7 @@ $(function () {
 
                 form.on("submit(addBuildingFloorDetail)", function (data) {
                     data.field["buildingID"] = buildingID;
+                    console.log(data.field)
                     buttonConfirmAjax($("#addBuildingFloorDetail"), function (callback) {
                         ajaxDataResult($, "/estateframe/building/floor/detail/edit", data.field, function (data) {
                             callback(data);
@@ -802,7 +817,7 @@ $(function () {
                 area: ['460px', '353px'],
                 content: $(".batchEditTwoHtml").html()
             });
-
+            bindSelectPropertyUsage();
             //取消添加地理片区
             $(".cancelAdd").click(function () {
                 layer.close(index);

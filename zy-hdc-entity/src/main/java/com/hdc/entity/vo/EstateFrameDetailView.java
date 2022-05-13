@@ -101,15 +101,15 @@ public class EstateFrameDetailView {
 
 
 
-    private List<Integer> propertyUsageIDs;
+    private List<String> propertyUsages;
 
     private String sinaName;
     private String sofangName;
     private String anjukeName;
 
-    private Boolean cbx1;
-    private Boolean cbx2;
-    private Boolean cbx3;
-    private Boolean cbx4;
-    private Boolean cbx5;
+    private String cbx1;
+    private String cbx2;
+    private String cbx3;
+    private String cbx4;
+    private String cbx5;
 }

@@ -1,5 +1,6 @@
 package com.hdc.web.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
@@ -23,7 +24,10 @@ import com.hdc.web.utils.RestTemplateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class DictionaryService {
@@ -588,7 +592,7 @@ public class DictionaryService {
      */
     public PagingResult<CityView> queryCities() {
         DataResult<List<CityPo>> result = new DataResult<>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_GETALLCITYINFO, null, result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_GETALLCITYINFO, new Object(), result.getClass());
         return ConvertUtils.CityPosToCityViews(result) ;
     }
 
@@ -648,5 +652,32 @@ public class DictionaryService {
         return ConvertUtils.EnumItemPosToPropertyUsageViews(result) ;
     }
 
+    public DataResult<List<EnumItemPo>> queryEnumItemPos(SearchEnumItemRequest request) {
+        DataResult<List<EnumItemPo>> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
+        return result;
+    }
+
+    public DataResult<List<EnumItemPo>> queryPropertyUsageEnumItemPos(List<String> propertyUsages) {
+        List<EnumItemPo> enumItemPos=new ArrayList<>();
+        SearchEnumItemRequest searchEnumItemRequest =new SearchEnumItemRequest();
+        searchEnumItemRequest.setIsShow(true);
+        searchEnumItemRequest.setEnumName("PropertyUsage");
+        DataResult<List<EnumItemPo>> enumItemPosDataResult= queryEnumItemPos(searchEnumItemRequest);
+        if(enumItemPosDataResult.getResultNo()==0){
+            ObjectMapper objectMapper = new ObjectMapper();
+            List<LinkedHashMap> linkedHashMaps=objectMapper.convertValue(enumItemPosDataResult.getResult(),List.class);
+
+            for (LinkedHashMap linkedHashMap :linkedHashMaps){
+                EnumItemPo enumItemPo= objectMapper.convertValue(linkedHashMap,EnumItemPo.class);
+                String propertyUsage= propertyUsages.stream().filter(t-> Objects.equals(t, enumItemPo.getItemName())).findFirst().orElse(null);
+                if(propertyUsage!=null){
+                    enumItemPos.add(enumItemPo);
+                }
+            }
+            return DataResult.Success(enumItemPos);
+        }
+        return DataResult.Fail(enumItemPosDataResult.getResultNo(),enumItemPosDataResult.getMessage());
+    }
 
 }

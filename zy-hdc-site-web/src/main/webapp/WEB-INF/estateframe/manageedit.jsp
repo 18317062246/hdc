@@ -47,9 +47,12 @@
                                 <option value="-1">行政区</option>
                             </select>
                             物业用途：
-                            <select class="selects" name="propertyUsageID" id="propertyUsageID" lay-verify="" lay-filter="propertyUsageID">
-                                <option value="-1">物业类型</option>
-                            </select>
+                            <div>
+                                <select lay-ignore multiple="multiple" placeholder="请选择" class="selects propertyUsage">
+                                </select>
+                            </div>
+
+
                             <div>
                                 <p>指导均价：</p>
                                 <input id="avgPrice" name="avgPrice" type="text" placeholder="" class="layui-input" />

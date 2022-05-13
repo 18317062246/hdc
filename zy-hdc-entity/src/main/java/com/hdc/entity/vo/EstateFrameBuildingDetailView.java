@@ -67,12 +67,12 @@ public class EstateFrameBuildingDetailView {
     /**
      * 禁止新增
      **/
-    public Boolean denyAdd;
+    public String cbxDenyAdd;
 
 
 
     /**
      * 禁止删除
      **/
-    public Boolean denyDelete;
+    public String cbxDenyDelete;
 }

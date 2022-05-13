@@ -743,6 +743,10 @@ body {
     background-color: #fff !important;
 }
 
+.marginTop10{
+    margin-top: 10px;
+}
+
 .roomInputStyle{
     width: 82px !important;
     height: 26px !important;

@@ -1,6 +1,5 @@
 package com.hdc.entity.dto;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -85,5 +84,9 @@ public  class DataResult<T> implements Serializable {
      **/
     public static <Object> DataResult<Object> FailObject(ResultCode resultNo, Object t) {
         return new DataResult<Object>(resultNo.getCode(), resultNo.getMessage(), t);
+    }
+
+    public static  DataResult Fail(Integer code, String message) {
+        return new DataResult(code, message, null);
     }
 }

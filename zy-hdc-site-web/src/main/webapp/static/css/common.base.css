@@ -19,3 +19,16 @@
     width: 180px;
     height: 25px;
 }
+
+.SumoSelect{
+    margin-top: 5px;
+}
+
+.SelectBox span{
+    margin-top: 0px !important;
+    margin-left: 0px !important;
+}
+
+.multiple span{
+    margin-top: 0px !important;
+}

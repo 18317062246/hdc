@@ -5,7 +5,7 @@
     <link href="/static/lib/jqueryUI/jquery-ui.min.css" rel="stylesheet" />
     <link href="/static/js/swfUpload/webuploader.css" rel="stylesheet" />
     <link href="/static/css/centanet.css" rel="stylesheet" />
-    <script src="/static/lib/jquery.min.js"></script>
+    <script src="/static/lib/jquery-1.9.0.min.js"></script>
     <script src="/static/lib/jqueryUI/jquery-ui.min.js"></script>
     <script src="/static/lib/jquery.tmpl.min.js"></script>
     <script src="/static/lib/json2.js"></script>
@@ -18,4 +18,6 @@
     <script type="text/javascript" src="/static/js/common.base.js"></script>
     <link rel="stylesheet" type="text/css" href="/static/css/common.base.css" />
     <link rel="stylesheet" type="text/css" href="/static/css/app.css" />
+    <link href="/static/lib/sumoselect/sumoselect.min.css" rel="stylesheet" />
+    <script src="/static/lib/sumoselect/jquery.sumoselect.min.js"></script>
     <title>${Title}</title>

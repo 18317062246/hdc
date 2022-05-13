@@ -10,7 +10,7 @@ import java.math.BigDecimal;
 public class RoomDetailView {
 
     private Boolean roomSingle;
-    private Boolean roomBatch;
+
 
     private Long roomCode;
 
@@ -61,23 +61,23 @@ public class RoomDetailView {
     /**
      * 是否锁定
      **/
-    public Boolean isLock;
+    public String isLock;
 
     /**
      * 是否一手
      **/
-    public Boolean isNewHouse;
+    public String isNewHouse;
 
 
     /**
      * 是否特殊房号
      **/
-    public Boolean isSpecialRoomNo;
+    public String isSpecialRoomNo;
 
 
     /**
      * 是否双拼
      **/
-    public Boolean isDuplexHouse;
+    public String isDuplexHouse;
 
 }

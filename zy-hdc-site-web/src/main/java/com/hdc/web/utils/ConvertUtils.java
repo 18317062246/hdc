@@ -306,6 +306,7 @@ public class ConvertUtils {
             view.setHouseRightName(model.getHouseRightName());
             view.setHouseType(model.getHouseType().toString());
             view.setIsLock(model.getIsLock() ? "是" : "否");
+            view.setFloor(model.getFloor());
             return view;
         };
         return DataResultPageInfoToPagingResult(dataResult, callbackFunction);
@@ -328,10 +329,11 @@ public class ConvertUtils {
             view.setBalconyNumber(model.getBalconyNumber());
             view.setHallNumber(model.getHallNumber());
             view.setToiletNumber(model.getToiletNumber());
-            view.setIsDuplexHouse(model.getIsDuplexHouse());
-            view.setIsNewHouse(model.getIsNewHouse());
-            view.setIsSpecialRoomNo(model.getIsSpecialRoomNo());
-            view.setIsLock(model.getIsLock());
+            view.setIsDuplexHouse(BoolToString(model.getIsDuplexHouse()) );
+            view.setIsNewHouse(BoolToString(model.getIsNewHouse()));
+            view.setIsSpecialRoomNo(BoolToString(model.getIsSpecialRoomNo()));
+            view.setIsLock(BoolToString(model.getIsLock()));
+            view.setIsLock("true");
             return view;
         };
         return DataResultObjectToPagingResult(dataResult, callbackFunction);
@@ -373,6 +375,31 @@ public class ConvertUtils {
 
         return str;
     }
+
+    public static Boolean StringToBool(String str){
+        if(str==null){
+            return null;
+        }
+        if(str.equals("on")){
+            return  true;
+        }
+        else {
+            return false;
+        }
+    }
+
+    public static String BoolToString(Boolean state){
+        if(state==null){
+            return null;
+        }
+        if(state){
+            return  "true";
+        }
+        else {
+            return "false";
+        }
+    }
+
 
     public static List<EstatePeerCompanyEstatePo> toEstatePeerCompanyEstatePos(String sinaName, String sofangName, String anjukeName) {
         List<EstatePeerCompanyEstatePo> estatePeerCompanyEstatePos = new ArrayList<>();

@@ -59,7 +59,7 @@ public class EstateFrameService {
         List<BuildingPo> buildings=new ArrayList<>();
         Boolean isEdit=false;
         for (EstateFrameBuildingDetailView view : views){
-            if(view.getBuildingID()>0){
+            if(view.getBuildingID()!=null&& view.getBuildingID()>0){
                 isEdit=true;
                 EditBuildingRequest editBuildingRequest=new EditBuildingRequest();
                 BuildingPo buildingPo=new BuildingPo();
@@ -69,8 +69,8 @@ public class EstateFrameService {
                 buildingPo.setTotalFloors(view.getTotalFloors());
                 buildingPo.setCompleteYear(view.getCompleteYear());
                 buildingPo.setRoomNoRule(view.getRoomNoRule());
-                buildingPo.setDenyAdd(view.getDenyAdd());
-                buildingPo.setDenyDelete(view.getDenyDelete());
+                buildingPo.setDenyAdd(ConvertUtils.StringToBool( view.getCbxDenyAdd()));
+                buildingPo.setDenyDelete(ConvertUtils.StringToBool(view.getCbxDenyDelete()));
                 buildingPo.setBuildingID(view.getBuildingID());
                 buildingPo.setEstateID(view.getEstateID());
                 editBuildingRequest.setModel(buildingPo);
@@ -85,8 +85,6 @@ public class EstateFrameService {
                 buildingPo.setTotalFloors(view.getTotalFloors());
                 buildingPo.setCompleteYear(view.getCompleteYear());
                 buildingPo.setRoomNoRule(view.getRoomNoRule());
-                buildingPo.setDenyAdd(view.getDenyAdd());
-                buildingPo.setDenyDelete(view.getDenyDelete());
                 buildingPo.setBuildingID(view.getBuildingID());
                 buildingPo.setEstateID(view.getEstateID());
                 buildings.add(buildingPo);
@@ -184,7 +182,7 @@ public class EstateFrameService {
     public DataResult<RoomDetailView> queryRoomDetail(GetHouseByIdRequest request){
 
         DataResult<HousePo> result = new DataResult<>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_SEARCHHOUSE, request, result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_GETHOUSEBYID, request, result.getClass());
         return ConvertUtils.HousePoToRoomDetailView(result);
     }
 
@@ -203,13 +201,13 @@ public class EstateFrameService {
             housePo.setHouseRightName(view.getHouseRightName());
             housePo.setRoomNo(view.getRoomNo());
             housePo.setFloor(view.getFloor());
-            housePo.setIsNewHouse(view.getIsNewHouse());
-            housePo.setIsDuplexHouse(view.getIsDuplexHouse());
-            housePo.setIsLock(view.getIsLock());
-            housePo.setIsSpecialRoomNo(view.getIsSpecialRoomNo());
+            housePo.setIsNewHouse(ConvertUtils.StringToBool(view.getIsNewHouse()));
+            housePo.setIsDuplexHouse(ConvertUtils.StringToBool(view.getIsDuplexHouse()));
+            housePo.setIsLock(ConvertUtils.StringToBool(view.getIsLock()));
+            housePo.setIsSpecialRoomNo(ConvertUtils.StringToBool(view.getIsSpecialRoomNo()));
 
 
-            if(view.getRoomCode()>0){
+            if(view.getRoomCode()!=null&& view.getRoomCode()>0){
                 AddHouseRequest addHouseRequest=new AddHouseRequest();
                 addHouseRequest.setModel(housePo);
                 result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_ADDHOUSE, addHouseRequest, result.getClass());
@@ -232,8 +230,8 @@ public class EstateFrameService {
             generateHousePo.setBuildingArea(view.getBuildingArea());
             generateHousePo.setBuildingID(view.getBuildingID());
             generateHousePo.setFloor(view.getFloor());
-            generateHousePo.setIsNewHouse(view.getIsNewHouse());
-            generateHousePo.setIsLock(view.getIsLock());
+            generateHousePo.setIsNewHouse(ConvertUtils.StringToBool( view.getIsNewHouse()));
+            generateHousePo.setIsLock(ConvertUtils.StringToBool(view.getIsLock()));
             batchGenerateHouseRequest.setModel(generateHousePo);
             result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_BATCHGENERATEHOUSE, batchGenerateHouseRequest, result.getClass());
         }
@@ -290,7 +288,7 @@ public class EstateFrameService {
 
     public DataResult<Boolean> bindHouseTypeImage(BindHouseTypeImageRequest request) {
         DataResult<Boolean> result = new DataResult<>();
-        if (request.getState() == 1) {
+        if (request.getState()!=null&& request.getState() == 1) {
             SetHouseTypeImgLinkRequest setHouseTypeImgLinkRequest=new SetHouseTypeImgLinkRequest();
             List<SetHouseTypeImgLinkPo> setHouseTypeImgLinkPos=new ArrayList<>();
 

@@ -5,6 +5,7 @@
     <jsp:include page="../include/common.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/css/bigestate/manageedit.css" />
     <script type="text/javascript" src="/static/js/bigestate/manageedit.js"></script>
+
 </head>
 <body>
 <jsp:include page="../include/topNew.jsp"/>
@@ -15,12 +16,6 @@
                 <li>通盘房源</li>
                 <li>房源详情</li>
             </ul>
-            <!-- 内容展开部分 需要再打开注释-->
-            <!-- <div class="layui-tab-content">
-              <div class="layui-tab-item layui-show">内容1</div>
-              <div class="layui-tab-item">内容2</div>
-              <div class="layui-tab-item">内容3</div>
-            </div> -->
         </div>
 
         <div id="font-one">新增楼盘</div>
@@ -52,8 +47,9 @@
                     </div>
                     <div class="layui-inline urbanRow">
                         <p id="lableTop">物业用途：</p>
-                        <input type="text" name="propertyUsage" id="propertyUsage" placeholder="" class="layui-input urban" />
-                        <p id="lableTop-two">竣工年代：</p>
+                        <select lay-ignore multiple="multiple" placeholder="请选择" class="urban propertyUsage">
+                        </select>
+                        <p id="lableTop-two" class="completeYear-p">竣工年代：</p>
                         <input type="text" name="completeYear" id="completeYear" placeholder="" class="layui-input urban" />
                     </div>
                 </div>
