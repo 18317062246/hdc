@@ -103,10 +103,23 @@ public class EstatePo {
     public Integer propertyRight;
 
     /**
-     * 物业用途
+     * 物业用途 详情用
      **/
     public List<EnumItemPo> propertyUsages;
 
+    /**
+     * 物业用途 列表用
+     **/
+    public String propertyUsagesStr;
+
+    /**
+     * 小区学校数量 列表用，详情用 estateSchools
+     */
+    public Integer schoolCount;
+    /**
+     * 默认图片 详情用
+     */
+    public EstateImgPo defaultImg;
     /**
      * 建筑类型
      **/

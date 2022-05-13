@@ -40,6 +40,10 @@ public class BuildingPo {
      * 物业类型  --modify zh 物业用途 2018.6.5
      **/
     public List<EnumItemPo> propertyUsages;
+    /**
+     * 物业用途 列表用
+     **/
+    public String propertyUsagesStr;
 
     /**
      * 栋座类型

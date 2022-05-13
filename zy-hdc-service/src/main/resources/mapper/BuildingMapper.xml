@@ -53,6 +53,7 @@
       ,B.CertNameFirstPY
       ,B.PropertyManagementFeeDesc
       ,B.EstateBusinessType
+      ,B.PropertyUsagesStr
     </sql>
     <sql id="selectFromBuilding">
         SELECT
@@ -461,9 +462,14 @@
         </foreach>
     </update>
     <select id="getBuildingPropertyUsageByBuildingId" parameterType="java.lang.Long" resultType="com.hdc.entity.po.enumItem.EnumItemPo">
-        select ItemId,ItemName,ItemValue,ItemNo,Sequence from [CFG_EnumItem] where ItemID in(
-            SELECT [PropertyUsage] FROM [dbo].[EST_BuildingPropertyUsage] WHERE [BuildingID]=#{value}
-            )
+        select [ItemID]
+                ,[EnumID]
+                ,[ItemName]
+                ,[ItemValue]
+                ,[ItemNo]
+                ,[Sequence]
+                ,[IsDelete] from
+            [dbo].[EST_BuildingPropertyUsage]  ep INNER join [dbo].[CFG_EnumItem] cf on cf.[ItemID]=ep.PropertyUsage and cf.IsDelete=0 and ep.[BuildingID]=#{value}
         order by Sequence asc
     </select>
     <insert id="batchInsert">

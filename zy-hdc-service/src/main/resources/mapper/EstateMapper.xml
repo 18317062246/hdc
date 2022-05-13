@@ -117,6 +117,8 @@
       ,E.[IsEstateImgLock]
       ,E.[IsOnlyRent]
       ,E.[EstateWebName]
+      ,E.[PropertyUsagesStr]
+      ,E.[SchoolCount]
     </sql>
     <sql id="spParams">
       @CityID=#{cityID},
@@ -433,6 +435,28 @@
       LEFT JOIN [EST_Building] AS B ON E.[BuildingID] = B.[BuildingID]
     WHERE E.[IsDelete] = 0 AND  E.EstateID =#{value}
     </select>
+
+    <!--根据楼盘id 获取楼盘 小区图 栋座图-->
+    <select id="getDefaultEstateImgByEstateId" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.estate.EstateImgPo" >
+        SELECT  top 1 [EstateImgID]
+                ,[EstateID]
+                ,[BuildingID]
+                ,[ImgPath]
+                ,[ImgType]
+                ,[ImgSubType]
+                ,[ImgTitle]
+                ,[ImgDesc]
+                ,[IsDefault]
+                ,[Sequence]
+                ,[IsDelete]
+                ,[CreateUserNo]
+                ,[CreateUserName]
+                ,[CreateTime]
+                ,[UpdateUserNo]
+                ,[UpdateUserName]
+                ,[UpdateTime]
+        FROM [dbo].[EST_EstateImg] where [EstateID]=#{value} and  [IsDefault]=1 AND [IsDelete] = 0
+    </select>
   <!--行家楼盘、端口对应关系-->
   <select id="getEstatePeerCompanyByEstateId" parameterType="java.lang.Integer"  resultType="com.hdc.entity.po.estate.EstatePeerCompanyEstatePo" >
     SELECT [EstateID]
@@ -690,4 +714,16 @@
             </foreach>
         </if>
     </update>
+    <!--获取物业类型列表-->
+    <select id="getPropertyUsagesByEstateId" resultType="com.hdc.entity.po.enumItem.EnumItemPo">
+        select [ItemID]
+                ,[EnumID]
+                ,[ItemName]
+                ,[ItemValue]
+                ,[ItemNo]
+                ,[Sequence]
+                ,[IsDelete] from
+         [dbo].[EST_EstatePropertyUsage] ep INNER join [dbo].[CFG_EnumItem] cf on cf.[ItemID]=ep.PropertyUsage and cf.IsDelete=0 and ep.EstateID=#{estateID}
+        order by Sequence asc
+    </select>
 </mapper>

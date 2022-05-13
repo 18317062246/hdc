@@ -238,6 +238,14 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         return estateMapper.getEstateImgByEstateId(estateId);
     }
 
+
+    /**
+     * 根据楼盘id获取楼盘小区默认图片 栋座图片信息
+     */
+    public EstateImgPo getDefaultEstateImgByEstateId(Integer estateId) {
+        return estateMapper.getDefaultEstateImgByEstateId(estateId);
+    }
+
     /**
      * 根据楼盘id获取户型图信息
      */
@@ -615,5 +623,12 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
 
     public List<Integer> getInUseHouseTypeImgByEstateId(Integer estateId) {
         return estateMapper.getInUseHouseTypeImgByEstateId(estateId);
+    }
+
+    /**
+     * 获取楼盘物业用途
+     */
+    public  List<EnumItemPo> getPropertyUsagesByEstateId(Integer estateID) {
+        return estateMapper.getPropertyUsagesByEstateId(estateID);
     }
 }

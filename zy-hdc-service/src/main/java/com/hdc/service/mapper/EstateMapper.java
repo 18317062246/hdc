@@ -2,6 +2,7 @@ package com.hdc.service.mapper;
 
 import com.hdc.entity.po.building.BatchBuildingFloorPo;
 import com.hdc.entity.po.criteria.EstateCriteria;
+import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.estate.*;
 import com.hdc.entity.po.house.HouseTypeImgPo;
 import org.apache.ibatis.annotations.Param;
@@ -53,6 +54,11 @@ public interface EstateMapper {
      * 根据楼盘id获取楼盘小区图片 栋座图片信息
      */
     List<EstateImgPo> getEstateImgByEstateId(Integer estateId);
+
+    /**
+     * 根据楼盘id获取楼盘小区默认图片 栋座图片信息
+     */
+    EstateImgPo getDefaultEstateImgByEstateId(Integer estateId);
 
     /**
      * 根据楼盘id获取行家楼盘 端口对应信息
@@ -142,4 +148,8 @@ public interface EstateMapper {
      */
     Integer deleteHouseTypeImg(@Param("estateID") Integer estateID, @Param("allHouseTypeImg") List<Integer> list, @Param("userName") String userName, @Param("userNo") String userNo);
 
+    /**
+     * 获取楼盘物业用途
+     */
+    List<EnumItemPo> getPropertyUsagesByEstateId(@Param("estateID") Integer estateID);
 }
