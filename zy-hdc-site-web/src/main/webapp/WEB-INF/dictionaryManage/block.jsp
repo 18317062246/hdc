@@ -59,8 +59,8 @@
     <el-footer style="text-align: center;margin-top: 10px">
         <!-- 分页 -->
         <el-pagination
-                @size-change="handleSizeChange"
-                @current-change="handleCurrentChange"
+                @size-change="blockSizeChange"
+                @current-change="blockCurrentChange"
                 :current-page="currentPage"
                 :page-sizes="[20, 30, 40, 50]"
                 :page-size="pageSize"

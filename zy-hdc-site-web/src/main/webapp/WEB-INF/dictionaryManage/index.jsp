@@ -156,7 +156,7 @@
                     response => {
                         const result = response.data.result;
                         this.tableData = result.list;
-                        this.total = result.total;
+                        this.districtTotal = result.total;
                     }
                 ).catch(
                     response => {
@@ -235,6 +235,29 @@
                 console.log(this.currentPage) // 点击第几页
                 this.searchDistrictApi();
             },
+
+            businessDistrictSizeChange: function (size) {
+                this.pageSize = size
+                console.log(this.pageSize) // 每页下拉显示数据
+                this.searchBusinessDistrictApi();
+            },
+            businessDistrictCurrentChange: function (currentPage) {
+                this.currentPage = currentPage
+                console.log(this.currentPage) // 点击第几页
+                this.searchBusinessDistrictApi();
+            },
+
+            blockSizeChange: function (size) {
+                this.pageSize = size
+                console.log(this.pageSize) // 每页下拉显示数据
+                this.searchBlockApi();
+            },
+            blockCurrentChange: function (currentPage) {
+                this.currentPage = currentPage
+                console.log(this.currentPage) // 点击第几页
+                this.searchBlockApi();
+            },
+
             // size-change	pageSize 改变时会触发	每页条数size
             stationSizeChange: function (size) {
                 this.pageSize = size
