@@ -23,15 +23,15 @@
         </el-table>
     </div>
     <el-dialog :title="districtForm.districtID?'修改行政区':'新增行政区'" :visible.sync="districtFormVisible">
-        <el-form :model="districtForm">
-            <el-form-item label="行政区名称" :label-width="formLabelWidth">
-                <el-input v-model="districtForm.districtName" autocomplete="off"></el-input>
+        <el-form :model="districtForm" :rules="districtCheck" :ref="districtForm">
+            <el-form-item label="行政区名称" :label-width="formLabelWidth" prop="districtName">
+                <el-input v-model="districtForm.districtName"></el-input>
             </el-form-item>
-            <el-form-item label="行政区经度" :label-width="formLabelWidth">
-                <el-input v-model="districtForm.longitudes" autocomplete="off"></el-input>
+            <el-form-item label="行政区经度" :label-width="formLabelWidth" prop="longitudes">
+                <el-input v-model="districtForm.longitudes"></el-input>
             </el-form-item>
-            <el-form-item label="行政区纬度" :label-width="formLabelWidth">
-                <el-input v-model="districtForm.latitudes" autocomplete="off"></el-input>
+            <el-form-item label="行政区纬度" :label-width="formLabelWidth" prop="latitudes">
+                <el-input v-model="districtForm.latitudes"></el-input>
                 <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
             </el-form-item>
 
@@ -48,11 +48,11 @@
                     </el-option>
                 </el-select>
             </el-form-item>
+            <el-form-item class="dialog-footer" style="margin-left: 500px">
+                <el-button @click="districtFormVisible = false" size="mini">取消</el-button>
+                <el-button type="danger" @click="saveOrUpdateDistrictApi(districtForm)" size="mini">确定</el-button>
+            </el-form-item>
         </el-form>
-        <div slot="footer" class="dialog-footer">
-            <el-button size="small" @click="districtFormVisible = false">取消</el-button>
-            <el-button type="danger" @click="saveOrUpdateDistrictApi(districtForm)" size="mini">确定</el-button>
-        </div>
     </el-dialog>
     <el-footer style="text-align: center;margin-top: 10px">
         <!-- 分页 -->

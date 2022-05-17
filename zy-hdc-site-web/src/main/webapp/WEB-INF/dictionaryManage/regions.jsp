@@ -6,6 +6,14 @@
     <!-- 各种表单选择框 -->
     <div class="main-head">
         <el-button type="danger" size="mini" @click="addRegionsFormVisible">新增地理片区</el-button>
+        <div style="float: right;">
+            <el-select v-model="regionsSelectQ" size="mini" style="width: 120px">
+                <el-option label="地理片区" value="dlPq"></el-option>
+                <el-option label="行政区" value="xzq"></el-option>
+            </el-select>
+            <el-input v-model="inputRegionsContent" placeholder="请输入内容" size="mini" style="width: 240px"></el-input>
+            <el-button type="danger" size="mini" @click="regionsSearch">搜索</el-button>
+        </div>
     </div>
     <!-- 下方表格 -->
     <div class="main-middle">
@@ -24,15 +32,15 @@
         </el-table>
     </div>
 
-    <el-dialog :title="regionsForm.zoneID?'修改地理片区':新增地理片区" :visible.sync="addFormRegions">
-        <el-form :model="regionsForm">
-            <el-form-item label="地理片区" :label-width="formLabelWidth">
+    <el-dialog :title="regionsForm.zoneID?'修改地理片区':'新增地理片区'" :visible.sync="addFormRegions">
+        <el-form :model="regionsForm" :ref="regionsForm" :rules="regionsCheck">
+            <el-form-item label="地理片区" :label-width="formLabelWidth" prop="zoneName">
                 <el-input v-model="regionsForm.zoneName" autocomplete="off"></el-input>
             </el-form-item>
-            <el-form-item label="行政区" :label-width="formLabelWidth">
-                <el-select clearable placeholder="行政区" v-model="regionsForm.districtID">
+            <el-form-item label="行政区" :label-width="formLabelWidth" prop="businessDistrictID">
+                <el-select clearable placeholder="行政区" v-model="regionsForm.businessDistrictID" p>
                     <c:forEach items="${businessDistrictPos}" var="businessDistrictPo">
-                        <el-option value="${businessDistrictPo.districtID}" label="${businessDistrictPo.districtName}"></el-option>
+                        <el-option value="${businessDistrictPo.businessDistrictID}" label="${businessDistrictPo.businessDistrictName}"></el-option>
                     </c:forEach>
                 </el-select>
             </el-form-item>
@@ -46,11 +54,11 @@
                     </el-option>
                 </el-select>
             </el-form-item>
+            <el-form-item class="dialog-footer" style="margin-left: 500px">
+                <el-button @click="addFormRegions = false" size="mini">取消</el-button>
+                <el-button type="danger" @click="saveOrUpdateRegionsApi(regionsForm)" size="mini">确定</el-button>
+            </el-form-item>
         </el-form>
-        <div slot="footer" class="dialog-footer">
-            <el-button size="small" @click="addFormRegions = false">取消</el-button>
-            <el-button type="danger" @click="addRegionsApi(regionsForm)" size="mini">确定</el-button>
-        </div>
     </el-dialog>
 
 </div>

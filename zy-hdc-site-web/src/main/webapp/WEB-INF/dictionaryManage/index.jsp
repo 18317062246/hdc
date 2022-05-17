@@ -16,15 +16,16 @@
             <el-container>
                 <el-main class="main">
                     <el-tabs v-model="activeName" type="card" @tab-click="handleClick">
-                        <el-tab-pane label="行政区" name="district">
-                            <jsp:include page="../dictionaryManage/district.jsp"/>
+                        <el-tab-pane label="业务行政区" name="businessDistrict">
+                            <jsp:include page="../dictionaryManage/businessDistrict.jsp"/>
                         </el-tab-pane>
                         <el-tab-pane label="地理片区" name="regions">
                             <jsp:include page="../dictionaryManage/regions.jsp"/>
                         </el-tab-pane>
-                        <el-tab-pane label="业务行政区" name="businessDistrict">
-                            <jsp:include page="../dictionaryManage/businessDistrict.jsp"/>
+                        <el-tab-pane label="行政区" name="district">
+                            <jsp:include page="../dictionaryManage/district.jsp"/>
                         </el-tab-pane>
+
                         <el-tab-pane label="版块" name="block">
                             <jsp:include page="../dictionaryManage/block.jsp"/>
                         </el-tab-pane>
@@ -57,16 +58,29 @@
                 businessDistrictTotal: 0,
                 blockTotal: 0,
                 stationTotal: 0,
-                storeTotal:0,
+                storeTotal: 0,
                 storeSelectQ: 'md',
+                blockSelectQ: 'bk',
+                radioStationValue: '0',
                 tableData: '',
-                tableRegionsData:'',
-                tableLineData:'',
-                tableBusinessDistrictData:'',
-                tableBlockData:'',
-                tableStationData:'',
-                tableStoreData:'',
-                baseInfoData:'',
+                tableRegionsData: '',
+                tableLineData: '',
+                tableBusinessDistrictData: '',
+                tableBlockData: '',
+                tableStationData: '',
+                tableStoreData: '',
+                baseInfoData: '',
+                // 地理片区相关
+                regionsSelectQ: 'dlPq',
+                inputRegionsContent: '',
+                zoneNameMatch: '', // 地理片区
+                districtNameMatch: '', // 行政区
+                gScopeNameMatch: '', // 版块
+                storeNameMatch: '', // 门店
+                // 版块
+                inputBlockContent: '',
+                // 门店
+                inputStoreContent: '',
 
                 districtForm: {
                     districtID: '',
@@ -79,37 +93,76 @@
                 districtFormVisible: false,
                 formLabelWidth: '120px',
                 sequenceOptions: [],
-                activeName: 'district',
-
+                activeName: 'businessDistrict',
 
                 regionsForm: {
-                    districtID: '',
-                    districtName: '',
                     zoneID: '',
                     zoneName: '',
+                    businessDistrictID: '',
                     sequence: []
                 },
                 addFormRegions: false,
+                districtCheck: {
+                    districtName: [
+                        { required: true, message: '请输入行政区名称', trigger: 'blur' }
+                    ],
+                    longitudes: [
+                        { required: true, message: '请输入行政区经度', trigger: 'blur' }
+                    ],
+                    latitudes: [
+                        { required: true, message: '请输入行政区纬度', trigger: 'blur' }
+                    ]
+                },
+                regionsCheck: {
+                    zoneName: [
+                        { required: true, message: '请输入地理片区名称', trigger: 'blur' }
+                    ],
+                    businessDistrictID: [
+                        { required: true, message: '请输入行政区名称', trigger: 'change' }
+                    ]
+                },
             }
         },
         mounted() {
-            this.searchDistrictApi();
-            this.searchRegionsApi();
             this.searchBusinessDistrictApi();
-            this.searchLineApi();
+            this.searchRegionsApi();
+            this.searchDistrictApi();
             this.searchBlockApi();
+            this.searchLineApi();
             this.searchStationApi();
             this.searchStoreApi();
             this.metroSort()
         },
         methods: {
+            storeSearch() {
+                if (this.storeSelectQ == 'md') {
+                    // 门店
+                    this.storeNameMatch = this.inputStoreContent;
+                    this.gScopeNameMatch = '';
+                    this.districtNameMatch = '';
+                    this.searchStoreApi();
+                } else if (this.storeSelectQ == 'bk') {
+                    // 版块
+                    this.storeNameMatch = '';
+                    this.gScopeNameMatch = this.inputStoreContent;
+                    this.districtNameMatch = '';
+                    this.searchStoreApi();
+                } else {
+                    // 行政区
+                    this.storeNameMatch = '';
+                    this.gScopeNameMatch = '';
+                    this.districtNameMatch = this.inputStoreContent;
+                    this.searchStoreApi();
+                }
+            },
+
             searchStoreApi() {
                 let datas = {
                     pageIndex: this.currentPage,
                     pageSize: this.pageSize,
-                    districtNameMatch: "",
-                    gscopeNameMatch: "",
-                    storeNameMatch: ""
+                    districtNameMatch: this.districtNameMatch,
+                    gscopeNameMatch: this.gScopeNameMatch,
+                    storeNameMatch: this.storeNameMatch
                 }
                 const url = 'store/searchStore';
                 axios.post(url, datas).then(
@@ -128,7 +181,7 @@
                 let datas = {
                     pageIndex: this.currentPage,
                     pageSize: this.pageSize,
-                    lineId: ""
+                    lineId: this.radioStationValue
                 }
                 const url = 'station/searchStation';
                 axios.post(url, datas).then(
@@ -202,10 +255,22 @@
                     },
                 );
             },
+            blockSearch() {
+                if (this.blockSelectQ == 'bk') {
+                    this.gScopeNameMatch = this.inputBlockContent;
+                    this.districtNameMatch = '';
+                    this.searchBlockApi();
+                } else {
+                    this.gScopeNameMatch = '';
+                    this.districtNameMatch = this.inputBlockContent;
+                    this.searchBlockApi();
+                }
+            },
+
             searchBlockApi() {
                 let datas = {
-                    districtNameMatch: '',
-                    gscopeNameMatch: '',
+                    districtNameMatch: this.districtNameMatch,
+                    gscopeNameMatch: this.gScopeNameMatch,
                     pageIndex: this.currentPage,
                     pageSize: this.pageSize
                 }
@@ -305,7 +370,7 @@
                     longitudes: '',
                     latitudes: '',
                     showInWeb: false,
-                    sequence: []
+                    sequence: '1'
                 };
                 this.districtFormVisible = true;
             },
@@ -401,67 +466,87 @@
             },
 
             // 保存或者更新
-            saveOrUpdateDistrictApi(fields) {
-                let updateTime = getNowFormatTime();
-                let datas = {
-                    model: {
-                        districtID: fields.districtID,
-                        districtName: fields.districtName,
-                        latitudes: fields.latitudes,
-                        longitudes: fields.longitudes,
-                        sequence: fields.sequence,
-                        showInWeb: fields.showInWeb,
-                        updateTime: updateTime
-                    }
-                }
-                const url = datas.model.districtID != '' ? 'district/updateDistrict' : 'district/addDistrict';
-                axios.post(url, datas).then(
-                    response => {
-                        const data = response.data;
-                        if (datas.model.districtID != '' && data.result == 1) {
-                            this.$message({
-                                type: 'success',
-                                message: '修改成功!',
-                                duration: 800,
-                                onClose:()=>{
-                                    this.reload()
-                                }
-                            });
-                            this.districtFormVisible = false;
-                        } else if (datas.model.districtID == '' && data.resultNo == 0) {
-                            this.districtFormVisible = false;
-                            this.$message({
-                                type: 'success',
-                                message: '保存成功!',
-                                duration: 800,
-                                onClose:()=>{
-                                    this.reload()
-                                }
-                            });
-                        } else {
-                            this.$message({
-                                type: 'error',
-                                message: data.message
-                            });
+            saveOrUpdateDistrictApi(formName) {
+                this.$refs[formName].validate((valid) => {
+                    if (valid) {
+                        let updateTime = getNowFormatTime();
+                        let datas = {
+                            model: {
+                                districtID: formName.districtID,
+                                districtName: formName.districtName,
+                                latitudes: formName.latitudes,
+                                longitudes: formName.longitudes,
+                                sequence: formName.sequence,
+                                showInWeb: formName.showInWeb,
+                                updateTime: updateTime
+                            }
                         }
+                        const url = datas.model.districtID != '' ? 'district/updateDistrict' : 'district/addDistrict';
+                        axios.post(url, datas).then(
+                            response => {
+                                const data = response.data;
+                                if (datas.model.districtID != '' && data.result == 1) {
+                                    this.$message({
+                                        type: 'success',
+                                        message: '修改成功!',
+                                        duration: 800,
+                                        onClose:()=>{
+                                            this.reload()
+                                        }
+                                    });
+                                    this.districtFormVisible = false;
+                                } else if (datas.model.districtID == '' && data.resultNo == 0) {
+                                    this.districtFormVisible = false;
+                                    this.$message({
+                                        type: 'success',
+                                        message: '保存成功!',
+                                        duration: 800,
+                                        onClose:()=>{
+                                            this.reload()
+                                        }
+                                    });
+                                } else {
+                                    this.$message({
+                                        type: 'error',
+                                        message: data.message
+                                    });
+                                }
+                            }
+                        ).catch(
+                            response => {
+                                alert('请求失败');
+                            },
+                        );
+                    } else {
+                        console.log('error submit!!');
+                        return false;
                     }
-                ).catch(
-                    response => {
-                        alert('请求失败');
-                    },
-                );
+
+                });
             },
 
             handleClick(tab, event) {
                 console.log(tab, event);
             },
-
+            regionsSearch() {
+                if (this.regionsSelectQ == 'dlPq') {
+                    // 地理片区
+                    this.zoneNameMatch = this.inputRegionsContent;
+                    this.districtNameMatch = '';
+                    this.searchRegionsApi();
+                } else {
+                    // 行政区
+                    this.districtNameMatch = this.inputRegionsContent;
+                    this.zoneNameMatch = '';
+                    this.searchRegionsApi();
+                }
+            },
             searchRegionsApi() {
                 let datas = {
                     pageIndex: this.currentPage,
                     pageSize: this.pageSize,
-                    zoneNameMatch: '',
-                    districtNameMatch: ''
+                    zoneNameMatch: this.zoneNameMatch,
+                    districtNameMatch: this.districtNameMatch
                 }
                 // 发ajax请求，用以获取数据
                 const url = 'regions/searchBusinessZone';
@@ -476,15 +561,77 @@
                     },
                 );
             },
+
             addRegionsFormVisible:function () {
                 this.regionsForm = {
-                    districtID: '',
-                    districtName: '',
+                    businessDistrictID: '',
                     zoneID: '',
                     zoneName: '',
-                    sequence: []
+                    sequence: '1'
                 };
                 this.addFormRegions = true;
+            },
+
+            saveOrUpdateRegionsApi(formName) {
+                this.$refs[formName].validate((valid) => {
+                    if (valid) {
+                        let updateTime = getNowFormatTime();
+                        let datas = {
+                            model: {
+                                zoneID: formName.zoneID,
+                                businessDistrictID: formName.businessDistrictID,
+                                sequence: formName.sequence,
+                                zoneName: formName.zoneName,
+                                updateTime: updateTime
+                            }
+                        }
+                        const url = datas.model.zoneID != '' ? 'regions/updateBusinessZone' : 'regions/addBusinessZone';
+                        axios.post(url, datas).then(
+                            response => {
+                                const data = response.data;
+                                if (datas.model.zoneID != '' && data.result == 1) {
+                                    this.$message({
+                                        type: 'success',
+                                        message: '修改成功!',
+                                        duration: 800,
+                                        onClose:()=>{
+                                            this.reload()
+                                        }
+                                    });
+                                    this.districtFormVisible = false;
+                                } else if (datas.model.zoneID == '' && data.resultNo == 0) {
+                                    this.districtFormVisible = false;
+                                    this.$message({
+                                        type: 'success',
+                                        message: '保存成功!',
+                                        duration: 800,
+                                        onClose:()=>{
+                                            this.reload()
+                                        }
+                                    });
+                                } else {
+                                    this.$message({
+                                        type: 'error',
+                                        message: data.message
+                                    });
+                                }
+                            }
+                        ).catch(
+                            response => {
+                                alert('请求失败');
+                            },
+                        );
+                    } else {
+                        console.log('error submit!!');
+                        return false;
+                    }
+
+                });
+            },
+            radioStationChange(val) {
+                console.log('radioStationChange:'+ val)
+                this.radioStationValue = val;
+                this.searchStationApi();
             },
         },
     })

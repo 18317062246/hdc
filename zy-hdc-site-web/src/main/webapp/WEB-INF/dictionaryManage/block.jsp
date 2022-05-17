@@ -5,13 +5,20 @@
     <!-- 各种表单选择框 -->
     <div class="main-head">
         <el-button type="danger" size="mini">新增板块</el-button>
+        <div style="float: right;">
+            <el-select v-model="blockSelectQ" size="mini" style="width: 120px">
+                <el-option label="版块" value="bk"></el-option>
+                <el-option label="行政区" value="xzq"></el-option>
+            </el-select>
+            <el-input v-model="inputBlockContent" placeholder="请输入内容" size="mini" style="width: 240px"></el-input>
+            <el-button type="danger" size="mini" @click="blockSearch">搜索</el-button>
+        </div>
     </div>
     <!-- 下方表格 -->
     <div class="main-middle">
         <el-table :data="tableBlockData" stripe style="width: 100%" size="mini">
-            <el-table-column prop="lineID" type="selection" width="55" ></el-table-column>
-
-            <el-table-column prop="districtName" label="板块名称"></el-table-column>
+            <el-table-column prop="gscopeID" type="selection" width="55" ></el-table-column>
+            <el-table-column prop="gscopeName" label="板块名称"></el-table-column>
             <el-table-column prop="districtName" label="行政区"></el-table-column>
             <el-table-column prop="sequence" label="显示顺序"></el-table-column>
             <el-table-column prop="showInWeb" label="官网显示" :formatter="showInWebFormat"></el-table-column>

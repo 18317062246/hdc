@@ -5,6 +5,8 @@
     <!-- 各种表单选择框 -->
     <div class="main-head">
         <el-button type="danger" size="mini">新增</el-button>
+        <el-button type="danger" size="mini">编辑</el-button>
+        <el-button type="danger" size="mini">删除</el-button>
     </div>
     <!-- 下方表格 -->
     <div class="main-middle">
