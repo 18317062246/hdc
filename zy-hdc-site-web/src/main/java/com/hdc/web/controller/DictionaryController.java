@@ -47,7 +47,10 @@ public class DictionaryController {
         SearchLineRequest searchLineRequest = new SearchLineRequest();
         DataResult<List<LinePo>> linePos = dictionaryService.searchLine(searchLineRequest);
         model.addAttribute("linePos", linePos.getResult());
-
+        GetAllDistrictRequest getAllDistrictRequest = new GetAllDistrictRequest();
+        getAllDistrictRequest.setDistrictNameMatch("");
+        DataResult<List<DistrictPo>> districtPos = dictionaryService.getAllDistrict(getAllDistrictRequest);
+        model.addAttribute("districtPos", districtPos.getResult());
         return "dictionaryManage/index";
     }
 

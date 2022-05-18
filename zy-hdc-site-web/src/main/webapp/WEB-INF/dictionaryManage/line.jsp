@@ -4,17 +4,39 @@
 <div>
     <!-- 各种表单选择框 -->
     <div class="main-head">
-        <el-button type="danger" size="mini">新增</el-button>
-        <el-button type="danger" size="mini">编辑</el-button>
-        <el-button type="danger" size="mini">删除</el-button>
+        <el-button type="danger" size="mini" @click="addLineFormVisible">新增</el-button>
+        <el-button type="danger" size="mini" @click="editLine">编辑</el-button>
+        <el-button type="danger" size="mini" @click="deleteLine">删除</el-button>
     </div>
     <!-- 下方表格 -->
     <div class="main-middle">
-        <el-table :data="tableLineData" stripe style="width: 100%" size="mini">
-            <el-table-column prop="lineID" type="selection" width="55" ></el-table-column>
+        <el-table :data="tableLineData" stripe style="width: 100%" size="mini" ref="lineTable">
+            <el-table-column prop="lineID" type="selection" width="55" align="center"></el-table-column>
             <el-table-column prop="lineName" label="地铁线路"></el-table-column>
             <el-table-column prop="updateTime" label="更新时间"></el-table-column>
             <el-table-column prop="sequence" label="显示顺序"></el-table-column>
         </el-table>
     </div>
+
+    <el-dialog :title="lineForm.lineID?'编辑地铁线路':'新增地铁线路'" :visible.sync="lineFormVisible">
+        <el-form :model="lineForm" :rules="lineCheck" :ref="lineForm">
+            <el-form-item label="地铁线路" :label-width="formLabelWidth" prop="lineName">
+                <el-input v-model="lineForm.lineName"></el-input>
+            </el-form-item>
+            <el-form-item label="显示排序" :label-width="formLabelWidth">
+                <el-select clearable placeholder="请选择" v-model="lineForm.sequence">
+                    <el-option
+                            v-for="item in sequenceOptions"
+                            :key="item.value"
+                            :label="item.label"
+                            :value="item.value">
+                    </el-option>
+                </el-select>
+            </el-form-item>
+            <el-form-item class="dialog-footer" style="margin-left: 500px">
+                <el-button @click="lineFormVisible = false" size="mini">取消</el-button>
+                <el-button type="danger" @click="saveOrUpdateLineApi(lineForm)" size="mini">确定</el-button>
+            </el-form-item>
+        </el-form>
+    </el-dialog>
 </div>

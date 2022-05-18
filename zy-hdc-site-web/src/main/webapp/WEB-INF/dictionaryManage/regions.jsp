@@ -25,8 +25,8 @@
             <el-table-column prop="sequence" label="显示顺序"></el-table-column>
             <el-table-column fixed="right" label="操作" width="100">
                 <template slot-scope="scope">
-                    <el-button type="text" size="small" @click="addFormRegions = true">编辑</el-button>
-                    <el-button @click="deleteRegionsApi(scope.row.districtID)" type="text" size="small">删除</el-button>
+                    <el-button type="text" size="small" @click="editRegions(scope.row.zoneID)">编辑</el-button>
+                    <el-button @click="deleteRegionsApi(scope.row.zoneID)" type="text" size="small">删除</el-button>
                 </template>
             </el-table-column>
         </el-table>
@@ -38,7 +38,7 @@
                 <el-input v-model="regionsForm.zoneName" autocomplete="off"></el-input>
             </el-form-item>
             <el-form-item label="行政区" :label-width="formLabelWidth" prop="businessDistrictID">
-                <el-select clearable placeholder="行政区" v-model="regionsForm.businessDistrictID" p>
+                <el-select clearable placeholder="行政区" v-model="regionsForm.businessDistrictID">
                     <c:forEach items="${businessDistrictPos}" var="businessDistrictPo">
                         <el-option value="${businessDistrictPo.businessDistrictID}" label="${businessDistrictPo.businessDistrictName}"></el-option>
                     </c:forEach>
