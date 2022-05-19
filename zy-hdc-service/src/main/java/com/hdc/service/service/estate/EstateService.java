@@ -83,7 +83,8 @@ public class EstateService {
     public Boolean addEstate(AddEstateRequest request) {
         if (request.getModel() == null || request.getModel().getDistrictID() == 0
                 || request.getModel().getGscopeID() == 0 || request.getModel().getZoneID() == 0
-                || request.getModel().getBusinessDistrictID() == 0) {
+                || request.getModel().getBusinessDistrictID() == 0 || request.getModel().getIsHouseTypeImgLock()==null ||
+                request.getModel().getEstateBusinessType()==null) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         EstatePo estate = request.getModel();
