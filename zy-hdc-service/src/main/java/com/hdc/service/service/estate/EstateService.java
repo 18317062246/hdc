@@ -255,6 +255,8 @@ public class EstateService {
         if (estate == null) {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
+        estate.setPropertyUsages(estateDao.getPropertyUsagesByEstateId(estate.getEstateID()));
+        estate.setDefaultImg(estateDao.getDefaultEstateImgByEstateId(estate.getEstateID()));
         List<EstateSchoolPo> schools = estateDao.getEstateSchoolByEstateId(estate.getEstateID());
         if (schools == null) {
             schools = new ArrayList<>();

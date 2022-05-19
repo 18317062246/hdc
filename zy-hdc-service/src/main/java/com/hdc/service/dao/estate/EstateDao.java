@@ -55,7 +55,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     public EstatePo insert(EstatePo t) {
         t.setCreateTime(new Date());
         t.setUpdateTime(new Date());
-        t.setCityID(authUserUtils.getCurrentCityId());
+        t.setCityID(t.getCityID());
         t.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
         t.setCreateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
         //DB走下面的字段
@@ -118,7 +118,6 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
      * 分页查询
      */
     public PageInfo<EstatePo> searchByCriteria(EstateCriteria search) {
-        search.setCityId(authUserUtils.getCurrentCityId());
         PageHelper.startPage(search.getPageIndex(), search.getPageSize());
         List<EstatePo> resultList = estateMapper.searchByCriteria(search);
         PageInfo<EstatePo> pageResult = new PageInfo<EstatePo>(resultList);
@@ -236,6 +235,14 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
      */
     public List<EstateImgPo> getEstateImgByEstateId(Integer estateId) {
         return estateMapper.getEstateImgByEstateId(estateId);
+    }
+
+
+    /**
+     * 根据楼盘id获取楼盘小区默认图片 栋座图片信息
+     */
+    public EstateImgPo getDefaultEstateImgByEstateId(Integer estateId) {
+        return estateMapper.getDefaultEstateImgByEstateId(estateId);
     }
 
     /**
@@ -615,5 +622,12 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
 
     public List<Integer> getInUseHouseTypeImgByEstateId(Integer estateId) {
         return estateMapper.getInUseHouseTypeImgByEstateId(estateId);
+    }
+
+    /**
+     * 获取楼盘物业用途
+     */
+    public  List<EnumItemPo> getPropertyUsagesByEstateId(Integer estateID) {
+        return estateMapper.getPropertyUsagesByEstateId(estateID);
     }
 }

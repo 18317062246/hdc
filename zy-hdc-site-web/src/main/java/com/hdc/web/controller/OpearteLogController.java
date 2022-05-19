@@ -26,7 +26,8 @@ public class OpearteLogController {
 
     @GetMapping("index")
     public String operateLog(Model model){
-        return "operateLogManage/operateLogManage";
+
+        return "operateLogManage/index";
     }
 
     @PostMapping("searchOperateLog")

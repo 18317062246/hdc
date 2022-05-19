@@ -6,7 +6,6 @@ import com.hdc.entity.dto.request.businessDistrict.*;
 import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.dto.request.district.*;
 import com.hdc.entity.dto.request.enumItem.*;
-import com.hdc.entity.dto.request.estate.SearchEstateRequest;
 import com.hdc.entity.dto.request.gscope.*;
 import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.dto.request.station.*;
@@ -14,7 +13,6 @@ import com.hdc.entity.dto.request.store.*;
 import com.hdc.entity.po.baseInfo.*;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.enumItem.EnumPo;
-import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.web.config.WebPageConfig;
 import com.hdc.web.service.DictionaryService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,6 +44,13 @@ public class DictionaryController {
         request.setBusinessDistrictName("");
         DataResult<List<BusinessDistrictPo>> dataResult = dictionaryService.getAllBusinessDistrict(request);
         model.addAttribute("businessDistrictPos", dataResult.getResult());
+        SearchLineRequest searchLineRequest = new SearchLineRequest();
+        DataResult<List<LinePo>> linePos = dictionaryService.searchLine(searchLineRequest);
+        model.addAttribute("linePos", linePos.getResult());
+        GetAllDistrictRequest getAllDistrictRequest = new GetAllDistrictRequest();
+        getAllDistrictRequest.setDistrictNameMatch("");
+        DataResult<List<DistrictPo>> districtPos = dictionaryService.getAllDistrict(getAllDistrictRequest);
+        model.addAttribute("districtPos", districtPos.getResult());
         return "dictionaryManage/index";
     }
 

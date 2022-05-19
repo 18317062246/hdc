@@ -11,8 +11,8 @@
                 <el-option label="板块" value="bk"></el-option>
                 <el-option label="行政区" value="xzq"></el-option>
             </el-select>
-            <el-input v-model="input" placeholder="请输入内容" size="mini" style="width: 240px"></el-input>
-            <el-button type="danger" size="mini">搜索</el-button>
+            <el-input v-model="inputStoreContent" placeholder="请输入内容" size="mini" style="width: 240px"></el-input>
+            <el-button type="danger" size="mini" @click="storeSearch">搜索</el-button>
         </div>
     </div>
     <!-- 下方表格 -->

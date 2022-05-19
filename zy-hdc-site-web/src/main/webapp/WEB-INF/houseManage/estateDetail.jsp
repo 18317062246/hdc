@@ -31,12 +31,7 @@
                                    <img src="/static/img/lock.png">
                                </div>
                            </div>
-                           <!-- 优选 -->
-                           <div class="YouXuan">
-                               优选
-                           </div>
                        </div>
-
                        <div class="title">
                            <div class="one-font">
                                <span>${estatePo.districtName}-${estatePo.gscopeName} / ${estatePo.detailAddress}</span>

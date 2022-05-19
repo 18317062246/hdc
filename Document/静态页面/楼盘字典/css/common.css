@@ -88,12 +88,51 @@ main aside ul li {
     flex-direction: column;
     font-size: 12px;
 }
+.left {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
 main aside li.active,
 main aside li.active p {
     color: #fff;
+    align-items: center;
     background: #ee6b6b;
     box-shadow: 0 2px 4px 0 rgba(219, 80, 85, 0.5);
     border-radius: 6px;
+}
+main aside ul li:active{
+    display: flex;
+    
+}
+main aside li .popover{
+    display: none;
+}
+main aside li:hover .popover{
+    display: block;
+    position: fixed;
+    padding: 10px;
+    min-width: 140px;
+    max-width: 162px;
+    left: 74px;
+    border-radius: 6px;
+    background: #ee6b6b;
+   
+}
+main aside li .popover ul {
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+}
+main aside li .popover ul li{
+   padding:8px;
+   line-height: 20px;
+   margin-right: 10px;
+   border-radius: 6px;
+
+}
+main aside li .popover ul li:hover{
+   background-color: #b33136;
 }
 main aside ul li i.iconfont{
     font-size: 24px;
