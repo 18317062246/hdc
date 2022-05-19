@@ -19,6 +19,7 @@ $(function () {
         form.on("submit(manageEdit)", function (data) {
             data.field["propertyUsages"] = getSumoSelectValues($(".propertyUsage"));
             data.field["estateID"] = estateID;
+            data.field["isBigEstate"]=true;
             console.log(data.field);
             buttonConfirmAjax($("#manageEdit"), function (callback) {
                 ajaxDataResult($, "/bigestate/detail/edit", data.field, function (data) {

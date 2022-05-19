@@ -31,7 +31,13 @@ public class BigEstateService {
     private DictionaryService dictionaryService;
 
     public PagingResult<CommunityInfoView> queryCommunityInfos(SearchEstateRequest queryCommunityInfoListRequest){
-
+        queryCommunityInfoListRequest.setCityId(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getCityId()));
+        queryCommunityInfoListRequest.setZoneID(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getZoneID()));
+        queryCommunityInfoListRequest.setDistrictID(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getDistrictID()));
+        queryCommunityInfoListRequest.setEstateName(ConvertUtils.CheckString(queryCommunityInfoListRequest.getEstateName()));
+        queryCommunityInfoListRequest.setGscopeID(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getGscopeID()));
+        queryCommunityInfoListRequest.setIsBigEstate(null);
+        queryCommunityInfoListRequest.setParentEstateID(null);
         DataResult<PageInfo<EstatePo>> result =new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_SEARCHESTATE, queryCommunityInfoListRequest, result.getClass());
 
@@ -41,6 +47,13 @@ public class BigEstateService {
 
 
     public DataResult<Boolean> editCommunityDetail(@RequestBody EstateFrameDetailView view){
+        view.setCityID(ConvertUtils.CheckInt(view.getCityID()));
+        view.setZoneID(ConvertUtils.CheckInt(view.getZoneID()));
+        view.setDistrictID(ConvertUtils.CheckInt(view.getDistrictID()));
+        view.setEstateName(ConvertUtils.CheckString(view.getEstateName()));
+        view.setGscopeID(ConvertUtils.CheckInt(view.getGscopeID()));
+        view.setWebDistrictID(ConvertUtils.CheckInt(view.getWebDistrictID()));
+
         DataResult<Boolean> result = new DataResult<>();
         DataResult<List<EnumItemPo>> enumItemPosDataResult= dictionaryService.queryPropertyUsageEnumItemPos(view.getPropertyUsages());
         if(enumItemPosDataResult.getResultNo()==0){
@@ -58,6 +71,7 @@ public class BigEstateService {
             estatePo.setCityID(view.getCityID());
             estatePo.setBusinessDistrictID(view.getWebDistrictID());
 
+            estatePo.setIsBigEstate(view.getIsBigEstate());
             estatePo.setCertName(view.getCertName());
             estatePo.setEstateWebName(view.getWebEstateName());
             estatePo.setAvgPrice(view.getAvgPrice());
@@ -69,15 +83,15 @@ public class BigEstateService {
             estatePo.setEstatePeerCompanyEstates(ConvertUtils.toEstatePeerCompanyEstatePos(view.getSinaName(),view.getSofangName(),view.getAnjukeName()));
 
 
-            if(view.getEstateID()>0){
+            if(view.getEstateID()!=null&& view.getEstateID()>0){
                 AddEstateRequest request =new AddEstateRequest();
                 request.setModel(estatePo);
-                result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_ADDESTATE, request, result.getClass());
+                result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_EDITESTATE, request, result.getClass());
             }
             else {
                 EditEstateRequest request =new EditEstateRequest();
                 request.setModel(estatePo);
-                result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_EDITESTATE, request, result.getClass());
+                result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_ADDESTATE, request, result.getClass());
 
             }
         }

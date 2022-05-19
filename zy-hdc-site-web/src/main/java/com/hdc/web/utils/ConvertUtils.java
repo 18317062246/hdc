@@ -15,10 +15,7 @@ import com.hdc.entity.po.house.HousePo;
 import com.hdc.entity.po.house.HouseTypeImgPo;
 import com.hdc.entity.vo.*;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class ConvertUtils {
     @FunctionalInterface
@@ -138,7 +135,8 @@ public class ConvertUtils {
             view.setBuildingNum(model.getBuildingNum());
             view.setPropertyNumber(model.getPropertyNumber());
             view.setImgNum(model.getImgNum());
-            view.setEstateSchoolNum(model.getSchoolIds().size());
+            view.setEstateSchoolNum(model.getSchoolIds()==null?0: model.getSchoolIds().size());
+            view.setCompleteYear(model.getCompletedYear());
             return view;
         };
         PagingResult<CommunityInfoView> pagingResult = DataResultPageInfoToPagingResult(dataResult, callbackFunction);
@@ -404,16 +402,24 @@ public class ConvertUtils {
     public static List<EstatePeerCompanyEstatePo> toEstatePeerCompanyEstatePos(String sinaName, String sofangName, String anjukeName) {
         List<EstatePeerCompanyEstatePo> estatePeerCompanyEstatePos = new ArrayList<>();
 
-        EstatePeerCompanyEstatePo estatePo1 = new EstatePeerCompanyEstatePo();
-        estatePo1.setItemName(sinaName);
-        EstatePeerCompanyEstatePo estatePo2 = new EstatePeerCompanyEstatePo();
-        estatePo2.setItemName(sofangName);
-        EstatePeerCompanyEstatePo estatePo3 = new EstatePeerCompanyEstatePo();
-        estatePo3.setItemName(anjukeName);
+        if(sinaName!=null&& !sinaName.equals("")){
+            EstatePeerCompanyEstatePo estatePo1 = new EstatePeerCompanyEstatePo();
+            estatePo1.setItemName(sinaName);
+            estatePeerCompanyEstatePos.add(estatePo1);
+        }
 
-        estatePeerCompanyEstatePos.add(estatePo1);
-        estatePeerCompanyEstatePos.add(estatePo2);
-        estatePeerCompanyEstatePos.add(estatePo3);
+        if(sofangName!=null&& !sofangName.equals("")){
+            EstatePeerCompanyEstatePo estatePo2 = new EstatePeerCompanyEstatePo();
+            estatePo2.setItemName(sofangName);
+            estatePeerCompanyEstatePos.add(estatePo2);
+        }
+
+        if(anjukeName!=null&& !anjukeName.equals("")){
+            EstatePeerCompanyEstatePo estatePo3 = new EstatePeerCompanyEstatePo();
+            estatePo3.setItemName(anjukeName);
+            estatePeerCompanyEstatePos.add(estatePo3);
+        }
+
         return estatePeerCompanyEstatePos;
     }
 
@@ -439,5 +445,18 @@ public class ConvertUtils {
             return view;
         };
         return DataResultListToPagingResult(dataResult, callbackFunction);
+    }
+
+    public static Integer CheckInt(Integer i){
+        if(i==null|| i==-1){
+            return 0;
+        }
+        return i;
+    }
+    public static String CheckString(String i){
+        if(i==null|| Objects.equals(i, "")){
+            return null;
+        }
+        return i;
     }
 }

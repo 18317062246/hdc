@@ -8,7 +8,7 @@
 </head>
 <body>
 <jsp:include page="../../../include/topNew.jsp"/>
-<div class="layui-body" style="left: 70px">
+<div class="layui-body" style="left: 0px">
         <div class="layui-tab">
             <ul class="layui-tab-title">
                 <li class="layui-this">首页</li>
@@ -20,9 +20,9 @@
         <div class="BuildingP">
             <p>框架列表</p>
         </div>
-        <div class="main-top">
-            <p class="main-top-one"><span id="districtName"></span> - <span id="zoneName"></span> - <span id="estateName"></span> - <span id="buildingName">15号楼2门</span></p>
-            <p class="main-top-two" id="roomCount"></p>
+        <div class="main-top-single">
+            <p class="main-top-one"><span id="districtName"></span> - <span id="zoneName"></span> - <span id="estateName"></span> - <span id="buildingName"></span></p>
+            <p class="main-top-two" >共<span id="roomCount"></span>间房间</p>
         </div>
 
         <!-- 内容框卡片部分 -->
@@ -134,8 +134,8 @@
                     </tr>
                 </table>
                 <div style="text-align:center; margin:30px auto;">
-                    <div class="layui-btn  btnClose" style="background-color: #E5E5E5; color: black;">取 消 </div>
-                    <button class="layui-btn layui-btn-danger " lay-submit_ext=""  lay-submit name="batchedit" id="batchedit" lay-filter="batchedit" style="background-color: #BC0000;">提 交 </button>
+                    <button class="layoutPicCancel  btnClose"  >取 消 </button>
+                    <button class="layoutPicSave" lay-submit_ext=""  lay-submit name="batchedit" id="batchedit" lay-filter="batchedit" >提 交 </button>
                 </div>
             </form>
         </script>

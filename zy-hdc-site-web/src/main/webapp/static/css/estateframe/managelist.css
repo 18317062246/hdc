@@ -157,6 +157,7 @@ body {
     background-color: #fff;
     border-radius: 6px;
     margin-left: 10px;
+    padding-left: 10px;
     margin-top: 10px;
 }
 .layui-tab {
@@ -195,12 +196,12 @@ body {
 .nowarp {
     display: flex;
 }
-.nowarp div {
+/*.nowarp div {
     color: #5175A6;
     font-size: 12px;
     margin-left: 10px;
     cursor: pointer;
-}
+}*/
 .search {
     width: 70px;
     height: 26px;

@@ -169,6 +169,7 @@ body {
     background-color: #fff;
     width: calc(105% - 81px);
 }
+
 .layui-tab .layui-tab-title{
     display: inline-block;
     overflow: hidden;
@@ -270,11 +271,12 @@ body {
     display: flex;
 }
 .marginLeft {
-    margin-left: 60px !important;
+    margin-left: 50px !important;
 }
 
-.marginLeft10px {
+.marginLeftTop {
     margin-left: 10px !important;
+    margin-top: 15px !important;
 }
 
 #lableTopNo {
@@ -293,6 +295,20 @@ body {
     line-height: 40px;
     margin: 0 auto;
     margin-top: 20px;
+    cursor: pointer;
+}
+.saveBtn2 {
+    display: block;
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    color: #fff;
+    text-align: center;
+    line-height: 40px;
+    margin: 0 auto;
+    margin-top: 10px;
     cursor: pointer;
 }
 #selectShow {
@@ -314,8 +330,8 @@ body {
 
 .inputWidth {
 
-    width: 230px !important;
-    height: 26px !important;
+    width: 188px !important;
+    height: 28px !important;
 }
 .layui-inline p {
     /*margin-left: -10px;*/
@@ -406,6 +422,6 @@ body {
     text-align: center;
     line-height: 26px;
     cursor: pointer;
-    margin-bottom: 13px;
-    margin-right: 25px;
+    margin-top: 10px !important;
+    margin-right: 125px;
 }

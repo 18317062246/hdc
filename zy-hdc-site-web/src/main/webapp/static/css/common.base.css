@@ -16,8 +16,199 @@
 }
 
 .selects-div{
-    width: 180px;
-    height: 25px;
+    width: 193px;
+}
+
+.layui-form-select dl {
+    max-height: 200px;
+    top: auto;
+}
+
+.saveBtn {
+    border: 0px;
+/*    display: block !important;*/
+    width: 56px !important;
+    height: 28px !important;
+    background: #EE6B6B !important;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20) !important;
+    border-radius: 3px !important;
+    color: white !important;
+    text-align: center !important;
+    line-height: 28px !important;
+/*    margin: 0 45% !important;*/
+    cursor: pointer !important;
+}
+
+.closeBtn {
+    border: 0px;
+/*    display: block !important;*/
+    width: 56px !important;
+    height: 28px !important;
+    background: white !important;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20) !important;
+    border-radius: 3px !important;
+    color: black !important;
+    text-align: center !important;
+    line-height: 28px !important;
+/*    margin: 0 45% !important;*/
+    cursor: pointer !important;
+}
+
+.layui-form-select dl dd.layui-this{
+    background-color: #F5F7FA;
+    color: #409EFF;
+    font-weight: 700;
+}
+
+.layui-form-select dl dd{
+    height: 34px;
+    line-height:34px;
+    font-size: 14px;
+
+}
+
+.layui-form-select{
+    width: 193px;
+}
+.layui-unselect {
+    height: 28px;
+}
+
+.input-height{
+    height: 28px !important;
+}
+
+
+.layui-form-selected input{
+    border-color: #409EFF;
+}
+.layui-tab {
+    margin-left: 15px;
+}
+
+body{
+    width: 98% !important;
+}
+
+.main-top {
+    width: calc(105% - 81px) !important;
+    height: 60px !important;
+    line-height: 55px !important;
+    background-color: #fff !important;
+    border-radius: 6px !important;
+    margin-left: 10px !important;
+    padding-left: 10px !important;
+    margin-top: 10px !important;
+}
+
+.font-one,#font-one {
+    color: #EE6B6B !important;
+    font-size: 16px !important;
+    font-weight: bold !important;
+   /* margin-left: 15px !important;*/
+    margin-top: 15px !important;
+}
+.block{
+    width: 45% !important;
+}
+
+#lableTop,.lableTop {
+    margin-top: 12px !important;
+}
+#lableTop-two,lableTop-two {
+    margin-top: 12px !important;
+    margin-left: 26px !important;
+}
+.block-input{
+    height: 28px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
+    margin-top: 6px !important;
+
+}
+.search{
+    background-color: #EE6B6B !important;
+    width: 56px !important;
+    height: 28px !important;
+    border-radius: 3px !important;
+    font-size: 12px !important;
+    color: white !important;
+    line-height: 28px !important;
+}
+
+.search-long {
+    background-color: #EE6B6B !important;
+    width: 112px !important;
+    height: 28px !important;
+    border-radius: 3px !important;
+    font-size: 12px !important;
+    color: white !important;
+    line-height: 28px !important;
+}
+
+.main-bottom .main-bottom-btns {
+    display: flex !important;
+    flex-direction: row !important;
+    margin-top: 7px !important;
+    margin-left: 0px !important;
+    font-size: 12px !important;
+    cursor: pointer !important;
+}
+
+th{
+    font-weight: bold !important;
+}
+
+.reset{
+    background-color: #66b1ff !important;
+    width: 56px !important;
+    height: 28px !important;
+    border-radius: 3px !important;
+    font-size: 12px !important;
+    color: white !important;
+    line-height: 28px !important;
+}
+
+
+
+.edit{
+    color: #409EFF !important;
+}
+
+body ,tr ,div ,span, td ,th, a {
+    font-size: 12px !important;
+}
+
+
+
+.layui-icon-ok{
+    width: 12px !important;
+    height: 12px !important;
+}
+.layui-form-checked[lay-skin=primary] i{
+    background-color: #409EFF !important;
+}
+
+.layui-form-radio:hover *, .layui-form-radioed, .layui-form-radioed>i{
+    color: #409EFF !important;
+}
+
+.layui-laypage .layui-laypage-curr .layui-laypage-em{
+    background-color: #409EFF !important;
+}
+
+.checkTh {
+    width:  3% !important;
+}
+
+.CaptionCont{
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
+}
+
+.SumoSelect>.CaptionCont>span.placeholder{
+    font-style: inherit !important;
 }
 
 .SumoSelect{

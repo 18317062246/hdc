@@ -17,7 +17,7 @@
     <script type="text/javascript" src="/static/lib/layui-v2.6.8/layui.js"></script>
     <script type="text/javascript" src="/static/js/common.base.js"></script>
     <link rel="stylesheet" type="text/css" href="/static/css/common.base.css" />
-    <link rel="stylesheet" type="text/css" href="/static/css/app.css" />
+    <%--<link rel="stylesheet" type="text/css" href="/static/css/app.css" />--%>
     <link href="/static/lib/sumoselect/sumoselect.min.css" rel="stylesheet" />
     <script src="/static/lib/sumoselect/jquery.sumoselect.min.js"></script>
     <title>${Title}</title>

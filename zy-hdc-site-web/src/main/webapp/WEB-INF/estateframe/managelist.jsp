@@ -8,7 +8,7 @@
 </head>
 <body>
 <jsp:include page="../include/topNew.jsp"/>
-<div class="layui-body layui-form" style="left: 70px">
+<div class="layui-body layui-form" style="left: 0px">
         <div class="layui-tab">
             <ul class="layui-tab-title">
                 <li class="layui-this">首页</li>
@@ -53,17 +53,12 @@
                     <option value="-1">物业类型</option>
                 </select>
             </div>
-            <div class="layui-inline selects-div" >
-                <select class="selects" name="communityName" lay-verify="">
-                    <option value="communityName">楼盘名</option>
-                </select>
-            </div>
             <div class="layui-inline selects-div">
-                <input type="text" placeholder="" id="communityName" class="layui-input" />
+                <input type="text"  placeholder="大盘名称"  placeholder="" id="communityName" class="layui-input input-height" />
             </div>
 
             <!-- 2个按钮 -->
-            <div class="btns">
+            <div class="layui-inline">
                 <input type="button" class="search" id="btnSearch"  value="搜索"/>
                 <input type="button" class="reset" id="btnReset"  value="重置"/>
             </div>
@@ -72,10 +67,10 @@
         <!-- 下方表格 -->
         <div class="main-bottom">
             <div class="main-bottom-btns">
-                <div id="import">导入</div>
-                <div id="export">全部导出</div>
-                <div id="addFramework"><a href="/estateframe/manage/edit"  target="_blank">新增一手框架</a></div>
-                <div id="addFramework"><a href="/estateframe/manage/edit"  target="_blank">新增二手框架</a></div>
+                <div id="import" class="search">导入</div>
+                <div id="export" class="search">导出</div>
+                <a href="/estateframe/manage/edit"  target="_blank"><div  class="search-long">新增一手框架</div></a>
+                <a href="/estateframe/manage/edit"  target="_blank"><div  class="search-long">新增二手框架</div></a>
             </div>
             <table class="layui-table" lay-even="" lay-skin="nob">
                 <thead>
@@ -121,9 +116,9 @@
                     <td>{{= buildingNum}}</td>
                     <td>{{= propertyNumber}}</td>
                     <td>{{= imgNum}}</td>
-                    <td>{{= estateSchoolNum}}</td>
+                    <td>{{= completeYear}}</td>
                     <td  class="nowarp">
-                        <div><a target="_blank" href="edit?estateID={{= estateID}}">编辑</a></div>
+                        <div><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">编辑</a></div>
                     </td>
                 </tr>
     </script>

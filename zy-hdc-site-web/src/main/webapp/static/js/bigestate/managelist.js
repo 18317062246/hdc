@@ -1,7 +1,7 @@
 
 
 var pageIndex=1;
-var pageSize=5;
+var pageSize=20;
 var tempTotalCount = -1;
 var tempSelectCity="-1";
 var tempSelectDistrict="-1";
@@ -187,10 +187,12 @@ var bindSelectCity=function(){
 		$(data.data).each(function (i, e) {
 			$(selectCity).append("<option value='" + e.cityID + "'>" +e.cityName + "</option>");
 		});
+
 		layui.use('form', function () {
 			var form = layui.form;
 			form.render("select");
 		});
+
 	})
 }
 
@@ -245,6 +247,8 @@ var render=function (data) {
 			, first: '首页'
 			, prev: '上一页'
 			, next: '下一页'
+			, limits:[20, 30, 40, 50]
+			, layout:['count','limit','prev', 'page', 'next','skip']
 			, jump: function (obj, first) {
 				jump(obj,first,data);
 			}
