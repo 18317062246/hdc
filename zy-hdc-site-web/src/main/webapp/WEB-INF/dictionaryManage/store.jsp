@@ -18,7 +18,11 @@
     <!-- 下方表格 -->
     <div class="main-middle">
         <el-table :data="tableStoreData" stripe style="width: 100%" size="mini">
-            <el-table-column prop="storeName" label="门店"></el-table-column>
+            <el-table-column prop="storeName" label="门店">
+                <template slot-scope="scope">
+                    <el-button type="text" size="mini" @click="seeStoreDetail(scope.row.storeID)">{{scope.row.storeName}}</el-button>
+                </template>
+            </el-table-column>
             <el-table-column prop="districtName" label="所属行政区"></el-table-column>
             <el-table-column prop="gscopeName" label="板块"></el-table-column>
             <el-table-column prop="storeAddress" label="地址"></el-table-column>
@@ -32,38 +36,84 @@
             </el-table-column>
         </el-table>
     </div>
-<%--    <el-dialog :title="districtForm.districtID?'修改行政区':'新增行政区'" :visible.sync="districtFormVisible">--%>
-<%--        <el-form :model="districtForm">--%>
-<%--            <el-form-item label="行政区名称" :label-width="formLabelWidth">--%>
-<%--                <el-input v-model="districtForm.districtName" autocomplete="off"></el-input>--%>
-<%--            </el-form-item>--%>
-<%--            <el-form-item label="行政区经度" :label-width="formLabelWidth">--%>
-<%--                <el-input v-model="districtForm.longitudes" autocomplete="off"></el-input>--%>
-<%--            </el-form-item>--%>
-<%--            <el-form-item label="行政区纬度" :label-width="formLabelWidth">--%>
-<%--                <el-input v-model="districtForm.latitudes" autocomplete="off"></el-input>--%>
-<%--                <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>--%>
-<%--            </el-form-item>--%>
-
-<%--            <el-form-item label="可选项" :label-width="formLabelWidth">--%>
-<%--                <el-checkbox v-model="districtForm.showInWeb">是否官网显示</el-checkbox>--%>
-<%--            </el-form-item>--%>
-<%--            <el-form-item label="显示排序" :label-width="formLabelWidth">--%>
-<%--                <el-select clearable placeholder="请选择" v-model="districtForm.sequence">--%>
-<%--                    <el-option--%>
-<%--                            v-for="item in sequenceOptions"--%>
-<%--                            :key="item.value"--%>
-<%--                            :label="item.label"--%>
-<%--                            :value="item.value">--%>
-<%--                    </el-option>--%>
-<%--                </el-select>--%>
-<%--            </el-form-item>--%>
-<%--        </el-form>--%>
-<%--        <div slot="footer" class="dialog-footer">--%>
-<%--            <el-button size="small" @click="districtFormVisible = false">取消</el-button>--%>
-<%--            <el-button type="danger" @click="saveOrUpdateDistrictApi(districtForm)" size="mini">确定</el-button>--%>
-<%--        </div>--%>
-<%--    </el-dialog>--%>
+    <el-dialog :title="storeForm.districtID?'修改行政区':'新增行政区'" :visible.sync="storeFormVisible">
+        <el-form :model="storeForm">
+            <el-form-item label="行政区名称" :label-width="formLabelWidth">
+                <el-input v-model="storeForm.districtName"></el-input>
+            </el-form-item>
+            <el-form-item label="行政区经度" :label-width="formLabelWidth">
+                <el-input v-model="storeForm.longitudes"></el-input>
+            </el-form-item>
+            <el-form-item label="行政区纬度" :label-width="formLabelWidth">
+                <el-input v-model="storeForm.latitudes"></el-input>
+            </el-form-item>
+            <el-form-item label="可选项" :label-width="formLabelWidth">
+                <el-checkbox v-model="storeForm.showInWeb">是否官网显示</el-checkbox>
+            </el-form-item>
+            <el-form-item label="显示排序" :label-width="formLabelWidth">
+                <el-select clearable placeholder="请选择" v-model="storeForm.sequence">
+                    <el-option
+                            v-for="item in sequenceOptions"
+                            :key="item.value"
+                            :label="item.label"
+                            :value="item.value">
+                    </el-option>
+                </el-select>
+            </el-form-item>
+        </el-form>
+        <div slot="footer" class="dialog-footer">
+            <el-button size="small" @click="storeFormVisible = false">取消</el-button>
+            <el-button type="danger" @click="saveOrUpdateDistrictApi(storeForm)" size="mini">确定</el-button>
+        </div>
+    </el-dialog>
+    <el-dialog title="查看门店详情" :visible.sync="seeStoreDetailVisible">
+        <el-descriptions :column="2" :size="mini" border>
+            <el-descriptions-item>
+                <template slot="label">门店名称</template>
+                {{storeForm.storeName}}
+            </el-descriptions-item>
+            <el-descriptions-item>
+                <template slot="label">门店电话</template>
+                {{storeForm.storeTEL}}
+            </el-descriptions-item>
+            <el-descriptions-item>
+                <template slot="label">行政区</template>
+                {{storeForm.districtName}}
+            </el-descriptions-item>
+            <el-descriptions-item>
+                <template slot="label">版块</template>
+                {{storeForm.gscopeName}}
+            </el-descriptions-item>
+            <el-descriptions-item>
+                <template slot="label">经度</template>
+                {{storeForm.longitudes}}
+            </el-descriptions-item>
+            <el-descriptions-item>
+                <template slot="label">纬度</template>
+                {{storeForm.latitudes}}
+            </el-descriptions-item>
+            <el-descriptions-item>
+                <template slot="label">运营状态</template>
+                {{storeForm.statusString}}
+            </el-descriptions-item>
+            <el-descriptions-item>
+                <template slot="label">主营小区</template>
+                {{storeForm.houseListString}}
+            </el-descriptions-item>
+            <el-descriptions-item>
+                <template slot="label">门店简介</template>
+                {{storeForm.storeInfo}}
+            </el-descriptions-item>
+            <el-descriptions-item>
+                <template slot="label">门店荣誉</template>
+                {{storeForm.storeHonor}}
+            </el-descriptions-item>
+            <el-descriptions-item>
+                <template slot="label">门店地址</template>
+                {{storeForm.storeAddress}}
+            </el-descriptions-item>
+        </el-descriptions>
+    </el-dialog>
     <el-footer style="text-align: center;margin-top: 10px">
         <!-- 分页 -->
         <el-pagination

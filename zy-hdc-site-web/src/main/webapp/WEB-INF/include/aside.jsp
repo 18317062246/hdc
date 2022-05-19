@@ -1,35 +1,38 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<el-aside width="80px">
+<el-aside style="width: 64px;">
     <div>
-        <ul class="el-menu--collapse el-menu">
-            <div class="menu-wrapper">
-                <a href="/estateManage/index">
-                    <li class="el-menu-item">
-                        <i class="el-icon-s-home" title="楼盘字典"></i>
-                    </li>
-                </a>
-            </div>
-            <div class="menu-wrapper">
-                <a href="/dictionaryManage/index">
-                    <li class="el-menu-item">
-                        <i class="el-icon-date" title="字典参数"></i>
-                    </li>
-                </a>
-            </div>
-            <div class="menu-wrapper">
-                <a href="/bigestate/manage/list">
-                    <li class="el-menu-item">
-                        <i class="el-icon-office-building" title="大盘列表"></i>
-                    </li>
-                </a>
-            </div>
-            <div class="menu-wrapper">
-                <a href="/estateframe/manage/list">
-                    <li class="el-menu-item">
-                        <i class="el-icon-box" title="楼盘框架列表"></i>
-                    </li>
-                </a>
-            </div>
+        <ul style="width: 64px;">
+            <li class="el-menu-item">
+                <el-popover visible-arrow="false" placement="right-start" :width="200" trigger="hover">
+                    <div class="test">
+                        <ul>
+                            <li :class="{hoverStyle: pickedIndex == index}" v-for="(item, index) in listData" :key="index"
+                                @click="jumpUrl(index)" @mouseenter="hoverEven(index)">{{item}}</li>
+                        </ul>
+                    </div>
+                    <div slot="reference">
+                        <div class="el-icon-collection"></div>
+                        <div style="width: 34px;white-space: normal;font-size: 12px;margin-top: 4px;line-height: 16px;font-weight: 700;">楼盘字典</div>
+                    </div>
+                </el-popover>
+            </li>
         </ul>
+
+        <div class="menu-wrapper">
+            <a href="/bigestate/manage/list">
+                <li class="el-menu-item">
+                    <div class="el-icon-office-building"></div>
+                    <div style="width: 34px;white-space: normal;font-size: 12px;margin-top: 4px;line-height: 16px;font-weight: 700;">大盘列表</div>
+                </li>
+            </a>
+        </div>
+        <div class="menu-wrapper">
+            <a href="/estateframe/manage/list">
+                <li class="el-menu-item">
+                    <div class="el-icon-box"></div>
+                    <div style="width: 34px;white-space: normal;font-size: 12px;margin-top: 4px;line-height: 16px;font-weight: 700;">楼盘框架</div>
+                </li>
+            </a>
+        </div>
     </div>
 </el-aside>

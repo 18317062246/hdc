@@ -110,7 +110,8 @@
                 OpertionType:'',
                 OpertionTypes:[],
                 keyword:'',
-
+                pickedIndex: 4,
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '回收站'],
             }
         },
         mounted() {
@@ -197,14 +198,40 @@
             handleSizeChange: function (size) {
                 this.pageSize = size
                 console.log(this.pageSize) // 每页下拉显示数据
-                this.searchEstateApi();
+                this.searchOperateLogApi();
             },
             // current-change	currentPage 改变时会触发	当前页currentPage
             handleCurrentChange: function (currentPage) {
                 this.currentPage = currentPage
                 console.log(this.currentPage) // 点击第几页
-                this.searchEstateApi();
+                this.searchOperateLogApi();
             },
+
+            hoverEven(data) {
+                this.pickedIndex = data;
+            },
+
+            jumpUrl(index) {
+                // 跳转
+                switch (index) {
+                    case 0:
+                        window.location.href = ''
+                        break;
+                    case 1:
+                        window.location.href = '/estateManage/index'
+                        break;
+                    case 2:
+                        window.location.href = ''
+                        break;
+                    case 3:
+                        window.location.href = '/dictionaryManage/index'
+                        break;
+                    case 4:
+                        window.location.href = '/OpearteLog/index'
+                        break;
+                }
+            },
+
         },
     })
 </script>
