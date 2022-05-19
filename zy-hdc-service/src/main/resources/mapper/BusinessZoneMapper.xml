@@ -19,7 +19,7 @@
       ,B.[CityID]
       ,B.[CityName]
       ,B.[BusinessDistrictID]
-      ,B.[DistrictName]
+      ,B.[BusinessDistrictName]
       ,B.[Sequence]
       ,B.[IsDelete]
       ,B.[CreateTime]
