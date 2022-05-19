@@ -20,7 +20,7 @@
         <el-table :data="tableRegionsData" stripe style="width: 100%" size="mini">
             <el-table-column prop="zoneID" label="编号"></el-table-column>
             <el-table-column prop="zoneName" label="地理片区"></el-table-column>
-            <el-table-column prop="districtName" label="行政区"></el-table-column>
+            <el-table-column prop="businessDistrictName" label="行政区"></el-table-column>
             <el-table-column prop="updateTime" label="更新时间"></el-table-column>
             <el-table-column prop="sequence" label="显示顺序"></el-table-column>
             <el-table-column fixed="right" label="操作" width="100">

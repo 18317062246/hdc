@@ -37,8 +37,8 @@
                 <el-form-item label="站点名称" :label-width="formLabelWidth" prop="stationName">
                     <el-input v-model="stationForm.stationName" ></el-input>
                 </el-form-item>
-                <el-form-item label="地铁线路" :label-width="formLabelWidth" prop="lineID">
-                    <el-select clearable placeholder="请选择" v-model="stationForm.lineID">
+                <el-form-item label="地铁线路" :label-width="formLabelWidth" prop="lineName">
+                    <el-select clearable placeholder="请选择" v-model="stationForm.lineName">
                         <c:forEach items="${linePos}" var="linePo">
                             <el-option label="${linePo.lineName}" value="${linePo.lineID}"></el-option>
                         </c:forEach>
@@ -54,8 +54,8 @@
                         </el-option>
                     </el-select>
                 </el-form-item>
-                <el-form-item label="行政区" :label-width="formLabelWidth" prop="districtID">
-                    <el-select clearable placeholder="请选择" v-model="stationForm.districtID">
+                <el-form-item label="行政区" :label-width="formLabelWidth" prop="districtName">
+                    <el-select clearable placeholder="请选择" v-model="stationForm.districtName">
                         <c:forEach items="${districtPos}" var="districtPo">
                             <el-option label="${districtPo.districtName}" value="${districtPo.districtID}"></el-option>
                         </c:forEach>

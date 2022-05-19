@@ -5,10 +5,6 @@
 <head>
     <title>楼盘字典列表</title>
     <jsp:include page="../include/headNew.jsp"/>
-<%--    <script type="text/javascript" src="/static/js/Estate/EstateMgrHome.js"></script>--%>
-    <style>
-
-    </style>
 </head>
 <body>
 <div id="app">
@@ -100,6 +96,8 @@
                 pageSize: 20,  // 每页显示的行数
                 estateTableData: [],
                 estateTotal: 0,
+                pickedIndex: 1,
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '回收站']
             }
         },
 
@@ -109,7 +107,7 @@
         methods: {
             // 重置
             resetEstateForm() {
-                // this.$refs.loginFormRef.resetFields();
+                // this.$refs.estateFormRef.resetFields();
             },
             //请求列表数据接口
             searchEstateApi() {
@@ -144,6 +142,32 @@
                 this.currentPage = currentPage
                 console.log(this.currentPage) // 点击第几页
                 this.searchEstateApi();
+            },
+
+            hoverEven(data) {
+                this.pickedIndex = data;
+                console.log(data)
+            },
+
+            jumpUrl(index) {
+                // 跳转
+                switch (index) {
+                    case 0:
+                        window.location.href = ''
+                        break;
+                    case 1:
+                        window.location.href = '/estateManage/index'
+                        break;
+                    case 2:
+                        window.location.href = ''
+                        break;
+                    case 3:
+                        window.location.href = '/dictionaryManage/index'
+                        break;
+                    case 4:
+                        window.location.href = '/OpearteLog/index'
+                        break;
+                }
             },
         },
     })
