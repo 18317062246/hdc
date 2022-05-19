@@ -35,7 +35,7 @@
                             </el-select>
                             <el-select size="mini" clearable placeholder="类型">
                             </el-select>
-                            <el-select size="mini" clearable placeholder="物业类型">
+                            <el-select size="mini" clearable placeholder="物业用途">
                             </el-select>
                             <el-select size="mini" clearable placeholder="地铁线路" v-model="lineID">
                                 <c:forEach items="${linePos}" var="linePo">
@@ -53,19 +53,20 @@
                         </div>
                         <!-- 下方表格 -->
                         <div class="main-middle">
-                            <el-table :data="tableData" stripe style="width: 100%" size="mini">
+                            <el-table :data="estateTableData" stripe style="width: 100%" size="mini">
                                 <el-table-column prop="estateName" label="楼盘名称">
-                                    <template slot-scope="tableData">
-                                        <a :href="'/estateManage/getEstateById?estateId='+tableData.row.estateID+''" target="_blank">{{tableData.row.estateName}}</a>
+                                    <template slot-scope="estateTableData">
+                                        <a :href="'/estateManage/getEstateById?estateId='+estateTableData.row.estateID+''" target="_blank">{{estateTableData.row.estateName}}</a>
                                     </template>
                                 </el-table-column>
                                 <el-table-column prop="districtName" label="城区"></el-table-column>
                                 <el-table-column prop="zoneName" label="地理片区"></el-table-column>
                                 <el-table-column prop="detailAddress" label="地址"></el-table-column>
-                                <el-table-column prop="propertyUsages" label="物业用途"></el-table-column>
+                                <el-table-column prop="propertyUsagesStr" label="物业用途"></el-table-column>
                                 <el-table-column prop="buildingNum" label="栋座数"></el-table-column>
                                 <el-table-column prop="houseNum" label="总户数"></el-table-column>
                                 <el-table-column prop="imgNum" label="照片"></el-table-column>
+                                <el-table-column prop="schoolCount" label="对口学校"></el-table-column>
                             </el-table>
                         </div>
                     </div>
@@ -79,7 +80,7 @@
                             :page-sizes="[20, 30, 40, 50]"
                             :page-size="pageSize"
                             layout="total, sizes, prev, pager, next, jumper"
-                            :total="total">
+                            :total="estateTotal">
                     </el-pagination>
                 </el-footer>
             </el-container>
@@ -97,7 +98,8 @@
                 lineID: '',
                 currentPage: 1,  // 当前页码
                 pageSize: 20,  // 每页显示的行数
-                tableData: ''
+                estateTableData: [],
+                estateTotal: 0,
             }
         },
 
@@ -122,8 +124,8 @@
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
-                        this.tableData = result.list;
-                        this.total = result.total;
+                        this.estateTableData = result.list;
+                        this.estateTotal = result.total;
                     }
                 ).catch(
                     response => {
