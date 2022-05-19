@@ -156,13 +156,22 @@
       @GreeningRate=#{greeningRate},
       @FloorRate=#{floorRate},
       @ContractNumber=#{contractNumber},
-      @HandoverDate=#{handoverDate},
-      @OpeningDate=#{openingDate},
+      <if test="handoverDate!=null">
+       @HandoverDate=#{handoverDate},
+      </if>
+
+      <if test="openingDate!=null">
+         @OpeningDate=#{openingDate},
+      </if>
       @LandUsage=#{landUsage},
-      @LandApproveDate=#{landApproveDate},
+      <if test="landApproveDate!=null">
+         @LandApproveDate=#{landApproveDate},
+      </if>
       @CoverArea=#{coverArea},
       @PropertyRightYears=#{propertyRightYears},
-      @CompletedYear=#{completedYear},
+      <if test="completedYear!=null">
+         @CompletedYear=#{completedYear},
+      </if>
       @Longitudes=#{longitudes},
       @Latitudes=#{latitudes},
       @BuildingNumber=#{buildingNumber},
@@ -210,8 +219,12 @@
       @SyncFangYouQuan=#{syncFangYouQuan},
       @PlanHouseNumber=#{planHouseNumber},
       @IsNewEstate=#{isNewEstate},
-      @ProxyBeginTime=#{proxyBeginTime},
-      @ProxyEndTime=#{proxyEndTime},
+      <if test="proxyBeginTime!=null">
+         @ProxyBeginTime=#{proxyBeginTime},
+      </if>
+      <if test="proxyEndTime!=null">
+         @ProxyEndTime=#{proxyEndTime},
+      </if>
       @ElectricityType=#{electricityType},
       @WaterType=#{waterType},
       @EstateBusinessType=#{estateBusinessType},
