@@ -55,7 +55,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     public EstatePo insert(EstatePo t) {
         t.setCreateTime(new Date());
         t.setUpdateTime(new Date());
-        t.setCityID(authUserUtils.getCurrentCityId());
+        t.setCityID(t.getCityID());
         t.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
         t.setCreateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
         //DB走下面的字段

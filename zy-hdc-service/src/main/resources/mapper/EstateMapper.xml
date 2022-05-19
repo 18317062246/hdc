@@ -223,7 +223,7 @@
       @BusinessDistrictID=#{businessDistrictID},
       @IsEstateImgLock=#{isEstateImgLock},
       @IsOnlyRent=#{isOnlyRent},
-      @EstateWebName=#{estateWebName},
+      @EstateWebName=#{estateWebName}
     </sql>
     <sql id="searchByCriteriaWhere">
         WHERE [CityId] = #{cityId} AND [IsDelete] = 0 AND [IsRecycleBin] = 0
