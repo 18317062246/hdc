@@ -18,14 +18,6 @@
             </li>
         </ul>
 
-        <div>
-            <a href="/dictionaryManage/index">
-                <li class="el-menu-item">
-                    <i class="el-icon-date"></i>
-                    <div style="width: 34px;white-space: normal;font-size: 12px;margin-top: 4px;line-height: 16px;font-weight: 700;">字典参数</div>
-                </li>
-            </a>
-        </div>
         <div class="menu-wrapper">
             <a href="/bigestate/manage/list">
                 <li class="el-menu-item">
