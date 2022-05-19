@@ -1,5 +1,5 @@
 var pageIndex=1;
-var pageSize=5;
+var pageSize=20;
 var tempTotalCount = -1;
 var tempSelectCity="-1";
 var tempSelectDistrict="-1";
@@ -189,6 +189,8 @@ var render=function (data) {
             , first: '首页'
             , prev: '上一页'
             , next: '下一页'
+            , limits:[20, 30, 40, 50]
+            , layout:['count','limit','prev', 'page', 'next','skip']
             , jump: function (obj, first) {
                 jump(obj,first,data);
             }

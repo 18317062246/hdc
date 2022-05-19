@@ -71,6 +71,7 @@ $(function () {
         //取消添加地理片区
         $(".btnClose").click(function() {
             layer.close(index);
+            return false;
         })
         layui.use('form', function() {
             var $ = layui.jquery,

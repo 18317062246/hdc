@@ -9,7 +9,7 @@
 </head>
 <body>
 <jsp:include page="../include/topNew.jsp"/>
-<div class="layui-body" style="left: 70px">
+<div class="layui-body" style="left: 0px">
         <div class="layui-tab">
             <ul class="layui-tab-title">
                 <li class="layui-this">首页</li>
@@ -18,22 +18,22 @@
             </ul>
         </div>
 
-        <div id="font-one">新增楼盘</div>
+        <div id="font-one">新增大盘</div>
         <form class="layui-form" action="">
         <!-- 新增&编辑部分 -->
         <div class="main-content">
-            <span>房源信息</span>
+            <span >大盘信息</span>
             <hr>
 
             <div class="layui-field-box">
-                <div class="layui-form" action="">
+                <div class="layui-form block" action="">
                     <div class="layui-inline">
-                        大盘名称：
-                        <input type="text" name="estateName" id="estateName" placeholder="" class="layui-input" />
+                        <p id="lableTop">大盘名称：</p>
+                        <input type="text" name="estateName" id="estateName" placeholder="" class="layui-input block-input" />
                     </div>
                     <div class="layui-inline">
-                        楼盘别名：
-                        <input type="text" name="estateAlias" id="estateAlias" placeholder="" class="layui-input" />
+                        <p id="lableTop">楼盘别名：</p>
+                        <input type="text" name="estateAlias" id="estateAlias" placeholder="" class="layui-input block-input" />
                     </div>
                     <div class="layui-inline urbanRow">
                         <p id="lableTop">城区名称：</p>
@@ -44,44 +44,50 @@
                         <select class="selects" name="zoneID" id="zoneID" lay-verify="" lay-filter="zoneID">
                             <option value="-1">地理片区</option>
                         </select>
-                    </div>
-                    <div class="layui-inline urbanRow">
-                        <p id="lableTop">物业用途：</p>
-                        <select lay-ignore multiple="multiple" placeholder="请选择" class="urban propertyUsage">
-                        </select>
-                        <p id="lableTop-two" class="completeYear-p">竣工年代：</p>
-                        <input type="text" name="completeYear" id="completeYear" placeholder="" class="layui-input urban" />
-                    </div>
-                </div>
-                <!-- 右侧的input框 -->
-                <div class="layui-form  marginLeft" action="">
-                    <div class="layui-inline">
-                        楼盘地址：
-                        <input type="text" name="detailAddress" id="detailAddress" placeholder="" class="layui-input" />
-                    </div>
-
-                    <div class="layui-inline urbanRow">
-                        <p id="lableTop">官网城区：</p>
-                        <select class="selects" name="webDistrictID" id="webDistrictID" lay-verify="" lay-filter="webDistrictID">
-                            <option value="-1">城区</option>
-                        </select>
                         <p id="lableTop-two">板块：</p>
                         <select class="selects" name="gscopeID" id="gscopeID" lay-verify="" lay-filter="gscopeID">
                             <option value="-1">板块</option>
                         </select>
                     </div>
                     <div class="layui-inline urbanRow">
-                        <p id="lableTopNo">宗地号：</p>
-                        <input type="text" name="landNumber" id="landNumber" placeholder="" class="layui-input urban" />
-                        <p id="lableTop-two">城市名称：</p>
+                        <p id="lableTop">城市名称：</p>
                         <select class="selects" name="cityID" id="cityID" lay-verify="" lay-filter="cityID">
                             <option value="-1">城市</option>
+                        </select>
+                        <p id="lableTop-two">官网城区：</p>
+                        <select class="selects" name="webDistrictID" id="webDistrictID" lay-verify="" lay-filter="webDistrictID">
+                            <option value="-1">城区</option>
+                        </select>
+
+                    </div>
+                </div>
+                <!-- 右侧的input框 -->
+                <div class="layui-form  marginLeft block" action="">
+                    <div class="layui-inline">
+                        <p id="lableTop">楼盘地址：</p>
+                        <input type="text" name="detailAddress" id="detailAddress" placeholder="" class="layui-input block-input" />
+
+                    </div>
+                    <div class="layui-inline">
+                        <p id="lableTop">宗地号：</p>
+                        <input type="text" name="landNumber" id="landNumber" placeholder="" class="layui-input block-input" />
+                    </div>
+
+
+                    <div class="layui-inline urbanRow">
+
+                        <p id="lableTop">竣工年代：</p>
+                        <input type="text" name="completeYear" id="completeYear" placeholder="" class="layui-input urban block-input" />
+                    </div>
+                    <div class="layui-inline urbanRow">
+                        <p id="lableTop">物业用途：</p>
+                        <select lay-ignore multiple="multiple" placeholder="请选择" class=" propertyUsage">
                         </select>
                     </div>
                 </div>
 
             </div>
-            <div class="saveBtn" name="manageEdit" id="manageEdit" lay-submit lay-filter="manageEdit">保存</div>
+            <div class="saveBtn2" name="manageEdit" id="manageEdit" lay-submit lay-filter="manageEdit">保存</div>
 
 
         </div>

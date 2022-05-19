@@ -53,6 +53,10 @@ public class EstateFrameDetailView {
 
 
 
+    /**
+     * 是否大楼盘
+     **/
+    public Boolean isBigEstate;
 
     /**
      * 官网名称

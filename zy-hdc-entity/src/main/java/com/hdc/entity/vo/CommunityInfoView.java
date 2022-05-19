@@ -1,7 +1,12 @@
 package com.hdc.entity.vo;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.util.Date;
 
 @Data
 @NoArgsConstructor
@@ -60,4 +65,11 @@ public class CommunityInfoView {
      * 对口学校
      */
     private Integer estateSchoolNum;
+
+    /**
+     * 竣工年代
+     */
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd" , timezone = "GMT+8")
+    public Date completeYear ;
 }

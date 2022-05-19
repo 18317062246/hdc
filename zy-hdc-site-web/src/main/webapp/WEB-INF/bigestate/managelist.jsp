@@ -9,7 +9,7 @@
 <body>
 <jsp:include page="../include/topNew.jsp"/>
 
-    <div class="layui-body layui-form" style="left: 70px">
+    <div class="layui-body layui-form" style="left: 0px">
             <div class="layui-tab">
                 <ul class="layui-tab-title">
                     <li class="layui-this">首页</li>
@@ -23,7 +23,7 @@
             <!-- 各种表单选择框 -->
             <div class="main-top">
                 <div class="layui-inline selects-div" >
-                    <select class="selects-three" name="selectCity" id="selectCity" lay-verify="" lay-filter="selectCity">
+                    <select class="" placeholder="城市"  name="selectCity" id="selectCity" lay-verify="" lay-filter="selectCity">
                         <option value="-1">城市</option>
                     </select>
                 </div>
@@ -43,13 +43,8 @@
                         <option value="-1">地理片区</option>
                     </select>
                 </div>
-                <div class="layui-inline selects-div" >
-                    <select class="selects" name="communityName" lay-verify="">
-                        <option value="communityName">大盘名</option>
-                    </select>
-                </div>
                 <div class="layui-inline selects-div">
-                    <input type="text" placeholder="" id="communityName" class="layui-input" />
+                    <input type="text" placeholder="大盘名称" id="communityName" class="layui-input input-height" />
                 </div>
 
                 <div class="layui-inline" >
@@ -64,9 +59,9 @@
             <!-- 下方表格 -->
             <div class="main-bottom">
                 <div class="main-bottom-btns">
-                    <a href="/bigestate/manage/edit" target="view_window"><div id="main-bottom-btns-add">新增大盘</div> </a>
-                    <div id="main-bottom-btns-export">全部导出</div>
-                    <div id="main-bottom-btns-del">删除</div>
+                    <a href="/bigestate/manage/edit" target="view_window"><div class="search">新增</div> </a>
+                    <div id="main-bottom-btns-export" class="search">导出</div>
+                    <div id="main-bottom-btns-del" class="search">删除</div>
                 </div>
                 <table class="layui-table" lay-even lay-skin="nob">
                     <colgroup>
@@ -76,8 +71,8 @@
                     </colgroup>
                     <thead>
                     <tr>
-                        <th><input type="checkbox" name="" class="cbxChooseAll" lay-skin="primary" lay-filter="cbxChooseAll"></th>
-                        <th>楼盘名称</th>
+                        <th class="checkTh"><input type="checkbox" name="" class="cbxChooseAll" lay-skin="primary" lay-filter="cbxChooseAll"></th>
+                        <th>大盘名称</th>
                         <th>城区</th>
                         <th>地理片区</th>
                         <th>地址</th>
@@ -124,7 +119,7 @@
                     <td>{{= imgNum}}</td>
                     <td>{{= estateSchoolNum}}</td>
                     <td  class="nowarp">
-                        <div><a target="_blank" href="edit?estateID={{= estateID}}">编辑</a></div>
+                        <div><a target="_blank" class='edit' href="edit?estateID={{= estateID}}">编辑</a></div>
                     </td>
                 </tr>
     </script>

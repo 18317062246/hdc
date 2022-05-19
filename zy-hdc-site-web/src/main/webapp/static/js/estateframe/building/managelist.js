@@ -1,9 +1,10 @@
 var isFirstRoomList = true;
 var pageIndex = 1;
-var pageSize = 5;
+var pageSize = 20;
 var tempTotalCount = -1;
 var radioIndex = 0
 $(function () {
+
     //分页初始化
     layui.use(['laypage', 'layer'], function () {
         var laypage = layui.laypage,
@@ -550,6 +551,7 @@ $(function () {
     //修改building
     $(".tableList").on("click", ".editFloor", function () {
         console.log(this)
+
         var buildingID = $(this).attr("buildingID");
         queryEstateFrameBuildingDetail(buildingID, function (data) {
             renderEstateFrameBuildingDetail(data);
@@ -564,7 +566,7 @@ $(function () {
             area: ['470px', '490px'],
             content: $(".batchEditHtml").html()
         });
-
+        bindDate("#completeYear");
         //取消添加地理片区
         $(".cancelAdd").click(function () {
             layer.close(index);
@@ -963,6 +965,8 @@ var renderEstateFrameBuildingInfoList = function (data) {
             , first: '首页'
             , prev: '上一页'
             , next: '下一页'
+            , limits:[20, 30, 40, 50]
+            , layout:['count','limit','prev', 'page', 'next','skip']
             , jump: function (obj, first) {
                 jumpEstateFrameBuildingInfoList(obj, first, data);
             }

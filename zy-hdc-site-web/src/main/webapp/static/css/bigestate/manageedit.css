@@ -203,7 +203,7 @@ body {
 #font-one {
     margin-top: 15px;
     margin-left: 15px;
-    font-size: 16px;
+    font-size: 16px !important;
     font-weight: bold;
     color: #EE6B6B;
 }
@@ -235,33 +235,37 @@ body {
     display: flex;
     flex-direction: column;
 }
+
+
+
+
+
 .layui-form .layui-input {
 
-    height: 26px;
-    background: #FFFFFF;
-    border: 1px solid #E0E0E0;
-    border-radius: 6px;
-    margin-top: 6px;
+
 }
 .urban {
-    width: 195px !important;
+    width: 188px !important;
 }
 
 .completeYear-p{
-    margin-left: 38px !important;
+    margin-left: 26px !important;
 }
-.multiple{
-    width:  213px !important;
-}
+
 .urbanRow {
-    display: flex !important; 
+    display: flex !important;
+    margin-top: 12px;
 }
 #lableTop {
-    margin-top: 8px;
+    margin-top: 12px;
 }
 #lableTop-two {
-    margin-top: 8px;
+    margin-top: 12px;
     margin-left: 26px;
+}
+
+.layui-form-select{
+    margin-top: 5px;
 }
 .input-one {
     float: left;
@@ -281,6 +285,19 @@ body {
 }
 .saveBtn {
     display: block;
+    width: 56px;
+    height: 28px;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 3px;
+    color: #fff;
+    text-align: center;
+    line-height: 28px;
+    margin: 0 45%;
+    cursor: pointer;
+}
+.saveBtn2 {
+    display: block;
     width: 92px;
     height: 40px;
     background: #EE6B6B;
@@ -290,7 +307,7 @@ body {
     text-align: center;
     line-height: 40px;
     margin: 0 auto;
-    margin-top: -1px;
+    margin-top: 10px;
     cursor: pointer;
 }
 #selectShow {
