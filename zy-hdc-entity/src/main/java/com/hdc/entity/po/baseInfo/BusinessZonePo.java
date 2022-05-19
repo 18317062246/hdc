@@ -50,7 +50,7 @@ public class BusinessZonePo {
     /**
      * 行政区名称
      */
-    public String districtName;
+    public String businessDistrictName;
 
     /**
      * 顺序
