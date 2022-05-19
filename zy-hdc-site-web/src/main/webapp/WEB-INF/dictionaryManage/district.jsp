@@ -22,7 +22,7 @@
             </el-table-column>
         </el-table>
     </div>
-    <el-dialog :title="districtForm.districtID?'修改行政区':'新增行政区'" :visible.sync="districtFormVisible">
+    <el-dialog :title="districtForm.districtID?'编辑行政区':'新增行政区'" :visible.sync="districtFormVisible">
         <el-form :model="districtForm" :rules="districtCheck" :ref="districtForm">
             <el-form-item label="行政区名称" :label-width="formLabelWidth" prop="districtName">
                 <el-input v-model="districtForm.districtName"></el-input>
