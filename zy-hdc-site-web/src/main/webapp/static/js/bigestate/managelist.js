@@ -29,7 +29,7 @@ $(function () {
 		cbxButtonAjax(e.target, checked, function (item) {
 			return parseInt(item.attr("estateId"));
 		}, function (ids, callback) {
-			ajaxDataResult($,"/bigestate/delete",{ "estateIds": ids},function (data) {
+			ajaxDataResult($,"/bigestate/delete",{ "ids": ids},function (data) {
 				callback();
 				queryCommunityInfoList(null, null, render);
 			})

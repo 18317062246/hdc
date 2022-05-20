@@ -1,5 +1,5 @@
-var tempCityID = "-1";
-var tempDistrictID = "-1";
+var tempCityID = "";
+var tempDistrictID = "";
 $(function () {
     bindPropertyUsage($(".propertyUsage"));
     bindDate("#completeYear");
@@ -35,8 +35,8 @@ $(function () {
         });
 
         form.on("select(districtID)", function (data) {
-            bindBusinessZone(true, data.value, null,$("select[name='zoneID']")[0]);
-            bindGscope(true, data.value, null,$("select[name='gscopeID']")[0]);
+            var isCheck= bindBusinessZone(true, data.value, null,$("select[name='zoneID']")[0]);
+            bindGscope(isCheck, data.value, null,$("select[name='gscopeID']")[0]);
         });
     });
 })
@@ -50,23 +50,23 @@ var clearSelect = function (obj) {
 
 
     if (obj == "cityID") {
-        districtID.value = "-1";
-        webDistrictID.value = "-1";
-        zoneID.value = "-1";
-        gscopeID.value = "-1";
+        districtID.value = "";
+        webDistrictID.value = "";
+        zoneID.value = "";
+        gscopeID.value = "";
         $("#districtID option:gt(0)").remove();
         $("#webDistrictID option:gt(0)").remove();
         $("#zoneID option:gt(0)").remove();
         $("#gscopeID option:gt(0)").remove();
-        tempCityID = "-1";
-        tempDistrictID = "-1";
+        tempCityID = "";
+        tempDistrictID = "";
     }
     if (obj == "districtID") {
-        zoneID.value = "-1";
-        gscopeID.value = "-1";
+        zoneID.value = "";
+        gscopeID.value = "";
         $("#zoneID option:gt(0)").remove();
         $("#gscopeID option:gt(0)").remove();
-        tempDistrictID = "-1";
+        tempDistrictID = "";
     }
 
     layui.use('form', function () {

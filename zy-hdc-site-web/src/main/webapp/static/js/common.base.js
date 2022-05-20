@@ -20,7 +20,7 @@ document.write(
 
 var bindGscope = function (isCheck,districtID, value,gscopeObj) {
     var returnIsCheck=isCheck;
-    if(!returnIsCheck){
+    if(isCheck){
         if (tempDistrictID == districtID) {
             returnIsCheck=true;
             return returnIsCheck;
@@ -28,19 +28,19 @@ var bindGscope = function (isCheck,districtID, value,gscopeObj) {
             returnIsCheck=false;
             tempDistrictID = districtID;
         }
-        if (districtID == "-1") {
+        if (districtID == "") {
             clearSelect("districtID");
             returnIsCheck=true;
             return returnIsCheck;
         }
     }
 
-    if (districtID==null|| districtID == "-1") {
+    if (districtID==null|| districtID == "") {
         return;
     }
     var request = {"pageIndex": 1, "pageSize": 100, "districtID": districtID};
     ajaxPagingResult($, "/dictionary/gscope/list", request, function (data) {
-        $(gscopeObj).html("<option value='-1'>板块</opton>");
+        $(gscopeObj).html("<option value=''>板块</opton>");
         $(data.data).each(function (i, e) {
             $(gscopeObj).append("<option value='" + e.gscopeID + "'>" + e.gscopeName + "</option>");
         });
@@ -56,7 +56,7 @@ var bindGscope = function (isCheck,districtID, value,gscopeObj) {
 
 var bindBusinessZone = function (isCheck, districtID, value,zoneObj) {
     var returnIsCheck=isCheck;
-    if(!returnIsCheck){
+    if(isCheck){
         if (tempDistrictID == districtID) {
             returnIsCheck=true;
             return returnIsCheck;
@@ -64,18 +64,18 @@ var bindBusinessZone = function (isCheck, districtID, value,zoneObj) {
             returnIsCheck=false;
             tempDistrictID = districtID;
         }
-        if (districtID == "-1") {
+        if (districtID == "") {
             clearSelect("districtID");
             returnIsCheck=true;
             return returnIsCheck;
         }
     }
-    if (districtID==null|| districtID == "-1") {
+    if (districtID==null|| districtID == "") {
         return returnIsCheck;
     }
     var request = {"pageIndex": 1, "pageSize": 100, "districtID": districtID};
     ajaxPagingResult($, "/dictionary/businessZone/list", request, function (data) {
-        $(zoneObj).html("<option value='-1'>地理片区</opton>");
+        $(zoneObj).html("<option value=''>地理片区</opton>");
         $(data.data).each(function (i, e) {
             $(zoneObj).append("<option value='" + e.zoneID + "'>" + e.zoneName + "</option>");
         });
@@ -101,18 +101,18 @@ var bindDistrict = function (isCheck, cityID, value,districtObj) {
             returnIsCheck=false;
             tempCityID = cityID;
         }
-        if (cityID == "-1") {
+        if (cityID == "") {
             clearSelect("cityID");
             returnIsCheck=true;
             return returnIsCheck;
         }
     }
-    if (cityID==null|| cityID == "-1") {
+    if (cityID==null|| cityID == "") {
         return returnIsCheck;
     }
     var request = {"pageIndex": 1, "pageSize": 100, "cityID": cityID};
     ajaxPagingResult($, "/dictionary/district/list", request, function (data) {
-        $(districtObj).html("<option value='-1'>行政区</opton>");
+        $(districtObj).html("<option value=''>行政区</opton>");
         $(data.data).each(function (i, e) {
             $(districtObj).append("<option value='" + e.districtID + "'>" + e.districtName + "</option>");
         });
@@ -138,7 +138,7 @@ var bindWebDistrict = function (isCheck,cityID, value,webDistrictObj) {
             returnIsCheck=false;
             tempCityID = cityID;
         }
-        if (cityID == "-1") {
+        if (cityID == "") {
             clearSelect("cityID");
             returnIsCheck=true;
             return returnIsCheck;
@@ -149,7 +149,7 @@ var bindWebDistrict = function (isCheck,cityID, value,webDistrictObj) {
         return returnIsCheck;
     }
     ajaxPagingResult($, "/dictionary/webDistrict/list", {"pageIndex": 1, "pageSize": 100,"cityID": cityID}, function (data) {
-        $(webDistrictObj).html("<option value='-1'>城区</opton>");
+        $(webDistrictObj).html("<option value=''>城区</opton>");
         $(data.data).each(function (i, e) {
             $(webDistrictObj).append("<option value='" + e.districtID + "'>" + e.districtName + "</option>");
         });
@@ -166,7 +166,7 @@ var bindWebDistrict = function (isCheck,cityID, value,webDistrictObj) {
 
 var bindCity = function (isCheck,value,cityObj) {
     ajaxPagingResult($, "/dictionary/city/list", null, function (data) {
-        $(cityObj).html("<option value='-1'>城市</opton>");
+        $(cityObj).html("<option value=''>城市</opton>");
         $(data.data).each(function (i, e) {
             $(cityObj).append("<option value='" + e.cityID + "'>" + e.cityName + "</option>");
         });

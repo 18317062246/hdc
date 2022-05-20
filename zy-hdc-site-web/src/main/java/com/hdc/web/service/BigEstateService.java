@@ -31,7 +31,7 @@ public class BigEstateService {
     private DictionaryService dictionaryService;
 
     public PagingResult<CommunityInfoView> queryCommunityInfos(SearchEstateRequest queryCommunityInfoListRequest){
-        queryCommunityInfoListRequest.setCityId(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getCityId()));
+        queryCommunityInfoListRequest.setCityId(ConvertUtils.CheckIntNull(queryCommunityInfoListRequest.getCityId()));
         queryCommunityInfoListRequest.setZoneID(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getZoneID()));
         queryCommunityInfoListRequest.setDistrictID(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getDistrictID()));
         queryCommunityInfoListRequest.setEstateName(ConvertUtils.CheckString(queryCommunityInfoListRequest.getEstateName()));
@@ -75,14 +75,14 @@ public class BigEstateService {
             estatePo.setEstateWebName(view.getWebEstateName());
             estatePo.setAvgPrice(view.getAvgPrice());
             estatePo.setRoomNoRule(view.getRoomNoRule());
+            estatePo.setIsLock(ConvertUtils.StringToBool(view.getCbx1()));
             estatePo.setIsHouseTypeImgLock(ConvertUtils.StringToBool(view.getCbx2()));
             estatePo.setIsEstateImgLock(ConvertUtils.StringToBool(view.getCbx3()));
             estatePo.setIsOnlyRent(ConvertUtils.StringToBool(view.getCbx4()));
             estatePo.setShowInWeb(ConvertUtils.StringToBool(view.getCbx5()));
             estatePo.setEstatePeerCompanyEstates(ConvertUtils.toEstatePeerCompanyEstatePos(view.getSinaName(),view.getSofangName(),view.getAnjukeName()));
+            estatePo.setEstateBusinessType(0);
 
-            estatePo.setEstateBusinessType(1);
-            estatePo.setIsHouseTypeImgLock(false);
             if(view.getEstateID()!=null&& view.getEstateID()>0){
                 AddEstateRequest request =new AddEstateRequest();
                 request.setModel(estatePo);
