@@ -355,7 +355,7 @@
                         </div>
                         <div class="layui-inline">
                             <p>栋座产证名</p>
-                            <input type="text" placeholder="" class="layui-input inputWidth" />
+                            <input type="text" placeholder="" name="certName[{{= id}}]" class="layui-input inputWidth" />
                         </div>
                         <div class="layui-inline">
                             <p>起始层</p>
@@ -400,11 +400,11 @@
             <form class="layui-form layui-form-pane" action="" style="margin-top: 35px;    margin-left: 50px;">
                 <div class="CheckBox">
                     <div class="CheckBox-one">
-                        <input type="checkbox" id="cbxDenyAdd" title="禁增新增" name="cbxDenyAdd"   "  lay-skin="primary" checked/>
+                        <input type="checkbox" id="cbxDenyAdd" title="禁止新增" name="cbxDenyAdd"   "  lay-skin="primary" checked/>
                     </div>
 
                     <div class="CheckBox-two">
-                        <input type="checkbox" id="cbxDenyDelete" title="禁增删除" name="cbxDenyDelete"   lay-skin="primary" checked/>
+                        <input type="checkbox" id="cbxDenyDelete" title="禁止删除" name="cbxDenyDelete"   lay-skin="primary" checked/>
                     </div>
                 </div>
                 <div class="inputBox">
