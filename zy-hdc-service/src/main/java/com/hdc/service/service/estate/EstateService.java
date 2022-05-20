@@ -285,7 +285,7 @@ public class EstateService {
                 .collect(Collectors.toList()));
         estate.setEstateStations(estateDao.getEstateStationByEstateId(estate.getEstateID()));
         estate.setEstatePeerCompanyEstates(estateDao.getPeerCompanyByEstateId(estate.getEstateID()));
-        if (estate.getRoomNoRule() > 0) {
+        if (estate.getRoomNoRule()!=null && estate.getRoomNoRule() > 0) {
             EnumItemCriteria roomNoRuleCriteria = new EnumItemCriteria();
             roomNoRuleCriteria.setEnumName(HDCEnumConstants.ROOMNO_RULE);
             List<EnumItemPo> roomNoRuleListEnumItem = enumItemDao.searchByCriteria(roomNoRuleCriteria);

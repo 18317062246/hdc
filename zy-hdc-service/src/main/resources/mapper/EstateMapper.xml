@@ -239,7 +239,10 @@
       @EstateWebName=#{estateWebName}
     </sql>
     <sql id="searchByCriteriaWhere">
-        WHERE [CityId] = #{cityId} AND [IsDelete] = 0 AND [IsRecycleBin] = 0
+        WHERE  [IsDelete] = 0 AND [IsRecycleBin] = 0
+        <if test="cityId != null and cityId >0">
+        AND [CityId] = #{cityId}
+         </if>
         <if test="estateName!=null and estateName!='' ">
             AND  (EstateName LIKE '%'+ #{estateName} + '%' OR  [EstateNameFullPY] LIKE '%'+ #{estateName} + '%' OR [EstateNameFirstPY] LIKE '%'+ #{estateName}+ '%' OR [EstateAlias] LIKE '%' + #{estateName}+ '%')
         </if>
