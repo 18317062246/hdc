@@ -251,6 +251,12 @@ public class ConvertUtils {
             view.setGscopeID(model.getGscopeID());
             view.setPropertyUsageObjects(model.getPropertyUsages());
             view.setParentEstateID(model.getParentEstateID());
+            view.setCbx1(BoolToCheckBoxString(model.getIsLock()) );
+            view.setCbx2(BoolToCheckBoxString(model.getIsHouseTypeImgLock()) );
+            view.setCbx3(BoolToCheckBoxString(model.getIsEstateImgLock()) );
+            view.setCbx4(BoolToCheckBoxString(model.getIsOnlyRent()) );
+            view.setCbx5(BoolToCheckBoxString(model.getShowInWeb()) );
+
             return view;
         };
         return DataResultObjectToPagingResult(dataResult, callbackFunction);
@@ -400,6 +406,18 @@ public class ConvertUtils {
         }
         else {
             return "false";
+        }
+    }
+
+    public static String BoolToCheckBoxString(Boolean state){
+        if(state==null){
+            return "";
+        }
+        if(state){
+            return  "checked";
+        }
+        else {
+            return "";
         }
     }
 

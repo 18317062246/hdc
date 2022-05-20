@@ -75,6 +75,7 @@ public class BigEstateService {
             estatePo.setEstateWebName(view.getWebEstateName());
             estatePo.setAvgPrice(view.getAvgPrice());
             estatePo.setRoomNoRule(view.getRoomNoRule());
+            estatePo.setIsLock(ConvertUtils.StringToBool(view.getCbx1()));
             estatePo.setIsHouseTypeImgLock(ConvertUtils.StringToBool(view.getCbx2()));
             estatePo.setIsEstateImgLock(ConvertUtils.StringToBool(view.getCbx3()));
             estatePo.setIsOnlyRent(ConvertUtils.StringToBool(view.getCbx4()));

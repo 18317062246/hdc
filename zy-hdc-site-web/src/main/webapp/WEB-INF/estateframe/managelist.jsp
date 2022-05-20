@@ -69,7 +69,7 @@
             <div class="main-bottom-btns">
                 <div id="import" class="search">导入</div>
                 <div id="export" class="search">导出</div>
-                <a href="/estateframe/manage/edit"  target="_blank"><div  class="search-long">新增一手框架</div></a>
+<%--                <a href="/estateframe/manage/edit"  target="_blank"><div  class="search-long">新增一手框架</div></a>--%>
                 <a href="/estateframe/manage/edit"  target="_blank"><div  class="search-long">新增二手框架</div></a>
             </div>
             <table class="layui-table" lay-even="" lay-skin="nob">
