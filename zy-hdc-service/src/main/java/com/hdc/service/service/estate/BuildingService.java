@@ -100,7 +100,7 @@ public class BuildingService {
         }
 
         EstatePo estate = estateDao.getById(oldBuilding.getEstateID());
-        if (estate.getMarketLevel() == Byte.parseByte(MarketLevelEnum.XinFang.getValue().toString())) {
+        if (estate.getMarketLevel() != null && estate.getMarketLevel() == Byte.parseByte(MarketLevelEnum.XinFang.getValue().toString())) {
             List<Long> buildingIds = new ArrayList<>();
             buildingIds.add(building.getBuildingID());
             List<String> buildingCodes = houseDao.isContractProperty(null, buildingIds);
