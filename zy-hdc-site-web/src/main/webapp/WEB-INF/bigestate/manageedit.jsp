@@ -37,26 +37,26 @@
                     </div>
                     <div class="layui-inline urbanRow">
                         <p id="lableTop">城区名称：</p>
-                        <select class="selects" name="districtID" id="districtID" lay-verify="" lay-filter="districtID">
-                            <option value="-1">行政区</option>
+                        <select class="selects" name="districtID" id="districtID" lay-verify="required" lay-reqtext="必选"  lay-filter="districtID">
+                            <option value="">行政区</option>
                         </select>
                         <p id="lableTop-two">地理片区：</p>
-                        <select class="selects" name="zoneID" id="zoneID" lay-verify="" lay-filter="zoneID">
-                            <option value="-1">地理片区</option>
+                        <select class="selects" name="zoneID" id="zoneID"  lay-verify="required" lay-reqtext="必选"  lay-filter="zoneID">
+                            <option value="">地理片区</option>
                         </select>
                         <p id="lableTop-two">板块：</p>
-                        <select class="selects" name="gscopeID" id="gscopeID" lay-verify="" lay-filter="gscopeID">
-                            <option value="-1">板块</option>
+                        <select class="selects" name="gscopeID" id="gscopeID"  lay-verify="required" lay-reqtext="必选"  lay-filter="gscopeID">
+                            <option value="">板块</option>
                         </select>
                     </div>
                     <div class="layui-inline urbanRow">
                         <p id="lableTop">城市名称：</p>
-                        <select class="selects" name="cityID" id="cityID"  lay-verify="required" lay-reqtext="必填" lay-filter="cityID">
+                        <select class="selects" name="cityID" id="cityID"  lay-verify="required" lay-reqtext="必选" lay-filter="cityID">
                             <option value="">城市</option>
                         </select>
                         <p id="lableTop-two">官网城区：</p>
-                        <select class="selects" name="webDistrictID" id="webDistrictID" lay-verify="" lay-filter="webDistrictID">
-                            <option value="-1">城区</option>
+                        <select class="selects" name="webDistrictID" id="webDistrictID"  lay-verify="required" lay-reqtext="必选"  lay-filter="webDistrictID">
+                            <option value="">城区</option>
                         </select>
 
                     </div>

@@ -27,7 +27,7 @@
                 <div class="layui-form block">
                     <div class="layui-inline">
                         <p class="lableTop">楼盘名称：</p>
-                        <input id="estateName" name="estateName" type="text" placeholder=""
+                        <input id="estateName" lay-verify="required" lay-reqtext="必填" name="estateName" type="text" placeholder=""
                                class="layui-input block-input"/>
                     </div>
                     <div class="layui-inline">
@@ -37,40 +37,40 @@
                     </div>
                     <div class="layui-inline">
                         <p class="lableTop">大盘名称：</p>
-                        <select class="selects" name="communityID" id="communityID" lay-verify=""
+                        <select class="selects" name="communityID" lay-verify="required" lay-reqtext="必选"  id="communityID" lay-verify=""
                                 lay-filter="communityID">
-                            <option value="-1">大盘</option>
+                            <option value="">大盘</option>
                         </select>
                     </div>
                     <div class="selectStyle">
                         <div class="layui-inline marginRight">
                             <p class="lableTop">城区名称：</p>
-                            <select class="selects" name="districtID" id="districtID" lay-verify=""
+                            <select class="selects" name="districtID" lay-verify="required" lay-reqtext="必选"  id="districtID"
                                     lay-filter="districtID">
-                                <option value="-1">行政区</option>
+                                <option value="">行政区</option>
                             </select>
 
                             <p class="lableTop">官网城区：</p>
-                            <select class="selects" name="webDistrictID" id="webDistrictID" lay-verify=""
+                            <select class="selects" name="webDistrictID" lay-verify="required" lay-reqtext="必选"  id="webDistrictID"
                                     lay-filter="webDistrictID">
-                                <option value="-1">城区</option>
+                                <option value="">城区</option>
                             </select>
 
                             <p class="lableTop">板块：</p>
-                            <select class="selects" name="gscopeID" id="gscopeID" lay-verify="" lay-filter="gscopeID">
-                                <option value="-1">板块</option>
+                            <select class="selects" name="gscopeID" id="gscopeID" lay-verify="required" lay-reqtext="必选"  lay-filter="gscopeID">
+                                <option value="">板块</option>
                             </select>
                         </div>
 
                         <div class="layui-inline marginRight">
                             <p class="lableTop">城市名称：</p>
-                            <select class="selects" name="cityID" id="cityID" lay-verify="" lay-filter="cityID">
-                                <option value="-1">城市</option>
+                            <select class="selects" name="cityID" id="cityID" lay-verify="required" lay-reqtext="必选"  lay-filter="cityID">
+                                <option value="">城市</option>
                             </select>
 
                             <p class="lableTop">地理片区：</p>
-                            <select class="selects" name="zoneID" id="zoneID" lay-verify="" lay-filter="zoneID">
-                                <option value="-1">地理片区</option>
+                            <select class="selects" name="zoneID" id="zoneID" lay-verify="required" lay-reqtext="必选"  lay-filter="zoneID">
+                                <option value="">地理片区</option>
                             </select>
 
                             <p class="lableTop">宗地号：</p>
