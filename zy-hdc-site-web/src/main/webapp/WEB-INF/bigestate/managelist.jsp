@@ -92,7 +92,7 @@
                 pageSize: 20,  // 每页显示的行数
                 estateTableData: [],
                 estateTotal: 0,
-                pickedIndex: 1,
+                pickedIndex: 0,
                 listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '回收站']
             }
         },
@@ -123,7 +123,7 @@
                     }
                 ).catch(
                     response => {
-                        alert(response.data.message);
+                        alert('请求失败');
                     },
                 );
             },
