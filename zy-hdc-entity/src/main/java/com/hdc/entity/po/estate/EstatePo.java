@@ -29,7 +29,7 @@ public class EstatePo {
      **/
     public String cityName;
     /**
-     * 行政区idEstateBusinessType
+     * 行政区id
      **/
     public Integer districtID;
 
@@ -405,7 +405,7 @@ public class EstatePo {
     public Boolean showInWeb;
 
     /**
-     * 是否锁定
+     * 清洗后是否锁定
      **/
     public Boolean isLock;
 
