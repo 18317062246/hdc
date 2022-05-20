@@ -3,13 +3,13 @@
 <!-- 字典参数-地铁路线 -->
 <div>
     <!-- 各种表单选择框 -->
-    <div class="main-head">
+    <div class="app-main-head">
         <el-button type="danger" size="mini" @click="addLineFormVisible">新增</el-button>
         <el-button type="danger" size="mini" @click="editLine">编辑</el-button>
         <el-button type="danger" size="mini" @click="deleteLine">删除</el-button>
     </div>
     <!-- 下方表格 -->
-    <div class="main-middle">
+    <div class="app-main-middle">
         <el-table :data="tableLineData" stripe style="width: 100%" size="mini" ref="lineTable">
             <el-table-column prop="lineID" type="selection" width="55" align="center"></el-table-column>
             <el-table-column prop="lineName" label="地铁线路"></el-table-column>

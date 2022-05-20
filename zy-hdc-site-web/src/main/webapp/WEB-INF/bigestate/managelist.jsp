@@ -1,127 +1,173 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <jsp:include page="../include/common.jsp"/>
-    <link rel="stylesheet" type="text/css" href="/static/css/bigestate/managelist.css" />
-    <script type="text/javascript" src="/static/js/bigestate/managelist.js"></script>
+    <title>大盘管理</title>
+    <jsp:include page="../include/headNew.jsp"/>
 </head>
 <body>
-<jsp:include page="../include/topNew.jsp"/>
+<div id="bigEstate">
+    <el-container>
+        <el-header style="height: 30px;">
+            <img src="/static/img/maxPic.png" style="width: 40px">
+        </el-header>
+        <el-container class="el-container">
+            <jsp:include page="../include/aside.jsp"/>
+            <el-container>
+                <el-main class="app-main">
+                    <div>
+                        <div class="app-main-top"><span class="header-search-left">大盘管理</span></div>
+                        <!-- 各种表单选择框 -->
+                        <div class="app-main-head">
+                            <el-select size="mini" clearable placeholder="城市">
+                            </el-select>
+                            <el-select size="mini" clearable placeholder="行政区" v-model="districtID">
+                                <c:forEach items="${districtViewModel}" var="model">
+                                    <el-option value="${model.districtID}" label="${model.districtName}"></el-option>
+                                </c:forEach>
+                            </el-select>
+                            <el-select size ="mini" clearable placeholder="地理片区">
+                            </el-select>
+                            <el-select size="mini" clearable placeholder="大盘名称" class="element-style">
+                            </el-select>
 
-    <div class="layui-body layui-form" style="left: 0px">
-            <div class="layui-tab">
-                <ul class="layui-tab-title">
-                    <li class="layui-this">首页</li>
-                    <li>通盘房源</li>
-                    <li>房源详情</li>
-                </ul>
-            </div>
-
-            <div class="font-one">大盘管理</div>
-
-            <!-- 各种表单选择框 -->
-            <div class="main-top">
-                <div class="layui-inline selects-div" >
-                    <select class="" placeholder="城市"  name="selectCity" id="selectCity" lay-verify="" lay-filter="selectCity">
-                        <option value="-1">城市</option>
-                    </select>
-                </div>
-                <div class="layui-inline selects-div" >
-                    <select class="selects" name="selectDistrict" id="selectDistrict" lay-verify="" lay-filter="selectDistrict">
-                        <option value="-1">行政区</option>
-                    </select>
-                </div>
-                <div class="layui-inline selects-div" >
-                    <select class="selects" name="selectRegionSectionChange" id="selectRegionSectionChange" lay-verify="" lay-filter="selectRegionSectionChange">
-                        <option value="region">地理片区</option>
-                        <option value="section">板块</option>
-                    </select>
-                </div>
-                <div class="layui-inline selects-div" >
-                    <select class="selects" name="selectRegionSection" id="selectRegionSection" lay-verify="" lay-filter="selectRegionSection">
-                        <option value="-1">地理片区</option>
-                    </select>
-                </div>
-                <div class="layui-inline selects-div">
-                    <input type="text" placeholder="大盘名称" id="communityName" class="layui-input input-height" />
-                </div>
-
-                <div class="layui-inline" >
-                    <!-- 2个按钮 -->
-                    <div class="btns">
-                        <input type="button" class="search" id="btnSearch"  value="搜索"/>
-                        <input type="button" class="reset" id="btnReset"  value="重置"/>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 下方表格 -->
-            <div class="main-bottom">
-                <div class="main-bottom-btns">
-                    <a href="/bigestate/manage/edit" target="view_window"><div class="search">新增</div> </a>
-                    <div id="main-bottom-btns-export" class="search">导出</div>
-                    <div id="main-bottom-btns-del" class="search">删除</div>
-                </div>
-                <table class="layui-table" lay-even lay-skin="nob">
-                    <colgroup>
-                        <col width="150">
-                        <col width="200">
-                        <col>
-                    </colgroup>
-                    <thead>
-                    <tr>
-                        <th class="checkTh"><input type="checkbox" name="" class="cbxChooseAll" lay-skin="primary" lay-filter="cbxChooseAll"></th>
-                        <th>大盘名称</th>
-                        <th>城区</th>
-                        <th>地理片区</th>
-                        <th>地址</th>
-                        <th>物业用途</th>
-                        <th>栋座数</th>
-                        <th>总户数</th>
-                        <th>照片</th>
-                        <th>对口学校</th>
-                        <th>操作</th>
-                    </tr>
-                    </thead>
-                    <tbody id="tdCommunityInfo">
-
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- 分页 -->
-            <div class="laypage">
-                <div id="page">
-                </div>
-            </div>
-
-    </div>
-
-
-</body>
-<script type="text/x-jquery-tmpl" id="tdCommunityInfoTmpl" length="9">
-
-                <tr>
-                    <td>
-                        <input type="checkbox" name="cbxChoose" lay-skin="primary" estateid="{{= estateID}}" class="cbxChoose" " lay-filter="cbxChoose">
-                        <div class="layui-unselect layui-form-checkbox"   lay-skin="primary">
-                            <i class="layui-icon layui-icon-ok"></i>
+                            <el-button type="danger" size="mini" @click="searchEstateApi">搜索</el-button>
+                            <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
                         </div>
-                    </td>
-                    <td><a href="/estateframe/manage/list?estateID={{= estateID}}">{{= estateName}}</a></td>
-                    <td>{{= districtName}}</td>
-                    <td>{{= businessZoneName}}</td>
-                    <td>{{= detailAddress}}</td>
-                    <td>{{= propertyUsage}}</td>
-                    <td>{{= buildingNum}}</td>
-                    <td>{{= propertyNumber}}</td>
-                    <td>{{= imgNum}}</td>
-                    <td>{{= estateSchoolNum}}</td>
-                    <td  class="nowarp">
-                        <div><a target="_blank" class='edit' href="edit?estateID={{= estateID}}">编辑</a></div>
-                    </td>
-                </tr>
-    </script>
+
+                        <!-- 各种表单选择框 -->
+                        <div class="app-main-head" style="margin-top: 10px">
+                            <el-button type="danger" size="mini" @click="">新增</el-button>
+                            <el-button type="danger" size="mini" @click="">导出</el-button>
+                            <el-button type="danger" size="mini" @click="">删除</el-button>
+
+                        </div>
+                        <!-- 下方表格 -->
+                        <div class="app-main-middle">
+                            <el-table :data="estateTableData" stripe style="width: 100%" size="mini">
+                                <el-table-column prop="estateID" type="selection" width="55" align="center"></el-table-column>
+                                <el-table-column prop="estateName" label="楼盘名称">
+                                    <template slot-scope="estateTableData">
+                                        <a :href="'/estateframe/manage/list?estateID='+estateTableData.row.estateID+''" target="_blank">{{estateTableData.row.estateName}}</a>
+                                    </template>
+                                </el-table-column>
+                                <el-table-column prop="districtName" label="城区"></el-table-column>
+                                <el-table-column prop="zoneName" label="地理片区"></el-table-column>
+                                <el-table-column prop="detailAddress" label="地址"></el-table-column>
+                                <el-table-column prop="propertyUsagesStr" label="物业用途"></el-table-column>
+                                <el-table-column prop="buildingNum" label="栋座数"></el-table-column>
+                                <el-table-column prop="houseNum" label="总户数"></el-table-column>
+                                <el-table-column prop="imgNum" label="照片"></el-table-column>
+                                <el-table-column prop="schoolCount" label="对口学校"></el-table-column>
+                            </el-table>
+                        </div>
+                    </div>
+                </el-main>
+                <el-footer style="text-align: center;margin-top: 10px">
+                    <!-- 分页 -->
+                    <el-pagination
+                            @size-change="handleSizeChange"
+                            @current-change="handleCurrentChange"
+                            :current-page="currentPage"
+                            :page-sizes="[20, 30, 40, 50]"
+                            :page-size="pageSize"
+                            layout="total, sizes, prev, pager, next, jumper"
+                            :total="estateTotal">
+                    </el-pagination>
+                </el-footer>
+            </el-container>
+        </el-container>
+    </el-container>
+</div>
+</body>
+
+<script>
+    new Vue({
+        el: '#bigEstate',
+        data() {
+            return {
+                districtID: '',
+                lineID: '',
+                currentPage: 1,  // 当前页码
+                pageSize: 20,  // 每页显示的行数
+                estateTableData: [],
+                estateTotal: 0,
+                pickedIndex: 0,
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '回收站']
+            }
+        },
+
+        mounted() {
+            this.searchEstateApi()
+        },
+        methods: {
+            // 重置
+            resetEstateForm() {
+                // this.$refs.estateFormRef.resetFields();
+            },
+            //请求列表数据接口
+            searchEstateApi() {
+                let datas = {
+                    districtID: this.districtID,
+                    lineID: this.lineID,
+                    pageIndex: this.currentPage,
+                    pageSize: this.pageSize
+                }
+                // 发ajax请求，用以获取数据
+                const url = '/estateManage/searchEstate';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        this.estateTableData = result.list;
+                        this.estateTotal = result.total;
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
+            // size-change	pageSize 改变时会触发	每页条数size
+            handleSizeChange: function (size) {
+                this.pageSize = size
+                console.log(this.pageSize) // 每页下拉显示数据
+                this.searchEstateApi();
+            },
+            // current-change	currentPage 改变时会触发	当前页currentPage
+            handleCurrentChange: function (currentPage) {
+                this.currentPage = currentPage
+                console.log(this.currentPage) // 点击第几页
+                this.searchEstateApi();
+            },
+
+            hoverEven(data) {
+                this.pickedIndex = data;
+                console.log(data)
+            },
+
+            jumpUrl(index) {
+                // 跳转
+                switch (index) {
+                    case 0:
+                        window.location.href = '/bigestate/manage/list'
+                        break;
+                    case 1:
+                        window.location.href = '/estateManage/index'
+                        break;
+                    case 2:
+                        window.location.href = '/estateframe/manage/list'
+                        break;
+                    case 3:
+                        window.location.href = '/dictionaryManage/index'
+                        break;
+                    case 4:
+                        window.location.href = '/OpearteLog/index'
+                        break;
+                }
+            },
+        },
+    })
+</script>
 
 </html>

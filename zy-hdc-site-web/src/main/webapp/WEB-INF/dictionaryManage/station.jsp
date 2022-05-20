@@ -5,13 +5,13 @@
 <!-- 字典参数-地铁站点 -->
 <div>
     <!-- 各种表单选择框 -->
-    <div class="main-head">
+    <div class="app-main-head">
         <el-button type="danger" size="mini" @click="addStationFormVisible">新增</el-button>
         <el-button type="danger" size="mini" @click="editStation">编辑</el-button>
         <el-button type="danger" size="mini" @click="deleteStation">删除</el-button>
     </div>
 
-    <div class="main-middle">
+    <div class="app-main-middle">
         <el-radio-group v-model="radioStationValue" size="mini" @change="radioStationChange">
             <el-radio label="0">全部</el-radio>
             <c:forEach items="${linePos}" var="linePo">
@@ -21,7 +21,7 @@
     </div>
 
     <!-- 下方表格 -->
-    <div class="main-middle">
+    <div class="app-main-middle">
         <el-table :data="tableStationData" stripe style="width: 100%" size="mini" ref="stationTable">
             <el-table-column prop="stationID" type="selection" width="55" align="center"></el-table-column>
             <el-table-column prop="lineName" label="地铁线路"></el-table-column>

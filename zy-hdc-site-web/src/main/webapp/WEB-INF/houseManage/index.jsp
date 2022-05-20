@@ -15,11 +15,11 @@
         <el-container class="el-container">
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
-                <el-main class="main">
+                <el-main class="app-main">
                     <div>
-                        <div class="main-top"><span class="header-search-left">楼盘字典</span></div>
+                        <div class="app-main-top"><span class="header-search-left">楼盘字典</span></div>
                         <!-- 各种表单选择框 -->
-                        <div class="main-head">
+                        <div class="app-main-head">
                             <el-select size="mini" clearable placeholder="城市">
                             </el-select>
                             <el-select size="mini" clearable placeholder="行政区" v-model="districtID">
@@ -48,7 +48,7 @@
                             <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
                         </div>
                         <!-- 下方表格 -->
-                        <div class="main-middle">
+                        <div class="app-main-middle">
                             <el-table :data="estateTableData" stripe style="width: 100%" size="mini">
                                 <el-table-column prop="estateName" label="楼盘名称">
                                     <template slot-scope="estateTableData">
@@ -153,13 +153,13 @@
                 // 跳转
                 switch (index) {
                     case 0:
-                        window.location.href = ''
+                        window.location.href = '/bigestate/manage/list'
                         break;
                     case 1:
                         window.location.href = '/estateManage/index'
                         break;
                     case 2:
-                        window.location.href = ''
+                        window.location.href = '/estateframe/manage/list'
                         break;
                     case 3:
                         window.location.href = '/dictionaryManage/index'

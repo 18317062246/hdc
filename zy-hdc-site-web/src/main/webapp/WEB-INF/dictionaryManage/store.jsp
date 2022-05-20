@@ -3,7 +3,7 @@
 <!-- 字典参数-门店 -->
 <div>
     <!-- 各种表单选择框 -->
-    <div class="main-head">
+    <div class="app-main-head">
         <el-button type="danger" size="mini">新增门店</el-button>
         <div style="float: right;">
             <el-select v-model="storeSelectQ" size="mini" style="width: 120px">
@@ -16,7 +16,7 @@
         </div>
     </div>
     <!-- 下方表格 -->
-    <div class="main-middle">
+    <div class="app-main-middle">
         <el-table :data="tableStoreData" stripe style="width: 100%" size="mini">
             <el-table-column prop="storeName" label="门店">
                 <template slot-scope="scope">

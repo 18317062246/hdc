@@ -4,7 +4,7 @@
 <!-- 字典参数-版块 -->
 <div>
     <!-- 各种表单选择框 -->
-    <div class="main-head">
+    <div class="app-main-head">
         <el-button type="danger" size="mini" @click="addBlockFormVisible">新增板块</el-button>
         <div style="float: right;">
             <el-select v-model="blockSelectQ" size="mini" style="width: 120px">
@@ -16,7 +16,7 @@
         </div>
     </div>
     <!-- 下方表格 -->
-    <div class="main-middle">
+    <div class="app-main-middle">
         <el-table :data="tableBlockData" stripe style="width: 100%" size="mini">
             <el-table-column prop="gscopeID" label="编号"></el-table-column>
             <el-table-column prop="gscopeName" label="板块名称" >
