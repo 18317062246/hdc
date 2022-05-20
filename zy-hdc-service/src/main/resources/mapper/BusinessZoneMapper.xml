@@ -26,10 +26,8 @@
       ,B.[UpdateTime]
     </sql>
     <sql id="searchByCriteriaWhere">
-        <![CDATA[
       WHERE IsDelete = 0
-      ]]>
-        <if test="cityID != null ">
+        <if test="cityID != null and cityID >0">
             AND CityID = #{cityID}
         </if>
         <if test="zoneNameMatch!=null and zoneNameMatch!=''">
