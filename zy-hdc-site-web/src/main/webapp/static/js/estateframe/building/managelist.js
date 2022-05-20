@@ -551,7 +551,7 @@ $(function () {
     //修改building
     $(".tableList").on("click", ".editFloor", function () {
         console.log(this)
-
+        var estateID = getQueryString("estateID");
         var buildingID = $(this).attr("buildingID");
         queryEstateFrameBuildingDetail(buildingID, function (data) {
             renderEstateFrameBuildingDetail(data);
@@ -577,6 +577,7 @@ $(function () {
 
             form.on("submit(editEstateFrameBuildingDetail)", function (data) {
                 data.field["buildingID"] = buildingID;
+                data.field["estateID"] = estateID;
                 console.log(data.field)
                 var list=[];
                 list.push(data.field);
