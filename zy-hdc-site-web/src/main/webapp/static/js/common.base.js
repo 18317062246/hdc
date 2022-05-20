@@ -70,7 +70,6 @@ var bindBusinessZone = function (isCheck, districtID, value,zoneObj) {
             return returnIsCheck;
         }
     }
-
     if (districtID==null|| districtID == "-1") {
         return returnIsCheck;
     }
@@ -92,6 +91,7 @@ var bindBusinessZone = function (isCheck, districtID, value,zoneObj) {
 }
 
 var bindDistrict = function (isCheck, cityID, value,districtObj) {
+
     var returnIsCheck=isCheck;
     if(isCheck){
         if (tempCityID == cityID) {
@@ -107,7 +107,6 @@ var bindDistrict = function (isCheck, cityID, value,districtObj) {
             return returnIsCheck;
         }
     }
-
     if (cityID==null|| cityID == "-1") {
         return returnIsCheck;
     }
@@ -197,7 +196,6 @@ var bindPropertyUsage=function (obj) {
     var request = {enumName: "PropertyUsage", isShow: true};
     ajaxPagingResult($, "/dictionary/propertyusage/list", request, function (data) {
         var propertyUsage = obj;
-        /*$(propertyUsage).html("<option value='-1'>物业用途</opton>");*/
         $(data.data).each(function (i, e) {
             $(propertyUsage).append("<option value='" + e.propertyUsageID + "'>" + e.propertyUsageName + "</option>");
         });
@@ -205,6 +203,11 @@ var bindPropertyUsage=function (obj) {
             csvDispCount :  3
         });
     })
+}
+var bindPropertyUsageValue=function (obj,data) {
+    $(data.result.propertyUsageObjects).each(function (i, e) {
+        $(obj)[0].sumo.selectItem(e.itemID.toString());
+    });
 }
 
 var bindDate=function (idf){

@@ -51,6 +51,16 @@ public class CommunityInfoView {
      */
     private Integer buildingNum ;
 
+
+    /**
+     * 房间数
+     */
+    private Integer roomNum ;
+
+    /**
+     * 是否锁定
+     **/
+    public String isLock;
     /**
      * 总户数
      */

@@ -5,7 +5,6 @@ import com.hdc.entity.dto.ResultCode;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.web.config.AppConfig;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -54,6 +53,10 @@ public class RestTemplateUtils {
             headers.add("Content-Type", "application/json; charset=UTF-8");
             headers.add("token", token);
             HttpEntity formEntity = new HttpEntity(JSONObject.toJSON(data), headers);
+            log.info(url);
+            if(data!=null){
+                log.info(JSONObject.toJSON(data).toString());
+            }
             ResponseEntity<T> resp = restTemplate.postForEntity(url, formEntity, classType);
             return resp.getBody();
 

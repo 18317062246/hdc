@@ -89,11 +89,9 @@
                 </tr>
                 </thead>
                 <tbody id="tdEstateFrameInfo">
-
                 </tbody>
             </table>
         </div>
-
         <!-- 分页 -->
         <div class="laypage">
             <div id="page">
@@ -105,16 +103,15 @@
 </div>
 </body>
     <script type="text/x-jquery-tmpl" id="tdEstateFrameInfoTmpl" length="11">
-
                 <tr>
                     <td><a href="/estateframe/building/manage/list?estateID={{= estateID}}">{{= estateName}}</a></td>
                     <td>{{= districtName}}</td>
                     <td>{{= businessZoneName}}</td>
                     <td>{{= gscopeName}}</td>
                     <td>{{= detailAddress}}</td>
-                    <td>{{= propertyUsage}}</td>
                     <td>{{= buildingNum}}</td>
-                    <td>{{= propertyNumber}}</td>
+                    <td>{{= roomNum}}</td>
+                    <td>{{= isLock}}</td>
                     <td>{{= imgNum}}</td>
                     <td>{{= completeYear}}</td>
                     <td  class="nowarp">

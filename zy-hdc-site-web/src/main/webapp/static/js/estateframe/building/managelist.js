@@ -29,7 +29,7 @@ $(function () {
     //房间列表或者车位列表
     $(".tableList").on("click", "#tdRoomNum", function () {
         var pageIndex = 1;
-        var pageSize = 5;
+        var pageSize = 100;
         var tempTotalCount = -1;
         var queryRoomInfoList = function (data, first, callback) {
             if (first == true) {
@@ -105,7 +105,7 @@ $(function () {
             } else {
                 console.log("first " + first);
                 var $ = layui.jquery;
-                ajaxPagingResult($, "/estateframe/carport/info/list", {
+                ajaxPagingResult($, "/estateframe/room/info/list", {
                     "pageIndex": pageIndex,
                     "pageSize": pageSize,
                     "buildingID": buildingID
@@ -174,7 +174,7 @@ $(function () {
         if (thisNext.hasClass("trRoom")) {
             $(thisNext).remove();
         } else {
-            if (propertyUsage == 1) {
+            if (propertyUsage == '车位') {
                 $(thisObj).parents("tr:eq(0)").after($("#tableListthreeTmpl").html());
                 queryCarportInfoList(null, null, renderCarport);
             } else {

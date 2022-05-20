@@ -86,6 +86,8 @@ var renderCommunityDetail = function (data) {
     bindWebDistrict(false,data.result.cityID, data.result.webDistrictID,$("select[name='webDistrictID']")[0]);
     bindBusinessZone(false,data.result.districtID, data.result.zoneID,$("select[name='zoneID']")[0])
     bindGscope(false,data.result.districtID, data.result.gscopeID,$("select[name='gscopeID']")[0]);
+
+    bindPropertyUsageValue($(".propertyUsage"),data);
 }
 
 

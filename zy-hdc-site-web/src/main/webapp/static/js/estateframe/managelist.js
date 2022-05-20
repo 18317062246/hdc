@@ -227,7 +227,8 @@ var queryEstateFrameInfoList= function (data,first,callback) {
             "estateName": communityName,
             "cityId": cityID,
             "propertyUsageID": propertyUsageID,
-            "parentEstateID":estateID
+            "parentEstateID":estateID,
+            "isBigEstate":false
         };
         var lockID = $("#selectLock").val();
         if(lockID!='-1'){

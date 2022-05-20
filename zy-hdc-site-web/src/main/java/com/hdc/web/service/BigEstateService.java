@@ -36,8 +36,7 @@ public class BigEstateService {
         queryCommunityInfoListRequest.setDistrictID(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getDistrictID()));
         queryCommunityInfoListRequest.setEstateName(ConvertUtils.CheckString(queryCommunityInfoListRequest.getEstateName()));
         queryCommunityInfoListRequest.setGscopeID(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getGscopeID()));
-        queryCommunityInfoListRequest.setIsBigEstate(null);
-        queryCommunityInfoListRequest.setParentEstateID(null);
+        queryCommunityInfoListRequest.setParentEstateID(ConvertUtils.CheckIntNull(queryCommunityInfoListRequest.getParentEstateID()));
         DataResult<PageInfo<EstatePo>> result =new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_SEARCHESTATE, queryCommunityInfoListRequest, result.getClass());
 
@@ -82,7 +81,8 @@ public class BigEstateService {
             estatePo.setShowInWeb(ConvertUtils.StringToBool(view.getCbx5()));
             estatePo.setEstatePeerCompanyEstates(ConvertUtils.toEstatePeerCompanyEstatePos(view.getSinaName(),view.getSofangName(),view.getAnjukeName()));
 
-
+            estatePo.setEstateBusinessType(1);
+            estatePo.setIsHouseTypeImgLock(false);
             if(view.getEstateID()!=null&& view.getEstateID()>0){
                 AddEstateRequest request =new AddEstateRequest();
                 request.setModel(estatePo);

@@ -99,6 +99,8 @@ var render=function (data){
     $('#cbx3').prop("checked", data.result.cbx3);
     $('#cbx4').prop("checked", data.result.cbx4);
     $('#cbx5').prop("checked", data.result.cbx5);
+
+    bindPropertyUsageValue($(".propertyUsage"),data);
     layui.use('form', function () {
         var form = layui.form;
         form.render("checkbox");
