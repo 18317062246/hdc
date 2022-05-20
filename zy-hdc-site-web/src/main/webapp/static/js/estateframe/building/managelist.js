@@ -722,7 +722,9 @@ $(function () {
         $(".tableList").on("click", ".tableEdit1", function () {
             var queryBuildingFloorDetail = function (floorID, callback) {
                 ajaxDataResult($, "/estateframe/building/floor/detail", {"floorId": floorID}, function (data) {
-                    callback(data);
+                    if(data.result!=null){
+                        callback(data);
+                    }
                 })
             }
             var renderBuildingFloorDetail = function (data) {
