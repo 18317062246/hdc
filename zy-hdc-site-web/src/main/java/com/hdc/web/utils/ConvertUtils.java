@@ -130,11 +130,14 @@ public class ConvertUtils {
             view.setEstateID(model.getEstateID());
             view.setEstateName(model.getEstateName());
             view.setDistrictName(model.getDistrictName());
-            view.setDetailAddress(model.getGeneralAddress());
+            view.setDetailAddress(model.getDetailAddress());
             view.setPropertyUsage(PropertyUsagesToString(model.getPropertyUsages()));
             view.setBuildingNum(model.getBuildingNum());
+            view.setRoomNum(model.getHouseNum());
+            view.setIsLock(BoolToCString(model.getIsLock()));
             view.setPropertyNumber(model.getPropertyNumber());
             view.setImgNum(model.getImgNum());
+            view.setBusinessZoneName(model.getZoneName());
             view.setEstateSchoolNum(model.getSchoolIds()==null?0: model.getSchoolIds().size());
             view.setCompleteYear(model.getCompletedYear());
             return view;
@@ -246,6 +249,7 @@ public class ConvertUtils {
             view.setDistrictID(model.getDistrictID());
             view.setZoneID(model.getZoneID());
             view.setGscopeID(model.getGscopeID());
+            view.setPropertyUsageObjects(model.getPropertyUsages());
             return view;
         };
         return DataResultObjectToPagingResult(dataResult, callbackFunction);
@@ -259,15 +263,15 @@ public class ConvertUtils {
             EstateFrameBuildingInfoView view = new EstateFrameBuildingInfoView();
             view.setBuildingID(model.getBuildingID());
             view.setBuildingName(model.getBuildingName());
-            view.setPropertyUsage(PropertyUsagesToString(model.getPropertyUsages()));
+            view.setPropertyUsage(model.getPropertyUsagesStr());
             view.setStartFloor(model.getStartFloor());
             view.setTotalFloors(model.getTotalFloors());
             view.setElevatorNumber(model.getElevatorNumber());
             view.setElevatorRoomNumber(model.getElevatorRoomNumber());
             view.setCompleteYear(model.getCompleteYear());
             view.setStairTypeName(model.getStairTypeName());
-            view.setDenyAdd(model.getDenyAdd());
-            view.setDenyDelete(model.getDenyDelete());
+            view.setDenyAdd(BoolToCString(model.getDenyAdd()) );
+            view.setDenyDelete(BoolToCString(model.getDenyDelete()));
             view.setRoomNumber(model.getRoomNumber());
             return view;
         };
@@ -398,6 +402,18 @@ public class ConvertUtils {
         }
     }
 
+    public static String BoolToCString(Boolean state){
+        if(state==null){
+            return null;
+        }
+        if(state){
+            return  "是";
+        }
+        else {
+            return "否";
+        }
+    }
+
 
     public static List<EstatePeerCompanyEstatePo> toEstatePeerCompanyEstatePos(String sinaName, String sofangName, String anjukeName) {
         List<EstatePeerCompanyEstatePo> estatePeerCompanyEstatePos = new ArrayList<>();
@@ -453,6 +469,14 @@ public class ConvertUtils {
         }
         return i;
     }
+
+    public static Integer CheckIntNull(Integer i){
+        if(i==null|| i==-1){
+            return null;
+        }
+        return i;
+    }
+
     public static String CheckString(String i){
         if(i==null|| Objects.equals(i, "")){
             return null;

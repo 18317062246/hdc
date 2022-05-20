@@ -29,7 +29,7 @@
                 <div class="layui-form block" action="">
                     <div class="layui-inline">
                         <p id="lableTop">大盘名称：</p>
-                        <input type="text" name="estateName" id="estateName" placeholder="" class="layui-input block-input" />
+                        <input type="text" name="estateName" id="estateName" placeholder="" lay-verify="required" lay-reqtext="必填" class="layui-input block-input" />
                     </div>
                     <div class="layui-inline">
                         <p id="lableTop">楼盘别名：</p>
@@ -51,8 +51,8 @@
                     </div>
                     <div class="layui-inline urbanRow">
                         <p id="lableTop">城市名称：</p>
-                        <select class="selects" name="cityID" id="cityID" lay-verify="" lay-filter="cityID">
-                            <option value="-1">城市</option>
+                        <select class="selects" name="cityID" id="cityID"  lay-verify="required" lay-reqtext="必填" lay-filter="cityID">
+                            <option value="">城市</option>
                         </select>
                         <p id="lableTop-two">官网城区：</p>
                         <select class="selects" name="webDistrictID" id="webDistrictID" lay-verify="" lay-filter="webDistrictID">
@@ -77,7 +77,7 @@
                     <div class="layui-inline urbanRow">
 
                         <p id="lableTop">竣工年代：</p>
-                        <input type="text" name="completeYear" id="completeYear" placeholder="" class="layui-input urban block-input" />
+                        <input type="text" name="completeYear" id="completeYear" placeholder="" lay-verify="required" lay-reqtext="必填" class="layui-input urban block-input" />
                     </div>
                     <div class="layui-inline urbanRow">
                         <p id="lableTop">物业用途：</p>

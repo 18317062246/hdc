@@ -285,21 +285,21 @@
                         <div class="layui-inline inputWidth">
                             <p>起始车位号</p>
                             <span>（必填）</span>
-                            <input type="text" placeholder="" class="layui-input inputWidth" />
+                            <input style="width:177px !important" type="text" placeholder="" class="layui-input inputWidth" />
                         </div>
                         <div class="layui-inline inputWidth">
                             <p>结束车位号</p>
                             <span>（必填）</span>
-                            <input type="text" placeholder="" class="layui-input inputWidth" />
+                            <input style="width:177px !important"  type="text" placeholder="" class="layui-input inputWidth" />
                         </div>
                         <div class="layui-inline inputWidth">
                             <p>楼层</p>
                             <span>（必填）</span>
-                            <input type="text" placeholder="" class="layui-input inputWidth" />
+                            <input style="width:177px !important"  type="text" placeholder="" class="layui-input inputWidth" />
                         </div>
                     </div>
                 </div>
-                <div class="TwoBtn2">
+                <div class="TwoBtn2" style="margin-left:195px !important">
                     <div class="carportCancel">取消</div>
                     <div id="carportSave"  class="carportSave" name="carportSave"  lay-submit lay-filter="carportSave" >保存</div>
                 </div>
