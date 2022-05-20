@@ -32,7 +32,7 @@
         </el-table>
     </div>
 
-    <el-dialog :title="regionsForm.zoneID?'修改地理片区':'新增地理片区'" :visible.sync="addFormRegions">
+    <el-dialog :title="regionsForm.zoneID?'编辑地理片区':'新增地理片区'" :visible.sync="addFormRegions">
         <el-form :model="regionsForm" :ref="regionsForm" :rules="regionsCheck">
             <el-form-item label="地理片区" :label-width="formLabelWidth" prop="zoneName">
                 <el-input v-model="regionsForm.zoneName" autocomplete="off"></el-input>

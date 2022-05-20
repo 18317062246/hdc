@@ -65,7 +65,6 @@ public class StationDao implements IBaseDao<StationPo, Integer> {
      * 搜索地铁点
      */
     public PageInfo<StationPo> searchStation(StationCriteria request) {
-        request.setCityId(authUserUtils.getCurrentCityId());
         PageHelper.startPage(request.getPageIndex(), request.getPageSize());
         List<StationPo> resultList = stationMapper.searchStation(request);
         PageInfo<StationPo> pageResult = new PageInfo<StationPo>(resultList);

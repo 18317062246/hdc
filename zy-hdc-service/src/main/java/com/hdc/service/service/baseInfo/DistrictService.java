@@ -48,7 +48,6 @@ public class DistrictService {
      * 添加行政区
      */
     public Integer addDistrict(AddDistrictRequest request) {
-        request.getModel().setCityID(authUserUtils.getCurrentCityId());
         CheckDistrictNameRequest checkDistrictNameRequest = new CheckDistrictNameRequest();
         checkDistrictNameRequest.setDistrictId(request.getModel().getDistrictID());
         checkDistrictNameRequest.setDistrictName(request.getModel().getDistrictName());
@@ -66,7 +65,6 @@ public class DistrictService {
      * 根据ID更新行政区信息
      */
     public Integer updateDistrict(UpdateDistrictRequest request) {
-        request.getModel().setCityID(authUserUtils.getCurrentCityId());
         CheckDistrictNameRequest checkDistrictNameRequest = new CheckDistrictNameRequest();
         checkDistrictNameRequest.setDistrictId(request.getModel().getDistrictID());
         checkDistrictNameRequest.setDistrictName(request.getModel().getDistrictName());
@@ -132,7 +130,6 @@ public class DistrictService {
      * 检查行政区名字是否存在
      */
     public Boolean checkDistrictName(CheckDistrictNameRequest request) {
-        request.setCityId(authUserUtils.getCurrentCityId());
         return districtDao.checkDistrictNameRequest(request);
     }
 }

@@ -7,6 +7,10 @@ import lombok.Data;
 @Data
 public class ExistsEstateRequest {
     /**
+     * 城市ID
+     **/
+    public Integer cityID;
+    /**
      * 城区id
      **/
     public Integer districtID;

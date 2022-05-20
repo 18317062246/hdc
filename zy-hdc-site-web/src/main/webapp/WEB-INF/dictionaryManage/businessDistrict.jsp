@@ -21,7 +21,7 @@
             </el-table-column>
         </el-table>
     </div>
-    <el-dialog :title="businessDistrictForm.businessDistrictID?'修改业务行政区':'新增业务行政区'" :visible.sync="businessDistrictFormVisible">
+    <el-dialog :title="businessDistrictForm.businessDistrictID?'编辑业务行政区':'新增业务行政区'" :visible.sync="businessDistrictFormVisible">
         <el-form :model="businessDistrictForm" :ref="businessDistrictForm" :rules="businessDistrictCheck">
             <el-form-item label="行政区名称" :label-width="formLabelWidth" prop="businessDistrictName">
                 <el-input v-model="businessDistrictForm.businessDistrictName" autocomplete="off"></el-input>

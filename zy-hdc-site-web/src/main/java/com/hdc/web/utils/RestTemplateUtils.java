@@ -52,7 +52,6 @@ public class RestTemplateUtils {
             headers.add("Content-Encoding", "UTF-8");
             headers.add("Content-Type", "application/json; charset=UTF-8");
             headers.add("token", token);
-            headers.add("cityId", String.valueOf(appConfig.getCityInfoId()));
             HttpEntity formEntity = new HttpEntity(JSONObject.toJSON(data), headers);
             log.info(url);
             if(data!=null){

@@ -25,8 +25,6 @@ public class BusinessDistrictDao implements IBaseDao<BusinessDistrictPo, Integer
 
     @Override
     public BusinessDistrictPo insert(BusinessDistrictPo t) {
-
-        t.setCityID(authUserUtils.getCurrentCityId());
         t.setCreateTime(new Date());
         t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
         t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
@@ -43,7 +41,6 @@ public class BusinessDistrictDao implements IBaseDao<BusinessDistrictPo, Integer
 
     @Override
     public Integer updateById(BusinessDistrictPo t) {
-        t.setCityID(authUserUtils.getCurrentCityId());
         t.setCreateTime(new Date());
         t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
         t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());

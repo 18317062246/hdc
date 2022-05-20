@@ -36,7 +36,7 @@
             </el-table-column>
         </el-table>
     </div>
-    <el-dialog :title="storeForm.districtID?'修改行政区':'新增行政区'" :visible.sync="storeFormVisible">
+    <el-dialog :title="storeForm.districtID?'编辑门店':'新增门店'" :visible.sync="storeFormVisible">
         <el-form :model="storeForm">
             <el-form-item label="行政区名称" :label-width="formLabelWidth">
                 <el-input v-model="storeForm.districtName"></el-input>

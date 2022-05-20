@@ -32,7 +32,7 @@
             <el-table-column prop="sequence" label="显示顺序"></el-table-column>
         </el-table>
     </div>
-        <el-dialog :title="stationForm.stationID?'修改行政区':'新增行政区'" :visible.sync="stationFormVisible">
+        <el-dialog :title="stationForm.stationID?'编辑地铁线路':'新增地铁线路'" :visible.sync="stationFormVisible">
             <el-form :model="stationForm" :rules="stationCheck" :ref="stationForm">
                 <el-form-item label="站点名称" :label-width="formLabelWidth" prop="stationName">
                     <el-input v-model="stationForm.stationName" ></el-input>

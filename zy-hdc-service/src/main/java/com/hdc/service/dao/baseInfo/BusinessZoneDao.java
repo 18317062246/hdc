@@ -26,7 +26,6 @@ public class BusinessZoneDao implements IBaseDao<BusinessZonePo, Integer> {
 
     @Override
     public BusinessZonePo insert(BusinessZonePo t) {
-        t.setCityID(authUserUtils.getCurrentCityId());
         t.setCreateTime(new Date());
         t.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
         t.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
@@ -43,7 +42,6 @@ public class BusinessZoneDao implements IBaseDao<BusinessZonePo, Integer> {
 
     @Override
     public Integer updateById(BusinessZonePo t) {
-        t.setCityID(authUserUtils.getCurrentCityId());
         t.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
         t.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
         t.setUpdateTime(new Date());
@@ -58,8 +56,8 @@ public class BusinessZoneDao implements IBaseDao<BusinessZonePo, Integer> {
     /**
      * 根据城市id和名字查找片区总数
      */
-    public Integer getByCityAndBusinessZone(Integer businessZoneId, String businessZoneName) {
-        return businessZoneMapper.getByCityAndBusinessZone(authUserUtils.getCurrentCityId(), businessZoneId, businessZoneName);
+    public Integer getByCityAndBusinessZone(Integer cityId,Integer businessZoneId, String businessZoneName) {
+        return businessZoneMapper.getByCityAndBusinessZone(cityId, businessZoneId, businessZoneName);
     }
 
     /**

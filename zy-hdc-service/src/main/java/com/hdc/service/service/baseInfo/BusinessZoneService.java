@@ -37,7 +37,7 @@ public class BusinessZoneService {
         if (request.getModel() == null || !StringUtils.isNotEmpty(request.getModel().getZoneName())) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
-        Integer checkName = businessZoneDao.getByCityAndBusinessZone(request.getModel().getZoneID(), request.getModel().getZoneName());
+        Integer checkName = businessZoneDao.getByCityAndBusinessZone(request.getModel().getCityID(), request.getModel().getZoneID(), request.getModel().getZoneName());
         if (checkName > 0) {
             throw new RuntimeException(ResultCode.BusinessZoneExists.getCode().toString());
         }
@@ -64,7 +64,7 @@ public class BusinessZoneService {
             throw new RuntimeException(ResultCode.BusinessZoneOutofDate.getCode().toString());
         }
 
-        Integer checkName = businessZoneDao.getByCityAndBusinessZone(request.getModel().getZoneID(), request.getModel().getZoneName());
+        Integer checkName = businessZoneDao.getByCityAndBusinessZone(request.getModel().getCityID(), request.getModel().getZoneID(), request.getModel().getZoneName());
         if (checkName > 0) {
             throw new RuntimeException(ResultCode.BusinessZoneExists.getCode().toString());
         }
@@ -121,7 +121,7 @@ public class BusinessZoneService {
         if (checkDeleteList != null && checkDeleteList.size() > 0) {
             String msg = StringUtils.join(checkDeleteList, "、");
             Throwable throwable = new Throwable(msg);
-            throw new RuntimeException(ResultCode.BusinessZoneNotDelete.getCode().toString(),throwable);
+            throw new RuntimeException(ResultCode.BusinessZoneNotDelete.getCode().toString(), throwable);
         }
         Integer result = businessZoneDao.markForDelete(request.getZoneId());
         operationLogService.insert(FunctionModuleEnum.RecycleBin.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Delete, String.format("删除地理片区%s。", businessZone.getZoneName()));
@@ -133,7 +133,7 @@ public class BusinessZoneService {
      * 检查地理片区名字是否存在
      */
     public Boolean checkBusinessZoneName(CheckBusinessZoneNameRequest request) {
-        Integer count = businessZoneDao.getByCityAndBusinessZone(request.getZoneId(), request.getZoneName());
+        Integer count = businessZoneDao.getByCityAndBusinessZone(request.getCityId(), request.getZoneId(), request.getZoneName());
         return count > 0;
     }
 }

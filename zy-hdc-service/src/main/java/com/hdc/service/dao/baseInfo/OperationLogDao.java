@@ -68,7 +68,6 @@ public class OperationLogDao implements IBaseDao<OperationLogPo, Integer> {
      * 查询
      */
     public PageInfo<OperationLogPo> searchByCriteria(OperationLogCriteria search) {
-        search.setCityId(authUserUtils.getCurrentCityId());
         PageHelper.startPage(search.getPageIndex(), search.getPageSize());
         List<OperationLogPo> resultList = operationLogMapper.searchByCriteria(search);
         PageInfo<OperationLogPo> pageResult = new PageInfo<OperationLogPo>(resultList);
