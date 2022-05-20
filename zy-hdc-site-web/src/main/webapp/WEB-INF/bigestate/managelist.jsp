@@ -37,7 +37,7 @@
                         </div>
 
                         <!-- 各种表单选择框 -->
-                        <div class="app-main-head">
+                        <div class="app-main-head" style="margin-top: 10px">
                             <el-button type="danger" size="mini" @click="">新增</el-button>
                             <el-button type="danger" size="mini" @click="">导出</el-button>
                             <el-button type="danger" size="mini" @click="">删除</el-button>
@@ -46,6 +46,7 @@
                         <!-- 下方表格 -->
                         <div class="app-main-middle">
                             <el-table :data="estateTableData" stripe style="width: 100%" size="mini">
+                                <el-table-column prop="estateID" type="selection" width="55" align="center"></el-table-column>
                                 <el-table-column prop="estateName" label="楼盘名称">
                                     <template slot-scope="estateTableData">
                                         <a :href="'/estateframe/manage/list?estateID='+estateTableData.row.estateID+''" target="_blank">{{estateTableData.row.estateName}}</a>
