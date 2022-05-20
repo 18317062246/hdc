@@ -14,7 +14,7 @@
         <el-container class="el-container">
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
-                <el-main class="main">
+                <el-main class="app-main">
                     <el-tabs v-model="activeName" type="card" @tab-click="handleClick">
                         <el-tab-pane label="业务行政区" name="businessDistrict">
                             <jsp:include page="../dictionaryManage/businessDistrict.jsp"/>
@@ -1448,13 +1448,13 @@
                 // 跳转
                 switch (index) {
                     case 0:
-                        window.location.href = ''
+                        window.location.href = '/bigestate/manage/list'
                         break;
                     case 1:
                         window.location.href = '/estateManage/index'
                         break;
                     case 2:
-                        window.location.href = ''
+                        window.location.href = '/estateframe/manage/list'
                         break;
                     case 3:
                         window.location.href = '/dictionaryManage/index'

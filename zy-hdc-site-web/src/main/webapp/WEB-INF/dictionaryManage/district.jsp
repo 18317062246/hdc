@@ -3,11 +3,11 @@
 <!-- 字典参数-行政区 -->
 <div>
     <!-- 各种表单选择框 -->
-    <div class="main-head">
+    <div class="app-main-head">
         <el-button type="danger" size="mini" @click="addDistrictFormVisible">新增</el-button>
     </div>
     <!-- 下方表格 -->
-    <div class="main-middle">
+    <div class="app-main-middle">
         <el-table :data="tableData" stripe style="width: 100%" size="mini">
             <el-table-column prop="districtID" label="编号"></el-table-column>
             <el-table-column prop="districtName" label="行政区"></el-table-column>

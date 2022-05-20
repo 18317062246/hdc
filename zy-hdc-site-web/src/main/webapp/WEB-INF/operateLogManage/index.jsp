@@ -18,11 +18,11 @@
         <el-container class="el-container">
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
-                <el-main class="main">
+                <el-main class="app-main">
                     <div>
-                        <div class="main-top"><span class="header-search-left">操作日志</span></div>
+                        <div class="app-main-top"><span class="header-search-left">操作日志</span></div>
                         <!-- 各种表单选择框 -->
-                        <div class="main-head">
+                        <div class="app-main-head">
                             功能模块：
                             <el-select size="mini" clearable placeholder="全部模块" v-model="enumId">
                                 <el-option v-for="obj1 in enumIds"
@@ -63,7 +63,7 @@
                             <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
                         </div>
                         <!-- 下方表格 -->
-                        <div class="main-middle">
+                        <div class="app-main-middle">
                             <el-table :data="logTableData" stripe style="width: 100%" size="mini">
                                 <el-table-column prop="moduleTypeDesc" label="功能模块"></el-table-column>
                                 <el-table-column prop="operationItemDesc" label="操作项"></el-table-column>
