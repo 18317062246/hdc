@@ -370,15 +370,17 @@
                     <div class="contentTop-three">
                         <div class="layui-inline">
                             <p>楼梯类型</p>
-                            <input type="text" placeholder="请输入" class="layui-input inputWidth" />
+                            <select class="" name="selectStairType[{{= id}}]"  >
+                                <option value="">楼梯类型</option>
+                            </select>
                         </div>
                         <div class="layui-inline">
                             <p>竣工年代</p>
-                            <input type="text" placeholder="" class="layui-input inputWidth" />
+                            <input type="text" placeholder="" name="completeYear[{{= id}}]"  class="layui-input inputWidth" />
                         </div>
                         <div class="layui-inline">
                             <p>梯户数</p>
-                            <input type="text" placeholder="" class="layui-input inputWidth" />
+                            <input type="text" placeholder=""  name="elevatorRoomNumber[{{= id}}]"   class="layui-input inputWidth" />
                         </div>
 
                     </div>

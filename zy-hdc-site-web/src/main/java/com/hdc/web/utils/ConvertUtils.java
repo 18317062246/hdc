@@ -216,14 +216,14 @@ public class ConvertUtils {
         return DataResultPageInfoToPagingResult(dataResult, callbackFunction);
     }
 
-    public static PagingResult<PropertyUsageView> EnumItemPosToPropertyUsageViews(DataResult<List<EnumItemPo>> dataResult){
-        Function<LinkedHashMap, PropertyUsageView> callbackFunction = (hashmap) -> {
+    public static PagingResult<EnumItemView> EnumItemPosToPropertyUsageViews(DataResult<List<EnumItemPo>> dataResult){
+        Function<LinkedHashMap, EnumItemView> callbackFunction = (hashmap) -> {
             ObjectMapper objectMapper = new ObjectMapper();
             EnumItemPo model=objectMapper.convertValue(hashmap,EnumItemPo.class);
 
-            PropertyUsageView view = new PropertyUsageView();
-            view.setPropertyUsageID(model.getItemID());
-            view.setPropertyUsageName(model.getItemName());
+            EnumItemView view = new EnumItemView();
+            view.setEnumItemID(model.getItemID());
+            view.setEnumItemName(model.getItemName());
             return view;
         };
         return DataResultListToPagingResult(dataResult, callbackFunction);

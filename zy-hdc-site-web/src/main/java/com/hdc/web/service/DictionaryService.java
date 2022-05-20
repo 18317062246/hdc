@@ -646,7 +646,7 @@ public class DictionaryService {
      * 物业类型
      * @return
      */
-    public PagingResult<PropertyUsageView> queryPropertyUsages(SearchEnumItemRequest request) {
+    public PagingResult<EnumItemView> queryEnumItems(SearchEnumItemRequest request) {
         DataResult<List<EnumItemPo>> result = new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
         return ConvertUtils.EnumItemPosToPropertyUsageViews(result) ;

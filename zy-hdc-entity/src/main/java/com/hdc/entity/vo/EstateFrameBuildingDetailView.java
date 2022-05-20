@@ -75,4 +75,9 @@ public class EstateFrameBuildingDetailView {
      * 禁止删除
      **/
     public String cbxDenyDelete;
+
+    /**
+     * 电梯对应的户数
+     **/
+    public Integer elevatorRoomNumber;
 }

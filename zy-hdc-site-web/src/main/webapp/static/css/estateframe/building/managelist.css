@@ -1199,6 +1199,10 @@ body {
     width: 254px !important;
 }
 
+.addBuildingHtmlContent .layui-form-select{
+    width: 165px !important;
+}
+
 .p-single{
     margin-left: 20px;
     margin-top: 5px;

@@ -68,10 +68,10 @@ public class DictController {
         return gscopes;
     }
 
-    @PostMapping("/propertyusage/list")
+    @PostMapping("/enumitem/list")
     @ResponseBody
-    public PagingResult<PropertyUsageView> queryPropertyUsageList(@RequestBody SearchEnumItemRequest request){
-        PagingResult<PropertyUsageView> pagingResults= dictionaryService.queryPropertyUsages(request);
+    public PagingResult<EnumItemView> queryPropertyUsageList(@RequestBody SearchEnumItemRequest request){
+        PagingResult<EnumItemView> pagingResults= dictionaryService.queryEnumItems(request);
         return pagingResults;
     }
 

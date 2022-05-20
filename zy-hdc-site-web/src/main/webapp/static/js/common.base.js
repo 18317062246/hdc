@@ -194,10 +194,10 @@ var getSumoSelectValues=function (obj){
 
 var bindPropertyUsage=function (obj) {
     var request = {enumName: "PropertyUsage", isShow: true};
-    ajaxPagingResult($, "/dictionary/propertyusage/list", request, function (data) {
+    ajaxPagingResult($, "/dictionary/enumitem/list", request, function (data) {
         var propertyUsage = obj;
         $(data.data).each(function (i, e) {
-            $(propertyUsage).append("<option value='" + e.propertyUsageID + "'>" + e.propertyUsageName + "</option>");
+            $(propertyUsage).append("<option value='" + e.enumItemID + "'>" + e.enumItemName + "</option>");
         });
         obj.SumoSelect({
             csvDispCount :  3

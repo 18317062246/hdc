@@ -87,6 +87,10 @@ public class EstateFrameService {
                 buildingPo.setRoomNoRule(view.getRoomNoRule());
                 buildingPo.setBuildingID(view.getBuildingID());
                 buildingPo.setEstateID(view.getEstateID());
+                buildingPo.setCertName(view.getCertName());
+                buildingPo.setStairType(view.getStartFloor());
+                buildingPo.setCompleteYear(view.getCompleteYear());
+                buildingPo.setElevatorRoomNumber(view.getElevatorRoomNumber());
                 buildings.add(buildingPo);
             }
         }

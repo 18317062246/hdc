@@ -516,6 +516,7 @@ $(function () {
             var form = layui.form;
             var $ = layui.jquery;
             form.on("submit(saveAddBuildingHtml)", function (data) {
+                console.log(data.field)
                 var arr = Object.entries(data.field).reduce(function (acc, [key, val]) {
                     var reg = new RegExp(/\[\d*\]$/);
                     var index = /\[(\d?)\]$/.exec(key)[1];
@@ -605,11 +606,11 @@ $(function () {
         var tempTotalCount = -1;
         var bindSelectPropertyUsage=function () {
             var request={enumName: "PropertyUsage", isShow: true};
-            ajaxPagingResult($,"/dictionary/propertyusage/list",request,function (data) {
+            ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
                 var selectPropertyUsage =$("select[name='selectPropertyUsage']")[0];
                 $(selectPropertyUsage).html("<option value='-1'>物业类型</opton>");
                 $(data.data).each(function (i, e) {
-                    $(selectPropertyUsage).append("<option value='" + e.propertyUsageID + "'>" +e.propertyUsageName + "</option>");
+                    $(selectPropertyUsage).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
                 });
                 layui.use('form', function () {
                     var form = layui.form;
@@ -909,6 +910,7 @@ var addBuildingHtmlPic = function () {
         var addBuildingHtmlContentTopTmpl = $($("#addBuildingHtmlContentTopTmpl").html());*/
 
     addBuildingHtmlContent.append($("#addBuildingHtmlContentTopTmpl").tmpl({"id": radioIndex}));
+    bindSelectStairType(radioIndex);
     radioIndex = radioIndex + 1;
     layui.use('form', function () {
         var $ = layui.jquery,
@@ -916,6 +918,22 @@ var addBuildingHtmlPic = function () {
         form.render('select'); //刷新select选择框渲染
         form.render('radio');
     });
+}
+
+var bindSelectStairType=function (radioIndex) {
+    var request={enumName: "StairType", isShow: true};
+    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
+        var sname='selectStairType['+radioIndex+']';
+        var selectPropertyUsage =$("select[name='"+sname+"']")[0];
+        $(selectPropertyUsage).html("<option value=''>楼梯类型</opton>");
+        $(data.data).each(function (i, e) {
+            $(selectPropertyUsage).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
+        });
+        layui.use('form', function () {
+            var form = layui.form;
+            form.render("select");
+        });
+    })
 }
 //栋作详情
 
