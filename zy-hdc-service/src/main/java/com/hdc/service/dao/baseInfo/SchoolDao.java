@@ -134,7 +134,7 @@ public class SchoolDao implements IBaseDao<SchoolPo, Integer> {
             } else {
                 Integer id = schoolMapper.batchSchoolImageAdd(image);
                 image.setImageID(id);
-                if (image.getIsDefault()) {
+                if (image.getIsDefault()!=null && image.getIsDefault()) {
                     defaultImage = image;//默认图片
                 }
             }

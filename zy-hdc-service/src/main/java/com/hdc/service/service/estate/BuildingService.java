@@ -124,7 +124,7 @@ public class BuildingService {
                 throw new RuntimeException(ResultCode.BuildingExists.getCode().toString());
             }
         }
-        if (building.getDenyUpdate()) {
+        if (building.getDenyUpdate()!=null && building.getDenyUpdate()) {
             //锁定栋座下所有房间
             houseDao.lockHouseByBuildingId(building.getBuildingID());
         }

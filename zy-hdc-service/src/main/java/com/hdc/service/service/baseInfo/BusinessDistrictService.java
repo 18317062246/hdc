@@ -38,7 +38,7 @@ public class BusinessDistrictService {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
         Integer checkName = businessDistrictDao.checkName(request.getModel().getBusinessDistrictName(), null);
-        if (checkName > 0) {
+        if (checkName!=null && checkName > 0) {
             throw new RuntimeException(ResultCode.BusinessDistrictExists.getCode().toString());
         }
         BusinessDistrictPo result = null;
@@ -59,14 +59,15 @@ public class BusinessDistrictService {
      * 更新业务行政区
      */
     public Boolean updateBusinessDistrict(UpdateBusinessDistrictRequest request) {
-        if (request.getModel() == null || !StringUtils.isNotEmpty(request.getModel().getBusinessDistrictName())) {
+        if (request.getModel() == null || !StringUtils.isNotEmpty(request.getModel().getBusinessDistrictName())
+                || request.getModel().getUpdateTime()==null) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
         BusinessDistrictPo businessDistrictInDb = businessDistrictDao.getById(request.getModel().getBusinessDistrictID());
         if (businessDistrictInDb == null) {
             throw new RuntimeException(ResultCode.BusinessDistrictNotFound.getCode().toString());
         }
-        if (businessDistrictInDb.getUpdateTime().after(request.getModel().getUpdateTime())) {
+        if (businessDistrictInDb.getUpdateTime()!=null && businessDistrictInDb.getUpdateTime().after(request.getModel().getUpdateTime())) {
             throw new RuntimeException(ResultCode.BusinessDistrictOutofDate.getCode().toString());
         }
 
