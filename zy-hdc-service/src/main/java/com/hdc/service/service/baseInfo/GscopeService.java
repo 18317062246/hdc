@@ -104,7 +104,7 @@ public class GscopeService {
         if (gscopeInDb == null) {
             throw new RuntimeException(ResultCode.GscopeNotFound.getCode().toString());
         }
-        if(gscopeInDb.getUpdateTime().after(request.getModel().getUpdateTime())){
+        if (request.getModel().getUpdateTime() != null && gscopeInDb.getUpdateTime() != null && gscopeInDb.getUpdateTime().after(request.getModel().getUpdateTime())) {
             throw new RuntimeException(ResultCode.GscopeOutofDate.getCode().toString());
         }
 
@@ -116,7 +116,7 @@ public class GscopeService {
             throw new RuntimeException(ResultCode.GscopeExists.getCode().toString());
         }
         Integer integer = gscopeDao.updateById(request.getModel());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Gscope, OpertionTypeEnum.Change, String.format("板块名字由:%s 变更为:%s", request.getModel().getGscopeName(),gscopeInDb.getGscopeName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Gscope, OpertionTypeEnum.Change, String.format("板块名字由:%s 变更为:%s", request.getModel().getGscopeName(), gscopeInDb.getGscopeName()));
         return integer;
     }
 
