@@ -83,7 +83,7 @@ public class EstateService {
     public Boolean addEstate(AddEstateRequest request) {
         if (request.getModel() == null || request.getModel().getDistrictID() == 0
                 || request.getModel().getGscopeID() == 0 || request.getModel().getZoneID() == 0
-                || request.getModel().getBusinessDistrictID() == 0 || request.getModel().getIsHouseTypeImgLock()==null ||
+                || request.getModel().getBusinessDistrictID() == 0 ||
                 request.getModel().getEstateBusinessType()==null) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
@@ -133,8 +133,8 @@ public class EstateService {
                 operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Add, logUplinkInfoDetail);
             }
         }
-        String logDetail = String.format("新增楼盘%s-%s - 城区名称: %s - 地理片区: %s - 板块:%s - 户型图:%s。",
-                estate.getEstateCode(), estate.getEstateName(), district.getDistrictName(), zone.getZoneName(), estate.getGscopeName(), (estate.getIsHouseTypeImgLock() ? "锁定" : "未锁定"));
+        String logDetail = String.format("新增楼盘%s-%s - 城区名称: %s - 地理片区: %s - 板块:%s 。",
+                estate.getEstateCode(), estate.getEstateName(), district.getDistrictName(), zone.getZoneName(), estate.getGscopeName());
         operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Add, logDetail);
         return result.getEstateID() > 0;
     }
