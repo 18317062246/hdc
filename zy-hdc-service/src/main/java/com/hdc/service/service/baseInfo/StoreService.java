@@ -68,9 +68,8 @@ public class StoreService {
         CheckStoreNameRequest checkStoreNameRequest = new CheckStoreNameRequest();
         checkStoreNameRequest.setStoreId(request.getModel().getStoreID());
         checkStoreNameRequest.setStoreName(request.getModel().getStoreName());
-        checkStoreNameRequest.setCityID(authUserUtils.getCurrentCityId());
+        checkStoreNameRequest.setCityID(request.getModel().getCityID());
         Boolean checkName = storeDao.checkStoreName(checkStoreNameRequest);
-        request.getModel().setCityID(authUserUtils.getCurrentCityId());
         if (!checkName)
         {
             throw new RuntimeException(ResultCode.StoreExists.getCode().toString());
@@ -88,8 +87,7 @@ public class StoreService {
         checkStoreNameRequest.setStoreId(request.getModel().getStoreID());
         checkStoreNameRequest.setStoreName(request.getModel().getStoreName());
         Boolean checkName = storeDao.checkStoreName(checkStoreNameRequest);
-        checkStoreNameRequest.setCityID(authUserUtils.getCurrentCityId());
-        request.getModel().setCityID(authUserUtils.getCurrentCityId());
+        checkStoreNameRequest.setCityID(request.getModel().getCityID());
         if (!checkName)
         {
             throw new RuntimeException(ResultCode.StoreNotFound.getCode().toString());

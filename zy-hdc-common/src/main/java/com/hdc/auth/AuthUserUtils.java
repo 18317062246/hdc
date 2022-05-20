@@ -22,30 +22,6 @@ public class AuthUserUtils {
     @Autowired
     private JwtInitProperties properties;
 
-    public int getCurrentCityId() {
-        ServletRequestAttributes requestAttributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
-        HttpServletRequest request = requestAttributes.getRequest();
-        String cityId = request.getHeader(ConstantUtils.CITYID);
-        if (StringUtils.isNotEmpty(cityId)) {
-            return Integer.parseInt(cityId);
-        }
-        if (StringUtils.isEmpty(cityId)) {
-            Cookie[] cookies = request.getCookies();
-            if (cookies != null) {
-                for (Cookie cookie : cookies) {
-                    if (cookie.getName().equals(ConstantUtils.TOKEN)) {
-                        cityId = cookie.getValue();
-                        break;
-                    }
-                }
-            }
-            if (StringUtils.isNotEmpty(cityId)) {
-                return Integer.parseInt(cityId);
-            }
-        }
-        throw new RuntimeException(ResultCode.CityIsNull.getCode().toString());
-    }
-
     /**
      * 获取当前用户信息
      */

@@ -88,8 +88,7 @@ public class EstateService {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         EstatePo estate = request.getModel();
-        estate.setCityID(authUserUtils.getCurrentCityId());
-        Integer exists = estateDao.existsEstate(estate.getDistrictID(), estate.getEstateName(), null);
+        Integer exists = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), null);
         if (exists > 0) {
             throw new RuntimeException(ResultCode.EstateExists.getCode().toString());
         }
@@ -152,7 +151,7 @@ public class EstateService {
         if (oldEstate == null) {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
-        Integer i = estateDao.existsEstate(estate.getDistrictID(), estate.getEstateName(), estate.getEstateID());
+        Integer i = estateDao.existsEstate(estate.getCityID(),estate.getDistrictID(), estate.getEstateName(), estate.getEstateID());
         if (i > 0) {
             throw new RuntimeException(ResultCode.EstateExists.getCode().toString());
         }
@@ -377,7 +376,7 @@ public class EstateService {
      * 判断楼盘是否存在 存在true  不存在false
      */
     public Boolean existsEstate(ExistsEstateRequest request) {
-        Integer result = estateDao.existsEstate(request.getDistrictID(), request.getEstateName(), request.getEstateID());
+        Integer result = estateDao.existsEstate(request.getCityID(), request.getDistrictID(), request.getEstateName(), request.getEstateID());
         return result > 0;
     }
 
