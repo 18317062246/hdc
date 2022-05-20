@@ -10,7 +10,7 @@ $(function () {
     }
     else {
         bindCity(false,null,$("select[name='cityID']")[0]);
-        bindCommunity();
+        bindCommunity(null);
     }
 
     layui.use('form', function () {
@@ -93,6 +93,7 @@ var render=function (data){
     bindWebDistrict(false,data.result.cityID, data.result.webDistrictID,$("select[name='webDistrictID']")[0]);
     bindBusinessZone(false,data.result.districtID, data.result.zoneID,$("select[name='zoneID']")[0])
     bindGscope(false,data.result.districtID, data.result.gscopeID,$("select[name='gscopeID']")[0]);
+    bindCommunity(data.result.parentEstateID);
 
     $('#cbx1').prop("checked", data.result.cbx1);
     $('#cbx2').prop("checked", data.result.cbx2);
@@ -113,107 +114,6 @@ var queryEstateFrameDetail=function (estateID,callback) {
     })
 }
 
-
-/*
-var bindGscope=function(data,value){
-    if(data.value=="-1"){
-        return;
-    }
-    ajaxPagingResult($, "/dictionary/gscope/list", {"districtID": data.value}, function (data) {
-        var gscopeID = $("select[name='gscopeID']")[0];
-        $(gscopeID).html("<option value='-1'>板块</opton>");
-        $(data.data).each(function (i, e) {
-            $(gscopeID).append("<option value='" + e.gscopeID + "'>" + e.gscopeName + "</option>");
-        });
-        if(value!=null){
-            $(gscopeID).val(value);
-        }
-        layui.use('form', function () {
-            var form = layui.form;
-            form.render("select");
-        });
-    })
-}
-
-var bindBusinessZone=function (data,value) {
-    if(data.value=="-1"){
-        return;
-    }
-    ajaxPagingResult($, "/dictionary/businessZone/list", {"districtID": data.value}, function (data) {
-        var zoneID = $("select[name='zoneID']")[0];
-        $(zoneID).html("<option value='-1'>地理片区</opton>");
-        $(data.data).each(function (i, e) {
-            $(zoneID).append("<option value='" + e.zoneID + "'>" + e.zoneName + "</option>");
-        });
-        if(value!=null){
-            $(zoneID).val(value);
-        }
-        layui.use('form', function () {
-            var form = layui.form;
-            form.render("select");
-        });
-    })
-}
-
-var bindDistrict=function (data,value) {
-    if(data.value=="-1"){
-        return;
-    }
-    ajaxPagingResult($, "/dictionary/district/list", {"cityID": data.value}, function (data) {
-        var districtID = $("select[name='districtID']")[0];
-        $(districtID).html("<option value='-1'>行政区</opton>");
-        $(data.data).each(function (i, e) {
-            $(districtID).append("<option value='" + e.districtID + "'>" + e.districtName + "</option>");
-        });
-        if(value!=null){
-            $(districtID).val(value);
-            tempDistrictID=value;
-        }
-        layui.use('form', function () {
-            var form = layui.form;
-            form.render("select");
-        });
-    })
-}
-
-var bindWebDistrict=function (data,value) {
-    if(data.value=="-1"){
-        return;
-    }
-    ajaxPagingResult($, "/dictionary/webDistrict/list", {"cityID": data.value}, function (data) {
-        var webDistrictID = $("select[name='webDistrictID']")[0];
-        $(webDistrictID).html("<option value='-1'>城区</opton>");
-        $(data.data).each(function (i, e) {
-            $(webDistrictID).append("<option value='" + e.districtID + "'>" + e.districtName + "</option>");
-        });
-        if(value!=null){
-            $(webDistrictID).val(value);
-        }
-        layui.use('form', function () {
-            var form = layui.form;
-            form.render("select");
-        });
-    })
-}
-
-
-var bindCity=function(value){
-    ajaxPagingResult($,"/dictionary/city/list",null,function (data) {
-        var cityID =$("select[name='cityID']")[0];
-        $(cityID).html("<option value='-1'>城市</opton>");
-        $(data.data).each(function (i, e) {
-            $(cityID).append("<option value='" + e.cityID + "'>" +e.cityName + "</option>");
-        });
-        if(value!=null){
-            $(cityID).val(value);
-            tempCityID=value;
-        }
-        layui.use('form', function () {
-            var form = layui.form;
-            form.render("select");
-        });
-    })
-}*/
 
 var bindCommunity=function(value){
     var districtID = $("#districtID").val();

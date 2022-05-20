@@ -250,6 +250,7 @@ public class ConvertUtils {
             view.setZoneID(model.getZoneID());
             view.setGscopeID(model.getGscopeID());
             view.setPropertyUsageObjects(model.getPropertyUsages());
+            view.setParentEstateID(model.getParentEstateID());
             return view;
         };
         return DataResultObjectToPagingResult(dataResult, callbackFunction);

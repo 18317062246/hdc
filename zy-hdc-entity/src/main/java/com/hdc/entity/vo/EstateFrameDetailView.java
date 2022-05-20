@@ -18,13 +18,15 @@ public class EstateFrameDetailView {
 
     private Integer estateID;
 
+    private Integer parentEstateID;
+
     /**
      * 楼盘别名
      */
     private String estateAlias;
 
     /**
-     * 大盘名称
+     * 楼盘名称
      */
     private String estateName;
 

@@ -445,7 +445,7 @@
                     </div>
                     <div class="buildingAdress">
                         <p>栋座地址</p>
-                        <input style="width:160px !important;"  type="text" placeholder="" id="address" name="address" class="layui-input inputSize-two" />
+                        <input style="width:340px !important;"  type="text" placeholder="" id="address" name="address" class="layui-input inputSize-two" />
                     </div>
                 </div>
                 <div class="TwoBtn-three">

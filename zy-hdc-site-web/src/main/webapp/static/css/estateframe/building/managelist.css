@@ -1171,7 +1171,7 @@ body {
 }
 
 .buildingAdress {
-
+ margin-top: 5px;
 }
 #inputSize-two {
     width: 360px !important;

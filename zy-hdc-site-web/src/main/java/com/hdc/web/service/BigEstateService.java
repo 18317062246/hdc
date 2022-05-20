@@ -80,9 +80,8 @@ public class BigEstateService {
             estatePo.setIsOnlyRent(ConvertUtils.StringToBool(view.getCbx4()));
             estatePo.setShowInWeb(ConvertUtils.StringToBool(view.getCbx5()));
             estatePo.setEstatePeerCompanyEstates(ConvertUtils.toEstatePeerCompanyEstatePos(view.getSinaName(),view.getSofangName(),view.getAnjukeName()));
+            estatePo.setEstateBusinessType(0);
 
-            estatePo.setEstateBusinessType(1);
-            estatePo.setIsHouseTypeImgLock(false);
             if(view.getEstateID()!=null&& view.getEstateID()>0){
                 AddEstateRequest request =new AddEstateRequest();
                 request.setModel(estatePo);
