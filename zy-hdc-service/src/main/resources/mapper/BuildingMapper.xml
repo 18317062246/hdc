@@ -190,7 +190,9 @@
         @UserName =#{userName},
         @ArchitecturalStructure= #{architecturalStructure},
         @HeatingType= #{heatingType},
+        <if test="completeYear!=null">
         @CompleteYear = #{completeYear},
+        </if>
         @RoomNoRule = #{roomNoRule},
         @ElectricityType = #{electricityType},
         @WaterType = #{waterType},
