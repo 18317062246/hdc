@@ -42,35 +42,93 @@
     </sql>
     <sql id="spParams">
         @BuildingID=#{buildingID},
+        <if test="lowestMappingFloorID!=null">
         @LowestMappingFloorID=#{lowestMappingFloorID},
+        </if>
+        <if test="highestMappingFloorID!=null">
         @HighestMappingFloorID=#{highestMappingFloorID},
+        </if>
+        <if test="propertyLevel!=null">
         @PropertyLevel=#{propertyLevel},
+        </if>
+        <if test="floorHight!=null">
         @FloorHight=#{floorHight},
+        </if>
+        <if test="floorArea!=null">
         @FloorArea=#{floorArea},
+        </if>
+        <if test="areaNetRate!=null">
         @AreaNetRate=#{areaNetRate},
+        </if>
+        <if test="layout!=null">
         @Layout=#{layout},
+        </if>
+        <if test="wallOut!=null">
         @WallOut=#{wallOut},
+        </if>
+        <if test="elevatorBrand!=null">
         @ElevatorBrand=#{elevatorBrand},
+        </if>
+        <if test="airConditioning!=null">
         @AirConditioning=#{airConditioning},
+        </if>
+        <if test="airFeeDesc!=null">
         @AirFeeDesc=#{airFeeDesc},
+        </if>
+        <if test="network!=null">
         @Network=#{network},
+        </if>
+        <if test="isRegisterCompany!=null">
         @IsRegisterCompany=#{isRegisterCompany},
+        </if>
+        <if test="wellKnownCompany!=null">
         @WellKnownCompany=#{wellKnownCompany},
+        </if>
+        <if test="registerAddress!=null">
         @RegisterAddress=#{registerAddress},
+        </if>
+        <if test="elevatorTotal!=null">
         @ElevatorTotal=#{elevatorTotal},
+        </if>
+        <if test="parking!=null">
         @Parking=#{parking},
+        </if>
+        <if test="developer!=null">
         @Developer=#{developer},
+        </if>
+        <if test="propertyCompany!=null">
         @PropertyCompany=#{propertyCompany},
+        </if>
+        <if test="address!=null">
         @Address=#{address},
+        </if>
+        <if test="parkingFee!=null">
         @ParkingFee=#{parkingFee},
+        </if>
+        <if test="infrastructure!=null">
         @Infrastructure=#{infrastructure},
+        </if>
+        <if test="supportingFacilities!=null">
         @SupportingFacilities=#{supportingFacilities},
+        </if>
+        <if test="securitySystems!=null">
         @SecuritySystems=#{securitySystems},
+        </if>
+        <if test="propertyCompanyTel!=null">
         @PropertyCompanyTel=#{propertyCompanyTel},
+        </if>
+        <if test="saleCompany!=null">
         @SaleCompany=#{saleCompany},
+        </if>
+        <if test="saleTEL!=null">
         @SaleTEL=#{saleTEL},
+        </if>
+        <if test="airConditioningType!=null">
         @AirConditioningType=#{airConditioningType},
+        </if>
+        <if test="airFeeType!=null">
         @AirFeeType=#{airFeeType},
+        </if>
         @AirConditioningOpenTime=#{airConditioningOpenTime}
     </sql>
     <!--查找楼盘表附加工商写字楼信息街道信息-->

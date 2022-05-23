@@ -25,6 +25,7 @@ import org.checkerframework.checker.units.qual.A;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import java.util.*;
@@ -176,6 +177,7 @@ public class BuildingService {
     /**
      * 批量添加栋座
      */
+    @Transactional
     public Boolean batchAddBuilding(BatchAddBuildingRequest request) {
         if (request.getBuildings() == null || request.getBuildings().size() == 0) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
@@ -196,6 +198,10 @@ public class BuildingService {
         List<String> names = new ArrayList<>();
         request.getBuildings().forEach((x) -> {
             names.add(x.getBuildingName());
+            if(x.getEstateBusinessType()==null)
+            {
+                x.setEstateBusinessType(estate.getEstateBusinessType());
+            }
             x.setPropertyUsages(estate.getPropertyUsages());
         });
         buildings.forEach((x) -> {

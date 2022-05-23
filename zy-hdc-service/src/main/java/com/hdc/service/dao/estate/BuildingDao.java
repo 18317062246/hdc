@@ -34,12 +34,11 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
 
     @Override
     public BuildingPo insert(BuildingPo t) {
-//        t.setCreateTime(new Date());
-//        t.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
-//        t.setCreateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-//        Long id = buildingMapper.insert(t);
-//        t.setBuildingID(id);
-        buildingFloorMapper.batchAddByBuildingId(1000L);
+        t.setCreateTime(new Date());
+        t.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        t.setCreateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+        Long id = buildingMapper.insert(t);
+        t.setBuildingID(id);
         return t;
     }
 

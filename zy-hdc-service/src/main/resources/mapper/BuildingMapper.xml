@@ -94,44 +94,120 @@
     </sql>
     <sql id="spParams">
         @EstateID = #{estateID},
+        <if test="buildingName!=null">
         @BuildingName = #{buildingName},
+        </if>
+        <if test="certName!=null">
         @CertName = #{certName},
+        </if>
+        <if test="buildingType!=null">
         @BuildingType = #{buildingType},
+        </if>
+        <if test="floorHeightType!=null">
         @FloorHeightType = #{floorHeightType},
+        </if>
+        <if test="architectureType!=null">
         @ArchitectureType = #{architectureType},
+        </if>
+        <if test="unitNumber!=null">
         @UnitNumber = #{unitNumber},
+        </if>
+        <if test="roomNumber!=null">
         @RoomNumber = #{roomNumber},
+        </if>
+        <if test="elevatorNumber!=null">
         @ElevatorNumber = #{elevatorNumber},
+        </if>
+        <if test="elevatorRoomNumber!=null">
         @ElevatorRoomNumber =#{elevatorRoomNumber},
+        </if>
+        <if test="totalFloors!=null">
         @TotalFloors = #{totalFloors},
+        </if>
+        <if test="propertyManagementFee!=null">
         @PropertyManagementFee = #{propertyManagementFee},
+        </if>
+        <if test="longitudes!=null">
         @Longitudes = #{longitudes},
+        </if>
+        <if test="latitudes!=null">
         @Latitudes = #{latitudes},
+        </if>
+        <if test="completeYear!=null">
         @CompleteYear = #{completeYear},
+        </if>
+        <if test="stairType!=null">
         @StairType = #{stairType},
+        </if>
+        <if test="startFloor!=null">
         @StartFloor = #{startFloor},
+        </if>
+        <if test="architecturalStructure!=null">
         @ArchitecturalStructure = #{architecturalStructure},
+        </if>
+        <if test="heatingType!=null">
         @HeatingType = #{heatingType},
+        </if>
+        <if test="dataSource!=null">
         @DataSource = #{dataSource},
+        </if>
+        <if test="basementFloor!=null">
         @BasementFloor = #{basementFloor},
+        </if>
+        <if test="denyAdd!=null">
         @DenyAdd = #{denyAdd},
+        </if>
+        <if test="denyUpdate!=null">
         @DenyUpdate = #{denyUpdate},
+        </if>
+        <if test="denyDelete!=null">
         @DenyDelete = #{denyDelete},
+        </if>
+        <if test="isInheritUpdate!=null">
         @IsInheritUpdate = #{isInheritUpdate},
+        </if>
+        <if test="sequence!=null">
         @Sequence = #{sequence},
+        </if>
+        <if test="roomNoRule!=null">
         @RoomNoRule = #{roomNoRule},
+        </if>
+        <if test="updateUserName!=null">
         @UserName = #{updateUserName},
+        </if>
+        <if test="updateUserNo!=null">
         @UserNo = #{updateUserNo},
+        </if>
+        <if test="electricityType!=null">
         @ElectricityType = #{electricityType},
+        </if>
+        <if test="waterType!=null">
         @WaterType = #{waterType},
+        </if>
+        <if test="propertyRightYears!=null">
         @PropertyRightYears = #{propertyRightYears},
+        </if>
+        <if test="isPublicHouse!=null">
         @IsPublicHouse = #{isPublicHouse},
+        </if>
+        <if test="buildingNameFullPY!=null">
         @BuildingNameFullPY = #{buildingNameFullPY},
+        </if>
+        <if test="buildingArea!=null">
         @BuildingArea = #{buildingArea},
+        </if>
+        <if test="denyUpdateFloor!=null">
         @DenyUpdateFloor = #{denyUpdateFloor},
+        </if>
+        <if test="buildingNameFirstPY!=null">
         @BuildingNameFirstPY= #{buildingNameFirstPY},
+        </if>
+        <if test="certNameFirstPY!=null">
         @CertNameFirstPY= #{certNameFirstPY},
+        </if>
+        <if test="propertyManagementFeeDesc!=null">
         @PropertyManagementFeeDesc= #{propertyManagementFeeDesc},
+        </if>
         @EstateBusinessType=#{estateBusinessType}
     </sql>
     <delete id="deleteBatchUpdateBuildingSchool" >
@@ -171,40 +247,102 @@
         EXEC	[dbo].[SP_HDC_EDIT_EST_Building]
         @OperationType ='BATCHADD',
         @EstateID = #{estateID},
+        <if test="buildingType!=null">
         @BuildingType = #{buildingType},
+        </if>
+        <if test="totalFloors!=null">
         @TotalFloors = #{totalFloors},
+        </if>
+        <if test="startFloor!=null">
         @StartFloor = #{startFloor},
+        </if>
+        <if test="stairType!=null">
         @StairType = #{stairType},
+        </if>
+        <if test="elevatorNumber!=null">
         @ElevatorNumber = #{elevatorNumber},
+        </if>
+        <if test="elevatorRoomNumber!=null">
         @ElevatorRoomNumber= #{elevatorRoomNumber},
+        </if>
+        <if test="propertyUsage!=null">
         @PropertyUsage = #{propertyUsage},
+        </if>
+        <if test="propertyManagementFee!=null">
         @PropertyManagementFee = #{propertyManagementFee},
+        </if>
+        <if test="architectureType!=null">
         @ArchitectureType = #{architectureType},
+        </if>
+        <if test="basementFloor!=null">
         @BasementFloor = #{basementFloor},
+        </if>
+        <if test="buildingNamePrefix!=null">
         @BatchInsert_BuildingNamePrefix = #{buildingNamePrefix},
+        </if>
+        <if test="buildingNamePostfix!=null">
         @BatchInsert_BuildingNamePostfix= #{buildingNamePostfix},
+        </if>
+        <if test="buildingNoFrom!=null">
         @BatchInsert_BuildingNoFrom = #{buildingNoFrom},
+        </if>
+        <if test="buildingNoTO!=null">
         @BatchInsert_BuildingNoTO = #{buildingNoTO},
+        </if>
+        <if test="isInheritUpdate!=null">
         @IsInheritUpdate = #{isInheritUpdate},
+        </if>
+        <if test="userNo!=null">
         @UserNo = #{userNo},
+        </if>
+        <if test="userName!=null">
         @UserName =#{userName},
+        </if>
+        <if test="architecturalStructure!=null">
         @ArchitecturalStructure= #{architecturalStructure},
+        </if>
+        <if test="heatingType!=null">
         @HeatingType= #{heatingType},
+        </if>
         <if test="completeYear!=null">
         @CompleteYear = #{completeYear},
         </if>
+        <if test="roomNoRule!=null">
         @RoomNoRule = #{roomNoRule},
+        </if>
+        <if test="electricityType!=null">
         @ElectricityType = #{electricityType},
+        </if>
+        <if test="waterType!=null">
         @WaterType = #{waterType},
+        </if>
+        <if test="propertyRightYears!=null">
         @PropertyRightYears = #{propertyRightYears},
+        </if>
+        <if test="isPublicHouse!=null">
         @IsPublicHouse = #{isPublicHouse},
+        </if>
+        <if test="buildingNameFullPY!=null">
         @BuildingNameFullPY = #{buildingNameFullPY},
+        </if>
+        <if test="buildingArea!=null">
         @BuildingArea = #{buildingArea},
+        </if>
+        <if test="denyUpdateFloor!=null">
         @DenyUpdateFloor = #{denyUpdateFloor},
+        </if>
+        <if test="buildingNameFirstPY!=null">
         @BuildingNameFirstPY = #{buildingNameFirstPY},
+        </if>
+        <if test="certNameFirstPY!=null">
         @CertNameFirstPY=#{certNameFirstPY},
+        </if>
+        <if test="propertyManagementFeeDesc!=null">
         @PropertyManagementFeeDesc= #{propertyManagementFeeDesc},
+        </if>
+        <if test="estateBusinessType!=null">
         @EstateBusinessType= #{estateBusinessType},
+        </if>
         @SchoolIds = @schoolIds
     </select>
     <select id="existsBuilding" resultType="java.lang.Integer"  >
