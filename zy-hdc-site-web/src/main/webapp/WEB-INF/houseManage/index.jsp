@@ -107,7 +107,9 @@
         methods: {
             // 重置
             resetEstateForm() {
-                // this.$refs.estateFormRef.resetFields();
+                this.districtID = '';
+                this.lineID = '';
+                this.searchEstateApi()
             },
             //请求列表数据接口
             searchEstateApi() {

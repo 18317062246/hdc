@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<el-aside style="width: 64px;">
+<el-aside style="width: 64px;background-color: #FFFFFF">
     <div>
-        <ul style="width: 64px;">
+        <ul>
             <li class="el-menu-item">
                 <el-popover visible-arrow="false" placement="right-start" :width="200" trigger="hover">
                     <div class="test">
@@ -18,21 +18,21 @@
             </li>
         </ul>
 
-        <div class="menu-wrapper">
-            <a href="/bigestate/manage/list">
-                <li class="el-menu-item">
-                    <div class="el-icon-office-building"></div>
-                    <div style="width: 34px;white-space: normal;font-size: 12px;margin-top: 4px;line-height: 16px;font-weight: 700;">大盘列表</div>
-                </li>
-            </a>
-        </div>
-        <div class="menu-wrapper">
-            <a href="/estateframe/manage/list">
-                <li class="el-menu-item">
-                    <div class="el-icon-box"></div>
-                    <div style="width: 34px;white-space: normal;font-size: 12px;margin-top: 4px;line-height: 16px;font-weight: 700;">楼盘框架</div>
-                </li>
-            </a>
-        </div>
+<%--        <div class="menu-wrapper">--%>
+<%--            <a href="/bigestate/manage/list">--%>
+<%--                <li class="el-menu-item">--%>
+<%--                    <div class="el-icon-office-building"></div>--%>
+<%--                    <div style="width: 34px;white-space: normal;font-size: 12px;margin-top: 4px;line-height: 16px;font-weight: 700;">大盘列表</div>--%>
+<%--                </li>--%>
+<%--            </a>--%>
+<%--        </div>--%>
+<%--        <div class="menu-wrapper">--%>
+<%--            <a href="/estateframe/manage/list">--%>
+<%--                <li class="el-menu-item">--%>
+<%--                    <div class="el-icon-box"></div>--%>
+<%--                    <div style="width: 34px;white-space: normal;font-size: 12px;margin-top: 4px;line-height: 16px;font-weight: 700;">楼盘框架</div>--%>
+<%--                </li>--%>
+<%--            </a>--%>
+<%--        </div>--%>
     </div>
 </el-aside>
