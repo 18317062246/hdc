@@ -388,7 +388,7 @@
                     <div class="contentTop-four">
                         <div class="layui-inline">
                             <p>栋座地址</p>
-                            <input type="text" placeholder="" class="layui-input inputWidth" />
+                            <input type="text" placeholder=""   name="address[{{= id}}]"   class="layui-input inputWidth" />
                         </div>
                     </div>
                 </div>

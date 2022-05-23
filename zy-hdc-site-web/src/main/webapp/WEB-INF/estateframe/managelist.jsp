@@ -41,14 +41,14 @@
                     <option value="-1">地理片区</option>
                 </select>
             </div>
-            <div class="layui-inline selects-div" >
+            <div class="layui-inline selects-div-small"  >
                 <select class="selects" name="selectLock" id="selectLock" lay-verify="" lay-filter="selectLock">
                     <option value="-1">锁定</option>
                     <option value="true">是</option>
                     <option value="false">否</option>
                 </select>
             </div>
-            <div class="layui-inline selects-div" >
+            <div class="layui-inline selects-div-small" >
                 <select class="selects" name="selectPropertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
                     <option value="-1">物业类型</option>
                 </select>
