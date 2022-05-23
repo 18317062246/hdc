@@ -73,6 +73,10 @@ public class BuildingService {
         if (estatePo == null) {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
+        if(building.getEstateBusinessType()==null)
+        {
+            building.setEstateBusinessType(estatePo.getEstateBusinessType());
+        }
         BuildingPo result = buildingDao.insert(building);
         if (building.getUplinkInfo() != null) {
             building.getUplinkInfo().setBuildingID(result.getBuildingID());

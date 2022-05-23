@@ -24,16 +24,36 @@
 	</sql>
     <sql id="spParams">
        @CityID = #{cityID},
+        <if test="storeName!=null">
        @StoreName = #{storeName},
+        </if>
+        <if test="storeTEL!=null">
        @StoreTEL = #{storeTEL},
+        </if>
+        <if test="storeAddress!=null">
        @StoreAddress = #{storeAddress},
+        </if>
+        <if test="gscopeID!=null">
        @GscopeID = #{gscopeID},
+        </if>
+        <if test="storeInfo!=null">
        @StoreInfo = #{storeInfo},
+        </if>
+        <if test="storeHonor!=null">
        @StoreHonor = #{storeHonor},
+        </if>
+        <if test="longitudes!=null">
        @Longitudes = #{longitudes},
+        </if>
+        <if test="latitudes!=null">
        @Latitudes = #{latitudes},
+        </if>
+        <if test="storeImgPath!=null">
        @StoreImgPath = #{storeImgPath},
+        </if>
+        <if test="status!=null">
        @Status = #{status},
+        </if>
        @CentaBoxSwitch = #{centaBoxSwitch}
     </sql>
     <sql id="searchByStoreWhere">

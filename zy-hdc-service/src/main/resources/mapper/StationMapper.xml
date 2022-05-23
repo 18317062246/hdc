@@ -18,11 +18,21 @@
 	</sql>
     <sql id="spParams">
           @LineID = #{lineID},
+        <if test="stationName!=null">
           @StationName = #{stationName},
+        </if>
+        <if test="districtID!=null">
           @DistrictID = #{districtID},
+        </if>
+        <if test="gscopeID!=null">
           @GscopeID = #{gscopeID},
+        </if>
+        <if test="sequence!=null">
           @Sequence = #{sequence},
+        </if>
+        <if test="longitudes!=null">
           @Longitudes = #{longitudes},
+        </if>
           @Latitudes = #{latitudes}
     </sql>
     <sql id="searchByStationWhere">

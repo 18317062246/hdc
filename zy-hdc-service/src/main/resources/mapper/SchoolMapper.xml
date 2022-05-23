@@ -78,33 +78,87 @@
 
     <sql id="spParams">
         @CityID = #{cityID},
+        <if test="schoolName!=null">
         @SchoolName = #{schoolName},
+        </if>
+        <if test="schoolShortName!=null">
         @SchoolShortName = #{schoolShortName},
+        </if>
+        <if test="schoolAddress!=null">
         @SchoolAddress = #{schoolAddress},
+        </if>
+        <if test="schoolTEL!=null">
         @SchoolTEL = #{schoolTEL},
+        </if>
+        <if test="gscopeID!=null">
         @GscopeID = #{gscopeID},
+        </if>
+        <if test="schoolType!=null">
         @SchoolType = #{schoolType},
+        </if>
+        <if test="schoolGrade!=null">
         @SchoolGrade = #{schoolGrade},
+        </if>
+        <if test="schoolProperty!=null">
         @SchoolProperty = #{schoolProperty},
+        </if>
+        <if test="schoolFeature!=null">
         @SchoolFeature = #{schoolFeature},
+        </if>
+        <if test="schoolInfo!=null">
         @SchoolInfo = #{schoolInfo},
+        </if>
+        <if test="schoolImgPath!=null">
         @SchoolImgPath = #{schoolImgPath},
+        </if>
+        <if test="longitudes!=null">
         @Longitudes = #{longitudes},
+        </if>
+        <if test="latitudes!=null">
         @Latitudes = #{latitudes},
+        </if>
+        <if test="schoolPolicy!=null">
         @SchoolPolicy = #{schoolPolicy},
+        </if>
+        <if test="specialPolicy!=null">
         @SpecialPolicy = #{specialPolicy},
+        </if>
+        <if test="schoolStatus!=null">
         @SchoolStatus = #{schoolStatus},
+        </if>
+        <if test="schoolLimit!=null">
         @SchoolLimit = #{schoolLimit},
+        </if>
+        <if test="sequence!=null">
         @Sequence = #{sequence},
+        </if>
+        <if test="trafficInfo!=null">
         @TrafficInfo = #{trafficInfo},
+        </if>
+        <if test="awardsInfo!=null">
         @AwardsInfo = #{awardsInfo},
+        </if>
+        <if test="enrollmentTel!=null">
         @EnrollmentTel = #{enrollmentTel},
+        </if>
+        <if test="facilitiesInfo!=null">
         @FacilitiesInfo = #{facilitiesInfo},
+        </if>
+        <if test="headMasterInfo!=null">
         @HeadMasterInfo = #{headMasterInfo},
+        </if>
+        <if test="teachersInfo!=null">
         @TeachersInfo = #{teachersInfo},
+        </if>
+        <if test="featureLabel!=null">
         @FeatureLabel = #{featureLabel},
+        </if>
+        <if test="recommendLabel!=null">
         @RecommendLabel = #{recommendLabel},
+        </if>
+        <if test="enrollmentYear!=null">
         @EnrollmentYear = #{enrollmentYear},
+        </if>
         @EnrollmentScore = #{enrollmentScore}
     </sql>
 
