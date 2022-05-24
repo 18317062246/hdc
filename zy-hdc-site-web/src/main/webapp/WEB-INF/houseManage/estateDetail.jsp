@@ -18,15 +18,15 @@
         <el-container class="el-container">
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
-                <el-main class="main">
+                <el-main class="app-main">
                     <div>
-                        <div class="main-head">
+                        <div class="app-main-head">
                             <el-descriptions title="${estatePo.estateName}">
                                 <el-descriptions-item label="楼盘地址">${estatePo.districtName}-${estatePo.gscopeName} / ${estatePo.detailAddress}</el-descriptions-item>
                                 <el-descriptions-item label="楼盘编号">${estatePo.estateCode}</el-descriptions-item>
                             </el-descriptions>
                         </div>
-                        <div class="main-middle">
+                        <div class="app-main-middle">
                             <div class="sampleImg"><img src="/static/img/sampleImg.png"></div>
                             <div class="middle-font">
                                 <div class="middle-one">
@@ -67,7 +67,7 @@
                             </div>
                         </div>
 
-                        <div class="main-middle">
+                        <div class="app-main-middle">
                             <el-tabs v-model="activeName" @tab-click="handleClick">
                                 <el-tab-pane label="概况信息" name="first">
                                     <el-form>
