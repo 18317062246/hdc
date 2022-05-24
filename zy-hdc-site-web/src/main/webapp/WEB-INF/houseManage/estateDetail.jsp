@@ -12,7 +12,7 @@
 <body>
 <div id="estateDetail">
     <el-container>
-        <el-header style="height: 30px;">
+        <el-header style="height: 30px;background-color: #FFFFFF">
             <img src="/static/img/maxPic.png" style="width: 40px">
         </el-header>
         <el-container class="el-container">
@@ -70,7 +70,7 @@
                         <div class="app-main-middle">
                             <el-tabs v-model="activeName" @tab-click="handleClick">
                                 <el-tab-pane label="概况信息" name="first">
-                                    <el-form>
+                                    <el-form style="font-size: 12px;">
                                         <el-row :gutter="10" style="float: right"><el-button type="danger" size="mini" @click="">编辑</el-button></el-row>
                                         <el-row :gutter="10">
                                             <el-col :span="4"><el-form-item label="建筑类型:">${estatePo.architectureType}</el-form-item></el-col>
@@ -213,7 +213,9 @@
                 currentPage: 1,  // 当前页码
                 pageSize: 20,  // 每页显示的行数
                 tableData: '',
-                activeName: 'first'
+                activeName: 'first',
+                pickedIndex: 1,
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '回收站'],
             }
         },
         mounted() {
@@ -222,7 +224,33 @@
         methods: {
             handleClick(tab, event) {
                 console.log(tab, event);
-            }
+            },
+
+            hoverEven(data) {
+                this.pickedIndex = data;
+                console.log(data)
+            },
+
+            jumpUrl(index) {
+                // 跳转
+                switch (index) {
+                    case 0:
+                        window.location.href = '/bigestate/manage/list'
+                        break;
+                    case 1:
+                        window.location.href = '/estateManage/index'
+                        break;
+                    case 2:
+                        window.location.href = '/estateframe/manage/list'
+                        break;
+                    case 3:
+                        window.location.href = '/dictionaryManage/index'
+                        break;
+                    case 4:
+                        window.location.href = '/OpearteLog/index'
+                        break;
+                }
+            },
         },
     })
 </script>
