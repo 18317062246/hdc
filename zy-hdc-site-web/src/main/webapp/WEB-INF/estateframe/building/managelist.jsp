@@ -7,669 +7,679 @@
     <jsp:include page="../../include/common.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/css/estateframe/building/managelist.css"/>
     <script type="text/javascript" src="/static/js/estateframe/building/managelist.js"></script>
-
+    <jsp:include page="../../include/headNew.jsp"/>
 
 </head>
 <body>
-<jsp:include page="../../include/topNew.jsp"/>
-<div class="layui-body" style="left: 0px">
-    <div class="layui-tab">
-        <ul class="layui-tab-title">
-            <li class="layui-this">首页</li>
-            <li>通盘房源</li>
-            <li>房源详情</li>
-        </ul>
-    </div>
-    <div class="BuildingP">
-        <div id="font-one">栋座</div>
-    </div>
-    <div class="main-top-single">
-        <div class="main-title">
-            <p>
-            <div id="estateName" class="font-one-single"></div>
-            </p>
-            <p>
-            <div class="font-two">楼盘产证名：<span id="certName"></span></div>
-            </p>
-        </div>
-
-        <div class="title">
-            <div class="one-font">
-                <span>城区：<span id="districtName"></span></span>
-                <span class="loupanNo">地理片区：<span id="zoneName"></span></span>
-                <span class="loupanNo">楼盘编号：<span id="estateCode"></span></span>
-            </div>
-        </div>
-    </div>
-
-    <!-- 内容框卡片部分 -->
-    <div class="main-middle layui-form">
-        <div class="main-bottom-btns">
-
-            <form class="layui-form" action="">
-                <div class="main-bottom-btns-add">新增栋座</div>
-            </form>
-
-            <div id="main-bottom-btns-edit">批量编辑</div>
-
-            <div id="main-bottom-btns-del">转移</div>
-            <div id="main-bottom-btns-del">合并</div>
-            <div id="delEstateBuilding">删除</div>
-        </div>
-
-        <!-- 列表部分 -->
-        <div class="tableList">
-            <table class="layui-table" lay-even lay-skin="nob">
-                <colgroup>
-                    <col width="10">
-                    <col width="130">
-                    <col>
-                </colgroup>
-                <thead>
-                <tr>
-                    <th class="checkTh">
-                        <input type="checkbox" name="" class="cbxChooseAllEstateFrameBuilding" lay-skin="primary"
-                               lay-filter="cbxChooseAllEstateFrameBuilding">
-                    </th>
-                    <th>栋座名称</th>
-                    <th>物业用途</th>
-                    <th>起始层</th>
-                    <th>总层数</th>
-                    <th>梯/户</th>
-                    <th>竣工年代</th>
-                    <th>楼梯类型</th>
-                    <th>禁增</th>
-                    <th>禁删</th>
-                    <th>房间</th>
-                </tr>
-                </thead>
-                <tbody id="tdEstateFrameBuildingInfo">
-
-                </tbody>
-            </table>
-        </div>
-        <!-- 分页 -->
-        <div class="laypage">
-            <div id="page">
-
-            </div>
-        </div>
-
-        <div id="test"></div>
-        <!-- 房间列表 -->
-        <script type="text/x-jquery-tmpl" id="tableListtwoTmpl">
-            <tr class='trRoom'><td colspan='11' class='tdRoom' id='tdRoom'>
-                <div class="tableContent">
-                    <!-- <p>房间信息</p> -->
-                    <div class="main-bottom-btns-two">
-
-                        <form class="layui-form" action="">
-                            <div id="mainAddRoom" class="mainAddRoom">新增房间</div>
-                        </form>
-                        <a href="/estateframe/building/room/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
-                        <div buildingid={{= buildingid}} class="importRoom" name="importRoom" id="main-bottom-btns-edit">导入</div>
-                        <div buildingid={{= buildingid}} class="exportRoom" name="exportRoom" id="main-bottom-btns-edit">导出</div>
-                        <div id="main-bottom-btns-edit">转移</div>
-                        <div id="main-bottom-btns-del">合并</div>
-                        <div id="main-bottom-btns-del">锁定</div>
-                        <div id="main-bottom-btns-del">解锁</div>
-                        <input type="text" name="tableContentInput" id="tableContentInput"  />
-                        <div id="tableContentSearch">搜索</div>
+<div id="building">
+    <el-container>
+        <el-header style="height: 30px;background-color: #FFFFFF">
+            <img src="/static/img/maxPic.png" style="width: 40px">
+        </el-header>
+        <el-container>
+            <jsp:include page="../../include/aside.jsp"/>
+            <el-container>
+                <div class="layui-body" style="left: 0px">
+                    <div class="layui-tab">
+                        <ul class="layui-tab-title">
+                            <li class="layui-this">首页</li>
+                            <li>通盘房源</li>
+                            <li>房源详情</li>
+                        </ul>
                     </div>
-                </div>
-                <table class="layui-table" lay-even lay-skin="nob">
-                    <colgroup>
-                        <col width="10">
-                        <col width="130">
-                        <col>
-                    </colgroup>
-                    <thead>
-                    <tr>
-                        <th><input type="checkbox" name="" class="cbxChooseAllRoom" lay-skin="primary" lay-filter="cbxChooseAllRoom"></th>
-                        <th>房间号</th>
-                        <th>楼层</th>
-                        <th>建筑面积</th>
-                        <th>房号产证名</th>
-                        <th>房型</th>
-                        <th>锁定</th>
-                        <th>操作</th>
-                    </tr>
-                    </thead>
-                    <tbody id="tdtableListtwoTmpl">
-
-                    </tbody>
-                </table>
-            </td></tr>
-
-        </script>
-
-        <!-- 车位列表 -->
-        <script type="text/x-jquery-tmpl" id="tableListthreeTmpl">
-            <tr class='trRoom'><td colspan='11' class='tdRoom' id='tdRoom'>
-                <div class="tableContent">
-                    <!-- <p>房间信息</p> -->
-                    <div class="main-bottom-btns-two">
-                        <form class="layui-form" action="">
-                            <div class="addaddCrport" id="addaddCrport" name="addaddCrport">新增车位</div>
-                        </form>
+                    <div class="BuildingP">
+                        <div id="font-one">栋座</div>
                     </div>
-                </div>
-                <table class="layui-table" lay-even lay-skin="nob">
-                    <colgroup>
-                        <col width="10">
-                        <col width="130">
-                        <col>
-                    </colgroup>
-                    <thead>
-                    <tr>
-                        <th>
-                            <input type="checkbox" name="" class="cbxChooseAllCarport" lay-skin="primary" lay-filter="cbxChooseAllCarport">
-                        </th>
-                        <th>房间号</th>
-                        <th>楼层</th>
-                        <th>建筑面积</th>
-                        <th>房号产证名</th>
-                        <th>房型</th>
-                        <th>锁定</th>
-                        <th>操作</th>
-                    </tr>
-                    </thead>
-                    <tbody id="tdtableListthreeTmpl">
-                    </tbody>
-                </table>
-            </td></tr>
-
-        </script>
-
-    </div>
-
-    <!-- 新增房间 -->
-    <script type="text/x-jquery-tmpl" class="addRoomHtml">
-            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
-
-                <div class="contentTop-one2">
-                    <div class="layui-form-item">
-                        <input type="radio" name="roomSingle" id="roomSingle" value="true" title="生成单个" checked>
-                    </div>
-                    <div class="layui-form-item">
-                        <input type="radio" name="roomSingle" id="roomBatch" value="false" title="批量生成房间">
-                    </div>
-                </div>
-
-                <div class="contentTop-two">
-                    <div class="inputBox">
-                        <div class="inputBox-one2">
-                            <div class="layui-inline inputWidth">
-                                <p>房间号</p>
-                                <span>（必填）</span>
-                                <input style="width:166px !important;;" type="text" name="roomNo" id="roomNo" placeholder="" class="layui-input inputWidth" />
-                            </div>
-                            <div class="layui-inline inputWidth">
-                                <p>楼层</p>
-                                <span>（必填）</span>
-                                <input style="width:166px !important;;" type="text"  name="floor" id="floor" placeholder="" class="layui-input inputWidth" />
-                            </div>
+                    <div class="main-top-single">
+                        <div class="main-title">
+                            <p>
+                            <div id="estateName" class="font-one-single"></div>
+                            </p>
+                            <p>
+                            <div class="font-two">楼盘产证名：<span id="certName"></span></div>
+                            </p>
                         </div>
-                        <div class="inputBox-two">
-                            <div class="layui-inline inputWidth">
-                                <p>建筑面积</p>
-                                <input style="width:166px !important;;" type="text" name="buildingArea" id="buildingArea" placeholder="" class="layui-input inputWidth" />
-                            </div>
-                            <div class="layui-inline inputWidth">
-                                <p>实用面积</p>
-                                <input style="width:166px !important;;" type="text" name="actualArea" id="actualArea"  placeholder="" class="layui-input inputWidth" />
-                            </div>
-                            <div class="layui-inline inputWidth">
-                                <p>房号产证名</p>
-                                <input style="width:166px !important;;" type="text" name="houseRightName" id="houseRightName"  placeholder="" class="layui-input inputWidth" />
-                            </div>
-                        </div>
-                        <div class="inputBox-three">
-                            <div class="layui-inline" id="RoomStyle">
-                                <p class="marginTop10" style="width:50px;margin-top: 10px !important;">房型</p>
-                                <input type="text" id="roomNumber" style="width:80px !important;margin-left:-5px !important;" name="roomNumber" placeholder="" class="layui-input roomInputStyle" />
-                                <p class="marginTop10" style="margin-left:2px !important;margin-top: 10px !important;">室</p>
-                                <input type="text" id="hallNumber" style="width:80px !important;margin-left:17px !important;" name="hallNumber" placeholder="" class="layui-input roomInputStyle"  />
-                                <p class="marginTop10" style="margin-left:2px !important;margin-top: 10px !important;">厅</p>
-                                <input type="text" id="toiletNumber" style="width:80px !important;margin-left:17px !important;" name="toiletNumber" placeholder="" class="layui-input roomInputStyle"  />
-                                <p class="marginTop10" style="margin-left:2px !important;margin-top: 10px !important;">卫</p>
-                                <input type="text" id="balconyNumber" style="width:80px !important;margin-left:17px !important;" name="balconyNumber" placeholder="" class="layui-input roomInputStyle" />
-                                <p class="marginTop10" style="margin-left:2px !important;">阳台</p>
+
+                        <div class="title">
+                            <div class="one-font">
+                                <span>城区：<span id="districtName"></span></span>
+                                <span class="loupanNo">地理片区：<span id="zoneName"></span></span>
+                                <span class="loupanNo">楼盘编号：<span id="estateCode"></span></span>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="contentTop-three3">
-                    <div class="CheckBox2">
-                        <div class="CheckBox-one">
-                            <input id="isLock" name="isLock" type="checkbox" name="" title="锁定" lay-skin="primary" >
+                    <!-- 内容框卡片部分 -->
+                    <div class="main-middle layui-form">
+                        <div class="main-bottom-btns">
+
+                            <form class="layui-form" action="">
+                                <div class="main-bottom-btns-add">新增栋座</div>
+                            </form>
+
+                            <div id="main-bottom-btns-edit">批量编辑</div>
+
+                            <div id="main-bottom-btns-del">转移</div>
+                            <div id="main-bottom-btns-del">合并</div>
+                            <div id="delEstateBuilding">删除</div>
                         </div>
 
-                        <div class="CheckBox-two">
-                            <input id="isNewHouse" name="isNewHouse" type="checkbox" name="" title="一手房源" lay-skin="primary" >
+                        <!-- 列表部分 -->
+                        <div class="tableList">
+                            <table class="layui-table" lay-even lay-skin="nob">
+                                <colgroup>
+                                    <col width="10">
+                                    <col width="130">
+                                    <col>
+                                </colgroup>
+                                <thead>
+                                <tr>
+                                    <th class="checkTh">
+                                        <input type="checkbox" name="" class="cbxChooseAllEstateFrameBuilding" lay-skin="primary"
+                                               lay-filter="cbxChooseAllEstateFrameBuilding">
+                                    </th>
+                                    <th>栋座名称</th>
+                                    <th>物业用途</th>
+                                    <th>起始层</th>
+                                    <th>总层数</th>
+                                    <th>梯/户</th>
+                                    <th>竣工年代</th>
+                                    <th>楼梯类型</th>
+                                    <th>禁增</th>
+                                    <th>禁删</th>
+                                    <th>房间</th>
+                                </tr>
+                                </thead>
+                                <tbody id="tdEstateFrameBuildingInfo">
+
+                                </tbody>
+                            </table>
                         </div>
+                        <!-- 分页 -->
+                        <div class="laypage">
+                            <div id="page">
 
-                        <div class="CheckBox-three">
-                            <input id="isSpecialRoomNo" name="isSpecialRoomNo" type="checkbox" name="" title="特殊符号" lay-skin="primary" >
-                        </div>
-
-                        <div class="CheckBox-four">
-                            <input id="isDuplexHouse" name="isDuplexHouse" type="checkbox" name="" title="是否双拼" lay-skin="primary" >
-                        </div>
-                    </div>
-                </div>
-
-                <div class="roomBtns">
-                    <div class="roomCancel">取消</div>
-                    <div id="roomSave"  class="roomSave" name="roomSave"  lay-submit lay-filter="roomSave">保存</div>
-                </div>
-            </form>
-
-
-    </script>
-
-    <!-- 新增车位 -->
-    <script type="text/x-jquery-tmpl" class="addCarportHtml">
-            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
-                <div class="contentTop-one2">
-                    <div class="layui-form-item">
-                        <input type="radio" name="radioCarport" value="住宅" title="生成单个" checked>
-                    </div>
-                    <div class="layui-form-item">
-                        <input type="radio" name="radioCarport" value="住宅" title="批量生成车位">
-                    </div>
-                </div>
-                <div class="inputBox">
-                    <div class="inputBox-one2">
-                        <div class="layui-inline inputWidth">
-                            <p>起始车位号</p>
-                            <span>（必填）</span>
-                            <input style="width:177px !important" type="text" placeholder="" class="layui-input inputWidth" />
-                        </div>
-                        <div class="layui-inline inputWidth">
-                            <p>结束车位号</p>
-                            <span>（必填）</span>
-                            <input style="width:177px !important"  type="text" placeholder="" class="layui-input inputWidth" />
-                        </div>
-                        <div class="layui-inline inputWidth">
-                            <p>楼层</p>
-                            <span>（必填）</span>
-                            <input style="width:177px !important"  type="text" placeholder="" class="layui-input inputWidth" />
-                        </div>
-                    </div>
-                </div>
-                <div class="TwoBtn2" style="margin-left:195px !important">
-                    <div class="carportCancel">取消</div>
-                    <div id="carportSave"  class="carportSave" name="carportSave"  lay-submit lay-filter="carportSave" >保存</div>
-                </div>
-            </form>
-
-
-    </script>
-
-    <!-- 新增栋座 -->
-    <script type="text/x-jquery-tmpl" class="addBuildingHtmlTmpl">
-            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
-
-                <div class="popHeader">
-                    <div class="addSomeBuild">
-                        <p>批量新增栋座</p>
-                    </div>
-                    <div class="addPic" id="addBuildingHtmlPic">
-                        <p>十</p>
-                    </div>
-                </div>
-                <div class="addBuildingHtmlContent">
-
-                </div>
-                <div class="twoBtn">
-                    <div id="cancel" class="cancelAdd">取消</div>
-                    <div name="saveAddBuildingHtml" id="saveAddBuildingHtml" lay-submit lay-filter="saveAddBuildingHtml">保存</div>
-                </div>
-            </form>
-
-
-
-    </script>
-    <script type="text/x-jquery-tmpl" id="addBuildingHtmlContentTopTmpl">
-                <div class="contentTop">
-                    <div class="contentTop-one">
-                        <div class="layui-form-item">
-                            <label class="layui-form-label borderNone">物业用途</label>
-                            <input type="radio" name="propertyUsage[{{= id}}]" value="住宅" title="住宅" checked>
-                            <input type="radio" name="propertyUsage[{{= id}}]" value="写字楼" title="写字楼">
-                            <input type="radio" name="propertyUsage[{{= id}}]" value="商铺" title="商铺">
-                            <input type="radio" name="propertyUsage[{{= id}}]" value="车位" title="车位">
-                        </div>
-
-                        <div class="jianhao">
-                            <p>一</p>
-                        </div>
-                    </div>
-
-                    <div class="contentTop-two">
-                        <div class="layui-inline">
-                            <p>栋座名称</p>
-                            <input type="text"  name="buildingName[{{= id}}]"   placeholder="请输入" class="layui-input inputWidth" />
-                        </div>
-                        <div class="layui-inline">
-                            <p>栋座产证名</p>
-                            <input type="text" placeholder="" name="certName[{{= id}}]" class="layui-input inputWidth" />
-                        </div>
-                        <div class="layui-inline">
-                            <p>起始层</p>
-                            <input type="text" placeholder="请输入"  name="startFloor[{{= id}}]" class="layui-input inputWidth" />
-                        </div>
-                        <div class="layui-inline">
-                            <p>总层数</p>
-                            <input type="text" name="floorNum[{{= id}}]"  placeholder="" class="layui-input inputWidth" />
-                        </div>
-                    </div>
-
-                    <div class="contentTop-three">
-                        <div class="layui-inline">
-                            <p>楼梯类型</p>
-                            <select class="" name="selectStairType[{{= id}}]"  >
-                                <option value="">楼梯类型</option>
-                            </select>
-                        </div>
-                        <div class="layui-inline">
-                            <p>竣工年代</p>
-                            <input type="text" placeholder="" name="completeYear[{{= id}}]"  class="layui-input inputWidth" />
-                        </div>
-                        <div class="layui-inline">
-                            <p>梯户数</p>
-                            <input type="text" placeholder=""  name="elevatorRoomNumber[{{= id}}]"   class="layui-input inputWidth" />
-                        </div>
-
-                    </div>
-
-                    <div class="contentTop-four">
-                        <div class="layui-inline">
-                            <p>栋座地址</p>
-                            <input type="text" placeholder=""   name="address[{{= id}}]"   class="layui-input inputWidth" />
-                        </div>
-                    </div>
-                </div>
-
-
-
-    </script>
-
-    <!-- 编辑栋座 -->
-    <script type="text/x-jquery-tmpl" class="batchEditHtml">
-            <form class="layui-form layui-form-pane" action="" style="margin-top: 35px;    margin-left: 50px;">
-                <div class="CheckBox">
-                    <div class="CheckBox-one">
-                        <input type="checkbox" id="cbxDenyAdd" title="禁止新增" name="cbxDenyAdd"   "  lay-skin="primary" checked/>
-                    </div>
-
-                    <div class="CheckBox-two">
-                        <input type="checkbox" id="cbxDenyDelete" title="禁止删除" name="cbxDenyDelete"   lay-skin="primary" checked/>
-                    </div>
-                </div>
-                <div class="inputBox">
-                    <div class="inputBox-one">
-                        <div class="layui-inline">
-                            <p>栋座名称</p>
-                            <span>（必填）</span>
-                            <input style="width:160px !important;" type="text" name="buildingName" id="buildingName" placeholder=""   class="layui-input inputSize" />
-                        </div>
-                        <div class="layui-inline">
-                            <p>栋座产证名</p>
-                            <input style="width:160px !important;"  type="text" placeholder="" id="certName" name="certName" class="layui-input inputSize" />
-                        </div>
-                    </div>
-                    <div class="inputBox-two">
-                        <div class="layui-inline">
-                            <p>起始层</p>
-                            <span>（必填）</span>
-                            <input style="width:160px !important;"  type="text" placeholder="" id="startFloor" name="startFloor" class="layui-input inputSize" />
-                        </div>
-
-                        <div class="layui-inline">
-                            <p>总层数</p>
-                            <span>（必填）</span>
-                            <input style="width:160px !important;"  type="text" placeholder="" id="totalFloors" class="layui-input inputSize" />
-                        </div>
-                    </div>
-                    <div class="inputBox-three">
-                        <div class="layui-inline">
-                            <p>竣工年代</p>
-                            <input style="width:160px !important;"  type="text" placeholder="" id="completeYear" name="completeYear" class="layui-input inputSize" />
-                        </div>
-                        <div class="layui-inline">
-                            <p>房号规则</p>
-                            <span>（必填）</span>
-                            <input style="width:160px !important;"  type="text" placeholder="" id="roomNoRule" style="width:160px !important" name="roomNoRule" class="layui-input inputSize" />
-                        </div>
-                    </div>
-                    <div class="buildingAdress">
-                        <p>栋座地址</p>
-                        <input style="width:340px !important;"  type="text" placeholder="" id="address" name="address" class="layui-input inputSize-two" />
-                    </div>
-                </div>
-                <div class="TwoBtn-three">
-                    <div id="cancel" class="cancelAdd">取消</div>
-                    <div id="editEstateFrameBuildingDetail" name="editEstateFrameBuildingDetail" lay-submit lay-filter="editEstateFrameBuildingDetail">保存</div>
-                </div>
-            </form>
-
-
-
-    </script>
-
-    <!-- 楼层列表 -->
-    <script type="text/x-jquery-tmpl" class="editFloorHtml">
-            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
-                <div class="editBtns">
-                    <div class="addFloor">新增楼层</div>
-                    <div class="batchEdit">批量编辑</div>
-                    <div class="batchDelBuildingFloor" id="batchDelBuildingFloor">批量删除</div>
-                </div>
-
-                <div class="tableList">
-                    <table class="layui-table" lay-even="" lay-skin="nob" lay-size="sm">
-                        <colgroup>
-                            <col width="50">
-                            <col width="100">
-                            <col>
-                        </colgroup>
-                        <thead>
-                        <tr>
-                            <th>
-                                <input type="checkbox" name="" class="cbxChooseAllBuildingFloor" lay-skin="primary" lay-filter="cbxChooseAllBuildingFloor">
-                            </th>
-                            <th>楼层</th>
-                            <th>物业用途</th>
-                            <th>描述</th>
-                            <th>禁止放盘</th>
-                            <th>只租不售</th>
-                            <th>房号规则</th>
-                            <th>操作</th>
-                        </tr>
-                        </thead>
-                        <tbody  id="tdBuildingFloorInfo">
-
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-                <div class="popEditBtns">
-                    <div class="cancelAdd">取消</div>
-                    <div class="popSave">保存</div>
-                </div>
-            </form>
-
-
-
-    </script>
-
-    <!-- 楼层编辑 -->
-    <script type="text/x-jquery-tmpl" class="tableEditHtml">
-            <form class="layui-form layui-form-pane" action="" style="margin-left: 55px;margin-top: 35px;">
-                <div class="CheckBox">
-                    <div class="CheckBox-one">
-                        <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary" checked/>
-                    </div>
-
-                    <div class="CheckBox-two">
-                        <input type="checkbox" id="isOnlyRent" title="只租不售" name="isOnlyRent" lay-filter="isOnlyRent" lay-skin="primary" checked/>
-                    </div>
-                </div>
-                <div>
-                            <p class="p-single">描述</p>
-                            <input type="text" placeholder="请输入" class="layui-input input-single" id="floorDESC" name="floorDESC"/>
-
-                            <p  class="p-single">物业用途</p>
-                            <div class="input-single">
-                            <select class="" name="selectPropertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
-                                    <option value="-1">物业类型</option>
-                            </select>
-                            </div>
-
-                            <p  class="p-single">房号规则</p>
-                            <input type="text" name="roomNoRule" id="roomNoRule" class="layui-input input-single" placeholder="楼层+房间号（1位字母）" class="" />
-                </div>
-                <div class="TwoBtn">
-                    <div id="cancel" class="cancelAdd">取消</div>
-                    <div  name="editBuildingFloorDetail" id="editBuildingFloorDetail" lay-submit lay-filter="editBuildingFloorDetail">保存</div>
-                </div>
-            </form>
-
-
-
-    </script>
-
-    <!-- 新增楼层 -->
-    <script type="text/x-jquery-tmpl" class="addEstateHtml">
-            <form class="layui-form layui-form-pane" action="" style="margin-left:60px; margin-top: 35px;">
-                <div class="CheckBox">
-                    <div class="CheckBox-one">
-                        <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary"
-                               checked/>
-                    </div>
-
-                    <div class="CheckBox-two">
-                        <input type="checkbox" id="isOnlyRent" title="只租不售" name="isOnlyRent" lay-filter="isOnlyRent" lay-skin="primary"
-                               checked/>
-                    </div>
-                </div>
-                <div class="inputBox">
-                    <div class="inputBox-two">
-                        <div class="layui-inline inputWidth">
-                            <p>生成楼层</p>
-                            <span>（必填）</span>
-                            <div class="inputBoxTwo">
-                                <input type="text" placeholder="" class="layui-input inputStyle" id="floorName" name="floorName"/>
-                                <p class="square">层</p>
                             </div>
                         </div>
+
+                        <div id="test"></div>
+                        <!-- 房间列表 -->
+                        <script type="text/x-jquery-tmpl" id="tableListtwoTmpl">
+                            <tr class='trRoom'><td colspan='11' class='tdRoom' id='tdRoom'>
+                                <div class="tableContent">
+                                    <!-- <p>房间信息</p> -->
+                                    <div class="main-bottom-btns-two">
+
+                                        <form class="layui-form" action="">
+                                            <div id="mainAddRoom" class="mainAddRoom">新增房间</div>
+                                        </form>
+                                        <a href="/estateframe/building/room/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
+                                        <div buildingid={{= buildingid}} class="importRoom" name="importRoom" id="main-bottom-btns-edit">导入</div>
+                                        <div buildingid={{= buildingid}} class="exportRoom" name="exportRoom" id="main-bottom-btns-edit">导出</div>
+                                        <div id="main-bottom-btns-edit">转移</div>
+                                        <div id="main-bottom-btns-del">合并</div>
+                                        <div id="main-bottom-btns-del">锁定</div>
+                                        <div id="main-bottom-btns-del">解锁</div>
+                                        <input type="text" name="tableContentInput" id="tableContentInput"  />
+                                        <div id="tableContentSearch">搜索</div>
+                                    </div>
+                                </div>
+                                <table class="layui-table" lay-even lay-skin="nob">
+                                    <colgroup>
+                                        <col width="10">
+                                        <col width="130">
+                                        <col>
+                                    </colgroup>
+                                    <thead>
+                                    <tr>
+                                        <th><input type="checkbox" name="" class="cbxChooseAllRoom" lay-skin="primary" lay-filter="cbxChooseAllRoom"></th>
+                                        <th>房间号</th>
+                                        <th>楼层</th>
+                                        <th>建筑面积</th>
+                                        <th>房号产证名</th>
+                                        <th>房型</th>
+                                        <th>锁定</th>
+                                        <th>操作</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody id="tdtableListtwoTmpl">
+
+                                    </tbody>
+                                </table>
+                            </td></tr>
+
+                        </script>
+
+                        <!-- 车位列表 -->
+                        <script type="text/x-jquery-tmpl" id="tableListthreeTmpl">
+                            <tr class='trRoom'><td colspan='11' class='tdRoom' id='tdRoom'>
+                                <div class="tableContent">
+                                    <!-- <p>房间信息</p> -->
+                                    <div class="main-bottom-btns-two">
+                                        <form class="layui-form" action="">
+                                            <div class="addaddCrport" id="addaddCrport" name="addaddCrport">新增车位</div>
+                                        </form>
+                                    </div>
+                                </div>
+                                <table class="layui-table" lay-even lay-skin="nob">
+                                    <colgroup>
+                                        <col width="10">
+                                        <col width="130">
+                                        <col>
+                                    </colgroup>
+                                    <thead>
+                                    <tr>
+                                        <th>
+                                            <input type="checkbox" name="" class="cbxChooseAllCarport" lay-skin="primary" lay-filter="cbxChooseAllCarport">
+                                        </th>
+                                        <th>房间号</th>
+                                        <th>楼层</th>
+                                        <th>建筑面积</th>
+                                        <th>房号产证名</th>
+                                        <th>房型</th>
+                                        <th>锁定</th>
+                                        <th>操作</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody id="tdtableListthreeTmpl">
+                                    </tbody>
+                                </table>
+                            </td></tr>
+
+                        </script>
+
                     </div>
-                    <div class="inputBox-two" >
-                        <div class="layui-inline inputWidth">
-                            <p>物业用途</p>
-                            <span>（必填）</span>
-                            <div class="inputBoxTwo" style="margin-left: 18px;">
-                                <select class="selects" name="selectPropertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
-                                    <option value="-1">物业类型</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="inputBox-two">
-                        <div class="layui-inline inputWidth">
-                            <p>层高</p>
-                            <div class="inputBoxTwo">
-                                <input type="text" placeholder="住宅" class="layui-input inputStyle" id="floorHight" name="floorHight"/>
-                                <p class="square">米</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="inputBox-two">
-                        <div class="layui-inline inputWidth">
-                            <p>房号规则</p>
-                            <span>（必填）</span>
-                            <div class="inputBoxTwo">
-                                <input type="text" name="roomNoRule" id="roomNoRule" placeholder="楼层+房间号（1位字母）"
-                                       class="layui-input"/>
-                            </div>
-                        </div>
-                    </div>
+
+                    <!-- 新增房间 -->
+                    <script type="text/x-jquery-tmpl" class="addRoomHtml">
+                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
+
+                                <div class="contentTop-one2">
+                                    <div class="layui-form-item">
+                                        <input type="radio" name="roomSingle" id="roomSingle" value="true" title="生成单个" checked>
+                                    </div>
+                                    <div class="layui-form-item">
+                                        <input type="radio" name="roomSingle" id="roomBatch" value="false" title="批量生成房间">
+                                    </div>
+                                </div>
+
+                                <div class="contentTop-two">
+                                    <div class="inputBox">
+                                        <div class="inputBox-one2">
+                                            <div class="layui-inline inputWidth">
+                                                <p>房间号</p>
+                                                <span>（必填）</span>
+                                                <input style="width:166px !important;;" type="text" name="roomNo" id="roomNo" placeholder="" class="layui-input inputWidth" />
+                                            </div>
+                                            <div class="layui-inline inputWidth">
+                                                <p>楼层</p>
+                                                <span>（必填）</span>
+                                                <input style="width:166px !important;;" type="text"  name="floor" id="floor" placeholder="" class="layui-input inputWidth" />
+                                            </div>
+                                        </div>
+                                        <div class="inputBox-two">
+                                            <div class="layui-inline inputWidth">
+                                                <p>建筑面积</p>
+                                                <input style="width:166px !important;;" type="text" name="buildingArea" id="buildingArea" placeholder="" class="layui-input inputWidth" />
+                                            </div>
+                                            <div class="layui-inline inputWidth">
+                                                <p>实用面积</p>
+                                                <input style="width:166px !important;;" type="text" name="actualArea" id="actualArea"  placeholder="" class="layui-input inputWidth" />
+                                            </div>
+                                            <div class="layui-inline inputWidth">
+                                                <p>房号产证名</p>
+                                                <input style="width:166px !important;;" type="text" name="houseRightName" id="houseRightName"  placeholder="" class="layui-input inputWidth" />
+                                            </div>
+                                        </div>
+                                        <div class="inputBox-three">
+                                            <div class="layui-inline" id="RoomStyle">
+                                                <p class="marginTop10" style="width:50px;margin-top: 10px !important;">房型</p>
+                                                <input type="text" id="roomNumber" style="width:80px !important;margin-left:-5px !important;" name="roomNumber" placeholder="" class="layui-input roomInputStyle" />
+                                                <p class="marginTop10" style="margin-left:2px !important;margin-top: 10px !important;">室</p>
+                                                <input type="text" id="hallNumber" style="width:80px !important;margin-left:17px !important;" name="hallNumber" placeholder="" class="layui-input roomInputStyle"  />
+                                                <p class="marginTop10" style="margin-left:2px !important;margin-top: 10px !important;">厅</p>
+                                                <input type="text" id="toiletNumber" style="width:80px !important;margin-left:17px !important;" name="toiletNumber" placeholder="" class="layui-input roomInputStyle"  />
+                                                <p class="marginTop10" style="margin-left:2px !important;margin-top: 10px !important;">卫</p>
+                                                <input type="text" id="balconyNumber" style="width:80px !important;margin-left:17px !important;" name="balconyNumber" placeholder="" class="layui-input roomInputStyle" />
+                                                <p class="marginTop10" style="margin-left:2px !important;">阳台</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="contentTop-three3">
+                                    <div class="CheckBox2">
+                                        <div class="CheckBox-one">
+                                            <input id="isLock" name="isLock" type="checkbox" name="" title="锁定" lay-skin="primary" >
+                                        </div>
+
+                                        <div class="CheckBox-two">
+                                            <input id="isNewHouse" name="isNewHouse" type="checkbox" name="" title="一手房源" lay-skin="primary" >
+                                        </div>
+
+                                        <div class="CheckBox-three">
+                                            <input id="isSpecialRoomNo" name="isSpecialRoomNo" type="checkbox" name="" title="特殊符号" lay-skin="primary" >
+                                        </div>
+
+                                        <div class="CheckBox-four">
+                                            <input id="isDuplexHouse" name="isDuplexHouse" type="checkbox" name="" title="是否双拼" lay-skin="primary" >
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="roomBtns">
+                                    <div class="roomCancel">取消</div>
+                                    <div id="roomSave"  class="roomSave" name="roomSave"  lay-submit lay-filter="roomSave">保存</div>
+                                </div>
+                            </form>
+
+
+                    </script>
+
+                    <!-- 新增车位 -->
+                    <script type="text/x-jquery-tmpl" class="addCarportHtml">
+                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
+                                <div class="contentTop-one2">
+                                    <div class="layui-form-item">
+                                        <input type="radio" name="radioCarport" value="住宅" title="生成单个" checked>
+                                    </div>
+                                    <div class="layui-form-item">
+                                        <input type="radio" name="radioCarport" value="住宅" title="批量生成车位">
+                                    </div>
+                                </div>
+                                <div class="inputBox">
+                                    <div class="inputBox-one2">
+                                        <div class="layui-inline inputWidth">
+                                            <p>起始车位号</p>
+                                            <span>（必填）</span>
+                                            <input style="width:177px !important" type="text" placeholder="" class="layui-input inputWidth" />
+                                        </div>
+                                        <div class="layui-inline inputWidth">
+                                            <p>结束车位号</p>
+                                            <span>（必填）</span>
+                                            <input style="width:177px !important"  type="text" placeholder="" class="layui-input inputWidth" />
+                                        </div>
+                                        <div class="layui-inline inputWidth">
+                                            <p>楼层</p>
+                                            <span>（必填）</span>
+                                            <input style="width:177px !important"  type="text" placeholder="" class="layui-input inputWidth" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="TwoBtn2" style="margin-left:195px !important">
+                                    <div class="carportCancel">取消</div>
+                                    <div id="carportSave"  class="carportSave" name="carportSave"  lay-submit lay-filter="carportSave" >保存</div>
+                                </div>
+                            </form>
+
+
+                    </script>
+
+                    <!-- 新增栋座 -->
+                    <script type="text/x-jquery-tmpl" class="addBuildingHtmlTmpl">
+                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
+
+                                <div class="popHeader">
+                                    <div class="addSomeBuild">
+                                        <p>批量新增栋座</p>
+                                    </div>
+                                    <div class="addPic" id="addBuildingHtmlPic">
+                                        <p>十</p>
+                                    </div>
+                                </div>
+                                <div class="addBuildingHtmlContent">
+
+                                </div>
+                                <div class="twoBtn">
+                                    <div id="cancel" class="cancelAdd">取消</div>
+                                    <div name="saveAddBuildingHtml" id="saveAddBuildingHtml" lay-submit lay-filter="saveAddBuildingHtml">保存</div>
+                                </div>
+                            </form>
+
+
+
+                    </script>
+                    <script type="text/x-jquery-tmpl" id="addBuildingHtmlContentTopTmpl">
+                                <div class="contentTop">
+                                    <div class="contentTop-one">
+                                        <div class="layui-form-item">
+                                            <label class="layui-form-label borderNone">物业用途</label>
+                                            <input type="radio" name="propertyUsage[{{= id}}]" value="住宅" title="住宅" checked>
+                                            <input type="radio" name="propertyUsage[{{= id}}]" value="写字楼" title="写字楼">
+                                            <input type="radio" name="propertyUsage[{{= id}}]" value="商铺" title="商铺">
+                                            <input type="radio" name="propertyUsage[{{= id}}]" value="车位" title="车位">
+                                        </div>
+
+                                        <div class="jianhao">
+                                            <p>一</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="contentTop-two">
+                                        <div class="layui-inline">
+                                            <p>栋座名称</p>
+                                            <input type="text"  name="buildingName[{{= id}}]"   placeholder="请输入" class="layui-input inputWidth" />
+                                        </div>
+                                        <div class="layui-inline">
+                                            <p>栋座产证名</p>
+                                            <input type="text" placeholder="" name="certName[{{= id}}]" class="layui-input inputWidth" />
+                                        </div>
+                                        <div class="layui-inline">
+                                            <p>起始层</p>
+                                            <input type="text" placeholder="请输入"  name="startFloor[{{= id}}]" class="layui-input inputWidth" />
+                                        </div>
+                                        <div class="layui-inline">
+                                            <p>总层数</p>
+                                            <input type="text" name="floorNum[{{= id}}]"  placeholder="" class="layui-input inputWidth" />
+                                        </div>
+                                    </div>
+
+                                    <div class="contentTop-three">
+                                        <div class="layui-inline">
+                                            <p>楼梯类型</p>
+                                            <select class="" name="selectStairType[{{= id}}]"  >
+                                                <option value="">楼梯类型</option>
+                                            </select>
+                                        </div>
+                                        <div class="layui-inline">
+                                            <p>竣工年代</p>
+                                            <input type="text" placeholder="" name="completeYear[{{= id}}]"  class="layui-input inputWidth" />
+                                        </div>
+                                        <div class="layui-inline">
+                                            <p>梯户数</p>
+                                            <input type="text" placeholder=""  name="elevatorRoomNumber[{{= id}}]"   class="layui-input inputWidth" />
+                                        </div>
+
+                                    </div>
+
+                                    <div class="contentTop-four">
+                                        <div class="layui-inline">
+                                            <p>栋座地址</p>
+                                            <input type="text" placeholder=""   name="address[{{= id}}]"   class="layui-input inputWidth" />
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                    </script>
+
+                    <!-- 编辑栋座 -->
+                    <script type="text/x-jquery-tmpl" class="batchEditHtml">
+                            <form class="layui-form layui-form-pane" action="" style="margin-top: 35px;    margin-left: 50px;">
+                                <div class="CheckBox">
+                                    <div class="CheckBox-one">
+                                        <input type="checkbox" id="cbxDenyAdd" title="禁止新增" name="cbxDenyAdd"   "  lay-skin="primary" checked/>
+                                    </div>
+
+                                    <div class="CheckBox-two">
+                                        <input type="checkbox" id="cbxDenyDelete" title="禁止删除" name="cbxDenyDelete"   lay-skin="primary" checked/>
+                                    </div>
+                                </div>
+                                <div class="inputBox">
+                                    <div class="inputBox-one">
+                                        <div class="layui-inline">
+                                            <p>栋座名称</p>
+                                            <span>（必填）</span>
+                                            <input style="width:160px !important;" type="text" name="buildingName" id="buildingName" placeholder=""   class="layui-input inputSize" />
+                                        </div>
+                                        <div class="layui-inline">
+                                            <p>栋座产证名</p>
+                                            <input style="width:160px !important;"  type="text" placeholder="" id="certName" name="certName" class="layui-input inputSize" />
+                                        </div>
+                                    </div>
+                                    <div class="inputBox-two">
+                                        <div class="layui-inline">
+                                            <p>起始层</p>
+                                            <span>（必填）</span>
+                                            <input style="width:160px !important;"  type="text" placeholder="" id="startFloor" name="startFloor" class="layui-input inputSize" />
+                                        </div>
+
+                                        <div class="layui-inline">
+                                            <p>总层数</p>
+                                            <span>（必填）</span>
+                                            <input style="width:160px !important;"  type="text" placeholder="" id="totalFloors" class="layui-input inputSize" />
+                                        </div>
+                                    </div>
+                                    <div class="inputBox-three">
+                                        <div class="layui-inline">
+                                            <p>竣工年代</p>
+                                            <input style="width:160px !important;"  type="text" placeholder="" id="completeYear" name="completeYear" class="layui-input inputSize" />
+                                        </div>
+                                        <div class="layui-inline">
+                                            <p>房号规则</p>
+                                            <span>（必填）</span>
+                                            <input style="width:160px !important;"  type="text" placeholder="" id="roomNoRule" style="width:160px !important" name="roomNoRule" class="layui-input inputSize" />
+                                        </div>
+                                    </div>
+                                    <div class="buildingAdress">
+                                        <p>栋座地址</p>
+                                        <input style="width:340px !important;"  type="text" placeholder="" id="address" name="address" class="layui-input inputSize-two" />
+                                    </div>
+                                </div>
+                                <div class="TwoBtn-three">
+                                    <div id="cancel" class="cancelAdd">取消</div>
+                                    <div id="editEstateFrameBuildingDetail" name="editEstateFrameBuildingDetail" lay-submit lay-filter="editEstateFrameBuildingDetail">保存</div>
+                                </div>
+                            </form>
+
+
+
+                    </script>
+
+                    <!-- 楼层列表 -->
+                    <script type="text/x-jquery-tmpl" class="editFloorHtml">
+                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
+                                <div class="editBtns">
+                                    <div class="addFloor">新增楼层</div>
+                                    <div class="batchEdit">批量编辑</div>
+                                    <div class="batchDelBuildingFloor" id="batchDelBuildingFloor">批量删除</div>
+                                </div>
+
+                                <div class="tableList">
+                                    <table class="layui-table" lay-even="" lay-skin="nob" lay-size="sm">
+                                        <colgroup>
+                                            <col width="50">
+                                            <col width="100">
+                                            <col>
+                                        </colgroup>
+                                        <thead>
+                                        <tr>
+                                            <th>
+                                                <input type="checkbox" name="" class="cbxChooseAllBuildingFloor" lay-skin="primary" lay-filter="cbxChooseAllBuildingFloor">
+                                            </th>
+                                            <th>楼层</th>
+                                            <th>物业用途</th>
+                                            <th>描述</th>
+                                            <th>禁止放盘</th>
+                                            <th>只租不售</th>
+                                            <th>房号规则</th>
+                                            <th>操作</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody  id="tdBuildingFloorInfo">
+
+
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+
+                                <div class="popEditBtns">
+                                    <div class="cancelAdd">取消</div>
+                                    <div class="popSave">保存</div>
+                                </div>
+                            </form>
+
+
+
+                    </script>
+
+                    <!-- 楼层编辑 -->
+                    <script type="text/x-jquery-tmpl" class="tableEditHtml">
+                            <form class="layui-form layui-form-pane" action="" style="margin-left: 55px;margin-top: 35px;">
+                                <div class="CheckBox">
+                                    <div class="CheckBox-one">
+                                        <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary" checked/>
+                                    </div>
+
+                                    <div class="CheckBox-two">
+                                        <input type="checkbox" id="isOnlyRent" title="只租不售" name="isOnlyRent" lay-filter="isOnlyRent" lay-skin="primary" checked/>
+                                    </div>
+                                </div>
+                                <div>
+                                            <p class="p-single">描述</p>
+                                            <input type="text" placeholder="请输入" class="layui-input input-single" id="floorDESC" name="floorDESC"/>
+
+                                            <p  class="p-single">物业用途</p>
+                                            <div class="input-single">
+                                            <select class="" name="selectPropertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
+                                                    <option value="-1">物业类型</option>
+                                            </select>
+                                            </div>
+
+                                            <p  class="p-single">房号规则</p>
+                                            <input type="text" name="roomNoRule" id="roomNoRule" class="layui-input input-single" placeholder="楼层+房间号（1位字母）" class="" />
+                                </div>
+                                <div class="TwoBtn">
+                                    <div id="cancel" class="cancelAdd">取消</div>
+                                    <div  name="editBuildingFloorDetail" id="editBuildingFloorDetail" lay-submit lay-filter="editBuildingFloorDetail">保存</div>
+                                </div>
+                            </form>
+
+
+
+                    </script>
+
+                    <!-- 新增楼层 -->
+                    <script type="text/x-jquery-tmpl" class="addEstateHtml">
+                            <form class="layui-form layui-form-pane" action="" style="margin-left:60px; margin-top: 35px;">
+                                <div class="CheckBox">
+                                    <div class="CheckBox-one">
+                                        <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary"
+                                               checked/>
+                                    </div>
+
+                                    <div class="CheckBox-two">
+                                        <input type="checkbox" id="isOnlyRent" title="只租不售" name="isOnlyRent" lay-filter="isOnlyRent" lay-skin="primary"
+                                               checked/>
+                                    </div>
+                                </div>
+                                <div class="inputBox">
+                                    <div class="inputBox-two">
+                                        <div class="layui-inline inputWidth">
+                                            <p>生成楼层</p>
+                                            <span>（必填）</span>
+                                            <div class="inputBoxTwo">
+                                                <input type="text" placeholder="" class="layui-input inputStyle" id="floorName" name="floorName"/>
+                                                <p class="square">层</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="inputBox-two" >
+                                        <div class="layui-inline inputWidth">
+                                            <p>物业用途</p>
+                                            <span>（必填）</span>
+                                            <div class="inputBoxTwo" style="margin-left: 18px;">
+                                                <select class="selects" name="selectPropertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
+                                                    <option value="-1">物业类型</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="inputBox-two">
+                                        <div class="layui-inline inputWidth">
+                                            <p>层高</p>
+                                            <div class="inputBoxTwo">
+                                                <input type="text" placeholder="住宅" class="layui-input inputStyle" id="floorHight" name="floorHight"/>
+                                                <p class="square">米</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="inputBox-two">
+                                        <div class="layui-inline inputWidth">
+                                            <p>房号规则</p>
+                                            <span>（必填）</span>
+                                            <div class="inputBoxTwo">
+                                                <input type="text" name="roomNoRule" id="roomNoRule" placeholder="楼层+房间号（1位字母）"
+                                                       class="layui-input"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="TwoBtn">
+                                    <div id="cancel" class="cancelAdd">取消</div>
+                                    <div name="addBuildingFloorDetail" id="addBuildingFloorDetail" lay-submit
+                                         lay-filter="addBuildingFloorDetail">保存
+                                    </div>
+                                </div>
+                            </form>
+
+                    </script>
+
+
+                    <!-- 批量编辑楼层 -->
+                    <script type="text/x-jquery-tmpl" class="batchEditTwoHtml">
+                            <form class="layui-form layui-form-pane" action="" style="margin-left:88px; margin-top: 35px;">
+                                <div class="CheckBox">
+                                    <div class="CheckBox-one">
+                                        <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary" checked/>
+                                    </div>
+
+                                    <div class="CheckBox-two">
+                                        <input type="checkbox" id="isOnlyRent" title="只租不售" name="isOnlyRent" lay-filter="isOnlyRent" lay-skin="primary" checked/>
+                                    </div>
+                                </div>
+                                <div class="inputBox">
+                                    <div class="inputBox-one">
+                                        <div class="layui-form-item">
+                                        <p>用电类型</p>
+                                            <div style="margin-left: 20px;">
+                                            <select name="electricityType" id="electricityType" class="electricityType"  lay-verify="" lay-filter="electricityType">
+                                                <option value="-1">请选择</option>
+                                                <option value="民电">民电</option>
+                                                <option value="商电">商电</option>
+                                            </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="inputBox-two">
+                                        <div class="layui-inline inputWidth">
+                                            <p>物业用途</p>
+                                            <div  style="margin-left: 20px;">
+                                            <select class="selects" name="selectPropertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
+                                                <option value="-1">物业类型</option>
+                                            </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="inputBox-three">
+                                        <div class="layui-inline inputWidth">
+                                            <p>房号规则</p>
+                                            <input type="text" name="roomNoRule" id="roomNoRule" placeholder="楼层+房间号（1位字母）" class="layui-input inputWidth"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="TwoBtn">
+                                    <div id="cancel" class="cancelAdd">取消</div>
+                                    <div name="batchEditBuildingFloorDetail" id="batchEditBuildingFloorDetail" lay-submit lay-filter="batchEditBuildingFloorDetail" >保存</div>
+                                </div>
+                            </form>
+
+
+                    </script>
+
+
                 </div>
-                <div class="TwoBtn">
-                    <div id="cancel" class="cancelAdd">取消</div>
-                    <div name="addBuildingFloorDetail" id="addBuildingFloorDetail" lay-submit
-                         lay-filter="addBuildingFloorDetail">保存
-                    </div>
-                </div>
-            </form>
-
-    </script>
-
-
-    <!-- 批量编辑楼层 -->
-    <script type="text/x-jquery-tmpl" class="batchEditTwoHtml">
-            <form class="layui-form layui-form-pane" action="" style="margin-left:88px; margin-top: 35px;">
-                <div class="CheckBox">
-                    <div class="CheckBox-one">
-                        <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary" checked/>
-                    </div>
-
-                    <div class="CheckBox-two">
-                        <input type="checkbox" id="isOnlyRent" title="只租不售" name="isOnlyRent" lay-filter="isOnlyRent" lay-skin="primary" checked/>
-                    </div>
-                </div>
-                <div class="inputBox">
-                    <div class="inputBox-one">
-                        <div class="layui-form-item">
-                        <p>用电类型</p>
-                            <div style="margin-left: 20px;">
-                            <select name="electricityType" id="electricityType" class="electricityType"  lay-verify="" lay-filter="electricityType">
-                                <option value="-1">请选择</option>
-                                <option value="民电">民电</option>
-                                <option value="商电">商电</option>
-                            </select>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="inputBox-two">
-                        <div class="layui-inline inputWidth">
-                            <p>物业用途</p>
-                            <div  style="margin-left: 20px;">
-                            <select class="selects" name="selectPropertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
-                                <option value="-1">物业类型</option>
-                            </select>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="inputBox-three">
-                        <div class="layui-inline inputWidth">
-                            <p>房号规则</p>
-                            <input type="text" name="roomNoRule" id="roomNoRule" placeholder="楼层+房间号（1位字母）" class="layui-input inputWidth"/>
-                        </div>
-                    </div>
-                </div>
-                <div class="TwoBtn">
-                    <div id="cancel" class="cancelAdd">取消</div>
-                    <div name="batchEditBuildingFloorDetail" id="batchEditBuildingFloorDetail" lay-submit lay-filter="batchEditBuildingFloorDetail" >保存</div>
-                </div>
-            </form>
-
-
-    </script>
-
-
-</div>
-</div>
+            </el-container>
+        </el-container>
+    </el-container>
 </div>
 
 
 </body>
+
 <script type="text/x-jquery-tmpl" id="tdBuildingFloorInfoTmpl" length="8">
                             <tr>
                                 <td>
@@ -753,5 +763,48 @@
                     </tr>
 
 
+</script>
+
+<script>
+    new Vue({
+        el: '#building',
+        data() {
+            return {
+                pickedIndex: 0,
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '回收站']
+            }
+        },
+
+        mounted() {
+
+        },
+        methods: {
+            hoverEven(data) {
+                this.pickedIndex = data;
+                console.log(data)
+            },
+
+            jumpUrl(index) {
+                // 跳转
+                switch (index) {
+                    case 0:
+                        window.location.href = '/bigestate/manage/list'
+                        break;
+                    case 1:
+                        window.location.href = '/estateManage/index'
+                        break;
+                    case 2:
+                        window.location.href = '/estateframe/manage/list'
+                        break;
+                    case 3:
+                        window.location.href = '/dictionaryManage/index'
+                        break;
+                    case 4:
+                        window.location.href = '/OpearteLog/index'
+                        break;
+                }
+            },
+        },
+    })
 </script>
 </html>

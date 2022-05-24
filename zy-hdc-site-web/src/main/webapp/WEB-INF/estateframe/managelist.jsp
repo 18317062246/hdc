@@ -18,13 +18,7 @@
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
                 <div class="layui-body layui-form" style="left: 0px">
-                    <div class="layui-tab">
-                        <ul class="layui-tab-title">
-                            <li class="layui-this">首页</li>
-                            <li>通盘房源</li>
-                            <li>房源详情</li>
-                        </ul>
-                    </div>
+
 
                     <div class="font-one">楼盘框架</div>
                     <!-- 各种表单选择框 -->

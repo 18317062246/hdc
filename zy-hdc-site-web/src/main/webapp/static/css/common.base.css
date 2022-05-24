@@ -19,7 +19,26 @@
     width: 193px;
 }
 
+.layui-body{
+    width: 100% !important;
+}
 
+.laypage{
+    width: auto !important;
+}
+
+.main-content{
+    width: auto !important;
+    margin-right: 10px;
+}
+
+body{
+    height: auto !important;
+}
+
+#page{
+    margin-left: 0px !important;
+}
 
 .layui-form-select dl {
     max-height: 200px;
@@ -89,9 +108,17 @@
 }
 
 body{
-    width: 98% !important;
+    width: 100% !important;
 }
 
+.main-content-two{
+    width: auto !important;
+    margin-right: 10px !important;
+}
+
+.main-bottom{
+    margin-right: 10px !important;
+}
 .main-top {
     width: calc(105% - 81px) !important;
     height: 60px !important;
