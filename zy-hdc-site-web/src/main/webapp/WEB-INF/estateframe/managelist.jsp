@@ -5,118 +5,174 @@
     <jsp:include page="../include/common.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/css/estateframe/managelist.css" />
     <script type="text/javascript" src="/static/js/estateframe/managelist.js"></script>
+    <jsp:include page="../include/headNew.jsp"/>
 </head>
 <body>
-<jsp:include page="../include/topNew.jsp"/>
-<div class="layui-body layui-form" style="left: 0px">
-        <div class="layui-tab">
-            <ul class="layui-tab-title">
-                <li class="layui-this">首页</li>
-                <li>通盘房源</li>
-                <li>房源详情</li>
-            </ul>
-        </div>
+<%--<jsp:include page="../include/topNew.jsp"/>--%>
+<div id="estateFrame">
+    <el-container>
+        <el-header style="height: 30px;background-color: #FFFFFF">
+            <img src="/static/img/maxPic.png" style="width: 40px">
+        </el-header>
+        <el-container>
+            <jsp:include page="../include/aside.jsp"/>
+            <el-container>
+                <div class="layui-body layui-form" style="left: 0px">
+                    <div class="layui-tab">
+                        <ul class="layui-tab-title">
+                            <li class="layui-this">首页</li>
+                            <li>通盘房源</li>
+                            <li>房源详情</li>
+                        </ul>
+                    </div>
 
-        <div class="font-one">楼盘框架</div>
-        <!-- 各种表单选择框 -->
-        <div class="main-top">
-            <div class="layui-inline selects-div">
-                <select class="selects"  name="selectCity" id="selectCity"  lay-verify="" lay-filter="selectCity">
-                    <option value="-1">城市</option>
-                </select>
-            </div>
-            <div class="layui-inline selects-div" >
-                <select class="selects" name="selectDistrict" id="selectDistrict" lay-verify="" lay-filter="selectDistrict">
-                    <option value="-1">行政区</option>
-                </select>
-            </div>
-            <div class="layui-inline selects-div" >
-                <select class="selects" name="selectRegionSectionChange" id="selectRegionSectionChange" lay-verify="" lay-filter="selectRegionSectionChange">
-                    <option value="region">地理片区</option>
-                    <option value="section">板块</option>
-                </select>
-            </div>
-            <div class="layui-inline selects-div" >
-                <select class="selects" name="selectRegionSection" id="selectRegionSection" lay-verify="" lay-filter="selectRegionSection">
-                    <option value="-1">地理片区</option>
-                </select>
-            </div>
-            <div class="layui-inline selects-div-small"  >
-                <select class="selects" name="selectLock" id="selectLock" lay-verify="" lay-filter="selectLock">
-                    <option value="-1">锁定</option>
-                    <option value="true">是</option>
-                    <option value="false">否</option>
-                </select>
-            </div>
-            <div class="layui-inline selects-div-small" >
-                <select class="selects" name="selectPropertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
-                    <option value="-1">物业类型</option>
-                </select>
-            </div>
-            <div class="layui-inline selects-div">
-                <input type="text"  placeholder="大盘名称"  placeholder="" id="communityName" class="layui-input input-height" />
-            </div>
+                    <div class="font-one">楼盘框架</div>
+                    <!-- 各种表单选择框 -->
+                    <div class="main-top">
+                        <div class="layui-inline selects-div">
+                            <select class="selects"  name="selectCity" id="selectCity"  lay-verify="" lay-filter="selectCity">
+                                <option value="-1">城市</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div" >
+                            <select class="selects" name="selectDistrict" id="selectDistrict" lay-verify="" lay-filter="selectDistrict">
+                                <option value="-1">行政区</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div" >
+                            <select class="selects" name="selectRegionSectionChange" id="selectRegionSectionChange" lay-verify="" lay-filter="selectRegionSectionChange">
+                                <option value="region">地理片区</option>
+                                <option value="section">板块</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div" >
+                            <select class="selects" name="selectRegionSection" id="selectRegionSection" lay-verify="" lay-filter="selectRegionSection">
+                                <option value="-1">地理片区</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div-small"  >
+                            <select class="selects" name="selectLock" id="selectLock" lay-verify="" lay-filter="selectLock">
+                                <option value="-1">锁定</option>
+                                <option value="true">是</option>
+                                <option value="false">否</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div-small" >
+                            <select class="selects" name="selectPropertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
+                                <option value="-1">物业类型</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div">
+                            <input type="text"  placeholder="大盘名称"  placeholder="" id="communityName" class="layui-input input-height" />
+                        </div>
 
-            <!-- 2个按钮 -->
-            <div class="layui-inline">
-                <input type="button" class="search" id="btnSearch"  value="搜索"/>
-                <input type="button" class="reset" id="btnReset"  value="重置"/>
-            </div>
-        </div>
+                        <!-- 2个按钮 -->
+                        <div class="layui-inline">
+                            <input type="button" class="search" id="btnSearch"  value="搜索"/>
+                            <input type="button" class="reset" id="btnReset"  value="重置"/>
+                        </div>
+                    </div>
 
-        <!-- 下方表格 -->
-        <div class="main-bottom">
-            <div class="main-bottom-btns">
-                <div id="import" class="search">导入</div>
-                <div id="export" class="search">导出</div>
-<%--                <a href="/estateframe/manage/edit"  target="_blank"><div  class="search-long">新增一手框架</div></a>--%>
-                <a href="/estateframe/manage/edit"  target="_blank"><div  class="search-long">新增二手框架</div></a>
-            </div>
-            <table class="layui-table" lay-even="" lay-skin="nob">
-                <thead>
-                <tr>
-                    <th>楼盘名称</th>
-                    <th>城区</th>
-                    <th>片区</th>
-                    <th>板块</th>
-                    <th>地址</th>
-                    <th>栋座数</th>
-                    <th>房间数</th>
-                    <th>锁定</th>
-                    <th>楼盘图/户型图</th>
-                    <th>竣工年代</th>
-                    <th>操作</th>
-                </tr>
-                </thead>
-                <tbody id="tdEstateFrameInfo">
-                </tbody>
-            </table>
-        </div>
-        <!-- 分页 -->
-        <div class="laypage">
-            <div id="page">
+                    <!-- 下方表格 -->
+                    <div class="main-bottom">
+                        <div class="main-bottom-btns">
+                            <div id="import" class="search">导入</div>
+                            <div id="export" class="search">导出</div>
+                            <%--                <a href="/estateframe/manage/edit"  target="_blank"><div  class="search-long">新增一手框架</div></a>--%>
+                            <a href="/estateframe/manage/edit"  target="_blank"><div  class="search-long">新增二手框架</div></a>
+                        </div>
+                        <table class="layui-table" lay-even="" lay-skin="nob">
+                            <thead>
+                            <tr>
+                                <th>楼盘名称</th>
+                                <th>城区</th>
+                                <th>片区</th>
+                                <th>板块</th>
+                                <th>地址</th>
+                                <th>栋座数</th>
+                                <th>房间数</th>
+                                <th>锁定</th>
+                                <th>楼盘图/户型图</th>
+                                <th>竣工年代</th>
+                                <th>操作</th>
+                            </tr>
+                            </thead>
+                            <tbody id="tdEstateFrameInfo">
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- 分页 -->
+                    <div class="laypage">
+                        <div id="page">
 
-            </div>
-        </div>
+                        </div>
+                    </div>
 
-    </div>
+                </div>
+            </el-container>
+        </el-container>
+    </el-container>
 </div>
+
 </body>
-    <script type="text/x-jquery-tmpl" id="tdEstateFrameInfoTmpl" length="11">
-                <tr>
-                    <td><a href="/estateframe/building/manage/list?estateID={{= estateID}}">{{= estateName}}</a></td>
-                    <td>{{= districtName}}</td>
-                    <td>{{= businessZoneName}}</td>
-                    <td>{{= gscopeName}}</td>
-                    <td>{{= detailAddress}}</td>
-                    <td>{{= buildingNum}}</td>
-                    <td>{{= roomNum}}</td>
-                    <td>{{= isLock}}</td>
-                    <td>{{= imgNum}}</td>
-                    <td>{{= completeYear}}</td>
-                    <td  class="nowarp">
-                        <div><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">编辑</a></div>
-                    </td>
-                </tr>
-    </script>
+<script>
+    new Vue({
+        el: '#estateFrame',
+        data() {
+            return {
+                pickedIndex: 2,
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '回收站']
+            }
+        },
+
+        mounted() {
+
+        },
+        methods: {
+            hoverEven(data) {
+                this.pickedIndex = data;
+                console.log(data)
+            },
+
+            jumpUrl(index) {
+                // 跳转
+                switch (index) {
+                    case 0:
+                        window.location.href = '/bigestate/manage/list'
+                        break;
+                    case 1:
+                        window.location.href = '/estateManage/index'
+                        break;
+                    case 2:
+                        window.location.href = '/estateframe/manage/list'
+                        break;
+                    case 3:
+                        window.location.href = '/dictionaryManage/index'
+                        break;
+                    case 4:
+                        window.location.href = '/OpearteLog/index'
+                        break;
+                }
+            },
+        },
+    })
+</script>
+
+<script type="text/x-jquery-tmpl" id="tdEstateFrameInfoTmpl" length="11">
+            <tr>
+                <td><a href="/estateframe/building/manage/list?estateID={{= estateID}}">{{= estateName}}</a></td>
+                <td>{{= districtName}}</td>
+                <td>{{= businessZoneName}}</td>
+                <td>{{= gscopeName}}</td>
+                <td>{{= detailAddress}}</td>
+                <td>{{= buildingNum}}</td>
+                <td>{{= roomNum}}</td>
+                <td>{{= isLock}}</td>
+                <td>{{= imgNum}}</td>
+                <td>{{= completeYear}}</td>
+                <td  class="nowarp">
+                    <div><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">编辑</a></div>
+                </td>
+            </tr>
+</script>
 </html>
