@@ -20,13 +20,6 @@
             <jsp:include page="../../include/aside.jsp"/>
             <el-container>
                 <div class="layui-body" style="left: 0px">
-                    <div class="layui-tab">
-                        <ul class="layui-tab-title">
-                            <li class="layui-this">首页</li>
-                            <li>通盘房源</li>
-                            <li>房源详情</li>
-                        </ul>
-                    </div>
                     <div class="BuildingP">
                         <div id="font-one">栋座</div>
                     </div>
@@ -103,8 +96,22 @@
                         </div>
 
                         <div id="test"></div>
-                        <!-- 房间列表 -->
-                        <script type="text/x-jquery-tmpl" id="tableListtwoTmpl">
+
+
+                    </div>
+
+
+
+                </div>
+            </el-container>
+        </el-container>
+    </el-container>
+</div>
+
+
+</body>
+<!-- 房间列表 -->
+<script type="text/x-jquery-tmpl" id="tableListtwoTmpl">
                             <tr class='trRoom'><td colspan='11' class='tdRoom' id='tdRoom'>
                                 <div class="tableContent">
                                     <!-- <p>房间信息</p> -->
@@ -150,8 +157,8 @@
 
                         </script>
 
-                        <!-- 车位列表 -->
-                        <script type="text/x-jquery-tmpl" id="tableListthreeTmpl">
+<!-- 车位列表 -->
+<script type="text/x-jquery-tmpl" id="tableListthreeTmpl">
                             <tr class='trRoom'><td colspan='11' class='tdRoom' id='tdRoom'>
                                 <div class="tableContent">
                                     <!-- <p>房间信息</p> -->
@@ -188,10 +195,8 @@
 
                         </script>
 
-                    </div>
-
-                    <!-- 新增房间 -->
-                    <script type="text/x-jquery-tmpl" class="addRoomHtml">
+<!-- 新增房间 -->
+<script type="text/x-jquery-tmpl" class="addRoomHtml">
                             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
 
                                 <div class="contentTop-one2">
@@ -276,8 +281,8 @@
 
                     </script>
 
-                    <!-- 新增车位 -->
-                    <script type="text/x-jquery-tmpl" class="addCarportHtml">
+<!-- 新增车位 -->
+<script type="text/x-jquery-tmpl" class="addCarportHtml">
                             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
                                 <div class="contentTop-one2">
                                     <div class="layui-form-item">
@@ -315,8 +320,8 @@
 
                     </script>
 
-                    <!-- 新增栋座 -->
-                    <script type="text/x-jquery-tmpl" class="addBuildingHtmlTmpl">
+<!-- 新增栋座 -->
+<script type="text/x-jquery-tmpl" class="addBuildingHtmlTmpl">
                             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
 
                                 <div class="popHeader">
@@ -339,7 +344,7 @@
 
 
                     </script>
-                    <script type="text/x-jquery-tmpl" id="addBuildingHtmlContentTopTmpl">
+<script type="text/x-jquery-tmpl" id="addBuildingHtmlContentTopTmpl">
                                 <div class="contentTop">
                                     <div class="contentTop-one">
                                         <div class="layui-form-item">
@@ -404,8 +409,8 @@
 
                     </script>
 
-                    <!-- 编辑栋座 -->
-                    <script type="text/x-jquery-tmpl" class="batchEditHtml">
+<!-- 编辑栋座 -->
+<script type="text/x-jquery-tmpl" class="batchEditHtml">
                             <form class="layui-form layui-form-pane" action="" style="margin-top: 35px;    margin-left: 50px;">
                                 <div class="CheckBox">
                                     <div class="CheckBox-one">
@@ -467,8 +472,8 @@
 
                     </script>
 
-                    <!-- 楼层列表 -->
-                    <script type="text/x-jquery-tmpl" class="editFloorHtml">
+<!-- 楼层列表 -->
+<script type="text/x-jquery-tmpl" class="editFloorHtml">
                             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
                                 <div class="editBtns">
                                     <div class="addFloor">新增楼层</div>
@@ -516,8 +521,8 @@
 
                     </script>
 
-                    <!-- 楼层编辑 -->
-                    <script type="text/x-jquery-tmpl" class="tableEditHtml">
+<!-- 楼层编辑 -->
+<script type="text/x-jquery-tmpl" class="tableEditHtml">
                             <form class="layui-form layui-form-pane" action="" style="margin-left: 55px;margin-top: 35px;">
                                 <div class="CheckBox">
                                     <div class="CheckBox-one">
@@ -552,8 +557,8 @@
 
                     </script>
 
-                    <!-- 新增楼层 -->
-                    <script type="text/x-jquery-tmpl" class="addEstateHtml">
+<!-- 新增楼层 -->
+<script type="text/x-jquery-tmpl" class="addEstateHtml">
                             <form class="layui-form layui-form-pane" action="" style="margin-left:60px; margin-top: 35px;">
                                 <div class="CheckBox">
                                     <div class="CheckBox-one">
@@ -619,8 +624,8 @@
                     </script>
 
 
-                    <!-- 批量编辑楼层 -->
-                    <script type="text/x-jquery-tmpl" class="batchEditTwoHtml">
+<!-- 批量编辑楼层 -->
+<script type="text/x-jquery-tmpl" class="batchEditTwoHtml">
                             <form class="layui-form layui-form-pane" action="" style="margin-left:88px; margin-top: 35px;">
                                 <div class="CheckBox">
                                     <div class="CheckBox-one">
@@ -670,15 +675,6 @@
 
                     </script>
 
-
-                </div>
-            </el-container>
-        </el-container>
-    </el-container>
-</div>
-
-
-</body>
 
 <script type="text/x-jquery-tmpl" id="tdBuildingFloorInfoTmpl" length="8">
                             <tr>

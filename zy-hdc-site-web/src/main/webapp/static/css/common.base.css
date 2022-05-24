@@ -120,7 +120,8 @@ body{
     margin-right: 10px !important;
 }
 .main-top {
-    width: calc(105% - 81px) !important;
+    width: auto !important;
+    margin-right: 10px !important;
     height: 60px !important;
     line-height: 55px !important;
     background-color: #fff !important;
@@ -128,6 +129,14 @@ body{
     margin-left: 10px !important;
     padding-left: 10px !important;
     margin-top: 10px !important;
+}
+
+.main-middle{
+    margin-right: 10px;
+}
+
+.main-top-single{
+    margin-right: 10px !important;
 }
 
 .font-one,#font-one {

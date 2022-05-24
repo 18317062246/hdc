@@ -5,61 +5,112 @@
     <jsp:include page="../../../include/common.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/css/estateframe/building/room/managelist.css"/>
     <script type="text/javascript" src="/static/js/estateframe/building/room/managelist.js"></script>
+    <jsp:include page="../../../include/headNew.jsp"/>
 </head>
 <body>
-<jsp:include page="../../../include/topNew.jsp"/>
-<div class="layui-body" style="left: 0px">
-        <div class="layui-tab">
-            <ul class="layui-tab-title">
-                <li class="layui-this">首页</li>
-                <li>通盘房源</li>
-                <li>房源详情</li>
-            </ul>
+<div id="room">
+    <el-container>
+        <el-header style="height: 30px;background-color: #FFFFFF">
+            <img src="/static/img/maxPic.png" style="width: 40px">
+        </el-header>
+        <el-container>
+            <jsp:include page="../../../include/aside.jsp"/>
+            <el-container>
+                <div class="layui-body" style="left: 0px">
 
-        </div>
-        <div class="BuildingP">
-            <p>框架列表</p>
-        </div>
-        <div class="main-top-single">
-            <p class="main-top-one"><span id="districtName"></span> - <span id="zoneName"></span> - <span id="estateName"></span> - <span id="buildingName"></span></p>
-            <p class="main-top-two" >共<span id="roomCount"></span>间房间</p>
-        </div>
+                        <div class="BuildingP">
+                            <p>框架列表</p>
+                        </div>
+                        <div class="main-top-single">
+                            <p class="main-top-one"><span id="districtName"></span> - <span id="zoneName"></span> - <span id="estateName"></span> - <span id="buildingName"></span></p>
+                            <p class="main-top-two" >共<span id="roomCount"></span>间房间</p>
+                        </div>
 
-        <!-- 内容框卡片部分 -->
-        <div class="main-middle">
-            <div class="main-bottom-btns">
+                        <!-- 内容框卡片部分 -->
+                        <div class="main-middle">
+                            <div class="main-bottom-btns">
 
-                <form class="layui-form" action="">
-                    <div class="main-bottom-btns-add">批量编辑</div>
-                </form>
-                <form class="layui-form" action="">
-                    <div class="layoutPic">关联户型图</div>
-                </form>
-
-
-                <div class="layoutImgCancel" id="layoutImgCancel">取消户型图</div>
-            </div>
-
-            <div class="tableList layui-form">
-                <table class="layui-table" lay-even lay-skin="nob">
-                    <colgroup>
-                        <col width="10">
-                        <col width="130">
-                        <col>
-                    </colgroup>
-                    <thead id="theadRoomList">
-
-                    </thead>
-                    <tbody id="tbodyRoomList">
-
-                    </tbody>
-                </table>
-            </div>
-        </div>
+                                <form class="layui-form" action="">
+                                    <div class="main-bottom-btns-add">批量编辑</div>
+                                </form>
+                                <form class="layui-form" action="">
+                                    <div class="layoutPic">关联户型图</div>
+                                </form>
 
 
-        <!-- 户型图关联 -->
-        <script type="text/x-jquery-tmpl" class="layoutPicHtml" >
+                                <div class="layoutImgCancel" id="layoutImgCancel">取消户型图</div>
+                            </div>
+
+                            <div class="tableList layui-form">
+                                <table class="layui-table" lay-even lay-skin="nob">
+                                    <colgroup>
+                                        <col width="10">
+                                        <col width="130">
+                                        <col>
+                                    </colgroup>
+                                    <thead id="theadRoomList">
+
+                                    </thead>
+                                    <tbody id="tbodyRoomList">
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+            </el-container>
+        </el-container>
+    </el-container>
+</div>
+</body>
+<script>
+    new Vue({
+        el: '#room',
+        data() {
+            return {
+                pickedIndex: 0,
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '回收站']
+            }
+        },
+
+        mounted() {
+
+        },
+        methods: {
+            hoverEven(data) {
+                this.pickedIndex = data;
+                console.log(data)
+            },
+
+            jumpUrl(index) {
+                // 跳转
+                switch (index) {
+                    case 0:
+                        window.location.href = '/bigestate/manage/list'
+                        break;
+                    case 1:
+                        window.location.href = '/estateManage/index'
+                        break;
+                    case 2:
+                        window.location.href = '/estateframe/manage/list'
+                        break;
+                    case 3:
+                        window.location.href = '/dictionaryManage/index'
+                        break;
+                    case 4:
+                        window.location.href = '/OpearteLog/index'
+                        break;
+                }
+            },
+        },
+    })
+</script>
+
+<!-- 户型图关联 -->
+<script type="text/x-jquery-tmpl" class="layoutPicHtml" >
             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
                 <div class="selectBox">
                     <div class="layui-form-item">
@@ -106,8 +157,8 @@
             </form>
         </script>
 
-        <!-- 批量编辑 -->
-        <script type="text/x-jquery-tmpl" class="batchEditHtml" >
+<!-- 批量编辑 -->
+<script type="text/x-jquery-tmpl" class="batchEditHtml" >
             <form action="" class="layui-form layui-form-pane" style="width: 96%; margin: auto; margin-top: 30px;" screen-scroll-box="">
                 <table border="0" cellspacing="0" cellpadding="0" class="tb_addSchool">
                     <tr>
@@ -139,10 +190,6 @@
                 </div>
             </form>
         </script>
-    </div>
-</div>
-</div>
-
 <script id="tmplImage" type="text/x-jquery-tmpl">
 
                         <div class="layoutCard-one" houseTypeImgID="{{= houseTypeImgID}}" id="layoutCard-one">
@@ -179,5 +226,4 @@
 
     {{each(i,room) rooms}} <th><input column="{{= room.column}}" roomCode="{{= room.roomCode}}" type="checkbox" lay-skin="primary" name="columnCheckRoom" lay-filter="columnCheckRoom"/></th>  {{/each}}
 </script>
-</body>
 </html>
