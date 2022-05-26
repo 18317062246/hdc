@@ -434,6 +434,14 @@ public class EstatePo {
      * 房间数量
      **/
     public Integer houseNum;
+    /**
+     * 户型图数量
+     **/
+    public Integer houseTypeImgNum;
+    /**
+     * 楼盘数量
+     **/
+    public Integer estateNum;
 
 
     /**
