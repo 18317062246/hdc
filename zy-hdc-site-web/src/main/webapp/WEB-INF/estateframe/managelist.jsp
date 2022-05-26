@@ -163,7 +163,7 @@
                 <td><a  class='edit' href="/estateframe/building/manage/list?estateID={{= estateID}}">{{= buildingNum}}</a></td>
                 <td>{{= roomNum}}</td>
                 <td>{{= isLock}}</td>
-                <td>{{= imgNum}}</td>
+                <td>{{= houseTypeImgNum}}/{{= imgNum}}</td>
                 <td>{{= completeYear}}</td>
                 <td>{{= createTime}}</td>
                 <td  class="nowarp">

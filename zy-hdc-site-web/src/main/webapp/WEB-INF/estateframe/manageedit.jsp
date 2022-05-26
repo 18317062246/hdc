@@ -44,11 +44,11 @@
                                     </div>
                                     <div class="selectStyle">
                                         <div class="layui-inline marginRight">
-                                            <p class="lableTop">城区名称：</p>
-                                            <select class="selects" name="districtID" lay-verify="required" lay-reqtext="必选"  id="districtID"
-                                                    lay-filter="districtID">
-                                                <option value="">行政区</option>
+                                            <p class="lableTop">城市名称：</p>
+                                            <select class="selects" name="cityID" id="cityID" lay-verify="required" lay-reqtext="必选"  lay-filter="cityID">
+                                                <option value="">城市</option>
                                             </select>
+
 
                                             <p class="lableTop">官网城区：</p>
                                             <select class="selects" name="webDistrictID" lay-verify="required" lay-reqtext="必选"  id="webDistrictID"
@@ -63,9 +63,10 @@
                                         </div>
 
                                         <div class="layui-inline marginRight">
-                                            <p class="lableTop">城市名称：</p>
-                                            <select class="selects" name="cityID" id="cityID" lay-verify="required" lay-reqtext="必选"  lay-filter="cityID">
-                                                <option value="">城市</option>
+                                            <p class="lableTop">城区名称：</p>
+                                            <select class="selects" name="districtID" lay-verify="required" lay-reqtext="必选"  id="districtID"
+                                                    lay-filter="districtID">
+                                                <option value="">行政区</option>
                                             </select>
 
                                             <p class="lableTop">地理片区：</p>

@@ -658,6 +658,12 @@ public class DictionaryService {
         return result;
     }
 
+    public PagingResult<EnumItemPo> queryEnumItemPosNew(SearchEnumItemRequest request) {
+        DataResult<List<EnumItemPo>> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
+        return  ConvertUtils.EnumItemPosToEnumItemPos(result);
+    }
+
     public DataResult<List<EnumItemPo>> queryPropertyUsageEnumItemPos(List<String> propertyUsages) {
         List<EnumItemPo> enumItemPos=new ArrayList<>();
         SearchEnumItemRequest searchEnumItemRequest =new SearchEnumItemRequest();

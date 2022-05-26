@@ -66,9 +66,7 @@ public class CommunityInfoView {
      */
     private Integer propertyNumber;
 
-    /**
-     * 照片
-     */
+
     private Integer imgNum;
 
     /**
@@ -112,4 +110,8 @@ public class CommunityInfoView {
      * 更新用户名称
      **/
     private String updateUserName;
+
+    private Integer houseTypeImgNum;
+
+
 }
