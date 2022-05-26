@@ -20,32 +20,60 @@
                         <div class="app-main-top"><span class="header-search-left">楼盘字典</span></div>
                         <!-- 各种表单选择框 -->
                         <div class="app-main-head">
-                            <el-select size="mini" clearable placeholder="城市">
-                            </el-select>
-                            <el-select size="mini" clearable placeholder="行政区" v-model="districtID">
-                                <c:forEach items="${districtViewModel}" var="model">
-                                    <el-option value="${model.districtID}" label="${model.districtName}"></el-option>
-                                </c:forEach>
-                            </el-select>
-                            <el-select size ="mini" clearable placeholder="地理片区">
-                            </el-select>
-                            <el-select size="mini" clearable placeholder="类型">
-                            </el-select>
-                            <el-select size="mini" clearable placeholder="物业用途">
-                            </el-select>
-                            <el-select size="mini" clearable placeholder="地铁线路" v-model="lineID">
-                                <c:forEach items="${linePos}" var="linePo">
-                                    <el-option value="${linePo.lineID}" label="${linePo.lineName}"></el-option>
-                                </c:forEach>
-                            </el-select>
-                            <el-select size="mini" clearable placeholder="楼盘名" class="element-style">
-                            </el-select>
-
-                            <el-select size="mini" clearable placeholder="对口学校" class="element-style">
-                            </el-select>
-
-                            <el-button type="danger" size="mini" @click="searchEstateApi">搜索</el-button>
-                            <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
+                            <el-row :gutter="20">
+                                <el-col :span="4">
+                                    <el-select size="mini" clearable placeholder="城市" v-model="cityValue">
+                                        <el-option
+                                                v-for="item in citys"
+                                                :key="item.cityID"
+                                                :label="item.cityName"
+                                                :value="item.cityID">
+                                        </el-option>
+                                    </el-select>
+                                </el-col>
+                                <el-col :span="4">
+                                    <el-select size="mini" clearable placeholder="行政区" v-model="districtID">
+                                        <c:forEach items="${districtViewModel}" var="model">
+                                            <el-option value="${model.districtID}" label="${model.districtName}"></el-option>
+                                        </c:forEach>
+                                    </el-select>
+                                </el-col>
+                                <el-col :span="4">
+                                    <el-select size ="mini" clearable placeholder="地理片区"></el-select>
+                                </el-col>
+                                <el-col :span="4">
+                                    <el-select size="mini" clearable placeholder="类型"></el-select>
+                                </el-col>
+                                <el-col :span="4">
+                                    <el-select size="mini" clearable placeholder="物业用途" v-model="propertyUsageValue">
+                                        <el-option
+                                                v-for="item in propertyUsages"
+                                                :key="item.enumItemID"
+                                                :label="item.enumItemName"
+                                                :value="item.enumItemID">
+                                        </el-option>
+                                    </el-select>
+                                </el-col>
+                                <el-col :span="4">
+                                    <el-select size="mini" clearable placeholder="地铁线路" v-model="lineID">
+                                        <c:forEach items="${linePos}" var="linePo">
+                                            <el-option value="${linePo.lineID}" label="${linePo.lineName}"></el-option>
+                                        </c:forEach>
+                                    </el-select>
+                                </el-col>
+                            </el-row>
+                            <el-row :gutter="20" style="padding: 10px 0;">
+                                <el-col :span="4">
+                                    <el-select size="mini" clearable placeholder="对口学校"></el-select>
+                                </el-col>
+                                <el-col :span="4">
+                                    <el-input size="mini" clearable placeholder="楼盘名" v-model="estateName" style="width: 250px"></el-input>
+                                </el-col>
+                                <el-col :span="12" push="2">
+                                    <el-button type="danger" size="mini" @click="searchEstateApi">搜索</el-button>
+                                    <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
+                                </el-col>
+                            </el-row>
                         </div>
                         <!-- 下方表格 -->
                         <div class="app-main-middle">
@@ -97,23 +125,67 @@
                 estateTableData: [],
                 estateTotal: 0,
                 pickedIndex: 1,
-                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '回收站']
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '回收站'],
+                citys: '',
+                cityValue: '',
+                propertyUsages: '',
+                propertyUsageValue: '',
+                estateName:'',
             }
         },
 
         mounted() {
-            this.searchEstateApi()
+            this.searchEstateApi();
+            this.searchCityList();
+            this.searchPropertyUsage();
         },
         methods: {
+            searchCityList() {
+                let datas = {
+                }
+                const url = '/dictionary/city/list';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data;
+                        this.citys = result.data;
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
+            searchPropertyUsage() {
+                let datas = {
+                    enumName: "PropertyUsage",
+                    isShow: true
+                }
+                const url = '/dictionary/enumitem/list';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data;
+                        this.propertyUsages = result.data;
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
             // 重置
             resetEstateForm() {
                 this.districtID = '';
                 this.lineID = '';
+                this.cityValue = '';
+                this.estateName = '';
+                this.propertyUsageValue = '';
                 this.searchEstateApi()
             },
-            //请求列表数据接口
             searchEstateApi() {
                 let datas = {
+                    cityId: this.cityValue,
+                    propertyUsages: [],
+                    estateName: this.estateName,
                     districtID: this.districtID,
                     lineID: this.lineID,
                     pageIndex: this.currentPage,

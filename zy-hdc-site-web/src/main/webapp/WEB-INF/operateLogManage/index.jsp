@@ -215,13 +215,13 @@
                 // 跳转
                 switch (index) {
                     case 0:
-                        window.location.href = ''
+                        window.location.href = '/bigestate/manage/list'
                         break;
                     case 1:
                         window.location.href = '/estateManage/index'
                         break;
                     case 2:
-                        window.location.href = ''
+                        window.location.href = '/estateframe/manage/list'
                         break;
                     case 3:
                         window.location.href = '/dictionaryManage/index'
