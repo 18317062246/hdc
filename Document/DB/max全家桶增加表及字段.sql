@@ -502,6 +502,9 @@ ALTER TABLE [dbo].[EST_Estate] ADD IsOnlyRent  BIT NULL DEFAULT ((0))
 --官网名称
 ALTER TABLE [dbo].[EST_Estate] ADD EstateWebName  NVARCHAR(100) NULL 	
 
+-- 禁止放盘
+ALTER TABLE [dbo].[EST_Estate] ADD NoPublic  BIT NULL DEFAULT ((0))
+
 
 
 -- 学校表增加字段
