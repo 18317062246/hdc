@@ -81,5 +81,35 @@ public class CommunityInfoView {
      */
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd" , timezone = "GMT+8")
-    public Date completeYear ;
+    private Date completeYear ;
+
+    /**
+     * 楼盘数
+     */
+    private Integer estateNum;
+
+    /**
+     * 房间数量
+     **/
+    private Integer houseNum;
+
+    /**
+     * 创建日期(时间戳)
+     **/
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date createTime;
+
+    /**
+     * 更新日期(时间戳)
+     **/
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    private Date updateTime;
+
+
+    /**
+     * 更新用户名称
+     **/
+    private String updateUserName;
 }

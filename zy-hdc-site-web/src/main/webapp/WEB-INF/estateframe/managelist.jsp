@@ -88,6 +88,7 @@
                                 <th>锁定</th>
                                 <th>楼盘图/户型图</th>
                                 <th>竣工年代</th>
+                                <th>新增时间</th>
                                 <th>操作</th>
                             </tr>
                             </thead>
@@ -154,18 +155,22 @@
 
 <script type="text/x-jquery-tmpl" id="tdEstateFrameInfoTmpl" length="11">
             <tr>
-                <td><a href="/estateframe/building/manage/list?estateID={{= estateID}}">{{= estateName}}</a></td>
+                <td><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">{{= estateName}}</a></td>
                 <td>{{= districtName}}</td>
                 <td>{{= businessZoneName}}</td>
                 <td>{{= gscopeName}}</td>
                 <td>{{= detailAddress}}</td>
-                <td>{{= buildingNum}}</td>
+                <td><a  class='edit' href="/estateframe/building/manage/list?estateID={{= estateID}}">{{= buildingNum}}</a></td>
                 <td>{{= roomNum}}</td>
                 <td>{{= isLock}}</td>
                 <td>{{= imgNum}}</td>
                 <td>{{= completeYear}}</td>
+                <td>{{= createTime}}</td>
                 <td  class="nowarp">
-                    <div><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">编辑</a></div>
+<%--                    <div><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">编辑</a></div>--%>
+                    <div><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">图片</a></div>
+                    <div><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">转移区域</a></div>
+                    <div onclick="del(this)" estateID="{{= estateID}}" class="edit">删除</div>
                 </td>
             </tr>
 </script>

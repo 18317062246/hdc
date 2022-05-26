@@ -140,6 +140,11 @@ public class ConvertUtils {
             view.setBusinessZoneName(model.getZoneName());
             view.setEstateSchoolNum(model.getSchoolIds()==null?0: model.getSchoolIds().size());
             view.setCompleteYear(model.getCompletedYear());
+            view.setEstateNum(0);
+            view.setHouseNum(model.getHouseNum());
+            view.setCreateTime(model.getCreateTime());
+            view.setUpdateTime(model.getUpdateTime());
+            view.setUpdateUserName(model.getUpdateUserName());
             return view;
         };
         PagingResult<CommunityInfoView> pagingResult = DataResultPageInfoToPagingResult(dataResult, callbackFunction);

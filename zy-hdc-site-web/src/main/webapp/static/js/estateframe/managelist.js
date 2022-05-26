@@ -176,6 +176,18 @@ $(function () {
     });
 })
 
+var del=function (obj){
+    alert(1)
+    var estateID = $(obj).attr("estateID");
+    var ids=[];
+    ids.push(estateID);
+    buttonAjax(obj.target,  function (callback) {
+        ajaxDataResult($,"/bigestate/delete",{ "ids": ids},function (data) {
+            callback();
+            queryEstateFrameInfoList(null, null, render);
+        })
+    })
+}
 
 var render=function (data) {
     var laypage = layui.laypage;
