@@ -547,5 +547,11 @@ ALTER TABLE [dbo].[EST_Building] ADD EstateBusinessType [int] NOT NULL DEFAULT (
 
 --楼层 楼盘商业类型(1:住宅,2:商业:3写字楼)
 ALTER TABLE [dbo].[EST_BuildingFloor] ADD EstateBusinessType [int] NOT NULL DEFAULT ((0))
+
+
+-- 楼盘户型图数量
+ALTER TABLE [dbo].[Est_EstateStatistics] ADD HouseTypeImgNum [int] NOT NULL DEFAULT ((0))
+--大楼盘子盘数量
+ALTER TABLE [dbo].[Est_EstateStatistics] ADD EstateNum [int] NOT NULL DEFAULT ((0))
  
  

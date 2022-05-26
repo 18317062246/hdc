@@ -93,6 +93,8 @@
       ,E.[BuildingNum]
       ,E.[ImgNum]
       ,E.[HouseNum]
+      ,E.[HouseTypeImgNum]
+      ,E.[EstateNum]
       ,E.[IsPublic]
       ,E.[DwellingType]
       ,E.[ArchitecturalStructure]
