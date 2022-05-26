@@ -3,8 +3,11 @@ package com.hdc.web.service;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
+import com.hdc.entity.dto.request.building.SearchBuildingRequest;
 import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
 import com.hdc.entity.dto.request.estate.SearchEstateRequest;
+import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.web.utils.RestTemplateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,4 +37,15 @@ public class EstateService {
         return result;
     }
 
+    public DataResult<PageInfo<BuildingPo>> searchBuilding(SearchBuildingRequest request) {
+        DataResult<PageInfo<BuildingPo>> result = new DataResult<PageInfo<BuildingPo>>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_SEARCHBUILDING, request, result.getClass());
+        return result;
+    }
+
+    public DataResult<BuildingPo> getBuildingById(GetBuildingByIdRequest request) {
+        DataResult<BuildingPo>  result = new DataResult<BuildingPo> ();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_GETBUILDINGBYID, request, result.getClass());
+        return result;
+    }
 }
