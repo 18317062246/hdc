@@ -365,6 +365,11 @@ public class EstatePo {
     public Boolean isPublic;
 
     /**
+     * 禁止放盘
+     **/
+    public Boolean noPublic;
+
+    /**
      * 梯户楼
      **/
     public Integer elevatorUnitNumber;

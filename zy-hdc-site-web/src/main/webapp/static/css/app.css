@@ -82,3 +82,6 @@ li {
 a {
 	text-decoration: none;
 }
+.el-form-item__label {
+	font-size: 12px;
+}

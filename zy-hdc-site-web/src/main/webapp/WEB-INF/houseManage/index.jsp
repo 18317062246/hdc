@@ -79,8 +79,10 @@
                         <div class="app-main-middle">
                             <el-table :data="estateTableData" stripe style="width: 100%" size="mini">
                                 <el-table-column prop="estateName" label="楼盘名称">
-                                    <template slot-scope="estateTableData">
-                                        <a :href="'/estateManage/getEstateById?estateId='+estateTableData.row.estateID+''" target="_blank">{{estateTableData.row.estateName}}</a>
+                                    <template slot-scope="scope">
+                                        <el-button type="text" size="mini" @click="getEstateById(scope.row.estateID)">
+                                            {{scope.row.estateName}}
+                                        </el-button>
                                     </template>
                                 </el-table-column>
                                 <el-table-column prop="districtName" label="城区"></el-table-column>
@@ -140,6 +142,10 @@
             this.searchPropertyUsage();
         },
         methods: {
+            getEstateById(estateId) {
+                window.open('/estateManage/getEstateById?estateId='+estateId);
+            },
+
             searchCityList() {
                 let datas = {
                 }

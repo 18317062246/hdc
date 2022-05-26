@@ -121,6 +121,7 @@
       ,E.[EstateWebName]
       ,E.[PropertyUsagesStr]
       ,E.[SchoolCount]
+      ,E.[NoPublic]
     </sql>
     <sql id="spParams">
       @CityID=#{cityID},
@@ -238,7 +239,8 @@
       @BusinessDistrictID=#{businessDistrictID},
       @IsEstateImgLock=#{isEstateImgLock},
       @IsOnlyRent=#{isOnlyRent},
-      @EstateWebName=#{estateWebName}
+      @EstateWebName=#{estateWebName},
+      @NoPublic=#{noPublic}
     </sql>
     <sql id="searchByCriteriaWhere">
         WHERE  [IsDelete] = 0 AND [IsRecycleBin] = 0

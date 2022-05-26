@@ -148,7 +148,7 @@ public class BuildingController {
      * 获取和楼盘端口一致的栋座
      */
     @ApiOperation(value = "获取和楼盘端口一致的栋座")
-    @PostMapping("searchBuildingByEstatePeerCompanyR")
+    @PostMapping("searchBuildingByEstatePeerCompany")
     @ResponseBody
     public DataResult<PageInfo<BuildingPo>> searchBuildingByEstatePeerCompany(@RequestBody SearchBuildingByEstatePeerCompanyRequest request) {
         return DataResult.Success(buildingService.searchBuildingByEstatePeerCompany(request));
