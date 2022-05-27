@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import java.util.List;
+
 /**
  * 回收站服务接口
  * */
@@ -34,6 +36,19 @@ public class RecycleBinController {
     @ResponseBody
     public DataResult<PageInfo<RecycleBinPo>> searchRecycleBin(@RequestBody SearchRecycleBinRequest request) {
         return DataResult.Success(recycleBinService.searchRecycleBin(request));
+    }
+
+    /**
+     * 回收站搜索
+     */
+    @ApiOperation(value = "回收站搜索")
+    @PostMapping("searchRecycleBins")
+    @ResponseBody
+    public DataResult<List<RecycleBinPo>> searchRecycleBins(@RequestBody SearchRecycleBinRequest request) {
+        List<RecycleBinPo> recycleBinPos = recycleBinService.searchRecycleBins(request);
+        DataResult<List<RecycleBinPo>> result= DataResult.Success(recycleBinPos);
+        result.total = recycleBinPos.get(0) != null ? recycleBinPos.get(0).getTotalCount() : 0;
+        return result;
     }
 
     /**
