@@ -20,11 +20,28 @@
             <el-container>
                 <el-main class="app-main">
                     <div>
-                        <div class="app-main-head">
-                            <el-descriptions title="${estatePo.estateName}">
-                                <el-descriptions-item label="楼盘地址">${estatePo.districtName}-${estatePo.gscopeName} / ${estatePo.detailAddress}</el-descriptions-item>
-                                <el-descriptions-item label="楼盘编号">${estatePo.estateCode}</el-descriptions-item>
-                            </el-descriptions>
+                        <div class="app-main-head" style="height: 80px">
+
+                            <div class="main-title">
+                                <div class="font-one"><p>${estatePo.estateName}</p></div>
+                                <div class="font-two"><p>【${estatePo.estateName}】</p></div>
+                                <!-- 图标 -->
+                                <div class="lockBox">
+                                    <div class="lock">
+                                        <img src="${estatePo.isEstateImgLock} == 'true' ? '/static/img/lock.png' : '' ">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="title">
+                                <div class="one-font">
+                                    <span>${estatePo.districtName}-${estatePo.gscopeName} / ${estatePo.detailAddress}</span>
+                                    <span class="loupanNo">楼盘编号：${estatePo.estateCode}</span>
+                                </div>
+                            </div>
+<%--                            <el-descriptions title="${estatePo.estateName}">--%>
+<%--                                <el-descriptions-item label="楼盘地址">${estatePo.districtName}-${estatePo.gscopeName} / ${estatePo.detailAddress}</el-descriptions-item>--%>
+<%--                                <el-descriptions-item label="楼盘编号">${estatePo.estateCode}</el-descriptions-item>--%>
+<%--                            </el-descriptions>--%>
                         </div>
                         <div class="app-main-middle">
                             <div class="sampleImg"><img src="/static/img/sampleImg.png"></div>
@@ -72,7 +89,7 @@
                                     <el-form>
                                         <el-row>
                                             <el-col :span="24" :push="20">
-                                                <el-button type="danger" size="mini" @click="">编辑</el-button>
+                                                <el-button size="mini" @click="">编辑</el-button>
                                             </el-col>
                                         </el-row>
                                         <el-row :gutter="10">
@@ -113,7 +130,7 @@
                                     <el-form>
                                         <el-row>
                                             <el-col :span="24" :push="20">
-                                                <el-button type="danger" size="mini" @click="">编辑</el-button>
+                                                <el-button size="mini" @click="">编辑</el-button>
                                             </el-col>
                                         </el-row>
                                         <el-row :gutter="10">
@@ -313,7 +330,7 @@
                 buildingPoTotal: 0,
                 activeName: 'first',
                 pickedIndex: 1,
-                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '回收站'],
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '小区图管理', '户型图管理', '操作日志', '回收站'],
                 buildingForm: {
                     buildingName: '',
                     certName: '',
@@ -482,7 +499,19 @@
                         window.location.href = '/dictionaryManage/index'
                         break;
                     case 4:
+                        window.location.href = ''
+                        break
+                    case 5:
+                        window.location.href = ''
+                        break
+                    case 6:
+                        window.location.href = ''
+                        break;
+                    case 7:
                         window.location.href = '/OpearteLog/index'
+                        break;
+                    case 8:
+                        window.location.href = '/recycleBin/estate-recycle-bin'
                         break;
                 }
             },
