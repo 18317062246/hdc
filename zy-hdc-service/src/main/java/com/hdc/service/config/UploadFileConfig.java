@@ -9,6 +9,8 @@ import org.springframework.context.annotation.Configuration;
 public class UploadFileConfig {
     @Value("${hdc.upload.uploadPath}")
     public String uploadPath;
+    @Value("${hdc.upload.imageUrl}")
+    public String imageUrl;
     @Value("${hdc.upload.fileUrl}")
     public String fileUrl;
     @Value("${hdc.upload.imageMinHeight}")

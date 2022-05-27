@@ -31,7 +31,7 @@ public class ImageService {
      */
     public FileResponse uploadFile(MultipartFile file) throws IOException {
         FileResponse fileResponse = new FileResponse();
-        String filePath = restTemplateUtils.uploadFile(uploadFileConfig.getFileUrl(), file);
+        String filePath = restTemplateUtils.uploadFile(uploadFileConfig.getUploadPath(), file);
         fileResponse.setFileUrl(uploadFileConfig.getFileUrl() + filePath);
         return fileResponse;
     }
@@ -76,7 +76,7 @@ public class ImageService {
                 Throwable throwable = new Throwable("错误数据，请尝试重试！");
                 throw new RuntimeException(throwable);
             }
-            String fileUrl = uploadFileConfig.getFileUrl() + filePath;
+            String fileUrl = uploadFileConfig.getImageUrl() + filePath;
             fileResponse.setFileUrl(fileUrl);
             return fileResponse;
         } else {
