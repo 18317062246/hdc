@@ -161,8 +161,8 @@ body {
 }
 .main-title {
     display: flex;
-    flex-direction: row;
-    width: 1500px;
+    /*flex-direction: row;*/
+    width: 1200px;
 }
 .layui-tab {
     /* width: 1420px; */

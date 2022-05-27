@@ -5,7 +5,6 @@
 <head>
     <title>操作日志</title>
     <jsp:include page="../include/headNew.jsp"/>
-<%--    <script type="text/javascript" src="/static/js/Estate/EstateMgrHome.js"></script>--%>
     <style>
     </style>
 </head>
@@ -110,8 +109,8 @@
                 OpertionType:'',
                 OpertionTypes:[],
                 keyword:'',
-                pickedIndex: 4,
-                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '回收站'],
+                pickedIndex: 7,
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '小区图管理', '户型图管理', '操作日志', '回收站'],
             }
         },
         mounted() {
@@ -227,7 +226,19 @@
                         window.location.href = '/dictionaryManage/index'
                         break;
                     case 4:
+                        window.location.href = ''
+                        break
+                    case 5:
+                        window.location.href = ''
+                        break
+                    case 6:
+                        window.location.href = ''
+                        break;
+                    case 7:
                         window.location.href = '/OpearteLog/index'
+                        break;
+                    case 8:
+                        window.location.href = '/recycleBin/estate-recycle-bin'
                         break;
                 }
             },

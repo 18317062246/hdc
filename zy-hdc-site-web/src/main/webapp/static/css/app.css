@@ -64,10 +64,10 @@ li {
 	height: 28px;
 	font-size: 12px;
 	font-weight: bold;
-	min-width: 80px;
+	width: 50%;
 	color: #fff;
 	line-height: 28px;
-	text-align: center;
+	text-align: left;
 }
 .test ul {
 	display: flex;
@@ -79,6 +79,11 @@ li {
 	cursor: pointer;
 	background: rgb(179,49,54);
 }
+.menuItem {
+	max-width: 60%;
+	margin: auto;
+}
+
 a {
 	text-decoration: none;
 }

@@ -7,7 +7,9 @@
                     <div class="test">
                         <ul>
                             <li :class="{hoverStyle: pickedIndex == index}" v-for="(item, index) in listData" :key="index"
-                                @click="jumpUrl(index)" @mouseenter="hoverEven(index)">{{item}}</li>
+                                @click="jumpUrl(index)" @mouseenter="hoverEven(index)">
+                                <div class="menuItem">{{item}}</div>
+                            </li>
                         </ul>
                     </div>
                     <div slot="reference">
@@ -17,22 +19,5 @@
                 </el-popover>
             </li>
         </ul>
-
-<%--        <div class="menu-wrapper">--%>
-<%--            <a href="/bigestate/manage/list">--%>
-<%--                <li class="el-menu-item">--%>
-<%--                    <div class="el-icon-office-building"></div>--%>
-<%--                    <div style="width: 34px;white-space: normal;font-size: 12px;margin-top: 4px;line-height: 16px;font-weight: 700;">大盘列表</div>--%>
-<%--                </li>--%>
-<%--            </a>--%>
-<%--        </div>--%>
-<%--        <div class="menu-wrapper">--%>
-<%--            <a href="/estateframe/manage/list">--%>
-<%--                <li class="el-menu-item">--%>
-<%--                    <div class="el-icon-box"></div>--%>
-<%--                    <div style="width: 34px;white-space: normal;font-size: 12px;margin-top: 4px;line-height: 16px;font-weight: 700;">楼盘框架</div>--%>
-<%--                </li>--%>
-<%--            </a>--%>
-<%--        </div>--%>
     </div>
 </el-aside>

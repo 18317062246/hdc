@@ -5,9 +5,6 @@
 <head>
     <title>回收站</title>
     <jsp:include page="../include/headNew.jsp"/>
-<%--    <script type="text/javascript" src="/static/js/Estate/EstateMgrHome.js"></script>--%>
-    <style>
-    </style>
 </head>
 <body>
 <div id="app">
@@ -18,56 +15,70 @@
         <el-container class="el-container">
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
-                <el-main class="main">
+                <el-main class="app-main">
                     <div>
-                        <div class="main-top"><span class="header-search-left">回收站</span></div>
+                        <div class="app-main-top"><span class="header-search-left">回收站</span></div>
                         <!-- 各种表单选择框 -->
-                        <div class="main-head">
-                            <el-select size="mini" clearable placeholder="全部行政区" v-model="districtId" @change="initSelect2">
-                                <el-option v-for="obj1 in districts"
-                                           :value="obj1.districtID"
-                                           :label="obj1.districtName"
-                                           :key="obj1.districtID">
-                                </el-option>
-                            </el-select>
-                            <el-select size="mini" clearable placeholder="全部地理片区" v-model="zoneId">
-                                <el-option v-for="obj1 in zones"
-                                           :value="obj1.zoneID"
-                                           :label="obj1.zoneName"
-                                           :key="obj1.zoneID">
-                                </el-option>
-                            </el-select>
-                            <el-select size="mini" clearable placeholder="全部" v-model="marketLevel">
-                                <el-option value="2">一手代理楼盘</el-option>
-                                <el-option value="3">二手楼盘</el-option>
-                            </el-select>
-                            房源keyid:
-                            <div style="display: inline-block;width: 200px;">
-                                <el-input placeholder="请输入房源keyid" v-model="aplusId" size="mini"></el-input>
-                            </div>
-                            <br>
-                            楼盘名：
-                            <div style="display: inline-block;width: 200px;">
-                                <el-input placeholder="请输入楼盘名称" v-model="estateNameMatch" size="mini"></el-input>
-                            </div>
-                            栋座单元：
-                            <div style="display: inline-block;width: 200px;">
-                                <el-input placeholder="请输入栋座单元" v-model="buildingNameMatch" size="mini"></el-input>
-                            </div>
-                            房号：
-                            <div style="display: inline-block;width: 200px;">
-                                <el-input placeholder="请输入房间号" v-model="roomNoMatch" size="mini"></el-input>
-                            </div>
-                            <el-button type="danger" size="mini" @click="searchRecycleBinApi">搜索</el-button>
-                            <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
+                        <div class="app-main-head">
+                            <el-row type="flex">
+                                <el-col :span="4">
+                                    <el-select size="mini" clearable placeholder="行政区" v-model="districtId" @change="initSelect2">
+                                        <el-option v-for="obj1 in districts"
+                                                   :value="obj1.districtID"
+                                                   :label="obj1.districtName"
+                                                   :key="obj1.districtID">
+                                        </el-option>
+                                    </el-select>
+                                </el-col>
+                                <el-col :span="4">
+                                    <el-select size="mini" clearable placeholder="地理片区" v-model="zoneId">
+                                        <el-option v-for="obj1 in zones"
+                                                   :value="obj1.zoneID"
+                                                   :label="obj1.zoneName"
+                                                   :key="obj1.zoneID">
+                                        </el-option>
+                                    </el-select>
+                                </el-col>
+                                <el-col :span="4">
+                                    <el-select size="mini" clearable placeholder="楼盘" v-model="marketLevel">
+                                        <el-option value="1">全部</el-option>
+                                        <el-option value="2">一手代理楼盘</el-option>
+                                        <el-option value="3">二手楼盘</el-option>
+                                    </el-select>
+                                </el-col>
+                                <el-col :span="6">
+                                    <div style="display: inline-block;width: 300px;">
+                                        <el-input placeholder="请输入房源keyId" v-model="aplusId" size="mini"></el-input>
+                                    </div>
+                                </el-col>
+                                <el-col :span="6">
+                                    <div style="display: inline-block;width: 300px;">
+                                        <el-input placeholder="请输入楼盘名称" v-model="estateNameMatch" size="mini"></el-input>
+                                    </div>
+                                </el-col>
+                            </el-row>
+
+                            <el-row type="flex" style="padding: 10px 0;">
+                                <el-col :span="6">
+                                    <div style="display: inline-block;width: 300px;">
+                                        <el-input placeholder="请输入栋座单元" v-model="buildingNameMatch" size="mini"></el-input>
+                                    </div>
+                                </el-col>
+                                <el-col :span="6">
+                                    <div style="display: inline-block;width: 300px;">
+                                        <el-input placeholder="请输入房间号" v-model="roomNoMatch" size="mini"></el-input>
+                                    </div>
+                                </el-col>
+                                <el-col :span="6">
+                                    <el-button type="danger" size="mini" @click="searchRecycleBinApi">搜索</el-button>
+                                    <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
+                                </el-col>
+                            </el-row>
                         </div>
                         <!-- 下方表格 -->
-                        <div class="main-middle">
-                            <el-table :data="RecycleTableData" stripe style="width: 100%" size="mini"
-                                      @selection-change="handleSelectionChange">>
-                                <el-table-column
-                                        type="selection">
-                                </el-table-column>
+                        <div class="app-main-middle">
+                            <el-table :data="RecycleTableData" stripe style="width: 100%" size="mini" @selection-change="handleSelectionChange">>
+                                <el-table-column type="selection" width="55" align="center"> </el-table-column>
                                 <el-table-column prop="districtName" label="行政区"></el-table-column>
                                 <el-table-column prop="zoneName" label="地理片区"></el-table-column>
                                 <el-table-column prop="houseID" label="房源编号"></el-table-column>
@@ -131,11 +142,12 @@
                 buildingNameMatch:'',
                 districts:[],
                 zones:[],
-
+                dialogVisible: false,
 
                 RecycleTableData:[],
                 RecycleTotal:0,
-
+                pickedIndex: 8,
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '小区图管理', '户型图管理', '操作日志', '回收站'],
             }
         },
         mounted() {
@@ -251,6 +263,42 @@
             },
             del(status,data){
 
+            },
+            hoverEven(data) {
+                this.pickedIndex = data;
+            },
+
+            jumpUrl(index) {
+                // 跳转
+                switch (index) {
+                    case 0:
+                        window.location.href = '/bigestate/manage/list'
+                        break;
+                    case 1:
+                        window.location.href = '/estateManage/index'
+                        break;
+                    case 2:
+                        window.location.href = '/estateframe/manage/list'
+                        break;
+                    case 3:
+                        window.location.href = '/dictionaryManage/index'
+                        break;
+                    case 4:
+                        window.location.href = ''
+                        break
+                    case 5:
+                        window.location.href = ''
+                        break
+                    case 6:
+                        window.location.href = ''
+                        break;
+                    case 7:
+                        window.location.href = '/OpearteLog/index'
+                        break;
+                    case 8:
+                        window.location.href = '/recycleBin/estate-recycle-bin'
+                        break;
+                }
             },
         },
     })
