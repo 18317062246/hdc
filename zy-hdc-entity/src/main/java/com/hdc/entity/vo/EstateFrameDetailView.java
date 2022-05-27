@@ -119,4 +119,5 @@ public class EstateFrameDetailView {
     private String cbx3;
     private String cbx4;
     private String cbx5;
+    private String cbx6;
 }

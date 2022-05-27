@@ -212,6 +212,8 @@ th{
 
 .edit{
     color: #409EFF !important;
+    margin-right: 5px !important;
+    cursor:pointer;
 }
 
 body ,tr ,div ,span, td ,th, a {
