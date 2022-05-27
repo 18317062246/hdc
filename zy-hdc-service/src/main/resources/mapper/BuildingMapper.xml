@@ -127,10 +127,10 @@
         <if test="propertyManagementFee!=null">
         @PropertyManagementFee = #{propertyManagementFee},
         </if>
-        <if test="longitudes!=null">
+        <if test="longitudes!=null and longitudes>0">
         @Longitudes = #{longitudes},
         </if>
-        <if test="latitudes!=null">
+        <if test="latitudes!=null and latitudes>0">
         @Latitudes = #{latitudes},
         </if>
         <if test="completeYear!=null">
@@ -172,12 +172,6 @@
         <if test="roomNoRule!=null">
         @RoomNoRule = #{roomNoRule},
         </if>
-        <if test="updateUserName!=null">
-        @UserName = #{updateUserName},
-        </if>
-        <if test="updateUserNo!=null">
-        @UserNo = #{updateUserNo},
-        </if>
         <if test="electricityType!=null">
         @ElectricityType = #{electricityType},
         </if>
@@ -208,7 +202,15 @@
         <if test="propertyManagementFeeDesc!=null">
         @PropertyManagementFeeDesc= #{propertyManagementFeeDesc},
         </if>
-        @EstateBusinessType=#{estateBusinessType}
+        <if test="estateBusinessType!=null">
+        @EstateBusinessType=#{estateBusinessType},
+        </if>
+        <if test="updateUserName!=null">
+            @UserName = #{updateUserName},
+        </if>
+        <if test="updateUserNo!=null">
+            @UserNo = #{updateUserNo}
+        </if>
     </sql>
     <delete id="deleteBatchUpdateBuildingSchool" >
         DELETE FROM [dbo].[ORM_Building_School] WHERE  BuildingID IN
