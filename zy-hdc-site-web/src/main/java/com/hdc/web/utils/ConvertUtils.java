@@ -264,6 +264,7 @@ public class ConvertUtils {
             view.setCbx3(BoolToCheckBoxString(model.getIsEstateImgLock()) );
             view.setCbx4(BoolToCheckBoxString(model.getIsOnlyRent()) );
             view.setCbx5(BoolToCheckBoxString(model.getShowInWeb()) );
+            view.setCbx6(BoolToCheckBoxString(model.getNoPublic()) );
             view.setSinaName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"新浪"));
             view.setSofangName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"搜房"));
             view.setAnjukeName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"安居客"));
@@ -379,7 +380,15 @@ public class ConvertUtils {
             EstateFrameBuildingDetailView view = new EstateFrameBuildingDetailView();
             view.setEstateID(model.getEstateID());
             view.setBuildingName(model.getBuildingName());
+            view.setCertName(model.getCertName());
+            view.setStartFloor(model.getStartFloor());
+            view.setTotalFloors(model.getTotalFloors());
+            view.setCompleteYear(model.getCompleteYear());
+            view.setRoomNoRule(model.getRoomNoRule());
+            view.setAddress(model.getUplinkInfo()==null?"": model.getUplinkInfo().getAddress());
             view.setRoomCount(model.getRoomNumber());
+            view.setCbxDenyAdd(BoolToCheckBoxString( model.getDenyAdd()));
+            view.setCbxDenyDelete(BoolToCheckBoxString( model.getDenyDelete()));
             return view;
         };
         return DataResultObjectToPagingResult(dataResult, callbackFunction);

@@ -142,6 +142,9 @@
                                             <input id="cbx5" name="cbx5" type="checkbox" name="" title="官网显示" lay-skin="primary">
                                         </div>
 
+                                        <div class="CheckBox-five">
+                                            <input id="cbx6" name="cbx6" type="checkbox" name="" title="禁止放盘" lay-skin="primary">
+                                        </div>
                                     </div>
                                 </div>
 

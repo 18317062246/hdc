@@ -59,6 +59,9 @@ public class RestTemplateUtils {
                 log.info(JSONObject.toJSON(data).toString());
             }
             ResponseEntity<T> resp = restTemplate.postForEntity(url, formEntity, classType);
+            if(resp.getBody() != null){
+                log.info(JSONObject.toJSON(resp.getBody()).toString());
+            }
             return resp.getBody();
 
         } catch (Exception ex) {

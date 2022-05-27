@@ -86,6 +86,7 @@ public class BigEstateService {
             estatePo.setIsEstateImgLock(ConvertUtils.StringToBool(view.getCbx3()));
             estatePo.setIsOnlyRent(ConvertUtils.StringToBool(view.getCbx4()));
             estatePo.setShowInWeb(ConvertUtils.StringToBool(view.getCbx5()));
+            estatePo.setNoPublic(ConvertUtils.StringToBool(view.getCbx6()));
             estatePo.setEstatePeerCompanyEstates(ConvertUtils.toEstatePeerCompanyEstatePos(pcEnumItemPosDataResult.getData(), view.getSinaName(),view.getSofangName(),view.getAnjukeName()));
             estatePo.setEstateBusinessType(0);
 
