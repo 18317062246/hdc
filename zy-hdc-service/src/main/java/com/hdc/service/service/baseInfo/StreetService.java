@@ -55,9 +55,8 @@ public class StreetService {
         CheckStreetNameRequest checkStreetNameRequest = new CheckStreetNameRequest();
         checkStreetNameRequest.setStreetId(request.getModel().getStreetID());
         checkStreetNameRequest.setStreetName(request.getModel().getStreetName());
-        checkStreetNameRequest.setCityID(authUserUtils.getCurrentCityId());
+        checkStreetNameRequest.setCityID(request.getModel().getCityID());
         Boolean checkName = streetDao.checkStreetName(checkStreetNameRequest);
-        request.getModel().setCityID(authUserUtils.getCurrentCityId());
         if (!checkName)
         {
             throw new RuntimeException(ResultCode.StreetNotFound.getCode().toString());
@@ -74,9 +73,8 @@ public class StreetService {
         CheckStreetNameRequest checkStreetNameRequest = new CheckStreetNameRequest();
         checkStreetNameRequest.setStreetId(request.getModel().getStreetID());
         checkStreetNameRequest.setStreetName(request.getModel().getStreetName());
+        checkStreetNameRequest.setCityID(request.getModel().getCityID());
         Boolean checkName = streetDao.checkStreetName(checkStreetNameRequest);
-        checkStreetNameRequest.setCityID(authUserUtils.getCurrentCityId());
-        request.getModel().setCityID(authUserUtils.getCurrentCityId());
         if (!checkName)
         {
             throw new RuntimeException(ResultCode.StreetNotFound.getCode().toString());

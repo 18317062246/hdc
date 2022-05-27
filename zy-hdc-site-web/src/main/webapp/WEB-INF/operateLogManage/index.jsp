@@ -18,11 +18,11 @@
         <el-container class="el-container">
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
-                <el-main class="main">
+                <el-main class="app-main">
                     <div>
-                        <div class="main-top"><span class="header-search-left">操作日志</span></div>
+                        <div class="app-main-top"><span class="header-search-left">操作日志</span></div>
                         <!-- 各种表单选择框 -->
-                        <div class="main-head">
+                        <div class="app-main-head">
                             功能模块：
                             <el-select size="mini" clearable placeholder="全部模块" v-model="enumId">
                                 <el-option v-for="obj1 in enumIds"
@@ -63,7 +63,7 @@
                             <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
                         </div>
                         <!-- 下方表格 -->
-                        <div class="main-middle">
+                        <div class="app-main-middle">
                             <el-table :data="logTableData" stripe style="width: 100%" size="mini">
                                 <el-table-column prop="moduleTypeDesc" label="功能模块"></el-table-column>
                                 <el-table-column prop="operationItemDesc" label="操作项"></el-table-column>
@@ -110,7 +110,8 @@
                 OpertionType:'',
                 OpertionTypes:[],
                 keyword:'',
-
+                pickedIndex: 4,
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '回收站'],
             }
         },
         mounted() {
@@ -197,14 +198,40 @@
             handleSizeChange: function (size) {
                 this.pageSize = size
                 console.log(this.pageSize) // 每页下拉显示数据
-                this.searchEstateApi();
+                this.searchOperateLogApi();
             },
             // current-change	currentPage 改变时会触发	当前页currentPage
             handleCurrentChange: function (currentPage) {
                 this.currentPage = currentPage
                 console.log(this.currentPage) // 点击第几页
-                this.searchEstateApi();
+                this.searchOperateLogApi();
             },
+
+            hoverEven(data) {
+                this.pickedIndex = data;
+            },
+
+            jumpUrl(index) {
+                // 跳转
+                switch (index) {
+                    case 0:
+                        window.location.href = '/bigestate/manage/list'
+                        break;
+                    case 1:
+                        window.location.href = '/estateManage/index'
+                        break;
+                    case 2:
+                        window.location.href = '/estateframe/manage/list'
+                        break;
+                    case 3:
+                        window.location.href = '/dictionaryManage/index'
+                        break;
+                    case 4:
+                        window.location.href = '/OpearteLog/index'
+                        break;
+                }
+            },
+
         },
     })
 </script>

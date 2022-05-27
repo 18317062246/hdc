@@ -3,177 +3,223 @@
 <html lang="en">
 <head>
     <jsp:include page="../include/common.jsp"/>
-    <link rel="stylesheet" type="text/css" href="/static/css/estateframe/manageedit.css" />
+    <link rel="stylesheet" type="text/css" href="/static/css/estateframe/manageedit.css"/>
     <script type="text/javascript" src="/static/js/estateframe/manageedit.js"></script>
+    <jsp:include page="../include/headNew.jsp"/>
 </head>
 <body>
-<jsp:include page="../include/topNew.jsp"/>
-<div class="layui-body" style="left: 70px">
-        <div class="layui-tab">
-            <ul class="layui-tab-title">
-                <li class="layui-this">首页</li>
-                <li>通盘房源</li>
-                <li>房源详情</li>
-            </ul>
-        </div>
-
-        <div id="font-one">新增楼盘</div>
-        <form class="layui-form" action="">
-        <!-- 新增&编辑部分 -->
-        <div class="main-content">
-            <span class="chapter">楼盘信息</span>
-            <hr>
-
-            <div class="layui-field-box">
-                <div class="layui-form">
-                    <div class="layui-inline">
-                        楼盘名称：
-                        <input id="estateName" name="estateName" type="text" placeholder="" class="layui-input" />
-                    </div>
-                    <div class="layui-inline">
-                        官网名称：
-                        <input id="webEstateName" name="webEstateName" type="text" placeholder="" class="layui-input" />
-                    </div>
-                    <div class="layui-inline">
-                        大盘名称：
-                        <select class="selects" name="communityID" id="communityID" lay-verify="" lay-filter="communityID">
-                            <option value="-1">大盘</option>
-                        </select>
-                    </div>
-                    <div class="selectStyle">
-                        <div class="layui-inline marginRight">
-                            城区名称：
-                            <select class="selects" name="districtID" id="districtID" lay-verify="" lay-filter="districtID">
-                                <option value="-1">行政区</option>
-                            </select>
-                            物业用途：
-                            <div>
-                                <select lay-ignore multiple="multiple" placeholder="请选择" class="selects propertyUsage">
-                                </select>
-                            </div>
+<div id="estateframeEdit">
+    <el-container>
+        <el-header style="height: 30px;background-color: #FFFFFF">
+            <img src="/static/img/maxPic.png" style="width: 40px">
+        </el-header>
+        <el-container>
+            <jsp:include page="../include/aside.jsp"/>
+            <el-container>
+                <div class="layui-body" style="left: 0px">
+                    <div id="font-one">新增楼盘</div>
+                    <form class="layui-form" action="">
+                        <!-- 新增&编辑部分 -->
+                        <div class="main-content">
+                            <span class="chapter">楼盘信息</span>
+                            <hr>
+                            <div class="layui-field-box">
+                                <div class="layui-form block">
+                                    <div class="layui-inline">
+                                        <p class="lableTop">楼盘名称：</p>
+                                        <input id="estateName" lay-verify="required" lay-reqtext="必填" name="estateName" type="text" placeholder=""
+                                               class="layui-input block-input"/>
+                                    </div>
+                                    <div class="layui-inline">
+                                        <p class="lableTop">官网名称：</p>
+                                        <input id="webEstateName" name="webEstateName" type="text" placeholder=""
+                                               class="layui-input block-input"/>
+                                    </div>
+                                    <div class="layui-inline">
+                                        <p class="lableTop">大盘名称：</p>
+                                        <select class="selects" name="communityID" lay-verify="required" lay-reqtext="必选"  id="communityID" lay-verify=""
+                                                lay-filter="communityID">
+                                            <option value="">大盘</option>
+                                        </select>
+                                    </div>
+                                    <div class="selectStyle">
+                                        <div class="layui-inline marginRight">
+                                            <p class="lableTop">城市名称：</p>
+                                            <select class="selects" name="cityID" id="cityID" lay-verify="required" lay-reqtext="必选"  lay-filter="cityID">
+                                                <option value="">城市</option>
+                                            </select>
 
 
-                            <div>
-                                <p>指导均价：</p>
-                                <input id="avgPrice" name="avgPrice" type="text" placeholder="" class="layui-input" />
+                                            <p class="lableTop">官网城区：</p>
+                                            <select class="selects" name="webDistrictID" lay-verify="required" lay-reqtext="必选"  id="webDistrictID"
+                                                    lay-filter="webDistrictID">
+                                                <option value="">城区</option>
+                                            </select>
+
+                                            <p class="lableTop">板块：</p>
+                                            <select class="selects" name="gscopeID" id="gscopeID" lay-verify="required" lay-reqtext="必选"  lay-filter="gscopeID">
+                                                <option value="">板块</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="layui-inline marginRight">
+                                            <p class="lableTop">城区名称：</p>
+                                            <select class="selects" name="districtID" lay-verify="required" lay-reqtext="必选"  id="districtID"
+                                                    lay-filter="districtID">
+                                                <option value="">行政区</option>
+                                            </select>
+
+                                            <p class="lableTop">地理片区：</p>
+                                            <select class="selects" name="zoneID" id="zoneID" lay-verify="required" lay-reqtext="必选"  lay-filter="zoneID">
+                                                <option value="">地理片区</option>
+                                            </select>
+
+                                            <p class="lableTop">宗地号：</p>
+                                            <input id="landNumber" name="landNumber" type="text" placeholder=""
+                                                   class="layui-input block-input"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 右侧的input框 -->
+                                <div class="layui-form  marginLeft block">
+                                    <div class="layui-inline">
+                                        <p class="lableTop">楼盘产证名：</p>
+                                        <input id="certName" name="certName" type="text" placeholder=""
+                                               class="layui-input block-input"/>
+                                    </div>
+                                    <div class="layui-inline">
+                                        <p class="lableTop">楼盘别名：</p>
+                                        <input id="estateAlias" name="estateAlias" type="text" placeholder=""
+                                               class="layui-input block-input"/>
+                                    </div>
+                                    <div class="layui-inline" style="visibility: hidden ">
+                                        <p class="lableTop">占位：</p>
+                                        <input  type="text" placeholder="" class="layui-input block-input"/>
+                                    </div>
+
+                                    <div class="selectStyle-two inputMarginTop">
+                                        <div class="layui-inline marginRight">
+                                            <p class="lableTop">物业用途：</p>
+                                            <select lay-ignore multiple="multiple" placeholder="请选择" class=" propertyUsage">
+                                            </select>
+
+                                            <p class="lableTop">房号规则：</p>
+                                            <input type="text" id="roomNoRule" name="roomNoRule" placeholder=""
+                                                   class="layui-input inputWidth block-input"/>
+                                        </div>
+
+                                        <div class="layui-inline">
+
+                                            <p class="lableTop">指导均价：</p>
+                                            <input id="avgPrice" name="avgPrice" type="text" placeholder=""
+                                                   class="layui-input block-input"/>
+
+                                            <p class="lableTop">行家对应楼盘：</p>
+                                            <input type="text" id="estateExpert" name="estateExpert" placeholder=""
+                                                   class="layui-input inputWidth block-input"/>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="CheckBox">
+                                        <div class="CheckBox-one">
+                                            <input id="cbx1" name="cbx1" type="checkbox" name="" title="清洗后锁定" lay-skin="primary">
+                                        </div>
+
+                                        <div class="CheckBox-two">
+                                            <input id="cbx2" name="cbx2" type="checkbox" name="" title="户型图锁定" lay-skin="primary">
+                                        </div>
+
+                                        <div class="CheckBox-three">
+                                            <input id="cbx3" name="cbx3" type="checkbox" name="" title="小区图锁定" lay-skin="primary">
+                                        </div>
+
+                                        <div class="CheckBox-four">
+                                            <input id="cbx4" name="cbx4" type="checkbox" name="" title="只租不售" lay-skin="primary">
+                                        </div>
+
+                                        <div class="CheckBox-five">
+                                            <input id="cbx5" name="cbx5" type="checkbox" name="" title="官网显示" lay-skin="primary">
+                                        </div>
+
+                                        <div class="CheckBox-five">
+                                            <input id="cbx6" name="cbx6" type="checkbox" name="" title="禁止放盘" lay-skin="primary">
+                                        </div>
+                                    </div>
+                                </div>
+
                             </div>
                         </div>
 
-                        <div class="layui-inline marginRight">
-                            城市名称：
-                            <select class="selects" name="cityID" id="cityID" lay-verify="" lay-filter="cityID">
-                                <option value="-1">城市</option>
-                            </select>
-                            地理片区：
-                            <select class="selects" name="zoneID" id="zoneID" lay-verify="" lay-filter="zoneID">
-                                <option value="-1">地理片区</option>
-                            </select>
-                            <div>
-                                <p>宗地号：</p>
-                                <input id="landNumber" name="landNumber" type="text" placeholder="" class="layui-input" />
+                        <div class="main-content-two">
+                            <span>端口房源对应名称</span>
+                            <span class="searchVillage">查询磐石小区</span>
+                            <hr>
+                            <div class="layui-inline marginLeftTop">
+                                <div class="layui-inline marginRight">
+                                    <p>新浪</p>
+                                    <input id="sinaName" name="sinaName" type="text" placeholder="" class="layui-input inputWidth"/>
+                                </div>
+                                <div class="layui-inline marginRight">
+                                    <p>搜房</p>
+                                    <input id="sofangName" name="sofangName" type="text" placeholder="" class="layui-input inputWidth"/>
+                                </div>
+                                <div class="layui-inline marginRight">
+                                    <p>安居客</p>
+                                    <input id="anjukeName" name="anjukeName" type="text" placeholder="" class="layui-input inputWidth"/>
+                                </div>
                             </div>
+                            <div class="saveBtn2" name="manageEdit" id="manageEdit" lay-submit lay-filter="manageEdit">保存</div>
                         </div>
 
-                    </div>
+                    </form>
                 </div>
-                <!-- 右侧的input框 -->
-                <div class="layui-form  marginLeft" >
-                    <div class="layui-inline">
-                        楼盘产证名：
-                        <input id="certName" name="certName" type="text" placeholder="" class="layui-input" />
-                    </div>
-                    <div class="layui-inline">
-                        楼盘别名：
-                        <input id="estateAlias" name="estateAlias" type="text" placeholder="" class="layui-input" />
-                    </div>
-
-                    <div class="CheckBox">
-                        <div class="CheckBox-one">
-                            <input id="cbx1" name="cbx1" type="checkbox" name="" title="清洗后锁定" lay-skin="primary" >
-                        </div>
-
-                        <div class="CheckBox-two">
-                            <input id="cbx2" name="cbx2" type="checkbox" name="" title="户型图锁定" lay-skin="primary" >
-                        </div>
-
-                        <div class="CheckBox-three">
-                            <input id="cbx3" name="cbx3" type="checkbox" name="" title="小区图锁定" lay-skin="primary" >
-                        </div>
-
-                        <div class="CheckBox-four">
-                            <input id="cbx4" name="cbx4" type="checkbox" name="" title="只租不售" lay-skin="primary" >
-                        </div>
-
-                        <div class="CheckBox-five">
-                            <input id="cbx5" name="cbx5" type="checkbox" name="" title="官网显示" lay-skin="primary" >
-                        </div>
-
-                    </div>
-
-                    <div class="selectStyle-two inputMarginTop">
-                        <div class="layui-inline marginRight">
-                            官网城区：
-                            <select class="selects" name="webDistrictID" id="webDistrictID" lay-verify="" lay-filter="webDistrictID">
-                                <option value="-1">城区</option>
-                            </select>
-                            <div>
-                                <p>房号规则：</p>
-                                <input type="text" id="roomNoRule" name="roomNoRule" placeholder="" class="layui-input inputWidth" />
-                            </div>
-                            <div style="visibility: hidden ">
-                                占位：
-                                <select class="selects" >
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="layui-inline">
-                            板块：
-                            <select class="selects" name="gscopeID" id="gscopeID" lay-verify="" lay-filter="gscopeID">
-                                <option value="-1">板块</option>
-                            </select>
-
-                            <div >
-                                <p>行家对应楼盘：</p>
-                                <input type="text" id="estateExpert" name="estateExpert" placeholder="" class="layui-input inputWidth" />
-                            </div>
-                            <div style="visibility: hidden ">
-                                占位：
-                                <select class="selects" >
-                                </select>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-        <div class="main-content-two">
-            <span>端口房源对应名称</span>
-            <span class="searchVillage">查询磐石小区</span>
-            <hr>
-            <div class="layui-inline marginLeft10px">
-                <div class="layui-inline marginRight">
-                    <p>新浪</p>
-                    <input id="sinaName" name="sinaName" type="text" placeholder="" class="layui-input inputWidth" />
-                </div>
-                <div class="layui-inline marginRight">
-                    <p>搜房</p>
-                    <input id="sofangName" name="sofangName" type="text" placeholder="" class="layui-input inputWidth" />
-                </div>
-                <div class="layui-inline marginRight">
-                    <p>安居客</p>
-                    <input id="anjukeName" name="anjukeName" type="text" placeholder="" class="layui-input inputWidth" />
-                </div>
-            </div>
-        </div>
-        <div class="saveBtn" name="manageEdit" id="manageEdit" lay-submit lay-filter="manageEdit">
-            保存
-        </div>
-        </form>
-    </div>
+            </el-container>
+        </el-container>
+    </el-container>
 </div>
+
 </body>
+<script>
+    new Vue({
+        el: '#estateframeEdit',
+        data() {
+            return {
+                pickedIndex: 0,
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '回收站']
+            }
+        },
+
+        mounted() {
+
+        },
+        methods: {
+            hoverEven(data) {
+                this.pickedIndex = data;
+                console.log(data)
+            },
+
+            jumpUrl(index) {
+                // 跳转
+                switch (index) {
+                    case 0:
+                        window.location.href = '/bigestate/manage/list'
+                        break;
+                    case 1:
+                        window.location.href = '/estateManage/index'
+                        break;
+                    case 2:
+                        window.location.href = '/estateframe/manage/list'
+                        break;
+                    case 3:
+                        window.location.href = '/dictionaryManage/index'
+                        break;
+                    case 4:
+                        window.location.href = '/OpearteLog/index'
+                        break;
+                }
+            },
+        },
+    })
+</script>
 </html>

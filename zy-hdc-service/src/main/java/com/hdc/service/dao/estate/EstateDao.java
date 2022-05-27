@@ -18,12 +18,14 @@ import com.hdc.entity.po.estate.*;
 import com.hdc.entity.po.house.HousePo;
 import com.hdc.entity.po.house.HouseTypeImgPo;
 import com.hdc.entity.po.house.ORMHouseIDPo;
+import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.BuildingMapper;
 import com.hdc.service.mapper.EnumItemMapper;
 import com.hdc.service.mapper.EstateMapper;
 import com.hdc.service.mapper.HouseMapper;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -51,11 +53,15 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     @Resource
     private AuthUserUtils authUserUtils;
 
+    @Autowired
+    private ServiceAppConfig serviceAppConfig;
+
+
     @Override
     public EstatePo insert(EstatePo t) {
         t.setCreateTime(new Date());
         t.setUpdateTime(new Date());
-        t.setCityID(authUserUtils.getCurrentCityId());
+        t.setCityID(t.getCityID());
         t.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
         t.setCreateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
         //DB走下面的字段
@@ -110,15 +116,14 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     /**
      * 判断楼盘是否存在
      */
-    public Integer existsEstate(Integer districtID, String estateName, Integer estateId) {
-        return estateMapper.existsEstate(authUserUtils.getCurrentCityId(), districtID, estateName, estateId);
+    public Integer existsEstate(Integer cityId, Integer districtID, String estateName, Integer estateId) {
+        return estateMapper.existsEstate(cityId, districtID, estateName, estateId);
     }
 
     /**
      * 分页查询
      */
     public PageInfo<EstatePo> searchByCriteria(EstateCriteria search) {
-        search.setCityId(authUserUtils.getCurrentCityId());
         PageHelper.startPage(search.getPageIndex(), search.getPageSize());
         List<EstatePo> resultList = estateMapper.searchByCriteria(search);
         PageInfo<EstatePo> pageResult = new PageInfo<EstatePo>(resultList);
@@ -129,7 +134,6 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
      * 根据楼盘code集合查询楼盘信息
      */
     public List<EstatePo> searchByEstateCode(EstateCriteria criteria) {
-        criteria.setCityId(authUserUtils.getCurrentCityId());
         List<EstatePo> resultList = estateMapper.searchEstateByCode(criteria);
         return resultList;
     }
@@ -276,7 +280,6 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         //根据estatecode 集合查询楼盘
         EstateCriteria estateCriteria = new EstateCriteria();
         estateCriteria.setEstateCodes(estateCodes);
-        estateCriteria.setCityId(authUserUtils.getCurrentCityId());
         List<EstatePo> estates = estateMapper.searchEstateByCode(estateCriteria);
         if (CollectionUtils.isEmpty(estates)) {
             return "找不到导入的楼盘数据";
@@ -331,7 +334,6 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         //根据estatecode 集合查询楼盘
         EstateCriteria estateCriteria = new EstateCriteria();
         estateCriteria.setEstateCodes(estateCodes);
-        estateCriteria.setCityId(authUserUtils.getCurrentCityId());
         List<EstatePo> estates = estateMapper.searchEstateByCode(estateCriteria);
         if (CollectionUtils.isEmpty(estates)) {
             return null;
@@ -444,7 +446,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
                 importBuildings.add(building);
                 ORMBuildingID ormBuildingID = new ORMBuildingID();
                 ormBuildingID.setBuildingID(buildingId);
-                ormBuildingID.setBuildingCode("B" + String.valueOf(authUserUtils.getCurrentCityId()).substring(0, 4) +
+                ormBuildingID.setBuildingCode("B" + String.valueOf(serviceAppConfig.cityId).substring(0, 4) +
                         StringUtils.leftPad(convert10To36(buildingId), 6, '0'));
                 ormBuildingID.setAPlusID(UUID.randomUUID().toString());
                 ormBuildingID.setCreateTime(new Date());
@@ -506,7 +508,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
                 importHouses.add(housePo);
                 ORMHouseIDPo ormHouseRow = new ORMHouseIDPo();
                 ormHouseRow.setHouseID(housePo.getHouseID());
-                ormHouseRow.setHouseCode("H" + String.valueOf(authUserUtils.getCurrentCityId()).substring(0, 4) +
+                ormHouseRow.setHouseCode("H" + String.valueOf(serviceAppConfig.cityId).substring(0, 4) +
                         StringUtils.leftPad(convert10To36(buildingId), 6, '0'));
                 ormHouseRow.setAPlusID(UUID.randomUUID().toString());
                 ormHouseRow.setCreateTime(new Date());

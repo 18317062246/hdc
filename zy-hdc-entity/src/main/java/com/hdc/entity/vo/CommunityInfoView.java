@@ -1,7 +1,12 @@
 package com.hdc.entity.vo;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.util.Date;
 
 @Data
 @NoArgsConstructor
@@ -46,18 +51,67 @@ public class CommunityInfoView {
      */
     private Integer buildingNum ;
 
+
+    /**
+     * 房间数
+     */
+    private Integer roomNum ;
+
+    /**
+     * 是否锁定
+     **/
+    public String isLock;
     /**
      * 总户数
      */
     private Integer propertyNumber;
 
-    /**
-     * 照片
-     */
+
     private Integer imgNum;
 
     /**
      * 对口学校
      */
     private Integer estateSchoolNum;
+
+    /**
+     * 竣工年代
+     */
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd" , timezone = "GMT+8")
+    private Date completeYear ;
+
+    /**
+     * 楼盘数
+     */
+    private Integer estateNum;
+
+    /**
+     * 房间数量
+     **/
+    private Integer houseNum;
+
+    /**
+     * 创建日期(时间戳)
+     **/
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date createTime;
+
+    /**
+     * 更新日期(时间戳)
+     **/
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    private Date updateTime;
+
+
+    /**
+     * 更新用户名称
+     **/
+    private String updateUserName;
+
+    private Integer houseTypeImgNum;
+
+
 }

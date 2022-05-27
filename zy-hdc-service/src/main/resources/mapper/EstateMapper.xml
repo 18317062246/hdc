@@ -93,6 +93,8 @@
       ,E.[BuildingNum]
       ,E.[ImgNum]
       ,E.[HouseNum]
+      ,E.[HouseTypeImgNum]
+      ,E.[EstateNum]
       ,E.[IsPublic]
       ,E.[DwellingType]
       ,E.[ArchitecturalStructure]
@@ -119,6 +121,7 @@
       ,E.[EstateWebName]
       ,E.[PropertyUsagesStr]
       ,E.[SchoolCount]
+      ,E.[NoPublic]
     </sql>
     <sql id="spParams">
       @CityID=#{cityID},
@@ -156,13 +159,22 @@
       @GreeningRate=#{greeningRate},
       @FloorRate=#{floorRate},
       @ContractNumber=#{contractNumber},
-      @HandoverDate=#{handoverDate},
-      @OpeningDate=#{openingDate},
+      <if test="handoverDate!=null">
+       @HandoverDate=#{handoverDate},
+      </if>
+
+      <if test="openingDate!=null">
+         @OpeningDate=#{openingDate},
+      </if>
       @LandUsage=#{landUsage},
-      @LandApproveDate=#{landApproveDate},
+      <if test="landApproveDate!=null">
+         @LandApproveDate=#{landApproveDate},
+      </if>
       @CoverArea=#{coverArea},
       @PropertyRightYears=#{propertyRightYears},
-      @CompletedYear=#{completedYear},
+      <if test="completedYear!=null">
+         @CompletedYear=#{completedYear},
+      </if>
       @Longitudes=#{longitudes},
       @Latitudes=#{latitudes},
       @BuildingNumber=#{buildingNumber},
@@ -210,8 +222,12 @@
       @SyncFangYouQuan=#{syncFangYouQuan},
       @PlanHouseNumber=#{planHouseNumber},
       @IsNewEstate=#{isNewEstate},
-      @ProxyBeginTime=#{proxyBeginTime},
-      @ProxyEndTime=#{proxyEndTime},
+      <if test="proxyBeginTime!=null">
+         @ProxyBeginTime=#{proxyBeginTime},
+      </if>
+      <if test="proxyEndTime!=null">
+         @ProxyEndTime=#{proxyEndTime},
+      </if>
       @ElectricityType=#{electricityType},
       @WaterType=#{waterType},
       @EstateBusinessType=#{estateBusinessType},
@@ -224,9 +240,13 @@
       @IsEstateImgLock=#{isEstateImgLock},
       @IsOnlyRent=#{isOnlyRent},
       @EstateWebName=#{estateWebName},
+      @NoPublic=#{noPublic}
     </sql>
     <sql id="searchByCriteriaWhere">
-        WHERE [CityId] = #{cityId} AND [IsDelete] = 0 AND [IsRecycleBin] = 0
+        WHERE  [IsDelete] = 0 AND [IsRecycleBin] = 0
+        <if test="cityId != null and cityId >0">
+        AND [CityId] = #{cityId}
+         </if>
         <if test="estateName!=null and estateName!='' ">
             AND  (EstateName LIKE '%'+ #{estateName} + '%' OR  [EstateNameFullPY] LIKE '%'+ #{estateName} + '%' OR [EstateNameFirstPY] LIKE '%'+ #{estateName}+ '%' OR [EstateAlias] LIKE '%' + #{estateName}+ '%')
         </if>

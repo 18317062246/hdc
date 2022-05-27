@@ -31,7 +31,6 @@ public class SchoolDao implements IBaseDao<SchoolPo, Integer> {
 
     @Override
     public SchoolPo insert(SchoolPo t) {
-        t.setCityID(authUserUtils.getCurrentCityId());
         t.setCreateTime(new Date());
         t.setUpdateTime(new Date());
         Integer id = schoolMapper.insert(t);
@@ -135,7 +134,7 @@ public class SchoolDao implements IBaseDao<SchoolPo, Integer> {
             } else {
                 Integer id = schoolMapper.batchSchoolImageAdd(image);
                 image.setImageID(id);
-                if (image.getIsDefault()) {
+                if (image.getIsDefault()!=null && image.getIsDefault()) {
                     defaultImage = image;//默认图片
                 }
             }

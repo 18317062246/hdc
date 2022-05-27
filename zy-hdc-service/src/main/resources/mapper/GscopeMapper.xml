@@ -35,14 +35,30 @@
     </sql>
     <sql id="spParams">
           @DistrictID = #{districtID},
+        <if test="gscopeName!=null">
           @GscopeName = #{gscopeName},
+        </if>
+        <if test="fullPY!=null">
           @FullPY = #{fullPY},
+        </if>
+        <if test="firstPY!=null">
           @FirstPY = #{firstPY},
+        </if>
+        <if test="longitudes!=null">
           @Longitudes = #{longitudes},
+        </if>
+        <if test="latitudes!=null">
           @Latitudes = #{latitudes},
+        </if>
+        <if test="sequence!=null">
           @Sequence = #{sequence},
+        </if>
+        <if test="showInWeb!=null">
           @ShowInWeb = #{showInWeb},
+        </if>
+        <if test="userNo!=null">
           @UserNo = #{userNo},
+        </if>
           @UserName = #{userName}
     </sql>
     <!--查找单个板块-->

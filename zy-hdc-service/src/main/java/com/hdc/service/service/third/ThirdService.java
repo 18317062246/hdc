@@ -162,7 +162,7 @@ public class ThirdService {
             estate.setCreateUserNo(request.getUserNo());
             estate.setCreateTime(new Date());
             estate.setMarketLevel(Byte.parseByte(MarketLevelEnum.XinFang.getValue().toString()));
-            Integer i = estateDao.existsEstate(request.getCityId(), estate.getEstateName(), estate.getEstateID());
+            Integer i = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), estate.getEstateID());
             if (i > 0) {
                 return ApiDataResult.Fail(0x00000003, "楼盘名已存在!", null);
             }
@@ -179,7 +179,7 @@ public class ThirdService {
                 return ApiDataResult.Fail(0x00000001, "板块未找到", null);
             }
             EstatePo result = estateDao.insert(estate);
-            if (result.getEstateID() > 0) {
+            if (result.getEstateID() !=null && result.getEstateID() > 0) {
                 String logDetail = String.format("从pms新增楼盘%s-%s - 城区名称: %s - 地理片区: %s - 板块:%s。",
                         estate.getEstateCode(), estate.getEstateName(), district.getDistrictName(), zone.getZoneName(), estate.getGscopeName());
                 operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Add, request.getUserName(), logDetail);

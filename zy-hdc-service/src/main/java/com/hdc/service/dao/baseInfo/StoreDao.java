@@ -73,7 +73,6 @@ public class StoreDao implements IBaseDao<StorePo, Integer> {
      * 搜索门店
      */
     public PageInfo<StorePo> searchStation(StoreCriteria request) {
-        request.setCityId(authUserUtils.getCurrentCityId());
         PageHelper.startPage(request.getPageIndex(), request.getPageSize());
         List<StorePo> resultList = storeMapper.searchStore(request);
         PageInfo<StorePo> pageResult = new PageInfo<StorePo>(resultList);

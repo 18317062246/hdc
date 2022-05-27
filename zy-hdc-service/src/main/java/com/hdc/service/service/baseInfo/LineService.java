@@ -49,7 +49,6 @@ public class LineService {
         if (request.getModel() == null || !StringUtils.isNotEmpty(request.getModel().getLineName())) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
-        request.getModel().setCityID(authUserUtils.getCurrentCityId());
         Integer checkName = lineDao.getByCityAndLine(request.getModel());
         if (checkName > 0) {
             throw new RuntimeException(ResultCode.LineExists.getCode().toString());
@@ -66,7 +65,6 @@ public class LineService {
     public Integer updateLine(UpdateLineRequest request) {
         LinePo line = new LinePo();
         BeanUtils.copyProperties(request.getModel(),line);
-        line.setCityID(authUserUtils.getCurrentCityId());
         Integer count = lineDao.getByCityAndLine(line);
         if (count > 0)
         {

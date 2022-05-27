@@ -29,7 +29,7 @@ public class EstatePo {
      **/
     public String cityName;
     /**
-     * 行政区idEstateBusinessType
+     * 行政区id
      **/
     public Integer districtID;
 
@@ -365,6 +365,11 @@ public class EstatePo {
     public Boolean isPublic;
 
     /**
+     * 禁止放盘
+     **/
+    public Boolean noPublic = false;
+
+    /**
      * 梯户楼
      **/
     public Integer elevatorUnitNumber;
@@ -402,10 +407,10 @@ public class EstatePo {
     /**
      * 是否官网显示
      **/
-    public Boolean showInWeb;
+    public Boolean showInWeb = false;
 
     /**
-     * 是否锁定
+     * 清洗后是否锁定
      **/
     public Boolean isLock;
 
@@ -434,6 +439,14 @@ public class EstatePo {
      * 房间数量
      **/
     public Integer houseNum;
+    /**
+     * 户型图数量
+     **/
+    public Integer houseTypeImgNum;
+    /**
+     * 楼盘数量
+     **/
+    public Integer estateNum;
 
 
     /**
@@ -654,11 +667,11 @@ public class EstatePo {
     /**
      * 小区图锁定
      **/
-    public Boolean isEstateImgLock;
+    public Boolean isEstateImgLock = false;
     /**
      * 只租不售
      **/
-    public Boolean isOnlyRent;
+    public Boolean isOnlyRent = false;
     /**
      * 官网名称
      **/

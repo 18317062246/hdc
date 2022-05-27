@@ -4,7 +4,7 @@
 <!-- 字典参数-地理片区 -->
 <div>
     <!-- 各种表单选择框 -->
-    <div class="main-head">
+    <div class="app-main-head">
         <el-button type="danger" size="mini" @click="addRegionsFormVisible">新增地理片区</el-button>
         <div style="float: right;">
             <el-select v-model="regionsSelectQ" size="mini" style="width: 120px">
@@ -16,11 +16,11 @@
         </div>
     </div>
     <!-- 下方表格 -->
-    <div class="main-middle">
+    <div class="app-main-middle">
         <el-table :data="tableRegionsData" stripe style="width: 100%" size="mini">
             <el-table-column prop="zoneID" label="编号"></el-table-column>
             <el-table-column prop="zoneName" label="地理片区"></el-table-column>
-            <el-table-column prop="districtName" label="行政区"></el-table-column>
+            <el-table-column prop="businessDistrictName" label="行政区"></el-table-column>
             <el-table-column prop="updateTime" label="更新时间"></el-table-column>
             <el-table-column prop="sequence" label="显示顺序"></el-table-column>
             <el-table-column fixed="right" label="操作" width="100">
@@ -32,7 +32,7 @@
         </el-table>
     </div>
 
-    <el-dialog :title="regionsForm.zoneID?'修改地理片区':'新增地理片区'" :visible.sync="addFormRegions">
+    <el-dialog :title="regionsForm.zoneID?'编辑地理片区':'新增地理片区'" :visible.sync="addFormRegions">
         <el-form :model="regionsForm" :ref="regionsForm" :rules="regionsCheck">
             <el-form-item label="地理片区" :label-width="formLabelWidth" prop="zoneName">
                 <el-input v-model="regionsForm.zoneName" autocomplete="off"></el-input>

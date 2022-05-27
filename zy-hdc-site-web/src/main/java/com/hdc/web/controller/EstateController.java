@@ -2,12 +2,15 @@ package com.hdc.web.controller;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
+import com.hdc.entity.dto.request.building.SearchBuildingRequest;
 import com.hdc.entity.dto.request.district.GetAllDistrictRequest;
 import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
 import com.hdc.entity.dto.request.estate.SearchEstateRequest;
 import com.hdc.entity.dto.request.line.SearchLineRequest;
 import com.hdc.entity.po.baseInfo.DistrictPo;
 import com.hdc.entity.po.baseInfo.LinePo;
+import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.vo.EstateFrameDetailView;
 import com.hdc.web.service.DictionaryService;
@@ -59,6 +62,18 @@ public class EstateController {
         DataResult<EstatePo> estatePo= estateService.queryEstateDetail(request);
         model.addAttribute("estatePo", estatePo.getResult());
         return "houseManage/estateDetail";
+    }
+
+    @PostMapping("searchBuilding")
+    @ResponseBody
+    public DataResult<PageInfo<BuildingPo>> searchBuilding(@RequestBody SearchBuildingRequest request) {
+        return estateService.searchBuilding(request);
+    }
+
+    @PostMapping("getBuildingById")
+    @ResponseBody
+    public DataResult<BuildingPo> getBuildingById(@RequestBody GetBuildingByIdRequest request) {
+        return estateService.getBuildingById(request);
     }
 
 

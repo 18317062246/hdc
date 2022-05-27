@@ -3,15 +3,33 @@
 <mapper namespace="com.hdc.service.mapper.BuildingStreetMapper">
     <sql id="spParams">
         @BuildingID=#{buildingID},
+        <if test="streetID!=null">
         @StreetID=#{streetID},
+        </if>
+        <if test="estateID!=null">
         @EstateID=#{estateID},
+        </if>
+        <if test="streetNoFrom!=null">
         @StreetNoFrom=#{streetNoFrom},
+        </if>
+        <if test="streetNoTo!=null">
         @StreetNoTo=#{streetNoTo},
+        </if>
+        <if test="streetNoNumFrom!=null">
         @StreetNoNumFrom=#{streetNoNumFrom},
+        </if>
+        <if test="streetNoNumTo!=null">
         @StreetNoNumTo=#{streetNoNumTo},
+        </if>
+        <if test="streetNoIsOddOrEvenNum!=null">
         @StreetNoIsOddOrEvenNum=#{streetNoIsOddOrEvenNum},
+        </if>
+        <if test="isPrimary!=null">
         @IsPrimary=#{isPrimary},
+        </if>
+        <if test="sequence!=null">
         @Sequence=#{sequence},
+        </if>
         @IsDelete=#{isDelete}
 	  </sql>
     <sql id="buildingStreetColumnS">

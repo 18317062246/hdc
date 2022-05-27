@@ -20,14 +20,30 @@
     </sql>
     <sql id="spParams">
         @CityID=#{cityID},
+        <if test="businessDistrictName!=null">
         @BusinessDistrictName=#{businessDistrictName},
+        </if>
+        <if test="fullPY!=null">
         @FullPY=#{fullPY},
+        </if>
+        <if test="firstPY!=null">
         @FirstPY=#{firstPY},
+        </if>
+        <if test="longitudes!=null">
         @Longitudes=#{longitudes},
+        </if>
+        <if test="latitudes!=null">
         @Latitudes=#{latitudes},
+        </if>
+        <if test="sequence!=null">
         @Sequence=#{sequence},
+        </if>
+        <if test="isDelete!=null">
         @IsDelete=#{isDelete},
+        </if>
+        <if test="updateUserNo!=null">
         @UserName=#{updateUserNo},
+        </if>
         @UserNo=#{updateUserName}
     </sql>
     <sql id="selectFromBusinessDistrict">
@@ -37,7 +53,7 @@
     </sql>
     <sql id="searchByCriteriaWhere">
         WHERE IsDelete = 0
-        <if test="cityID != null ">
+        <if test="cityID != null and cityID >0">
             AND CityID = #{cityID}
         </if>
         <if test="businessDistrictName!=null and businessDistrictName!=''">

@@ -89,7 +89,7 @@ public class EnumItemService {
                     distinctUpdateNameList.add(po.getItemName());
                 }
             }
-            if (request.getEnumItemList().size() != distinctUpdateNameList.size()) {
+            if (request.getEnumItemList()==null || request.getEnumItemList().size() != distinctUpdateNameList.size()) {
                 throw new RuntimeException(ResultCode.EnumItemExists.getCode().toString());
             }
             EnumItemPo firstModel = enumItemDao.getById(request.getEnumItemList().get(0).getItemID());

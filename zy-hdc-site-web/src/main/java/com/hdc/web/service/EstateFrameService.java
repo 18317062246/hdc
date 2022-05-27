@@ -14,6 +14,7 @@ import com.hdc.entity.dto.request.estateFrame.QueryRoomGroupByFloorListRequest;
 import com.hdc.entity.dto.request.house.*;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
+import com.hdc.entity.po.building.BuildingUplinkInfoPo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.house.GenerateHousePo;
 import com.hdc.entity.po.house.HousePo;
@@ -53,32 +54,30 @@ public class EstateFrameService {
         return ConvertUtils.BuildingPosToEstateFrameBuildingInfoViews(result) ;
     }
 
-    public DataResult<Boolean> editEstateFrameBuildingDetail(List<EstateFrameBuildingDetailView> views){
+    public DataResult<Boolean> editEstateFrameBuildingDetail(List<EstateFrameBuildingDetailView> views) {
         DataResult<Boolean> result = new DataResult<>();
-        BatchAddBuildingRequest batchAddBuildingRequest=new BatchAddBuildingRequest();
-        List<BuildingPo> buildings=new ArrayList<>();
-        Boolean isEdit=false;
-        for (EstateFrameBuildingDetailView view : views){
-            if(view.getBuildingID()!=null&& view.getBuildingID()>0){
-                isEdit=true;
-                EditBuildingRequest editBuildingRequest=new EditBuildingRequest();
-                BuildingPo buildingPo=new BuildingPo();
+        BatchAddBuildingRequest batchAddBuildingRequest = new BatchAddBuildingRequest();
+        List<BuildingPo> buildings = new ArrayList<>();
+        Boolean isEdit = false;
+        for (EstateFrameBuildingDetailView view : views) {
+            if (view.getBuildingID() != null && view.getBuildingID() > 0) {
+                isEdit = true;
+                EditBuildingRequest editBuildingRequest = new EditBuildingRequest();
+                BuildingPo buildingPo = new BuildingPo();
                 buildingPo.setBuildingName(view.getBuildingName());
                 buildingPo.setCertName(view.getCertName());
                 buildingPo.setStartFloor(view.getStartFloor());
                 buildingPo.setTotalFloors(view.getTotalFloors());
                 buildingPo.setCompleteYear(view.getCompleteYear());
                 buildingPo.setRoomNoRule(view.getRoomNoRule());
-                buildingPo.setDenyAdd(ConvertUtils.StringToBool( view.getCbxDenyAdd()));
+                buildingPo.setDenyAdd(ConvertUtils.StringToBool(view.getCbxDenyAdd()));
                 buildingPo.setDenyDelete(ConvertUtils.StringToBool(view.getCbxDenyDelete()));
                 buildingPo.setBuildingID(view.getBuildingID());
                 buildingPo.setEstateID(view.getEstateID());
                 editBuildingRequest.setModel(buildingPo);
-
                 result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_EDITBUILDING, editBuildingRequest, result.getClass());
-            }
-            else{
-                BuildingPo buildingPo=new BuildingPo();
+            } else {
+                BuildingPo buildingPo = new BuildingPo();
                 buildingPo.setBuildingName(view.getBuildingName());
                 buildingPo.setCertName(view.getCertName());
                 buildingPo.setStartFloor(view.getStartFloor());
@@ -87,11 +86,18 @@ public class EstateFrameService {
                 buildingPo.setRoomNoRule(view.getRoomNoRule());
                 buildingPo.setBuildingID(view.getBuildingID());
                 buildingPo.setEstateID(view.getEstateID());
+                buildingPo.setCertName(view.getCertName());
+                buildingPo.setStairType(view.getStartFloor());
+                buildingPo.setCompleteYear(view.getCompleteYear());
+                buildingPo.setElevatorRoomNumber(view.getElevatorRoomNumber());
+                BuildingUplinkInfoPo buildingUplinkInfoPo = new BuildingUplinkInfoPo();
+                buildingUplinkInfoPo.setAddress(view.getAddress());
+                buildingPo.setUplinkInfo(buildingUplinkInfoPo);
                 buildings.add(buildingPo);
             }
         }
 
-        if(isEdit==false){
+        if (isEdit == false) {
             batchAddBuildingRequest.setBuildings(buildings);
             result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_BATCHADDBUILDING, batchAddBuildingRequest, result.getClass());
         }
@@ -133,8 +139,12 @@ public class EstateFrameService {
 
 
     public PagingResult<BuildingFloorInfoView> queryBuildingFloorInfoList(GetBuildingFloorByBuildingIdRequest request){
-
-
+/*        List<BuildingFloorInfoView> buildingFloorInfoViews=new ArrayList<>();
+        BuildingFloorInfoView buildingFloorInfoView=new BuildingFloorInfoView();
+        buildingFloorInfoView.setFloorID(1);
+        buildingFloorInfoView.setFloor("test");
+        buildingFloorInfoViews.add(buildingFloorInfoView);
+        return PagingResult.Success(buildingFloorInfoViews);*/
         DataResult<List<BuildingFloorPo>> result = new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_GETBUILDINGFLOORBYBUILDINGID, request, result.getClass());
         return ConvertUtils.BuildingFloorPosToBuildingFloorInfoViews(result) ;

@@ -111,42 +111,114 @@
 
     <sql id="spParams">
         @EstateID = #{estateID},
+        <if test="buildingID!=null">
         @BuildingID = #{buildingID},
+        </if>
+        <if test="roomNo!=null">
         @RoomNo = #{roomNo},
+        </if>
+        <if test="houseRightName!=null">
         @HouseRightName = #{houseRightName},
+        </if>
+        <if test="unitName!=null">
         @UnitName = #{unitName},
+        </if>
+        <if test="specialRoomNo!=null">
         @SpecialRoomNo = #{specialRoomNo},
+        </if>
+        <if test="isSpecialRoomNo!=null">
         @IsSpecialRoomNo = #{isSpecialRoomNo},
+        </if>
+        <if test="isNewHouse!=null">
         @IsNewHouse = #{isNewHouse},
+        </if>
+        <if test="isDuplexHouse!=null">
         @IsDuplexHouse = #{isDuplexHouse},
+        </if>
+        <if test="propertyUsage!=null">
         @PropertyUsage = #{propertyUsage},
+        </if>
+        <if test="houseTypeImgID!=null">
         @HouseTypeImgID = #{houseTypeImgID},
+        </if>
+        <if test="shareArea!=null">
         @ShareArea = #{shareArea},
+        </if>
+        <if test="buildingArea!=null">
         @BuildingArea = #{buildingArea},
+        </if>
+        <if test="actualArea!=null">
         @ActualArea = #{actualArea},
+        </if>
+        <if test="houseType!=null">
         @HouseType = #{houseType},
+        </if>
+        <if test="floor!=null">
         @Floor = #{floor},
+        </if>
+        <if test="totalFloor!=null">
         @TotalFloor = #{totalFloor},
+        </if>
+        <if test="floorName!=null">
         @FloorName = #{floorName},
+        </if>
+        <if test="direction!=null">
         @Direction = #{direction},
+        </if>
+        <if test="roomNumber!=null">
         @RoomNumber = #{roomNumber},
+        </if>
+        <if test="hallNumber!=null">
         @HallNumber = #{hallNumber},
+        </if>
+        <if test="toiletNumber!=null">
         @ToiletNumber = #{toiletNumber},
+        </if>
+        <if test="balconyNumber!=null">
         @BalconyNumber = #{balconyNumber},
+        </if>
+        <if test="kitchenNumber!=null">
         @KitchenNumber = #{kitchenNumber},
+        </if>
+        <if test="terrace!=null">
         @Terrace = #{terrace},
+        </if>
+        <if test="garden!=null">
         @Garden = #{garden},
+        </if>
+        <if test="gardenNumber!=null">
         @GardenNumber = #{gardenNumber},
+        </if>
+        <if test="parking!=null">
         @Parking = #{parking},
+        </if>
+        <if test="parkingLocation!=null">
         @ParkingLocation = #{parkingLocation},
+        </if>
+        <if test="dataSource!=null">
         @DataSource = #{dataSource},
+        </if>
+        <if test="isLock!=null">
         @IsLock = #{isLock},
+        </if>
+        <if test="isHouseTypeImgLinked!=null">
         @IsHouseTypeImgLinked = #{isHouseTypeImgLinked},
+        </if>
+        <if test="isPublicHouse!=null">
         @IsPublicHouse = #{isPublicHouse},
+        </if>
+        <if test="updateUserName!=null">
         @UserName = #{updateUserName},
+        </if>
+        <if test="updateUserNo!=null">
         @UserNo = #{updateUserNo},
+        </if>
+        <if test="areaNetRate!=null">
         @AreaNetRate = #{areaNetRate},
+        </if>
+        <if test="floorHeight!=null">
         @FloorHeight = #{floorHeight},
+        </if>
         @FloorID = #{floorID}
     </sql>
     <select id="isContractProperty"  resultType="java.lang.String">
@@ -222,32 +294,84 @@
     <select id="batchGenerateHouse" parameterType="com.hdc.entity.po.house.GenerateHousePo" resultType="java.lang.Long">
         EXEC [dbo].[SP_HDC_EDIT_EST_House]
 		@OperationType = 'BATCHADD',
+        <if test="estateID!=null">
         @EstateID = #{estateID},
+        </if>
+        <if test="buildingID!=null">
         @BuildingID = #{buildingID},
+        </if>
+        <if test="isNewHouse!=null">
         @IsNewHouse = #{isNewHouse},
+        </if>
+        <if test="houseTypeImgID!=null">
         @HouseTypeImgID = #{houseTypeImgID},
+        </if>
+        <if test="shareArea!=null">
         @ShareArea = #{shareArea},
+        </if>
+        <if test="buildingArea!=null">
         @BuildingArea = #{buildingArea},
+        </if>
+        <if test="actualArea!=null">
         @ActualArea = #{actualArea},
+        </if>
+        <if test="totalFloor!=null">
         @TotalFloor = #{totalFloor},
+        </if>
+        <if test="isLock!=null">
         @IsLock = #{isLock},
+        </if>
+        <if test="floor!=null">
         @Floor = #{floor},
+        </if>
+        <if test="floorFrom!=null">
         @BatchInsert_FloorFrom = #{floorFrom},
+        </if>
+        <if test="floorTo!=null">
         @BatchInsert_FloorTo = #{floorTo},
+        </if>
+        <if test="roomNoFrom!=null">
         @BatchInsert_RoomNoFrom = #{roomNoFrom},
+        </if>
+        <if test="roomNoTo!=null">
         @BatchInsert_RoomNoTo = #{roomNoTo},
+        </if>
+        <if test="userNo!=null">
         @UserNo = #{userNo},
+        </if>
+        <if test="userName!=null">
         @UserName =#{userName},
+        </if>
+        <if test="direction!=null">
         @Direction = #{direction},
+        </if>
+        <if test="roomNumber!=null">
         @RoomNumber = #{roomNumber},
+        </if>
+        <if test="hallNumber!=null">
         @HallNumber = #{hallNumber},
+        </if>
+        <if test="toiletNumber!=null">
         @ToiletNumber =#{toiletNumber},
+        </if>
+        <if test="balconyNumber!=null">
         @BalconyNumber = #{balconyNumber},
+        </if>
+        <if test="kitchenNumber!=null">
         @KitchenNumber = #{kitchenNumber},
+        </if>
+        <if test="gardenNumber!=null">
         @GardenNumber = #{gardenNumber},
+        </if>
+        <if test="isPublicHouse!=null">
         @IsPublicHouse = #{isPublicHouse},
+        </if>
+        <if test="areaNetRate!=null">
         @AreaNetRate = #{areaNetRate},
+        </if>
+        <if test="floorHeight!=null">
         @FloorHeight = #{floorHeight},
+        </if>
         @FloorID = #{floorID}
     </select>
 

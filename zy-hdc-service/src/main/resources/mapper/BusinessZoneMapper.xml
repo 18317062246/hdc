@@ -3,12 +3,24 @@
 <mapper namespace="com.hdc.service.mapper.BusinessZoneMapper">
     <sql id="spParams">
         @ZoneName = #{zoneName},
+        <if test="fullPY!=null">
         @FullPY = #{fullPY},
+        </if>
+        <if test="firstPY!=null">
         @FirstPY = #{firstPY},
+        </if>
+        <if test="cityID!=null">
         @CityID = #{cityID},
+        </if>
+        <if test="businessDistrictID!=null">
         @BusinessDistrictID = #{businessDistrictID},
+        </if>
+        <if test="sequence!=null">
         @Sequence = #{sequence},
+        </if>
+        <if test="userNo!=null">
         @UserNo = #{userNo},
+        </if>
         @UserName = #{userName}
     </sql>
     <sql id="businessZoneColumnB">
@@ -19,17 +31,15 @@
       ,B.[CityID]
       ,B.[CityName]
       ,B.[BusinessDistrictID]
-      ,B.[DistrictName]
+      ,B.[BusinessDistrictName]
       ,B.[Sequence]
       ,B.[IsDelete]
       ,B.[CreateTime]
       ,B.[UpdateTime]
     </sql>
     <sql id="searchByCriteriaWhere">
-        <![CDATA[
       WHERE IsDelete = 0
-      ]]>
-        <if test="cityID != null ">
+        <if test="cityID != null and cityID >0">
             AND CityID = #{cityID}
         </if>
         <if test="zoneNameMatch!=null and zoneNameMatch!=''">

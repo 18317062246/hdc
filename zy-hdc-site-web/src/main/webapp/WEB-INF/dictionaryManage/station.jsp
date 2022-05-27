@@ -5,13 +5,13 @@
 <!-- 字典参数-地铁站点 -->
 <div>
     <!-- 各种表单选择框 -->
-    <div class="main-head">
+    <div class="app-main-head">
         <el-button type="danger" size="mini" @click="addStationFormVisible">新增</el-button>
         <el-button type="danger" size="mini" @click="editStation">编辑</el-button>
         <el-button type="danger" size="mini" @click="deleteStation">删除</el-button>
     </div>
 
-    <div class="main-middle">
+    <div class="app-main-middle">
         <el-radio-group v-model="radioStationValue" size="mini" @change="radioStationChange">
             <el-radio label="0">全部</el-radio>
             <c:forEach items="${linePos}" var="linePo">
@@ -21,7 +21,7 @@
     </div>
 
     <!-- 下方表格 -->
-    <div class="main-middle">
+    <div class="app-main-middle">
         <el-table :data="tableStationData" stripe style="width: 100%" size="mini" ref="stationTable">
             <el-table-column prop="stationID" type="selection" width="55" align="center"></el-table-column>
             <el-table-column prop="lineName" label="地铁线路"></el-table-column>
@@ -32,13 +32,13 @@
             <el-table-column prop="sequence" label="显示顺序"></el-table-column>
         </el-table>
     </div>
-        <el-dialog :title="stationForm.stationID?'修改行政区':'新增行政区'" :visible.sync="stationFormVisible">
+        <el-dialog :title="stationForm.stationID?'编辑地铁线路':'新增地铁线路'" :visible.sync="stationFormVisible">
             <el-form :model="stationForm" :rules="stationCheck" :ref="stationForm">
                 <el-form-item label="站点名称" :label-width="formLabelWidth" prop="stationName">
                     <el-input v-model="stationForm.stationName" ></el-input>
                 </el-form-item>
-                <el-form-item label="地铁线路" :label-width="formLabelWidth" prop="lineID">
-                    <el-select clearable placeholder="请选择" v-model="stationForm.lineID">
+                <el-form-item label="地铁线路" :label-width="formLabelWidth" prop="lineName">
+                    <el-select clearable placeholder="请选择" v-model="stationForm.lineName">
                         <c:forEach items="${linePos}" var="linePo">
                             <el-option label="${linePo.lineName}" value="${linePo.lineID}"></el-option>
                         </c:forEach>
@@ -54,8 +54,8 @@
                         </el-option>
                     </el-select>
                 </el-form-item>
-                <el-form-item label="行政区" :label-width="formLabelWidth" prop="districtID">
-                    <el-select clearable placeholder="请选择" v-model="stationForm.districtID">
+                <el-form-item label="行政区" :label-width="formLabelWidth" prop="districtName">
+                    <el-select clearable placeholder="请选择" v-model="stationForm.districtName">
                         <c:forEach items="${districtPos}" var="districtPo">
                             <el-option label="${districtPo.districtName}" value="${districtPo.districtID}"></el-option>
                         </c:forEach>

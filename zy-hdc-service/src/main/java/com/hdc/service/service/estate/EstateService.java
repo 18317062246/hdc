@@ -83,12 +83,12 @@ public class EstateService {
     public Boolean addEstate(AddEstateRequest request) {
         if (request.getModel() == null || request.getModel().getDistrictID() == 0
                 || request.getModel().getGscopeID() == 0 || request.getModel().getZoneID() == 0
-                || request.getModel().getBusinessDistrictID() == 0) {
+                || request.getModel().getBusinessDistrictID() == 0 ||
+                request.getModel().getEstateBusinessType()==null) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         EstatePo estate = request.getModel();
-        estate.setCityID(authUserUtils.getCurrentCityId());
-        Integer exists = estateDao.existsEstate(estate.getDistrictID(), estate.getEstateName(), null);
+        Integer exists = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), null);
         if (exists > 0) {
             throw new RuntimeException(ResultCode.EstateExists.getCode().toString());
         }
@@ -133,8 +133,8 @@ public class EstateService {
                 operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Add, logUplinkInfoDetail);
             }
         }
-        String logDetail = String.format("新增楼盘%s-%s - 城区名称: %s - 地理片区: %s - 板块:%s - 户型图:%s。",
-                estate.getEstateCode(), estate.getEstateName(), district.getDistrictName(), zone.getZoneName(), estate.getGscopeName(), (estate.getIsHouseTypeImgLock() ? "锁定" : "未锁定"));
+        String logDetail = String.format("新增楼盘%s-%s - 城区名称: %s - 地理片区: %s - 板块:%s 。",
+                estate.getEstateCode(), estate.getEstateName(), district.getDistrictName(), zone.getZoneName(), estate.getGscopeName());
         operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Add, logDetail);
         return result.getEstateID() > 0;
     }
@@ -151,7 +151,7 @@ public class EstateService {
         if (oldEstate == null) {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
-        Integer i = estateDao.existsEstate(estate.getDistrictID(), estate.getEstateName(), estate.getEstateID());
+        Integer i = estateDao.existsEstate(estate.getCityID(),estate.getDistrictID(), estate.getEstateName(), estate.getEstateID());
         if (i > 0) {
             throw new RuntimeException(ResultCode.EstateExists.getCode().toString());
         }
@@ -285,7 +285,7 @@ public class EstateService {
                 .collect(Collectors.toList()));
         estate.setEstateStations(estateDao.getEstateStationByEstateId(estate.getEstateID()));
         estate.setEstatePeerCompanyEstates(estateDao.getPeerCompanyByEstateId(estate.getEstateID()));
-        if (estate.getRoomNoRule() > 0) {
+        if (estate.getRoomNoRule()!=null && estate.getRoomNoRule() > 0) {
             EnumItemCriteria roomNoRuleCriteria = new EnumItemCriteria();
             roomNoRuleCriteria.setEnumName(HDCEnumConstants.ROOMNO_RULE);
             List<EnumItemPo> roomNoRuleListEnumItem = enumItemDao.searchByCriteria(roomNoRuleCriteria);
@@ -376,7 +376,7 @@ public class EstateService {
      * 判断楼盘是否存在 存在true  不存在false
      */
     public Boolean existsEstate(ExistsEstateRequest request) {
-        Integer result = estateDao.existsEstate(request.getDistrictID(), request.getEstateName(), request.getEstateID());
+        Integer result = estateDao.existsEstate(request.getCityID(), request.getDistrictID(), request.getEstateName(), request.getEstateID());
         return result > 0;
     }
 

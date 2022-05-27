@@ -3,11 +3,11 @@
 <!-- 字典参数-行政区 -->
 <div>
     <!-- 各种表单选择框 -->
-    <div class="main-head">
+    <div class="app-main-head">
         <el-button type="danger" size="mini" @click="addBusinessDistrictFormVisible">新增</el-button>
     </div>
     <!-- 下方表格 -->
-    <div class="main-middle">
+    <div class="app-main-middle">
         <el-table :data="tableBusinessDistrictData" stripe style="width: 100%" size="mini">
             <el-table-column prop="businessDistrictID" label="编号"></el-table-column>
             <el-table-column prop="businessDistrictName" label="行政区"></el-table-column>
@@ -21,7 +21,7 @@
             </el-table-column>
         </el-table>
     </div>
-    <el-dialog :title="businessDistrictForm.businessDistrictID?'修改业务行政区':'新增业务行政区'" :visible.sync="businessDistrictFormVisible">
+    <el-dialog :title="businessDistrictForm.businessDistrictID?'编辑业务行政区':'新增业务行政区'" :visible.sync="businessDistrictFormVisible">
         <el-form :model="businessDistrictForm" :ref="businessDistrictForm" :rules="businessDistrictCheck">
             <el-form-item label="行政区名称" :label-width="formLabelWidth" prop="businessDistrictName">
                 <el-input v-model="businessDistrictForm.businessDistrictName" autocomplete="off"></el-input>

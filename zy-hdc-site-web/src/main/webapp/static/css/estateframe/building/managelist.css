@@ -9,7 +9,7 @@ body {
 }
 
 .tableContent {
-    width: 1180px;
+
     height: 30px;
     background-color: #fff;
     display: flex;
@@ -185,6 +185,16 @@ body {
     display: flex;
     flex-direction: column;
 }
+.main-top-single {
+    /* width: 1410px; */
+    height: 93px;
+    background-color: #fff;
+    border-radius: 6px;
+    margin-left: 10px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+}
 .main-title {
     display: flex;
     flex-direction: row;
@@ -216,6 +226,12 @@ body {
     margin-left: 15px;
     font-size: 16px;
     font-weight: bold;
+}
+.font-one-single {
+    margin-top: 15px;
+    margin-left: 15px;
+    font-size: 16px !important;
+    font-weight: bold !important;
 }
 .font-two {
     margin-top: 18px;
@@ -271,7 +287,7 @@ body {
     background-color: #fff;
     border-radius: 6px;
     margin-left: 10px;
-    margin-top: 10px;
+    margin-top: 20px;
 }
 .BuildingP {
     width: 32px;
@@ -304,6 +320,7 @@ body {
     line-height: 26px    ;
 }
 #tableContentSearch {
+    margin-left: 5px;
     width: 88px;
     height: 26px;
     background: #EE6B6B;
@@ -329,15 +346,15 @@ body {
     width: 56px;
     height: 26px;
     margin-right: 10px;
-    background: #F3F3F3;
+    background: #FFFFFF;
     border: 1px solid #E0E0E0;
     border-radius: 6px;
     font-family: MicrosoftYaHei;
     font-size: 12px;
-    color: #999999;
+    color: #333333;
     letter-spacing: 0;
     text-align: center;
-    line-height: 26px    ;
+    line-height: 26px;
 }
 
 #main-bottom-btns-edit {
@@ -453,13 +470,13 @@ body {
 }
 .contentTop-one2 {
     display: flex;
-    margin-left: 20px;
+    margin-left: 19px;
     margin-top: -30px;
 }
 .roomBtns {
     display: flex;
     margin-top: 13px;
-    margin-left: 180px;
+    margin-left: 190px;
 }
 
 
@@ -571,17 +588,30 @@ body {
     font-size: 16px !important;
 }
 .contentTop-two {
-
+    margin-top: 5px;
+    margin-left: 15px;
 }
 .contentTop-three {
-
+    margin-top: 5px;
+    margin-left: 15px;
 }
+.contentTop-four{
+    margin-top: 5px;
+    margin-left: 15px;
+}
+
 .contentTop-three2 {
-    margin-left: 15px !important;
+    margin-left: 8px !important;
+    margin-top: 5px;
+}
+
+.contentTop-three3 {
+    margin-left: 22px !important;
+    margin-top: 5px;
 }
 .contentTop-two input {
-    width: 160px !important;
-    height: 26px !important;
+    width: 166px !important;
+    height: 28px !important;
     border: 1px solid #E0E0E0 !important;
     border-radius: 6px !important;
     font-size: 10px;
@@ -592,8 +622,8 @@ body {
     margin-bottom: 5px;
 }
 .contentTop-three input {
-    width: 157px !important;
-    height: 26px !important;
+    width: 166px !important;
+    height: 28px !important;
     border: 1px solid #E0E0E0 !important;
     border-radius: 6px !important;
     font-size: 10px;
@@ -626,6 +656,7 @@ body {
     display: flex;
     margin-left: 300px;
     margin-top: 20px;
+    margin-bottom: 40px;
 }
 .TwoBtn-three {
     display: flex;
@@ -691,6 +722,12 @@ body {
     flex-direction: column;
     margin-top: 6px;
 }
+.inputBox2 {
+    display: flex;
+    flex-direction: column;
+    margin-top: 6px;
+}
+
 .inputBox-one {
     display: flex;
     /*flex-direction: column;*/
@@ -728,9 +765,12 @@ body {
 }
 .inputBox-two {
     display: flex;
+    margin-top: 5px;
 }
+
 .inputBox-three {
     display: flex;
+    margin-top: 5px;
 }
 #RoomStyle {
     display: flex;
@@ -744,7 +784,7 @@ body {
 }
 
 .marginTop10{
-    margin-top: 10px;
+    margin-top: 10px !important;
 }
 
 .roomInputStyle{
@@ -758,7 +798,8 @@ body {
     display: inline;
     font-size: 12px !important;
     color: #333 !important;
-    margin-left: 17px !important;
+    margin-left: 20px !important;
+    margin-top: 4px !important;
 }
 .CheckBox input {
     width: 26px !important;
@@ -769,6 +810,9 @@ body {
     height: 26px !important;
 } */
 .inputBox {
+    overflow: hidden;
+}
+.inputBox2 {
     overflow: hidden;
 }
 .electricityStyle {
@@ -827,13 +871,13 @@ body {
     margin-top: 2px;
     border: 1px solid #E0E0E0;
 }
-#roomNoRule {
+/*#roomNoRule {
     width: 338px !important;
     height: 26px !important;
     background: #FFFFFF;
     margin-top: 2px;
     border: 1px solid #E0E0E0;
-}
+}*/
 
 #propertyUsage {
     width: 338px !important;
@@ -858,21 +902,24 @@ body {
     margin-top: 2px;
     border: 1px solid #E0E0E0;
 }
-.inputBox input {
+.inputBox input:not(.layui-unselect) {
     /*width: 338px !important;*/
-    width: 160px !important;
+    width: 254px !important;
     height: 26px !important;
     background: #FFFFFF !important;
     border: 1px solid #E0E0E0 !important;
     border-radius: 6px !important;
-    margin-left: 17px !important;
+    margin-left: 18px !important;
     margin-top: 5px;
 }
 
 
+
+
 .TwoBtn {
     display: flex;
-    margin-left: 100px;
+    margin-left: 40px;
+    margin-top: 10px;
 }
 .TwoBtn2 {
     display: flex;
@@ -1124,7 +1171,7 @@ body {
 }
 
 .buildingAdress {
-
+ margin-top: 5px;
 }
 #inputSize-two {
     width: 360px !important;
@@ -1140,4 +1187,23 @@ body {
 .main-bottom-btns-two div{
     margin-right: 16px !important;
     cursor: pointer;
+}
+
+.input-single{
+    width: 254px !important;
+    height: 28px !important;
+    margin-left: 20px;
+}
+
+.layui-form-select{
+    width: 254px !important;
+}
+
+.addBuildingHtmlContent .layui-form-select{
+    width: 165px !important;
+}
+
+.p-single{
+    margin-left: 20px;
+    margin-top: 5px;
 }

@@ -9,6 +9,10 @@ import lombok.Data;
 @Data
 public class CheckBusinessZoneNameRequest {
     /**
+     * 城市ID
+     */
+    public Integer cityId;
+    /**
      * 片区名称
      */
     @ApiModelProperty(value = "片区名称",required = true)

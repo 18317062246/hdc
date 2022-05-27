@@ -58,7 +58,7 @@ public class LineDao implements IBaseDao<LinePo, Integer> {
      * 检查地铁线名字是否存在
      * */
     public Boolean checkLineName(CheckLineNameRequest request) {
-        Integer checkName = lineMapper.checkLineName(request.getLineName(),request.getLineId(),authUserUtils.getCurrentCityId());
+        Integer checkName = lineMapper.checkLineName(request.getLineName(),request.getLineId(),request.getCityId());
         return checkName == 0;
     }
 

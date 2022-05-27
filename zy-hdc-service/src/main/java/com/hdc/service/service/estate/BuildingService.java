@@ -25,6 +25,7 @@ import org.checkerframework.checker.units.qual.A;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import java.util.*;
@@ -72,6 +73,10 @@ public class BuildingService {
         if (estatePo == null) {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
+        if(building.getEstateBusinessType()==null)
+        {
+            building.setEstateBusinessType(estatePo.getEstateBusinessType());
+        }
         BuildingPo result = buildingDao.insert(building);
         if (building.getUplinkInfo() != null) {
             building.getUplinkInfo().setBuildingID(result.getBuildingID());
@@ -100,7 +105,7 @@ public class BuildingService {
         }
 
         EstatePo estate = estateDao.getById(oldBuilding.getEstateID());
-        if (estate.getMarketLevel() == Byte.parseByte(MarketLevelEnum.XinFang.getValue().toString())) {
+        if (estate.getMarketLevel() != null && estate.getMarketLevel() == Byte.parseByte(MarketLevelEnum.XinFang.getValue().toString())) {
             List<Long> buildingIds = new ArrayList<>();
             buildingIds.add(building.getBuildingID());
             List<String> buildingCodes = houseDao.isContractProperty(null, buildingIds);
@@ -124,7 +129,7 @@ public class BuildingService {
                 throw new RuntimeException(ResultCode.BuildingExists.getCode().toString());
             }
         }
-        if (building.getDenyUpdate()) {
+        if (building.getDenyUpdate()!=null && building.getDenyUpdate()) {
             //锁定栋座下所有房间
             houseDao.lockHouseByBuildingId(building.getBuildingID());
         }
@@ -176,6 +181,7 @@ public class BuildingService {
     /**
      * 批量添加栋座
      */
+    @Transactional
     public Boolean batchAddBuilding(BatchAddBuildingRequest request) {
         if (request.getBuildings() == null || request.getBuildings().size() == 0) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
@@ -196,6 +202,10 @@ public class BuildingService {
         List<String> names = new ArrayList<>();
         request.getBuildings().forEach((x) -> {
             names.add(x.getBuildingName());
+            if(x.getEstateBusinessType()==null)
+            {
+                x.setEstateBusinessType(estate.getEstateBusinessType());
+            }
             x.setPropertyUsages(estate.getPropertyUsages());
         });
         buildings.forEach((x) -> {

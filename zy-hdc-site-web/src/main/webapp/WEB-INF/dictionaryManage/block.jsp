@@ -4,7 +4,7 @@
 <!-- 字典参数-版块 -->
 <div>
     <!-- 各种表单选择框 -->
-    <div class="main-head">
+    <div class="app-main-head">
         <el-button type="danger" size="mini" @click="addBlockFormVisible">新增板块</el-button>
         <div style="float: right;">
             <el-select v-model="blockSelectQ" size="mini" style="width: 120px">
@@ -16,7 +16,7 @@
         </div>
     </div>
     <!-- 下方表格 -->
-    <div class="main-middle">
+    <div class="app-main-middle">
         <el-table :data="tableBlockData" stripe style="width: 100%" size="mini">
             <el-table-column prop="gscopeID" label="编号"></el-table-column>
             <el-table-column prop="gscopeName" label="板块名称" >
@@ -39,25 +39,32 @@
 
     <el-dialog title="查看版块详情" :visible.sync="blockDetail">
         <el-form :model="blockForm">
-            <el-form-item label="版块" :label-width="formLabelWidth">
-                <el-input v-model="blockForm.gscopeName" disabled="true"></el-input>
-            </el-form-item>
-            <el-form-item label="行政区" :label-width="formLabelWidth">
-                <el-input v-model="blockForm.districtName" disabled="true"></el-input>
-            </el-form-item>
-            <el-form-item label="经度" :label-width="formLabelWidth">
-                <el-input v-model="blockForm.longitudes" disabled="true"></el-input>
-            </el-form-item>
-            <el-form-item label="纬度" :label-width="formLabelWidth" prop="latitudes">
-                <el-input v-model="blockForm.latitudes" disabled="true"></el-input>
-            </el-form-item>
-            <el-form-item label="官网显示" :label-width="formLabelWidth">
-                <el-checkbox v-model="blockForm.showInWeb" disabled="true">是否官网显示</el-checkbox>
-            </el-form-item>
+            <el-descriptions :column="2" :size="mini" border>
+                <el-descriptions-item>
+                    <template slot="label">版块</template>
+                    {{blockForm.gscopeName}}
+                </el-descriptions-item>
+                <el-descriptions-item>
+                    <template slot="label">行政区</template>
+                    {{blockForm.districtName}}
+                </el-descriptions-item>
+                <el-descriptions-item>
+                    <template slot="label">经度</template>
+                    {{blockForm.longitudes}}
+                </el-descriptions-item>
+                <el-descriptions-item>
+                    <template slot="label">纬度</template>
+                    {{blockForm.latitudes}}
+                </el-descriptions-item>
+                <el-descriptions-item>
+                    <template slot="label">是否官网显示</template>
+                    <el-checkbox v-model="blockForm.showInWeb" disabled="true">是否官网显示</el-checkbox>
+                </el-descriptions-item>
+            </el-descriptions>
         </el-form>
     </el-dialog>
 
-    <el-dialog :title="blockForm.gscopeID?'修改版块':'新增版块'" :visible.sync="blockFormVisible">
+    <el-dialog :title="blockForm.gscopeID?'编辑版块':'新增版块'" :visible.sync="blockFormVisible">
         <el-form :model="blockForm" :ref="blockForm" :rules="blockCheck">
             <el-form-item label="版块名称" :label-width="formLabelWidth" prop="gscopeName">
                 <el-input v-model="blockForm.gscopeName" autocomplete="off"></el-input>

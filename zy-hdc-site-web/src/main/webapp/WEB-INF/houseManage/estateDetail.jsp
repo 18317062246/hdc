@@ -6,678 +6,294 @@
     <title>楼盘字典概况</title>
     <jsp:include page="../include/headNew.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/resource/layui/css/1-2 楼盘字段-概况.css" />
-    <link rel="stylesheet" type="text/css" href="/static/resource/layui/css/layui.css" />
-    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
 </head>
 </head>
 
 <body>
-<div id="app">
+<div id="estateDetail">
     <el-container>
-        <el-header style="height: 30px;">
+        <el-header style="height: 30px;background-color: #FFFFFF">
             <img src="/static/img/maxPic.png" style="width: 40px">
         </el-header>
-        <el-container style="border: 1px solid #eee">
+        <el-container class="el-container">
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
-               <div class="main">
-                   <div class="main-top">
-                       <div class="main-title">
-                           <div class="font-one"><p>${estatePo.estateName}</p></div>
-                           <div class="font-two"><p>【${estatePo.estateName}】</p></div>
-                           <!-- 图标 -->
-                           <div class="lockBox">
-                               <div class="lock">
-                                   <img src="/static/img/lock.png">
-                               </div>
-                           </div>
-                       </div>
-                       <div class="title">
-                           <div class="one-font">
-                               <span>${estatePo.districtName}-${estatePo.gscopeName} / ${estatePo.detailAddress}</span>
-                               <span class="loupanNo">楼盘编号：${estatePo.estateCode}</span>
-                           </div>
-                       </div>
-                   </div>
-                   <!-- 内容框卡片部分 -->
-                   <div class="main-middle">
-                       <div class="sampleImg"><img src="/static/img/sampleImg.png"></div>
-                       <div class="middle-font">
-                           <div class="middle-one">
-                               <div>楼盘产证名：${estatePo.estateName}</div>
-                               <div>首字母缩写：${estatePo.estateNameFirstPY}</div>
-                               <div>总户数：${estatePo.propertyNumber}</div>
-                               <div>房号规则：${estatePo.roomNoRule}</div>
-                               <div>行家对应：中海康城</div>
-                           </div>
-                           <div class="middle-two">
-                               <div>官网名称：${estatePo.estateWebName}</div>
-                               <div>板块：${estatePo.gscopeName}</div>
-                               <div>宗地号：${estatePo.landNumber}</div>
-                               <div>竣工年代：${estatePo.completedYear}</div>
-                           </div>
-                           <div class="middle-three">
-                               <div>官网城区：龙岗</div>
-                               <div>所属大盘：${estatePo.estateName}</div>
-                               <div>物业用途：住宅、写字楼、商铺</div>
-                               <div>指导均价：22345元/平</div>
-                           </div>
-                       </div>
-                       <div class="line"></div>
-                       <div class="middle-bottom">
-                           <div class="title-one">端口房源对应名称</div>
-                           <div class="title-two">
-                               <p>新浪：${estatePo.estateName}</p>
-                               <div>搜房：${estatePo.estateName}</div>
-                               <div>安居客：${estatePo.estateName}</div>
-                           </div>
-                           <!-- 所有的按钮 -->
-                           <div class="btns">
-                               <button>官网显示</button>
-                               <button>只租不售</button>
-                               <button>禁止放盘</button>
-                               <button>小区图锁定</button>
-                               <button>小区图锁定</button>
-                           </div>
-                       </div>
-                   </div>
-                   <!-- 内容tabs栏部分 -->
-                   <div class="main-bottom">
-                       <div class="layui-tab layui-tab-brief" lay-filter="docDemoTabBrief">
-                           <ul class="layui-tab-title">
-                               <li class="layui-this">概况信息</li>
-                               <li>基础设施</li>
-                               <li>栋座信息</li>
-                               <li>周边配套</li>
-                               <li>学校信息</li>
-                               <li>楼盘图片</li>
-                               <li>楼书</li>
-                               <li>楼盘优势</li>
-                           </ul>
-                           <!-- tabs栏下面文字部分 -->
-                           <!-- 概况信息 -->
-                           <div class="layui-tab-content">
-                               <div class="layui-tab-item layui-show">
-                                   <div class="fonts">
-                                       <div class="fonts-one">
-                                           <div>建筑类型：${estatePo.architectureType}</div>
-                                           <div>产证地址：${estatePo.certAddress}</div>
-                                           <div>开发商：${estatePo.developer}</div>
-                                           <div>物业公司：${estatePo.propertyCompany}</div>
-                                           <div>用水类型：${estatePo.waterType}</div>
-                                       </div>
+                <el-main class="app-main">
+                    <div>
+                        <div class="app-main-head">
+                            <el-descriptions title="${estatePo.estateName}">
+                                <el-descriptions-item label="楼盘地址">${estatePo.districtName}-${estatePo.gscopeName} / ${estatePo.detailAddress}</el-descriptions-item>
+                                <el-descriptions-item label="楼盘编号">${estatePo.estateCode}</el-descriptions-item>
+                            </el-descriptions>
+                        </div>
+                        <div class="app-main-middle">
+                            <div class="sampleImg"><img src="/static/img/sampleImg.png"></div>
+                            <div class="middle-font">
+                                <div class="middle-one">
+                                    <div>楼盘产证名：${estatePo.estateName}</div>
+                                    <div>首字母缩写：${estatePo.estateNameFirstPY}</div>
+                                    <div>总户数：${estatePo.propertyNumber}</div>
+                                    <div>房号规则：${estatePo.roomNoRule}</div>
+                                    <div>行家对应：中海康城</div>
+                                </div>
+                                <div class="middle-two">
+                                    <div>官网名称：${estatePo.estateWebName}</div>
+                                    <div>板块：${estatePo.gscopeName}</div>
+                                    <div>宗地号：${estatePo.landNumber}</div>
+                                    <div>竣工年代：${estatePo.completedYear}</div>
+                                </div>
+                                <div class="middle-three">
+                                    <div>官网城区：龙岗</div>
+                                    <div>所属大盘：${estatePo.estateName}</div>
+                                    <div>物业用途：住宅、写字楼、商铺</div>
+                                    <div>指导均价：22345元/平</div>
+                                </div>
+                            </div>
+                            <div class="line"></div>
+                            <div class="middle-bottom">
+                                <div class="title-one">端口房源对应名称</div>
+                                <div class="title-two">
+                                    新浪：${estatePo.estateName}
+                                    <div>搜房：${estatePo.estateName}</div>
+                                    <div>安居客：${estatePo.estateName}</div>
+                                </div>
+                                <div style="margin-left: 10px">
+                                    <el-tag :type="${estatePo.showInWeb} =='true' ? 'warning' : 'info'">官网显示</el-tag>
+                                    <el-tag :type="${estatePo.isOnlyRent} =='true' ? 'warning' : 'info'">只租不售</el-tag>
+                                    <el-tag :type="${estatePo.noPublic} =='true' ? 'warning' : 'info'">禁止放盘</el-tag>
+                                    <el-tag :type="${estatePo.isEstateImgLock} =='true' ? 'warning' : 'info'">小区图锁定</el-tag>
+                                </div>
+                            </div>
+                        </div>
 
-                                       <div class="fonts-two">
-                                           <div>建筑结构：${estatePo.architecturalStructure}</div>
-                                           <div>产权年限：${estatePo.propertyRightYears}</div>
-                                           <div>绿化率：${estatePo.greeningRate}</div>
-                                           <div>物业电话：${estatePo.propertyCompanyTel}</div>
-                                           <div>用电类型：${estatePo.electricityType}</div>
-                                       </div>
+                        <div class="app-main-middle">
+                            <el-tabs v-model="activeName" @tab-click="handleClick">
+                                <el-tab-pane label="概况信息" name="first">
+                                    <el-form>
+                                        <el-row>
+                                            <el-col :span="24" :push="20">
+                                                <el-button type="danger" size="mini" @click="">编辑</el-button>
+                                            </el-col>
+                                        </el-row>
+                                        <el-row :gutter="10">
+                                            <el-col :span="4"><el-form-item label="建筑类型:"><span style="font-size: 12px">${estatePo.architectureType}</span></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="建筑结构:"><span style="font-size: 12px">${estatePo.architecturalStructure}</span></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="建筑面积:"><span style="font-size: 12px">${estatePo.buildingArea}平</span></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="占地面积:"><span style="font-size: 12px">${estatePo.coverArea}平</span></el-form-item></el-col>
+                                        </el-row>
+                                        <el-row :gutter="10">
+                                            <el-col :span="4"><el-form-item label="产证地址:"><span style="font-size: 12px">${estatePo.certAddress}</span></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="产权年限:"><span style="font-size: 12px">${estatePo.propertyRightYears}</span></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="车位数量:"><span style="font-size: 12px">5197</span></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="停车费:"><span style="font-size: 12px">${estatePo.parkingFee}元/月</span></el-form-item></el-col>
+                                        </el-row>
+                                        <el-row :gutter="10">
+                                            <el-col :span="4"><el-form-item label="开发商:"><span style="font-size: 12px">${estatePo.developer}</span></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="绿化率:"><span style="font-size: 12px">${estatePo.greeningRate}</span></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="容积率:"><span style="font-size: 12px">${estatePo.floorRate}</span></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="经纬度:"><span style="font-size: 12px">114.137165,22.6131</span></el-form-item></el-col>
+                                        </el-row>
+                                        <el-row :gutter="10">
+                                            <el-col :span="4"><el-form-item label="物业公司:"><span style="font-size: 12px">${estatePo.propertyCompany}</span></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="物业电话:"><span style="font-size: 12px">${estatePo.propertyCompanyTel}</span></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="管理费:"><span style="font-size: 12px">${estatePo.propertyManagementFeeDesc}</span></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="供暖类型:"><span style="font-size: 12px">${estatePo.heatingType}</span></el-form-item></el-col>
+                                        </el-row>
+                                        <el-row :gutter="10">
+                                            <el-col :span="4"><el-form-item label="用水类型:"><span style="font-size: 12px">${estatePo.waterType}</span></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="用电类型:"><span style="font-size: 12px">${estatePo.electricityType}</span></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="燃气:"><span style="font-size: 12px">${estatePo.gasType}</span></el-form-item></el-col>
+                                        </el-row>
+                                        <el-row>
+                                            <el-col :span="24"><el-form-item label="楼盘概况:"><span style="font-size: 12px">${estatePo.estateDESC}</span></el-form-item></el-col>
+                                        </el-row>
+                                    </el-form>
+                                </el-tab-pane>
+                                <el-tab-pane label="基础设施" name="jjsz">
+                                    <el-form>
+                                        <el-row>
+                                            <el-col :span="24" :push="20">
+                                                <el-button type="danger" size="mini" @click="">编辑</el-button>
+                                            </el-col>
+                                        </el-row>
+                                        <el-row :gutter="10">
+                                            <el-col :span="4"><el-form-item label="物业等级:"></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="土地用途:"></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="电梯品牌:"></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="电梯数量:"></el-form-item></el-col>
+                                        </el-row>
+                                        <el-row :gutter="10">
+                                            <el-col :span="4">
+                                                <el-form-item label="网   络:"></el-form-item>
+                                            </el-col>
+                                            <el-col :span="4"><el-form-item label="外   墙:"></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="空调系统:"></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="空调类型:"></el-form-item></el-col>
+                                        </el-row>
+                                        <el-row :gutter="10">
+                                            <el-col :span="4"><el-form-item label="空调加班费:"></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="空调计费方式:"></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="空调开放时间:"></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="可注册公司:"></el-form-item></el-col>
+                                        </el-row>
+                                        <el-row :gutter="10">
+                                            <el-col :span="4"><el-form-item label="商业总层:"></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="标准层高:"></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="标准层面积:"></el-form-item></el-col>
+                                        </el-row>
+                                        <el-row>
+                                            <el-col :span="24">
+                                                <el-form-item label="备注:">
+                                                   <span style="font-size: 12px">2003批地，2005年竣工，70年产权，小区共8栋947户，管理费3.4元/平，封闭式管理，地下停车位，人车分流，主打户型108/122/137三房，157/168四房，部分顶楼大平面，空中花园，人车分流，绿化很
+                                                    好，小区内配套齐全，会所，游泳池，健身设施应有尽有周边配套周边配套公交站有下沙站、金域蓝湾站、下沙总站、地铁有7.9.号线下沙站，生活配套：京基KK综合体大型商场。岁宝百货、下沙市场、下沙博
+                                                    物馆、下沙幼儿园、KFC、麦当劳、博雅幼儿园。
+                                                   </span>
+                                                </el-form-item>
+                                            </el-col>
+                                        </el-row>
+                                    </el-form>
+                                </el-tab-pane>
+                                <el-tab-pane label="栋座信息" name="dzxx">
+                                    <el-table :data="tableBuildingData" stripe style="width: 100%" size="mini">
+                                        <el-table-column prop="buildingName" label="栋座名称">
+                                            <template slot-scope="scope">
+                                                <el-button type="text" size="mini" @click="buildingDetailInfoVisible = true">
+                                                    {{scope.row.buildingName}}
+                                                </el-button>
+                                            </template>
+                                        </el-table-column>
+                                        <el-table-column prop="propertyUsagesStr" label="物业用途"></el-table-column>
+                                        <el-table-column prop="totalFloors" label="总层数"></el-table-column>
+                                        <el-table-column label="梯/户">
+                                            <template slot-scope="scope">
+                                                {{scope.row.elevatorNumber}} 梯 {{scope.row.elevatorRoomNumber}} 户
+                                            </template>
+                                        </el-table-column>
+                                        <el-table-column prop="completeYear" label="竣工年代"></el-table-column>
+                                        <el-table-column prop="stairTypeName" label="楼梯类型"></el-table-column>
+                                        <el-table-column prop="" label="空调开放时间"></el-table-column>
+                                        <el-table-column prop="" label="空调加班费"></el-table-column>
+                                        <el-table-column prop="roomNumber" label="房间"></el-table-column>
+                                        <el-table-column prop="buildingSchools" label="对口学校">
+                                            <template slot-scope="scope">
+                                                <div v-for="(val,index) in scope.row.buildingSchools" :key="index">
+                                                    <div>{{val.schoolName+','}}</div>
+                                                </div>
+                                            </template>
+                                        </el-table-column>
+                                        <el-table-column fixed="right" label="操作" width="100">
+                                            <template slot-scope="scope">
+                                                <el-button type="text" size="mini" @click="editBuildingInfo(scope.row.buildingID)">编辑</el-button>
+                                            </template>
+                                        </el-table-column>
+                                    </el-table>
+                                    <el-footer style="text-align: center;margin-top: 10px">
+                                        <!-- 分页 -->
+                                        <el-pagination
+                                                @size-change="handleSizeChange"
+                                                @current-change="handleCurrentChange"
+                                                :current-page="currentPage"
+                                                :page-sizes="[5, 10]"
+                                                :page-size="pageSize"
+                                                layout="total, sizes, prev, pager, next, jumper"
+                                                :total="buildingPoTotal">
+                                        </el-pagination>
+                                    </el-footer>
+                                </el-tab-pane>
+                                <el-tab-pane label="周边配套" name="zbpt">周边配套</el-tab-pane>
+                                <el-tab-pane label="学校信息" name="school">学校信息</el-tab-pane>
+                                <el-tab-pane label="楼盘图片" name="lptp">
+                                    <div class="demo-image__preview">
+                                        <el-image
+                                                style="width: 100px; height: 100px"
+                                                :src="url"
+                                                :preview-src-list="srcList">
+                                        </el-image>
+                                        <div style="padding: 14px;">
+                                            <span>户型图</span>
+                                        </div>
+                                    </div>
+                                </el-tab-pane>
+                                <el-tab-pane label="楼书" name="ls">
+                                    <el-upload
+                                            class="upload-demo"
+                                            action="https://jsonplaceholder.typicode.com/posts/"
+                                            :on-preview="handlePreview"
+                                            :on-remove="handleRemove"
+                                            :before-remove="beforeRemove"
+                                            multiple
+                                            :limit="3"
+                                            :on-exceed="handleExceed"
+                                            :file-list="fileList">
+                                        <el-button size="small" type="primary">点击上传</el-button>
+                                        <div slot="tip" class="el-upload__tip">只能上传pdf文件</div>
+                                    </el-upload>
+                                </el-tab-pane>
+                                <el-tab-pane label="楼盘优势" name="lpys">楼盘优势</el-tab-pane>
+                            </el-tabs>
+                        </div>
 
-                                       <div class="fonts-three">
-                                           <div>建筑面积：${estatePo.buildingArea}平</div>
-                                           <div>车位数量：5197</div>
-                                           <div>容积率：${estatePo.floorRate}</div>
-                                           <div>管理费：${estatePo.propertyManagementFeeDesc}</div>
-                                           <div>燃气：${estatePo.gasType}</div>
-                                       </div>
+                        <el-dialog :title="buildingForm.buildingName" :visible.sync="buildingInfoVisible">
+                            <el-form :model="buildingForm" :ref="buildingForm">
+                                <el-form-item label="栋座产证名" :label-width="formLabelWidth">
+                                    <el-input v-model="buildingForm.certName"></el-input>
+                                </el-form-item>
+                                <el-form-item label="楼梯类型" :label-width="formLabelWidth">
+                                    <el-input v-model="buildingForm.stairType"></el-input>
+                                </el-form-item>
+                                <el-form-item label="建筑类型" :label-width="formLabelWidth">
+                                    <el-input v-model="buildingForm.architectureType"></el-input>
+                                </el-form-item>
+                                <el-form-item label="经度" :label-width="formLabelWidth">
+                                    <el-input v-model="buildingForm.longitudes"></el-input>
+                                </el-form-item>
+                                <el-form-item label="纬度" :label-width="formLabelWidth">
+                                    <el-input v-model="buildingForm.latitudes"></el-input>
+                                    <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
+                                </el-form-item>
+                                <el-form-item label="对口学校" :label-width="formLabelWidth">
+                                    <el-input type="textarea" v-model="buildingForm.buildingSchools">
+                                        <template slot-scope="scope">
+                                            <div v-for="(val,index) in scope.row.buildingSchools" :key="index">
+                                                <div>{{val.schoolName+','}}</div>
+                                            </div>
+                                        </template>
+                                    </el-input>
+                                </el-form-item>
+                                <el-form-item class="dialog-footer" style="margin-left: 500px">
+                                    <el-button @click="buildingInfoVisible = false" size="mini">取消</el-button>
+                                    <el-button type="danger" @click="" size="mini">确定</el-button>
+                                </el-form-item>
+                            </el-form>
+                        </el-dialog>
 
-                                       <div class="fonts-four">
-                                           <div>占地面积：${estatePo.coverArea}平</div>
-                                           <div>停车费：${estatePo.parkingFee}元/月</div>
-                                           <div>经纬度：114.137165 , 22.6131</div>
-                                           <div>供暖类型：${estatePo.heatingType}</div>
-                                       </div>
-                                       <div class="editButton">
-                                           <a href="" target="view_window">编辑</a>
-                                       </div>
-
-                                   </div>
-                                   <div class="general">
-                                       <p>楼盘概况：${estatePo.estateDESC}</p>
-                                   </div>
-                               </div>
-                               <!-- 基础设施 -->
-                               <div class="layui-tab-item">
-                                   <div class="tabs-select marginTopTwo">
-                                       <div class="tabs-select-one">
-                                           <div class="layui-form-item">
-                                               <label class="layui-form-label">物业等级：</label>
-                                               <p>甲级</p>
-                                           </div>
-                                           <div class="layui-form-item">
-                                               <label class="layui-form-label">网络：</label>
-                                               <p>---</p>
-                                           </div>
-                                           <div class="layui-form-item">
-                                               <label class="layui-form-label">开空调加班费：</label>
-                                               <p>---</p>
-                                           </div>
-                                           <div class="layui-form-item">
-                                               <label class="layui-form-label">商业总层：</label>
-                                               <p>10层</p>
-                                           </div>
-                                       </div>
-
-                                       <div class="tabs-select-two">
-                                           <div class="layui-form-item">
-                                               <label class="layui-form-label" >土地用途：</label>
-                                               <p>综合体</p>
-                                           </div>
-                                           <div class="layui-form-item">
-                                               <label class="layui-form-label">外墙：</label>
-                                               <p>---</p>
-                                           </div>
-                                           <div class="layui-form-item">
-                                               <label class="layui-form-label">空调计费方式：</label>
-                                               <p>计电量</p>
-                                           </div>
-                                           <div class="layui-form-item">
-                                               <label class="layui-form-label">标准层高：</label>
-                                               <p>31.00米</p>
-                                           </div>
-                                       </div>
-
-                                       <div class="tabs-select-three">
-                                           <div class="layui-form-item">
-                                               <label class="layui-form-label">电梯品牌：</label>
-                                               <p>铃木</p>
-                                           </div>
-                                           <div class="layui-form-item">
-                                               <label class="layui-form-label">空调系统：</label>
-                                               <p>---</p>
-                                           </div>
-                                           <div class="layui-form-item">
-                                               <label class="layui-form-label" >空调开放时间：</label>
-                                               <p>---</p>
-                                           </div>
-                                           <div class="layui-form-item">
-                                               <label class="layui-form-label">标准层面积：</label>
-                                               <p>1001.00平</p>
-                                           </div>
-                                       </div>
-
-                                       <div class="tabs-select-four">
-                                           <div class="layui-form-item">
-                                               <label class="layui-form-label">电梯数量：</label>
-                                               <p>2</p>
-                                           </div>
-                                           <div class="layui-form-item">
-                                               <label class="layui-form-label">空调类型：</label>
-                                               <p>独立空调</p>
-                                           </div>
-                                           <div class="layui-form-item">
-                                               <label class="layui-form-label">可注册公司：</label>
-                                               <p>是</p>
-                                           </div>
-                                       </div>
-
-                                       <div id="EditButton">
-                                           <a href="./1-3 楼盘字段-概况-编辑.html" target="view_window">编辑</a>
-                                       </div>
-
-                                   </div>
-                                   <div class="layui-form-item">
-                                       <p class="remarks">备注：2003批地，2005年竣工，70年产权，小区共8栋947户，管理费3.4元/平，封闭式管理，地下停车位，人车分流，主打户型108/122/137三房，157/168四房，部分顶楼大平面，空中花园，人车分流，绿化很 好，小区内配套齐全，会所，游泳池，健身设施应有尽有周边配套周边配套公交站有下沙站、金域蓝湾站、下沙总站、地铁有7.9.号线下沙站，生活配套：京基KK综合体大型商场。岁宝百货、下沙市场、下沙博 物馆、下沙幼儿园、KFC、麦当劳、博雅幼儿园。</p>
-                                   </div>
-                               </div>
-                               <!-- 栋座信息 -->
-                               <div class="layui-tab-item">
-                                   <form class="layui-form" action="">
-                                       <div class="batchBtn">
-                                           <span class="batchEdit">批量编辑</span>
-                                       </div>
-                                   </form>
-                                   <div class="tableList">
-                                       <table class="layui-table" lay-even lay-skin="nob">
-                                           <colgroup>
-                                               <col width="10">
-                                               <col width="130">
-                                               <col>
-                                           </colgroup>
-                                           <thead>
-                                           <tr>
-                                               <th>
-                                                   <input type="checkbox" name="vehicle" value="Bike" />
-                                               </th>
-                                               <th>栋座名称</th>
-                                               <th>物业用途</th>
-                                               <th>总层数</th>
-                                               <th>梯/户</th>
-                                               <th>竣工年代</th>
-                                               <th>楼梯类型</th>
-                                               <th>禁增</th>
-                                               <th>禁删</th>
-                                               <th>空调开放时间</th>
-                                               <th>空调加班费</th>
-                                               <th>房间</th>
-                                               <th>对口学校</th>
-                                           </tr>
-                                           </thead>
-                                           <tbody>
-                                           <tr>
-                                               <td><input type="checkbox" name="vehicle" value="Bike" /></td>
-                                               <form class="layui-form" action="">
-                                                   <td class="editFloor">15号楼1单元</td>
-                                               </form>
-                                               <td>住宅、写字楼、底商</td>
-                                               <form class="layui-form" action="">
-                                                   <td class="sumFloorTwo">20</td>
-                                               </form>
-                                               <td>2梯/4户</td>
-                                               <td>2001</td>
-                                               <td>电梯</td>
-                                               <td>是</td>
-                                               <td>是</td>
-                                               <td>9:30-22:00</td>
-                                               <td>10</td>
-                                               <td>800</td>
-                                               <td>某某幼儿园</td>
-                                           </tr>
-                                           <tr>
-                                               <td><input type="checkbox" name="vehicle" value="Bike" /></td>
-                                               <form class="layui-form" action="">
-                                                   <td class="editFloor">15号楼1单元</td>
-                                               </form>
-                                               <td>住宅、写字楼、底商</td>
-                                               <form class="layui-form" action="">
-                                                   <td class="sumFloorTwo">20</td>
-                                               </form>
-                                               <td>2梯/4户</td>
-                                               <td>2001</td>
-                                               <td>电梯</td>
-                                               <td>是</td>
-                                               <td>是</td>
-                                               <td>9:30-22:00</td>
-                                               <td>10</td>
-                                               <td>800</td>
-                                               <td>某某幼儿园</td>
-                                           </tr>
-                                           <tr>
-                                               <td><input type="checkbox" name="vehicle" value="Bike" /></td>
-                                               <form class="layui-form" action="">
-                                                   <td class="editFloor">15号楼1单元</td>
-                                               </form>
-                                               <td>住宅、写字楼、底商</td>
-                                               <form class="layui-form" action="">
-                                                   <td class="sumFloorTwo">20</td>
-                                               </form>
-                                               <td>2梯/4户</td>
-                                               <td>2001</td>
-                                               <td>电梯</td>
-                                               <td>是</td>
-                                               <td>是</td>
-                                               <td>9:30-22:00</td>
-                                               <td>10</td>
-                                               <td>800</td>
-                                               <td>某某幼儿园</td>
-                                           </tr>
-                                           <tr>
-                                               <td><input type="checkbox" name="vehicle" value="Bike" /></td>
-                                               <form class="layui-form" action="">
-                                                   <td class="editFloor">15号楼1单元</td>
-                                               </form>
-                                               <td>住宅、写字楼、底商</td>
-                                               <form class="layui-form" action="">
-                                                   <td class="sumFloorTwo">20</td>
-                                               </form>
-                                               <td>2梯/4户</td>
-                                               <td>2001</td>
-                                               <td>电梯</td>
-                                               <td>是</td>
-                                               <td>是</td>
-                                               <td>9:30-22:00</td>
-                                               <td>10</td>
-                                               <td>800</td>
-                                               <td>某某幼儿园</td>
-                                           </tr>
-                                           <tr>
-                                               <td><input type="checkbox" name="vehicle" value="Bike" /></td>
-                                               <form class="layui-form" action="">
-                                                   <td class="editFloor">15号楼1单元</td>
-                                               </form>
-                                               <td>住宅、写字楼、底商</td>
-                                               <form class="layui-form" action="">
-                                                   <td class="sumFloorTwo">20</td>
-                                               </form>
-                                               <td>2梯/4户</td>
-                                               <td>2001</td>
-                                               <td>电梯</td>
-                                               <td>是</td>
-                                               <td>是</td>
-                                               <td>9:30-22:00</td>
-                                               <td>10</td>
-                                               <td>800</td>
-                                               <td>某某幼儿园</td>
-                                           </tr>
-                                           <tr>
-                                               <td><input type="checkbox" name="vehicle" value="Bike" /></td>
-                                               <form class="layui-form" action="">
-                                                   <td class="editFloor">15号楼1单元</td>
-                                               </form>
-                                               <td>住宅、写字楼、底商</td>
-                                               <form class="layui-form" action="">
-                                                   <td class="sumFloorTwo">20</td>
-                                               </form>
-                                               <td>2梯/4户</td>
-                                               <td>2001</td>
-                                               <td>电梯</td>
-                                               <td>是</td>
-                                               <td>是</td>
-                                               <td>9:30-22:00</td>
-                                               <td>10</td>
-                                               <td>800</td>
-                                               <td>某某幼儿园</td>
-                                           </tr>
-                                           <tr>
-                                               <td><input type="checkbox" name="vehicle" value="Bike" /></td>
-                                               <form class="layui-form" action="">
-                                                   <td class="editFloor">15号楼1单元</td>
-                                               </form>
-                                               <td>住宅、写字楼、底商</td>
-                                               <form class="layui-form" action="">
-                                                   <td class="sumFloorTwo">20</td>
-                                               </form>
-                                               <td>2梯/4户</td>
-                                               <td>2001</td>
-                                               <td>电梯</td>
-                                               <td>是</td>
-                                               <td>是</td>
-                                               <td>9:30-22:00</td>
-                                               <td>10</td>
-                                               <td>800</td>
-                                               <td>某某幼儿园</td>
-                                           </tr>
-                                           </tbody>
-                                       </table>
-                                   </div>
-                                   <!-- 分页 -->
-                                   <div class="laypage">
-                                       <div id="page">
-
-                                       </div>
-                                   </div>
-                               </div>
-                               <!-- 周边配套 -->
-                               <div class="layui-tab-item">周边配套内容
-
-                               </div>
-                               <!-- 学校信息 -->
-                               <div class="layui-tab-item">
-                                   <div class="addSchool">
-                                       <p>新增对口学校</p>
-                                   </div>
-                                   <div class="schoolInfo">
-                                       <div class="schoolInfo-one">
-                                           <p>对口幼儿园</p>
-                                           <table class="layui-table" lay-even lay-skin="nob">
-                                               <colgroup>
-                                                   <col width="200">
-                                                   <col width="300">
-                                                   <col>
-                                               </colgroup>
-                                               <thead>
-                                               <tr>
-                                                   <th>学校名称</th>
-                                                   <th>公/私</th>
-                                                   <th>更新时间</th>
-                                                   <th>学校地址</th>
-                                               </tr>
-                                               </thead>
-                                               <tbody>
-                                               <td>石岩湖学校（幼儿园）</td>
-                                               <td>公立</td>
-                                               <td>2022-2-16 15：17</td>
-                                               <td>深圳市宝安区石岩街道青年西路96号</td>
-                                               </tr>
-                                               <tr>
-                                                   <td>石岩湖学校（幼儿园）</td>
-                                                   <td>公立</td>
-                                                   <td>2022-2-16 15：17</td>
-                                                   <td>深圳市宝安区石岩街道青年西路96号</td>
-                                               </tr>
-                                               </tbody>
-                                           </table>
-                                       </div>
-                                       <div class="schoolInfo-two">
-                                           <p>对口小学</p>
-                                           <table class="layui-table" lay-even lay-skin="nob">
-                                               <colgroup>
-                                                   <col width="200">
-                                                   <col width="300">
-                                                   <col>
-                                               </colgroup>
-                                               <thead>
-                                               <tr>
-                                                   <th>学校名称</th>
-                                                   <th>学校等级</th>
-                                                   <th>特色标签</th>
-                                                   <th>入学积分</th>
-                                                   <th>招生简介</th>
-                                                   <th>学校地址</th>
-                                                   <th>操作</th>
-                                               </tr>
-                                               </thead>
-                                               <tbody>
-                                               <td>石岩湖学校（幼儿园）</td>
-                                               <td>区一级</td>
-                                               <td>9年一贯</td>
-                                               <td>2021年73.5</td>
-                                               <td>查看</td>
-                                               <td>深圳市宝安区石岩街道青年西路96号</td>
-                                               <td>删除</td>
-                                               </tr>
-                                               <td>石岩湖学校（幼儿园）</td>
-                                               <td>区一级</td>
-                                               <td>9年一贯</td>
-                                               <td>2021年73.5</td>
-                                               <td>查看</td>
-                                               <td>深圳市宝安区石岩街道青年西路96号</td>
-                                               <td>删除</td>
-                                               </tbody>
-                                           </table>
-                                       </div>
-                                       <div class="schoolInfo-three">
-                                           <p>对口中学</p>
-                                           <table class="layui-table" lay-even lay-skin="nob">
-                                               <colgroup>
-                                                   <col width="200">
-                                                   <col width="300">
-                                                   <col>
-                                               </colgroup>
-                                               <thead>
-                                               <tr>
-                                               <tr>
-                                                   <th>学校名称</th>
-                                                   <th>学校等级</th>
-                                                   <th>特色标签</th>
-                                                   <th>入学积分</th>
-                                                   <th>招生简介</th>
-                                                   <th>学校地址</th>
-                                                   <th>操作</th>
-                                               </tr>
-                                               </tr>
-                                               </thead>
-                                               <tbody>
-                                               <td>石岩湖学校（幼儿园）</td>
-                                               <td>区一级</td>
-                                               <td>9年一贯</td>
-                                               <td>2021年73.5</td>
-                                               <td>查看</td>
-                                               <td>深圳市宝安区石岩街道青年西路96号</td>
-                                               <td>删除</td>
-                                               </tr>
-                                               <td>石岩湖学校（幼儿园）</td>
-                                               <td>区一级</td>
-                                               <td>9年一贯</td>
-                                               <td>2021年73.5</td>
-                                               <td>查看</td>
-                                               <td>深圳市宝安区石岩街道青年西路96号</td>
-                                               <td>删除</td>
-                                               </tbody>
-                                           </table>
-                                       </div>
-                                   </div>
-                               </div>
-                               <!-- 楼盘图片 -->
-                               <div class="layui-tab-item">
-                                   <div class="EstateImg">
-                                       <div class="EstateImg-btn">
-                                           <div>平面图</div>
-                                           <div>户型图</div>
-                                           <div>小区图</div>
-                                           <div>上传图片</div>
-                                           <div id="download">下载图片</div>
-                                       </div>
-                                       <!-- 户型图 -->
-                                       <div class="layoutImg">
-                                           <div id="layout-one">
-                                               <form class="layui-form" action="">
-                                                   <div class="housePic">
-                                                       <img src="./image/housePic.jpg">
-                                                   </div>
-                                               </form>
-
-                                               <div class="houseDetail">
-                                                   <p id="fontOne">户型图</p>
-                                                   <div class="fontBox">
-                                                       <p id="fontTwo">王津</p>
-                                                       <p id="fontThree">2022-1-10 15:22</p>
-                                                   </div>
-                                               </div>
-                                           </div>
-
-                                           <div id="layout-two">
-                                               <div class="housePic">
-                                                   <img src="./image/housePic.jpg">
-                                               </div>
-                                               <div class="houseDetail">
-                                                   <p id="fontOne">户型图</p>
-                                                   <div class="fontBox">
-                                                       <p id="fontTwo">王津</p>
-                                                       <p id="fontThree">2022-1-10 15:22</p>
-                                                   </div>
-                                               </div>
-                                           </div>
-
-                                           <div id="layout-three">
-                                               <div class="housePic">
-                                                   <img src="./image/housePic.jpg">
-                                               </div>
-                                               <div class="houseDetail">
-                                                   <p id="fontOne">户型图</p>
-                                                   <div class="fontBox">
-                                                       <p id="fontTwo">王津</p>
-                                                       <p id="fontThree">2022-1-10 15:22</p>
-                                                   </div>
-                                               </div>
-                                           </div>
-
-                                           <div id="layout-four">
-                                               <div class="housePic">
-                                                   <img src="./image/housePic.jpg">
-                                               </div>
-                                               <div class="houseDetail">
-                                                   <p id="fontOne">户型图</p>
-                                                   <div class="fontBox">
-                                                       <p id="fontTwo">王津</p>
-                                                       <p id="fontThree">2022-1-10 15:22</p>
-                                                   </div>
-                                               </div>
-                                           </div>
-
-                                           <div id="layout-five">
-                                               <div class="housePic">
-                                                   <img src="./image/housePic.jpg">
-                                               </div>
-                                               <div class="houseDetail">
-                                                   <p id="fontOne">户型图</p>
-                                                   <div class="fontBox">
-                                                       <p id="fontTwo">王津</p>
-                                                       <p id="fontThree">2022-1-10 15:22</p>
-                                                   </div>
-                                               </div>
-                                           </div>
-                                       </div>
-                                       <div class="layoutImg">
-                                           <div id="layout-one">
-                                               <div class="housePic">
-                                                   <img src="./image/housePic.jpg">
-                                               </div>
-                                               <div class="houseDetail">
-                                                   <p id="fontOne">户型图</p>
-                                                   <div class="fontBox">
-                                                       <p id="fontTwo">王津</p>
-                                                       <p id="fontThree">2022-1-10 15:22</p>
-                                                   </div>
-                                               </div>
-                                           </div>
-
-                                           <div id="layout-two">
-                                               <div class="housePic">
-                                                   <img src="./image/housePic.jpg">
-                                               </div>
-                                               <div class="houseDetail">
-                                                   <p id="fontOne">户型图</p>
-                                                   <div class="fontBox">
-                                                       <p id="fontTwo">王津</p>
-                                                       <p id="fontThree">2022-1-10 15:22</p>
-                                                   </div>
-                                               </div>
-                                           </div>
-
-                                           <div id="layout-three">
-                                               <div class="housePic">
-                                                   <img src="./image/housePic.jpg">
-                                               </div>
-                                               <div class="houseDetail">
-                                                   <p id="fontOne">户型图</p>
-                                                   <div class="fontBox">
-                                                       <p id="fontTwo">王津</p>
-                                                       <p id="fontThree">2022-1-10 15:22</p>
-                                                   </div>
-                                               </div>
-                                           </div>
-
-                                           <div id="layout-four">
-                                               <div class="housePic">
-                                                   <img src="./image/housePic.jpg">
-                                               </div>
-                                               <div class="houseDetail">
-                                                   <p id="fontOne">户型图</p>
-                                                   <div class="fontBox">
-                                                       <p id="fontTwo">王津</p>
-                                                       <p id="fontThree">2022-1-10 15:22</p>
-                                                   </div>
-                                               </div>
-                                           </div>
-
-                                           <div id="layout-five">
-                                               <div class="housePic">
-                                                   <img src="./image/housePic.jpg">
-                                               </div>
-                                               <div class="houseDetail">
-                                                   <p id="fontOne">户型图</p>
-                                                   <div class="fontBox">
-                                                       <p id="fontTwo">王津</p>
-                                                       <p id="fontThree">2022-1-10 15:22</p>
-                                                   </div>
-                                               </div>
-                                           </div>
-                                       </div>
-
-                                   </div>
-                               </div>
-                               <!-- 楼书 -->
-                               <div class="layui-tab-item">楼书内容</div>
-                               <!-- 楼盘优势 -->
-                               <div class="layui-tab-item">楼盘优势内容</div>
-                           </div>
-                           <!-- 分页 -->
-                       </div>
-                   </div>
-               </div>
+                        <el-dialog :title="buildingName" :visible.sync="buildingDetailInfoVisible">
+                            <el-table :data="tableBuildingDetailData" stripe style="width: 100%" size="mini">
+                                <el-table-column prop="floorName" label="楼层"></el-table-column>
+                                <el-table-column prop="propertyUsage" label="物业用途"></el-table-column>
+                                <el-table-column prop="floorDESC" label="描述"></el-table-column>
+                                <el-table-column label="梯/户">
+                                    <template slot-scope="scope">
+                                        {{scope.row.elevatorNumber}} 梯 {{scope.row.elevatorRoomNumber}} 户
+                                    </template>
+                                </el-table-column>
+                                <el-table-column prop="propertyManagementFeeDesc" label="管理费"></el-table-column>
+                                <el-table-column prop="floorHight" label="层高"></el-table-column>
+                                <el-table-column prop="propertyRightYears" label="产权年限"></el-table-column>
+                                <el-table-column prop="waterType" label="用水类型"></el-table-column>
+                                <el-table-column prop="electricityType" label="用电类型"></el-table-column>
+                                <el-table-column prop="airConditioningOpenTime" label="空调开放时间"></el-table-column>
+                                <el-table-column prop="airFeeDesc" label="空调加班费"></el-table-column>
+                                <el-table-column fixed="right" label="操作" width="100">
+                                    <template slot-scope="scope">
+                                        <el-button type="text" size="mini" @click="">编辑</el-button>
+                                        <el-button type="text" size="mini" @click="deleteBuildingDetail()">删除</el-button>
+                                    </template>
+                                </el-table-column>
+                            </el-table>
+                        </el-dialog>
+                    </div>
+                </el-main>
             </el-container>
         </el-container>
     </el-container>
@@ -686,21 +302,202 @@
 
 <script>
     new Vue({
-        el: '#app',
+        el: '#estateDetail',
         data() {
             return {
-                districtID: '',
-                lineID: '',
+                formLabelWidth: '100px',
+                buildingInfoVisible: false,
+                buildingDetailInfoVisible: false,
                 currentPage: 1,  // 当前页码
-                pageSize: 20,  // 每页显示的行数
-                tableData: ''
+                pageSize: 5,  // 每页显示的行数
+                buildingPoTotal: 0,
+                activeName: 'first',
+                pickedIndex: 1,
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '回收站'],
+                buildingForm: {
+                    buildingName: '',
+                    certName: '',
+                    stairType: '',
+                    architectureType: '',
+                    architectureTypeName: '',
+                    longitudes: '',
+                    latitudes: '',
+                    buildingSchools: ''
+                },
+                tableBuildingData: '',
+                tableBuildingDetailData: [
+                    {
+                        floorName: '',
+                        propertyUsage: '',
+                        floorDESC: '',
+                        elevatorNumber: '',
+                        elevatorRoomNumber: '',
+                        propertyManagementFeeDesc:'管理费',
+                        floorHight:'层高',
+                        propertyRightYears:'产权年限',
+                        waterType:'用水类型',
+                        electricityType:'用电类型',
+                        airConditioningOpenTime:'空调开放时间',
+                        airFeeDesc:'空调加班费',
+                    }
+                ],
+                url: 'https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg',
+                srcList: [
+                    'https://fuss10.elemecdn.com/8/27/f01c15bb73e1ef3793e64e6b7bbccjpeg.jpeg',
+                    'https://fuss10.elemecdn.com/1/8e/aeffeb4de74e2fde4bd74fc7b4486jpeg.jpeg'
+                ],
+                fileList: [
+                    {name: 'food.jpeg', url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'},
+                    {name: 'food2.jpeg', url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'}
+                ],
             }
         },
 
         mounted() {
 
         },
+
         methods: {
+
+            deleteBuildingDetail: function (districtId) {
+                this.$confirm('此操作将删除该数据, 是否继续?', '提示', {
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
+                }).then(() => {
+                    let datas = {
+                        districtId: districtId
+                    }
+                    const url = '';
+                    axios.post(url, datas).then(
+                        response => {
+                            const result = response.data.result;
+                            if (result == "1") {
+                                this.$message({
+                                    type: 'success',
+                                    message: '删除成功!',
+                                    duration: 800,
+                                    onClose:()=>{
+                                        this.reload()
+                                    }
+                                });
+                            } else {
+                                this.$message({
+                                    type: 'error',
+                                    message: response.data.message
+                                });
+                            }
+                        }
+                    ).catch(
+                        response => {
+                            alert('接口请求失败');
+                        },
+                    );
+
+                }).catch(() => {
+                    this.$message({
+                        type: 'info',
+                        message: '已取消删除'
+                    });
+                });
+            },
+            editBuildingInfo: function (buildingId) {
+                this.buildingInfoVisible = true;
+                let datas = {
+                    buildingId: buildingId
+                }
+                const url = '/estateManage/getBuildingById';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data;
+                        this.buildingForm = result.result;
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+
+            handleClick(tab, event) {
+                this.activeName = tab.name;
+                switch (this.activeName) {
+                    case 'dzxx':
+                        this.searchBusinessDistrictApi();
+                        break;
+                }
+            },
+
+            searchBusinessDistrictApi() {
+                let datas = {
+                    estateID: 6119,
+                    pageIndex: this.currentPage,
+                    pageSize: this.pageSize,
+
+                }
+                const url = '/estateManage/searchBuilding';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        this.tableBuildingData = result.list;
+                        this.buildingPoTotal = result.total;
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+
+            handleSizeChange: function (size) {
+                this.pageSize = size
+                console.log(this.pageSize) // 每页下拉显示数据
+                this.searchBusinessDistrictApi();
+            },
+
+            handleCurrentChange: function (currentPage) {
+                this.currentPage = currentPage
+                console.log(this.currentPage) // 点击第几页
+                this.searchBusinessDistrictApi();
+            },
+
+            hoverEven(data) {
+                this.pickedIndex = data;
+                console.log(data)
+            },
+
+            jumpUrl(index) {
+                // 跳转
+                switch (index) {
+                    case 0:
+                        window.location.href = '/bigestate/manage/list'
+                        break;
+                    case 1:
+                        window.location.href = '/estateManage/index'
+                        break;
+                    case 2:
+                        window.location.href = '/estateframe/manage/list'
+                        break;
+                    case 3:
+                        window.location.href = '/dictionaryManage/index'
+                        break;
+                    case 4:
+                        window.location.href = '/OpearteLog/index'
+                        break;
+                }
+            },
+            handleRemove(file, fileList) {
+                console.log(file, fileList);
+            },
+            handlePreview(file) {
+                console.log(file);
+            },
+            handleExceed(files, fileList) {
+                this.$message.warning(`当前限制选择 3 个文件，本次选择了 ${files.length} 个文件，共选择了 ${files.length + fileList.length} 个文件`);
+            },
+            beforeRemove(file, fileList) {
+                return this.$confirm(`确定移除 ${ file.name }？`);
+            },
 
         },
     })

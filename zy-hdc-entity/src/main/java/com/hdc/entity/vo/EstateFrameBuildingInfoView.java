@@ -54,14 +54,14 @@ public class EstateFrameBuildingInfoView {
     /**
      * 禁止新增
      **/
-    public Boolean denyAdd;
+    public String denyAdd;
 
 
 
     /**
      * 禁止删除
      **/
-    public Boolean denyDelete;
+    public String denyDelete;
 
 
     /**

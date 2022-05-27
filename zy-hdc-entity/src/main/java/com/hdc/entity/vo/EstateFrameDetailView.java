@@ -2,6 +2,7 @@ package com.hdc.entity.vo;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.hdc.entity.constants.JwtConstants;
+import com.hdc.entity.po.enumItem.EnumItemPo;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -17,13 +18,15 @@ public class EstateFrameDetailView {
 
     private Integer estateID;
 
+    private Integer parentEstateID;
+
     /**
      * 楼盘别名
      */
     private String estateAlias;
 
     /**
-     * 大盘名称
+     * 楼盘名称
      */
     private String estateName;
 
@@ -53,6 +56,10 @@ public class EstateFrameDetailView {
 
 
 
+    /**
+     * 是否大楼盘
+     **/
+    public Boolean isBigEstate;
 
     /**
      * 官网名称
@@ -100,7 +107,7 @@ public class EstateFrameDetailView {
 
 
 
-
+    private List<EnumItemPo> propertyUsageObjects;
     private List<String> propertyUsages;
 
     private String sinaName;
@@ -112,4 +119,5 @@ public class EstateFrameDetailView {
     private String cbx3;
     private String cbx4;
     private String cbx5;
+    private String cbx6;
 }

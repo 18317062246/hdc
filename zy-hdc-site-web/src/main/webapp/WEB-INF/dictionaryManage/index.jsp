@@ -14,7 +14,7 @@
         <el-container class="el-container">
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
-                <el-main class="main">
+                <el-main class="app-main">
                     <el-tabs v-model="activeName" type="card" @tab-click="handleClick">
                         <el-tab-pane label="业务行政区" name="businessDistrict">
                             <jsp:include page="../dictionaryManage/businessDistrict.jsp"/>
@@ -52,6 +52,8 @@
         el: '#app',
         data() {
             return {
+                pickedIndex: 3,
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '回收站'],
                 activeName: 'businessDistrict',
                 currentPage: 1,  // 当前页码
                 pageSize: 20,  // 每页显示的行数
@@ -100,6 +102,7 @@
                     zoneID: '',
                     zoneName: '',
                     businessDistrictID: '',
+                    businessDistrictName: '',
                     sequence: []
                 },
                 blockForm: {
@@ -117,7 +120,7 @@
                     lineName: '',
                     sequence: []
                 },
-                stationForm:{
+                stationForm: {
                     stationID: '',
                     stationName: '',
                     lineID: '',
@@ -130,6 +133,21 @@
                     latitudes: '',
                     sequence: ''
                 },
+                storeForm: {
+                    storeName: '',
+                    storeTEL: '',
+                    longitudes: '',
+                    latitudes: '',
+                    storeAddress: '',
+                    storeInfo: '',
+                    storeHonor: '',
+                    status: '',
+                    districtID: '',
+                    districtName: '',
+                    storeHonorString: '',
+                    statusString: ''
+                },
+                seeStoreDetailVisible: false,
                 lineFormVisible: false,
                 blockDetail: false,
                 blockFormVisible: false,
@@ -186,10 +204,10 @@
                     stationName: [
                         { required: true, message: '请输入站点名称', trigger: 'blur' }
                     ],
-                    lineID: [
+                    lineName: [
                         { required: true, message: '请输入地铁线路名称', trigger: 'change' }
                     ],
-                    districtID: [
+                    districtName: [
                         { required: true, message: '请输入行政区名称', trigger: 'change' }
                     ],
                     gscopeID: [
@@ -536,6 +554,35 @@
                     });
                 });
             },
+            seeStoreDetail(storeId) {
+                this.seeStoreDetailVisible = true;
+                let datas = {
+                    storeId: storeId
+                }
+                const url = 'store/getStoreById';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            let esName = '';
+                            let statusString = data.result.status == "0" ? "营运" : data.result.status == "1" ? "休眠" : data.result.status == "1" ? "撤铺" : "";
+                            let houseList = data.result.houseList;
+                            if(houseList.length > 0) {
+                                for (let i = 0; i < houseList.length; i++) {
+                                    esName += houseList[i].estateName + "　";
+                                }
+                            }
+                            this.storeForm = data.result
+                            this.storeForm.statusString = statusString;
+                            this.storeForm.houseListString = esName;
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                );
+            },
             editLine: function () {
                 let currentSelect = this.$refs.lineTable.selection;
                 if (currentSelect.length == 0) {
@@ -739,6 +786,48 @@
                 });
             },
             // 删除方法
+            deleteStore: function (storeId) {
+                this.$confirm('此操作将删除该数据, 是否继续?', '提示', {
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
+                }).then(() => {
+                    let datas = {
+                        storeId: storeId
+                    }
+                    const url = 'store/deleteStore';
+                    axios.post(url, datas).then(
+                        response => {
+                            const result = response.data.result;
+                            if (result > 0) {
+                                this.$message({
+                                    type: 'success',
+                                    message: '删除成功!',
+                                    duration: 800,
+                                    onClose:()=>{
+                                        this.reload()
+                                    }
+                                });
+                            } else {
+                                this.$message({
+                                    type: 'error',
+                                    message: response.data.message
+                                });
+                            }
+                        }
+                    ).catch(
+                        response => {
+                            alert('接口请求失败');
+                        },
+                    );
+
+                }).catch(() => {
+                    this.$message({
+                        type: 'info',
+                        message: '已取消删除'
+                    });
+                });
+            },
             deleteDistrict: function (districtId) {
                 this.$confirm('此操作将删除该数据, 是否继续?', '提示', {
                     confirmButtonText: '确定',
@@ -1349,6 +1438,31 @@
                 console.log('radioStationChange:'+ val)
                 this.radioStationValue = val;
                 this.searchStationApi();
+            },
+
+            hoverEven(data) {
+                this.pickedIndex = data;
+            },
+
+            jumpUrl(index) {
+                // 跳转
+                switch (index) {
+                    case 0:
+                        window.location.href = '/bigestate/manage/list'
+                        break;
+                    case 1:
+                        window.location.href = '/estateManage/index'
+                        break;
+                    case 2:
+                        window.location.href = '/estateframe/manage/list'
+                        break;
+                    case 3:
+                        window.location.href = '/dictionaryManage/index'
+                        break;
+                    case 4:
+                        window.location.href = '/OpearteLog/index'
+                        break;
+                }
             },
         },
     })

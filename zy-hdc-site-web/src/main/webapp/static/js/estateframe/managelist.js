@@ -1,5 +1,5 @@
 var pageIndex=1;
-var pageSize=5;
+var pageSize=20;
 var tempTotalCount = -1;
 var tempSelectCity="-1";
 var tempSelectDistrict="-1";
@@ -176,6 +176,18 @@ $(function () {
     });
 })
 
+var del=function (obj){
+    alert(1)
+    var estateID = $(obj).attr("estateID");
+    var ids=[];
+    ids.push(estateID);
+    buttonAjax(obj.target,  function (callback) {
+        ajaxDataResult($,"/bigestate/delete",{ "ids": ids},function (data) {
+            callback();
+            queryEstateFrameInfoList(null, null, render);
+        })
+    })
+}
 
 var render=function (data) {
     var laypage = layui.laypage;
@@ -189,6 +201,8 @@ var render=function (data) {
             , first: '首页'
             , prev: '上一页'
             , next: '下一页'
+            , limits:[20, 30, 40, 50]
+            , layout:['count','limit','prev', 'page', 'next','skip']
             , jump: function (obj, first) {
                 jump(obj,first,data);
             }
@@ -225,7 +239,8 @@ var queryEstateFrameInfoList= function (data,first,callback) {
             "estateName": communityName,
             "cityId": cityID,
             "propertyUsageID": propertyUsageID,
-            "parentEstateID":estateID
+            "parentEstateID":estateID,
+            "isBigEstate":false
         };
         var lockID = $("#selectLock").val();
         if(lockID!='-1'){
@@ -287,11 +302,11 @@ var bindSelectCity=function(){
 
 var bindSelectPropertyUsage=function () {
     var request={enumName: "PropertyUsage", isShow: true};
-    ajaxPagingResult($,"/dictionary/propertyusage/list",request,function (data) {
+    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
         var selectPropertyUsage =$("select[name='selectPropertyUsage']")[0];
         $(selectPropertyUsage).html("<option value='-1'>物业类型</opton>");
         $(data.data).each(function (i, e) {
-            $(selectPropertyUsage).append("<option value='" + e.propertyUsageID + "'>" +e.propertyUsageName + "</option>");
+            $(selectPropertyUsage).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
         });
         layui.use('form', function () {
             var form = layui.form;
