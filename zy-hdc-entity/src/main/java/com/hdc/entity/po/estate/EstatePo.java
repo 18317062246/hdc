@@ -367,7 +367,7 @@ public class EstatePo {
     /**
      * 禁止放盘
      **/
-    public Boolean noPublic;
+    public Boolean noPublic = false;
 
     /**
      * 梯户楼
@@ -407,7 +407,7 @@ public class EstatePo {
     /**
      * 是否官网显示
      **/
-    public Boolean showInWeb;
+    public Boolean showInWeb = false;
 
     /**
      * 清洗后是否锁定
@@ -667,11 +667,11 @@ public class EstatePo {
     /**
      * 小区图锁定
      **/
-    public Boolean isEstateImgLock;
+    public Boolean isEstateImgLock = false;
     /**
      * 只租不售
      **/
-    public Boolean isOnlyRent;
+    public Boolean isOnlyRent = false;
     /**
      * 官网名称
      **/
