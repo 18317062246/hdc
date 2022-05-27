@@ -264,7 +264,7 @@ $(function () {
                 }, function (ids, callback) {
                     ajaxDataResult($, "/estateframe/room/batchSetLockHouse", {"houseIds": ids,"isLock": true}, function (data) {
                         callback();
-                        queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                        queryRoomInfoList(null, null, renderRoom);
                     })
                 })
             })
@@ -277,7 +277,7 @@ $(function () {
                 }, function (ids, callback) {
                     ajaxDataResult($, "/estateframe/room/batchSetLockHouse", {"houseIds": ids,"isLock": false}, function (data) {
                         callback();
-                        queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                        queryRoomInfoList(null, null, renderRoom);
                     })
                 })
             })
