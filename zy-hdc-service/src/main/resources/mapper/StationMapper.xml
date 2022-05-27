@@ -17,7 +17,6 @@
        ,S.[UpdateTime]
 	</sql>
     <sql id="spParams">
-          @LineID = #{lineID},
         <if test="stationName!=null">
           @StationName = #{stationName},
         </if>
@@ -30,10 +29,13 @@
         <if test="sequence!=null">
           @Sequence = #{sequence},
         </if>
-        <if test="longitudes!=null">
+        <if test="longitudes!=null and longitudes>0">
           @Longitudes = #{longitudes},
         </if>
-          @Latitudes = #{latitudes}
+        <if test="latitudes!=null and latitudes>0">
+          @Latitudes = #{latitudes},
+        </if>
+        @LineID = #{lineID}
     </sql>
     <sql id="searchByStationWhere">
         <if test="lineId!=null and lineId>0 ">

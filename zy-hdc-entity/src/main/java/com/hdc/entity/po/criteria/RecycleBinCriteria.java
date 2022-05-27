@@ -58,4 +58,10 @@ public class RecycleBinCriteria extends BaseCriteria {
         return " Sequence ASC ,UpdateTime DESC ";
     }
 
+
+    public Integer offset;
+
+
+    public Integer limit;
+
 }

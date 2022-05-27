@@ -26,5 +26,5 @@ public class SearchBusinessZoneRequest extends BaseSearch {
     /**
     *行政区id
     **/
-    public Integer districtID ;
+    public Integer businessDistrictID ;
 }

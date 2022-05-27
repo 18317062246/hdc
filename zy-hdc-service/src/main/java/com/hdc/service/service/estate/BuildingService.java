@@ -134,6 +134,15 @@ public class BuildingService {
             houseDao.lockHouseByBuildingId(building.getBuildingID());
         }
         building.setEstateID(oldBuilding.getEstateID());
+        if(building.getEstateBusinessType()==null){
+            building.setEstateBusinessType(oldBuilding.getEstateBusinessType());
+        }
+        if(building.getEstateBusinessType()==null){
+            building.setEstateBusinessType(estate.getEstateBusinessType());
+        }
+        if(building.getEstateBusinessType()==null) {
+            building.setEstateBusinessType(0);
+        }
         Integer result = buildingDao.updateById(building);
         if (result > -1) {
             if (building.getUplinkInfo() != null) {

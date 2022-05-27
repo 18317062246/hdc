@@ -174,7 +174,7 @@ public class HdcServiceUrls {
 
 
     /** 回收站搜索*/
-    public static final String URL_RECYCLEBIN_SEARCHRECYCLEBIN = "/recycleBin/searchRecycleBin";
+    public static final String URL_RECYCLEBIN_SEARCHRECYCLEBIN = "/recycleBin/searchRecycleBins";
     /** 回收站删除*/
     public static final String URL_RECYCLEBIN_BATCHDELETEHOUSE = "/recycleBin/batchDeleteHouse";
     /** 回收站恢复*/

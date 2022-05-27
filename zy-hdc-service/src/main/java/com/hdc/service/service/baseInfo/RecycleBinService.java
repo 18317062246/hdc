@@ -17,6 +17,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.stream.Collectors;
 
 /**
@@ -59,5 +60,14 @@ public class RecycleBinService {
         Integer integer = recycleBinDao.batchRestoreHouse(request.getHouseIdList().stream().distinct().collect(Collectors.toList()));
         operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.RecoveryEstate, OpertionTypeEnum.Recovery, "恢复ID:"+request.getHouseIdList());
         return integer;
+    }
+
+    /**
+     * 回收站搜索
+     */
+    public List<RecycleBinPo> searchRecycleBins(SearchRecycleBinRequest request) {
+        RecycleBinCriteria criteria = new RecycleBinCriteria();
+        BeanUtils.copyProperties(request, criteria);
+        return recycleBinDao.searchByCriterias(criteria);
     }
 }

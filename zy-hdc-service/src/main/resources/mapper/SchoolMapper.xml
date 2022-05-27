@@ -111,10 +111,10 @@
         <if test="schoolImgPath!=null">
         @SchoolImgPath = #{schoolImgPath},
         </if>
-        <if test="longitudes!=null">
+        <if test="longitudes!=null and longitudes>0">
         @Longitudes = #{longitudes},
         </if>
-        <if test="latitudes!=null">
+        <if test="latitudes!=null  and latitudes>0">
         @Latitudes = #{latitudes},
         </if>
         <if test="schoolPolicy!=null">

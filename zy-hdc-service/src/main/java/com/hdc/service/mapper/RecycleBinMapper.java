@@ -38,4 +38,6 @@ public interface RecycleBinMapper {
      * 查找回收站 栋座id或楼盘id-
      * */
     List<RecycleBinPo> searchByEstateIdListAndBuildingIdList(@Param("estateIdList") List<Integer> estateIdList, @Param("buildingIdList") List<Long> buildingIdList);
+
+    List<RecycleBinPo> searchByCriterias(RecycleBinCriteria request);
 }
