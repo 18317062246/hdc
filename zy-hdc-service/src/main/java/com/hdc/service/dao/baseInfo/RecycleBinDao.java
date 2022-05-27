@@ -35,6 +35,16 @@ public class RecycleBinDao {
     }
 
     /**
+     * 回收站列表
+     */
+    public List<RecycleBinPo> searchByCriterias(RecycleBinCriteria request) {
+        request.setOffset(request.getPageIndex() * request.getPageSize());
+        request.setLimit(request.getOffset()+ request.getPageSize());
+        List<RecycleBinPo> resultList = recycleBinMapper.searchByCriterias(request);
+        return resultList;
+    }
+
+    /**
      * 批量删除回收站
      */
     public Integer batchDeleteHouse(List<Long> houseIdList) {

@@ -140,6 +140,12 @@ public class ConvertUtils {
             view.setBusinessZoneName(model.getZoneName());
             view.setEstateSchoolNum(model.getSchoolIds()==null?0: model.getSchoolIds().size());
             view.setCompleteYear(model.getCompletedYear());
+            view.setEstateNum(model.getEstateNum());
+            view.setHouseNum(model.getHouseNum());
+            view.setCreateTime(model.getCreateTime());
+            view.setUpdateTime(model.getUpdateTime());
+            view.setUpdateUserName(model.getUpdateUserName());
+            view.setHouseTypeImgNum(model.getHouseTypeImgNum());
             return view;
         };
         PagingResult<CommunityInfoView> pagingResult = DataResultPageInfoToPagingResult(dataResult, callbackFunction);
@@ -249,6 +255,8 @@ public class ConvertUtils {
             view.setDistrictID(model.getDistrictID());
             view.setZoneID(model.getZoneID());
             view.setGscopeID(model.getGscopeID());
+            view.setCityID(model.getCityID());
+            view.setWebDistrictID(model.getBusinessDistrictID());
             view.setPropertyUsageObjects(model.getPropertyUsages());
             view.setParentEstateID(model.getParentEstateID());
             view.setCbx1(BoolToCheckBoxString(model.getIsLock()) );
@@ -256,10 +264,24 @@ public class ConvertUtils {
             view.setCbx3(BoolToCheckBoxString(model.getIsEstateImgLock()) );
             view.setCbx4(BoolToCheckBoxString(model.getIsOnlyRent()) );
             view.setCbx5(BoolToCheckBoxString(model.getShowInWeb()) );
-
+            view.setCbx6(BoolToCheckBoxString(model.getNoPublic()) );
+            view.setSinaName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"新浪"));
+            view.setSofangName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"搜房"));
+            view.setAnjukeName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"安居客"));
             return view;
         };
         return DataResultObjectToPagingResult(dataResult, callbackFunction);
+    }
+
+    public static String EstatePeerCompanyEstateToString(List<EstatePeerCompanyEstatePo> estatePeerCompanyEstatePos,String name) {
+        String str = "";
+        if (estatePeerCompanyEstatePos != null) {
+            EstatePeerCompanyEstatePo estatePeerCompanyEstatePo = estatePeerCompanyEstatePos.stream().filter(t -> Objects.equals(t.getItemName(), name)).findFirst().orElse(null);
+            if (estatePeerCompanyEstatePo != null) {
+                str = estatePeerCompanyEstatePo.getPeerEstate();
+            }
+        }
+        return str;
     }
 
     public static PagingResult<EstateFrameBuildingInfoView> BuildingPosToEstateFrameBuildingInfoViews(DataResult<PageInfo<BuildingPo>> dataResult){
@@ -358,7 +380,15 @@ public class ConvertUtils {
             EstateFrameBuildingDetailView view = new EstateFrameBuildingDetailView();
             view.setEstateID(model.getEstateID());
             view.setBuildingName(model.getBuildingName());
+            view.setCertName(model.getCertName());
+            view.setStartFloor(model.getStartFloor());
+            view.setTotalFloors(model.getTotalFloors());
+            view.setCompleteYear(model.getCompleteYear());
+            view.setRoomNoRule(model.getRoomNoRule());
+            view.setAddress(model.getUplinkInfo()==null?"": model.getUplinkInfo().getAddress());
             view.setRoomCount(model.getRoomNumber());
+            view.setCbxDenyAdd(BoolToCheckBoxString( model.getDenyAdd()));
+            view.setCbxDenyDelete(BoolToCheckBoxString( model.getDenyDelete()));
             return view;
         };
         return DataResultObjectToPagingResult(dataResult, callbackFunction);
@@ -372,6 +402,17 @@ public class ConvertUtils {
         };
         return DataResultObjectToPagingResult(dataResult, callbackFunction);
     }
+
+    public static PagingResult<EnumItemPo> EnumItemPosToEnumItemPos(DataResult<List<EnumItemPo>> dataResult){
+        Function<LinkedHashMap, EnumItemPo> callbackFunction = (hashmap) -> {
+            ObjectMapper objectMapper = new ObjectMapper();
+            EnumItemPo model=objectMapper.convertValue(hashmap,EnumItemPo.class);
+            return model;
+        };
+        return DataResultListToPagingResult(dataResult, callbackFunction);
+
+    }
+
 
     private static String PropertyUsagesToString(List<EnumItemPo> enumItemPos) {
         String str = "";
@@ -434,25 +475,38 @@ public class ConvertUtils {
     }
 
 
-    public static List<EstatePeerCompanyEstatePo> toEstatePeerCompanyEstatePos(String sinaName, String sofangName, String anjukeName) {
+    public static List<EstatePeerCompanyEstatePo> toEstatePeerCompanyEstatePos(List<EnumItemPo> enumItemPos, String sinaName, String sofangName, String anjukeName) {
         List<EstatePeerCompanyEstatePo> estatePeerCompanyEstatePos = new ArrayList<>();
-
+        ObjectMapper objectMapper = new ObjectMapper();
         if(sinaName!=null&& !sinaName.equals("")){
-            EstatePeerCompanyEstatePo estatePo1 = new EstatePeerCompanyEstatePo();
-            estatePo1.setItemName(sinaName);
-            estatePeerCompanyEstatePos.add(estatePo1);
+            EnumItemPo enumItemPo=  enumItemPos.stream().filter(t-> Objects.equals(t.getItemName(), "新浪")).findFirst().orElse(null);
+            if(enumItemPo!=null){
+                EstatePeerCompanyEstatePo estatePo1 = new EstatePeerCompanyEstatePo();
+                estatePo1.setEnumItemID(enumItemPo.getItemID());
+                estatePo1.setPeerEstate(sinaName);
+                estatePeerCompanyEstatePos.add(estatePo1);
+            }
+
         }
 
         if(sofangName!=null&& !sofangName.equals("")){
-            EstatePeerCompanyEstatePo estatePo2 = new EstatePeerCompanyEstatePo();
-            estatePo2.setItemName(sofangName);
-            estatePeerCompanyEstatePos.add(estatePo2);
+            EnumItemPo enumItemPo=  enumItemPos.stream().filter(t-> Objects.equals(t.getItemName(), "搜房")).findFirst().orElse(null);
+            if(enumItemPo!=null) {
+                EstatePeerCompanyEstatePo estatePo2 = new EstatePeerCompanyEstatePo();
+                estatePo2.setEnumItemID(enumItemPo.getItemID());
+                estatePo2.setPeerEstate(sofangName);
+                estatePeerCompanyEstatePos.add(estatePo2);
+            }
         }
 
         if(anjukeName!=null&& !anjukeName.equals("")){
-            EstatePeerCompanyEstatePo estatePo3 = new EstatePeerCompanyEstatePo();
-            estatePo3.setItemName(anjukeName);
-            estatePeerCompanyEstatePos.add(estatePo3);
+            EnumItemPo enumItemPo=  enumItemPos.stream().filter(t-> Objects.equals(t.getItemName(), "安居客")).findFirst().orElse(null);
+            if(enumItemPo!=null) {
+                EstatePeerCompanyEstatePo estatePo3 = new EstatePeerCompanyEstatePo();
+                estatePo3.setEnumItemID(enumItemPo.getItemID());
+                estatePo3.setPeerEstate(anjukeName);
+                estatePeerCompanyEstatePos.add(estatePo3);
+            }
         }
 
         return estatePeerCompanyEstatePos;

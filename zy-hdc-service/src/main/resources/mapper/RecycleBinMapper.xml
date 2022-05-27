@@ -61,6 +61,44 @@
         select * from V_HDC_EST_RecycleBin R
         <include refid="searchByCriteriaWhere"/>
     </select>
+
+
+    <select id="searchByCriterias" parameterType="com.hdc.entity.po.criteria.RecycleBinCriteria" resultType="com.hdc.entity.po.baseInfo.RecycleBinPo">
+        EXEC [dbo].[SP_HDC_GET_EST_House]
+        <if test="districtId != null">
+            @DistrictID = #{districtId},
+        </if>
+
+        <if test="zoneId != null">
+            @ZoneID = #{zoneId},
+        </if>
+
+        <if test="estateNameMatch != null">
+            @EstateName = #{estateNameMatch},
+        </if>
+
+        <if test="buildingNameMatch != null">
+        @BuildingName = #{buildingNameMatch},
+        </if>
+
+        <if test="roomNoMatch != null">
+        @RoomNo = #{roomNoMatch},
+        </if>
+
+        <if test="buildingID != null">
+        @BuildingID =#{buildingID},
+        </if>
+
+        <if test="marketLevel != null">
+        @MarketLevel = #{marketLevel},
+        </if>
+
+        <if test="aplusId != null">
+        @AplusId = #{aplusId},
+        </if>
+        @StartNum = #{offset},
+        @EndNum = #{limit}
+    </select>
     <select id="batchDeleteHouse" resultType="java.lang.Integer">
         DECLARE @IDs [dbo].[TYPE_TABLE_intID]
         <foreach collection="ids" item="id" index="index">

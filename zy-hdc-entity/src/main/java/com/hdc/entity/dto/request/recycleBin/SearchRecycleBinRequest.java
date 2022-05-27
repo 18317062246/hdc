@@ -43,5 +43,5 @@ public class SearchRecycleBinRequest extends BaseSearch {
     /**
      * A+对应id
      **/
-    public UUID aplusId;
+    public String aplusId;
 }

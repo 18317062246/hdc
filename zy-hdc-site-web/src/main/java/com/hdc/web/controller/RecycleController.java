@@ -26,7 +26,7 @@ public class RecycleController {
 
     }
 
-    @PostMapping("searchRecycleBin")
+    @PostMapping("searchRecycleBins")
     @ResponseBody
     public DataResult<PageInfo<RecycleBinPo>> searchByCriteria (@RequestBody SearchRecycleBinRequest request){
         return recycleBinService.searchByCriteria(request);

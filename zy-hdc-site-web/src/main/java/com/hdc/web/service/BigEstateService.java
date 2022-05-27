@@ -5,6 +5,7 @@ import com.github.pagehelper.PageInfo;
 import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
+import com.hdc.entity.dto.request.enumItem.SearchEnumItemRequest;
 import com.hdc.entity.dto.request.estate.AddEstateRequest;
 import com.hdc.entity.dto.request.estate.DeleteEstateRequest;
 import com.hdc.entity.dto.request.estate.EditEstateRequest;
@@ -54,13 +55,18 @@ public class BigEstateService {
         view.setWebDistrictID(ConvertUtils.CheckInt(view.getWebDistrictID()));
 
         DataResult<Boolean> result = new DataResult<>();
-        DataResult<List<EnumItemPo>> enumItemPosDataResult= dictionaryService.queryPropertyUsageEnumItemPos(view.getPropertyUsages());
-        if(enumItemPosDataResult.getResultNo()==0){
+        DataResult<List<EnumItemPo>> puEnumItemPosDataResult= dictionaryService.queryPropertyUsageEnumItemPos(view.getPropertyUsages());
+
+        SearchEnumItemRequest searchEnumItemRequest=new SearchEnumItemRequest();
+        searchEnumItemRequest.setIsShow(true);
+        searchEnumItemRequest.setEnumName("PortConfiguration");
+        PagingResult<EnumItemPo> pcEnumItemPosDataResult= dictionaryService.queryEnumItemPosNew(searchEnumItemRequest);
+        if(puEnumItemPosDataResult.getResultNo()==0&&pcEnumItemPosDataResult.getResultNo()==0){
             EstatePo estatePo=new EstatePo();
             estatePo.setEstateID(view.getEstateID());
             estatePo.setEstateAlias(view.getEstateAlias());
             estatePo.setEstateName(view.getEstateName());
-            estatePo.setPropertyUsages(enumItemPosDataResult.getResult());
+            estatePo.setPropertyUsages(puEnumItemPosDataResult.getResult());
             estatePo.setCompletedYear(view.getCompleteYear());
             estatePo.setDetailAddress(view.getDetailAddress());
             estatePo.setLandNumber(view.getLandNumber());
@@ -80,7 +86,8 @@ public class BigEstateService {
             estatePo.setIsEstateImgLock(ConvertUtils.StringToBool(view.getCbx3()));
             estatePo.setIsOnlyRent(ConvertUtils.StringToBool(view.getCbx4()));
             estatePo.setShowInWeb(ConvertUtils.StringToBool(view.getCbx5()));
-            estatePo.setEstatePeerCompanyEstates(ConvertUtils.toEstatePeerCompanyEstatePos(view.getSinaName(),view.getSofangName(),view.getAnjukeName()));
+            estatePo.setNoPublic(ConvertUtils.StringToBool(view.getCbx6()));
+            estatePo.setEstatePeerCompanyEstates(ConvertUtils.toEstatePeerCompanyEstatePos(pcEnumItemPosDataResult.getData(), view.getSinaName(),view.getSofangName(),view.getAnjukeName()));
             estatePo.setEstateBusinessType(0);
 
             if(view.getEstateID()!=null&& view.getEstateID()>0){
@@ -97,7 +104,7 @@ public class BigEstateService {
         }
         else
         {
-            result=DataResult.Fail(enumItemPosDataResult.getResultNo(),enumItemPosDataResult.getMessage());
+            result=DataResult.Fail(puEnumItemPosDataResult.getResultNo(),puEnumItemPosDataResult.getMessage());
         }
         return result;
     }

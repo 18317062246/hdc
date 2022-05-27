@@ -96,4 +96,6 @@ public class RecycleBinPo {
      * 删除时间(时间戳)
      **/
     public Date updateTime;
+
+    public Integer TotalCount;
 }

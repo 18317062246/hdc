@@ -57,12 +57,10 @@
                                     <div>搜房：${estatePo.estateName}</div>
                                     <div>安居客：${estatePo.estateName}</div>
                                 </div>
-                                <!-- 所有的按钮 -->
                                 <div style="margin-left: 10px">
                                     <el-tag :type="${estatePo.showInWeb} =='true' ? 'warning' : 'info'">官网显示</el-tag>
                                     <el-tag :type="${estatePo.isOnlyRent} =='true' ? 'warning' : 'info'">只租不售</el-tag>
-                                    <el-tag :type="${estatePo.isOnlyRent} =='true' ? 'warning' : 'info'">禁止放盘</el-tag>
-                                    <%-- 数据为null ${estatePo.noPublic}--%>
+                                    <el-tag :type="${estatePo.noPublic} =='true' ? 'warning' : 'info'">禁止放盘</el-tag>
                                     <el-tag :type="${estatePo.isEstateImgLock} =='true' ? 'warning' : 'info'">小区图锁定</el-tag>
                                 </div>
                             </div>

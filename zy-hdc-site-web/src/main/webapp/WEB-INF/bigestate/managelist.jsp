@@ -76,13 +76,14 @@
                                 <th>大盘名称</th>
                                 <th>城区</th>
                                 <th>地理片区</th>
-                                <th>地址</th>
-                                <th>物业用途</th>
+                                <th>大盘地址</th>
+                                <th>楼盘数</th>
                                 <th>栋座数</th>
-                                <th>总户数</th>
-                                <th>照片</th>
-                                <th>对口学校</th>
-                                <th>操作</th>
+                                <th>房间数</th>
+                                <th>登记时间</th>
+                                <th>更新时间</th>
+                                <th>维护人</th>
+<%--                                <th>操作</th>--%>
                             </tr>
                             </thead>
                             <tbody id="tdCommunityInfo">
@@ -158,18 +159,19 @@
                             <i class="layui-icon layui-icon-ok"></i>
                         </div>
                     </td>
-                    <td><a href="/estateframe/manage/list?estateID={{= estateID}}">{{= estateName}}</a></td>
+                    <td><a target="_blank" class='edit' href="edit?estateID={{= estateID}}">{{= estateName}}</a></td>
                     <td>{{= districtName}}</td>
                     <td>{{= businessZoneName}}</td>
                     <td>{{= detailAddress}}</td>
-                    <td>{{= propertyUsage}}</td>
+                    <td><a class='edit' href="/estateframe/manage/list?estateID={{= estateID}}">{{= estateNum}}</a></td>
                     <td>{{= buildingNum}}</td>
-                    <td>{{= propertyNumber}}</td>
-                    <td>{{= imgNum}}</td>
-                    <td>{{= estateSchoolNum}}</td>
-                    <td  class="nowarp">
+                    <td>{{= houseNum}}</td>
+                    <td>{{= createTime}}</td>
+                    <td>{{= updateTime}}</td>
+                    <th>{{= updateUserName}}</th>
+<%--                    <td  class="nowarp">
                         <div><a target="_blank" class='edit' href="edit?estateID={{= estateID}}">编辑</a></div>
-                    </td>
+                    </td>--%>
                 </tr>
     </script>
 
