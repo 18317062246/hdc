@@ -125,8 +125,8 @@
                                         <div buildingid={{= buildingid}} class="exportRoom" name="exportRoom" id="main-bottom-btns-edit">导出</div>
                                         <div id="main-bottom-btns-edit">转移</div>
                                         <div id="main-bottom-btns-del">合并</div>
-                                        <div id="main-bottom-btns-del">锁定</div>
-                                        <div id="main-bottom-btns-del">解锁</div>
+                                        <div id="btnLock" class="main-bottom-btns-edit">锁定</div>
+                                        <div id="btnUnlock"  class="main-bottom-btns-edit">解锁</div>
                                         <input type="text" name="tableContentInput" id="tableContentInput"  />
                                         <div id="tableContentSearch">搜索</div>
                                     </div>
@@ -139,7 +139,7 @@
                                     </colgroup>
                                     <thead>
                                     <tr>
-                                        <th><input type="checkbox" name="" class="cbxChooseAllRoom" lay-skin="primary" lay-filter="cbxChooseAllRoom"></th>
+                                        <th><input type="checkbox" name="" class="cbxChooseAllRoom" name="cbxChooseAllRoom" lay-skin="primary" lay-filter="cbxChooseAllRoom"></th>
                                         <th>房间号</th>
                                         <th>楼层</th>
                                         <th>建筑面积</th>

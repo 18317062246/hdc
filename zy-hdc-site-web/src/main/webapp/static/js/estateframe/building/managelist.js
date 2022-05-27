@@ -12,7 +12,7 @@ $(function () {
         var form = layui.form;
 
         form.on('checkbox(cbxChooseAllEstateFrameBuilding)', function (data) {
-            var child = $(data.elem).parents('table').find('tbody input[type="checkbox"]');
+            var child = $(data.elem).parents('table').find('tbody input[type="checkbox"]').not('.cbxChooseAllRoom').not('.cbxChooseRoom');
             child.each(function (index, item) {
                 item.checked = data.elem.checked;
             });
@@ -256,12 +256,48 @@ $(function () {
                 })
             })
 
+            //锁定房间
+            $(".tableList").on("click", "#btnLock", function (e) {
+                var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseRoom");
+                cbxButtonAjax(e.target, checked, function (item) {
+                    return parseInt(item.attr("roomCode"));
+                }, function (ids, callback) {
+                    ajaxDataResult($, "/estateframe/room/batchSetLockHouse", {"houseIds": ids,"isLock": true}, function (data) {
+                        callback();
+                        queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                    })
+                })
+            })
+
+            //解锁房间
+            $(".tableList").on("click", "#btnUnlock", function (e) {
+                var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseRoom");
+                cbxButtonAjax(e.target, checked, function (item) {
+                    return parseInt(item.attr("roomCode"));
+                }, function (ids, callback) {
+                    ajaxDataResult($, "/estateframe/room/batchSetLockHouse", {"houseIds": ids,"isLock": false}, function (data) {
+                        callback();
+                        queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                    })
+                })
+            })
+
             isFirstRoomList = false;
         }
 
         layui.use('form', function () {
             var $ = layui.jquery,
                 form = layui.form;
+
+            //勾选
+            form.on('checkbox(cbxChooseAllRoom)', function (data) {
+                var child = $(data.elem).parent().parent().parent().parent().parent().find('tbody input[type="checkbox"]');
+                child.each(function (index, item) {
+                    item.checked = data.elem.checked;
+                });
+                form.render('checkbox');
+            });
+
             form.render('select'); //刷新select选择框渲染
             form.render('checkbox');
             form.render('radio');
@@ -474,6 +510,7 @@ $(function () {
     //批量删除栋座
     $("#delEstateBuilding").click(function (e) {
         var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseEstateFrameBuilding");
+        console.log(checked)
         cbxButtonAjax(e.target, checked, function (item) {
             return parseInt(item.attr("buildingID"));
         }, function (ids, callback) {
