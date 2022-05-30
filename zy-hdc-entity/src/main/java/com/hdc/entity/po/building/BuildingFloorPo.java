@@ -34,6 +34,11 @@ public class BuildingFloorPo {
      **/
     public Integer propertyUsage;
     /**
+     * 物业用途
+     **/
+    public String PropertyUsageStr;
+
+    /**
      * 房号规则
      **/
     public Integer roomNoRule;
