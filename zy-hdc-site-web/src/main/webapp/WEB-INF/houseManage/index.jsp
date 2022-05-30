@@ -17,10 +17,10 @@
             <el-container>
                 <el-main class="app-main">
                     <div>
-                        <div class="app-main-top"><span class="header-search-left">楼盘字典</span></div>
+                        <div class="app-main-top"><span class="header-search-left">楼盘管理</span></div>
                         <!-- 各种表单选择框 -->
                         <div class="app-main-head">
-                            <el-row :gutter="20">
+                            <el-row type="flex">
                                 <el-col :span="4">
                                     <el-select size="mini" clearable placeholder="城市" v-model="cityValue">
                                         <el-option
@@ -62,14 +62,14 @@
                                     </el-select>
                                 </el-col>
                             </el-row>
-                            <el-row :gutter="20" style="padding: 10px 0;">
-                                <el-col :span="4">
-                                    <el-select size="mini" clearable placeholder="对口学校"></el-select>
+                            <el-row type="flex" style="padding: 10px 0;">
+                                <el-col :span="6">
+                                    <el-input size="mini" clearable placeholder="对口学校" style="width: 300px"></el-input>
                                 </el-col>
-                                <el-col :span="4">
-                                    <el-input size="mini" clearable placeholder="楼盘名" v-model="estateName" style="width: 250px"></el-input>
+                                <el-col :span="6">
+                                    <el-input size="mini" clearable placeholder="楼盘名" v-model="estateName" style="width: 300px"></el-input>
                                 </el-col>
-                                <el-col :span="12" push="2">
+                                <el-col :span="6">
                                     <el-button type="danger" size="mini" @click="searchEstateApi">搜索</el-button>
                                     <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
                                 </el-col>
@@ -127,7 +127,7 @@
                 estateTableData: [],
                 estateTotal: 0,
                 pickedIndex: 1,
-                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '回收站'],
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '小区图管理', '户型图管理', '操作日志', '回收站'],
                 citys: '',
                 cityValue: '',
                 propertyUsages: '',
@@ -245,7 +245,19 @@
                         window.location.href = '/dictionaryManage/index'
                         break;
                     case 4:
+                        window.location.href = ''
+                        break
+                    case 5:
+                        window.location.href = ''
+                        break
+                    case 6:
+                        window.location.href = ''
+                        break;
+                    case 7:
                         window.location.href = '/OpearteLog/index'
+                        break;
+                    case 8:
+                        window.location.href = '/recycleBin/estate-recycle-bin'
                         break;
                 }
             },

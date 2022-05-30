@@ -122,6 +122,10 @@
       ,E.[PropertyUsagesStr]
       ,E.[SchoolCount]
       ,E.[NoPublic]
+      ,E.[CreateUserNo]
+      ,E.[CreateUserName]
+      ,E.[UpdateUserNo]
+      ,E.[UpdateUserName]
     </sql>
     <sql id="spParams">
       @CityID=#{cityID},
