@@ -21,27 +21,29 @@
                 <el-main class="app-main">
                     <div>
                         <div class="app-main-head" style="height: 80px">
-
-                            <div class="main-title">
-                                <div class="font-one"><p>${estatePo.estateName}</p></div>
-                                <div class="font-two"><p>【${estatePo.estateName}】</p></div>
-                                <!-- 图标 -->
-                                <div class="lockBox">
-                                    <div class="lock">
-                                        <img src="${estatePo.isEstateImgLock} == 'true' ? '/static/img/lock.png' : '' ">
+                            <el-row type="flex">
+                                <el-col :span="4">
+                                    <el-input value="${estatePo.estateID}" ref="estateID" style="display:none"></el-input>
+                                    <div style="font-size: 16px;font-weight: bold;"><p>${estatePo.estateName}</p></div>
+                                </el-col>
+                                <el-col :span="4">
+                                    <div style="font-size: 12px;font-weight: bold;margin-top: 18px;">
+                                        <p>【${estatePo.estateName}】
+                                            <c:if test="${estatePo.isEstateImgLock}">
+                                                <i class="el-icon-lock" style="text-align: center;width: 21px;height: 17px;background-color: #FCBA70;border-radius: 4px"></i>
+                                            </c:if>
+                                        </p>
                                     </div>
-                                </div>
-                            </div>
-                            <div class="title">
-                                <div class="one-font">
-                                    <span>${estatePo.districtName}-${estatePo.gscopeName} / ${estatePo.detailAddress}</span>
-                                    <span class="loupanNo">楼盘编号：${estatePo.estateCode}</span>
-                                </div>
-                            </div>
-<%--                            <el-descriptions title="${estatePo.estateName}">--%>
-<%--                                <el-descriptions-item label="楼盘地址">${estatePo.districtName}-${estatePo.gscopeName} / ${estatePo.detailAddress}</el-descriptions-item>--%>
-<%--                                <el-descriptions-item label="楼盘编号">${estatePo.estateCode}</el-descriptions-item>--%>
-<%--                            </el-descriptions>--%>
+                                </el-col>
+                            </el-row>
+                            <el-row type="flex" style="font-size: 12px;color: #999999;">
+                                <el-col :span="10">
+                                    ${estatePo.districtName}-${estatePo.gscopeName} / ${estatePo.detailAddress}
+                                </el-col>
+                                <el-col :span="6">
+                                    楼盘编号：${estatePo.estateCode}
+                                </el-col>
+                            </el-row>
                         </div>
                         <div class="app-main-middle">
                             <div class="sampleImg"><img src="/static/img/sampleImg.png"></div>
@@ -174,7 +176,7 @@
                                     <el-table :data="tableBuildingData" stripe style="width: 100%" size="mini">
                                         <el-table-column prop="buildingName" label="栋座名称">
                                             <template slot-scope="scope">
-                                                <el-button type="text" size="mini" @click="buildingDetailInfoVisible = true">
+                                                <el-button type="text" size="mini" @click="searchBuildingFloor(scope.row.buildingID)">
                                                     {{scope.row.buildingName}}
                                                 </el-button>
                                             </template>
@@ -188,8 +190,8 @@
                                         </el-table-column>
                                         <el-table-column prop="completeYear" label="竣工年代"></el-table-column>
                                         <el-table-column prop="stairTypeName" label="楼梯类型"></el-table-column>
-                                        <el-table-column prop="" label="空调开放时间"></el-table-column>
-                                        <el-table-column prop="" label="空调加班费"></el-table-column>
+                                        <el-table-column prop="airConditioningOpenTime" label="空调开放时间"></el-table-column>
+                                        <el-table-column prop="airFeeDesc" label="空调加班费"></el-table-column>
                                         <el-table-column prop="roomNumber" label="房间"></el-table-column>
                                         <el-table-column prop="buildingSchools" label="对口学校">
                                             <template slot-scope="scope">
@@ -256,10 +258,24 @@
                                     <el-input v-model="buildingForm.certName"></el-input>
                                 </el-form-item>
                                 <el-form-item label="楼梯类型" :label-width="formLabelWidth">
-                                    <el-input v-model="buildingForm.stairType"></el-input>
+                                    <el-select v-model="buildingForm.stairType" placeholder="请选择">
+                                        <el-option
+                                                v-for="item in stairTypes"
+                                                :key="item.itemID"
+                                                :label="item.itemName"
+                                                :value="item.itemID">
+                                        </el-option>
+                                    </el-select>
                                 </el-form-item>
                                 <el-form-item label="建筑类型" :label-width="formLabelWidth">
-                                    <el-input v-model="buildingForm.architectureType"></el-input>
+                                    <el-select v-model="buildingForm.architectureType" placeholder="请选择">
+                                        <el-option
+                                                v-for="item in architectureTypes"
+                                                :key="item.itemID"
+                                                :label="item.itemName"
+                                                :value="item.itemID">
+                                        </el-option>
+                                    </el-select>
                                 </el-form-item>
                                 <el-form-item label="经度" :label-width="formLabelWidth">
                                     <el-input v-model="buildingForm.longitudes"></el-input>
@@ -279,15 +295,15 @@
                                 </el-form-item>
                                 <el-form-item class="dialog-footer" style="margin-left: 500px">
                                     <el-button @click="buildingInfoVisible = false" size="mini">取消</el-button>
-                                    <el-button type="danger" @click="" size="mini">确定</el-button>
+                                    <el-button type="danger" @click="updateBuilding(buildingForm)" size="mini">确定</el-button>
                                 </el-form-item>
                             </el-form>
                         </el-dialog>
 
-                        <el-dialog :title="buildingName" :visible.sync="buildingDetailInfoVisible">
+                        <el-dialog :title="buildingForm.buildingName" :visible.sync="buildingDetailInfoVisible" width="70%">
                             <el-table :data="tableBuildingDetailData" stripe style="width: 100%" size="mini">
                                 <el-table-column prop="floorName" label="楼层"></el-table-column>
-                                <el-table-column prop="propertyUsage" label="物业用途"></el-table-column>
+                                <el-table-column prop="PropertyUsageStr" label="物业用途"></el-table-column>
                                 <el-table-column prop="floorDESC" label="描述"></el-table-column>
                                 <el-table-column label="梯/户">
                                     <template slot-scope="scope">
@@ -299,16 +315,85 @@
                                 <el-table-column prop="propertyRightYears" label="产权年限"></el-table-column>
                                 <el-table-column prop="waterType" label="用水类型"></el-table-column>
                                 <el-table-column prop="electricityType" label="用电类型"></el-table-column>
-                                <el-table-column prop="airConditioningOpenTime" label="空调开放时间"></el-table-column>
-                                <el-table-column prop="airFeeDesc" label="空调加班费"></el-table-column>
+                                <el-table-column prop="airConditioningOpenTimeStr" label="空调开放时间"></el-table-column>
+                                <el-table-column prop="airFeeDescStr" label="空调加班费"></el-table-column>
                                 <el-table-column fixed="right" label="操作" width="100">
                                     <template slot-scope="scope">
-                                        <el-button type="text" size="mini" @click="">编辑</el-button>
-                                        <el-button type="text" size="mini" @click="deleteBuildingDetail()">删除</el-button>
+                                        <el-button type="text" size="mini" @click="editBuildingFloor(scope.row.floorID)">编辑</el-button>
+                                        <el-button type="text" size="mini" @click="deleteBuildingFloor(scope.row.buildingID,scope.row.floorID)">删除</el-button>
                                     </template>
                                 </el-table-column>
                             </el-table>
                         </el-dialog>
+
+                        <el-dialog :title="buildingForm.buildingName" :visible.sync="buildingFloorInfoVisible">
+                            <el-form :model="buildingFloorForm" :ref="buildingFloorForm" label-position="top">
+                                <el-row type="flex">
+                                    <el-col>
+                                        <el-form-item label="产权年限" label-width="formLabelWidth">
+                                            <el-input v-model="buildingFloorForm.propertyRightYears" style="width: 70%"></el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                    <el-col>
+                                        <el-form-item label="层高" label-width="formLabelWidth">
+                                            <el-input v-model="buildingFloorForm.floorHight" style="width: 70%"></el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row type="flex">
+                                    <el-col>
+                                        <el-form-item label="用水类型" label-width="formLabelWidth">
+                                            <el-select v-model="buildingFloorForm.waterType" placeholder="请选择">
+                                                <el-option label="民水" value="民水"></el-option>
+                                                <el-option label="商水" value="商水"></el-option>
+                                            </el-select>
+                                        </el-form-item>
+                                    </el-col>
+                                    <el-col>
+                                        <el-form-item label="用电类型" label-width="formLabelWidth">
+                                            <el-select v-model="buildingFloorForm.electricityType" placeholder="请选择">
+                                                <el-option label="民电" value="民电"></el-option>
+                                                <el-option label="商电" value="商电"></el-option>
+                                            </el-select>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row type="flex">
+                                    <el-col>
+                                        <el-form-item label="管理费" label-width="formLabelWidth">
+                                            <el-input v-model="buildingFloorForm.propertyManagementFeeDesc" style="width: 70%"></el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                    <el-col>
+                                        <el-form-item label="梯户数" label-width="formLabelWidth">
+                                            <el-input v-model="buildingFloorForm.elevatorNumber" style="width: 35%">
+                                                <template slot="append">梯</template>
+                                            </el-input>
+                                            <el-input v-model="buildingFloorForm.elevatorRoomNumber" style="width: 35%">
+                                                <template slot="append">户</template>
+                                            </el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row type="flex">
+                                    <el-col>
+                                        <el-form-item label="空调开放时间" label-width="formLabelWidth">
+                                            <el-input v-model="buildingFloorForm.airConditioningOpenTime" style="width: 70%"></el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                    <el-col>
+                                        <el-form-item label="空调加班费" label-width="formLabelWidth">
+                                            <el-input v-model="buildingFloorForm.airFeeDesc" style="width: 70%"></el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-form-item class="dialog-footer" style="margin-left: 500px">
+                                    <el-button @click="buildingFloorInfoVisible = false" size="mini">取消</el-button>
+                                    <el-button type="danger" @click="updateBuildingFloor(buildingFloorForm)" size="mini">确定</el-button>
+                                </el-form-item>
+                            </el-form>
+                        </el-dialog>
+
                     </div>
                 </el-main>
             </el-container>
@@ -322,42 +407,92 @@
         el: '#estateDetail',
         data() {
             return {
+                estateId: 0,
                 formLabelWidth: '100px',
                 buildingInfoVisible: false,
                 buildingDetailInfoVisible: false,
+                buildingFloorInfoVisible: false,
                 currentPage: 1,  // 当前页码
                 pageSize: 5,  // 每页显示的行数
                 buildingPoTotal: 0,
                 activeName: 'first',
                 pickedIndex: 1,
                 listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '小区图管理', '户型图管理', '操作日志', '回收站'],
+                architectureTypes: '', // 建筑类型
+                stairTypes: '',
                 buildingForm: {
-                    buildingName: '',
-                    certName: '',
-                    stairType: '',
+                    architecturalStructure:'',
                     architectureType: '',
-                    architectureTypeName: '',
-                    longitudes: '',
+                    basementFloor: '',
+                    buildingArea: '',
+                    buildingID: '',
+                    buildingName: '',
+                    buildingNameFirstPY: '',
+                    buildingNameFullPY: '',
+                    buildingPeerCompanyEstates: '',
+                    buildingSchools: '',
+                    buildingType: '',
+                    certName: '',
+                    certNameFirstPY: '',
+                    completeYear: '',
+                    dataSource: '',
+                    denyAdd:'',
+                    denyDelete: '',
+                    denyUpdate: '',
+                    denyUpdateFloor: '',
+                    electricityType: '',
+                    elevatorNumber: '',
+                    elevatorRoomNumber: '',
+                    estateBusinessType: '',
+                    estateID: '',
+                    floorHeightType: '',
+                    heatingType: '',
+                    isDelete: '',
+                    isInheritUpdate: '',
+                    isPublicHouse: '',
+                    isRecycleBin: '',
                     latitudes: '',
-                    buildingSchools: ''
+                    longitudes: '',
+                    ownHouseType: '',
+                    propertyManagementFee: '',
+                    propertyManagementFeeDesc: '',
+                    propertyRightYears: '',
+                    propertyUsages: '',
+                    roomNoRule: '',
+                    roomNumber: '',
+                    schoolIds: '',
+                    sequence: '',
+                    stairType: '',
+                    startFloor: '',
+                    totalFloors: '',
+                    unitNumber: '',
+                    uplinkInfo: '',
+                    waterType: ''
+                },
+                buildingFloorForm: {
+                    floorID: '',
+                    buildingID: '',
+                    floorName: '',
+                    noPublic: '',
+                    isOnlyRent: '',
+                    propertyUsage: '',
+                    roomNoRule: '',
+                    floorArea: '',
+                    floorDESC: '',
+                    propertyRightYears: '',
+                    estateBusinessType: '',
+                    floorHight: '',
+                    mappingFloorID: '',
+                    waterType: '',
+                    electricityType: '',
+                    propertyManagementFeeDesc: '',
+                    elevatorNumber: '',
+                    elevatorRoomNumber: '',
+                    airConditioningOpenTime: '',
+                    airFeeDesc: ''
                 },
                 tableBuildingData: '',
-                tableBuildingDetailData: [
-                    {
-                        floorName: '',
-                        propertyUsage: '',
-                        floorDESC: '',
-                        elevatorNumber: '',
-                        elevatorRoomNumber: '',
-                        propertyManagementFeeDesc:'管理费',
-                        floorHight:'层高',
-                        propertyRightYears:'产权年限',
-                        waterType:'用水类型',
-                        electricityType:'用电类型',
-                        airConditioningOpenTime:'空调开放时间',
-                        airFeeDesc:'空调加班费',
-                    }
-                ],
+                tableBuildingDetailData:'',
                 url: 'https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg',
                 srcList: [
                     'https://fuss10.elemecdn.com/8/27/f01c15bb73e1ef3793e64e6b7bbccjpeg.jpeg',
@@ -371,31 +506,181 @@
         },
 
         mounted() {
-
+            this.searchArchitectureType();
+            this.searchStairType();
         },
 
         methods: {
+            updateBuilding:function (formName) {
+                let datas = {
+                    model: {
+                        architecturalStructure: formName.architecturalStructure,
+                        architectureType: formName.architectureType,
+                        basementFloor: formName.basementFloor,
+                        buildingArea: formName.buildingArea,
+                        buildingID: formName.buildingID,
+                        buildingName: formName.buildingName,
+                        buildingNameFirstPY: formName.buildingNameFirstPY,
+                        buildingNameFullPY: formName.buildingNameFullPY,
+                        buildingPeerCompanyEstates: formName.buildingPeerCompanyEstates,
+                        buildingSchools: formName.buildingSchools,
+                        buildingType: formName.buildingType,
+                        certName: formName.certName,
+                        certNameFirstPY: formName.certNameFirstPY,
+                        completeYear: formName.completeYear,
+                        dataSource: formName.dataSource,
+                        denyAdd: formName.denyAdd,
+                        denyDelete: formName.denyDelete,
+                        denyUpdate: formName.denyUpdate,
+                        denyUpdateFloor: formName.denyUpdateFloor,
+                        electricityType: formName.electricityType,
+                        elevatorNumber: formName.elevatorNumber,
+                        elevatorRoomNumber: formName.elevatorRoomNumber,
+                        estateBusinessType: formName.estateBusinessType,
+                        estateID: formName.estateID,
+                        floorHeightType: formName.floorHeightType,
+                        heatingType: formName.heatingType,
+                        isDelete: formName.isDelete,
+                        isInheritUpdate: formName.isInheritUpdate,
+                        isPublicHouse: formName.isPublicHouse,
+                        isRecycleBin: formName.isRecycleBin,
+                        latitudes: formName.latitudes,
+                        longitudes: formName.longitudes,
+                        ownHouseType: formName.ownHouseType,
+                        propertyManagementFee: formName.propertyManagementFee,
+                        propertyManagementFeeDesc: formName.propertyManagementFeeDesc,
+                        propertyRightYears: formName.propertyRightYears,
+                        propertyUsages: formName.propertyUsages,
+                        roomNoRule: formName.roomNoRule,
+                        roomNumber: formName.roomNumber,
+                        schoolIds: formName.schoolIds,
+                        sequence: formName.sequence,
+                        stairType: formName.stairType,
+                        startFloor: formName.startFloor,
+                        totalFloors: formName.totalFloors,
+                        unitNumber: formName.unitNumber,
+                        uplinkInfo: formName.uplinkInfo,
+                        waterType: formName.waterType
+                    }
+                }
+                const url = '/estateManage/editBuilding';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        if (result == 1) {
+                            this.$message({
+                                type: 'success',
+                                message: '修改成功!',
+                                duration: 800,
+                                onClose:()=> {
+                                    this.buildingInfoVisible = false;
+                                }
+                            });
+                        } else {
+                            this.$message({
+                                type: 'error',
+                                message: response.data.message
+                            });
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                );
+            },
 
-            deleteBuildingDetail: function (districtId) {
+            editBuildingFloor:function (floorId) {
+                this.buildingFloorInfoVisible = true;
+                let datas = {
+                    floorId: floorId
+                }
+                const url = '/estateframe/building/floor/detail';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        this.buildingFloorForm = result;
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                );
+            },
+
+            updateBuildingFloor:function (formName) {
+                let datas = {
+                    model: {
+                        floorID: formName.floorID,
+                        buildingID: formName.buildingID,
+                        floorName: formName.floorName,
+                        propertyRightYears: formName.propertyRightYears,
+                        estateBusinessType: formName.estateBusinessType,
+                        floorHight: formName.floorHight,
+                        mappingFloorID: formName.mappingFloorID,
+                        waterType: formName.waterType,
+                        electricityType: formName.electricityType,
+                        propertyManagementFeeDesc: formName.propertyManagementFeeDesc,
+                        elevatorNumber: formName.elevatorNumber,
+                        elevatorRoomNumber: formName.elevatorRoomNumber,
+                        airConditioningOpenTime: formName.airConditioningOpenTime,
+                        airFeeDesc: formName.airFeeDesc,
+                        noPublic: formName.noPublic,
+                        isOnlyRent: formName.isOnlyRent,
+                        propertyUsage: formName.propertyUsage,
+                        roomNoRule: formName.roomNoRule,
+                        floorArea: formName.floorArea,
+                        floorDESC: formName.floorDESC,
+                    }
+                }
+                const url = '/estateframe/building/floor/detail/edit';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        if (result == 1) {
+                            this.$message({
+                                type: 'success',
+                                message: '修改成功!',
+                                duration: 800,
+                                onClose:()=> {
+                                    this.buildingFloorInfoVisible = false;
+                                }
+                            });
+                        } else {
+                            this.$message({
+                                type: 'error',
+                                message: response.data.message
+                            });
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                );
+            },
+
+            deleteBuildingFloor: function (buildingId, floorId) {
                 this.$confirm('此操作将删除该数据, 是否继续?', '提示', {
                     confirmButtonText: '确定',
                     cancelButtonText: '取消',
                     type: 'warning'
                 }).then(() => {
                     let datas = {
-                        districtId: districtId
+                        buildingID: buildingId,
+                        floorIds: [floorId]
                     }
-                    const url = '';
+                    const url = '/estateframe/building/floor/delete';
                     axios.post(url, datas).then(
                         response => {
                             const result = response.data.result;
-                            if (result == "1") {
+                            if (result == 1) {
                                 this.$message({
                                     type: 'success',
                                     message: '删除成功!',
                                     duration: 800,
-                                    onClose:()=>{
-                                        this.reload()
+                                    onClose:()=> {
+                                        this.buildingDetailInfoVisible = false;
                                     }
                                 });
                             } else {
@@ -435,11 +720,28 @@
                     },
                 );
             },
-
+            searchBuildingFloor: function (buildingId) {
+                this.buildingDetailInfoVisible = true;
+                let datas = {
+                    buildingId: buildingId
+                }
+                const url = '/estateManage/getBuildingFloorByBuildingId';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        this.tableBuildingDetailData = result;
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
             handleClick(tab, event) {
                 this.activeName = tab.name;
                 switch (this.activeName) {
                     case 'dzxx':
+                        this.estateId = this.$refs.estateID.value;
                         this.searchBusinessDistrictApi();
                         break;
                 }
@@ -447,7 +749,7 @@
 
             searchBusinessDistrictApi() {
                 let datas = {
-                    estateID: 6119,
+                    estateID: this.estateId,
                     pageIndex: this.currentPage,
                     pageSize: this.pageSize,
 
@@ -465,7 +767,42 @@
                     },
                 );
             },
-
+            //建筑类型
+            searchArchitectureType() {
+                let datas = {
+                    enumId: 17,
+                    isShow: true
+                }
+                const url = '/dictionaryManage/enum/searchEnumItem';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        this.architectureTypes = data.result;
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+            //楼梯类型
+            searchStairType() {
+                let datas = {
+                    enumId: 15,
+                    isShow: true
+                }
+                const url = '/dictionaryManage/enum/searchEnumItem';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        this.stairTypes = data.result;
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
             handleSizeChange: function (size) {
                 this.pageSize = size
                 console.log(this.pageSize) // 每页下拉显示数据

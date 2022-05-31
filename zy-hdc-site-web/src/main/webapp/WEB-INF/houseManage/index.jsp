@@ -42,7 +42,10 @@
                                     <el-select size ="mini" clearable placeholder="地理片区"></el-select>
                                 </el-col>
                                 <el-col :span="4">
-                                    <el-select size="mini" clearable placeholder="类型"></el-select>
+                                    <el-select size="mini" clearable placeholder="类型" v-model="marketLevel">
+                                        <el-option label="一手楼盘" value="2"></el-option>
+                                        <el-option label="二手楼盘" value="3"></el-option>
+                                    </el-select>
                                 </el-col>
                                 <el-col :span="4">
                                     <el-select size="mini" clearable placeholder="物业用途" v-model="propertyUsageValue">
@@ -67,7 +70,7 @@
                                     <el-input size="mini" clearable placeholder="对口学校" style="width: 300px"></el-input>
                                 </el-col>
                                 <el-col :span="6">
-                                    <el-input size="mini" clearable placeholder="楼盘名" v-model="estateName" style="width: 300px"></el-input>
+                                    <el-input size="mini" clearable placeholder="楼盘名称" v-model="estateName" style="width: 300px"></el-input>
                                 </el-col>
                                 <el-col :span="6">
                                     <el-button type="danger" size="mini" @click="searchEstateApi">搜索</el-button>
@@ -122,6 +125,7 @@
             return {
                 districtID: '',
                 lineID: '',
+                marketLevel: '',
                 currentPage: 1,  // 当前页码
                 pageSize: 20,  // 每页显示的行数
                 estateTableData: [],
@@ -184,6 +188,7 @@
                 this.lineID = '';
                 this.cityValue = '';
                 this.estateName = '';
+                this.marketLevel = '';
                 this.propertyUsageValue = '';
                 this.searchEstateApi()
             },
@@ -193,6 +198,7 @@
                     propertyUsages: [],
                     estateName: this.estateName,
                     districtID: this.districtID,
+                    marketLevel: this.marketLevel,
                     lineID: this.lineID,
                     pageIndex: this.currentPage,
                     pageSize: this.pageSize

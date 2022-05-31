@@ -2,14 +2,17 @@ package com.hdc.web.controller;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.building.EditBuildingRequest;
 import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
 import com.hdc.entity.dto.request.building.SearchBuildingRequest;
+import com.hdc.entity.dto.request.buildingFloor.GetBuildingFloorByBuildingIdRequest;
 import com.hdc.entity.dto.request.district.GetAllDistrictRequest;
 import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
 import com.hdc.entity.dto.request.estate.SearchEstateRequest;
 import com.hdc.entity.dto.request.line.SearchLineRequest;
 import com.hdc.entity.po.baseInfo.DistrictPo;
 import com.hdc.entity.po.baseInfo.LinePo;
+import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.vo.EstateFrameDetailView;
@@ -76,5 +79,16 @@ public class EstateController {
         return estateService.getBuildingById(request);
     }
 
+    @PostMapping("getBuildingFloorByBuildingId")
+    @ResponseBody
+    public DataResult<List<BuildingFloorPo>> getBuildingFloorByBuildingId(@RequestBody GetBuildingFloorByBuildingIdRequest request) {
+        return estateService.getBuildingFloorByBuildingId(request);
+    }
+
+    @PostMapping("editBuilding")
+    @ResponseBody
+    public DataResult<Boolean> editBuilding(@RequestBody EditBuildingRequest request) {
+        return estateService.editBuilding(request);
+    }
 
 }

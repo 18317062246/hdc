@@ -31,6 +31,18 @@
             <el-table-column prop="updateTime" label="更新时间"></el-table-column>
             <el-table-column prop="sequence" label="显示顺序"></el-table-column>
         </el-table>
+        <el-footer style="text-align: center;margin-top: 10px">
+            <!-- 分页 -->
+            <el-pagination
+                    @size-change="stationSizeChange"
+                    @current-change="stationCurrentChange"
+                    :current-page="currentPage"
+                    :page-sizes="[20, 30, 40, 50]"
+                    :page-size="pageSize"
+                    layout="total, sizes, prev, pager, next, jumper"
+                    :total="stationTotal">
+            </el-pagination>
+        </el-footer>
     </div>
         <el-dialog :title="stationForm.stationID?'编辑地铁线路':'新增地铁线路'" :visible.sync="stationFormVisible">
             <el-form :model="stationForm" :rules="stationCheck" :ref="stationForm">
@@ -81,16 +93,4 @@
                 <el-button type="danger" @click="saveOrUpdateStationApi(stationForm)" size="mini">确定</el-button>
             </div>
         </el-dialog>
-    <el-footer style="text-align: center;margin-top: 10px">
-        <!-- 分页 -->
-        <el-pagination
-                @size-change="stationSizeChange"
-                @current-change="stationCurrentChange"
-                :current-page="currentPage"
-                :page-sizes="[20, 30, 40, 50]"
-                :page-size="pageSize"
-                layout="total, sizes, prev, pager, next, jumper"
-                :total="stationTotal">
-        </el-pagination>
-    </el-footer>
 </div>
