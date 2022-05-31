@@ -739,7 +739,7 @@ public class EstateService {
      * 根据小区ID获取学校列表
      */
     public List<EstateSchoolPo> getEstateSchoolByEstateId(GetEstateSchoolByEstateIdRequest request) {
-        return getEstateSchool(request.getEstateId(), true);
+        return  schoolDao.getEstateSchoolByEstateId(request.getEstateId());
     }
 
     public Boolean editEstateSchools(EditEstateSchoolRequest request) {
