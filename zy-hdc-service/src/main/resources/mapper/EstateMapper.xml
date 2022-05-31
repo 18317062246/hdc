@@ -686,27 +686,7 @@
     FROM [V_HDC_ORM_EstateID_PeerCompanyEstate]  WHERE EstateID =#{value}
     </select>
 
-  <!--学校楼盘对应关系-->
-  <select id="getEstateSchoolByEstateId" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.estate.EstateSchoolPo">
-    SELECT  [SchoolID]
-            ,[SchoolName]
-            ,[EstateID]
-            ,[EstateName]
-            ,[CreateTime]
-            ,[UpdateTime]
-    FROM [dbo].[V_HDC_ORM_Estate_School]  WHERE EstateID =#{value}
-    </select>
 
-    <!--学校楼盘对应关系-->
-    <select id="getEstateSchoolBySchoolId" parameterType="java.lang.Integer"   resultType="com.hdc.entity.po.estate.EstateSchoolPo">
-      SELECT  [SchoolID]
-                ,[SchoolName]
-                ,[EstateID]
-                ,[EstateName]
-                ,[CreateTime]
-                ,[UpdateTime]
-        FROM [dbo].[V_HDC_ORM_Estate_School]  WHERE SchoolID =#{value}
-    </select>
   <!--地铁楼盘对应关系-->
   <select id="getEstateStationByEstateId" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.estate.EstateStationPo">
     SELECT
@@ -944,4 +924,16 @@
          [dbo].[EST_EstatePropertyUsage] ep INNER join [dbo].[CFG_EnumItem] cf on cf.[ItemID]=ep.PropertyUsage and cf.IsDelete=0 and ep.EstateID=#{estateID}
         order by Sequence asc
     </select>
+
+  <select id="editEstateSchools"  resultType="java.lang.Integer">
+    DECLARE @SchoolIds [dbo].[TYPE_TABLE_intID]
+    <if test="schoolIds!=null and schoolIds.size() >0">
+      <foreach collection="schoolIds" item="item" index="index" open="" close="" separator="">
+        INSERT INTO @SchoolIds VALUES(#{item});
+      </foreach>
+    </if>
+    EXEC [dbo].[SP_HDC_EDIT_EST_EstateSchool]
+    @SchoolIDs=@SchoolIds,
+    @UpdateEstateID=#{estateID}
+  </select>
 </mapper>

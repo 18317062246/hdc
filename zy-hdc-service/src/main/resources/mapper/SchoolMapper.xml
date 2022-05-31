@@ -320,4 +320,33 @@
         SELECT Count(1) FROM   [dbo].[EDU_SchoolAdmissions]
         WHERE [SchoolID]=#{schoolID}   and IsDelete=0  and GuideYear=#{guideYear}
 	</select>
+
+    <!--学校楼盘对应关系-->
+    <select id="getEstateSchoolByEstateId" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.estate.EstateSchoolPo">
+        SELECT
+        <include refid="schoolColumnS"></include>
+        ,S.EstateID,S.EstateName
+        FROM [dbo].[V_HDC_ORM_Estate_School] S WHERE S.EstateID =#{value}
+    </select>
+
+    <!--学校楼盘对应关系-->
+    <select id="getEstateSchoolBySchoolId" parameterType="java.lang.Integer"   resultType="com.hdc.entity.po.estate.EstateSchoolPo">
+        SELECT
+        <include refid="schoolColumnS"></include>
+        ,S.EstateID,S.EstateName
+        FROM [dbo].[V_HDC_ORM_Estate_School]  S WHERE S.SchoolID =#{value}
+    </select>
+    <select id="getBuildingSchoolByEstateId" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.building.BuildingSchoolPo">
+        SELECT
+               <include refid="schoolColumnS"></include>
+        ,S.EstateID,S.BuildingID,S.BuildingName
+        FROM [dbo].[V_HDC_ORM_Building_School] S  WHERE S.EstateID = #{value}
+    </select>
+
+    <select id="getEstateSchoolByBuildingId"  parameterType="java.lang.Long" resultType="com.hdc.entity.po.building.BuildingSchoolPo">
+        SELECT
+        <include refid="schoolColumnS"></include>
+        ,S.EstateID,S.BuildingID,S.BuildingName
+        FROM [dbo].[V_HDC_ORM_Building_School]   S WHERE S.BuildingID = #{value}
+    </select>
 </mapper>

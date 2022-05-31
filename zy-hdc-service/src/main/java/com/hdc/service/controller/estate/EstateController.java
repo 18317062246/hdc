@@ -8,7 +8,6 @@ import com.hdc.entity.dto.request.file.ImportEstateReguest;
 import com.hdc.entity.dto.response.clean.ImportEstateResult;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.estate.EstateImgPo;
-import com.hdc.entity.po.estate.EstateTypeImgPo;
 import com.hdc.entity.po.estate.EstateMappingPlusIDPo;
 import com.hdc.entity.po.estate.EstateSchoolPo;
 import com.hdc.entity.po.house.HouseTypeImgPo;
@@ -219,7 +218,16 @@ public class EstateController {
     @ApiOperation(value = "根据小区ID获取学校列表")
     @PostMapping("getEstateSchoolByEstateId")
     @ResponseBody
-    public DataResult<List<EstateSchoolPo>> getEstateSchoolByEstateId(@RequestBody GetEstatSchoolByEstateIdRequest request) {
+    public DataResult<List<EstateSchoolPo>> getEstateSchoolByEstateId(@RequestBody GetEstateSchoolByEstateIdRequest request) {
         return DataResult.Success(estateService.getEstateSchoolByEstateId(request));
+    }
+    /**
+     * 编辑楼盘学校列表
+     */
+    @ApiOperation(value = "编辑楼盘学校列表")
+    @PostMapping("editEstateSchools")
+    @ResponseBody
+    public DataResult<Boolean> editEstateSchools(@RequestBody EditEstateSchoolRequest request) {
+        return DataResult.Success(estateService.editEstateSchools(request));
     }
 }

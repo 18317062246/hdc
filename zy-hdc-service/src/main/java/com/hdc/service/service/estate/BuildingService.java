@@ -14,6 +14,7 @@ import com.hdc.entity.po.building.IsInheritUpdateBuildingPo;
 import com.hdc.entity.po.criteria.BuildingByEstatePeerCompanyCriteria;
 import com.hdc.entity.po.criteria.BuildingCriteria;
 import com.hdc.entity.po.estate.EstatePo;
+import com.hdc.service.dao.baseInfo.SchoolDao;
 import com.hdc.service.dao.estate.BuildingDao;
 import com.hdc.service.dao.estate.BuildingUplinkInfoDao;
 import com.hdc.service.dao.estate.EstateDao;
@@ -39,6 +40,8 @@ public class BuildingService {
 
     @Autowired
     private BuildingDao buildingDao;
+    @Autowired
+    private SchoolDao schoolDao;
     @Autowired
     private EstateDao estateDao;
     @Autowired
@@ -172,7 +175,7 @@ public class BuildingService {
         }
         building.setPropertyUsages(buildingDao.getBuildingPropertyUsageByBuildingId(request.getBuildingId()));
         building.setBuildingPeerCompanyEstates(buildingDao.getPeerCompanyByBuildingId(request.getBuildingId()));
-        building.setBuildingSchools(buildingDao.getEstateSchoolByBuildingId(request.getBuildingId()));
+        building.setBuildingSchools(schoolDao.getEstateSchoolByBuildingId(request.getBuildingId()));
         building.setUplinkInfo(buildingUplinkInfoDao.getByBuildingId(request.getBuildingId()));
         return building;
     }

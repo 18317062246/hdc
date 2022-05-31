@@ -2,7 +2,9 @@ package com.hdc.service.mapper;
 
 
 
+import com.hdc.entity.po.building.BuildingSchoolPo;
 import com.hdc.entity.po.criteria.SchoolCriteria;
+import com.hdc.entity.po.estate.EstateSchoolPo;
 import com.hdc.entity.po.school.SchoolAdmissionsPo;
 import com.hdc.entity.po.school.SchoolImagePo;
 import com.hdc.entity.po.school.SchoolPo;
@@ -80,4 +82,17 @@ public interface SchoolMapper {
     List<SchoolAdmissionsPo> getSchoolAdmissionsBySchoolId(Integer id);
 
     Integer getSchoolAdmissionsExists(@Param("schoolID") Integer schoolID, @Param("guideYear") Integer guideYear);
+    /**
+     * 根据楼盘id获取楼盘对应学校信息
+     */
+    List<EstateSchoolPo> getEstateSchoolByEstateId(Integer estateId);
+
+    /**
+     * 根据estateid获取栋座对应学校信息
+     */
+    List<BuildingSchoolPo> getBuildingSchoolByEstateId(Integer estateId);
+    /**
+     * 根据栋座id获取栋座对应学校信息
+     */
+    List<BuildingSchoolPo> getEstateSchoolByBuildingId(Long buildingId);
 }
