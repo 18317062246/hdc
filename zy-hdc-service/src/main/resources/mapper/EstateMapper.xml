@@ -128,41 +128,108 @@
       ,E.[UpdateUserName]
     </sql>
     <sql id="spParams">
+        <if test="cityID!=null">
       @CityID=#{cityID},
+        </if>
+      <if test="districtID!=null">
       @DistrictID=#{districtID},
+      </if>
+        <if test="gscopeID!=null">
       @GscopeID=#{gscopeID},
+        </if>
+        <if test="zoneID!=null">
       @ZoneID=#{zoneID},
+        </if>
+        <if test="estateType!=null">
       @EstateType=#{estateType},
-      @EstateName=#{estateName},
+        </if>
+        <if test="estateNameFullPY!=null">
       @EstateNameFullPY=#{estateNameFullPY},
+        </if>
+        <if test="estateNameFirstPY!=null">
       @EstateNameFirstPY=#{estateNameFirstPY},
+        </if>
+        <if test="estateAlias!=null">
       @EstateAlias=#{estateAlias},
+        </if>
+        <if test="certName!=null">
       @CertName=#{certName},
+        </if>
+        <if test="certNameFullPY!=null">
       @CertNameFullPY=#{certNameFullPY},
+        </if>
+        <if test="certNameFirstPY!=null">
       @CertNameFirstPY=#{certNameFirstPY},
+        </if>
+        <if test="propertyRight!=null">
       @PropertyRight=#{propertyRight},
+        </if>
+        <if test="architectureType!=null">
       @ArchitectureType=#{architectureType},
+        </if>
+        <if test="buildingArea!=null">
       @BuildingArea=#{buildingArea},
+        </if>
+        <if test="certAddress!=null">
       @CertAddress=#{certAddress},
+        </if>
+        <if test="generalAddress!=null">
       @GeneralAddress=#{generalAddress},
+        </if>
+        <if test="detailAddress!=null">
       @DetailAddress=#{detailAddress},
+        </if>
+        <if test="developer!=null">
       @Developer=#{developer},
+        </if>
+        <if test="developerOther!=null">
       @DeveloperOther=#{developerOther},
+        </if>
+        <if test="propertyCompany!=null">
       @PropertyCompany=#{propertyCompany},
+        </if>
+        <if test="propertyCompanyTel!=null">
       @PropertyCompanyTel=#{propertyCompanyTel},
+        </if>
+        <if test="propertyManagementFee!=null">
       @PropertyManagementFee=#{propertyManagementFee},
+        </if>
+        <if test="advertisingDesign!=null">
       @AdvertisingDesign=#{advertisingDesign},
+        </if>
+        <if test="decorationSituation!=null">
       @DecorationSituation=#{decorationSituation},
+        </if>
+        <if test="designCompany!=null">
       @DesignCompany=#{designCompany},
+        </if>
+        <if test="landscapeCompany!=null">
       @LandscapeCompany=#{landscapeCompany},
+        </if>
+        <if test="constructionCompany!=null">
       @ConstructionCompany=#{constructionCompany},
+        </if>
+        <if test="parkingProportion!=null">
       @ParkingProportion=#{parkingProportion},
+        </if>
+        <if test="parkingSpace!=null">
       @ParkingSpace=#{parkingSpace},
+        </if>
+        <if test="parkingFee!=null">
       @ParkingFee=#{parkingFee},
+        </if>
+        <if test="landNumber!=null">
       @LandNumber=#{landNumber},
+        </if>
+        <if test="greeningRate!=null">
       @GreeningRate=#{greeningRate},
+        </if>
+        <if test="floorRate!=null">
       @FloorRate=#{floorRate},
+        </if>
+        <if test="contractNumber!=null">
       @ContractNumber=#{contractNumber},
+        </if>
       <if test="handoverDate!=null">
        @HandoverDate=#{handoverDate},
       </if>
@@ -170,81 +237,208 @@
       <if test="openingDate!=null">
          @OpeningDate=#{openingDate},
       </if>
+        <if test="landUsage!=null">
       @LandUsage=#{landUsage},
+        </if>
       <if test="landApproveDate!=null">
          @LandApproveDate=#{landApproveDate},
       </if>
+        <if test="coverArea!=null">
       @CoverArea=#{coverArea},
+        </if>
+        <if test="propertyRightYears!=null">
       @PropertyRightYears=#{propertyRightYears},
+        </if>
       <if test="completedYear!=null">
          @CompletedYear=#{completedYear},
       </if>
+        <if test="longitudes!=null">
       @Longitudes=#{longitudes},
+        </if>
+        <if test="latitudes!=null">
       @Latitudes=#{latitudes},
+        </if>
+        <if test="buildingNumber!=null">
       @BuildingNumber=#{buildingNumber},
+        </if>
+        <if test="propertyNumber!=null">
       @PropertyNumber=#{propertyNumber},
+        </if>
+        <if test="avgPrice!=null">
       @AvgPrice=#{avgPrice},
+        </if>
+        <if test="minAvgPrice!=null">
       @MinAvgPrice=#{minAvgPrice},
+        </if>
+        <if test="maxAvgPrice!=null">
       @MaxAvgPrice=#{maxAvgPrice},
+        </if>
+        <if test="minArea!=null">
       @MinArea=#{minArea},
+        </if>
+        <if test="maxArea!=null">
       @MaxArea=#{maxArea},
+        </if>
+        <if test="mainArea!=null">
       @MainArea=#{mainArea},
+        </if>
+        <if test="mainTotalPrice!=null">
       @MainTotalPrice=#{mainTotalPrice},
+        </if>
+        <if test="architecturalStyle!=null">
       @ArchitecturalStyle=#{architecturalStyle},
+        </if>
+        <if test="isHouseTypeImgLock!=null">
       @IsHouseTypeImgLock=#{isHouseTypeImgLock},
+        </if>
+        <if test="isDynamicEstate!=null">
       @IsDynamicEstate=#{isDynamicEstate},
+        </if>
+        <if test="elevatorUnitNumber!=null">
       @ElevatorUnitNumber=#{elevatorUnitNumber},
+        </if>
+        <if test="preSaleLicense!=null">
       @PreSaleLicense=#{preSaleLicense},
+        </if>
+        <if test="roomNoRule!=null">
       @RoomNoRule=#{roomNoRule},
+        </if>
+        <if test="saleAddress!=null">
       @SaleAddress=#{saleAddress},
+        </if>
+        <if test="saleTEL!=null">
       @SaleTEL=#{saleTEL},
+        </if>
+        <if test="dataSource!=null">
       @DataSource=#{dataSource},
+        </if>
+        <if test="marketLevel!=null">
       @MarketLevel=#{marketLevel},
+        </if>
+        <if test="showInWeb!=null">
       @ShowInWeb=#{showInWeb},
+        </if>
+        <if test="isLock!=null">
       @IsLock=#{isLock},
+        </if>
+        <if test="isPublic!=null">
       @IsPublic=#{isPublic},
+        </if>
+        <if test="pano!=null">
       @PANO=#{pano},
+        </if>
+        <if test="estateDESC!=null">
       @EstateDESC=#{estateDESC},
+        </if>
+        <if test="aroundDESC!=null">
       @AroundDESC=#{aroundDESC},
+        </if>
+        <if test="aroundTraffic!=null">
       @AroundTraffic=#{aroundTraffic},
+        </if>
+        <if test="aroundFacilitie!=null">
       @AroundFacilitie=#{aroundFacilitie},
+        </if>
+        <if test="estateFeature!=null">
       @EstateFeature=#{estateFeature},
+        </if>
+        <if test="planFacilitie!=null">
       @PlanFacilitie=#{planFacilitie},
+        </if>
+        <if test="shoppingDesc!=null">
       @ShoppingDesc=#{shoppingDesc},
+        </if>
+        <if test="bankDesc!=null">
       @BankDesc=#{bankDesc},
+        </if>
+        <if test="cateringDesc!=null">
       @CateringDesc=#{cateringDesc},
+        </if>
+        <if test="metroDesc!=null">
       @MetroDesc=#{metroDesc},
+        </if>
+        <if test="hotelDesc!=null">
       @HotelDesc=#{hotelDesc},
+        </if>
+        <if test="infrastructure!=null">
       @Infrastructure=#{infrastructure},
+        </if>
+        <if test="updateUserName!=null">
       @UserName=#{updateUserName},
+        </if>
+        <if test="updateUserNo!=null">
       @UserNo=#{updateUserNo},
+        </if>
+        <if test="dwellingType!=null">
       @DwellingType=#{dwellingType},
+        </if>
+        <if test="architecturalStructure!=null">
       @ArchitecturalStructure=#{architecturalStructure},
+        </if>
+        <if test="heatingType!=null">
       @HeatingType=#{heatingType},
+        </if>
+        <if test="syncCCES!=null">
       @SyncCCES=#{syncCCES},
+        </if>
+        <if test="syncLianDong!=null">
       @SyncLianDong=#{syncLianDong},
+        </if>
+        <if test="syncFangYouQuan!=null">
       @SyncFangYouQuan=#{syncFangYouQuan},
+        </if>
+        <if test="planHouseNumber!=null">
       @PlanHouseNumber=#{planHouseNumber},
+        </if>
+        <if test="isNewEstate!=null">
       @IsNewEstate=#{isNewEstate},
+        </if>
       <if test="proxyBeginTime!=null">
          @ProxyBeginTime=#{proxyBeginTime},
       </if>
       <if test="proxyEndTime!=null">
          @ProxyEndTime=#{proxyEndTime},
       </if>
+        <if test="electricityType!=null">
       @ElectricityType=#{electricityType},
+        </if>
+        <if test="waterType!=null">
       @WaterType=#{waterType},
+        </if>
+        <if test="estateBusinessType!=null">
       @EstateBusinessType=#{estateBusinessType},
+        </if>
+        <if test="saleCompany!=null">
       @SaleCompany=#{saleCompany},
+        </if>
+        <if test="propertyManagementFeeDesc!=null">
       @PropertyManagementFeeDesc=#{propertyManagementFeeDesc},
+        </if>
+        <if test="parentEstateID!=null">
       @ParentEstateID=#{parentEstateID},
+        </if>
+        <if test="isBigEstate!=null">
       @IsBigEstate=#{isBigEstate},
+        </if>
+        <if test="gasType!=null">
       @GasType=#{gasType},
+        </if>
+        <if test="businessDistrictID!=null">
       @BusinessDistrictID=#{businessDistrictID},
+        </if>
+        <if test="isEstateImgLock!=null">
       @IsEstateImgLock=#{isEstateImgLock},
+        </if>
+        <if test="isOnlyRent!=null">
       @IsOnlyRent=#{isOnlyRent},
+        </if>
+        <if test="estateWebName!=null">
       @EstateWebName=#{estateWebName},
-      @NoPublic=#{noPublic}
+        </if>
+        <if test="noPublic!=null">
+            @NoPublic=#{noPublic},
+        </if>
+        @EstateName=#{estateName}
     </sql>
     <sql id="searchByCriteriaWhere">
         WHERE  [IsDelete] = 0 AND [IsRecycleBin] = 0

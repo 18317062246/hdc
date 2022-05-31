@@ -84,7 +84,7 @@ public class EstateService {
         if (request.getModel() == null || request.getModel().getDistrictID() == 0
                 || request.getModel().getGscopeID() == 0 || request.getModel().getZoneID() == 0
                 || request.getModel().getBusinessDistrictID() == 0 ||
-                request.getModel().getEstateBusinessType()==null) {
+                request.getModel().getEstateBusinessType() == null) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         EstatePo estate = request.getModel();
@@ -115,23 +115,21 @@ public class EstateService {
         try {
             result = estateDao.insert(estate);
         } catch (Exception ex) {
-            Throwable throwable = new Throwable(String.format("新增楼盘异常：%s",ex.getMessage().toString()));
+            Throwable throwable = new Throwable(String.format("新增楼盘异常：%s", ex.getMessage().toString()));
             throw new RuntimeException(throwable);
         }
         //写字楼添加附属信息
-        if (result != null && result.getEstateID() > 0 && estate.getEstateBusinessType() == 2) {
-            if (request.getModel().getUplinkInfo() != null) {
-                request.getModel().getUplinkInfo().setEstateID(result.getEstateID());
-                try {
-                    estateUplinkInfoDao.insert(request.getModel().getUplinkInfo());
-                } catch (Exception ex) {
-                    Throwable throwable = new Throwable(String.format("新增楼盘附加信息异常：%s",ex.getMessage().toString()));
-                    throw new RuntimeException(throwable);
-                }
-                String logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息%s。",
-                        estate.getEstateID());
-                operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Add, logUplinkInfoDetail);
+        if (request.getModel().getUplinkInfo() != null) {
+            request.getModel().getUplinkInfo().setEstateID(result.getEstateID());
+            try {
+                estateUplinkInfoDao.insert(request.getModel().getUplinkInfo());
+            } catch (Exception ex) {
+                Throwable throwable = new Throwable(String.format("新增楼盘附加信息异常：%s", ex.getMessage().toString()));
+                throw new RuntimeException(throwable);
             }
+            String logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息%s。",
+                    estate.getEstateID());
+            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Add, logUplinkInfoDetail);
         }
         String logDetail = String.format("新增楼盘%s-%s - 城区名称: %s - 地理片区: %s - 板块:%s 。",
                 estate.getEstateCode(), estate.getEstateName(), district.getDistrictName(), zone.getZoneName(), estate.getGscopeName());
@@ -151,7 +149,7 @@ public class EstateService {
         if (oldEstate == null) {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
-        Integer i = estateDao.existsEstate(estate.getCityID(),estate.getDistrictID(), estate.getEstateName(), estate.getEstateID());
+        Integer i = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), estate.getEstateID());
         if (i > 0) {
             throw new RuntimeException(ResultCode.EstateExists.getCode().toString());
         }
@@ -223,22 +221,20 @@ public class EstateService {
         if (!StringUtils.isEmpty(logDetail3)) {
             operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Unlock, logDetail3);
         }
-        if (estate != null && estate.getEstateBusinessType() == 2) {
-            if (request.getModel().getUplinkInfo() != null) {
-                request.getModel().getUplinkInfo().setEstateID(estate.getEstateID());
-                Integer infoCount = estateUplinkInfoDao.getCountByEstateId(estate.getEstateID());
-                String logUplinkInfoDetail = "";
-                if (infoCount > 0) {
-                    result = estateUplinkInfoDao.updateById(request.getModel().getUplinkInfo());
-                    logUplinkInfoDetail = String.format("修改楼盘附加工商写字楼信息%s。",
-                            estate.getEstateCode());
-                } else {
-                    EstateUplinkInfoPo estateUplinkInfoPo = estateUplinkInfoDao.insert(request.getModel().getUplinkInfo());
-                    logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息%s。",
-                            estate.getEstateCode());
-                }
-                operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Add, logUplinkInfoDetail);
+        if (request.getModel().getUplinkInfo() != null) {
+            request.getModel().getUplinkInfo().setEstateID(estate.getEstateID());
+            Integer infoCount = estateUplinkInfoDao.getCountByEstateId(estate.getEstateID());
+            String logUplinkInfoDetail = "";
+            if (infoCount > 0) {
+                result = estateUplinkInfoDao.updateById(request.getModel().getUplinkInfo());
+                logUplinkInfoDetail = String.format("修改楼盘附加工商写字楼信息%s。",
+                        estate.getEstateCode());
+            } else {
+                EstateUplinkInfoPo estateUplinkInfoPo = estateUplinkInfoDao.insert(request.getModel().getUplinkInfo());
+                logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息%s。",
+                        estate.getEstateCode());
             }
+            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Add, logUplinkInfoDetail);
         }
         return result > 0;
     }
@@ -280,12 +276,12 @@ public class EstateService {
         }
         //将栋座下的学校添加到楼盘
         estate.getEstateSchools().addAll(buildingSchools);
-        estate.setSchoolIds( estate.getEstateSchools().stream()
+        estate.setSchoolIds(estate.getEstateSchools().stream()
                 .map((x) -> x.getSchoolID())
                 .collect(Collectors.toList()));
         estate.setEstateStations(estateDao.getEstateStationByEstateId(estate.getEstateID()));
         estate.setEstatePeerCompanyEstates(estateDao.getPeerCompanyByEstateId(estate.getEstateID()));
-        if (estate.getRoomNoRule()!=null && estate.getRoomNoRule() > 0) {
+        if (estate.getRoomNoRule() != null && estate.getRoomNoRule() > 0) {
             EnumItemCriteria roomNoRuleCriteria = new EnumItemCriteria();
             roomNoRuleCriteria.setEnumName(HDCEnumConstants.ROOMNO_RULE);
             List<EnumItemPo> roomNoRuleListEnumItem = enumItemDao.searchByCriteria(roomNoRuleCriteria);
@@ -328,10 +324,8 @@ public class EstateService {
                 }
             }
         }
-        if (estate != null && estate.getEstateBusinessType().equals(2)) {
-            //工商铺附加信息
-            estate.setUplinkInfo(estateUplinkInfoDao.getByEstateId(estate.getEstateID()));
-        }
+        //工商铺附加信息
+        estate.setUplinkInfo(estateUplinkInfoDao.getByEstateId(estate.getEstateID()));
         return estate;
     }
 

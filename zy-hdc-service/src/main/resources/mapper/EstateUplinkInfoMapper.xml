@@ -32,7 +32,6 @@
         FROM [dbo].[EST_EstateUplinkInfo] S
     </sql>
     <sql id="spParams">
-        @EstateID=#{estateID},
         <if test="totalFloors!=null">
         @TotalFloors=#{totalFloors},
         </if>
@@ -93,7 +92,10 @@
         <if test="airFeeType!=null">
         @AirFeeType=#{airFeeType},
         </if>
-        @AirConditioningOpenTime=#{airConditioningOpenTime}
+        <if test="airConditioningOpenTime!=null">
+        @AirConditioningOpenTime=#{airConditioningOpenTime},
+        </if>
+        @EstateID=#{estateID}
 	  </sql>
     <!--查找楼盘表附加工商写字楼信息街道信息-->
     <select id="getByEstateId"  parameterType="java.lang.Integer"  resultType="com.hdc.entity.po.estate.EstateUplinkInfoPo">
