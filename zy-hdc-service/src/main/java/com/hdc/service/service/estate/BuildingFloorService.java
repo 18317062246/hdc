@@ -82,10 +82,10 @@ public class BuildingFloorService {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
         Integer result = 0;
-        if (request.getBuildingID() != null && request.getBuildingID() > 0) {
-            result = buildingFloorDao.deleteForBuildingId(request.getBuildingID());
-        } else if (!CollectionUtils.isEmpty(request.getFloorIds())) {
+        if (!CollectionUtils.isEmpty(request.getFloorIds())) {
             result = buildingFloorDao.deleteForIds(request.getFloorIds());
+        } else if (request.getBuildingID() != null && request.getBuildingID() > 0) {
+            result = buildingFloorDao.deleteForBuildingId(request.getBuildingID());
         }
         return result > -1;
     }

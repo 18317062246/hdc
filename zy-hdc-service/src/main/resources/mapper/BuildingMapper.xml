@@ -54,6 +54,8 @@
       ,B.PropertyManagementFeeDesc
       ,B.EstateBusinessType
       ,B.PropertyUsagesStr
+      ,B.AirConditioningOpenTimeStr
+      ,B.AirFeeDescStr
     </sql>
     <sql id="selectFromBuilding">
         SELECT
