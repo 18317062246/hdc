@@ -39,6 +39,7 @@
                             <jsp:include page="../dictionaryManage/store.jsp"/>
                         </el-tab-pane>
                         <el-tab-pane label="楼盘基本信息" name="baseinfo">
+                            <jsp:include page="../dictionaryManage/baseInfo.jsp"/>
                         </el-tab-pane>
                     </el-tabs>
                 </el-main>
@@ -65,15 +66,17 @@
                 storeSelectQ: 'md',
                 blockSelectQ: 'bk',
                 radioStationValue: '0',
-                tableData: '',
-                tableRegionsData: '',
-                tableLineData: '',
-                tableBusinessDistrictData: '',
-                tableBlockData: '',
-                blockDetailData: '',
-                tableStationData: '',
-                tableStoreData: '',
-                baseInfoData: '',
+                tableData: [],
+                tableRegionsData: [],
+                tableLineData: [],
+                tableBusinessDistrictData: [],
+                enumList: [],
+                enumItemList: [],
+                tableBlockData: [],
+                blockDetailData: [],
+                tableStationData: [],
+                tableStoreData: [],
+                baseInfoData: [],
                 // 地理片区相关
                 regionsSelectQ: 'dlPq',
                 inputRegionsContent: '',
@@ -154,6 +157,7 @@
                 districtFormVisible: false,
                 businessDistrictFormVisible: false,
                 stationFormVisible: false,
+                storeFormVisible: false,
                 formLabelWidth: '120px',
                 sequenceOptions: [],
                 addFormRegions: false,
@@ -253,6 +257,39 @@
                     this.districtNameMatch = this.inputStoreContent;
                     this.searchStoreApi();
                 }
+            },
+            searchEnumApi() {
+                let datas = {
+                    IsShow: true
+                }
+                const url = 'enum/searchEnum';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        this.enumList = result;
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
+
+            searchEnumItemApi() {
+                let datas = {
+                    IsShow: true
+                }
+                const url = 'enum/searchEnumItem';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        this.enumItemList = result;
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
             },
 
             searchStoreApi() {
@@ -1317,6 +1354,10 @@
                         break;
                     case 'store':
                         this.searchStoreApi();
+                        break;
+                    case 'baseinfo':
+                        this.searchEnumApi();
+                        this.searchEnumItemApi();
                         break;
                 }
             },
