@@ -822,4 +822,45 @@ public class EstateService {
         }
         return schools;
     }
+
+    /**
+     * 获取楼盘文书
+     */
+    public List<EstateFilePo> getAllEstateFileByEstateId(GetAllEstateFileRequest request) {
+        if (request.getEstateID() == null) {
+            return new ArrayList<>();
+        }
+        return estateDao.getAllEstateFileByEstateId(request.getEstateID());
+    }
+
+    /**
+     * 删除楼盘文书
+     */
+    public Boolean deleteEstateFile(DeleteEstateFileRequest request) {
+        if (request.getEstateFileID() == null) {
+            return false;
+        }
+
+        try {
+            return estateDao.deleteEstateFile(request.getEstateFileID()) > 0;
+        } catch (Exception ex) {
+            Throwable throwable = new Throwable(ex.getMessage());
+            throw new RuntimeException(throwable);
+        }
+    }
+
+    /**
+     * 添加楼盘文书
+     */
+    public Boolean addEstateFile(AddEstateFileRequest request) {
+        if (request.getEstateFilePo() == null) {
+            return false;
+        }
+        try {
+            return estateDao.addEstateFile(request.getEstateFilePo()) > 0;
+        } catch (Exception ex) {
+            Throwable throwable = new Throwable(ex.getMessage());
+            throw new RuntimeException(throwable);
+        }
+    }
 }
