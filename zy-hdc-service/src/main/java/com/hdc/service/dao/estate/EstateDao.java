@@ -633,6 +633,11 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
      * 更新楼盘学校
      */
     public Boolean editEstateSchools(Integer estateID, List<Integer> schools) {
+        if(CollectionUtils.isEmpty(schools))
+        {
+            schools=new ArrayList<>();
+            schools.add(0);//兼容存储过程
+        }
         return estateMapper.editEstateSchools(estateID, schools);
     }
 }

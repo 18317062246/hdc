@@ -7,11 +7,11 @@ import com.hdc.entity.dto.request.building.EditBuildingRequest;
 import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
 import com.hdc.entity.dto.request.building.SearchBuildingRequest;
 import com.hdc.entity.dto.request.buildingFloor.GetBuildingFloorByBuildingIdRequest;
-import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
-import com.hdc.entity.dto.request.estate.SearchEstateRequest;
+import com.hdc.entity.dto.request.estate.*;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.estate.EstatePo;
+import com.hdc.entity.po.estate.EstateSchoolPo;
 import com.hdc.web.utils.RestTemplateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -65,4 +65,24 @@ public class EstateService {
         result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_EDITBUILDING, request, result.getClass());
         return result;
     }
+
+    public DataResult<List<EstateSchoolPo>> getEstateSchoolByEstateId(GetEstateSchoolByEstateIdRequest request) {
+        DataResult<List<EstateSchoolPo>> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_GETESTATESCHOOLBYESTATEID, request, result.getClass());
+        return result;
+    }
+
+    public DataResult<Boolean> deleteEstateSchool(DeleteEstateSchoolRequest request) {
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_DELETEESTATESCHOOL, request, result.getClass());
+        return result;
+    }
+
+    public DataResult<Boolean> addEstateSchool(AddEstateSchoolRequest request) {
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_ADDESTATESCHOOL, request, result.getClass());
+        return result;
+    }
+
+
 }

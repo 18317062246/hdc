@@ -79,7 +79,7 @@
         </div>
     </el-dialog>
     <el-dialog title="查看门店详情" :visible.sync="seeStoreDetailVisible">
-        <el-descriptions :column="2" :size="mini" border>
+        <el-descriptions column="2" size="mini" border>
             <el-descriptions-item>
                 <template slot="label">门店名称</template>
                 {{storeForm.storeName}}

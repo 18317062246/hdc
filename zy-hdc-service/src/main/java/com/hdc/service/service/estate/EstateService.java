@@ -739,7 +739,7 @@ public class EstateService {
      * 根据小区ID获取学校列表
      */
     public List<EstateSchoolPo> getEstateSchoolByEstateId(GetEstateSchoolByEstateIdRequest request) {
-        return  schoolDao.getEstateSchoolByEstateId(request.getEstateId());
+        return getEstateSchool(request.getEstateId(), false);
     }
 
     public Boolean editEstateSchools(EditEstateSchoolRequest request) {
@@ -747,6 +747,49 @@ public class EstateService {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         try {
+            estateDao.editEstateSchools(request.getEstateId(), request.getSchoolIds());
+        } catch (Exception ex) {
+            Throwable throwable = new Throwable(ex.getMessage());
+            throw new RuntimeException(throwable);
+        }
+        return true;
+    }
+
+    public Boolean addEstateSchools(AddEstateSchoolRequest request) {
+        if (request.getEstateId() == null || request.getSchoolIds() == null) {
+            throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
+        }
+        try {
+            List<EstateSchoolPo> schools = getEstateSchool(request.getEstateId(), false);
+            List<Integer> schoolIds = schools.stream()
+                    .map((x) -> x.getSchoolID())
+                    .collect(Collectors.toList());
+            schoolIds.forEach(x -> {
+                request.getSchoolIds().add(x);
+            });
+            request.setSchoolIds(request.getSchoolIds().stream().distinct().collect(Collectors.toList()));
+            estateDao.editEstateSchools(request.getEstateId(), request.getSchoolIds());
+        } catch (Exception ex) {
+            Throwable throwable = new Throwable(ex.getMessage());
+            throw new RuntimeException(throwable);
+        }
+        return true;
+    }
+
+    public Boolean deleteEstateSchools(DeleteEstateSchoolRequest request) {
+        if (request.getEstateId() == null || request.getSchoolIds() == null) {
+            throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
+        }
+        try {
+            List<EstateSchoolPo> schools = getEstateSchool(request.getEstateId(), false);
+            List<Integer> schoolIds = schools.stream()
+                    .map((x) -> x.getSchoolID())
+                    .collect(Collectors.toList());
+            request.getSchoolIds().forEach(x -> {
+                schoolIds.remove(x);
+            });
+
+            request.setSchoolIds(schoolIds.stream().distinct().collect(Collectors.toList()));
             estateDao.editEstateSchools(request.getEstateId(), request.getSchoolIds());
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());

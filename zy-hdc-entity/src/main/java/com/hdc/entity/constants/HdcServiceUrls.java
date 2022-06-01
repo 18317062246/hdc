@@ -100,6 +100,10 @@ public class HdcServiceUrls {
     public static final String URL_ESTATE_EDITESTATE = "/estate/editEstate";
     public static final String URL_ESTATE_DELETEESTATE = "/estate/deleteEstate";
     public static final String URL_ESTATE_GETHOUSETYPEIMG = "/estate/getHouseTypeImg";
+    public static final String URL_ESTATE_GETESTATESCHOOLBYESTATEID = "/estate/getEstateSchoolByEstateId";
+    public static final String URL_ESTATE_DELETEESTATESCHOOL = "/estate/deleteEstateSchool";
+    public static final String URL_ESTATE_ADDESTATESCHOOL = "/estate/addEstateSchool";
+
 
 
 

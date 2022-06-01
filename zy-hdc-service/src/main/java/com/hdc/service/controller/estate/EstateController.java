@@ -230,4 +230,22 @@ public class EstateController {
     public DataResult<Boolean> editEstateSchools(@RequestBody EditEstateSchoolRequest request) {
         return DataResult.Success(estateService.editEstateSchools(request));
     }
+    /**
+     * 新增楼盘学校列表
+     */
+    @ApiOperation(value = "新增楼盘学校列表")
+    @PostMapping("addEstateSchool")
+    @ResponseBody
+    public DataResult<Boolean> addEstateSchools(@RequestBody AddEstateSchoolRequest request) {
+        return DataResult.Success(estateService.addEstateSchools(request));
+    }
+    /**
+     * 删除楼盘学校列表
+     */
+    @ApiOperation(value = "删除楼盘学校列表")
+    @PostMapping("deleteEstateSchool")
+    @ResponseBody
+    public DataResult<Boolean> deleteEstateSchools(@RequestBody DeleteEstateSchoolRequest request) {
+        return DataResult.Success(estateService.deleteEstateSchools(request));
+    }
 }
