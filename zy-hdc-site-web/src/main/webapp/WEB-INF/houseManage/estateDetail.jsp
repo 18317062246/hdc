@@ -221,10 +221,11 @@
                                 </el-tab-pane>
                                 <el-tab-pane label="周边配套" name="zbpt">周边配套</el-tab-pane>
                                 <el-tab-pane label="学校信息" name="school">
-                                    <el-button size="mini">新增对口学校</el-button>
-                                    <el-descriptions v-for="school in schoolData" :title=school.schoolType direction="vertical" :column="7" border size="mini" style="margin-top: 15px">
+                                    <el-button size="mini" @click="estateSchoolVisible = true">新增对口学校</el-button>
+                                    <el-descriptions v-for="school in schoolData" :key="school.schoolID" :title=school.schoolTypeName direction="vertical" :column="8" border size="mini" style="margin-top: 15px">
                                         <el-descriptions-item label="学校名称">{{ school.schoolName }}</el-descriptions-item>
-                                        <el-descriptions-item label="学校等级">{{ school.schoolGrade }}</el-descriptions-item>
+                                        <el-descriptions-item label="学校等级">{{ school.schoolGradeName }}</el-descriptions-item>
+                                        <el-descriptions-item label="公/私">{{ school.schoolPropertyName }}</el-descriptions-item>
                                         <el-descriptions-item label="特色标签">{{ school.featureLabel }}</el-descriptions-item>
                                         <el-descriptions-item label="入学积分">{{ school.enrollmentScore }}</el-descriptions-item>
                                         <el-descriptions-item label="招生简章">查看</el-descriptions-item>
@@ -249,7 +250,7 @@
                                 <el-tab-pane label="楼书" name="ls">
                                     <el-upload
                                             class="upload-demo"
-                                            action="https://jsonplaceholder.typicode.com/posts/"
+                                            action="/common/uploadFile"
                                             :on-preview="handlePreview"
                                             :on-remove="handleRemove"
                                             :before-remove="beforeRemove"
@@ -403,6 +404,20 @@
                                 </el-form-item>
                             </el-form>
                         </el-dialog>
+                        <el-dialog title="绑定对口学校" :visible.sync="estateSchoolVisible">
+                            <el-form :model="schoolForm">
+                                <el-form-item label="学校信息" :label-width="formLabelWidth">
+                                    <el-select v-model="schoolForm.schoolId" placeholder="请选择学校信息">
+                                        <el-option label="区域一" value="shanghai"></el-option>
+                                        <el-option label="区域二" value="beijing"></el-option>
+                                    </el-select>
+                                </el-form-item>
+                            </el-form>
+                            <div slot="footer" class="dialog-footer">
+                                <el-button @click="estateSchoolVisible = false">取 消</el-button>
+                                <el-button type="primary" @click="estateSchoolVisible = false">确 定</el-button>
+                            </div>
+                        </el-dialog>
                     </div>
                 </el-main>
             </el-container>
@@ -421,14 +436,18 @@
                 buildingInfoVisible: false,
                 buildingDetailInfoVisible: false,
                 buildingFloorInfoVisible: false,
+                estateSchoolVisible: false,
                 currentPage: 1,  // 当前页码
                 pageSize: 5,  // 每页显示的行数
                 buildingPoTotal: 0,
                 activeName: 'first',
                 pickedIndex: 1,
                 listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '小区图管理', '户型图管理', '操作日志', '回收站'],
-                architectureTypes: '', // 建筑类型
-                stairTypes: '',
+                architectureTypes: [], // 建筑类型
+                stairTypes: [],
+                schoolForm: {
+                    schoolId: ''
+                },
                 buildingForm: {
                     architecturalStructure:'',
                     architectureType: '',
@@ -508,10 +527,7 @@
                     'https://fuss10.elemecdn.com/8/27/f01c15bb73e1ef3793e64e6b7bbccjpeg.jpeg',
                     'https://fuss10.elemecdn.com/1/8e/aeffeb4de74e2fde4bd74fc7b4486jpeg.jpeg'
                 ],
-                fileList: [
-                    {name: 'food.jpeg', url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'},
-                    {name: 'food2.jpeg', url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'}
-                ],
+                fileList: [],
             }
         },
 

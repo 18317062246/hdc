@@ -106,4 +106,6 @@ public class EstateController {
     public DataResult<Boolean> addEstateSchool(@RequestBody AddEstateSchoolRequest request) {
         return estateService.addEstateSchool(request);
     }
+
+
 }

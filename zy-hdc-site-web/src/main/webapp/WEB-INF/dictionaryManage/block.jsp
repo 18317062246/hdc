@@ -83,9 +83,7 @@
             </el-form-item>
             <el-form-item label="行政区名称" :label-width="formLabelWidth" prop="districtID">
                 <el-select clearable placeholder="行政区" v-model="blockForm.districtID">
-                    <c:forEach items="${districtPos}" var="districtPo">
-                        <el-option value="${districtPo.districtID}" label="${districtPo.districtName}"></el-option>
-                    </c:forEach>
+                    <el-option v-for="item in districtOptions" :key="item.districtID" :label="item.districtName" :value="item.districtID"></el-option>
                 </el-select>
             </el-form-item>
             <el-form-item label="行政区经度" :label-width="formLabelWidth" prop="longitudes">

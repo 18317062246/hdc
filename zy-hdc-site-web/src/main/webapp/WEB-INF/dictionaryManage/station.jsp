@@ -68,9 +68,7 @@
                 </el-form-item>
                 <el-form-item label="行政区" :label-width="formLabelWidth" prop="districtName">
                     <el-select clearable placeholder="请选择" v-model="stationForm.districtName">
-                        <c:forEach items="${districtPos}" var="districtPo">
-                            <el-option label="${districtPo.districtName}" value="${districtPo.districtID}"></el-option>
-                        </c:forEach>
+                        <el-option v-for="item in districtOptions" :key="item.districtID" :label="item.districtName" :value="item.districtID"></el-option>
                     </el-select>
                 </el-form-item>
                 <el-form-item label="板块" :label-width="formLabelWidth" prop="gscopeID">

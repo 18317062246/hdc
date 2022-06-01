@@ -137,7 +137,9 @@
                     sequence: ''
                 },
                 storeForm: {
+                    storeID: '',
                     storeName: '',
+                    storeNameFullPY: '',
                     storeTEL: '',
                     longitudes: '',
                     latitudes: '',
@@ -148,7 +150,8 @@
                     districtID: '',
                     districtName: '',
                     storeHonorString: '',
-                    statusString: ''
+                    statusString: '',
+                    houseList: [{estateID:'',estateName:'',storeID:''}],
                 },
                 seeStoreDetailVisible: false,
                 lineFormVisible: false,
@@ -158,8 +161,11 @@
                 businessDistrictFormVisible: false,
                 stationFormVisible: false,
                 storeFormVisible: false,
-                formLabelWidth: '120px',
+                formLabelWidth: '100px',
                 sequenceOptions: [],
+                districtOptions: [],
+                gScopeOptions: [],
+                storeStatus: [{label: '营运',value: 0},{label: '休眠', value: 1},{label: '撤铺', value: 2 }],
                 addFormRegions: false,
                 districtCheck: {
                     districtName: [
@@ -223,18 +229,33 @@
                     latitudes: [
                         { required: true, message: '请输入纬度', trigger: 'blur' }
                     ]
+                },
+                storeCheck: {
+                    storeName: [
+                        { required: true, message: '请输入门店名称', trigger: 'blur' }
+                    ],
+                    districtID: [
+                        { required: true, message: '请输入行政区名称', trigger: 'change' }
+                    ],
+                    gscopeID: [
+                        { required: true, message: '请输入板块名称', trigger: 'change' }
+                    ],
+                    longitudes: [
+                        { required: true, message: '请输入经度', trigger: 'blur' }
+                    ],
+                    latitudes: [
+                        { required: true, message: '请输入纬度', trigger: 'blur' }
+                    ],
+                    storeAddress: [
+                        { required: true, message: '请输入门店地址', trigger: 'blur' }
+                    ]
                 }
             }
         },
         mounted() {
             this.searchBusinessDistrictApi();
-            // this.searchRegionsApi();
-            // this.searchDistrictApi();
-            // this.searchBlockApi();
-            // this.searchLineApi();
-            // this.searchStationApi();
-            // this.searchStoreApi();
-            this.metroSort()
+            this.metroSort();
+            this.getAllDistrict();
         },
         methods: {
             storeSearch() {
@@ -506,7 +527,42 @@
                 };
                 this.districtFormVisible = true;
             },
-
+            getAllDistrict() {
+                let datas = {
+                    districtNameMatch: ''
+                }
+                const url = 'district/getAllDistrict';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.districtOptions = data.result
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                );
+            },
+            getGScopeByDistrictId:function(districtId) {
+                let datas = {
+                    districtID: districtId
+                }
+                const url = 'block/getGScopeByDistrictId';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.gScopeOptions = data.result
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                );
+            },
             addBusinessDistrictFormVisible:function () {
                 this.businessDistrictForm = {
                     businessDistrictID: '',
@@ -539,6 +595,25 @@
                     sequence: 1
                 };
                 this.stationFormVisible= true;
+            },
+            addStoreFormVisible:function () {
+                this.storeForm = {
+                    storeID: '',
+                    storeName: '',
+                    storeTEL: '',
+                    longitudes: '',
+                    latitudes: '',
+                    storeAddress: '',
+                    storeInfo: '',
+                    storeHonor: '',
+                    status: '',
+                    districtID: '',
+                    districtName: '',
+                    storeHonorString: '',
+                    statusString: '',
+                    houseList: [{estateID:'',estateName:'',storeID:''}]
+                };
+                this.storeFormVisible= true;
             },
             deleteLine:function () {
                 let currentSelect = this.$refs.lineTable.selection;
@@ -591,6 +666,27 @@
                     });
                 });
             },
+
+            editStore(storeId) {
+                this.storeFormVisible = true;
+                let datas = {
+                    storeId: storeId
+                }
+                const url = 'store/getStoreById';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.storeForm = data.result
+                            this.getGScopeByDistrictId(this.storeForm.districtID);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                );
+            },
             seeStoreDetail(storeId) {
                 this.seeStoreDetailVisible = true;
                 let datas = {
@@ -602,7 +698,7 @@
                         const data = response.data;
                         if (data.resultNo == 0) {
                             let esName = '';
-                            let statusString = data.result.status == "0" ? "营运" : data.result.status == "1" ? "休眠" : data.result.status == "1" ? "撤铺" : "";
+                            let statusString = data.result.status == "0" ? "营运" : data.result.status == "1" ? "休眠" : data.result.status == "2" ? "撤铺" : "";
                             let houseList = data.result.houseList;
                             if(houseList.length > 0) {
                                 for (let i = 0; i < houseList.length; i++) {
@@ -1270,7 +1366,6 @@
 
                 });
             },
-            // 保存或者更新
             saveOrUpdateDistrictApi(formName) {
                 this.$refs[formName].validate((valid) => {
                     if (valid) {
@@ -1329,7 +1424,73 @@
 
                 });
             },
+            saveOrUpdateStoreApi(formName) {
+                this.$refs[formName].validate((valid) => {
+                    if (valid) {
+                        let updateTime = getNowFormatTime();
+                        let datas = {
+                            model: {
+                                storeID: formName.storeID,
+                                storeInfo: formName.storeInfo,
+                                storeName: formName.storeName,
+                                storeNameFullPY: formName.storeNameFullPY,
+                                storeTEL: formName.storeTEL,
+                                status: formName.status,
+                                storeAddress: formName.storeAddress,
+                                storeHonor: formName.storeHonor,
+                                stationID: formName.stationID,
+                                stationName: formName.stationName,
+                                districtID: formName.districtID,
+                                gscopeID: formName.gscopeID,
+                                latitudes: formName.latitudes,
+                                longitudes: formName.longitudes,
+                                houseList: formName.houseList,
+                                updateTime: updateTime
+                            }
+                        }
+                        const url = datas.model.storeID != '' ? 'store/updateStore' : 'store/addStation';
+                        axios.post(url, datas).then(
+                            response => {
+                                const data = response.data;
+                                if (datas.model.storeID != '' && data.resultNo == 0) {
+                                    this.$message({
+                                        type: 'success',
+                                        message: '修改成功!',
+                                        duration: 800,
+                                        onClose:()=>{
+                                            this.reload()
+                                        }
+                                    });
+                                    this.storeFormVisible = false;
+                                } else if (datas.model.storeID == '' && data.resultNo == 0) {
+                                    this.storeFormVisible = false;
+                                    this.$message({
+                                        type: 'success',
+                                        message: '保存成功!',
+                                        duration: 800,
+                                        onClose:()=>{
+                                            this.reload()
+                                        }
+                                    });
+                                } else {
+                                    this.$message({
+                                        type: 'error',
+                                        message: data.message
+                                    });
+                                }
+                            }
+                        ).catch(
+                            response => {
+                                alert('请求失败');
+                            },
+                        );
+                    } else {
+                        console.log('error submit!!');
+                        return false;
+                    }
 
+                });
+            },
             handleClick(tab, event) {
                 console.log(tab, event);
                 this.activeName = tab.name;
@@ -1483,6 +1644,19 @@
 
             hoverEven(data) {
                 this.pickedIndex = data;
+            },
+
+            removeDomain(item) {
+                let index = this.storeForm.houseList.indexOf(item)
+                if (index !== -1) {
+                    this.storeForm.houseList.splice(index, 1)
+                }
+            },
+            addDomain() {
+                this.storeForm.houseList.push({
+                    value: '',
+                    key: Date.now()
+                });
             },
 
             jumpUrl(index) {
