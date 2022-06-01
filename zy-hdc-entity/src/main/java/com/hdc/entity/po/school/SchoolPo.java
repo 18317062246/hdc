@@ -73,16 +73,28 @@ public class SchoolPo {
      * 学校类型
      **/
     public Integer schoolType;
+    /**
+     * 学校类型
+     **/
+    public String schoolTypeName;
 
     /**
      * 学校等级
      **/
     public Integer schoolGrade;
+    /**
+     * 学校等级
+     **/
+    public String schoolGradeName;
 
     /**
      * 学校属性
      **/
     public Integer schoolProperty;
+    /**
+     * 学校属性
+     **/
+    public String schoolPropertyName;
 
     /**
      * 学校特色

@@ -813,7 +813,7 @@ public class EstateService {
                     .map((x) -> x.getSchoolID())
                     .collect(Collectors.toList());
             for (BuildingSchoolPo buildingSchoolPo : tempSchools) {
-                if (!schools.contains(buildingSchoolPo.getSchoolID())) {
+                if (schools.stream().filter(x -> x.getSchoolID().equals(buildingSchoolPo.getSchoolID())).count() <= 0) {
                     EstateSchoolPo schoolPo = new EstateSchoolPo();
                     BeanUtils.copyProperties(buildingSchoolPo, schoolPo);
                     schools.add(schoolPo);
