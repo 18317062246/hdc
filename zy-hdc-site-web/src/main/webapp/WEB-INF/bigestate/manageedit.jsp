@@ -96,7 +96,7 @@
                                     </div>
                                     <div class="layui-inline urbanRow">
                                         <p id="lableTop">物业用途：</p>
-                                        <select lay-ignore multiple="multiple" placeholder="请选择" class=" propertyUsage">
+                                        <select lay-ignore multiple="multiple" placeholder="请选择" class="propertyUsage">
                                         </select>
                                     </div>
                                 </div>
