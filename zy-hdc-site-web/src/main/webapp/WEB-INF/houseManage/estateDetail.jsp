@@ -46,7 +46,7 @@
                             </el-row>
                         </div>
                         <div class="app-main-middle">
-                            <div class="sampleImg"><img src="/static/img/sampleImg.png"></div>
+                            <div class="sampleImg"><img src="${estatePo.defaultImg.imgPath}"></div>
                             <div class="middle-font">
                                 <div class="middle-one">
                                     <div>楼盘产证名：${estatePo.estateName}</div>
@@ -103,14 +103,14 @@
                                         <el-row :gutter="10">
                                             <el-col :span="4"><el-form-item label="产证地址:"><span style="font-size: 12px">${estatePo.certAddress}</span></el-form-item></el-col>
                                             <el-col :span="4"><el-form-item label="产权年限:"><span style="font-size: 12px">${estatePo.propertyRightYears}</span></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="车位数量:"><span style="font-size: 12px">5197</span></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="车位数量:"><span style="font-size: 12px">字段没找到</span></el-form-item></el-col>
                                             <el-col :span="4"><el-form-item label="停车费:"><span style="font-size: 12px">${estatePo.parkingFee}元/月</span></el-form-item></el-col>
                                         </el-row>
                                         <el-row :gutter="10">
                                             <el-col :span="4"><el-form-item label="开发商:"><span style="font-size: 12px">${estatePo.developer}</span></el-form-item></el-col>
                                             <el-col :span="4"><el-form-item label="绿化率:"><span style="font-size: 12px">${estatePo.greeningRate}</span></el-form-item></el-col>
                                             <el-col :span="4"><el-form-item label="容积率:"><span style="font-size: 12px">${estatePo.floorRate}</span></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="经纬度:"><span style="font-size: 12px">114.137165,22.6131</span></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="经纬度:"><span style="font-size: 12px">${estatePo.longitudes},${estatePo.latitudes}</span></el-form-item></el-col>
                                         </el-row>
                                         <el-row :gutter="10">
                                             <el-col :span="4"><el-form-item label="物业公司:"><span style="font-size: 12px">${estatePo.propertyCompany}</span></el-form-item></el-col>
@@ -136,36 +136,35 @@
                                             </el-col>
                                         </el-row>
                                         <el-row :gutter="10">
-                                            <el-col :span="4"><el-form-item label="物业等级:"></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="土地用途:"></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="电梯品牌:"></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="电梯数量:"></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="物业等级:">${estatePo.uplinkInfo.propertyLevel}</el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="土地用途:">${estatePo.landUsage}</el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="电梯品牌:">${estatePo.uplinkInfo.elevatorBrand}</el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="电梯数量:">字段待确定</el-form-item></el-col>
                                         </el-row>
                                         <el-row :gutter="10">
                                             <el-col :span="4">
-                                                <el-form-item label="网   络:"></el-form-item>
+                                                <el-form-item label="网   络:">${estatePo.uplinkInfo.network}</el-form-item>
                                             </el-col>
-                                            <el-col :span="4"><el-form-item label="外   墙:"></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="空调系统:"></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="空调类型:"></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="外   墙:">${estatePo.uplinkInfo.wallOut}</el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="空调系统:">${estatePo.uplinkInfo.elevatorBrand}</el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="空调类型:">${estatePo.uplinkInfo.airConditioningType}</el-form-item></el-col>
                                         </el-row>
                                         <el-row :gutter="10">
-                                            <el-col :span="4"><el-form-item label="空调加班费:"></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="空调计费方式:"></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="空调开放时间:"></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="可注册公司:"></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="空调加班费:">${estatePo.uplinkInfo.airFeeDesc}</el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="空调计费方式:">${estatePo.uplinkInfo.airConditioning}</el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="空调开放时间:">${estatePo.uplinkInfo.elevatorBrand}</el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="可注册公司:">${estatePo.uplinkInfo.isRegisterCompany}</el-form-item></el-col>
                                         </el-row>
                                         <el-row :gutter="10">
-                                            <el-col :span="4"><el-form-item label="商业总层:"></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="标准层高:"></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="标准层面积:"></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="商业总层:">${estatePo.uplinkInfo.propertyLevel}</el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="标准层高:">${estatePo.uplinkInfo.businessFloorAll}</el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="标准层面积:">${estatePo.uplinkInfo.floorArea}</el-form-item></el-col>
                                         </el-row>
                                         <el-row>
                                             <el-col :span="24">
                                                 <el-form-item label="备注:">
-                                                   <span style="font-size: 12px">2003批地，2005年竣工，70年产权，小区共8栋947户，管理费3.4元/平，封闭式管理，地下停车位，人车分流，主打户型108/122/137三房，157/168四房，部分顶楼大平面，空中花园，人车分流，绿化很
-                                                    好，小区内配套齐全，会所，游泳池，健身设施应有尽有周边配套周边配套公交站有下沙站、金域蓝湾站、下沙总站、地铁有7.9.号线下沙站，生活配套：京基KK综合体大型商场。岁宝百货、下沙市场、下沙博
-                                                    物馆、下沙幼儿园、KFC、麦当劳、博雅幼儿园。
+                                                   <span style="font-size: 12px">
+                                                       字段待确定
                                                    </span>
                                                 </el-form-item>
                                             </el-col>
@@ -407,15 +406,18 @@
                         <el-dialog title="绑定对口学校" :visible.sync="estateSchoolVisible">
                             <el-form :model="schoolForm">
                                 <el-form-item label="学校信息" :label-width="formLabelWidth">
-                                    <el-select v-model="schoolForm.schoolId" placeholder="请选择学校信息">
-                                        <el-option label="区域一" value="shanghai"></el-option>
-                                        <el-option label="区域二" value="beijing"></el-option>
+                                    <el-select v-model="schoolForm.schoolID" placeholder="请选择学校信息">
+                                        <el-option v-for="school in estateSchools"
+                                                :key="school.schoolID"
+                                                :label="school.schoolName"
+                                                :value="school.schoolID">
+                                        </el-option>
                                     </el-select>
                                 </el-form-item>
                             </el-form>
                             <div slot="footer" class="dialog-footer">
                                 <el-button @click="estateSchoolVisible = false">取 消</el-button>
-                                <el-button type="primary" @click="estateSchoolVisible = false">确 定</el-button>
+                                <el-button type="primary" @click="addEstateSchool(schoolForm.schoolID)">确 定</el-button>
                             </div>
                         </el-dialog>
                     </div>
@@ -445,8 +447,10 @@
                 listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '小区图管理', '户型图管理', '操作日志', '回收站'],
                 architectureTypes: [], // 建筑类型
                 stairTypes: [],
+                estateSchools: [],
                 schoolForm: {
-                    schoolId: ''
+                    schoolID: '',
+                    schoolName: ''
                 },
                 buildingForm: {
                     architecturalStructure:'',
@@ -813,6 +817,7 @@
                     case 'school':
                         this.estateId = this.$refs.estateID.value;
                         this.searchEstateSchoolApi();
+                        this.searchSchool();
                         break
                 }
             },
@@ -882,6 +887,55 @@
                     response => {
                         const data = response.data;
                         this.stairTypes = data.result;
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+            addEstateSchool: function(schoolId) {
+                let datas = {
+                    estateId: this.estateId,
+                    schoolIds: [schoolId]
+                }
+                const url = '/estateManage/addEstateSchool';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        if (result) {
+                            this.$message({
+                                type: 'success',
+                                message: '新增成功!',
+                                duration: 800,
+                                onClose:()=> {
+                                    this.estateSchoolVisible = false;
+                                }
+                            });
+                        } else {
+                            this.$message({
+                                type: 'error',
+                                message: response.data.message
+                            });
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+            //学校信息
+            searchSchool() {
+                let datas = {
+                    pageIndex: 1,
+                    pageSize: 20
+                }
+                const url = '/estateManage/searchSchool';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        this.estateSchools = data.result.list;
                     }
                 ).catch(
                     response => {

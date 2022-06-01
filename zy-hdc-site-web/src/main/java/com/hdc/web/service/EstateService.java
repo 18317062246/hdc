@@ -8,10 +8,12 @@ import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
 import com.hdc.entity.dto.request.building.SearchBuildingRequest;
 import com.hdc.entity.dto.request.buildingFloor.GetBuildingFloorByBuildingIdRequest;
 import com.hdc.entity.dto.request.estate.*;
+import com.hdc.entity.dto.request.school.SearchSchoolRequest;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.estate.EstateSchoolPo;
+import com.hdc.entity.po.school.SchoolPo;
 import com.hdc.web.utils.RestTemplateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -83,6 +85,13 @@ public class EstateService {
         result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_ADDESTATESCHOOL, request, result.getClass());
         return result;
     }
+
+    public DataResult<PageInfo<SchoolPo>> searchSchool(SearchSchoolRequest request) {
+        DataResult<PageInfo<SchoolPo>> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_SEARCH_SCHOOL, request, result.getClass());
+        return result;
+    }
+
 
 
 }
