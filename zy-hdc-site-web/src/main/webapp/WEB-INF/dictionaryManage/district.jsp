@@ -21,6 +21,18 @@
                 </template>
             </el-table-column>
         </el-table>
+        <el-footer style="text-align: center;margin-top: 10px">
+            <!-- 分页 -->
+            <el-pagination
+                    @size-change="handleSizeChange"
+                    @current-change="handleCurrentChange"
+                    :current-page="currentPage"
+                    :page-sizes="[20, 30, 40, 50]"
+                    :page-size="pageSize"
+                    layout="total, sizes, prev, pager, next, jumper"
+                    :total="districtTotal">
+            </el-pagination>
+        </el-footer>
     </div>
     <el-dialog :title="districtForm.districtID?'编辑行政区':'新增行政区'" :visible.sync="districtFormVisible">
         <el-form :model="districtForm" :rules="districtCheck" :ref="districtForm">
@@ -54,16 +66,4 @@
             </el-form-item>
         </el-form>
     </el-dialog>
-    <el-footer style="text-align: center;margin-top: 10px">
-        <!-- 分页 -->
-        <el-pagination
-                @size-change="handleSizeChange"
-                @current-change="handleCurrentChange"
-                :current-page="currentPage"
-                :page-sizes="[20, 30, 40, 50]"
-                :page-size="pageSize"
-                layout="total, sizes, prev, pager, next, jumper"
-                :total="districtTotal">
-        </el-pagination>
-    </el-footer>
 </div>

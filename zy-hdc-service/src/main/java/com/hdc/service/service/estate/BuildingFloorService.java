@@ -82,10 +82,10 @@ public class BuildingFloorService {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
         Integer result = 0;
-        if (request.getBuildingID() != null && request.getBuildingID() > 0) {
-            result = buildingFloorDao.deleteForBuildingId(request.getBuildingID());
-        } else if (!CollectionUtils.isEmpty(request.getFloorIds())) {
+        if (!CollectionUtils.isEmpty(request.getFloorIds())) {
             result = buildingFloorDao.deleteForIds(request.getFloorIds());
+        } else if (request.getBuildingID() != null && request.getBuildingID() > 0) {
+            result = buildingFloorDao.deleteForBuildingId(request.getBuildingID());
         }
         return result > -1;
     }
@@ -115,10 +115,16 @@ public class BuildingFloorService {
      * 批量新增栋座楼层 按起始楼层来
      */
     public Boolean updateBuildingFloor(UpdateBuildingFloorRequest request) {
-        if (request.getModel() == null || request.getModel().getBuildingID() == null || request.getModel().getFloorID() == null ||StringUtils.isEmpty(request.getModel().getFloorName())) {
+        if (request.getModel() == null || request.getModel().getBuildingID() == null || request.getModel().getFloorID() == null || StringUtils.isEmpty(request.getModel().getFloorName())) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
         }
-        return buildingFloorDao.updateById(request.getModel())>0;
+        try {
+            Integer result = buildingFloorDao.updateById(request.getModel());
+        } catch (Exception ex) {
+            Throwable throwable = new Throwable(ex.getMessage());
+            throw new RuntimeException(throwable);
+        }
+        return true;
     }
     /**
      * 批量新增栋座楼层 按起始楼层来

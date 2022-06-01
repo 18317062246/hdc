@@ -90,3 +90,7 @@ a {
 .el-form-item__label {
 	font-size: 12px;
 }
+
+.el-tabs__active-bar {
+	background-color: #EE6B6B;
+}

@@ -54,6 +54,8 @@
       ,B.PropertyManagementFeeDesc
       ,B.EstateBusinessType
       ,B.PropertyUsagesStr
+      ,B.AirConditioningOpenTimeStr
+      ,B.AirFeeDescStr
     </sql>
     <sql id="selectFromBuilding">
         SELECT
@@ -354,29 +356,12 @@
     <select id="getBuildingId"  resultType="java.lang.Long">
         EXEC [dbo].[SP_GetID] @IDType=#{idType}
     </select>
-    <select id="getBuildingSchoolByEstateId" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.building.BuildingSchoolPo">
-        SELECT  [SchoolID]
-                ,[SchoolName]
-                ,[BuildingID]
-                ,[BuildingName]
-                ,[CreateTime]
-                ,[UpdateTime]
-        FROM [dbo].[V_HDC_ORM_Building_School]  WHERE EstateID = #{value}
-    </select>
+
     <select id="getById" resultType="com.hdc.entity.po.building.BuildingPo" parameterType="java.lang.Long"  >
         <include refid="selectFromBuilding"></include>
         WHERE B.BuildingID = #{value}
     </select>
 
-    <select id="getEstateSchoolByBuildingId"  parameterType="java.lang.Long" resultType="com.hdc.entity.po.building.BuildingSchoolPo">
-        SELECT  [SchoolID]
-                ,[SchoolName]
-                ,[BuildingID]
-                ,[BuildingName]
-                ,[CreateTime]
-                ,[UpdateTime]
-        FROM [dbo].[V_HDC_ORM_Building_School]  WHERE BuildingID = #{value}
-    </select>
 
     <select id="getOrmBuildingId"  parameterType="java.lang.String" resultType="com.hdc.entity.po.building.ORMBuildingID">
         SELECT [BuildingID]

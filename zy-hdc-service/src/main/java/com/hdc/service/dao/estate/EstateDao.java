@@ -6,6 +6,7 @@ import com.github.pagehelper.PageInfo;
 import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.constants.HDCEnumConstants;
 import com.hdc.entity.dto.ResultCode;
+import com.hdc.entity.dto.request.estate.EditEstateSchoolRequest;
 import com.hdc.entity.po.building.BatchBuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.building.ORMBuildingID;
@@ -152,12 +153,6 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         return estateMapper.getEstateStationByLineId(lineId, stationId);
     }
 
-    /**
-     * 根据楼盘id获取楼盘对应学校信息
-     */
-    public List<EstateSchoolPo> getEstateSchoolByEstateId(Integer estateId) {
-        return estateMapper.getEstateSchoolByEstateId(estateId);
-    }
 
     /**
      * 根据学校id获取楼盘对应学校信息
@@ -301,16 +296,16 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
                     .collect(Collectors.toList());
 
             if (CollectionUtils.isEmpty(estate)) {
-                return "找不到楼盘：编号为"+po.getEstateCode();
+                return "找不到楼盘：编号为" + po.getEstateCode();
             }
             List<BuildingPo> building = buildings.stream()
                     .filter((x) -> x.getEstateID().equals(estate.get(0).getEstateID()) && x.getBuildingName().equals(po.getBuildingName()))
                     .collect(Collectors.toList());
             if (CollectionUtils.isEmpty(building)) {
-                return "找不到栋座："+po.getBuildingName();
+                return "找不到栋座：" + po.getBuildingName();
             }
             if (building.get(0).getTotalFloors().equals(po.getFloorAll())) {
-                return "栋座名称为："+po.getBuildingName()+"总楼层为："+building.get(0).getTotalFloors()+"导入为："+po.getFloorAll()+"错误";
+                return "栋座名称为：" + po.getBuildingName() + "总楼层为：" + building.get(0).getTotalFloors() + "导入为：" + po.getFloorAll() + "错误";
             }
         }
         return null;
@@ -320,7 +315,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
      * 导入楼盘数据
      */
     @Transactional
-    public  List<String>  importEstate(List<ImportEstatePo> estatePos) {
+    public List<String> importEstate(List<ImportEstatePo> estatePos) {
         if (CollectionUtils.isEmpty(estatePos)) {
             Throwable throwable = new Throwable("导入楼盘数据为空");
             throw new RuntimeException(ResultCode.Fail.getCode().toString(), throwable);
@@ -630,7 +625,14 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     /**
      * 获取楼盘物业用途
      */
-    public  List<EnumItemPo> getPropertyUsagesByEstateId(Integer estateID) {
+    public List<EnumItemPo> getPropertyUsagesByEstateId(Integer estateID) {
         return estateMapper.getPropertyUsagesByEstateId(estateID);
+    }
+
+    /**
+     * 更新楼盘学校
+     */
+    public Boolean editEstateSchools(Integer estateID, List<Integer> schools) {
+        return estateMapper.editEstateSchools(estateID, schools);
     }
 }

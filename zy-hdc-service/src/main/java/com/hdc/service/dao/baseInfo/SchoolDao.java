@@ -5,7 +5,9 @@ import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.po.baseInfo.StationPo;
+import com.hdc.entity.po.building.BuildingSchoolPo;
 import com.hdc.entity.po.criteria.SchoolCriteria;
+import com.hdc.entity.po.estate.EstateSchoolPo;
 import com.hdc.entity.po.school.SchoolAdmissionsPo;
 import com.hdc.entity.po.school.SchoolImagePo;
 import com.hdc.entity.po.school.SchoolPo;
@@ -173,4 +175,26 @@ public class SchoolDao implements IBaseDao<SchoolPo, Integer> {
     public   SchoolAdmissionsPo getSchoolAdmissionsById(Integer id) {
         return schoolMapper.getSchoolAdmissionsById(id);
     }
+
+
+    /**
+     * 根据楼盘id获取楼盘对应学校信息
+     */
+    public List<EstateSchoolPo> getEstateSchoolByEstateId(Integer estateId) {
+        return schoolMapper.getEstateSchoolByEstateId(estateId);
+    }
+    /**
+     * 根据estateId拿学校
+     */
+    public List<BuildingSchoolPo> getBuildingSchoolByEstateId(Integer estateId) {
+        return schoolMapper.getBuildingSchoolByEstateId(estateId);
+    }
+    /**
+     * 根据BuildingId拿学校
+     */
+    public List<BuildingSchoolPo> getEstateSchoolByBuildingId(Long buildingId) {
+        return schoolMapper.getEstateSchoolByBuildingId(buildingId);
+    }
+
+
 }

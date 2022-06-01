@@ -65,10 +65,6 @@ public interface EstateMapper {
      */
     List<EstatePeerCompanyEstatePo> getEstatePeerCompanyByEstateId(Integer estateId);
 
-    /**
-     * 根据楼盘id获取楼盘对应学校信息
-     */
-    List<EstateSchoolPo> getEstateSchoolByEstateId(Integer estateId);
 
     /**
      * 学校楼盘对应关系
@@ -152,4 +148,9 @@ public interface EstateMapper {
      * 获取楼盘物业用途
      */
     List<EnumItemPo> getPropertyUsagesByEstateId(@Param("estateID") Integer estateID);
+
+    /**
+     * 更新楼盘学校
+     */
+    Boolean editEstateSchools(@Param("estateID") Integer estateID, @Param("schoolIds") List<Integer> schools);
 }

@@ -35,6 +35,18 @@
                 </template>
             </el-table-column>
         </el-table>
+        <el-footer style="text-align: center;margin-top: 10px">
+            <!-- 分页 -->
+            <el-pagination
+                    @size-change="storeSizeChange"
+                    @current-change="storeCurrentChange"
+                    :current-page="currentPage"
+                    :page-sizes="[20, 30, 40, 50]"
+                    :page-size="pageSize"
+                    layout="total, sizes, prev, pager, next, jumper"
+                    :total="storeTotal">
+            </el-pagination>
+        </el-footer>
     </div>
     <el-dialog :title="storeForm.districtID?'编辑门店':'新增门店'" :visible.sync="storeFormVisible">
         <el-form :model="storeForm">
@@ -114,16 +126,4 @@
             </el-descriptions-item>
         </el-descriptions>
     </el-dialog>
-    <el-footer style="text-align: center;margin-top: 10px">
-        <!-- 分页 -->
-        <el-pagination
-                @size-change="storeSizeChange"
-                @current-change="storeCurrentChange"
-                :current-page="currentPage"
-                :page-sizes="[20, 30, 40, 50]"
-                :page-size="pageSize"
-                layout="total, sizes, prev, pager, next, jumper"
-                :total="storeTotal">
-        </el-pagination>
-    </el-footer>
 </div>

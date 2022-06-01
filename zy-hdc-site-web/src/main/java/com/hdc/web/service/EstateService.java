@@ -3,15 +3,20 @@ package com.hdc.web.service;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.building.EditBuildingRequest;
 import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
 import com.hdc.entity.dto.request.building.SearchBuildingRequest;
+import com.hdc.entity.dto.request.buildingFloor.GetBuildingFloorByBuildingIdRequest;
 import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
 import com.hdc.entity.dto.request.estate.SearchEstateRequest;
+import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.web.utils.RestTemplateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class EstateService {
@@ -46,6 +51,18 @@ public class EstateService {
     public DataResult<BuildingPo> getBuildingById(GetBuildingByIdRequest request) {
         DataResult<BuildingPo>  result = new DataResult<BuildingPo> ();
         result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_GETBUILDINGBYID, request, result.getClass());
+        return result;
+    }
+
+    public DataResult<List<BuildingFloorPo>> getBuildingFloorByBuildingId(GetBuildingFloorByBuildingIdRequest request) {
+        DataResult<List<BuildingFloorPo>> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_GETBUILDINGFLOORBYBUILDINGID, request, result.getClass());
+        return result;
+    }
+
+    public DataResult<Boolean> editBuilding(EditBuildingRequest request) {
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_EDITBUILDING, request, result.getClass());
         return result;
     }
 }

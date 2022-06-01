@@ -20,6 +20,18 @@
                 </template>
             </el-table-column>
         </el-table>
+        <el-footer style="text-align: center;margin-top: 10px">
+            <!-- 分页 -->
+            <el-pagination
+                    @size-change="businessDistrictSizeChange"
+                    @current-change="businessDistrictCurrentChange"
+                    :current-page="currentPage"
+                    :page-sizes="[20, 30, 40, 50]"
+                    :page-size="pageSize"
+                    layout="total, sizes, prev, pager, next, jumper"
+                    :total="businessDistrictTotal">
+            </el-pagination>
+        </el-footer>
     </div>
     <el-dialog :title="businessDistrictForm.businessDistrictID?'编辑业务行政区':'新增业务行政区'" :visible.sync="businessDistrictFormVisible">
         <el-form :model="businessDistrictForm" :ref="businessDistrictForm" :rules="businessDistrictCheck">
@@ -42,16 +54,4 @@
             </el-form-item>
         </el-form>
     </el-dialog>
-    <el-footer style="text-align: center;margin-top: 10px">
-        <!-- 分页 -->
-        <el-pagination
-                @size-change="businessDistrictSizeChange"
-                @current-change="businessDistrictCurrentChange"
-                :current-page="currentPage"
-                :page-sizes="[20, 30, 40, 50]"
-                :page-size="pageSize"
-                layout="total, sizes, prev, pager, next, jumper"
-                :total="businessDistrictTotal">
-        </el-pagination>
-    </el-footer>
 </div>

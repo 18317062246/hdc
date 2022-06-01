@@ -301,4 +301,13 @@ public class BuildingPo {
      * 楼盘业务类型1：住宅，2：写字楼，3：商铺
      **/
     public Integer estateBusinessType;
+
+    /**
+     * 空调开放时间 取楼层集合去重
+     **/
+    public String airConditioningOpenTimeStr;
+    /**
+     * 空调费  取楼层集合去重
+     **/
+    public String airFeeDescStr;
 }

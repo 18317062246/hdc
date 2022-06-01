@@ -205,20 +205,6 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
     }
 
     /**
-     * 根据BuildingId拿学校
-     */
-    public List<BuildingSchoolPo> getEstateSchoolByBuildingId(Long buildingId) {
-        return buildingMapper.getEstateSchoolByBuildingId(buildingId);
-    }
-
-    /**
-     * 根据estateId拿学校
-     */
-    public List<BuildingSchoolPo> getBuildingSchoolByEstateId(Integer estateId) {
-        return buildingMapper.getBuildingSchoolByEstateId(estateId);
-    }
-
-    /**
      * 批量修改栋座学校关联
      */
     @Transactional
