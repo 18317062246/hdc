@@ -51,7 +51,7 @@
 
     <el-dialog title="查看版块详情" :visible.sync="blockDetail">
         <el-form :model="blockForm">
-            <el-descriptions :column="2" :size="mini" border>
+            <el-descriptions column="2" size="mini" border>
                 <el-descriptions-item>
                     <template slot="label">版块</template>
                     {{blockForm.gscopeName}}

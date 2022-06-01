@@ -7,17 +7,15 @@ import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
 import com.hdc.entity.dto.request.building.SearchBuildingRequest;
 import com.hdc.entity.dto.request.buildingFloor.GetBuildingFloorByBuildingIdRequest;
 import com.hdc.entity.dto.request.district.GetAllDistrictRequest;
-import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
-import com.hdc.entity.dto.request.estate.SearchEstateRequest;
+import com.hdc.entity.dto.request.estate.*;
 import com.hdc.entity.dto.request.line.SearchLineRequest;
 import com.hdc.entity.po.baseInfo.DistrictPo;
 import com.hdc.entity.po.baseInfo.LinePo;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.estate.EstatePo;
-import com.hdc.entity.vo.EstateFrameDetailView;
+import com.hdc.entity.po.estate.EstateSchoolPo;
 import com.hdc.web.service.DictionaryService;
-import com.hdc.web.service.EstateFrameService;
 import com.hdc.web.service.EstateService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -91,4 +89,21 @@ public class EstateController {
         return estateService.editBuilding(request);
     }
 
+    @PostMapping("getEstateSchoolByEstateId")
+    @ResponseBody
+    public DataResult<List<EstateSchoolPo>> getEstateSchoolByEstateId(@RequestBody GetEstateSchoolByEstateIdRequest request) {
+        return estateService.getEstateSchoolByEstateId(request);
+    }
+
+    @PostMapping("deleteEstateSchool")
+    @ResponseBody
+    public DataResult<Boolean> deleteEstateSchool(@RequestBody DeleteEstateSchoolRequest request) {
+        return estateService.deleteEstateSchool(request);
+    }
+
+    @PostMapping("addEstateSchool")
+    @ResponseBody
+    public DataResult<Boolean> addEstateSchool(@RequestBody AddEstateSchoolRequest request) {
+        return estateService.addEstateSchool(request);
+    }
 }

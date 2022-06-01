@@ -220,7 +220,20 @@
                                     </el-footer>
                                 </el-tab-pane>
                                 <el-tab-pane label="周边配套" name="zbpt">周边配套</el-tab-pane>
-                                <el-tab-pane label="学校信息" name="school">学校信息</el-tab-pane>
+                                <el-tab-pane label="学校信息" name="school">
+                                    <el-button size="mini">新增对口学校</el-button>
+                                    <el-descriptions v-for="school in schoolData" :title=school.schoolType direction="vertical" :column="7" border size="mini" style="margin-top: 15px">
+                                        <el-descriptions-item label="学校名称">{{ school.schoolName }}</el-descriptions-item>
+                                        <el-descriptions-item label="学校等级">{{ school.schoolGrade }}</el-descriptions-item>
+                                        <el-descriptions-item label="特色标签">{{ school.featureLabel }}</el-descriptions-item>
+                                        <el-descriptions-item label="入学积分">{{ school.enrollmentScore }}</el-descriptions-item>
+                                        <el-descriptions-item label="招生简章">查看</el-descriptions-item>
+                                        <el-descriptions-item label="学校地址">{{ school.schoolAddress }}</el-descriptions-item>
+                                        <el-descriptions-item label="操作">
+                                            <el-button type="text" size="mini" @click="deleteEstateSchool(school.schoolID)">删除</el-button>
+                                        </el-descriptions-item>
+                                    </el-descriptions>
+                                </el-tab-pane>
                                 <el-tab-pane label="楼盘图片" name="lptp">
                                     <div class="demo-image__preview">
                                         <el-image
@@ -251,7 +264,6 @@
                                 <el-tab-pane label="楼盘优势" name="lpys">楼盘优势</el-tab-pane>
                             </el-tabs>
                         </div>
-
                         <el-dialog :title="buildingForm.buildingName" :visible.sync="buildingInfoVisible">
                             <el-form :model="buildingForm" :ref="buildingForm">
                                 <el-form-item label="栋座产证名" :label-width="formLabelWidth">
@@ -299,7 +311,6 @@
                                 </el-form-item>
                             </el-form>
                         </el-dialog>
-
                         <el-dialog :title="buildingForm.buildingName" :visible.sync="buildingDetailInfoVisible" width="70%">
                             <el-table :data="tableBuildingDetailData" stripe style="width: 100%" size="mini">
                                 <el-table-column prop="floorName" label="楼层"></el-table-column>
@@ -325,7 +336,6 @@
                                 </el-table-column>
                             </el-table>
                         </el-dialog>
-
                         <el-dialog :title="buildingForm.buildingName" :visible.sync="buildingFloorInfoVisible">
                             <el-form :model="buildingFloorForm" :ref="buildingFloorForm" label-position="top">
                                 <el-row type="flex">
@@ -393,7 +403,6 @@
                                 </el-form-item>
                             </el-form>
                         </el-dialog>
-
                     </div>
                 </el-main>
             </el-container>
@@ -491,8 +500,9 @@
                     airConditioningOpenTime: '',
                     airFeeDesc: ''
                 },
-                tableBuildingData: '',
-                tableBuildingDetailData:'',
+                tableBuildingData: [],
+                tableBuildingDetailData: [],
+                schoolData: [],
                 url: 'https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg',
                 srcList: [
                     'https://fuss10.elemecdn.com/8/27/f01c15bb73e1ef3793e64e6b7bbccjpeg.jpeg',
@@ -589,7 +599,6 @@
                     },
                 );
             },
-
             editBuildingFloor:function (floorId) {
                 this.buildingFloorInfoVisible = true;
                 let datas = {
@@ -607,7 +616,6 @@
                     },
                 );
             },
-
             updateBuildingFloor:function (formName) {
                 let datas = {
                     model: {
@@ -659,7 +667,6 @@
                     },
                 );
             },
-
             deleteBuildingFloor: function (buildingId, floorId) {
                 this.$confirm('此操作将删除该数据, 是否继续?', '提示', {
                     confirmButtonText: '确定',
@@ -737,6 +744,49 @@
                     },
                 );
             },
+            deleteEstateSchool: function (schoolId) {
+                this.$confirm('此操作将删除该数据, 是否继续?', '提示', {
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
+                }).then(() => {
+                    let datas = {
+                        estateId:  this.estateId,
+                        schoolIds: [schoolId]
+                    }
+                    const url = '/estateManage/deleteEstateSchool';
+                    axios.post(url, datas).then(
+                        response => {
+                            const result = response.data.result;
+                            if (result == 1) {
+                                this.$message({
+                                    type: 'success',
+                                    message: '删除成功!',
+                                    duration: 800,
+                                    onClose:()=> {
+                                        this.buildingDetailInfoVisible = false;
+                                    }
+                                });
+                            } else {
+                                this.$message({
+                                    type: 'error',
+                                    message: response.data.message
+                                });
+                            }
+                        }
+                    ).catch(
+                        response => {
+                            alert('接口请求失败');
+                        },
+                    );
+
+                }).catch(() => {
+                    this.$message({
+                        type: 'info',
+                        message: '已取消删除'
+                    });
+                });
+            },
             handleClick(tab, event) {
                 this.activeName = tab.name;
                 switch (this.activeName) {
@@ -744,6 +794,10 @@
                         this.estateId = this.$refs.estateID.value;
                         this.searchBusinessDistrictApi();
                         break;
+                    case 'school':
+                        this.estateId = this.$refs.estateID.value;
+                        this.searchEstateSchoolApi();
+                        break
                 }
             },
 
@@ -760,6 +814,22 @@
                         const result = response.data.result;
                         this.tableBuildingData = result.list;
                         this.buildingPoTotal = result.total;
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+            searchEstateSchoolApi() {
+                let datas = {
+                    estateId: this.estateId ,
+                }
+                const url = '/estateManage/getEstateSchoolByEstateId';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        this.schoolData = result;
                     }
                 ).catch(
                     response => {
