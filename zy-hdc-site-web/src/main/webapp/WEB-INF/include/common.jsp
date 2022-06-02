@@ -15,6 +15,7 @@
     <script src="/static/js/head.js"></script>
     <link rel="stylesheet" type="text/css" href="/static/lib/layui-v2.6.8/css/layui.css" />
     <script type="text/javascript" src="/static/lib/layui-v2.6.8/layui.js"></script>
+    <script type="text/javascript" src="/static/lib/layui-v2.6.8/layui_exts/excel.js"></script>
     <script type="text/javascript" src="/static/js/common.base.js"></script>
     <link rel="stylesheet" type="text/css" href="/static/css/common.base.css" />
     <%--<link rel="stylesheet" type="text/css" href="/static/css/app.css" />--%>

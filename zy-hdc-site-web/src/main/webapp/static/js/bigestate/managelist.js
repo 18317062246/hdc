@@ -46,19 +46,19 @@ $(function () {
 				pageIndex=tempPageIndex;
 				pageSize=temPageSize;
 				console.log(data.data)
-				layui.use(['form', 'table'], function () {
-					var $ = layui.jquery, table = layui.table; //表格
+				data.data.unshift({estateID: '大盘ID',estateName: '大盘名称', districtName: '城区', businessZoneName: '地理片区', detailAddress: '大盘地址'});
+				// 2. 如果需要调整顺序，请执行梳理函数
+				var data = LAY_EXCEL.filterExportData(data.data, [
+					'estateID',
+					'estateName',
+					'districtName',
+					'businessZoneName',
+					'detailAddress',
+				]);
 
-					var objs=[]
-					$.each(data.data,function (i,item){
-						var obj=[item.estateID,item.estateName,item.districtName,item.businessZoneName,item.detailAddress]
-						objs.push(obj)
-					})
-
-					table.exportFile(['大盘ID','大盘名称','城区','地理片区'
-						,'大盘地址'], objs, 'csv');
-
-				})
+				LAY_EXCEL.exportExcel( {
+					sheet1: data
+				}, '大盘导出.xlsx', 'xlsx')
 				callback();
 			})
 		})
