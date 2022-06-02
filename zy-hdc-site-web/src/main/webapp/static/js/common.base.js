@@ -354,7 +354,7 @@ var getQueryString =function(name)
     if(r!=null)return  unescape(r[2]); return null;
 }
 
-$(document).ready(function() {
+/*$(document).ready(function() {
     //窗口被放大和缩小时自动适配
     ChangeWindow();
     function ChangeWindow() {
@@ -369,4 +369,4 @@ $(document).ready(function() {
     window.onresize = function() {
         ChangeWindow();
     }
-})
+})*/

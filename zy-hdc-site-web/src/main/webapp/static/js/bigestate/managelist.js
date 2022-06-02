@@ -43,10 +43,22 @@ $(function () {
 			pageIndex=1;
 			pageSize=100000;
 			queryCommunityInfoList(null,null,function (data) {
-
 				pageIndex=tempPageIndex;
 				pageSize=temPageSize;
+				console.log(data.data)
+				layui.use(['form', 'table'], function () {
+					var $ = layui.jquery, table = layui.table; //表格
 
+					var objs=[]
+					$.each(data.data,function (i,item){
+						var obj=[item.estateID,item.estateName,item.districtName,item.businessZoneName,item.detailAddress]
+						objs.push(obj)
+					})
+
+					table.exportFile(['大盘ID','大盘名称','城区','地理片区'
+						,'大盘地址'], objs, 'csv');
+
+				})
 				callback();
 			})
 		})

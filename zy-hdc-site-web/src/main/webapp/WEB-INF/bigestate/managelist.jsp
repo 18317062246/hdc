@@ -2,10 +2,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <jsp:include page="../include/headNew.jsp"/>
     <jsp:include page="../include/common.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/css/bigestate/managelist.css" />
     <script type="text/javascript" src="/static/js/bigestate/managelist.js"></script>
-    <jsp:include page="../include/headNew.jsp"/>
+
 </head>
 <body>
 <div id="bigEstate">

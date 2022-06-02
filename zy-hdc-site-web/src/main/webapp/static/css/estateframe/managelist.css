@@ -8,6 +8,14 @@
     width: 100px;
 }
 
+.selects-div-middle{
+    width: 130px;
+}
+
+.selects-div-middle .layui-form-select{
+    width: 130px !important;
+}
+
 .selects-div-small .layui-form-select{
     width: 100px !important;
 }

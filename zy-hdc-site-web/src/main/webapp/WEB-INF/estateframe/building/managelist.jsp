@@ -3,11 +3,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
+    <jsp:include page="../../include/headNew.jsp"/>
     <jsp:include page="../../include/common.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/css/estateframe/building/managelist.css"/>
     <script type="text/javascript" src="/static/js/estateframe/building/managelist.js"></script>
-    <jsp:include page="../../include/headNew.jsp"/>
+
 
 </head>
 <body>
@@ -128,7 +128,7 @@
                                         <div id="btnLock" class="main-bottom-btns-edit">锁定</div>
                                         <div id="btnUnlock"  class="main-bottom-btns-edit">解锁</div>
                                         <input type="text" name="tableContentInput" id="tableContentInput"  />
-                                        <div id="tableContentSearch">搜索</div>
+                                        <div buildingid={{= buildingid}} id="tableContentSearch">搜索</div>
                                     </div>
                                 </div>
                                 <table class="layui-table" lay-even lay-skin="nob">
@@ -153,6 +153,10 @@
 
                                     </tbody>
                                 </table>
+                                <div class="laypageRoom">
+                                    <div id="pageRoom">
+                                    </div>
+                                </div>
                             </td></tr>
 
                         </script>
@@ -199,7 +203,7 @@
 <script type="text/x-jquery-tmpl" class="addRoomHtml">
                             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
 
-                                <div class="contentTop-one2">
+                                <div class="contentTop-one2" style="margin-left:23px !important">
                                     <div class="layui-form-item">
                                         <input type="radio" name="roomSingle" id="roomSingle" value="true" title="生成单个" checked>
                                     </div>
@@ -246,7 +250,7 @@
                                                 <input type="text" id="toiletNumber" style="width:80px !important;margin-left:17px !important;" name="toiletNumber" placeholder="" class="layui-input roomInputStyle"  />
                                                 <p class="marginTop10" style="margin-left:2px !important;margin-top: 10px !important;">卫</p>
                                                 <input type="text" id="balconyNumber" style="width:80px !important;margin-left:17px !important;" name="balconyNumber" placeholder="" class="layui-input roomInputStyle" />
-                                                <p class="marginTop10" style="margin-left:2px !important;">阳台</p>
+                                                <p class="marginTop10" style="margin-left:2px !important;margin-top: 10px !important;">阳台</p>
                                             </div>
                                         </div>
                                     </div>
@@ -559,7 +563,7 @@
 
 <!-- 新增楼层 -->
 <script type="text/x-jquery-tmpl" class="addEstateHtml">
-                            <form class="layui-form layui-form-pane" action="" style="margin-left:60px; margin-top: 35px;">
+                            <form class="layui-form layui-form-pane" action="" style="margin-left:45px; margin-top: 10px;">
                                 <div class="CheckBox">
 <%--                                    <div class="CheckBox-one">
                                         <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary"
@@ -586,9 +590,19 @@
                                         <div class="layui-inline inputWidth">
                                             <p>物业用途</p>
                                             <span>（必填）</span>
-                                            <div class="inputBoxTwo" style="margin-left: 18px;">
-                                                <select class="selects" name="selectPropertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
-                                                    <option value="-1">物业类型</option>
+                                            <div class="inputBoxTwo xzlc" style="margin-left: 18px;">
+                                                <select class="selects" name="propertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
+                                                    <option value="">物业类型</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="inputBox-two" >
+                                        <div class="layui-inline inputWidth">
+                                            <p>划盘用途</p>
+                                            <div class="inputBoxTwo xzlc" style="margin-left: 18px;">
+                                                <select class="selects" name="estateBusinessType" id="selectEstateBusinessType" lay-verify="" lay-filter="selectEstateBusinessType">
+                                                    <option value="">划盘用途</option>
                                                 </select>
                                             </div>
                                         </div>
@@ -608,10 +622,11 @@
                                             <span>（必填）</span>
                                             <div class="inputBoxTwo">
                                                 <input type="text" name="roomNoRule" id="roomNoRule" placeholder="楼层+房间号（1位字母）"
-                                                       class="layui-input"/>
+                                                       class="layui-input" style="width: 299px !important;"/>
                                             </div>
                                         </div>
                                     </div>
+
                                 </div>
                                 <div class="TwoBtn">
                                     <div id="cancel" class="cancelAdd">取消</div>
@@ -718,7 +733,7 @@
                         <td>{{= stairTypeName}}</td>
                         <td>{{= denyAdd}}</td>
                         <td>{{= denyDelete}}</td>
-                        <td>{{= roomNumber}}<a buildingid="{{= buildingID}}" propertyUsage="{{= propertyUsage}}" href="javascript:void(0);" id="tdRoomNum" ><img src="/static/img/展开箭头.png"></a></td>
+                        <td>{{= roomNumber}}<a testid="11" buildingid="{{= buildingID}}" propertyUsage="{{= propertyUsage}}" href="javascript:void(0);" class="tdRoomNum" id="tdRoomNum" ><img src="/static/img/展开箭头.png"></a></td>
                     </tr>
 
 
