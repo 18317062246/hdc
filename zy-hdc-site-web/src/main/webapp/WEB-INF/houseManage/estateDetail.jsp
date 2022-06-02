@@ -440,8 +440,8 @@
                                 </el-form-item>
                             </el-form>
                             <div slot="footer" class="dialog-footer">
-                                <el-button @click="estateSchoolVisible = false">取 消</el-button>
-                                <el-button type="primary" @click="addEstateSchool(schoolForm.schoolID)">确 定</el-button>
+                                <el-button @click="estateSchoolVisible = false" size="mini">取 消</el-button>
+                                <el-button type="danger" @click="addEstateSchool(schoolForm.schoolID)" size="mini">确 定</el-button>
                             </div>
                         </el-dialog>
                     </div>
@@ -934,6 +934,7 @@
                                 duration: 800,
                                 onClose:()=> {
                                     this.estateSchoolVisible = false;
+                                    this.searchEstateSchoolApi();
                                 }
                             });
                         } else {

@@ -119,6 +119,16 @@
                     showInWebString: '',
                     sequence: []
                 },
+                baseInfoForms: [{
+                    enumID: '',
+                    enumName: '',
+                    isShow: '',
+                    itemID: '',
+                    itemName: '',
+                    itemValue: '',
+                    sequence: '',
+                    enumDescription: ''
+                }],
                 lineForm: {
                     lineID: '',
                     lineName: '',
@@ -166,6 +176,8 @@
                 businessDistrictFormVisible: false,
                 stationFormVisible: false,
                 storeFormVisible: false,
+                baseInfoFormVisible: false,
+                addBaseInfoFormVisible: false,
                 formLabelWidth: '100px',
                 sequenceOptions: [],
                 districtOptions: [],
@@ -254,6 +266,14 @@
                     ],
                     storeAddress: [
                         { required: true, message: '请输入门店地址', trigger: 'blur' }
+                    ]
+                },
+                baseInfoCheck: {
+                    sequence: [
+                        { required: true, message: '请输入显示排序', trigger: 'blur' }
+                    ],
+                    itemName: [
+                        { required: true, message: '请输入新增字段名', trigger: 'blur' }
                     ]
                 }
             }
@@ -639,6 +659,19 @@
                     houseList: [{estateID:'',estateName:'',storeID:''}]
                 };
                 this.storeFormVisible= true;
+            },
+            addBaseInfoInfoVisible: function () {
+                this.baseInfoForms = [{
+                    enumID: '',
+                    enumName: '',
+                    isShow: '',
+                    itemID: '',
+                    itemName: '',
+                    itemValue: '',
+                    sequence: '',
+                    enumDescription: ''
+                }],
+                this.addBaseInfoFormVisible= true;
             },
             deleteLine:function () {
                 let currentSelect = this.$refs.lineTable.selection;
@@ -1162,6 +1195,29 @@
                     },
                 );
             },
+            editBaseInfoInfo: function (enumId) {
+                if (enumId == '') {
+                    return this.$message({type: 'warning',message: '编号ID为空，请检查数据！'});
+                }
+                this.baseInfoFormVisible = true;
+                let datas = {
+                    enumId: enumId,
+                    isShow: true
+                }
+                const url = 'enum/searchEnumItem';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.baseInfoForms = data.result
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                );
+            },
             saveOrUpdateStationApi(formName) {
                 this.$refs[formName].validate((valid) => {
                     if (valid) {
@@ -1513,6 +1569,66 @@
                                 alert('请求失败');
                             },
                         );
+                    } else {
+                        console.log('error submit!!');
+                        return false;
+                    }
+
+                });
+            },
+            saveOrUpdateBaseInfoApi(formName) {
+                this.$refs[formName].validate((valid) => {
+                    if (valid) {
+                        // let updateTime = getNowFormatTime();
+                        // let datas = {
+                        //     model: {
+                        //         enumID: formName.enumID,
+                        //         enumName: formName.enumName,
+                        //         isShow: formName.isShow,
+                        //         itemID: formName.itemID,
+                        //         itemName: formName.itemName,
+                        //         itemValue: formName.itemValue,
+                        //         sequence: formName.sequence,
+                        //         enumDescription: formName.enumDescription,
+                        //         updateTime: updateTime
+                        //     }
+                        // }
+                        // const url = datas.model.enumID != '' ? 'enumItem/batchDeleteAndUpdateEnumItem' : 'store/addStore';
+                        // axios.post(url, datas).then(
+                        //     response => {
+                        //         const data = response.data;
+                        //         if (datas.model.enumID != '' && data.resultNo == 0) {
+                        //             this.$message({
+                        //                 type: 'success',
+                        //                 message: '修改成功!',
+                        //                 duration: 800,
+                        //                 onClose:()=>{
+                        //                     this.reload()
+                        //                 }
+                        //             });
+                        //             this.baseInfoFormVisible = false;
+                        //         } else if (datas.model.enumID == '' && data.resultNo == 0) {
+                        //             this.baseInfoFormVisible = false;
+                        //             this.$message({
+                        //                 type: 'success',
+                        //                 message: '保存成功!',
+                        //                 duration: 800,
+                        //                 onClose:()=>{
+                        //                     this.reload()
+                        //                 }
+                        //             });
+                        //         } else {
+                        //             this.$message({
+                        //                 type: 'error',
+                        //                 message: data.message
+                        //             });
+                        //         }
+                        //     }
+                        // ).catch(
+                        //     response => {
+                        //         alert('请求失败');
+                        //     },
+                        // );
                     } else {
                         console.log('error submit!!');
                         return false;
