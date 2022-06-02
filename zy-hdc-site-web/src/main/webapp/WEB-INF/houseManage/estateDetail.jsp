@@ -62,10 +62,10 @@
                                     <div>竣工年代：${estatePo.completedYear}</div>
                                 </div>
                                 <div class="middle-three">
-                                    <div>官网城区：龙岗</div>
+                                    <div>官网城区：字段没找到</div>
                                     <div>所属大盘：${estatePo.estateName}</div>
-                                    <div>物业用途：住宅、写字楼、商铺</div>
-                                    <div>指导均价：22345元/平</div>
+                                    <div>物业用途：${estatePo.propertyUsagesStr}</div>
+                                    <div>指导均价：字段没找到 元/平</div>
                                 </div>
                             </div>
                             <div class="line"></div>
@@ -220,6 +220,7 @@
                                 </el-tab-pane>
                                 <el-tab-pane label="周边配套" name="zbpt">周边配套</el-tab-pane>
                                 <el-tab-pane label="学校信息" name="school">
+                                    <user-list v-if="activeName === 'school'" />
                                     <el-button size="mini" @click="estateSchoolVisible = true">新增对口学校</el-button>
                                     <el-descriptions v-for="school in schoolData" :key="school.schoolID" :title=school.schoolTypeName direction="vertical" :column="8" border size="mini" style="margin-top: 15px">
                                         <el-descriptions-item label="学校名称">{{ school.schoolName }}</el-descriptions-item>
@@ -235,16 +236,39 @@
                                     </el-descriptions>
                                 </el-tab-pane>
                                 <el-tab-pane label="楼盘图片" name="lptp">
-                                    <div class="demo-image__preview">
-                                        <el-image
-                                                style="width: 100px; height: 100px"
-                                                :src="url"
-                                                :preview-src-list="srcList">
-                                        </el-image>
-                                        <div style="padding: 14px;">
-                                            <span>户型图</span>
-                                        </div>
-                                    </div>
+                                    <el-row type="flex">
+                                        <el-col :span="20">
+                                            <el-button size="mini" type="danger" plain>小区图</el-button>
+                                            <el-button size="mini" type="danger" plain>平层图</el-button>
+                                            <el-button size="mini" type="danger" plain>户型图</el-button>
+                                        </el-col>
+                                        <el-col :span="2">
+                                            <el-upload
+                                                    class="upload-demo"
+                                                    action="https://jsonplaceholder.typicode.com/posts/"
+                                                    multiple
+                                                    :limit="1">
+                                                <el-button size="mini">上传图片</el-button>
+                                            </el-upload>
+                                        </el-col>
+                                        <el-col :span="2">
+                                            <el-button size="mini">下载图片</el-button>
+                                        </el-col>
+                                    </el-row>
+
+                                    <el-row type="flex" style="margin-top: 15px">
+                                        <el-col :span="5" v-for="(o, index) in 5" :key="o" :offset="index > 0 ? 2 : 0">
+                                            <el-card :body-style="{ padding: '0px' }">
+                                                <el-image style="width: 100px; height: 100px"
+                                                        :src="url"
+                                                        :preview-src-list="srcList">
+                                                </el-image>
+                                                <div style="padding: 14px;">
+                                                    <span>户型图</span>
+                                                </div>
+                                            </el-card>
+                                        </el-col>
+                                    </el-row>
                                 </el-tab-pane>
                                 <el-tab-pane label="楼书" name="ls">
                                     <el-upload

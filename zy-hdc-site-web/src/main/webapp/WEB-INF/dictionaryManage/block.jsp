@@ -51,7 +51,7 @@
 
     <el-dialog title="查看版块详情" :visible.sync="blockDetail">
         <el-form :model="blockForm">
-            <el-descriptions column="2" size="mini" border>
+            <el-descriptions :column="2" size="mini" border>
                 <el-descriptions-item>
                     <template slot="label">版块</template>
                     {{blockForm.gscopeName}}
@@ -70,7 +70,7 @@
                 </el-descriptions-item>
                 <el-descriptions-item>
                     <template slot="label">是否官网显示</template>
-                    <el-checkbox v-model="blockForm.showInWeb" disabled="true">是否官网显示</el-checkbox>
+                    {{blockForm.showInWebString}}
                 </el-descriptions-item>
             </el-descriptions>
         </el-form>

@@ -106,11 +106,19 @@
             <el-row>
                 <el-col>
                     <el-form-item label="运营状态" :label-width="formLabelWidth">
-                        <el-select v-model="storeForm.status" clearable placeholder="请选择">
+                        <el-select v-model="storeForm.status" clearable placeholder="请选择" style="width: 200px">
                             <el-option v-for="item in storeStatus" :key="item.value" :label="item.label" :value="item.value"></el-option>
                         </el-select>
                     </el-form-item>
                 </el-col>
+                <el-col v-if="${keyBoxState}">
+                    <el-form-item label="钥匙箱状态" :label-width="formLabelWidth">
+                        <el-select v-model="storeForm.centaBoxSwitch" clearable placeholder="请选择" style="width: 200px">
+                            <el-option v-for="item in centaBoxSwitchOptions" :key="item.value" :label="item.label" :value="item.value"></el-option>
+                        </el-select>
+                    </el-form-item>
+                </el-col>
+
             </el-row>
 
             <el-row type="flex">
@@ -171,6 +179,10 @@
             <el-descriptions-item>
                 <template slot="label">运营状态</template>
                 {{storeForm.statusString}}
+            </el-descriptions-item>
+            <el-descriptions-item v-if="${keyBoxState}">
+                <template slot="label">钥匙箱状态</template>
+                {{storeForm.centaBoxSwitchString}}
             </el-descriptions-item>
             <el-descriptions-item>
                 <template slot="label">主营小区</template>

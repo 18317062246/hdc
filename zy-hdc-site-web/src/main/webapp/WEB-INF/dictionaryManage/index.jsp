@@ -116,6 +116,7 @@
                     longitudes: '',
                     latitudes: '',
                     showInWeb: false,
+                    showInWebString: '',
                     sequence: []
                 },
                 lineForm: {
@@ -139,6 +140,10 @@
                 storeForm: {
                     storeID: '',
                     storeName: '',
+                    cityID: '',
+                    centaBoxSwitch: false,
+                    centaBoxSwitchString: '',
+                    storeImgPath: '',
                     storeNameFullPY: '',
                     storeTEL: '',
                     longitudes: '',
@@ -165,7 +170,8 @@
                 sequenceOptions: [],
                 districtOptions: [],
                 gScopeOptions: [],
-                storeStatus: [{label: '营运',value: 0},{label: '休眠', value: 1},{label: '撤铺', value: 2 }],
+                storeStatus: [{label: '营运',value: 0},{label: '休眠', value: 1},{label: '撤铺', value: 2}],
+                centaBoxSwitchOptions: [{label: '关闭',value: false},{label: '开启', value: true}],
                 addFormRegions: false,
                 districtCheck: {
                     districtName: [
@@ -317,9 +323,9 @@
                 let datas = {
                     pageIndex: this.currentPage,
                     pageSize: this.pageSize,
-                    districtNameMatch: this.districtNameMatch,
-                    gscopeNameMatch: this.gScopeNameMatch,
-                    storeNameMatch: this.storeNameMatch
+                    districtNameMatch: this.districtNameMatch.trim(),
+                    gscopeNameMatch: this.gScopeNameMatch.trim(),
+                    storeNameMatch: this.storeNameMatch.trim()
                 }
                 const url = 'store/searchStore';
                 axios.post(url, datas).then(
@@ -410,6 +416,26 @@
                     },
                 );
             },
+            searchRegionsApi() {
+                let datas = {
+                    pageIndex: this.currentPage,
+                    pageSize: this.pageSize,
+                    zoneNameMatch: this.zoneNameMatch.trim(),
+                    districtNameMatch: this.districtNameMatch.trim()
+                }
+                // 发ajax请求，用以获取数据
+                const url = 'regions/searchBusinessZone';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        this.tableRegionsData = result.list;
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
             blockSearch() {
                 if (this.blockSelectQ == 'bk') {
                     this.gScopeNameMatch = this.inputBlockContent;
@@ -423,8 +449,8 @@
             },
             searchBlockApi() {
                 let datas = {
-                    districtNameMatch: this.districtNameMatch,
-                    gscopeNameMatch: this.gScopeNameMatch,
+                    districtNameMatch: this.districtNameMatch.trim(),
+                    gscopeNameMatch: this.gScopeNameMatch.trim(),
                     pageIndex: this.currentPage,
                     pageSize: this.pageSize
                 }
@@ -610,7 +636,6 @@
                     districtID: '',
                     districtName: '',
                     storeHonorString: '',
-                    statusString: '',
                     houseList: [{estateID:'',estateName:'',storeID:''}]
                 };
                 this.storeFormVisible= true;
@@ -698,7 +723,6 @@
                         const data = response.data;
                         if (data.resultNo == 0) {
                             let esName = '';
-                            let statusString = data.result.status == "0" ? "营运" : data.result.status == "1" ? "休眠" : data.result.status == "2" ? "撤铺" : "";
                             let houseList = data.result.houseList;
                             if(houseList.length > 0) {
                                 for (let i = 0; i < houseList.length; i++) {
@@ -706,7 +730,8 @@
                                 }
                             }
                             this.storeForm = data.result
-                            this.storeForm.statusString = statusString;
+                            this.storeForm.statusString = data.result.status == "0" ? "营运" : data.result.status == "1" ? "休眠" : data.result.status == "2" ? "撤铺" : "";
+                            this.storeForm.centaBoxSwitchString = data.result.centaBoxSwitch ? "是" : "否";
                             this.storeForm.houseListString = esName;
                         }
                     }
@@ -866,7 +891,8 @@
                     response => {
                         const data = response.data;
                         if (data.resultNo == 0) {
-                            this.blockForm = data.result
+                            this.blockForm = data.result;
+                            this.blockForm.showInWebString = data.result.showInWeb ? '是' : '否';
                         }
                     }
                 ).catch(
@@ -1433,6 +1459,9 @@
                                 storeID: formName.storeID,
                                 storeInfo: formName.storeInfo,
                                 storeName: formName.storeName,
+                                cityID: formName.cityID,
+                                centaBoxSwitch: formName.centaBoxSwitch,
+                                storeImgPath: formName.storeImgPath,
                                 storeNameFullPY: formName.storeNameFullPY,
                                 storeTEL: formName.storeTEL,
                                 status: formName.status,
@@ -1448,7 +1477,7 @@
                                 updateTime: updateTime
                             }
                         }
-                        const url = datas.model.storeID != '' ? 'store/updateStore' : 'store/addStation';
+                        const url = datas.model.storeID != '' ? 'store/updateStore' : 'store/addStore';
                         axios.post(url, datas).then(
                             response => {
                                 const data = response.data;
@@ -1534,26 +1563,6 @@
                     this.zoneNameMatch = '';
                     this.searchRegionsApi();
                 }
-            },
-            searchRegionsApi() {
-                let datas = {
-                    pageIndex: this.currentPage,
-                    pageSize: this.pageSize,
-                    zoneNameMatch: this.zoneNameMatch,
-                    districtNameMatch: this.districtNameMatch
-                }
-                // 发ajax请求，用以获取数据
-                const url = 'regions/searchBusinessZone';
-                axios.post(url, datas).then(
-                    response => {
-                        const result = response.data.result;
-                        this.tableRegionsData = result.list;
-                    }
-                ).catch(
-                    response => {
-                        alert('请求失败');
-                    },
-                );
             },
 
             addRegionsFormVisible:function () {
