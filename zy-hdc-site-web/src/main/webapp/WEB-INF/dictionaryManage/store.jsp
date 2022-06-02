@@ -4,7 +4,7 @@
 <div>
     <!-- 各种表单选择框 -->
     <div class="app-main-head">
-        <el-button type="danger" size="mini">新增门店</el-button>
+        <el-button type="danger" size="mini" @click="addStoreFormVisible()">新增门店</el-button>
         <div style="float: right;">
             <el-select v-model="storeSelectQ" size="mini" style="width: 120px">
                 <el-option label="门店" value="md"></el-option>
@@ -30,8 +30,8 @@
             <el-table-column prop="updateTime" label="更新时间"></el-table-column>
             <el-table-column fixed="right" label="操作" width="100">
                 <template slot-scope="scope">
-                    <el-button type="text" size="small" @click="editDistrict(scope.row.storeID)">编辑</el-button>
-                    <el-button @click="deleteDistrict(scope.row.storeID)" type="text" size="small">删除</el-button>
+                    <el-button type="text" size="small" @click="editStore(scope.row.storeID)">编辑</el-button>
+                    <el-button @click="deleteStore(scope.row.storeID)" type="text" size="small">删除</el-button>
                 </template>
             </el-table-column>
         </el-table>
@@ -48,34 +48,106 @@
             </el-pagination>
         </el-footer>
     </div>
-    <el-dialog :title="storeForm.districtID?'编辑门店':'新增门店'" :visible.sync="storeFormVisible">
-        <el-form :model="storeForm">
-            <el-form-item label="行政区名称" :label-width="formLabelWidth">
-                <el-input v-model="storeForm.districtName"></el-input>
-            </el-form-item>
-            <el-form-item label="行政区经度" :label-width="formLabelWidth">
-                <el-input v-model="storeForm.longitudes"></el-input>
-            </el-form-item>
-            <el-form-item label="行政区纬度" :label-width="formLabelWidth">
-                <el-input v-model="storeForm.latitudes"></el-input>
-            </el-form-item>
-            <el-form-item label="可选项" :label-width="formLabelWidth">
-                <el-checkbox v-model="storeForm.showInWeb">是否官网显示</el-checkbox>
-            </el-form-item>
-            <el-form-item label="显示排序" :label-width="formLabelWidth">
-                <el-select clearable placeholder="请选择" v-model="storeForm.sequence">
-                    <el-option
-                            v-for="item in sequenceOptions"
-                            :key="item.value"
-                            :label="item.label"
-                            :value="item.value">
-                    </el-option>
-                </el-select>
-            </el-form-item>
+    <el-dialog :title="storeForm.storeID?'编辑门店':'新增门店'" :visible.sync="storeFormVisible">
+        <el-form :model="storeForm" :rules="storeCheck" :ref="storeForm">
+            <el-row type="flex">
+                <el-col>
+                    <el-form-item label="门店名称" :label-width="formLabelWidth" prop="storeName">
+                        <el-input v-model="storeForm.storeName" style="width: 200px"></el-input>
+                    </el-form-item>
+                </el-col>
+                <el-col>
+                    <el-form-item label="门店电话" :label-width="formLabelWidth">
+                        <el-input v-model="storeForm.storeTEL" style="width: 200px"></el-input>
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row type="flex">
+                <el-col>
+                    <el-form-item label="行政区" :label-width="formLabelWidth" prop="districtID">
+                        <el-select clearable placeholder="请选择" v-model="storeForm.districtID" style="width: 200px"
+                                   @change="getGScopeByDistrictId(storeForm.districtID)">
+                            <el-option v-for="item in districtOptions" :key="item.districtID" :label="item.districtName" :value="item.districtID"></el-option>
+                        </el-select>
+                    </el-form-item>
+                </el-col>
+                <el-col>
+                    <el-form-item label="板块" :label-width="formLabelWidth" prop="gscopeID">
+                        <el-select clearable placeholder="请选择" v-model="storeForm.gscopeID" style="width: 200px">
+                            <el-option v-for="item in gScopeOptions" :key="item.gscopeID" :label="item.gscopeName" :value="item.gscopeID"></el-option>
+                        </el-select>
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row type="flex">
+                <el-col>
+                    <el-form-item label="经度" :label-width="formLabelWidth" prop="longitudes">
+                        <el-input v-model="storeForm.longitudes" style="width: 200px"></el-input>
+                    </el-form-item>
+                </el-col>
+                <el-col>
+                    <el-form-item label="纬度" :label-width="formLabelWidth" prop="latitudes">
+                        <el-input v-model="storeForm.latitudes" style="width: 200px"></el-input>
+                        <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
+                    </el-form-item>
+                </el-col>
+            </el-row>
+
+            <el-row type="flex">
+                <el-col>
+                    <el-form-item v-for="(domain, index) in storeForm.houseList" label="主营小区" :key="domain.estateID" :label-width="formLabelWidth">
+                        <el-input v-model="domain.estateName" style="width: 200px"></el-input>
+                        <el-button @click="addDomain()" size="small">新增</el-button>
+                        <el-button @click.prevent="removeDomain(domain)" size="small">删除</el-button>
+                    </el-form-item>
+                </el-col>
+            </el-row>
+
+            <el-row>
+                <el-col>
+                    <el-form-item label="运营状态" :label-width="formLabelWidth">
+                        <el-select v-model="storeForm.status" clearable placeholder="请选择" style="width: 200px">
+                            <el-option v-for="item in storeStatus" :key="item.value" :label="item.label" :value="item.value"></el-option>
+                        </el-select>
+                    </el-form-item>
+                </el-col>
+                <el-col v-if="${keyBoxState}">
+                    <el-form-item label="钥匙箱状态" :label-width="formLabelWidth">
+                        <el-select v-model="storeForm.centaBoxSwitch" clearable placeholder="请选择" style="width: 200px">
+                            <el-option v-for="item in centaBoxSwitchOptions" :key="item.value" :label="item.label" :value="item.value"></el-option>
+                        </el-select>
+                    </el-form-item>
+                </el-col>
+
+            </el-row>
+
+            <el-row type="flex">
+                <el-col>
+                    <el-form-item label="门店地址" :label-width="formLabelWidth" prop="storeAddress">
+                        <el-input v-model="storeForm.storeAddress"></el-input>
+                    </el-form-item>
+                </el-col>
+            </el-row>
+
+            <el-row type="flex">
+                <el-col>
+                    <el-form-item label="门店简介" :label-width="formLabelWidth">
+                        <el-input type="textarea" placeholder="请输入内容" v-model="storeForm.storeInfo" maxlength="500" show-word-limit></el-input>
+                    </el-form-item>
+                </el-col>
+            </el-row>
+
+            <el-row type="flex">
+                <el-col>
+                    <el-form-item label="门店荣誉" :label-width="formLabelWidth">
+                        <el-input type="textarea" placeholder="请输入内容" v-model="storeForm.storeHonor" maxlength="500" show-word-limit></el-input>
+                    </el-form-item>
+                </el-col>
+            </el-row>
         </el-form>
         <div slot="footer" class="dialog-footer">
             <el-button size="small" @click="storeFormVisible = false">取消</el-button>
-            <el-button type="danger" @click="saveOrUpdateDistrictApi(storeForm)" size="mini">确定</el-button>
+            <el-button type="danger" @click="saveOrUpdateStoreApi(storeForm)" size="mini">确定</el-button>
         </div>
     </el-dialog>
     <el-dialog title="查看门店详情" :visible.sync="seeStoreDetailVisible">
@@ -108,6 +180,10 @@
                 <template slot="label">运营状态</template>
                 {{storeForm.statusString}}
             </el-descriptions-item>
+            <el-descriptions-item v-if="${keyBoxState}">
+                <template slot="label">钥匙箱状态</template>
+                {{storeForm.centaBoxSwitchString}}
+            </el-descriptions-item>
             <el-descriptions-item>
                 <template slot="label">主营小区</template>
                 {{storeForm.houseListString}}
@@ -126,4 +202,5 @@
             </el-descriptions-item>
         </el-descriptions>
     </el-dialog>
+
 </div>

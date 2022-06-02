@@ -9,12 +9,14 @@ import com.hdc.entity.dto.request.buildingFloor.GetBuildingFloorByBuildingIdRequ
 import com.hdc.entity.dto.request.district.GetAllDistrictRequest;
 import com.hdc.entity.dto.request.estate.*;
 import com.hdc.entity.dto.request.line.SearchLineRequest;
+import com.hdc.entity.dto.request.school.SearchSchoolRequest;
 import com.hdc.entity.po.baseInfo.DistrictPo;
 import com.hdc.entity.po.baseInfo.LinePo;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.estate.EstateSchoolPo;
+import com.hdc.entity.po.school.SchoolPo;
 import com.hdc.web.service.DictionaryService;
 import com.hdc.web.service.EstateService;
 import org.springframework.stereotype.Controller;
@@ -60,7 +62,7 @@ public class EstateController {
     public String getEstateById(@RequestParam("estateId") Integer estateId, Model model) {
         GetEstateByIdRequest request = new GetEstateByIdRequest();
         request.setEstateId(estateId);
-        DataResult<EstatePo> estatePo= estateService.queryEstateDetail(request);
+        DataResult<EstatePo> estatePo = estateService.queryEstateDetail(request);
         model.addAttribute("estatePo", estatePo.getResult());
         return "houseManage/estateDetail";
     }
@@ -105,5 +107,11 @@ public class EstateController {
     @ResponseBody
     public DataResult<Boolean> addEstateSchool(@RequestBody AddEstateSchoolRequest request) {
         return estateService.addEstateSchool(request);
+    }
+
+    @PostMapping("searchSchool")
+    @ResponseBody
+    public DataResult<PageInfo<SchoolPo>> searchSchool(@RequestBody SearchSchoolRequest request) {
+        return estateService.searchSchool(request);
     }
 }

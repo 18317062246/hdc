@@ -925,6 +925,7 @@
         order by Sequence asc
     </select>
 
+  <!--编辑楼盘学校-->
   <select id="editEstateSchools"  resultType="java.lang.Integer">
     DECLARE @SchoolIds [dbo].[TYPE_TABLE_intID]
     <if test="schoolIds!=null and schoolIds.size() >0">
@@ -935,5 +936,62 @@
     EXEC [dbo].[SP_HDC_EDIT_EST_EstateSchool]
     @SchoolIDs=@SchoolIds,
     @UpdateEstateID=#{estateID}
+  </select>
+  <!--添加楼盘文书-->
+  <insert id="addEstateFile" parameterType="com.hdc.entity.po.estate.EstateFilePo" >
+    INSERT INTO [dbo].[EST_EstateFile]
+    ([EstateID]
+    ,[FilePath]
+    ,[FileTitle]
+    ,[FileDesc]
+    ,[IsDefault]
+    ,[Sequence]
+    ,[IsDelete]
+    ,[CreateUserNo]
+    ,[CreateUserName]
+    ,[CreateTime]
+    ,[UpdateUserNo]
+    ,[UpdateUserName]
+    ,[UpdateTime])
+    VALUES
+    (#{estateID}
+    ,#{filePath}
+    ,#{fileTitle}
+    ,#{fileDesc}
+    ,#{isDefault}
+    ,#{sequence}
+    ,#{isDelete}
+    ,#{userNo}
+    ,#{userName}
+    ,GETDATE()
+    ,#{userNo}
+    ,#{userName}
+    ,GETDATE())
+  </insert>
+
+  <!--删除楼盘文书-->
+  <delete id="deleteEstateFile" >
+    UPDATE [dbo].[EST_EstateFile]
+    SET [IsDelete] = 1
+            ,[UpdateUserNo] = #{userNo}
+            ,[UpdateUserName] = #{userName}
+            ,[UpdateTime] = GETDATE()
+    WHERE EstateFileID=#{estateFileID}
+  </delete>
+  <!--获取楼盘文书-->
+  <select id="getAllEstateFileByEstateId"  resultType="com.hdc.entity.po.estate.EstateFilePo">
+    SELECT [EstateFileID]
+            ,[EstateID]
+            ,[FilePath]
+            ,[FileTitle]
+            ,[FileDesc]
+            ,[IsDefault]
+            ,[Sequence]
+            ,[IsDelete]
+            ,[CreateUserNo] as UserNo
+            ,[CreateUserName]  as UserName
+            ,[CreateTime]
+            ,[UpdateTime]
+    FROM [dbo].[EST_EstateFile] WHERE [IsDelete]=0 AND [EstateID]=#{estateID} ORDER BY [Sequence] ASC
   </select>
 </mapper>

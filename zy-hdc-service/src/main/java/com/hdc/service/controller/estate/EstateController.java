@@ -6,10 +6,7 @@ import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.estate.*;
 import com.hdc.entity.dto.request.file.ImportEstateReguest;
 import com.hdc.entity.dto.response.clean.ImportEstateResult;
-import com.hdc.entity.po.estate.EstatePo;
-import com.hdc.entity.po.estate.EstateImgPo;
-import com.hdc.entity.po.estate.EstateMappingPlusIDPo;
-import com.hdc.entity.po.estate.EstateSchoolPo;
+import com.hdc.entity.po.estate.*;
 import com.hdc.entity.po.house.HouseTypeImgPo;
 import com.hdc.service.service.estate.EstateService;
 import io.swagger.annotations.ApiOperation;
@@ -221,6 +218,7 @@ public class EstateController {
     public DataResult<List<EstateSchoolPo>> getEstateSchoolByEstateId(@RequestBody GetEstateSchoolByEstateIdRequest request) {
         return DataResult.Success(estateService.getEstateSchoolByEstateId(request));
     }
+
     /**
      * 编辑楼盘学校列表
      */
@@ -230,6 +228,7 @@ public class EstateController {
     public DataResult<Boolean> editEstateSchools(@RequestBody EditEstateSchoolRequest request) {
         return DataResult.Success(estateService.editEstateSchools(request));
     }
+
     /**
      * 新增楼盘学校列表
      */
@@ -239,6 +238,7 @@ public class EstateController {
     public DataResult<Boolean> addEstateSchools(@RequestBody AddEstateSchoolRequest request) {
         return DataResult.Success(estateService.addEstateSchools(request));
     }
+
     /**
      * 删除楼盘学校列表
      */
@@ -247,5 +247,35 @@ public class EstateController {
     @ResponseBody
     public DataResult<Boolean> deleteEstateSchools(@RequestBody DeleteEstateSchoolRequest request) {
         return DataResult.Success(estateService.deleteEstateSchools(request));
+    }
+
+    /**
+     * 添加楼盘文书
+     */
+    @ApiOperation(value = "添加楼盘文书")
+    @PostMapping("addEstateFile")
+    @ResponseBody
+    public DataResult<Boolean> addEstateFile(@RequestBody AddEstateFileRequest request) {
+        return DataResult.Success(estateService.addEstateFile(request));
+    }
+
+    /**
+     * 删除楼盘文书
+     */
+    @ApiOperation(value = "删除楼盘文书")
+    @PostMapping("deleteEstateFile")
+    @ResponseBody
+    public DataResult<Boolean> deleteEstateFile(@RequestBody DeleteEstateFileRequest request) {
+        return DataResult.Success(estateService.deleteEstateFile(request));
+    }
+
+    /**
+     * 获取楼盘文书
+     */
+    @ApiOperation(value = "获取楼盘文书")
+    @PostMapping("getEstateFileByEstateId")
+    @ResponseBody
+    public DataResult<List<EstateFilePo>> getEstateFileByEstateId(@RequestBody GetAllEstateFileRequest request) {
+        return DataResult.Success(estateService.getAllEstateFileByEstateId(request));
     }
 }

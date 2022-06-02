@@ -51,7 +51,7 @@
 
     <el-dialog title="查看版块详情" :visible.sync="blockDetail">
         <el-form :model="blockForm">
-            <el-descriptions column="2" size="mini" border>
+            <el-descriptions :column="2" size="mini" border>
                 <el-descriptions-item>
                     <template slot="label">版块</template>
                     {{blockForm.gscopeName}}
@@ -70,7 +70,7 @@
                 </el-descriptions-item>
                 <el-descriptions-item>
                     <template slot="label">是否官网显示</template>
-                    <el-checkbox v-model="blockForm.showInWeb" disabled="true">是否官网显示</el-checkbox>
+                    {{blockForm.showInWebString}}
                 </el-descriptions-item>
             </el-descriptions>
         </el-form>
@@ -83,9 +83,7 @@
             </el-form-item>
             <el-form-item label="行政区名称" :label-width="formLabelWidth" prop="districtID">
                 <el-select clearable placeholder="行政区" v-model="blockForm.districtID">
-                    <c:forEach items="${districtPos}" var="districtPo">
-                        <el-option value="${districtPo.districtID}" label="${districtPo.districtName}"></el-option>
-                    </c:forEach>
+                    <el-option v-for="item in districtOptions" :key="item.districtID" :label="item.districtName" :value="item.districtID"></el-option>
                 </el-select>
             </el-form-item>
             <el-form-item label="行政区经度" :label-width="formLabelWidth" prop="longitudes">

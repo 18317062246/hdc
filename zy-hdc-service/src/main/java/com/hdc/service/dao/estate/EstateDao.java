@@ -6,7 +6,6 @@ import com.github.pagehelper.PageInfo;
 import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.constants.HDCEnumConstants;
 import com.hdc.entity.dto.ResultCode;
-import com.hdc.entity.dto.request.estate.EditEstateSchoolRequest;
 import com.hdc.entity.po.building.BatchBuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.building.ORMBuildingID;
@@ -633,11 +632,40 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
      * 更新楼盘学校
      */
     public Boolean editEstateSchools(Integer estateID, List<Integer> schools) {
-        if(CollectionUtils.isEmpty(schools))
-        {
-            schools=new ArrayList<>();
+        if (CollectionUtils.isEmpty(schools)) {
+            schools = new ArrayList<>();
             schools.add(0);//兼容存储过程
         }
         return estateMapper.editEstateSchools(estateID, schools);
+    }
+
+
+    /**
+     * 获取楼盘文书
+     */
+    public List<EstateFilePo> getAllEstateFileByEstateId(Integer estateID) {
+        if (estateID == null) {
+            return new ArrayList<>();
+        }
+        return estateMapper.getAllEstateFileByEstateId(estateID);
+    }
+
+    /**
+     * 删除楼盘文书
+     */
+    public Integer deleteEstateFile(Long estateFileID) {
+        if (estateFileID == null) {
+            return -1;
+        }
+        return estateMapper.deleteEstateFile(estateFileID,authUserUtils.getCurrentUserInfo().getUserNo(),authUserUtils.getCurrentUserInfo().getUserName());
+    }
+
+    /**
+     * 添加楼盘文书
+     */
+    public Integer addEstateFile(EstateFilePo po) {
+        po.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+        po.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        return estateMapper.addEstateFile(po);
     }
 }

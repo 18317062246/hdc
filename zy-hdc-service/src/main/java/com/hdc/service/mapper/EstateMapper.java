@@ -153,4 +153,19 @@ public interface EstateMapper {
      * 更新楼盘学校
      */
     Boolean editEstateSchools(@Param("estateID") Integer estateID, @Param("schoolIds") List<Integer> schools);
+
+    /**
+     * 获取楼盘文书
+     */
+    List<EstateFilePo> getAllEstateFileByEstateId(@Param("estateID") Integer estateID);
+
+    /**
+     * 删除楼盘文书
+     */
+    Integer deleteEstateFile(@Param("estateFileID") Long estateFileID, @Param("userNo") String userNo, @Param("userName") String userName);
+
+    /**
+     * 添加楼盘文书
+     */
+    Integer addEstateFile(EstateFilePo po);
 }

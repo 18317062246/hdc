@@ -13,6 +13,7 @@ import com.hdc.entity.dto.request.store.*;
 import com.hdc.entity.po.baseInfo.*;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.enumItem.EnumPo;
+import com.hdc.web.config.AppConfig;
 import com.hdc.web.config.WebPageConfig;
 import com.hdc.web.service.DictionaryService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,11 +34,9 @@ public class DictionaryController {
     @Resource
     private WebPageConfig webPageConfig;
 
-    /**
-     * 字典参数-官网行政区
-     *
-     * @return
-     */
+    @Resource
+    private AppConfig appConfig;
+
     @GetMapping("index")
     public String index(Model model) {
         GetAllBusinessDistrictRequest request = new GetAllBusinessDistrictRequest();
@@ -47,11 +46,14 @@ public class DictionaryController {
         SearchLineRequest searchLineRequest = new SearchLineRequest();
         DataResult<List<LinePo>> linePos = dictionaryService.searchLine(searchLineRequest);
         model.addAttribute("linePos", linePos.getResult());
-        GetAllDistrictRequest getAllDistrictRequest = new GetAllDistrictRequest();
-        getAllDistrictRequest.setDistrictNameMatch("");
-        DataResult<List<DistrictPo>> districtPos = dictionaryService.getAllDistrict(getAllDistrictRequest);
-        model.addAttribute("districtPos", districtPos.getResult());
+        model.addAttribute("keyBoxState", webPageConfig.keyBoxState);
         return "dictionaryManage/index";
+    }
+
+    @PostMapping("district/getAllDistrict")
+    @ResponseBody
+    public DataResult<List<DistrictPo>> searchDistrict(@RequestBody GetAllDistrictRequest request) {
+        return dictionaryService.getAllDistrict(request);
     }
 
     @PostMapping("district/searchDistrict")
@@ -322,9 +324,10 @@ public class DictionaryController {
         return dictionaryService.searchStore(request);
     }
 
-    @PostMapping("store/addStation")
+    @PostMapping("store/addStore")
     @ResponseBody
     public DataResult<Integer> addStore(@RequestBody AddStoreRequest request) {
+        request.getModel().setCityID(appConfig.getCityInfoId());
         return dictionaryService.addStore(request);
     }
 

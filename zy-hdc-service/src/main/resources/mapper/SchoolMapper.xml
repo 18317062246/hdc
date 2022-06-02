@@ -39,6 +39,9 @@
         ,S.[IsDelete]
         ,S.[CreateTime]
         ,S.[UpdateTime]
+        ,S.[SchoolTypeName]
+        ,S.[SchoolGradeName]
+        ,S.[SchoolPropertyName]
     </sql>
 
     <!--查找所有学校信息-->
