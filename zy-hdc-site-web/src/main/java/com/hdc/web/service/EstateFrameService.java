@@ -196,6 +196,12 @@ public class EstateFrameService {
         return ConvertUtils.HousePoToRoomDetailView(result);
     }
 
+    public DataResult<Boolean> batchSetLockHouse(BatchSetLockHouseRequest request){
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_BATCHSETLOCKHOUSE, request, result.getClass());
+        return result;
+    }
+
     public DataResult<Boolean> editRoomDetail(RoomDetailView view){
         DataResult<Boolean> result = new DataResult<>();
         if(view.getRoomSingle()){
@@ -245,9 +251,6 @@ public class EstateFrameService {
             batchGenerateHouseRequest.setModel(generateHousePo);
             result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_BATCHGENERATEHOUSE, batchGenerateHouseRequest, result.getClass());
         }
-
-
-
         return result;
     }
 

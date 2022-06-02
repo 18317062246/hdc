@@ -17,7 +17,7 @@ body {
 
 .main-bottom-btns-two {
     display: flex;
-    margin-left: 250px;
+    margin:auto;
 }
 
 .mainAddRoom {
@@ -31,7 +31,18 @@ body {
     color: #EE6B6B;
 }
 
+.trRoom .layui-table{
+    margin: 5px auto;
+    width: 950px;
+}
 
+.width299{
+    width: 299px !important;
+}
+
+.xzlc .layui-form-select {
+    width: 299px !important;
+}
 
 .iconfont {
     font-family: "iconfont" !important;
@@ -198,7 +209,7 @@ body {
 .main-title {
     display: flex;
     flex-direction: row;
-    width: 1500px;
+
 }
 .layui-tab {
     /* width: 1420px; */
@@ -358,7 +369,7 @@ body {
 }
 
 #main-bottom-btns-edit {
-    width: 80px;
+    width: 56px;
     height: 26px;
     margin-right: 10px;
     background: #FFFFFF;
@@ -372,7 +383,7 @@ body {
     line-height: 26px;
 }
 .main-bottom-btns-edit {
-    width: 80px;
+    width: 56px;
     height: 26px;
     margin-right: 10px;
     background: #FFFFFF;
@@ -429,7 +440,11 @@ body {
 }
 .laypage {
     margin-top: 30px;
+}
 
+.laypageRoom {
+    margin-top: 10px;
+    text-align: center;
 }
 
 .carportCancel {
@@ -918,8 +933,8 @@ body {
 
 .TwoBtn {
     display: flex;
-    margin-left: 40px;
-    margin-top: 10px;
+    margin-left: 60px;
+    margin-top: 15px;
 }
 .TwoBtn2 {
     display: flex;

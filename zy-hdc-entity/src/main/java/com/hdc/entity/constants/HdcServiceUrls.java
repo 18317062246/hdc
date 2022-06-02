@@ -136,6 +136,7 @@ public class HdcServiceUrls {
     public static final String URL_HOUSE_SEARCHHOUSE = "/house/searchHouse";
     public static final String URL_HOUSE_GETHOUSEBYID = "/house/getHouseById";
 
+    public static final String URL_HOUSE_BATCHSETLOCKHOUSE = "/house/batchSetLockHouse";
     public static final String URL_HOUSE_ADDHOUSE = "/house/addHouse";
     public static final String URL_HOUSE_EDITHOUSE = "/house/editHouse";
     public static final String URL_HOUSE_BATCHGENERATEHOUSE = "/house/batchGenerateHouse";
