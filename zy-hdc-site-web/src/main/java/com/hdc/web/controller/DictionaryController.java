@@ -85,6 +85,7 @@ public class DictionaryController {
     @PostMapping("district/addDistrict")
     @ResponseBody
     public DataResult<Integer> addDistrict(@RequestBody AddDistrictRequest request) {
+        request.getModel().setCityID(appConfig.getCityInfoId());
         return dictionaryService.addDistrict(request);
     }
 
@@ -125,6 +126,7 @@ public class DictionaryController {
     @PostMapping("regions/addBusinessZone")
     @ResponseBody
     public DataResult<Integer> addBusinessZone(@RequestBody AddBusinessZoneRequest request) {
+        request.getModel().setCityID(appConfig.getCityInfoId());
         return dictionaryService.addBusinessZone(request);
     }
 
@@ -223,6 +225,7 @@ public class DictionaryController {
     @PostMapping("line/addLine")
     @ResponseBody
     public DataResult<Integer> addLine(@RequestBody AddLineRequest request) {
+        request.getModel().setCityID(appConfig.getCityInfoId());
         return dictionaryService.addLine(request);
     }
 
@@ -388,6 +391,7 @@ public class DictionaryController {
     @PostMapping("businessDistrict/addBusinessDistrict")
     @ResponseBody
     public DataResult<Boolean> addBusinessDistrict(@RequestBody AddBusinessDistrictRequest request) {
+        request.getModel().setCityID(appConfig.getCityInfoId());
         return dictionaryService.addBusinessDistrict(request);
     }
 
