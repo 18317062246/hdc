@@ -92,10 +92,6 @@ public class EnumItemService {
             if (request.getEnumItemList()==null || request.getEnumItemList().size() != distinctUpdateNameList.size()) {
                 throw new RuntimeException(ResultCode.EnumItemExists.getCode().toString());
             }
-            EnumItemPo firstModel = enumItemDao.getById(request.getEnumItemList().get(0).getItemID());
-            if (firstModel==null || firstModel.getUpdateTime().after(request.getEnumItemList().get(0).getUpdateTime())) {
-                throw new RuntimeException(ResultCode.EnumOutofDate.getCode().toString());
-            }
         }
         EnumItemCriteria criteria = new EnumItemCriteria();
         criteria.setEnumId(request.getEnumID());
