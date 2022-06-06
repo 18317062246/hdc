@@ -449,16 +449,17 @@ public class BuildingService {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
         Boolean isBan = false;
-        if (request.getDenyAdd() || request.getDenyDelete()) {
+        if ((request.getDenyAdd() !=null&&request.getDenyAdd())
+                ||(request.getDenyDelete()!=null && request.getDenyDelete())) {
             isBan = true;
         }
         List<String> logList = new ArrayList<>();
         for (int i = 0; i < buildings.size(); i++) {
             String logDetailPart = "";
             logDetailPart += isBan ? "禁止" : "允许";
-            if (request.getDenyAdd()) {
+            if (request.getDenyAdd()!=null && request.getDenyAdd()) {
                 logDetailPart += "新增";
-            } else if (request.getDenyDelete()) {
+            } else if (request.getDenyDelete()!=null && request.getDenyDelete()) {
                 logDetailPart += "删除";
             }
             String logDetail = String.format("%s-%s-%s设置为%s。", estate.getEstateCode(), estate.getEstateName(), buildings.get(i).getBuildingName(), logDetailPart);

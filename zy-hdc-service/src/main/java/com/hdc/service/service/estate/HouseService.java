@@ -336,7 +336,7 @@ public class HouseService {
 
         //该栋座已被禁止修改
         if (building.getDenyAdd() != null && building.getDenyDelete() != null &&
-                (building.getDenyAdd() || building.getDenyDelete()) && !house.getRoomNo().equals(dto.getRoomNo())) {
+                ((building.getDenyAdd()!=null && building.getDenyAdd()) ||(building.getDenyDelete()!=null&& building.getDenyDelete())) && !house.getRoomNo().equals(dto.getRoomNo())) {
             throw new RuntimeException(ResultCode.BuildingNotUpdate.getCode().toString());
         }
 
@@ -501,7 +501,9 @@ public class HouseService {
         house.setBuildingType(building.getBuildingType());
         house.setBuildingTypeName(building.getBuildingTypeName());
         house.setStartFloor(building.getStartFloor());
-        if (building.getDenyAdd() || building.getDenyDelete() || building.getDenyUpdate()) {
+        if ((building.getDenyAdd() != null && building.getDenyAdd())
+                || (building.getDenyDelete() != null && building.getDenyDelete())
+                || (building.getDenyUpdate() != null && building.getDenyUpdate())) {
             house.setIsNotUpdateRoomNo(true);
         }
         return house;
