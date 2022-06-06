@@ -255,7 +255,7 @@ public class HouseService {
      * 编辑房间
      */
     public Boolean editHouse(EditHouseRequest request) {
-        if (request.getModel() == null && request.getModel().getHouseID() == null || request.getModel().getHouseID() <= 0) {
+        if (request.getModel() == null || request.getModel().getHouseID() == null || request.getModel().getHouseID() <= 0) {
             throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
         }
         HousePo dto = request.getModel();
