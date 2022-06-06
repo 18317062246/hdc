@@ -555,7 +555,7 @@ public class EstatePo {
     /**
      * 是否大楼盘
      **/
-    public Boolean isBigEstate;
+    public Boolean isBigEstate = false;
     /**
      * 燃气类型
      **/
