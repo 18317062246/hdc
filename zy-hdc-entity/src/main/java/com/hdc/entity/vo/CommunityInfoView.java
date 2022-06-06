@@ -112,6 +112,9 @@ public class CommunityInfoView {
     private String updateUserName;
 
     private Integer houseTypeImgNum;
-
+    /**
+     * 板块名称
+     **/
+    public String gscopeName;
 
 }

@@ -61,7 +61,12 @@ public class BigEstateService {
         searchEnumItemRequest.setIsShow(true);
         searchEnumItemRequest.setEnumName("PortConfiguration");
         PagingResult<EnumItemPo> pcEnumItemPosDataResult= dictionaryService.queryEnumItemPosNew(searchEnumItemRequest);
-        if(puEnumItemPosDataResult.getResultNo()==0&&pcEnumItemPosDataResult.getResultNo()==0){
+
+        SearchEnumItemRequest searchEnumItemRequest2=new SearchEnumItemRequest();
+        searchEnumItemRequest2.setIsShow(true);
+        searchEnumItemRequest2.setEnumName("PeerCompanyEstate");
+        PagingResult<EnumItemPo> pcEnumItemPosDataResult2= dictionaryService.queryEnumItemPosNew(searchEnumItemRequest2);
+        if(puEnumItemPosDataResult.getResultNo()==0&&pcEnumItemPosDataResult.getResultNo()==0&&pcEnumItemPosDataResult2.getResultNo()==0){
             EstatePo estatePo=new EstatePo();
             estatePo.setEstateID(view.getEstateID());
             estatePo.setEstateAlias(view.getEstateAlias());
@@ -75,8 +80,9 @@ public class BigEstateService {
             estatePo.setGscopeID(view.getGscopeID());
             estatePo.setCityID(view.getCityID());
             estatePo.setBusinessDistrictID(view.getWebDistrictID());
-
+            estatePo.setParentEstateID(view.getParentEstateID());
             estatePo.setIsBigEstate(view.getIsBigEstate());
+
             estatePo.setCertName(view.getCertName());
             estatePo.setEstateWebName(view.getWebEstateName());
             estatePo.setAvgPrice(view.getAvgPrice());
@@ -87,8 +93,9 @@ public class BigEstateService {
             estatePo.setIsOnlyRent(ConvertUtils.StringToBool(view.getCbx4()));
             estatePo.setShowInWeb(ConvertUtils.StringToBool(view.getCbx5()));
             estatePo.setNoPublic(ConvertUtils.StringToBool(view.getCbx6()));
-            estatePo.setEstatePeerCompanyEstates(ConvertUtils.toEstatePeerCompanyEstatePos(pcEnumItemPosDataResult.getData(), view.getSinaName(),view.getSofangName(),view.getAnjukeName()));
+            estatePo.setEstatePeerCompanyEstates(ConvertUtils.toEstatePeerCompanyEstatePos(pcEnumItemPosDataResult.getData(),pcEnumItemPosDataResult2.getData(), view.getSinaName(),view.getSofangName(),view.getAnjukeName(),view.getEstateExpert()));
             estatePo.setEstateBusinessType(0);
+            estatePo.setDetailAddress(view.getDetailAddress());
 
             if(view.getEstateID()!=null&& view.getEstateID()>0){
                 AddEstateRequest request =new AddEstateRequest();

@@ -37,9 +37,14 @@
                                                class="layui-input block-input"/>
                                     </div>
                                     <div class="layui-inline">
+                                        <p class="lableTop">楼盘地址：</p>
+                                        <input id="detailAddress" name="detailAddress" type="text" placeholder=""
+                                               class="layui-input block-input"/>
+                                    </div>
+                                    <div class="layui-inline">
                                         <p class="lableTop">大盘名称：</p>
-                                        <select class="selects" name="communityID" lay-verify="required" lay-reqtext="必选"  id="communityID" lay-verify=""
-                                                lay-filter="communityID">
+                                        <select class="selects" name="parentEstateID" lay-verify="required" lay-reqtext="必选"  id="parentEstateID" lay-verify=""
+                                                lay-filter="parentEstateID">
                                             <option value="">大盘</option>
                                         </select>
                                     </div>

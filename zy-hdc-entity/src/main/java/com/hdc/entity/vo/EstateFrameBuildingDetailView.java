@@ -84,4 +84,6 @@ public class EstateFrameBuildingDetailView {
      * 地址
      **/
     public String address;
+
+    private Integer selectStairType;
 }
