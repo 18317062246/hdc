@@ -620,6 +620,9 @@
     <if test="estateId!=null and estateId!=0">
         AND EstateID != #{estateId}
     </if>
+   <if test="isBigEstate!=null">
+    AND IsBigEstate = #{isBigEstate}
+   </if>
   </select>
   <!--学校楼盘对应关系-->
   <select id="getBuildingEstateBySchoolId" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.estate.EstateSchoolPo">

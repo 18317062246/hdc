@@ -160,9 +160,10 @@ public class ThirdService {
             estate.setEstateName(request.getEstateName());
             estate.setCreateUserName(request.getUserName());
             estate.setCreateUserNo(request.getUserNo());
+            estate.setIsBigEstate(request.getBigEstate());
             estate.setCreateTime(new Date());
             estate.setMarketLevel(Byte.parseByte(MarketLevelEnum.XinFang.getValue().toString()));
-            Integer i = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), estate.getEstateID());
+            Integer i = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), estate.getEstateID(),estate.getIsBigEstate());
             if (i > 0) {
                 return ApiDataResult.Fail(0x00000003, "楼盘名已存在!", null);
             }

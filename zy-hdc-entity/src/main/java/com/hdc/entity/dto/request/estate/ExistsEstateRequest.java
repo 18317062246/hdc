@@ -24,4 +24,10 @@ public class ExistsEstateRequest {
      * 排除当前楼盘id
      **/
     public Integer estateID;
+
+
+    /**
+     * 是否大楼盘
+     **/
+    public Boolean isBigEstate = false;
 }

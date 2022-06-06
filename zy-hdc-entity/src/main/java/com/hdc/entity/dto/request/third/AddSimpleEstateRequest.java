@@ -30,6 +30,20 @@ public class AddSimpleEstateRequest {
     public String userName;
     public String userNo;
 
+    /**
+     * 是否大楼盘
+     **/
+    public Boolean isBigEstate = false;
+
+    @JsonProperty("IsBigEstate")
+    public Boolean getBigEstate() {
+        return isBigEstate;
+    }
+
+    public void setBigEstate(Boolean bigEstate) {
+        isBigEstate = bigEstate;
+    }
+
     @JsonProperty("CityId")
     public Integer getCityId() {
         return cityId;
