@@ -192,12 +192,12 @@ public class HousePo {
     /**
      * 是否锁定
      **/
-    public Boolean isLock;
+    public Boolean isLock=false;
 
     /**
      * 是否回收站
      **/
-    public Boolean isRecycleBin;
+    public Boolean isRecycleBin=false;
 
     /**
      * 是否标记删除
