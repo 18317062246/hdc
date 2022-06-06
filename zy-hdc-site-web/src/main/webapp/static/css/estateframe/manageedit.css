@@ -202,7 +202,7 @@ body {
 }
 .main-content {
     width: calc(105% - 81px);
-    height: 500px;
+    height: 540px;
     background-color: #fff;
     border-radius: 6px;
     margin-top: 10px;

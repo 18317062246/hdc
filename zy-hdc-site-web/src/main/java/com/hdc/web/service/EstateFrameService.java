@@ -15,6 +15,7 @@ import com.hdc.entity.dto.request.house.*;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.building.BuildingUplinkInfoPo;
+import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.house.GenerateHousePo;
 import com.hdc.entity.po.house.HousePo;
@@ -39,6 +40,8 @@ public class EstateFrameService {
     @Autowired
     private RestTemplateUtils restTemplateUtils;
 
+    @Autowired
+    private DictionaryService dictionaryService;
 
     public DataResult<EstateFrameDetailView> queryEstateFrameDetail(GetEstateByIdRequest request){
 
@@ -74,26 +77,35 @@ public class EstateFrameService {
                 buildingPo.setDenyDelete(ConvertUtils.StringToBool(view.getCbxDenyDelete()));
                 buildingPo.setBuildingID(view.getBuildingID());
                 buildingPo.setEstateID(view.getEstateID());
-                editBuildingRequest.setModel(buildingPo);
-                result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_EDITBUILDING, editBuildingRequest, result.getClass());
-            } else {
-                BuildingPo buildingPo = new BuildingPo();
-                buildingPo.setBuildingName(view.getBuildingName());
-                buildingPo.setCertName(view.getCertName());
-                buildingPo.setStartFloor(view.getStartFloor());
-                buildingPo.setTotalFloors(view.getTotalFloors());
-                buildingPo.setCompleteYear(view.getCompleteYear());
-                buildingPo.setRoomNoRule(view.getRoomNoRule());
-                buildingPo.setBuildingID(view.getBuildingID());
-                buildingPo.setEstateID(view.getEstateID());
-                buildingPo.setCertName(view.getCertName());
-                buildingPo.setStairType(view.getStartFloor());
-                buildingPo.setCompleteYear(view.getCompleteYear());
-                buildingPo.setElevatorRoomNumber(view.getElevatorRoomNumber());
                 BuildingUplinkInfoPo buildingUplinkInfoPo = new BuildingUplinkInfoPo();
                 buildingUplinkInfoPo.setAddress(view.getAddress());
                 buildingPo.setUplinkInfo(buildingUplinkInfoPo);
-                buildings.add(buildingPo);
+                editBuildingRequest.setModel(buildingPo);
+                result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_EDITBUILDING, editBuildingRequest, result.getClass());
+            } else {
+                List<String> propertyUsages=new ArrayList<>();
+                propertyUsages.add(view.getPropertyUsage());
+                DataResult<List<EnumItemPo>> puEnumItemPosDataResult= dictionaryService.queryPropertyUsageEnumItemPos(propertyUsages);
+                if(puEnumItemPosDataResult.getResultNo()==0){
+                    BuildingPo buildingPo = new BuildingPo();
+                    buildingPo.setBuildingName(view.getBuildingName());
+                    buildingPo.setCertName(view.getCertName());
+                    buildingPo.setStartFloor(view.getStartFloor());
+                    buildingPo.setTotalFloors(view.getTotalFloors());
+                    buildingPo.setCompleteYear(view.getCompleteYear());
+                    buildingPo.setRoomNoRule(view.getRoomNoRule());
+                    buildingPo.setBuildingID(view.getBuildingID());
+                    buildingPo.setEstateID(view.getEstateID());
+                    buildingPo.setCertName(view.getCertName());
+                    buildingPo.setCompleteYear(view.getCompleteYear());
+                    buildingPo.setElevatorRoomNumber(view.getElevatorRoomNumber());
+                    BuildingUplinkInfoPo buildingUplinkInfoPo = new BuildingUplinkInfoPo();
+                    buildingUplinkInfoPo.setAddress(view.getAddress());
+                    buildingPo.setUplinkInfo(buildingUplinkInfoPo);
+                    buildingPo.setStairType(view.getSelectStairType());
+                    buildingPo.setPropertyUsages(puEnumItemPosDataResult.getResult());
+                    buildings.add(buildingPo);
+                }
             }
         }
 
@@ -221,17 +233,17 @@ public class EstateFrameService {
             housePo.setIsDuplexHouse(ConvertUtils.StringToBool(view.getIsDuplexHouse()));
             housePo.setIsLock(ConvertUtils.StringToBool(view.getIsLock()));
             housePo.setIsSpecialRoomNo(ConvertUtils.StringToBool(view.getIsSpecialRoomNo()));
+            housePo.setHouseID(view.getHouseId());
 
-
-            if(view.getRoomCode()!=null&& view.getRoomCode()>0){
+            if(view.getHouseId()!=null&& view.getHouseId()>0){
                 AddHouseRequest addHouseRequest=new AddHouseRequest();
                 addHouseRequest.setModel(housePo);
-                result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_ADDHOUSE, addHouseRequest, result.getClass());
+                result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_EDITHOUSE, addHouseRequest, result.getClass());
             }
             else{
                 EditHouseRequest editHouseRequest=new EditHouseRequest();
                 editHouseRequest.setModel(housePo);
-                result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_EDITHOUSE, editHouseRequest, result.getClass());
+                result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_ADDHOUSE, editHouseRequest, result.getClass());
             }
         }
         else{

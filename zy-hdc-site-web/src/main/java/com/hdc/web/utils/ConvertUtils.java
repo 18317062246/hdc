@@ -146,6 +146,7 @@ public class ConvertUtils {
             view.setUpdateTime(model.getUpdateTime());
             view.setUpdateUserName(model.getUpdateUserName());
             view.setHouseTypeImgNum(model.getHouseTypeImgNum());
+            view.setGscopeName(model.getGscopeName());
             return view;
         };
         PagingResult<CommunityInfoView> pagingResult = DataResultPageInfoToPagingResult(dataResult, callbackFunction);
@@ -268,6 +269,10 @@ public class ConvertUtils {
             view.setSinaName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"新浪"));
             view.setSofangName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"搜房"));
             view.setAnjukeName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"安居客"));
+            view.setWebEstateName(model.getEstateWebName());
+            view.setRoomNoRule(model.getRoomNoRule());
+            view.setAvgPrice(model.getAvgPrice());
+            view.setEstateExpert(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"链家"));
             return view;
         };
         return DataResultObjectToPagingResult(dataResult, callbackFunction);
@@ -295,8 +300,8 @@ public class ConvertUtils {
             view.setPropertyUsage(model.getPropertyUsagesStr());
             view.setStartFloor(model.getStartFloor());
             view.setTotalFloors(model.getTotalFloors());
-            view.setElevatorNumber(model.getElevatorNumber());
-            view.setElevatorRoomNumber(model.getElevatorRoomNumber());
+            view.setElevatorNumber(model.getElevatorNumber()==null?0:model.getElevatorNumber());
+            view.setElevatorRoomNumber(model.getElevatorRoomNumber()==null?0:model.getElevatorRoomNumber());
             view.setCompleteYear(model.getCompleteYear());
             view.setStairTypeName(model.getStairTypeName());
             view.setDenyAdd(BoolToCString(model.getDenyAdd()) );
@@ -335,8 +340,8 @@ public class ConvertUtils {
             view.setRoomCode(model.getHouseID());
             view.setBuildingArea(model.getBuildingArea());
             view.setHouseRightName(model.getHouseRightName());
-            view.setHouseType(model.getHouseType().toString());
-            view.setIsLock(model.getIsLock() ? "是" : "否");
+            view.setHouseType(model.getHouseType()==null?null: model.getHouseType().toString());
+            view.setIsLock((model.getIsLock()!=null&& model.getIsLock()) ? "是" : "否");
             view.setFloor(model.getFloor());
             return view;
         };
@@ -475,7 +480,7 @@ public class ConvertUtils {
     }
 
 
-    public static List<EstatePeerCompanyEstatePo> toEstatePeerCompanyEstatePos(List<EnumItemPo> enumItemPos, String sinaName, String sofangName, String anjukeName) {
+    public static List<EstatePeerCompanyEstatePo> toEstatePeerCompanyEstatePos(List<EnumItemPo> enumItemPos,List<EnumItemPo> enumItemPos2,  String sinaName, String sofangName, String anjukeName,String estateExpert) {
         List<EstatePeerCompanyEstatePo> estatePeerCompanyEstatePos = new ArrayList<>();
         ObjectMapper objectMapper = new ObjectMapper();
         if(sinaName!=null&& !sinaName.equals("")){
@@ -506,6 +511,16 @@ public class ConvertUtils {
                 estatePo3.setEnumItemID(enumItemPo.getItemID());
                 estatePo3.setPeerEstate(anjukeName);
                 estatePeerCompanyEstatePos.add(estatePo3);
+            }
+        }
+
+        if(estateExpert!=null&& !estateExpert.equals("")){
+            EnumItemPo enumItemPo=  enumItemPos2.stream().filter(t-> Objects.equals(t.getItemName(), "链家")).findFirst().orElse(null);
+            if(enumItemPo!=null) {
+                EstatePeerCompanyEstatePo estatePo4 = new EstatePeerCompanyEstatePo();
+                estatePo4.setEnumItemID(enumItemPo.getItemID());
+                estatePo4.setPeerEstate(estateExpert);
+                estatePeerCompanyEstatePos.add(estatePo4);
             }
         }
 
