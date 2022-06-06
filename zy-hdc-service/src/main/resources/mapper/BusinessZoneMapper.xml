@@ -9,10 +9,10 @@
         <if test="firstPY!=null">
         @FirstPY = #{firstPY},
         </if>
-        <if test="cityID!=null">
+        <if test="cityID!=null and cityID>0">
         @CityID = #{cityID},
         </if>
-        <if test="businessDistrictID!=null">
+        <if test="businessDistrictID!=null  and businessDistrictID>0">
         @BusinessDistrictID = #{businessDistrictID},
         </if>
         <if test="sequence!=null">

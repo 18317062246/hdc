@@ -18,8 +18,10 @@
         S.[IsDelete]
 	</sql>
     <sql id="spParams">
+        <if test="cityID!=null and cityID>0">
         @CityID=#{cityID},
-        <if test="districtID!=null">
+        </if>
+        <if test="districtID!=null and districtID>0">
         @DistrictID=#{districtID},
         </if>
         <if test="streetName!=null">

@@ -128,16 +128,16 @@
       ,E.[UpdateUserName]
     </sql>
     <sql id="spParams">
-        <if test="cityID!=null">
+        <if test="cityID!=null and cityID > 0">
       @CityID=#{cityID},
         </if>
-      <if test="districtID!=null">
+      <if test="districtID!=null  and districtID > 0">
       @DistrictID=#{districtID},
       </if>
-        <if test="gscopeID!=null">
+        <if test="gscopeID!=null  and gscopeID > 0">
       @GscopeID=#{gscopeID},
         </if>
-        <if test="zoneID!=null">
+        <if test="zoneID!=null and zoneID > 0">
       @ZoneID=#{zoneID},
         </if>
         <if test="estateType!=null">
@@ -252,10 +252,10 @@
       <if test="completedYear!=null">
          @CompletedYear=#{completedYear},
       </if>
-        <if test="longitudes!=null">
+        <if test="longitudes!=null and longitudes>0">
       @Longitudes=#{longitudes},
         </if>
-        <if test="latitudes!=null">
+        <if test="latitudes!=null and latitudes>0">
       @Latitudes=#{latitudes},
         </if>
         <if test="buildingNumber!=null">
@@ -423,7 +423,7 @@
         <if test="gasType!=null">
       @GasType=#{gasType},
         </if>
-        <if test="businessDistrictID!=null">
+        <if test="businessDistrictID!=null  and businessDistrictID>0">
       @BusinessDistrictID=#{businessDistrictID},
         </if>
         <if test="isEstateImgLock!=null">
@@ -454,13 +454,13 @@
         <if test="detailAddress!=null and detailAddress!='' ">
             AND DetailAddress LIKE #{detailAddress}+ '%'
         </if>
-        <if test="districtID!=null and districtID!=0 ">
+        <if test="districtID!=null and districtID>0 ">
             AND DistrictID =#{districtID}
         </if>
-        <if test="zoneID!=null and zoneID!=0 ">
+        <if test="zoneID!=null and zoneID>0 ">
             AND ZoneID =#{zoneID}
         </if>
-        <if test="gscopeID!=null and gscopeID!=0 ">
+        <if test="gscopeID!=null and gscopeID>0 ">
             AND DistrictID =#{gscopeID}
         </if>
         <if test="isBigEstate!=null">

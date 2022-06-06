@@ -20,10 +20,10 @@
         <if test="stationName!=null">
           @StationName = #{stationName},
         </if>
-        <if test="districtID!=null">
+        <if test="districtID!=null and districtID>0">
           @DistrictID = #{districtID},
         </if>
-        <if test="gscopeID!=null">
+        <if test="gscopeID!=null  and gscopeID>0">
           @GscopeID = #{gscopeID},
         </if>
         <if test="sequence!=null">
