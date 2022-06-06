@@ -90,6 +90,7 @@
                 inputStoreContent: '',
                 districtForm: {
                     districtID: '',
+                    cityID: '',
                     districtName: '',
                     longitudes: '',
                     latitudes: '',
@@ -98,12 +99,14 @@
                 },
                 businessDistrictForm: {
                     businessDistrictID: '',
+                    cityID: '',
                     businessDistrictName: '',
                     sequence: []
                 },
                 regionsForm: {
                     zoneID: '',
                     zoneName: '',
+                    cityID: '',
                     businessDistrictID: '',
                     businessDistrictName: '',
                     sequence: []
@@ -119,18 +122,21 @@
                     showInWebString: '',
                     sequence: []
                 },
-                baseInfoForms: [{
-                    enumID: '',
-                    enumName: '',
-                    isShow: '',
-                    itemID: '',
-                    itemName: '',
-                    itemValue: '',
-                    sequence: '',
-                    enumDescription: ''
-                }],
+                baseInfoForms: [
+                    {
+                        enumID: '',
+                        enumName: '',
+                        isShow: '',
+                        itemID: '',
+                        itemName: '',
+                        itemValue: '',
+                        sequence: '',
+                        enumDescription: ''
+                    }
+                ],
                 lineForm: {
                     lineID: '',
+                    cityID: '',
                     lineName: '',
                     sequence: []
                 },
@@ -323,7 +329,6 @@
                     },
                 );
             },
-
             searchEnumItemApi() {
                 let datas = {
                     IsShow: true
@@ -340,7 +345,6 @@
                     },
                 );
             },
-
             searchStoreApi() {
                 let datas = {
                     pageIndex: this.currentPage,
@@ -501,7 +505,6 @@
                 console.log(this.currentPage) // 点击第几页
                 this.searchDistrictApi();
             },
-
             businessDistrictSizeChange: function (size) {
                 this.pageSize = size
                 console.log(this.pageSize) // 每页下拉显示数据
@@ -512,7 +515,6 @@
                 console.log(this.currentPage) // 点击第几页
                 this.searchBusinessDistrictApi();
             },
-
             blockSizeChange: function (size) {
                 this.pageSize = size
                 console.log(this.pageSize) // 每页下拉显示数据
@@ -523,26 +525,21 @@
                 console.log(this.currentPage) // 点击第几页
                 this.searchBlockApi();
             },
-
-            // size-change	pageSize 改变时会触发	每页条数size
             stationSizeChange: function (size) {
                 this.pageSize = size
                 console.log(this.pageSize) // 每页下拉显示数据
                 this.searchStationApi();
             },
-            // current-change	currentPage 改变时会触发	当前页currentPage
             stationCurrentChange: function (currentPage) {
                 this.currentPage = currentPage
                 console.log(this.currentPage) // 点击第几页
                 this.searchStationApi();
             },
-            // size-change	pageSize 改变时会触发	每页条数size
             storeSizeChange: function (size) {
                 this.pageSize = size
                 console.log(this.pageSize) // 每页下拉显示数据
                 this.searchStoreApi();
             },
-            // current-change	currentPage 改变时会触发	当前页currentPage
             storeCurrentChange: function (currentPage) {
                 this.currentPage = currentPage
                 console.log(this.currentPage) // 点击第几页
@@ -552,7 +549,6 @@
             showInWebFormat(row) {
                 return row.showInWeb == true ? "是" : "否";
             },
-
             reload() {
                 window.location.reload();
             },
@@ -637,7 +633,6 @@
                 };
                 this.businessDistrictFormVisible = true;
             },
-
             addLineFormVisible:function () {
                 this.lineForm = {
                     lineID: '',
@@ -721,7 +716,7 @@
                                     message: '删除成功!',
                                     duration: 800,
                                     onClose:()=>{
-                                        this.reload()
+                                        this.searchLineApi();
                                     }
                                 });
                             } else {
@@ -744,7 +739,6 @@
                     });
                 });
             },
-
             editStore(storeId) {
                 this.storeFormVisible = true;
                 let datas = {
@@ -822,7 +816,6 @@
                     },
                 );
             },
-
             deleteStation:function () {
                 let currentSelect = this.$refs.stationTable.selection;
                 let stations = [];
@@ -850,7 +843,7 @@
                                     message: '删除成功!',
                                     duration: 800,
                                     onClose:()=>{
-                                        this.reload()
+                                        this.searchStationApi();
                                     }
                                 });
                             } else {
@@ -923,7 +916,6 @@
                     },
                 );
             },
-
             editBlock: function (gScopeId, type) {
                 if (gScopeId == '') {
                     return this.$message({type: 'warning',message: '编号ID为空，请检查数据！'});
@@ -974,7 +966,7 @@
                                     message: '删除成功!',
                                     duration: 800,
                                     onClose:()=>{
-                                        this.reload()
+                                        this.searchBlockApi()
                                     }
                                 });
                             } else {
@@ -1017,7 +1009,7 @@
                                     message: '删除成功!',
                                     duration: 800,
                                     onClose:()=>{
-                                        this.reload()
+                                        this.searchStoreApi()
                                     }
                                 });
                             } else {
@@ -1060,7 +1052,7 @@
                                     message: '删除成功!',
                                     duration: 800,
                                     onClose:()=>{
-                                        this.reload()
+                                        this.searchDistrictApi();
                                     }
                                 });
                             } else {
@@ -1105,7 +1097,6 @@
                     },
                 );
             },
-
             deleteRegionsApi(zoneId) {
                 this.$confirm('此操作将删除该数据, 是否继续?', '提示', {
                     confirmButtonText: '确定',
@@ -1125,7 +1116,7 @@
                                     message: '删除成功!',
                                     duration: 800,
                                     onClose:()=>{
-                                        this.reload()
+                                        this.searchRegionsApi();
                                     }
                                 });
                             } else {
@@ -1148,7 +1139,6 @@
                     });
                 });
             },
-
             deleteBusinessDistrict(businessDistrictId) {
                 this.$confirm('此操作将删除该数据, 是否继续?', '提示', {
                     confirmButtonText: '确定',
@@ -1169,7 +1159,7 @@
                                     message: '删除成功!',
                                     duration: 800,
                                     onClose:()=>{
-                                        this.reload()
+                                        this.searchBusinessDistrictApi();
                                     }
                                 });
                             } else {
@@ -1260,15 +1250,16 @@
                             response => {
                                 const data = response.data;
                                 if (datas.model.stationID != '' && data.resultNo == 0) {
+                                    this.stationFormVisible = false;
                                     this.$message({
                                         type: 'success',
                                         message: '修改成功!',
                                         duration: 800,
                                         onClose:()=>{
-                                            this.reload()
+                                            this.searchStationApi();
                                         }
                                     });
-                                    this.stationFormVisible = false;
+
                                 } else if (datas.model.stationID == '' && data.resultNo == 0) {
                                     this.stationFormVisible = false;
                                     this.$message({
@@ -1276,7 +1267,7 @@
                                         message: '保存成功!',
                                         duration: 800,
                                         onClose:()=>{
-                                            this.reload()
+                                            this.searchStationApi();
                                         }
                                     });
                                 } else {
@@ -1305,6 +1296,7 @@
                         let datas = {
                             model: {
                                 lineID: formName.lineID,
+                                cityID: formName.cityID,
                                 lineName: formName.lineName,
                                 sequence: formName.sequence,
                                 updateTime: updateTime
@@ -1315,15 +1307,15 @@
                             response => {
                                 const data = response.data;
                                 if (datas.model.lineID != '' && data.resultNo == 0) {
+                                    this.lineFormVisible = false;
                                     this.$message({
                                         type: 'success',
                                         message: '修改成功!',
                                         duration: 800,
                                         onClose:()=>{
-                                            this.reload()
+                                            this.searchLineApi();
                                         }
                                     });
-                                    this.lineFormVisible = false;
                                 } else if (datas.model.lineID == '' && data.resultNo == 0) {
                                     this.lineFormVisible = false;
                                     this.$message({
@@ -1331,7 +1323,7 @@
                                         message: '保存成功!',
                                         duration: 800,
                                         onClose:()=>{
-                                            this.reload()
+                                            this.searchLineApi();
                                         }
                                     });
                                 } else {
@@ -1375,15 +1367,15 @@
                             response => {
                                 const data = response.data;
                                 if (datas.model.gscopeID != '' && data.resultNo == 0) {
+                                    this.blockFormVisible = false;
                                     this.$message({
                                         type: 'success',
                                         message: '修改成功!',
                                         duration: 800,
                                         onClose:()=>{
-                                            this.reload()
+                                            this.searchBlockApi();
                                         }
                                     });
-                                    this.blockFormVisible = false;
                                 } else if (datas.model.gscopeID == '' && data.resultNo == 0) {
                                     this.blockFormVisible = false;
                                     this.$message({
@@ -1391,7 +1383,7 @@
                                         message: '保存成功!',
                                         duration: 800,
                                         onClose:()=>{
-                                            this.reload()
+                                            this.searchBlockApi();
                                         }
                                     });
                                 } else {
@@ -1420,6 +1412,7 @@
                         let datas = {
                             model: {
                                 businessDistrictID: formName.businessDistrictID,
+                                cityID: formName.cityID,
                                 businessDistrictName: formName.businessDistrictName,
                                 sequence: formName.sequence,
                                 updateTime: updateTime
@@ -1430,6 +1423,7 @@
                             response => {
                                 const data = response.data;
                                 if (datas.model.businessDistrictID != '' && data.result == 1) {
+                                    this.businessDistrictFormVisible = false;
                                     this.$message({
                                         type: 'success',
                                         message: '修改成功!',
@@ -1438,7 +1432,6 @@
                                             this.searchBusinessDistrictApi();
                                         }
                                     });
-                                    this.businessDistrictFormVisible = false;
                                 } else if (datas.model.businessDistrictID == '' && data.resultNo == 0) {
                                     this.businessDistrictFormVisible = false;
                                     this.$message({
@@ -1446,7 +1439,7 @@
                                         message: '保存成功!',
                                         duration: 800,
                                         onClose:()=>{
-                                            tthis.searchBusinessDistrictApi();
+                                            this.searchBusinessDistrictApi();
                                         }
                                     });
                                 } else {
@@ -1479,6 +1472,7 @@
                                 latitudes: formName.latitudes,
                                 longitudes: formName.longitudes,
                                 sequence: formName.sequence,
+                                cityID: formName.cityID,
                                 showInWeb: formName.showInWeb,
                                 updateTime: updateTime
                             }
@@ -1488,6 +1482,7 @@
                             response => {
                                 const data = response.data;
                                 if (datas.model.districtID != '' && data.result == 1) {
+                                    this.districtFormVisible = false;
                                     this.$message({
                                         type: 'success',
                                         message: '修改成功!',
@@ -1496,7 +1491,6 @@
                                             this.searchDistrictApi();
                                         }
                                     });
-                                    this.districtFormVisible = false;
                                 } else if (datas.model.districtID == '' && data.resultNo == 0) {
                                     this.districtFormVisible = false;
                                     this.$message({
@@ -1558,6 +1552,7 @@
                             response => {
                                 const data = response.data;
                                 if (datas.model.storeID != '' && data.resultNo == 0) {
+                                    this.storeFormVisible = false;
                                     this.$message({
                                         type: 'success',
                                         message: '修改成功!',
@@ -1566,7 +1561,6 @@
                                             this.searchStoreApi();
                                         }
                                     });
-                                    this.storeFormVisible = false;
                                 } else if (datas.model.storeID == '' && data.resultNo == 0) {
                                     this.storeFormVisible = false;
                                     this.$message({
@@ -1596,64 +1590,70 @@
 
                 });
             },
-            saveOrUpdateBaseInfoApi(formName) {
+            saveOrUpdateBaseInfoApi(formName, isAdd) {
+                let datas;
+                if (isAdd) {
+                    datas = {
+                        list: formName
+                    }
+                } else {
+                    let updateTime = getNowFormatTime();
+                    formName.forEach((enumItem,index,formName)=>{
+                        formName[index].updateTime = updateTime;
+                    });
+                    console.log(formName);
+                    datas = {
+                        enumID: formName[0].enumID,
+                        itemIdList: [], //需要删除的枚举项id列表
+                        enumItemList: formName
+                    }
+                }
+
+                const url = datas.enumID != '' ? 'enum/batchDeleteAndUpdateEnumItem' : 'enum/batchAddEnumItem';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (datas.enumID != '' && data.resultNo == 0) {
+                            this.baseInfoFormVisible = false;
+                            this.$message({
+                                type: 'success',
+                                message: '修改成功!',
+                                duration: 800,
+                                onClose:()=>{
+                                    this.searchEnumApi();
+                                    this.searchEnumItemApi();
+                                }
+                            });
+                        } else if (datas.enumID == '' && data.resultNo == 0) {
+                            this.baseInfoFormVisible = false;
+                            this.$message({
+                                type: 'success',
+                                message: '保存成功!',
+                                duration: 800,
+                                onClose:()=>{
+                                    this.searchEnumApi();
+                                    this.searchEnumItemApi();
+                                }
+                            });
+                        } else {
+                            this.$message({
+                                type: 'error',
+                                message: data.message
+                            });
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
                 this.$refs[formName].validate((valid) => {
                     if (valid) {
-                        // let updateTime = getNowFormatTime();
-                        // let datas = {
-                        //     model: {
-                        //         enumID: formName.enumID,
-                        //         enumName: formName.enumName,
-                        //         isShow: formName.isShow,
-                        //         itemID: formName.itemID,
-                        //         itemName: formName.itemName,
-                        //         itemValue: formName.itemValue,
-                        //         sequence: formName.sequence,
-                        //         enumDescription: formName.enumDescription,
-                        //         updateTime: updateTime
-                        //     }
-                        // }
-                        // const url = datas.model.enumID != '' ? 'enumItem/batchDeleteAndUpdateEnumItem' : 'store/addStore';
-                        // axios.post(url, datas).then(
-                        //     response => {
-                        //         const data = response.data;
-                        //         if (datas.model.enumID != '' && data.resultNo == 0) {
-                        //             this.$message({
-                        //                 type: 'success',
-                        //                 message: '修改成功!',
-                        //                 duration: 800,
-                        //                 onClose:()=>{
-                        //                     this.reload()
-                        //                 }
-                        //             });
-                        //             this.baseInfoFormVisible = false;
-                        //         } else if (datas.model.enumID == '' && data.resultNo == 0) {
-                        //             this.baseInfoFormVisible = false;
-                        //             this.$message({
-                        //                 type: 'success',
-                        //                 message: '保存成功!',
-                        //                 duration: 800,
-                        //                 onClose:()=>{
-                        //                     this.reload()
-                        //                 }
-                        //             });
-                        //         } else {
-                        //             this.$message({
-                        //                 type: 'error',
-                        //                 message: data.message
-                        //             });
-                        //         }
-                        //     }
-                        // ).catch(
-                        //     response => {
-                        //         alert('请求失败');
-                        //     },
-                        // );
+
                     } else {
                         console.log('error submit!!');
                         return false;
                     }
-
                 });
             },
             handleClick(tab, event) {
@@ -1735,6 +1735,7 @@
                                 businessDistrictID: formName.businessDistrictID,
                                 sequence: formName.sequence,
                                 zoneName: formName.zoneName,
+                                cityID: formName.cityID,
                                 updateTime: updateTime
                             }
                         }
@@ -1748,18 +1749,18 @@
                                         message: '修改成功!',
                                         duration: 800,
                                         onClose:()=>{
-                                            this.reload()
+                                            this.addFormRegions = false;
+                                            this.searchRegionsApi();
                                         }
                                     });
-                                    this.districtFormVisible = false;
                                 } else if (datas.model.zoneID == '' && data.resultNo == 0) {
-                                    this.districtFormVisible = false;
                                     this.$message({
                                         type: 'success',
                                         message: '保存成功!',
                                         duration: 800,
                                         onClose:()=>{
-                                            this.reload()
+                                            this.addFormRegions = false;
+                                            this.searchRegionsApi();
                                         }
                                     });
                                 } else {
@@ -1799,20 +1800,30 @@
             },
             addDomain() {
                 this.storeForm.houseList.push({
-                    value: '',
-                    key: Date.now()
+                    storeID: '',
+                    estateID: '',
+                    estateName: '',
                 });
             },
             removeBaseInfoFormItem(item) {
                 let index = this.baseInfoForms.indexOf(item)
+                if (index == 0) {
+                    return this.$message({type: 'warning',message: '第一条不能删除！'});
+                }
                 if (index !== -1) {
                     this.baseInfoForms.splice(index, 1)
                 }
             },
             addBaseInfoFormItem() {
                 this.baseInfoForms.push({
-                    value: '',
-                    key: Date.now()
+                    enumID: '',
+                    enumName: '',
+                    isShow: '',
+                    itemID: '',
+                    itemName: '',
+                    itemValue: '',
+                    sequence: '',
+                    enumDescription: ''
                 });
             },
 

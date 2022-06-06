@@ -20,7 +20,7 @@
         </el-descriptions>
 
         <el-dialog title="编辑" :visible.sync="baseInfoFormVisible">
-            <el-form :model="baseInfoForm" :ref="baseInfoForm" :rules="baseInfoCheck" v-for="baseInfoForm in baseInfoForms" :key="baseInfoForm.itemID">
+            <el-form :model="baseInfoForms" :ref="baseInfoForm" :rules="baseInfoCheck" v-for="baseInfoForm in baseInfoForms" :key="baseInfoForm.itemID">
                 <el-row type="flex">
                     <el-col :span="10">
                         <el-form-item label="显示排序" :label-width="formLabelWidth" prop="sequence">
@@ -33,18 +33,18 @@
                         </el-form-item>
                     </el-col>
                     <el-col :span="4" :push="1">
-                        <el-button type="danger" icon="el-icon-delete" circle></el-button>
+                        <el-button @click.prevent="removeBaseInfoFormItem(baseInfoForm)" type="danger" icon="el-icon-delete" circle></el-button>
                     </el-col>
                 </el-row>
             </el-form>
             <div slot="footer" class="dialog-footer">
                 <el-button @click="baseInfoFormVisible = false" size="mini">取消</el-button>
-                <el-button type="danger" @click="saveOrUpdateBaseInfoApi(baseInfoForm)" size="mini">确定</el-button>
+                <el-button type="danger" @click="saveOrUpdateBaseInfoApi(baseInfoForms,false)" size="mini">确定</el-button>
             </div>
         </el-dialog>
 
         <el-dialog title="新增" :visible.sync="addBaseInfoFormVisible">
-            <el-form :model="baseInfoForm" :ref="baseInfoForm" :rules="baseInfoCheck" v-for="baseInfoForm in baseInfoForms" :key="baseInfoForm.itemID">
+            <el-form :model="baseInfoForms" :ref="baseInfoForm" :rules="baseInfoCheck" v-for="baseInfoForm in baseInfoForms" :key="baseInfoForm.itemID">
                 <el-row type="flex">
                     <el-col :span="10">
                         <el-form-item label="显示排序" :label-width="formLabelWidth" prop="sequence">
@@ -64,7 +64,7 @@
             </el-form>
             <div slot="footer" class="dialog-footer">
                 <el-button @click="addBaseInfoFormVisible = false" size="mini">取消</el-button>
-                <el-button type="danger" @click="" size="mini">确定</el-button>
+                <el-button type="danger" @click="saveOrUpdateBaseInfoApi(baseInfoForms,true)" size="mini">确定</el-button>
             </div>
         </el-dialog>
 
