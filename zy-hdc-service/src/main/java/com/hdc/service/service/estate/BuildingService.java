@@ -218,7 +218,9 @@ public class BuildingService {
             {
                 x.setEstateBusinessType(estate.getEstateBusinessType());
             }
-            x.setPropertyUsages(estate.getPropertyUsages());
+            if(CollectionUtils.isEmpty(x.getPropertyUsages())) {
+                x.setPropertyUsages(estate.getPropertyUsages());
+            }
         });
         buildings.forEach((x) -> {
             if (names.contains(x.getBuildingName())) {
