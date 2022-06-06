@@ -533,11 +533,11 @@ public class ConvertUtils {
             ObjectMapper objectMapper = new ObjectMapper();
             HouseTypeImgPo model = objectMapper.convertValue(hashmap, HouseTypeImgPo.class);
 
-            if(request.getRoomtype()!=null&&request.getRoomtype()!="-1" && Integer.parseInt(request.getRoomtype())!=model.getRoomNumber()){
+            if(request.getRoomtype()!=null&& !Objects.equals(request.getRoomtype(), "-1") && Integer.parseInt(request.getRoomtype())!=model.getRoomNumber()){
                 return null;
             }
 
-            if(request.getHouseTypeName()!=null&&request.getHouseTypeName()!="-1" && request.getHouseTypeName()!=model.getHouseTypeName()){
+            if(request.getHouseTypeName()!=null&& !Objects.equals(request.getHouseTypeName(), "-1") && request.getHouseTypeName()!=model.getHouseTypeName()){
                 return null;
             }
 
