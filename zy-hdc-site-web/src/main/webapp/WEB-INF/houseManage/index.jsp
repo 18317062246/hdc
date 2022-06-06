@@ -32,14 +32,14 @@
                                     </el-select>
                                 </el-col>
                                 <el-col :span="4">
-                                    <el-select size="mini" clearable placeholder="行政区" v-model="districtID">
-                                        <c:forEach items="${districtViewModel}" var="model">
-                                            <el-option value="${model.districtID}" label="${model.districtName}"></el-option>
-                                        </c:forEach>
+                                    <el-select size="mini" clearable placeholder="行政区" v-model="businessDistrictID" @change="getRegionsByBusinessDistrictID(businessDistrictID)">
+                                        <el-option v-for="item in districtDistrictOptions" :key="item.businessDistrictID" :label="item.businessDistrictName" :value="item.businessDistrictID"></el-option>
                                     </el-select>
                                 </el-col>
                                 <el-col :span="4">
-                                    <el-select size ="mini" clearable placeholder="地理片区"></el-select>
+                                    <el-select size ="mini" clearable placeholder="地理片区" v-model="zoneID">
+                                        <el-option v-for="item in regionsOptions" :key="item.zoneID" :label="item.zoneName" :value="item.zoneID"></el-option>
+                                    </el-select>
                                 </el-col>
                                 <el-col :span="4">
                                     <el-select size="mini" clearable placeholder="类型" v-model="marketLevel">
@@ -123,7 +123,8 @@
         el: '#app',
         data() {
             return {
-                districtID: '',
+                businessDistrictID: '',
+                zoneID: '',
                 lineID: '',
                 marketLevel: '',
                 currentPage: 1,  // 当前页码
@@ -137,6 +138,8 @@
                 propertyUsages: '',
                 propertyUsageValue: '',
                 estateName:'',
+                districtDistrictOptions: [],
+                regionsOptions: [],
             }
         },
 
@@ -144,10 +147,51 @@
             this.searchEstateApi();
             this.searchCityList();
             this.searchPropertyUsage();
+            this.getAllBusinessDistrict();
         },
         methods: {
             getEstateById(estateId) {
                 window.open('/estateManage/getEstateById?estateId='+estateId);
+            },
+
+            getAllBusinessDistrict() {
+                let datas = {
+                    businessDistrictName: ''
+                }
+                const url = '/dictionaryManage/district/getAllBusinessDistrict';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.districtDistrictOptions = data.result
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                );
+            },
+
+            getRegionsByBusinessDistrictID:function(businessDistrictID) {
+                let datas = {
+                    businessDistrictID: businessDistrictID,
+                    pageIndex: this.currentPage,
+                    pageSize: 100
+                }
+                const url = '/dictionaryManage/regions/searchBusinessZone';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.regionsOptions = data.result.list
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                );
             },
 
             searchCityList() {
@@ -184,22 +228,25 @@
             },
             // 重置
             resetEstateForm() {
-                this.districtID = '';
+                this.businessDistrictID = '';
                 this.lineID = '';
                 this.cityValue = '';
                 this.estateName = '';
                 this.marketLevel = '';
                 this.propertyUsageValue = '';
+                this.zoneID = '';
                 this.searchEstateApi()
             },
             searchEstateApi() {
                 let datas = {
                     cityId: this.cityValue,
-                    propertyUsages: [],
-                    estateName: this.estateName.trim(),
-                    districtID: this.districtID,
-                    marketLevel: this.marketLevel,
+                    businessDistrictID: this.businessDistrictID,
                     lineID: this.lineID,
+                    zoneID: this.zoneID,
+                    schoolID: '',
+                    propertyUsages: this.propertyUsageValue == '' ? [] : [this.propertyUsageValue],
+                    estateName: this.estateName.trim(),
+                    marketLevel: this.marketLevel,
                     pageIndex: this.currentPage,
                     pageSize: this.pageSize
                 }
@@ -217,6 +264,7 @@
                     },
                 );
             },
+
             // size-change	pageSize 改变时会触发	每页条数size
             handleSizeChange: function (size) {
                 this.pageSize = size

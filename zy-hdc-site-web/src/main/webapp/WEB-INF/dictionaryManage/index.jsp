@@ -181,6 +181,7 @@
                 formLabelWidth: '100px',
                 sequenceOptions: [],
                 districtOptions: [],
+                districtDistrictOptions: [],
                 gScopeOptions: [],
                 storeStatus: [{label: '营运',value: 0},{label: '休眠', value: 1},{label: '撤铺', value: 2}],
                 centaBoxSwitchOptions: [{label: '关闭',value: false},{label: '开启', value: true}],
@@ -282,6 +283,7 @@
             this.searchBusinessDistrictApi();
             this.metroSort();
             this.getAllDistrict();
+            this.getAllBusinessDistrict();
         },
         methods: {
             storeSearch() {
@@ -583,6 +585,24 @@
                         const data = response.data;
                         if (data.resultNo == 0) {
                             this.districtOptions = data.result
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                );
+            },
+            getAllBusinessDistrict() {
+                let datas = {
+                    businessDistrictName: ''
+                }
+                const url = 'district/getAllBusinessDistrict';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.districtDistrictOptions = data.result
                         }
                     }
                 ).catch(
@@ -1415,7 +1435,7 @@
                                         message: '修改成功!',
                                         duration: 800,
                                         onClose:()=>{
-                                            this.reload()
+                                            this.searchBusinessDistrictApi();
                                         }
                                     });
                                     this.businessDistrictFormVisible = false;
@@ -1426,7 +1446,7 @@
                                         message: '保存成功!',
                                         duration: 800,
                                         onClose:()=>{
-                                            this.reload()
+                                            tthis.searchBusinessDistrictApi();
                                         }
                                     });
                                 } else {
@@ -1473,7 +1493,7 @@
                                         message: '修改成功!',
                                         duration: 800,
                                         onClose:()=>{
-                                            this.reload()
+                                            this.searchDistrictApi();
                                         }
                                     });
                                     this.districtFormVisible = false;
@@ -1484,7 +1504,7 @@
                                         message: '保存成功!',
                                         duration: 800,
                                         onClose:()=>{
-                                            this.reload()
+                                            this.searchDistrictApi();
                                         }
                                     });
                                 } else {
@@ -1543,7 +1563,7 @@
                                         message: '修改成功!',
                                         duration: 800,
                                         onClose:()=>{
-                                            this.reload()
+                                            this.searchStoreApi();
                                         }
                                     });
                                     this.storeFormVisible = false;
@@ -1554,7 +1574,7 @@
                                         message: '保存成功!',
                                         duration: 800,
                                         onClose:()=>{
-                                            this.reload()
+                                            this.searchStoreApi();
                                         }
                                     });
                                 } else {
@@ -1779,6 +1799,18 @@
             },
             addDomain() {
                 this.storeForm.houseList.push({
+                    value: '',
+                    key: Date.now()
+                });
+            },
+            removeBaseInfoFormItem(item) {
+                let index = this.baseInfoForms.indexOf(item)
+                if (index !== -1) {
+                    this.baseInfoForms.splice(index, 1)
+                }
+            },
+            addBaseInfoFormItem() {
+                this.baseInfoForms.push({
                     value: '',
                     key: Date.now()
                 });

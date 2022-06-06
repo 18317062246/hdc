@@ -39,9 +39,7 @@
             </el-form-item>
             <el-form-item label="行政区" :label-width="formLabelWidth" prop="businessDistrictID">
                 <el-select clearable placeholder="行政区" v-model="regionsForm.businessDistrictID">
-                    <c:forEach items="${businessDistrictPos}" var="businessDistrictPo">
-                        <el-option value="${businessDistrictPo.businessDistrictID}" label="${businessDistrictPo.businessDistrictName}"></el-option>
-                    </c:forEach>
+                    <el-option v-for="item in districtDistrictOptions" :key="item.businessDistrictID" :label="item.businessDistrictName" :value="item.businessDistrictID"></el-option>
                 </el-select>
             </el-form-item>
             <el-form-item label="显示排序" :label-width="formLabelWidth">

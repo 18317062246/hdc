@@ -39,10 +39,6 @@ public class DictionaryController {
 
     @GetMapping("index")
     public String index(Model model) {
-        GetAllBusinessDistrictRequest request = new GetAllBusinessDistrictRequest();
-        request.setBusinessDistrictName("");
-        DataResult<List<BusinessDistrictPo>> dataResult = dictionaryService.getAllBusinessDistrict(request);
-        model.addAttribute("businessDistrictPos", dataResult.getResult());
         SearchLineRequest searchLineRequest = new SearchLineRequest();
         DataResult<List<LinePo>> linePos = dictionaryService.searchLine(searchLineRequest);
         model.addAttribute("linePos", linePos.getResult());
@@ -50,9 +46,15 @@ public class DictionaryController {
         return "dictionaryManage/index";
     }
 
+    @PostMapping("district/getAllBusinessDistrict")
+    @ResponseBody
+    public DataResult<List<BusinessDistrictPo>> getAllBusinessDistrict(@RequestBody GetAllBusinessDistrictRequest request) {
+        return  dictionaryService.getAllBusinessDistrict(request);
+    }
+
     @PostMapping("district/getAllDistrict")
     @ResponseBody
-    public DataResult<List<DistrictPo>> searchDistrict(@RequestBody GetAllDistrictRequest request) {
+    public DataResult<List<DistrictPo>> getAllDistrict(@RequestBody GetAllDistrictRequest request) {
         return dictionaryService.getAllDistrict(request);
     }
 
