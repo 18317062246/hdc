@@ -1,7 +1,12 @@
 package com.hdc.entity.vo;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.util.Date;
 
 @Data
 @NoArgsConstructor
@@ -44,10 +49,14 @@ public class BusinessZoneView {
     /**
      * 创建时间(时间戳)
      */
-    private Long CreateTime;
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date CreateTime;
 
     /**
      * 更新时间(时间戳)
      */
-    private Long UpdateTime;
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date UpdateTime;
 }

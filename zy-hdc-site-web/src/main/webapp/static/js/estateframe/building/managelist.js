@@ -44,7 +44,8 @@ $(function () {
                 ajaxPagingResult($, "/estateframe/room/info/list", {
                     "pageIndex": pageIndex,
                     "pageSize": pageSize,
-                    "buildingID": buildingIDRoom
+                    "buildingID": buildingIDRoom,
+                    "roomNo":$('#tableContentInput').val()
                 }, function (data) {
                     callback(data);
                 })
@@ -222,6 +223,18 @@ $(function () {
                         pageIndex=tempPageIndex;
                         pageSize=temPageSize;
 
+                        console.log(data.data)
+                        data.data.unshift({floor: '楼层',roomNo: '房间号'});
+                        // 2. 如果需要调整顺序，请执行梳理函数
+                        var data = LAY_EXCEL.filterExportData(data.data, [
+                            'roomNo',
+                            'floor'
+                        ]);
+
+                        LAY_EXCEL.exportExcel( {
+                            sheet1: data
+                        }, '房间导出.xlsx', 'xlsx')
+
                         callback();
                     })
                 })
@@ -385,6 +398,11 @@ $(function () {
             $('#isNewHouse').prop("checked", data.result.isNewHouse);
             $('#isSpecialRoomNo').prop("checked", data.result.isSpecialRoomNo);
             $('#isDuplexHouse').prop("checked", data.result.isDuplexHouse);
+
+            layui.use('form', function () {
+                var form = layui.form;
+                form.render("checkbox");
+            });
         }
 
         var index = layer.open({
@@ -654,7 +672,7 @@ $(function () {
     })
 
 
-    //floor列表
+    //楼层列表
     $(".tableList").on("click", ".sumFloor", function () {
         //楼层列表
         var pageIndex = 1;
@@ -663,9 +681,10 @@ $(function () {
         var bindSelectPropertyUsage=function () {
             var request={enumName: "PropertyUsage", isShow: true};
             ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
-                var selectPropertyUsage =$("select[name='selectPropertyUsage']")[0];
-                $(selectPropertyUsage).html("<option value='-1'>物业类型</opton>");
+                var selectPropertyUsage =$("select[name='propertyUsage']")[0];
+                $(selectPropertyUsage).html("<option value=''>物业类型</opton>");
                 $(data.data).each(function (i, e) {
+
                     $(selectPropertyUsage).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
                 });
                 layui.use('form', function () {
@@ -678,7 +697,7 @@ $(function () {
         var bindSelectEstateBusinessType=function () {
             var request={enumName: "EstateBusinessType", isShow: true};
             ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
-                var selectEstateBusinessType =$("select[name='selectEstateBusinessType']")[0];
+                var selectEstateBusinessType =$("select[name='estateBusinessType']")[0];
                 $(selectEstateBusinessType).html("<option value=''>划盘用途</opton>");
                 $(data.data).each(function (i, e) {
                     $(selectEstateBusinessType).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
@@ -762,7 +781,7 @@ $(function () {
         var index = layer.open({
             title: "编辑楼层",
             type: 1,
-            skin: 'layui-layer-demo', //样式类名
+            skin: 'layui-layer-editFloor', //样式类名
             anim: 2,
             scrollbar: false,
             area: ['900px', '450px'],
@@ -976,8 +995,13 @@ var renderEstateFrameBuildingDetail = function (data) {
     $("#totalFloors").val(data.result.totalFloors);
     $("#completeYear").val(data.result.completeYear);
     $("#roomNoRule").val(data.result.roomNoRule);
-    $('#denyAdd').prop("checked", data.result.denyAdd);
-    $('#denyDelete').prop("checked", data.result.denyDelete);
+    $('#cbxDenyAdd').prop("checked", data.result.cbxDenyAdd);
+    $('#cbxDenyDelete').prop("checked", data.result.cbxDenyDelete);
+
+    layui.use('form', function () {
+        var form = layui.form;
+        form.render("checkbox");
+    });
 }
 var queryEstateFrameBuildingDetail = function (buildingID, callback) {
     ajaxDataResult($, "/estateframe/building/detail", {"buildingId": buildingID}, function (data) {

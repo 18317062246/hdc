@@ -11,7 +11,10 @@ public class RoomDetailView {
 
     private Boolean roomSingle;
 
-
+    /**
+     * 房源id
+     **/
+    public Long houseId;
     private Long roomCode;
 
     private Long buildingID;

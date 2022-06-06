@@ -1,8 +1,12 @@
 package com.hdc.entity.po.estate;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.math.BigDecimal;
+import java.util.Date;
 
 /**
 *户型图实体
@@ -87,12 +91,16 @@ public class EstateTypeImgPo {
     /**
      * 创建时间(时间戳)
      **/
-    public Long createTime;
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date createTime;
 
     /**
      * 更新时间(时间戳)
      **/
-    public Long updateTime;
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date updateTime;
 
     /**
      * 用户编号

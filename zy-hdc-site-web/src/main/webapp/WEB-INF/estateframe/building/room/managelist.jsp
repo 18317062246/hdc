@@ -224,7 +224,7 @@
 </script>
 <script id="tmpl2" type="type/x-jquery-tmpl">
 
-    {{each(i,room) rooms}} <td><input column="{{= room.column}}" roomCode="{{= room.roomCode}}" class="cellCheckRoom" name="cellCheckRoom" type="checkbox" lay-skin="primary" lay-filter="cellCheckRoom"/>{{= room.roomCode}} {{= room.buildingArea}}</td>  {{/each}}
+    {{each(i,room) rooms}} <td><input column="{{= room.column}}" roomCode="{{= room.roomCode}}" class="cellCheckRoom" name="cellCheckRoom" type="checkbox" lay-skin="primary" lay-filter="cellCheckRoom"/><span class="roomSpan">{{= room.roomNo}}</span><span class="roomSpan">{{= room.buildingArea}}</span> </td>  {{/each}}
 </script>
 
 
@@ -237,6 +237,6 @@
 </script>
 <script id="tmpl4" type="type/x-jquery-tmpl">
 
-    {{each(i,room) rooms}} <th><input column="{{= room.column}}" roomCode="{{= room.roomCode}}" type="checkbox" lay-skin="primary" name="columnCheckRoom" lay-filter="columnCheckRoom"/></th>  {{/each}}
+    {{each(i,room) rooms}} <th><input column="{{= room.column}}" roomCode="{{= room.roomCode}}" type="checkbox" lay-skin="primary" name="columnCheckRoom" lay-filter="columnCheckRoom"/><span class="roomSpan">房号</span><span class="roomSpan">面积</span></th>  {{/each}}
 </script>
 </html>

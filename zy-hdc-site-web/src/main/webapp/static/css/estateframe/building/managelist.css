@@ -44,6 +44,10 @@ body {
     width: 299px !important;
 }
 
+.plbjlc .layui-form-select {
+    width: 299px !important;
+}
+
 .iconfont {
     font-family: "iconfont" !important;
     font-size: 30px;

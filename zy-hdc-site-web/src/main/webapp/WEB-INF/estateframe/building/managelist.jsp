@@ -641,7 +641,7 @@
 
 <!-- 批量编辑楼层 -->
 <script type="text/x-jquery-tmpl" class="batchEditTwoHtml">
-                            <form class="layui-form layui-form-pane" action="" style="margin-left:88px; margin-top: 35px;">
+                            <form class="layui-form layui-form-pane" action="" style="margin-left:65px; margin-top: 20px;">
                                 <div class="CheckBox">
 <%--                                    <div class="CheckBox-one">
                                         <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary" checked/>
@@ -655,7 +655,7 @@
                                     <div class="inputBox-one">
                                         <div class="layui-form-item">
                                         <p>用电类型</p>
-                                            <div style="margin-left: 20px;">
+                                            <div style="margin-left: 20px;" class="plbjlc">
                                             <select name="electricityType" id="electricityType" class="electricityType"  lay-verify="" lay-filter="electricityType">
                                                 <option value="-1">请选择</option>
                                                 <option value="民电">民电</option>
@@ -667,7 +667,7 @@
                                     <div class="inputBox-two">
                                         <div class="layui-inline inputWidth">
                                             <p>物业用途</p>
-                                            <div  style="margin-left: 20px;">
+                                            <div  style="margin-left: 20px;" class="plbjlc">
                                             <select class="selects" name="selectPropertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
                                                 <option value="-1">物业类型</option>
                                             </select>
@@ -677,7 +677,7 @@
                                     <div class="inputBox-three">
                                         <div class="layui-inline inputWidth">
                                             <p>房号规则</p>
-                                            <input type="text" name="roomNoRule" id="roomNoRule" placeholder="楼层+房间号（1位字母）" class="layui-input inputWidth"/>
+                                            <input type="text" name="roomNoRule" id="roomNoRule" placeholder="楼层+房间号（1位字母）" style="width: 299px !important;" class="layui-input inputWidth"/>
                                         </div>
                                     </div>
                                 </div>
@@ -743,7 +743,7 @@
 <script type="text/x-jquery-tmpl" id="tdtableListtwoTmplTmpl" length="8">
                     <tr>
                         <td><input type="checkbox" roomCode="{{= roomCode}}" name="" class="cbxChooseRoom" lay-skin="primary" lay-filter="cbxChooseRoom"></td>
-                        <td>{{= roomCode}}</td>
+                        <td>{{= roomNo}}</td>
                         <td>{{= floor}}</td>
                         <td>{{= buildingArea}}</td>
                         <td>{{= houseRightName}}</td>

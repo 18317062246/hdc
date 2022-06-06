@@ -58,7 +58,7 @@
                             </select>
                         </div>
                         <div class="layui-inline selects-div">
-                            <input type="text"  placeholder="大盘名称"  placeholder="" id="communityName" class="layui-input input-height" />
+                            <input type="text"  placeholder="楼盘名称"  placeholder="" id="communityName" class="layui-input input-height" />
                         </div>
 
                         <!-- 2个按钮 -->
@@ -74,7 +74,7 @@
                             <div id="import" class="search">导入</div>
                             <div id="export" class="search">导出</div>
                             <%--                <a href="/estateframe/manage/edit"  target="_blank"><div  class="search-long">新增一手框架</div></a>--%>
-                            <a href="/estateframe/manage/edit"  target="_blank"><div  class="search-long">新增二手框架</div></a>
+                            <div id="addBtn" class="search-long">新增二手框架</div>
                         </div>
                         <table class="layui-table" lay-even="" lay-skin="nob">
                             <thead>
