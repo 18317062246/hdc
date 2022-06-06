@@ -37,6 +37,8 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
         t.setCreateTime(new Date());
         t.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
         t.setCreateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
         Long id = buildingMapper.insert(t);
         t.setBuildingID(id);
         return t;
