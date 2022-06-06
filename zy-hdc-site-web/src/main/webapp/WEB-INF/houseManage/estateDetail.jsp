@@ -628,6 +628,7 @@
                                 duration: 800,
                                 onClose:()=> {
                                     this.buildingInfoVisible = false;
+                                    this.searchBuildingApi();
                                 }
                             });
                         } else {
@@ -809,6 +810,7 @@
                                     duration: 800,
                                     onClose:()=> {
                                         this.buildingDetailInfoVisible = false;
+                                        this.searchEstateSchoolApi();
                                     }
                                 });
                             } else {
@@ -836,7 +838,7 @@
                 switch (this.activeName) {
                     case 'dzxx':
                         this.estateId = this.$refs.estateID.value;
-                        this.searchBusinessDistrictApi();
+                        this.searchBuildingApi();
                         break;
                     case 'school':
                         this.estateId = this.$refs.estateID.value;
@@ -846,7 +848,7 @@
                 }
             },
 
-            searchBusinessDistrictApi() {
+            searchBuildingApi() {
                 let datas = {
                     estateID: this.estateId,
                     pageIndex: this.currentPage,
@@ -950,7 +952,8 @@
                     },
                 );
             },
-            //学校信息
+
+            //学校信息 下拉使用，只显示20条
             searchSchool() {
                 let datas = {
                     pageIndex: 1,
@@ -971,13 +974,13 @@
             handleSizeChange: function (size) {
                 this.pageSize = size
                 console.log(this.pageSize) // 每页下拉显示数据
-                this.searchBusinessDistrictApi();
+                this.searchBuildingApi();
             },
 
             handleCurrentChange: function (currentPage) {
                 this.currentPage = currentPage
                 console.log(this.currentPage) // 点击第几页
-                this.searchBusinessDistrictApi();
+                this.searchBuildingApi();
             },
 
             hoverEven(data) {

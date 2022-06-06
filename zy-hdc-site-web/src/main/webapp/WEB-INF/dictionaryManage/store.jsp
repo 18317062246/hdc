@@ -97,8 +97,8 @@
                 <el-col>
                     <el-form-item v-for="(domain, index) in storeForm.houseList" label="主营小区" :key="domain.estateID" :label-width="formLabelWidth">
                         <el-input v-model="domain.estateName" style="width: 200px"></el-input>
-                        <el-button @click="addDomain()" size="small">新增</el-button>
-                        <el-button @click.prevent="removeDomain(domain)" size="small">删除</el-button>
+                        <el-button @click="addDomain()" size="small" type="danger" icon="el-icon-plus" circle></el-button>
+                        <el-button @click.prevent="removeDomain(domain)" size="small" type="danger" icon="el-icon-delete" circle></el-button>
                     </el-form-item>
                 </el-col>
             </el-row>
