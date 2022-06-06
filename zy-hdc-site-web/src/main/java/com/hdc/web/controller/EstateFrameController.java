@@ -10,10 +10,7 @@ import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
 import com.hdc.entity.dto.request.estateFrame.BindHouseTypeImageRequest;
 import com.hdc.entity.dto.request.estateFrame.QueryHouseTypeImageListRequest;
 import com.hdc.entity.dto.request.estateFrame.QueryRoomGroupByFloorListRequest;
-import com.hdc.entity.dto.request.house.BatchUpdateHouseRequest;
-import com.hdc.entity.dto.request.house.DeleteHouseRequest;
-import com.hdc.entity.dto.request.house.GetHouseByIdRequest;
-import com.hdc.entity.dto.request.house.SearchHouseRequest;
+import com.hdc.entity.dto.request.house.*;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.vo.*;
 import com.hdc.web.service.EstateFrameService;
@@ -151,6 +148,14 @@ public class EstateFrameController {
         DataResult<Boolean> dataResult = estateFrameService.editRoomDetail(view);
         return dataResult;
     }
+
+    @PostMapping("/room/batchSetLockHouse")
+    @ResponseBody
+    public DataResult<Boolean> batchSetLockHouse(@RequestBody BatchSetLockHouseRequest request){
+        DataResult<Boolean> dataResult = estateFrameService.batchSetLockHouse(request);
+        return dataResult;
+    }
+
 
     @PostMapping("/room/delete")
     @ResponseBody

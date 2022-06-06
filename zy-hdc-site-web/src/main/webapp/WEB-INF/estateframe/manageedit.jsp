@@ -2,10 +2,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <jsp:include page="../include/headNew.jsp"/>
     <jsp:include page="../include/common.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/css/estateframe/manageedit.css"/>
     <script type="text/javascript" src="/static/js/estateframe/manageedit.js"></script>
-    <jsp:include page="../include/headNew.jsp"/>
+
 </head>
 <body>
 <div id="estateframeEdit">
@@ -92,10 +93,7 @@
                                         <input id="estateAlias" name="estateAlias" type="text" placeholder=""
                                                class="layui-input block-input"/>
                                     </div>
-                                    <div class="layui-inline" style="visibility: hidden ">
-                                        <p class="lableTop">占位：</p>
-                                        <input  type="text" placeholder="" class="layui-input block-input"/>
-                                    </div>
+
 
                                     <div class="selectStyle-two inputMarginTop">
                                         <div class="layui-inline marginRight">
@@ -133,11 +131,11 @@
                                         <div class="CheckBox-three">
                                             <input id="cbx3" name="cbx3" type="checkbox" name="" title="小区图锁定" lay-skin="primary">
                                         </div>
-
+                                    </div>
+                                    <div class="CheckBox">
                                         <div class="CheckBox-four">
                                             <input id="cbx4" name="cbx4" type="checkbox" name="" title="只租不售" lay-skin="primary">
                                         </div>
-
                                         <div class="CheckBox-five">
                                             <input id="cbx5" name="cbx5" type="checkbox" name="" title="官网显示" lay-skin="primary">
                                         </div>

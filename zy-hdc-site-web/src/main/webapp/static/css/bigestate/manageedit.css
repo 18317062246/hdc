@@ -258,10 +258,12 @@ body {
 }
 #lableTop {
     margin-top: 12px;
+    white-space: nowrap;
 }
 #lableTop-two {
     margin-top: 12px;
     margin-left: 26px;
+    white-space: nowrap;
 }
 
 .layui-form-select{

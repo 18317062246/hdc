@@ -377,9 +377,11 @@ body {
 }
 .CheckBox-four {
     display: flex;
+    width: 103px;
 }
 .CheckBox-five {
     display: flex;
+    width: 103px;
 }
 .main-content-two {
     width: calc(105% - 81px);
@@ -423,5 +425,9 @@ body {
     line-height: 26px;
     cursor: pointer;
     margin-top: 10px !important;
-    margin-right: 125px;
+    margin-right: 15px;
+}
+
+.block{
+    width: 50% !important;
 }

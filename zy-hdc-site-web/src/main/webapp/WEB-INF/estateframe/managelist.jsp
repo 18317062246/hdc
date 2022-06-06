@@ -2,10 +2,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <jsp:include page="../include/headNew.jsp"/>
     <jsp:include page="../include/common.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/css/estateframe/managelist.css" />
     <script type="text/javascript" src="/static/js/estateframe/managelist.js"></script>
-    <jsp:include page="../include/headNew.jsp"/>
+
 </head>
 <body>
 <%--<jsp:include page="../include/topNew.jsp"/>--%>
@@ -23,35 +24,35 @@
                     <div class="font-one">楼盘框架</div>
                     <!-- 各种表单选择框 -->
                     <div class="main-top">
-                        <div class="layui-inline selects-div">
+                        <div class="layui-inline selects-div-middle">
                             <select class="selects"  name="selectCity" id="selectCity"  lay-verify="" lay-filter="selectCity">
                                 <option value="-1">城市</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div" >
+                        <div class="layui-inline selects-div-middle" >
                             <select class="selects" name="selectDistrict" id="selectDistrict" lay-verify="" lay-filter="selectDistrict">
                                 <option value="-1">行政区</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div" >
+                        <div class="layui-inline selects-div-middle" >
                             <select class="selects" name="selectRegionSectionChange" id="selectRegionSectionChange" lay-verify="" lay-filter="selectRegionSectionChange">
                                 <option value="region">地理片区</option>
                                 <option value="section">板块</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div" >
+                        <div class="layui-inline selects-div-middle" >
                             <select class="selects" name="selectRegionSection" id="selectRegionSection" lay-verify="" lay-filter="selectRegionSection">
                                 <option value="-1">地理片区</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div-small"  >
+                        <div class="layui-inline selects-div-middle"  >
                             <select class="selects" name="selectLock" id="selectLock" lay-verify="" lay-filter="selectLock">
                                 <option value="-1">锁定</option>
                                 <option value="true">是</option>
                                 <option value="false">否</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div-small" >
+                        <div class="layui-inline selects-div-middle" >
                             <select class="selects" name="selectPropertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
                                 <option value="-1">物业类型</option>
                             </select>
@@ -181,7 +182,6 @@
                 <td>{{= createTime}}</td>
                 <td  class="nowarp">
 <%--                    <div><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">编辑</a></div>--%>
-                    <div><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">图片</a></div>
                     <div><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">转移区域</a></div>
                     <div onclick="del(this)" estateID="{{= estateID}}" class="edit">删除</div>
                 </td>

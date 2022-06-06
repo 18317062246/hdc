@@ -196,7 +196,7 @@
                 let datas = {
                     cityId: this.cityValue,
                     propertyUsages: [],
-                    estateName: this.estateName,
+                    estateName: this.estateName.trim(),
                     districtID: this.districtID,
                     marketLevel: this.marketLevel,
                     lineID: this.lineID,

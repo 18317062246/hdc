@@ -43,10 +43,22 @@ $(function () {
 			pageIndex=1;
 			pageSize=100000;
 			queryCommunityInfoList(null,null,function (data) {
-
 				pageIndex=tempPageIndex;
 				pageSize=temPageSize;
+				console.log(data.data)
+				data.data.unshift({estateID: '大盘ID',estateName: '大盘名称', districtName: '城区', businessZoneName: '地理片区', detailAddress: '大盘地址'});
+				// 2. 如果需要调整顺序，请执行梳理函数
+				var data = LAY_EXCEL.filterExportData(data.data, [
+					'estateID',
+					'estateName',
+					'districtName',
+					'businessZoneName',
+					'detailAddress',
+				]);
 
+				LAY_EXCEL.exportExcel( {
+					sheet1: data
+				}, '大盘导出.xlsx', 'xlsx')
 				callback();
 			})
 		})

@@ -2,10 +2,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <jsp:include page="../include/headNew.jsp"/>
     <jsp:include page="../include/common.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/css/bigestate/manageedit.css"/>
     <script type="text/javascript" src="/static/js/bigestate/manageedit.js"></script>
-    <jsp:include page="../include/headNew.jsp"/>
+
 </head>
 <body>
 <div id="bigEstateEdit">
@@ -96,7 +97,7 @@
                                     </div>
                                     <div class="layui-inline urbanRow">
                                         <p id="lableTop">物业用途：</p>
-                                        <select lay-ignore multiple="multiple" placeholder="请选择" class=" propertyUsage">
+                                        <select lay-ignore multiple="multiple" placeholder="请选择" class="propertyUsage">
                                         </select>
                                     </div>
                                 </div>

@@ -3,6 +3,7 @@ var pageIndex = 1;
 var pageSize = 20;
 var tempTotalCount = -1;
 var radioIndex = 0
+
 $(function () {
 
     //分页初始化
@@ -28,10 +29,13 @@ $(function () {
 
     //房间列表或者车位列表
     $(".tableList").on("click", "#tdRoomNum", function () {
+        var buildingIDRoom = $(this).attr("buildingID");
         var pageIndex = 1;
-        var pageSize = 100;
+        var pageSize = 5;
         var tempTotalCount = -1;
         var queryRoomInfoList = function (data, first, callback) {
+
+
             if (first == true) {
                 callback(data);
             } else {
@@ -40,7 +44,7 @@ $(function () {
                 ajaxPagingResult($, "/estateframe/room/info/list", {
                     "pageIndex": pageIndex,
                     "pageSize": pageSize,
-                    "buildingID": buildingID
+                    "buildingID": buildingIDRoom
                 }, function (data) {
                     callback(data);
                 })
@@ -58,6 +62,8 @@ $(function () {
                     , first: '首页'
                     , prev: '上一页'
                     , next: '下一页'
+                    , limits:[5, 10, 20]
+                    , layout:['count','limit','prev', 'page', 'next','skip']
                     , jump: function (obj, first) {
                         jumpRoom(obj, first, data);
                     }
@@ -68,6 +74,7 @@ $(function () {
             pageIndex = obj.curr;
             pageSize = obj.limit
             queryRoomInfoList(data, first, function (data) {
+                console.log(data)
                 var obj = $(thisObj).parents("tr:eq(0)").next().find("#tdtableListtwoTmpl:eq(0)")
                 $(obj).empty();
                 if (data.data.length > 0) {
@@ -91,7 +98,7 @@ $(function () {
             } else {
                 if (first != true) {
                     console.log("数量有变化 " + tempTotalCount + " " + data.totalCount);
-                    queryRoomInfoList(null, null, render);
+                    queryRoomInfoList(null, null, renderRoom);
                 } else {
                     console.log("数量有变化但第一次 " + tempTotalCount + " " + data.totalCount);
                 }
@@ -108,7 +115,7 @@ $(function () {
                 ajaxPagingResult($, "/estateframe/room/info/list", {
                     "pageIndex": pageIndex,
                     "pageSize": pageSize,
-                    "buildingID": buildingID
+                    "buildingID": buildingIDRoom
                 }, function (data) {
                     callback(data);
                 })
@@ -126,6 +133,8 @@ $(function () {
                     , first: '首页'
                     , prev: '上一页'
                     , next: '下一页'
+                    , limits:[5, 10, 20]
+                    , layout:['count','limit','prev', 'page', 'next','skip']
                     , jump: function (obj, first) {
                         jumpCarport(obj, first, data);
                     }
@@ -159,7 +168,7 @@ $(function () {
             } else {
                 if (first != true) {
                     console.log("数量有变化 " + tempTotalCount + " " + data.totalCount);
-                    queryCarportInfoList(null, null, render);
+                    queryCarportInfoList(null, null, renderCarport);
                 } else {
                     console.log("数量有变化但第一次 " + tempTotalCount + " " + data.totalCount);
                 }
@@ -167,19 +176,28 @@ $(function () {
             }
         }
 
-        var buildingID = $(this).attr("buildingID");
+
         var propertyUsage = $(this).attr("propertyUsage");
         var thisObj = $(this);
         var thisNext = $(thisObj).parents("tr:eq(0)").next();
         if (thisNext.hasClass("trRoom")) {
             $(thisNext).remove();
         } else {
+            //收起所有展开
+            var lis=$("body").find(".tdRoomNum");
+            $.each(lis, function (i, e) {
+                var tobj=$(e).parents("tr:eq(0)").next();
+                if (tobj.hasClass("trRoom")) {
+                    $(tobj).remove();
+                }
+            });
+
             if (propertyUsage == '车位') {
                 $(thisObj).parents("tr:eq(0)").after($("#tableListthreeTmpl").html());
                 queryCarportInfoList(null, null, renderCarport);
             } else {
                 var tr=$(thisObj).parents("tr:eq(0)");
-                $(tr).after($("#tableListtwoTmpl").tmpl([{"buildingid":buildingID,"estateID":estateID}]))
+                $(tr).after($("#tableListtwoTmpl").tmpl([{"buildingid":buildingIDRoom,"estateID":estateID}]))
                 queryRoomInfoList(null, null, renderRoom);
             }
         }
@@ -187,13 +205,13 @@ $(function () {
         if (isFirstRoomList) {
             //搜索房间
             $(".tableList").on("click", "#tableContentSearch", function () {
-                buildingID = $(this).attr("buildingID");
+                buildingIDRoom = $(this).attr("buildingID");
                 queryRoomInfoList(null, null, renderRoom);
             })
 
             //导出房间
             $(".tableList").on("click", ".exportRoom", function (e) {
-                buildingID = $(this).attr("buildingID");
+                buildingIDRoom = $(this).attr("buildingID");
                 buttonAjax(e.target, function (callback) {
                     var tempPageIndex=pageIndex;
                     var temPageSize=pageSize;
@@ -212,7 +230,6 @@ $(function () {
             //导入房间
             layui.use('upload', function(){
                 var upload = layui.upload;
-                buildingID = $(this).attr("buildingID");
                 //执行实例
                 var uploadInst = upload.render({
                     elem: '.importRoom' //绑定元素
@@ -264,7 +281,7 @@ $(function () {
                 }, function (ids, callback) {
                     ajaxDataResult($, "/estateframe/room/batchSetLockHouse", {"houseIds": ids,"isLock": true}, function (data) {
                         callback();
-                        queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                        queryRoomInfoList(null, null, renderRoom);
                     })
                 })
             })
@@ -277,7 +294,7 @@ $(function () {
                 }, function (ids, callback) {
                     ajaxDataResult($, "/estateframe/room/batchSetLockHouse", {"houseIds": ids,"isLock": false}, function (data) {
                         callback();
-                        queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                        queryRoomInfoList(null, null, renderRoom);
                     })
                 })
             })
@@ -373,7 +390,7 @@ $(function () {
         var index = layer.open({
             title: "修改房间",
             type: 1,
-            skin: 'layui-layer-demo', //样式类名
+            skin: 'layui-layer-xgfj', //样式类名
             anim: 2,
             scrollbar: false,
             area: ['600px', '385px'],
@@ -386,6 +403,7 @@ $(function () {
         })
 
 
+
         var roomCode = $(this).attr("roomCode");
         queryRoomDetail(roomCode, function (data) {
             renderRoomDetail(data);
@@ -394,7 +412,8 @@ $(function () {
         layui.use('form', function () {
             var $ = layui.jquery,
                 form = layui.form;
-
+            console.log($('.layui-layer-xgfj .contentTop-one2'))
+            $('.layui-layer-xgfj .contentTop-one2').css("visibility","hidden");
             form.on("submit(roomSave)", function (data) {
                 data.field["houseId"] = roomCode;
                 buttonConfirmAjax($("#roomSave"), function (callback) {
@@ -655,6 +674,22 @@ $(function () {
                 });
             })
         }
+
+        var bindSelectEstateBusinessType=function () {
+            var request={enumName: "EstateBusinessType", isShow: true};
+            ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
+                var selectEstateBusinessType =$("select[name='selectEstateBusinessType']")[0];
+                $(selectEstateBusinessType).html("<option value=''>划盘用途</opton>");
+                $(data.data).each(function (i, e) {
+                    $(selectEstateBusinessType).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
+                });
+                layui.use('form', function () {
+                    var form = layui.form;
+                    form.render("select");
+                });
+            })
+        }
+
         var queryBuildingFloorList = function (data, first, callback) {
             if (first == true) {
                 callback(data);
@@ -787,6 +822,7 @@ $(function () {
                 content: $(".tableEditHtml").html()
             });
             bindSelectPropertyUsage();
+            bindSelectEstateBusinessType();
             //取消添加地理片区
             $(".cancelAdd").click(function () {
                 layer.close(index);
@@ -823,6 +859,7 @@ $(function () {
                 content: $(".addEstateHtml").html()
             });
             bindSelectPropertyUsage();
+            bindSelectEstateBusinessType();
             //取消添加地理片区
             $(".cancelAdd").click(function () {
                 layer.close(index);
@@ -861,6 +898,7 @@ $(function () {
                 content: $(".batchEditTwoHtml").html()
             });
             bindSelectPropertyUsage();
+            bindSelectEstateBusinessType();
             //取消添加地理片区
             $(".cancelAdd").click(function () {
                 layer.close(index);
