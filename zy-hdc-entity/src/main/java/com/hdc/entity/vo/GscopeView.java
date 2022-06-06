@@ -1,15 +1,21 @@
 package com.hdc.entity.vo;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.util.Date;
 
 @Data
 @NoArgsConstructor
 public class GscopeView {
-    public GscopeView(Integer _gscopeID,String _gscopeName){
-        gscopeID=_gscopeID;
-        gscopeName=_gscopeName;
+    public GscopeView(Integer _gscopeID, String _gscopeName) {
+        gscopeID = _gscopeID;
+        gscopeName = _gscopeName;
     }
+
     /**
      * 板块ID
      */
@@ -41,20 +47,24 @@ public class GscopeView {
     /**
      * 顺序
      */
-    public Integer sequence ;
+    public Integer sequence;
 
     /**
      * 是否官网显示
      */
-    public Boolean showInWeb ;
+    public Boolean showInWeb;
 
     /**
      * 创建时间（时间戳）
      */
-    public Long createTime ;
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date createTime;
 
     /**
      * 更新时间（时间戳）
      */
-    public Long updateTime ;
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date updateTime;
 }

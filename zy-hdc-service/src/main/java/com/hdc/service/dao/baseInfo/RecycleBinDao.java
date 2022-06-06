@@ -63,7 +63,7 @@ public class RecycleBinDao {
      */
     public Boolean isHouseExitsRecycle(Long buildingId, List<String> roomNos) {
         List<RecycleBinPo> recycleBins = recycleBinMapper.isHouseExitsRecycle(buildingId, roomNos);
-        return CollectionUtils.isEmpty(recycleBins);
+        return !CollectionUtils.isEmpty(recycleBins);
     }
 
     /**
