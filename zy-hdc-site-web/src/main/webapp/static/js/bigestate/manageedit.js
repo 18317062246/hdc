@@ -1,6 +1,8 @@
 var tempCityID = "";
 var tempDistrictID = "";
 var tempWebDistrictID = "";
+
+
 $(function () {
     bindPropertyUsage($(".propertyUsage"));
     bindDate("#completeYear");
@@ -47,42 +49,7 @@ $(function () {
     });
 })
 
-var clearSelect = function (obj) {
-    var cityID = $("select[name='cityID']")[0];
-    var districtID = $("select[name='districtID']")[0];
-    var webDistrictID = $("select[name='webDistrictID']")[0];
-    var zoneID = $("select[name='zoneID']")[0];
-    var gscopeID = $("select[name='gscopeID']")[0];
 
-
-    if (obj == "cityID") {
-        districtID.value = "";
-        webDistrictID.value = "";
-        zoneID.value = "";
-        gscopeID.value = "";
-        $("#districtID option:gt(0)").remove();
-        $("#webDistrictID option:gt(0)").remove();
-        $("#zoneID option:gt(0)").remove();
-        $("#gscopeID option:gt(0)").remove();
-        tempCityID = "";
-        tempDistrictID = "";
-    }
-    if (obj == "districtID") {
-        gscopeID.value = "";
-        $("#gscopeID option:gt(0)").remove();
-        tempDistrictID = "";
-    }
-    if (obj == "webDistrictID") {
-        zoneID.value = "";
-        $("#zoneID option:gt(0)").remove();
-        tempWebDistrictID = "";
-    }
-
-    layui.use('form', function () {
-        var form = layui.form;
-        form.render("select");
-    });
-}
 
 var renderCommunityDetail = function (data) {
     $("#estateName").val(data.result.estateName);
