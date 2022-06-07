@@ -1,5 +1,6 @@
 var tempCityID = "";
 var tempDistrictID = "";
+var tempWebDistrictID = "";
 $(function () {
     bindPropertyUsage($(".propertyUsage"));
     bindDate("#completeYear");
@@ -32,11 +33,16 @@ $(function () {
         form.on("select(cityID)", function (data) {
             var isCheck= bindDistrict(true, data.value , null,$("select[name='districtID']")[0]);
             bindWebDistrict(isCheck, data.value, null,$("select[name='webDistrictID']")[0]);
+            bindGscope(true, isCheck?$("#districtID").val():"", null,$("select[name='gscopeID']")[0]);
+            bindBusinessZone(true, isCheck?$("#webDistrictID").val():"", null,$("select[name='zoneID']")[0]);
         });
 
         form.on("select(districtID)", function (data) {
-            var isCheck= bindBusinessZone(true, data.value, null,$("select[name='zoneID']")[0]);
-            bindGscope(isCheck, data.value, null,$("select[name='gscopeID']")[0]);
+            bindGscope(true, data.value, null,$("select[name='gscopeID']")[0]);
+        });
+
+        form.on("select(webDistrictID)", function (data) {
+            bindBusinessZone(true, data.value, null,$("select[name='zoneID']")[0]);
         });
     });
 })
@@ -62,11 +68,14 @@ var clearSelect = function (obj) {
         tempDistrictID = "";
     }
     if (obj == "districtID") {
-        zoneID.value = "";
         gscopeID.value = "";
-        $("#zoneID option:gt(0)").remove();
         $("#gscopeID option:gt(0)").remove();
         tempDistrictID = "";
+    }
+    if (obj == "webDistrictID") {
+        zoneID.value = "";
+        $("#zoneID option:gt(0)").remove();
+        tempWebDistrictID = "";
     }
 
     layui.use('form', function () {
@@ -84,9 +93,8 @@ var renderCommunityDetail = function (data) {
     bindCity(false, data.result.cityID,$("select[name='cityID']")[0]);
     bindDistrict(false,data.result.cityID, data.result.districtID,$("select[name='districtID']")[0]);
     bindWebDistrict(false,data.result.cityID, data.result.webDistrictID,$("select[name='webDistrictID']")[0]);
-    bindBusinessZone(false,data.result.districtID, data.result.zoneID,$("select[name='zoneID']")[0])
+    bindBusinessZone(false,data.result.webDistrictID, data.result.zoneID,$("select[name='zoneID']")[0])
     bindGscope(false,data.result.districtID, data.result.gscopeID,$("select[name='gscopeID']")[0]);
-
     bindPropertyUsageValue($(".propertyUsage"),data);
 }
 

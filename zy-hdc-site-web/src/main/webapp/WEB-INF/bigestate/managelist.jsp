@@ -34,14 +34,24 @@
                                 <option value="-1">行政区</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div" >
+<%--                        <div class="layui-inline selects-div" >
                             <select class="selects" name="selectRegionSectionChange" id="selectRegionSectionChange" lay-verify="" lay-filter="selectRegionSectionChange">
                                 <option value="region">地理片区</option>
                                 <option value="section">板块</option>
                             </select>
-                        </div>
+                        </div>--%>
                         <div class="layui-inline selects-div" >
                             <select class="selects" name="selectRegionSection" id="selectRegionSection" lay-verify="" lay-filter="selectRegionSection">
+                                <option value="-1">板块</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div" >
+                            <select class="selects" name="selectWebDistrictID" id="selectWebDistrictID" lay-verify="" lay-filter="selectWebDistrictID">
+                                <option value="-1">官网城区</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div" >
+                            <select class="selects" name="selectBusinessZone" id="selectBusinessZone" lay-verify="" lay-filter="selectBusinessZone">
                                 <option value="-1">地理片区</option>
                             </select>
                         </div>

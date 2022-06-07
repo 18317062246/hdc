@@ -11,6 +11,7 @@ import com.hdc.entity.dto.request.estate.GetHouseTypeImgReguest;
 import com.hdc.entity.dto.request.estateFrame.BindHouseTypeImageRequest;
 import com.hdc.entity.dto.request.estateFrame.QueryHouseTypeImageListRequest;
 import com.hdc.entity.dto.request.estateFrame.QueryRoomGroupByFloorListRequest;
+import com.hdc.entity.dto.request.file.ImportEstateReguest;
 import com.hdc.entity.dto.request.house.*;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
@@ -48,6 +49,15 @@ public class EstateFrameService {
         DataResult<EstatePo> result = new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_GETESTATEBYID, request, result.getClass());
         return ConvertUtils.EstatePoToCommunityDetailView(result) ;
+    }
+
+    public DataResult<Boolean>  importEstate(ImportEstateReguest request){
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_CHECKIMPORTESTATE, request, result.getClass());
+        if(result.getResultNo()==0){
+            result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_IMPORTESTATE, request, result.getClass());
+        }
+        return result ;
     }
 
 

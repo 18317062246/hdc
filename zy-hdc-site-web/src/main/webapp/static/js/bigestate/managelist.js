@@ -8,7 +8,7 @@ var tempSelectDistrict="-1";
 var tempSelectRegionSectionChange="region";
 $(function () {
 	queryCommunityInfoList(null, null, render);
-	bindSelectCity();
+	bindCity(false,null,$("select[name='selectCity']")[0]);
 	$("#btnSearch").click(function () {
 		pageIndex = 1;
 		queryCommunityInfoList(null, null, render);
@@ -94,7 +94,7 @@ $(function () {
 			})
 		});
 
-		form.on("select(selectRegionSectionChange)", function (data) {
+/*		form.on("select(selectRegionSectionChange)", function (data) {
 			var $ = layui.jquery;
 			var selectDistrict =$("select[name='selectDistrict']")[0];
 			if(tempSelectRegionSectionChange==data.value) {
@@ -134,7 +134,7 @@ $(function () {
 					});
 				})
 			}
-		});
+		});*/
 
 		form.on("select(selectDistrict)", function (data) {
 			var $ = layui.jquery;
@@ -150,7 +150,7 @@ $(function () {
 				clearSelect("selectDistrict");
 				return;
 			}
-			if(selectRegionSectionChange.value=="region"){
+/*			if(selectRegionSectionChange.value=="region"){
 
 				var request={ "pageIndex": 1, "pageSize": 100,"districtID": data.value};
 				ajaxPagingResult($,"/dictionary/businessZone/list",request,function (data) {
@@ -165,7 +165,7 @@ $(function () {
 					});
 				})
 			}
-			else{
+			else{*/
 				var request={ "pageIndex": 1, "pageSize": 100,"districtID": data.value};
 				ajaxPagingResult($,"/dictionary/gscope/list",request,function (data) {
 					var selectRegionSection =$("select[name='selectRegionSection']")[0];
@@ -178,7 +178,7 @@ $(function () {
 						form.render("select");
 					});
 				})
-			}
+/*			}*/
 
 		});
 

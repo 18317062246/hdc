@@ -17,6 +17,49 @@ document.write(
     '<link rel="stylesheet" type="text/css" href="https://unpkg.com/layui@2.6.8/dist/css/layui.css" />' +
     '<script type="text/javascript" src="https://unpkg.com/layui@2.6.8/dist/layui.js"></script>');*/
 
+var importExcel=function (obj, convert, callback) {
+    var files = obj.pushFile()
+    var fileArr = Object.values(files)// 注意这里的数据需要是数组，所以需要转换一下
+    // 用完就清理掉，避免多次选中相同文件时出现问题
+    for (var index in files) {
+        if (files.hasOwnProperty(index)) {
+            delete files[index]
+        }
+    }
+    try {
+        LAY_EXCEL.importExcel(fileArr, {
+            // 可以在读取数据的同时梳理数据
+            fields: convert
+        }, function (data, book) {
+            // data: {1: {sheet1: [{id: 1, name: 2}, {...}]}}// 工作表的数据对象
+            // book: {1: {Sheets: {}, Props: {}, ....}} // 工作表的整个原生对象，https://github.com/SheetJS/js-xlsx#workbook-object
+            // 也可以全部读取出来再进行数据梳理
+            /*        data = excel.filterImportData(data, {
+                      'id': 'A'
+                      , 'username': 'B'
+                      , 'experience': 'C'
+                      , 'sex': 'D'
+                      , 'score': 'E'
+                      , 'city': 'F'
+                      , 'classify': 'G'
+                      , 'wealth': 'H'
+                      , 'sign': 'I'
+                    })*/
+            // 如果不需要展示直接上传，可以再次 $.ajax() 将JSON数据通过 JSON.stringify() 处理后传递到后端即可
+            /**
+             * 2019-06-21 JeffreyWang 应群友需求，加一个单元格合并还原转换
+             * 思路：
+             * 1. 渲染时为每个cell加上唯一的ID，demo里边采用 table-export-文件索引-sheet名称-行索引-列索引
+             * 2. 根据 book[文件索引].Sheets[sheet名称]['!merge'] 参数，取左上角元素设置 colspan 以及 rowspan，并删除其他元素
+             */
+            console.log(JSON.stringify(data[0]['Sheet1']))
+            callback(data[0]['Sheet1'])
+
+        })
+    } catch (e) {
+        layer.msg('失败', { icon: 2 });
+    }
+}
 
 var bindGscope = function (isCheck,districtID, value,gscopeObj) {
     var returnIsCheck=isCheck;
@@ -54,26 +97,26 @@ var bindGscope = function (isCheck,districtID, value,gscopeObj) {
     })
 }
 
-var bindBusinessZone = function (isCheck, districtID, value,zoneObj) {
+var bindBusinessZone = function (isCheck, webDistrictID, value,zoneObj) {
     var returnIsCheck=isCheck;
     if(isCheck){
-        if (tempDistrictID == districtID) {
+        if (tempWebDistrictID == webDistrictID) {
             returnIsCheck=true;
             return returnIsCheck;
         } else {
             returnIsCheck=false;
-            tempDistrictID = districtID;
+            tempWebDistrictID = webDistrictID;
         }
-        if (districtID == "") {
-            clearSelect("districtID");
+        if (webDistrictID == "") {
+            clearSelect("webDistrictID");
             returnIsCheck=true;
             return returnIsCheck;
         }
     }
-    if (districtID==null|| districtID == "") {
+    if (webDistrictID==null|| webDistrictID == "") {
         return returnIsCheck;
     }
-    var request = {"pageIndex": 1, "pageSize": 100, "districtID": districtID};
+    var request = {"pageIndex": 1, "pageSize": 100, "districtID": webDistrictID};
     ajaxPagingResult($, "/dictionary/businessZone/list", request, function (data) {
         $(zoneObj).html("<option value=''>地理片区</opton>");
         $(data.data).each(function (i, e) {
@@ -155,6 +198,7 @@ var bindWebDistrict = function (isCheck,cityID, value,webDistrictObj) {
         });
         if (value != null) {
             $(webDistrictObj).val(value);
+            tempWebDistrictID = value;
         }
         layui.use('form', function () {
             var form = layui.form;
@@ -247,11 +291,13 @@ var buttonConfirmAjax=function(target,callbackAjax){
             btn: ['确定', '取消'] //按钮
         }, function (index) {
             callbackAjax(function () {
-                layer.confirm('成功！是否关闭页面？', {
+                layer.msg('成功', { icon: 1 });
+                layer.close();
+                /*layer.confirm('成功！是否关闭页面？', {
                     btn: ['关闭'] //按钮
                 }, function () {
                     window.close();
-                });
+                });*/
             });
         }, function () {
             layer.close();
@@ -299,11 +345,16 @@ var ajaxDataResult=function($,url,data,callback){
         success: function (data) {
             console.log(data);
             if(data!=null){
-                if(data.resultNo==0) {
-                    callback(data);
+                if(data.resultNo==null){
+                    layer.msg("登陆过期，请重新登陆", { icon: 2 });
                 }
-                else{
-                    layer.msg("请求错误:" + data.message, { icon: 2 });
+                else {
+                    if(data.resultNo==0) {
+                        callback(data);
+                    }
+                    else{
+                        layer.msg("请求错误:" + data.message, { icon: 2 });
+                    }
                 }
             }
             else {
@@ -328,11 +379,16 @@ var ajaxPagingResult=function($,url,data,callback){
         success: function (data) {
             console.log(data);
             if(data!=null) {
-                if(data.resultNo==0) {
-                    callback(data);
+                if(data.resultNo==null){
+                    layer.msg("登陆过期，请重新登陆", { icon: 2 });
                 }
-                else{
-                    layer.msg("请求错误:" + data.message, { icon: 2 });
+                else {
+                    if(data.resultNo==0) {
+                        callback(data);
+                    }
+                    else{
+                        layer.msg("请求错误:" + data.message, { icon: 2 });
+                    }
                 }
             }
             else{

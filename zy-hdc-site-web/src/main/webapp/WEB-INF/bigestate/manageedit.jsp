@@ -44,20 +44,16 @@
                                                 lay-filter="cityID">
                                             <option value="">城市</option>
                                         </select>
-                                        <p id="lableTop-two">城区名称：</p>
+
+
+                                    </div>
+                                    <div class="layui-inline urbanRow">
+                                        <p id="lableTop">城区名称：</p>
                                         <select class="selects" name="districtID" id="districtID" lay-verify="required" lay-reqtext="必选"
                                                 lay-filter="districtID">
                                             <option value="">行政区</option>
                                         </select>
 
-
-                                    </div>
-                                    <div class="layui-inline urbanRow">
-                                        <p id="lableTop">地理片区：</p>
-                                        <select class="selects" name="zoneID" id="zoneID" lay-verify="required" lay-reqtext="必选"
-                                                lay-filter="zoneID">
-                                            <option value="">地理片区</option>
-                                        </select>
                                         <p id="lableTop-two" style="margin-right: 25px">板块：</p>
                                         <select class="selects" name="gscopeID" id="gscopeID" lay-verify="required" lay-reqtext="必选"
                                                 lay-filter="gscopeID">
@@ -71,7 +67,11 @@
                                                 lay-reqtext="必选" lay-filter="webDistrictID">
                                             <option value="">城区</option>
                                         </select>
-
+                                        <p id="lableTop-two">地理片区：</p>
+                                        <select class="selects" name="zoneID" id="zoneID" lay-verify="required" lay-reqtext="必选"
+                                                lay-filter="zoneID">
+                                            <option value="">地理片区</option>
+                                        </select>
                                     </div>
                                 </div>
                                 <!-- 右侧的input框 -->
