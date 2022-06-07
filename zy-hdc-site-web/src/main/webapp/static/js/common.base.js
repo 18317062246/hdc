@@ -226,6 +226,66 @@ var bindCity = function (isCheck,value,cityObj) {
     return isCheck;
 }
 
+
+var clearSelect = function (obj) {
+    cityIDStr=cityIDStr!=null?cityIDStr: "cityID"
+    districtIDStr=districtIDStr!=null?districtIDStr:"districtID"
+    webDistrictIDStr=webDistrictIDStr!=null?webDistrictIDStr:"webDistrictID"
+    zoneIDStr=zoneIDStr!=null?zoneIDStr:"zoneID"
+    gscopeIDStr=gscopeIDStr!=null?gscopeIDStr:"gscopeID"
+
+    var cityID = $("select[name='"+cityIDStr+"']")[0];
+    var districtID = $("select[name='"+districtIDStr+"']")[0];
+    var webDistrictID = $("select[name='"+webDistrictIDStr+"']")[0];
+    var zoneID = $("select[name='"+zoneIDStr+"']")[0];
+    var gscopeID = $("select[name='"+gscopeIDStr+"']")[0];
+
+
+    if (obj == "cityID") {
+        cityID.value="";
+        districtID.value = "";
+        webDistrictID.value = "";
+        zoneID.value = "";
+        gscopeID.value = "";
+        $("#"+districtIDStr+" option:gt(0)").remove();
+        $("#"+webDistrictIDStr+" option:gt(0)").remove();
+        $("#"+zoneIDStr+" option:gt(0)").remove();
+        $("#"+gscopeIDStr+" option:gt(0)").remove();
+        tempCityID = "";
+        tempDistrictID = "";
+        tempWebDistrictID="";
+    }
+    if (obj == "districtID") {
+        gscopeID.value = "";
+        $("#"+gscopeIDStr+" option:gt(0)").remove();
+        tempDistrictID = "";
+    }
+    if (obj == "webDistrictID") {
+        zoneID.value = "";
+        $("#"+zoneIDStr+" option:gt(0)").remove();
+        tempWebDistrictID = "";
+    }
+    if(obj=="reset"){
+        cityID.value="";
+        districtID.value = "";
+        webDistrictID.value = "";
+        zoneID.value = "";
+        gscopeID.value = "";
+        $("#"+districtIDStr+" option:gt(0)").remove();
+        $("#"+webDistrictIDStr+" option:gt(0)").remove();
+        $("#"+zoneIDStr+" option:gt(0)").remove();
+        $("#"+gscopeIDStr+" option:gt(0)").remove();
+        tempCityID = "";
+        tempDistrictID = "";
+        tempWebDistrictID="";
+    }
+
+    layui.use('form', function () {
+        var form = layui.form;
+        form.render("select");
+    });
+}
+
 var getSumoSelectValues=function (obj){
     var lis=obj.next().find("li.selected");
     var arr=[];

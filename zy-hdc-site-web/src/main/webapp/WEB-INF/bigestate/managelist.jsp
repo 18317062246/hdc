@@ -24,35 +24,29 @@
 
                     <!-- 各种表单选择框 -->
                     <div class="main-top">
-                        <div class="layui-inline selects-div" >
+                        <div class="layui-inline selects-div-middle" >
                             <select class="" placeholder="城市"  name="selectCity" id="selectCity" lay-verify="" lay-filter="selectCity">
-                                <option value="-1">城市</option>
+                                <option value="">城市</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div" >
+                        <div class="layui-inline selects-div-middle" >
                             <select class="selects" name="selectDistrict" id="selectDistrict" lay-verify="" lay-filter="selectDistrict">
-                                <option value="-1">行政区</option>
+                                <option value="">行政区</option>
                             </select>
                         </div>
-<%--                        <div class="layui-inline selects-div" >
-                            <select class="selects" name="selectRegionSectionChange" id="selectRegionSectionChange" lay-verify="" lay-filter="selectRegionSectionChange">
-                                <option value="region">地理片区</option>
-                                <option value="section">板块</option>
-                            </select>
-                        </div>--%>
-                        <div class="layui-inline selects-div" >
-                            <select class="selects" name="selectRegionSection" id="selectRegionSection" lay-verify="" lay-filter="selectRegionSection">
-                                <option value="-1">板块</option>
+                        <div class="layui-inline selects-div-middle" >
+                            <select class="selects" name="selectGscope" id="selectGscope" lay-verify="" lay-filter="selectGscope">
+                                <option value="">板块</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div" >
-                            <select class="selects" name="selectWebDistrictID" id="selectWebDistrictID" lay-verify="" lay-filter="selectWebDistrictID">
-                                <option value="-1">官网城区</option>
+                        <div class="layui-inline selects-div-middle" >
+                            <select class="selects" name="selectWebDistrict" id="selectWebDistrict" lay-verify="" lay-filter="selectWebDistrict">
+                                <option value="">官网城区</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div" >
-                            <select class="selects" name="selectBusinessZone" id="selectBusinessZone" lay-verify="" lay-filter="selectBusinessZone">
-                                <option value="-1">地理片区</option>
+                        <div class="layui-inline selects-div-middle" >
+                            <select class="selects" name="selectZone" id="selectZone" lay-verify="" lay-filter="selectZone">
+                                <option value="">地理片区</option>
                             </select>
                         </div>
                         <div class="layui-inline selects-div">

@@ -9,6 +9,14 @@
     display: flex;
 }
 
+.selects-div-middle{
+    width: 130px;
+}
+
+.selects-div-middle .layui-form-select{
+    width: 130px !important;
+}
+
 .iconfont {
 	font-family: "iconfont" !important;
 	font-size: 30px;
