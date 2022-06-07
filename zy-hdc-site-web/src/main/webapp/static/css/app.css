@@ -94,3 +94,7 @@ a {
 .el-tabs__active-bar {
 	background-color: #EE6B6B;
 }
+
+.el-tabs__item.is-active {
+	color: #EE6B6B;
+}

@@ -15,33 +15,38 @@
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
                 <el-main class="app-main">
-                    <el-tabs v-model="activeName" type="card" @tab-click="handleClick">
-                        <el-tab-pane label="业务行政区" name="businessDistrict">
-                            <jsp:include page="../dictionaryManage/businessDistrict.jsp"/>
-                        </el-tab-pane>
-                        <el-tab-pane label="地理片区" name="regions">
-                            <jsp:include page="../dictionaryManage/regions.jsp"/>
-                        </el-tab-pane>
-                        <el-tab-pane label="行政区" name="district">
-                            <jsp:include page="../dictionaryManage/district.jsp"/>
-                        </el-tab-pane>
+                    <div>
+                        <div class="app-main-top"><span class="header-search-left">字典参数</span></div>
+                        <div>
+                            <el-tabs v-model="activeName" type="card" @tab-click="handleClick">
+                                <el-tab-pane label="业务行政区" name="businessDistrict">
+                                    <jsp:include page="../dictionaryManage/businessDistrict.jsp"/>
+                                </el-tab-pane>
+                                <el-tab-pane label="地理片区" name="regions">
+                                    <jsp:include page="../dictionaryManage/regions.jsp"/>
+                                </el-tab-pane>
+                                <el-tab-pane label="行政区" name="district">
+                                    <jsp:include page="../dictionaryManage/district.jsp"/>
+                                </el-tab-pane>
 
-                        <el-tab-pane label="版块" name="block">
-                            <jsp:include page="../dictionaryManage/block.jsp"/>
-                        </el-tab-pane>
-                        <el-tab-pane label="地铁路线" name="line">
-                            <jsp:include page="../dictionaryManage/line.jsp"/>
-                        </el-tab-pane>
-                        <el-tab-pane label="地铁站点" name="station">
-                            <jsp:include page="../dictionaryManage/station.jsp"/>
-                        </el-tab-pane>
-                        <el-tab-pane label="门店" name="store">
-                            <jsp:include page="../dictionaryManage/store.jsp"/>
-                        </el-tab-pane>
-                        <el-tab-pane label="楼盘基本信息" name="baseinfo">
-                            <jsp:include page="../dictionaryManage/baseInfo.jsp"/>
-                        </el-tab-pane>
-                    </el-tabs>
+                                <el-tab-pane label="版块" name="block">
+                                    <jsp:include page="../dictionaryManage/block.jsp"/>
+                                </el-tab-pane>
+                                <el-tab-pane label="地铁路线" name="line">
+                                    <jsp:include page="../dictionaryManage/line.jsp"/>
+                                </el-tab-pane>
+                                <el-tab-pane label="地铁站点" name="station">
+                                    <jsp:include page="../dictionaryManage/station.jsp"/>
+                                </el-tab-pane>
+                                <el-tab-pane label="门店" name="store">
+                                    <jsp:include page="../dictionaryManage/store.jsp"/>
+                                </el-tab-pane>
+                                <el-tab-pane label="楼盘基本信息" name="baseinfo">
+                                    <jsp:include page="../dictionaryManage/baseInfo.jsp"/>
+                                </el-tab-pane>
+                            </el-tabs>
+                        </div>
+                    </div>
                 </el-main>
             </el-container>
         </el-container>
@@ -77,6 +82,7 @@
                 tableStationData: [],
                 tableStoreData: [],
                 baseInfoData: [],
+                itemIdList: [] , //需要删除的枚举项id列表
                 // 地理片区相关
                 regionsSelectQ: 'dlPq',
                 inputRegionsContent: '',
@@ -182,7 +188,7 @@
                 businessDistrictFormVisible: false,
                 stationFormVisible: false,
                 storeFormVisible: false,
-                baseInfoFormVisible: false,
+                editBaseInfoFormVisible: false,
                 addBaseInfoFormVisible: false,
                 formLabelWidth: '100px',
                 sequenceOptions: [],
@@ -675,16 +681,16 @@
                 };
                 this.storeFormVisible= true;
             },
-            addBaseInfoInfoVisible: function () {
+            addBaseInfoInfoVisible: function (item) {
                 this.baseInfoForms = [{
-                    enumID: '',
-                    enumName: '',
-                    isShow: '',
+                    enumID: item.enumID,
+                    enumName: item.enumName,
+                    isShow: item.isShow,
                     itemID: '',
                     itemName: '',
                     itemValue: '',
                     sequence: '',
-                    enumDescription: ''
+                    enumDescription: item.enumDescription
                 }],
                 this.addBaseInfoFormVisible= true;
             },
@@ -1209,7 +1215,7 @@
                 if (enumId == '') {
                     return this.$message({type: 'warning',message: '编号ID为空，请检查数据！'});
                 }
-                this.baseInfoFormVisible = true;
+                this.editBaseInfoFormVisible = true;
                 let datas = {
                     enumId: enumId,
                     isShow: true
@@ -1590,31 +1596,38 @@
 
                 });
             },
-            saveOrUpdateBaseInfoApi(formName, isAdd) {
-                let datas;
+            saveOrUpdateBaseInfoApi(formNames, isAdd) {
+                let datas, isValidate = false;
+                formNames.forEach((formName,index)=>{
+                    if (formName.itemName == '' || formName.sequence == '') {
+                        isValidate = true;
+                    }
+                })
+                if (isValidate) {
+                  return false;
+                }
                 if (isAdd) {
                     datas = {
-                        list: formName
+                        list: formNames
                     }
                 } else {
                     let updateTime = getNowFormatTime();
-                    formName.forEach((enumItem,index,formName)=>{
+                    formNames.forEach((enumItem,index,formName)=>{
                         formName[index].updateTime = updateTime;
                     });
-                    console.log(formName);
                     datas = {
-                        enumID: formName[0].enumID,
-                        itemIdList: [], //需要删除的枚举项id列表
-                        enumItemList: formName
+                        enumID: formNames[0].enumID,
+                        itemIdList: this.itemIdList , //需要删除的枚举项id列表
+                        enumItemList: formNames
                     }
                 }
-
-                const url = datas.enumID != '' ? 'enum/batchDeleteAndUpdateEnumItem' : 'enum/batchAddEnumItem';
+                console.log(datas);
+                const url = isAdd == false ? 'enum/batchDeleteAndUpdateEnumItem' : 'enum/batchAddEnumItem';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
-                        if (datas.enumID != '' && data.resultNo == 0) {
-                            this.baseInfoFormVisible = false;
+                        if (isAdd == false && data.resultNo == 0) {
+                            this.editBaseInfoFormVisible = false;
                             this.$message({
                                 type: 'success',
                                 message: '修改成功!',
@@ -1624,8 +1637,8 @@
                                     this.searchEnumItemApi();
                                 }
                             });
-                        } else if (datas.enumID == '' && data.resultNo == 0) {
-                            this.baseInfoFormVisible = false;
+                        } else if (isAdd && data.resultNo == 0) {
+                            this.addBaseInfoFormVisible = false;
                             this.$message({
                                 type: 'success',
                                 message: '保存成功!',
@@ -1647,14 +1660,6 @@
                         alert('请求失败');
                     },
                 );
-                this.$refs[formName].validate((valid) => {
-                    if (valid) {
-
-                    } else {
-                        console.log('error submit!!');
-                        return false;
-                    }
-                });
             },
             handleClick(tab, event) {
                 console.log(tab, event);
@@ -1805,25 +1810,30 @@
                     estateName: '',
                 });
             },
+            editBaseInfoCancel() {
+                this.itemIdList = [];
+                this.editBaseInfoFormVisible = false;
+            },
             removeBaseInfoFormItem(item) {
                 let index = this.baseInfoForms.indexOf(item)
-                if (index == 0) {
-                    return this.$message({type: 'warning',message: '第一条不能删除！'});
-                }
+                // if (index == 0) {
+                //     return this.$message({type: 'warning',message: '第一条不能删除！'});
+                // }
                 if (index !== -1) {
                     this.baseInfoForms.splice(index, 1)
                 }
+                this.itemIdList.push(item.itemID);
             },
-            addBaseInfoFormItem() {
+            addBaseInfoFormItem(baseInfoForm) {
                 this.baseInfoForms.push({
-                    enumID: '',
-                    enumName: '',
-                    isShow: '',
+                    enumID: baseInfoForm.enumID,
+                    enumName: baseInfoForm.enumName,
+                    isShow: baseInfoForm.isShow,
                     itemID: '',
                     itemName: '',
                     itemValue: '',
                     sequence: '',
-                    enumDescription: ''
+                    enumDescription: baseInfoForm.enumDescription
                 });
             },
 

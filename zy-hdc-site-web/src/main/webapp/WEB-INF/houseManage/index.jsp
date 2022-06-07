@@ -67,7 +67,22 @@
                             </el-row>
                             <el-row type="flex" style="padding: 10px 0;">
                                 <el-col :span="6">
-                                    <el-input size="mini" clearable placeholder="对口学校" style="width: 300px"></el-input>
+                                    <el-select
+                                            v-model="schoolID"
+                                            clearable
+                                            filterable
+                                            remote
+                                            reserve-keyword
+                                            placeholder="请输入对口学校"
+                                            :remote-method="remoteMethod"
+                                            :loading="loading" size="mini" style="width: 300px">
+                                        <el-option
+                                                v-for="item in schoolOptions"
+                                                :key="item.schoolID"
+                                                :label="item.schoolName"
+                                                :value="item.schoolID">
+                                        </el-option>
+                                    </el-select>
                                 </el-col>
                                 <el-col :span="6">
                                     <el-input size="mini" clearable placeholder="楼盘名称" v-model="estateName" style="width: 300px"></el-input>
@@ -103,8 +118,9 @@
                 <el-footer style="text-align: center;margin-top: 10px">
                     <!-- 分页 -->
                     <el-pagination
-                            @size-change="handleSizeChange"
-                            @current-change="handleCurrentChange"
+                            background
+                            @size-change="handleSizeEstateChange"
+                            @current-change="handleCurrentEstateChange"
                             :current-page="currentPage"
                             :page-sizes="[20, 30, 40, 50]"
                             :page-size="pageSize"
@@ -126,7 +142,9 @@
                 businessDistrictID: '',
                 zoneID: '',
                 lineID: '',
+                schoolID: '',
                 marketLevel: '',
+                loading: false,
                 currentPage: 1,  // 当前页码
                 pageSize: 20,  // 每页显示的行数
                 estateTableData: [],
@@ -140,6 +158,7 @@
                 estateName:'',
                 districtDistrictOptions: [],
                 regionsOptions: [],
+                schoolOptions: [],
             }
         },
 
@@ -153,7 +172,6 @@
             getEstateById(estateId) {
                 window.open('/estateManage/getEstateById?estateId='+estateId);
             },
-
             getAllBusinessDistrict() {
                 let datas = {
                     businessDistrictName: ''
@@ -172,7 +190,6 @@
                     },
                 );
             },
-
             getRegionsByBusinessDistrictID:function(businessDistrictID) {
                 let datas = {
                     businessDistrictID: businessDistrictID,
@@ -193,7 +210,6 @@
                     },
                 );
             },
-
             searchCityList() {
                 let datas = {
                 }
@@ -235,7 +251,8 @@
                 this.marketLevel = '';
                 this.propertyUsageValue = '';
                 this.zoneID = '';
-                this.searchEstateApi()
+                this.schoolID = '';
+                this.searchEstateApi();
             },
             searchEstateApi() {
                 let datas = {
@@ -243,7 +260,7 @@
                     businessDistrictID: this.businessDistrictID,
                     lineID: this.lineID,
                     zoneID: this.zoneID,
-                    schoolID: '',
+                    schoolID: this.schoolID,
                     propertyUsages: this.propertyUsageValue == '' ? [] : [this.propertyUsageValue],
                     estateName: this.estateName.trim(),
                     marketLevel: this.marketLevel,
@@ -264,25 +281,46 @@
                     },
                 );
             },
-
-            // size-change	pageSize 改变时会触发	每页条数size
-            handleSizeChange: function (size) {
+            remoteMethod(query) {
+                if (query !== '') {
+                    this.loading = true;
+                    setTimeout(() => {
+                        this.loading = false;
+                        let datas = {
+                            schoolNameMatch: query,
+                            pageIndex: 1,
+                            pageSize: 20
+                        }
+                        const url = '/estateManage/searchSchool';
+                        axios.post(url, datas).then(
+                            response => {
+                                const data = response.data;
+                                this.schoolOptions = data.result.list;
+                            }
+                        ).catch(
+                            response => {
+                                this.$message.error('请求失败');
+                            },
+                        );
+                    }, 200);
+                } else {
+                    this.schoolOptions = [];
+                }
+            },
+            handleSizeEstateChange: function (size) {
                 this.pageSize = size
                 console.log(this.pageSize) // 每页下拉显示数据
                 this.searchEstateApi();
             },
-            // current-change	currentPage 改变时会触发	当前页currentPage
-            handleCurrentChange: function (currentPage) {
+            handleCurrentEstateChange: function (currentPage) {
                 this.currentPage = currentPage
                 console.log(this.currentPage) // 点击第几页
                 this.searchEstateApi();
             },
-
             hoverEven(data) {
                 this.pickedIndex = data;
                 console.log(data)
             },
-
             jumpUrl(index) {
                 // 跳转
                 switch (index) {

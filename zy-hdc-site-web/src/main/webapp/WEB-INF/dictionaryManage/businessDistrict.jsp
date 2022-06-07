@@ -23,6 +23,7 @@
         <el-footer style="text-align: center;margin-top: 10px">
             <!-- 分页 -->
             <el-pagination
+                    background
                     @size-change="businessDistrictSizeChange"
                     @current-change="businessDistrictCurrentChange"
                     :current-page="currentPage"

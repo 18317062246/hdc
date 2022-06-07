@@ -56,16 +56,16 @@
                                     <div>行家对应：中海康城</div>
                                 </div>
                                 <div class="middle-two">
-                                    <div>官网名称：${estatePo.estateWebName}</div>
+                                    <div>官网名称：${estatePo.districtName}</div>
                                     <div>板块：${estatePo.gscopeName}</div>
                                     <div>宗地号：${estatePo.landNumber}</div>
                                     <div>竣工年代：${estatePo.completedYear}</div>
                                 </div>
                                 <div class="middle-three">
-                                    <div>官网城区：字段没找到</div>
+                                    <div>官网城区：${estatePo.estateName}</div>
                                     <div>所属大盘：${estatePo.estateName}</div>
                                     <div>物业用途：${estatePo.propertyUsagesStr}</div>
-                                    <div>指导均价：字段没找到 元/平</div>
+                                    <div>指导均价：${estatePo.avgPrice} 元/平</div>
                                 </div>
                             </div>
                             <div class="line"></div>
@@ -95,15 +95,19 @@
                                             </el-col>
                                         </el-row>
                                         <el-row :gutter="10">
-                                            <el-col :span="4"><el-form-item label="建筑类型:"><span style="font-size: 12px">${estatePo.architectureType}</span></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="建筑类型:">
+                                                <span style="font-size: 12px">${estatePo.architectureType}</span>
+                                            </el-form-item></el-col>
                                             <el-col :span="4"><el-form-item label="建筑结构:"><span style="font-size: 12px">${estatePo.architecturalStructure}</span></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="建筑面积:"><span style="font-size: 12px">${estatePo.buildingArea}平</span></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="建筑面积:">
+                                                <span style="font-size: 12px">${estatePo.buildingArea}平</span>
+                                            </el-form-item></el-col>
                                             <el-col :span="4"><el-form-item label="占地面积:"><span style="font-size: 12px">${estatePo.coverArea}平</span></el-form-item></el-col>
                                         </el-row>
                                         <el-row :gutter="10">
                                             <el-col :span="4"><el-form-item label="产证地址:"><span style="font-size: 12px">${estatePo.certAddress}</span></el-form-item></el-col>
                                             <el-col :span="4"><el-form-item label="产权年限:"><span style="font-size: 12px">${estatePo.propertyRightYears}</span></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="车位数量:"><span style="font-size: 12px">字段没找到</span></el-form-item></el-col>
+                                            <el-col :span="4"><el-form-item label="车位数量:"><span style="font-size: 12px">${estatePo.parkingSpace}</span></el-form-item></el-col>
                                             <el-col :span="4"><el-form-item label="停车费:"><span style="font-size: 12px">${estatePo.parkingFee}元/月</span></el-form-item></el-col>
                                         </el-row>
                                         <el-row :gutter="10">
@@ -124,7 +128,7 @@
                                             <el-col :span="4"><el-form-item label="燃气:"><span style="font-size: 12px">${estatePo.gasType}</span></el-form-item></el-col>
                                         </el-row>
                                         <el-row>
-                                            <el-col :span="24"><el-form-item label="楼盘概况:"><span style="font-size: 12px">${estatePo.estateDESC}</span></el-form-item></el-col>
+                                            <el-col :span="24"><el-form-item label="楼盘概况:"><span style="font-size: 12px">${estatePo.estateFeature}</span></el-form-item></el-col>
                                         </el-row>
                                     </el-form>
                                 </el-tab-pane>
@@ -139,12 +143,9 @@
                                             <el-col :span="4"><el-form-item label="物业等级:">${estatePo.uplinkInfo.propertyLevel}</el-form-item></el-col>
                                             <el-col :span="4"><el-form-item label="土地用途:">${estatePo.landUsage}</el-form-item></el-col>
                                             <el-col :span="4"><el-form-item label="电梯品牌:">${estatePo.uplinkInfo.elevatorBrand}</el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="电梯数量:">字段待确定</el-form-item></el-col>
                                         </el-row>
                                         <el-row :gutter="10">
-                                            <el-col :span="4">
-                                                <el-form-item label="网   络:">${estatePo.uplinkInfo.network}</el-form-item>
-                                            </el-col>
+                                            <el-col :span="4"><el-form-item label="网   络:">${estatePo.uplinkInfo.network}</el-form-item></el-col>
                                             <el-col :span="4"><el-form-item label="外   墙:">${estatePo.uplinkInfo.wallOut}</el-form-item></el-col>
                                             <el-col :span="4"><el-form-item label="空调系统:">${estatePo.uplinkInfo.elevatorBrand}</el-form-item></el-col>
                                             <el-col :span="4"><el-form-item label="空调类型:">${estatePo.uplinkInfo.airConditioningType}</el-form-item></el-col>
@@ -164,7 +165,7 @@
                                             <el-col :span="24">
                                                 <el-form-item label="备注:">
                                                    <span style="font-size: 12px">
-                                                       字段待确定
+                                                       ${estatePo.estateDESC}
                                                    </span>
                                                 </el-form-item>
                                             </el-col>
@@ -175,7 +176,7 @@
                                     <el-table :data="tableBuildingData" stripe style="width: 100%" size="mini">
                                         <el-table-column prop="buildingName" label="栋座名称">
                                             <template slot-scope="scope">
-                                                <el-button type="text" size="mini" @click="searchBuildingFloor(scope.row.buildingID)">
+                                                <el-button type="text" size="mini" @click="searchBuildingFloor(scope.row.buildingID,scope.row.buildingName)">
                                                     {{scope.row.buildingName}}
                                                 </el-button>
                                             </template>
@@ -208,8 +209,9 @@
                                     <el-footer style="text-align: center;margin-top: 10px">
                                         <!-- 分页 -->
                                         <el-pagination
-                                                @size-change="handleSizeChange"
-                                                @current-change="handleCurrentChange"
+                                                background
+                                                @size-change="handleSizeBuildingChange"
+                                                @current-change="handleCurrentBuildingChange"
                                                 :current-page="currentPage"
                                                 :page-sizes="[5, 10]"
                                                 :page-size="pageSize"
@@ -355,12 +357,12 @@
                                 <el-table-column fixed="right" label="操作" width="100">
                                     <template slot-scope="scope">
                                         <el-button type="text" size="mini" @click="editBuildingFloor(scope.row.floorID)">编辑</el-button>
-                                        <el-button type="text" size="mini" @click="deleteBuildingFloor(scope.row.buildingID,scope.row.floorID)">删除</el-button>
+<%--                                        <el-button type="text" size="mini" @click="deleteBuildingFloor(scope.row.buildingID,scope.row.floorID)">删除</el-button>--%>
                                     </template>
                                 </el-table-column>
                             </el-table>
                         </el-dialog>
-                        <el-dialog :title="buildingForm.buildingName" :visible.sync="buildingFloorInfoVisible">
+                        <el-dialog :title='buildingFloorForm.floorName + "层"' :visible.sync="buildingFloorInfoVisible">
                             <el-form :model="buildingFloorForm" :ref="buildingFloorForm" label-position="top">
                                 <el-row type="flex">
                                     <el-col>
@@ -430,8 +432,17 @@
                         <el-dialog title="绑定对口学校" :visible.sync="estateSchoolVisible">
                             <el-form :model="schoolForm">
                                 <el-form-item label="学校信息" :label-width="formLabelWidth">
-                                    <el-select v-model="schoolForm.schoolID" placeholder="请选择学校信息">
-                                        <el-option v-for="school in estateSchools"
+                                    <el-select
+                                            v-model="schoolForm.schoolID"
+                                            multiple
+                                            filterable
+                                            remote
+                                            reserve-keyword
+                                            placeholder="请输入对口学校"
+                                            :remote-method="remoteSchoolMethod"
+                                            :loading="loading" size="mini" style="width: 300px">
+                                        <el-option
+                                                v-for="school in estateSchools"
                                                 :key="school.schoolID"
                                                 :label="school.schoolName"
                                                 :value="school.schoolID">
@@ -772,7 +783,7 @@
                     },
                 );
             },
-            searchBuildingFloor: function (buildingId) {
+            searchBuildingFloor: function (buildingId, buildingName) {
                 this.buildingDetailInfoVisible = true;
                 let datas = {
                     buildingId: buildingId
@@ -782,6 +793,7 @@
                     response => {
                         const result = response.data.result;
                         this.tableBuildingDetailData = result;
+                        this.buildingForm.buildingName = buildingName;
                     }
                 ).catch(
                     response => {
@@ -843,7 +855,6 @@
                     case 'school':
                         this.estateId = this.$refs.estateID.value;
                         this.searchEstateSchoolApi();
-                        this.searchSchool();
                         break
                 }
             },
@@ -923,7 +934,7 @@
             addEstateSchool: function(schoolId) {
                 let datas = {
                     estateId: this.estateId,
-                    schoolIds: [schoolId]
+                    schoolIds: schoolId
                 }
                 const url = '/estateManage/addEstateSchool';
                 axios.post(url, datas).then(
@@ -952,32 +963,40 @@
                     },
                 );
             },
-
             //学校信息 下拉使用，只显示20条
-            searchSchool() {
-                let datas = {
-                    pageIndex: 1,
-                    pageSize: 20
+            remoteSchoolMethod(query) {
+                if (query !== '') {
+                    this.loading = true;
+                    setTimeout(() => {
+                        this.loading = false;
+                        let datas = {
+                            schoolNameMatch: query,
+                            pageIndex: 1,
+                            pageSize: 20
+                        }
+                        const url = '/estateManage/searchSchool';
+                        axios.post(url, datas).then(
+                            response => {
+                                const data = response.data;
+                                this.estateSchools = data.result.list;
+                            }
+                        ).catch(
+                            response => {
+                                this.$message.error('请求失败');
+                            },
+                        );
+                    }, 200);
+                } else {
+                    this.estateSchools = [];
                 }
-                const url = '/estateManage/searchSchool';
-                axios.post(url, datas).then(
-                    response => {
-                        const data = response.data;
-                        this.estateSchools = data.result.list;
-                    }
-                ).catch(
-                    response => {
-                        this.$message.error('请求失败');
-                    },
-                );
             },
-            handleSizeChange: function (size) {
+            handleSizeBuildingChange: function (size) {
                 this.pageSize = size
                 console.log(this.pageSize) // 每页下拉显示数据
                 this.searchBuildingApi();
             },
 
-            handleCurrentChange: function (currentPage) {
+            handleCurrentBuildingChange: function (currentPage) {
                 this.currentPage = currentPage
                 console.log(this.currentPage) // 点击第几页
                 this.searchBuildingApi();

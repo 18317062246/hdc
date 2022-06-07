@@ -38,6 +38,7 @@
         <el-footer style="text-align: center;margin-top: 10px">
             <!-- 分页 -->
             <el-pagination
+                    background
                     @size-change="storeSizeChange"
                     @current-change="storeCurrentChange"
                     :current-page="currentPage"
