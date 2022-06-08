@@ -115,16 +115,18 @@ public class EnumItemDao implements IBaseDao<EnumItemPo, Integer> {
      * 批量更新和删除
      */
     public Boolean batchDeleteAndUpdate(List<EnumItemPo> updateEnumItemList, List<Integer> deleteIds) {
-        if (CollectionUtils.isEmpty(deleteIds) || CollectionUtils.isEmpty(updateEnumItemList)) {
-            return false;
-        }
+
         try {
-            enumItemMapper.batchDelete(deleteIds);
-            for (EnumItemPo item : updateEnumItemList) {
-                item.setUpdateTime(new Date());
-                item.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-                item.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
-                enumItemMapper.updateById(item);
+            if (!CollectionUtils.isEmpty(deleteIds)) {
+                enumItemMapper.batchDelete(deleteIds);
+            }
+            if (!CollectionUtils.isEmpty(updateEnumItemList)) {
+                for (EnumItemPo item : updateEnumItemList) {
+                    item.setUpdateTime(new Date());
+                    item.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+                    item.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
+                    enumItemMapper.updateById(item);
+                }
             }
         } catch (Exception ex) {
             log.error("batchDeleteAndUpdate" + ex);
