@@ -102,13 +102,6 @@ public class StoreService {
         {
             throw new RuntimeException(ResultCode.StoreOutofDate.getCode().toString());
         }
-        List<EstateStorePo> houseList = request.getModel().getHouseList();
-        request.getModel().setHouseList(
-                 houseList.stream().
-                         collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
-                                 new TreeSet<>(Comparator.comparing(EstateStorePo::getEstateID))),
-                                 ArrayList<EstateStorePo>::new))
-        );
         Integer integer = storeDao.updateById(request.getModel());
         if (!request.getModel().getStoreName().equals(storeInDb.getStoreName()))
         {

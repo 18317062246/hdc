@@ -20,6 +20,11 @@ public class StorePo<StoreStatusEnum> {
     public Integer storeID;
 
     /**
+     * 小区楼盘id
+     **/
+    public List<Integer> estateIds;
+
+    /**
      * 主营小区列表
      **/
     public List<EstateStorePo> houseList;

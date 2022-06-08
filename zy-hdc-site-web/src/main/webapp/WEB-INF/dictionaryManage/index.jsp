@@ -58,6 +58,7 @@
         el: '#app',
         data() {
             return {
+                loading: false,
                 pickedIndex: 3,
                 listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '小区图管理', '户型图管理', '操作日志', '回收站'],
                 activeName: 'businessDistrict',
@@ -178,8 +179,9 @@
                     districtName: '',
                     storeHonorString: '',
                     statusString: '',
-                    houseList: [{estateID:'',estateName:'',storeID:''}],
+                    estateIds: [],
                 },
+                estateOptions: [],
                 seeStoreDetailVisible: false,
                 lineFormVisible: false,
                 blockDetail: false,
@@ -319,9 +321,37 @@
                     this.searchStoreApi();
                 }
             },
+            //小区楼盘信息下拉使用，只显示20条
+            remoteEstateMethod(query) {
+                if (query !== '') {
+                    this.loading = true;
+                    setTimeout(() => {
+                        this.loading = false;
+                        let datas = {
+                            estateName: query.trim(),
+                            pageIndex: this.currentPage,
+                            pageSize: 20
+                        }
+                        // 发ajax请求，用以获取数据
+                        const url = '/estateManage/searchEstate';
+                        axios.post(url, datas).then(
+                            response => {
+                                const result = response.data.result;
+                                this.estateOptions = result.list;
+                            }
+                        ).catch(
+                            response => {
+                                alert('请求失败');
+                            },
+                        );
+                    }, 200);
+                } else {
+                    this.estateOptions = [];
+                }
+            },
             searchEnumApi() {
                 let datas = {
-                    IsShow: true
+                    isShow: true
                 }
                 const url = 'enum/searchEnum';
                 axios.post(url, datas).then(
@@ -337,7 +367,7 @@
             },
             searchEnumItemApi() {
                 let datas = {
-                    IsShow: true
+                    isShow: true
                 }
                 const url = 'enum/searchEnumItem';
                 axios.post(url, datas).then(
@@ -677,7 +707,7 @@
                     districtID: '',
                     districtName: '',
                     storeHonorString: '',
-                    houseList: [{estateID:'',estateName:'',storeID:''}]
+                    estateIds: []
                 };
                 this.storeFormVisible= true;
             },
@@ -755,7 +785,8 @@
                     response => {
                         const data = response.data;
                         if (data.resultNo == 0) {
-                            this.storeForm = data.result
+                            this.storeForm = data.result;
+                            this.estateOptions = data.result.houseList;
                             this.getGScopeByDistrictId(this.storeForm.districtID);
                         }
                     }
@@ -1549,7 +1580,7 @@
                                 gscopeID: formName.gscopeID,
                                 latitudes: formName.latitudes,
                                 longitudes: formName.longitudes,
-                                houseList: formName.houseList,
+                                estateIds: formName.estateIds,
                                 updateTime: updateTime
                             }
                         }
@@ -1797,19 +1828,6 @@
                 this.pickedIndex = data;
             },
 
-            removeDomain(item) {
-                let index = this.storeForm.houseList.indexOf(item)
-                if (index !== -1) {
-                    this.storeForm.houseList.splice(index, 1)
-                }
-            },
-            addDomain() {
-                this.storeForm.houseList.push({
-                    storeID: '',
-                    estateID: '',
-                    estateName: '',
-                });
-            },
             editBaseInfoCancel() {
                 this.itemIdList = [];
                 this.editBaseInfoFormVisible = false;

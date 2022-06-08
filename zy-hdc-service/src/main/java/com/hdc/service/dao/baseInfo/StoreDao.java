@@ -11,6 +11,7 @@ import com.hdc.entity.dto.request.store.DeleteStoreRequest;
 import com.hdc.entity.po.baseInfo.StorePo;
 import com.hdc.entity.po.criteria.StationCriteria;
 import com.hdc.entity.po.criteria.StoreCriteria;
+import com.hdc.entity.po.estate.EstateStorePo;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.StoreMapper;
 import org.springframework.stereotype.Component;
@@ -18,6 +19,7 @@ import org.springframework.stereotype.Component;
 import javax.annotation.Resource;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * @author wbfancy
@@ -65,7 +67,10 @@ public class StoreDao implements IBaseDao<StorePo, Integer> {
     @Override
     public StorePo getById(Integer integer) {
         StorePo byId = storeMapper.getById(integer);
-        byId.setHouseList(storeMapper.getStoreEstateRelation(integer));
+        List<EstateStorePo> estateStorePos = storeMapper.getStoreEstateRelation(integer);
+        List<Integer> estateIds = estateStorePos.stream().map(EstateStorePo::getEstateID).collect(Collectors.toList());
+        byId.setEstateIds(estateIds);
+        byId.setHouseList(estateStorePos);
         return byId;
     }
 

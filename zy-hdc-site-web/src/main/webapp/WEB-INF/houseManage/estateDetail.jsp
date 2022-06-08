@@ -440,7 +440,7 @@
                                             reserve-keyword
                                             placeholder="请输入对口学校"
                                             :remote-method="remoteSchoolMethod"
-                                            :loading="loading" size="mini" style="width: 300px">
+                                            :loading="loading" size="small" style="width: 300px">
                                         <el-option
                                                 v-for="school in estateSchools"
                                                 :key="school.schoolID"

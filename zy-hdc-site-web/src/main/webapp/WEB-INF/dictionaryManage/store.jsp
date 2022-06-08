@@ -96,10 +96,23 @@
 
             <el-row type="flex">
                 <el-col>
-                    <el-form-item v-for="(domain, index) in storeForm.houseList" label="主营小区" :key="domain.estateID" :label-width="formLabelWidth">
-                        <el-input v-model="domain.estateName" style="width: 200px"></el-input>
-                        <el-button @click="addDomain()" size="small" type="danger" icon="el-icon-plus" circle></el-button>
-                        <el-button @click.prevent="removeDomain(domain)" size="small" type="danger" icon="el-icon-delete" circle></el-button>
+                    <el-form-item label="主营小区" :label-width="formLabelWidth">
+                        <el-select
+                                v-model="storeForm.estateIds"
+                                multiple
+                                filterable
+                                remote
+                                reserve-keyword
+                                placeholder="请输入主营小区"
+                                :remote-method="remoteEstateMethod"
+                                :loading="loading" style="width: 300px">
+                            <el-option
+                                    v-for="estate in estateOptions"
+                                    :key="estate.estateID"
+                                    :label="estate.estateName"
+                                    :value="estate.estateID">
+                            </el-option>
+                        </el-select>
                     </el-form-item>
                 </el-col>
             </el-row>
