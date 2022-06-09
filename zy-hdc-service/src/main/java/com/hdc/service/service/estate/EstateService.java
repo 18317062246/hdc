@@ -304,7 +304,10 @@ public class EstateService {
         //判断所有栋座（住宅）是否存在不为禁增、禁删、禁增的状态，存在则置null，便于前端清洗后锁定置不可用状态
         for (BuildingPo building : bulidings) {
             if (building.getDenyAdd() != null && building.getDenyDelete() != null) {
-                if (building.getBuildingType().equals(buildingTypeItemId) && (!building.getDenyAdd() || !building.getDenyDelete())) {
+                if (building.getBuildingType()!=null &&
+                        building.getBuildingType().equals(buildingTypeItemId) &&
+                        ((building.getDenyAdd()!=null && !building.getDenyAdd())
+                                || (building.getDenyDelete()!=null && !building.getDenyDelete()))) {
                     estate.setLockFlag(null);
                     break;
                 }

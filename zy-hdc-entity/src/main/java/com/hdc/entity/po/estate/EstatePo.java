@@ -352,17 +352,17 @@ public class EstatePo {
     /**
      * 是否户型图锁定
      **/
-    public Boolean isHouseTypeImgLock;
+    public Boolean isHouseTypeImgLock = false;
 
     /**
      * 是否动态楼盘
      **/
-    public Boolean isDynamicEstate;
+    public Boolean isDynamicEstate = false;
 
     /**
      * 是否公盘
      **/
-    public Boolean isPublic;
+    public Boolean isPublic = false;
 
     /**
      * 禁止放盘
@@ -412,17 +412,17 @@ public class EstatePo {
     /**
      * 清洗后是否锁定
      **/
-    public Boolean isLock;
+    public Boolean isLock = false;
 
     /**
      * 是否锁定
      **/
-    public Boolean lockFlag;
+    public Boolean lockFlag = false;
 
     /**
      * 是否回收站
      **/
-    public Boolean isRecycleBin;
+    public Boolean isRecycleBin = false;
 
 
     /**
@@ -500,17 +500,17 @@ public class EstatePo {
     /**
      * 是否同步cces
      **/
-    public Boolean syncCCES;
+    public Boolean syncCCES = false;
 
     /**
      * 是否同步联动新盘
      **/
-    public Boolean syncLianDong;
+    public Boolean syncLianDong = false;
 
     /**
      * 是否同步房友圈
      **/
-    public Boolean syncFangYouQuan;
+    public Boolean syncFangYouQuan = false;
 
     /**
      * 规划户数
@@ -520,7 +520,7 @@ public class EstatePo {
     /**
      * 是否新盘(仅二手使用)
      **/
-    public Boolean isNewEstate;
+    public Boolean isNewEstate = false;
 
     /**
      * 代理开始时间

@@ -73,6 +73,7 @@
                                     </th>
                                     <th>栋座名称</th>
                                     <th>物业用途</th>
+                                    <th>划盘用途</th>
                                     <th>起始层</th>
                                     <th>总层数</th>
                                     <th>梯/户</th>
@@ -396,15 +397,26 @@
                                         </div>
                                         <div class="layui-inline">
                                             <p>梯户数</p>
-                                            <input type="text" placeholder=""  name="elevatorRoomNumber[{{= id}}]"   class="layui-input inputWidth" />
+                                            <input type="text" placeholder="" style="width: 125px !important;" name="elevatorNumber[{{= id}}]"   class="layui-input inputWidth" />
+                                            <p class="square2">梯</p>
                                         </div>
-
+                                        <div class="layui-inline" style="    left: 42px;">
+                                            <p style="visibility:hidden">梯户数</p>
+                                            <input type="text" placeholder="" style="width: 125px !important;" name="roomNumber[{{= id}}]"   class="layui-input inputWidth" />
+                                            <p class="square2">户</p>
+                                        </div>
                                     </div>
 
                                     <div class="contentTop-four">
                                         <div class="layui-inline">
                                             <p>栋座地址</p>
-                                            <input type="text" placeholder=""   name="address[{{= id}}]"   class="layui-input inputWidth" />
+                                            <input type="text" placeholder=""   name="address[{{= id}}]"   class="address layui-input inputWidth" />
+                                        </div>
+                                        <div class="layui-inline">
+                                            <p >划盘用途</p>
+                                                <select class="" name="estateBusinessType[{{= id}}]" id="estateBusinessType[{{= id}}]"  >
+                                                    <option value="">划盘用途</option>
+                                                </select>
                                         </div>
                                     </div>
                                 </div>
@@ -726,6 +738,7 @@
                         </td>
                         <td class="editFloor" buildingid="{{= buildingID}}">{{= buildingName}}</td>
                         <td>{{= propertyUsage}}</td>
+                        <td>{{= estateBusinessType}}</td>
                         <td>{{= startFloor}}</td>
                         <td class="sumFloor" buildingid="{{= buildingID}}">{{= totalFloors}}</td>
                         <td>{{= elevatorNumber}}/{{= elevatorRoomNumber}}</td>

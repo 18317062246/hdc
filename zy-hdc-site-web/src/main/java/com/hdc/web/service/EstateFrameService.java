@@ -109,6 +109,9 @@ public class EstateFrameService {
                     buildingPo.setCertName(view.getCertName());
                     buildingPo.setCompleteYear(view.getCompleteYear());
                     buildingPo.setElevatorRoomNumber(view.getElevatorRoomNumber());
+                    buildingPo.setElevatorNumber(view.getElevatorNumber());
+                    buildingPo.setRoomNumber(view.getRoomNumber());
+                    buildingPo.setEstateBusinessType(view.getEstateBusinessType());
                     BuildingUplinkInfoPo buildingUplinkInfoPo = new BuildingUplinkInfoPo();
                     buildingUplinkInfoPo.setAddress(view.getAddress());
                     buildingPo.setUplinkInfo(buildingUplinkInfoPo);

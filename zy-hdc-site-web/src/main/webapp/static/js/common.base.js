@@ -226,9 +226,40 @@ var bindCity = function (isCheck,value,cityObj) {
     return isCheck;
 }
 
+var bindSelectEstateBusinessType=function (estateBusinessTypeName) {
+    var request={enumName: "EstateBusinessType", isShow: true};
+    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
+        var selectEstateBusinessType =$("select[name='"+estateBusinessTypeName+"']")[0];
+        console.log("select[name='"+estateBusinessTypeName+"']")
+        $(selectEstateBusinessType).html("<option value=''>划盘用途</opton>");
+        $(data.data).each(function (i, e) {
+            $(selectEstateBusinessType).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
+        });
+        layui.use('form', function () {
+            var form = layui.form;
+            form.render("select");
+        });
+    })
+}
+
+var bindRoomNoRule=function (roomNoRuleName) {
+    var request={enumName: "RoomNoRule"};
+    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
+        var roomNoRule =$("select[name='"+roomNoRuleName+"']")[0];
+        $(roomNoRule).html("<option value=''>房号规则</opton>");
+        $(data.data).each(function (i, e) {
+            $(roomNoRule).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
+        });
+        layui.use('form', function () {
+            var form = layui.form;
+            form.render("select");
+        });
+    })
+}
 
 var clearSelect = function (obj) {
     cityIDStr=cityIDStr!=null?cityIDStr: "cityID"
+
     districtIDStr=districtIDStr!=null?districtIDStr:"districtID"
     webDistrictIDStr=webDistrictIDStr!=null?webDistrictIDStr:"webDistrictID"
     zoneIDStr=zoneIDStr!=null?zoneIDStr:"zoneID"

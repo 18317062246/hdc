@@ -53,6 +53,7 @@
       ,B.CertNameFirstPY
       ,B.PropertyManagementFeeDesc
       ,B.EstateBusinessType
+      ,B.EstateBusinessTypeStr
       ,B.PropertyUsagesStr
       ,B.AirConditioningOpenTimeStr
       ,B.AirFeeDescStr

@@ -42,9 +42,14 @@ public class EstateFrameBuildingInfoView {
     /**
      * 竣工年份
      **/
-    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    @JsonFormat(pattern = "yyyy-MM-dd")
     public Date completeYear;
+
+    /**
+     * 楼盘业务类型1：住宅，2：写字楼，3：商铺
+     **/
+    public Integer estateBusinessType;
 
     /**
      * 楼梯类型 名称

@@ -55,24 +55,28 @@
                                                 <option value="">城市</option>
                                             </select>
 
-
+                                            <p class="lableTop">城区名称：</p>
+                                            <select class="selects" name="districtID" lay-verify="required" lay-reqtext="必选"  id="districtID"
+                                                    lay-filter="districtID">
+                                                <option value="">行政区</option>
+                                            </select>
                                             <p class="lableTop">官网城区：</p>
                                             <select class="selects" name="webDistrictID" lay-verify="required" lay-reqtext="必选"  id="webDistrictID"
                                                     lay-filter="webDistrictID">
                                                 <option value="">城区</option>
                                             </select>
 
-                                            <p class="lableTop">板块：</p>
-                                            <select class="selects" name="gscopeID" id="gscopeID" lay-verify="required" lay-reqtext="必选"  lay-filter="gscopeID">
-                                                <option value="">板块</option>
-                                            </select>
+
                                         </div>
 
                                         <div class="layui-inline marginRight">
-                                            <p class="lableTop">城区名称：</p>
-                                            <select class="selects" name="districtID" lay-verify="required" lay-reqtext="必选"  id="districtID"
-                                                    lay-filter="districtID">
-                                                <option value="">行政区</option>
+                                            <p class="lableTop">宗地号：</p>
+                                            <input id="landNumber" name="landNumber" type="text" placeholder=""
+                                                   class="layui-input block-input"/>
+
+                                            <p class="lableTop">板块：</p>
+                                            <select class="selects" name="gscopeID" id="gscopeID" lay-verify="required" lay-reqtext="必选"  lay-filter="gscopeID">
+                                                <option value="">板块</option>
                                             </select>
 
                                             <p class="lableTop">地理片区：</p>
@@ -80,9 +84,7 @@
                                                 <option value="">地理片区</option>
                                             </select>
 
-                                            <p class="lableTop">宗地号：</p>
-                                            <input id="landNumber" name="landNumber" type="text" placeholder=""
-                                                   class="layui-input block-input"/>
+
                                         </div>
                                     </div>
                                 </div>
@@ -107,8 +109,12 @@
                                             </select>
 
                                             <p class="lableTop">房号规则：</p>
-                                            <input type="text" id="roomNoRule" name="roomNoRule" placeholder=""
-                                                   class="layui-input inputWidth block-input"/>
+                                            <div class="selects-div-large">
+                                            <select class="selects" name="roomNoRule" lay-verify="required" lay-reqtext="必选"  id="roomNoRule" lay-verify=""
+                                                    lay-filter="roomNoRule">
+                                                <option value="">房号规则</option>
+                                            </select>
+                                            </div>
                                         </div>
 
                                         <div class="layui-inline">

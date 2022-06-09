@@ -86,4 +86,20 @@ public class EstateFrameBuildingDetailView {
     public String address;
 
     private Integer selectStairType;
+
+    /**
+     * 电梯数
+     **/
+    public Integer elevatorNumber;
+
+    /**
+     * 房间数
+     **/
+    public Integer roomNumber;
+
+    /**
+     * 楼盘业务类型1：住宅，2：写字楼，3：商铺
+     **/
+    public Integer estateBusinessType;
+
 }
