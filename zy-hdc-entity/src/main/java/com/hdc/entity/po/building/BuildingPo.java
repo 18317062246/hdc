@@ -177,7 +177,7 @@ public class BuildingPo {
     /**
      * 是否允许继承修改
      **/
-    public Boolean isInheritUpdate;
+    public Boolean isInheritUpdate = false;
 
     /**
      * 是否回收站
@@ -218,7 +218,7 @@ public class BuildingPo {
     /**
      * 是否公租房
      **/
-    public Boolean isPublicHouse;
+    public Boolean isPublicHouse = false;
 
     /**
      * 端口集合
@@ -292,7 +292,7 @@ public class BuildingPo {
     /**
      * 禁止修改
      **/
-    public Boolean denyUpdateFloor;
+    public Boolean denyUpdateFloor = false;
     /**
      * 附加工商写字楼信息
      **/
@@ -301,6 +301,10 @@ public class BuildingPo {
      * 楼盘业务类型1：住宅，2：写字楼，3：商铺
      **/
     public Integer estateBusinessType;
+    /**
+     * 楼盘业务类型1：住宅，2：写字楼，3：商铺
+     **/
+    public String estateBusinessTypeStr;
 
     /**
      * 空调开放时间 取楼层集合去重
