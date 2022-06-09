@@ -300,7 +300,7 @@ public class ConvertUtils {
             view.setBuildingName(model.getBuildingName());
             view.setPropertyUsage(model.getPropertyUsagesStr());
             view.setStartFloor(model.getStartFloor());
-            view.setEstateBusinessType(model.getEstateBusinessType());
+            view.setEstateBusinessType(model.getEstateBusinessTypeStr());
             view.setTotalFloors(model.getTotalFloors());
             view.setElevatorNumber(model.getElevatorNumber()==null?0:model.getElevatorNumber());
             view.setElevatorRoomNumber(model.getElevatorRoomNumber()==null?0:model.getElevatorRoomNumber());
@@ -308,7 +308,7 @@ public class ConvertUtils {
             view.setStairTypeName(model.getStairTypeName());
             view.setDenyAdd(BoolToCString(model.getDenyAdd()) );
             view.setDenyDelete(BoolToCString(model.getDenyDelete()));
-            view.setRoomNumber(model.getRoomNumber());
+            view.setRoomNumber(model.getRoomNumber()==null?0: model.getRoomNumber());
             return view;
         };
         return DataResultPageInfoToPagingResult(dataResult, callbackFunction);
