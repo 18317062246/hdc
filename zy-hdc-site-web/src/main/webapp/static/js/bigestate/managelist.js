@@ -84,8 +84,6 @@ $(function () {
 			bindBusinessZone(true, data.value, null,$("select[name='selectZone']")[0]);
 		});
 
-
-
 		form.on('checkbox(cbxChooseAll)', function (data) {
 			var child = $(data.elem).parents('table').find('tbody input[type="checkbox"]');
 			child.each(function (index, item) {

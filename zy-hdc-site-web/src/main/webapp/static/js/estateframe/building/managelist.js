@@ -694,20 +694,6 @@ $(function () {
             })
         }
 
-        var bindSelectEstateBusinessType=function () {
-            var request={enumName: "EstateBusinessType", isShow: true};
-            ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
-                var selectEstateBusinessType =$("select[name='estateBusinessType']")[0];
-                $(selectEstateBusinessType).html("<option value=''>划盘用途</opton>");
-                $(data.data).each(function (i, e) {
-                    $(selectEstateBusinessType).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
-                });
-                layui.use('form', function () {
-                    var form = layui.form;
-                    form.render("select");
-                });
-            })
-        }
 
         var queryBuildingFloorList = function (data, first, callback) {
             if (first == true) {
@@ -841,7 +827,7 @@ $(function () {
                 content: $(".tableEditHtml").html()
             });
             bindSelectPropertyUsage();
-            bindSelectEstateBusinessType();
+            bindSelectEstateBusinessType("estateBusinessType");
             //取消添加地理片区
             $(".cancelAdd").click(function () {
                 layer.close(index);
@@ -878,7 +864,7 @@ $(function () {
                 content: $(".addEstateHtml").html()
             });
             bindSelectPropertyUsage();
-            bindSelectEstateBusinessType();
+            bindSelectEstateBusinessType("estateBusinessType");
             //取消添加地理片区
             $(".cancelAdd").click(function () {
                 layer.close(index);
@@ -917,7 +903,7 @@ $(function () {
                 content: $(".batchEditTwoHtml").html()
             });
             bindSelectPropertyUsage();
-            bindSelectEstateBusinessType();
+            bindSelectEstateBusinessType("estateBusinessType");
             //取消添加地理片区
             $(".cancelAdd").click(function () {
                 layer.close(index);
@@ -1016,6 +1002,8 @@ var addBuildingHtmlPic = function () {
     addBuildingHtmlContent.append($("#addBuildingHtmlContentTopTmpl").tmpl({"id": radioIndex}));
     bindSelectStairType(radioIndex);
 
+    bindSelectEstateBusinessType("estateBusinessType["+radioIndex+"]");
+
     var sname='completeYear['+radioIndex+']';
     bindDate("input[name='"+sname+"']");
     radioIndex = radioIndex + 1;
@@ -1031,10 +1019,11 @@ var bindSelectStairType=function (radioIndex) {
     var request={enumName: "StairType", isShow: true};
     ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
         var sname='selectStairType['+radioIndex+']';
-        var selectPropertyUsage =$("select[name='"+sname+"']")[0];
-        $(selectPropertyUsage).html("<option value=''>楼梯类型</opton>");
+        var selectStairType =$("select[name='"+sname+"']")[0];
+        console.log("select[name='"+sname+"']")
+        $(selectStairType).html("<option value=''>楼梯类型</opton>");
         $(data.data).each(function (i, e) {
-            $(selectPropertyUsage).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
+            $(selectStairType).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
         });
         layui.use('form', function () {
             var form = layui.form;

@@ -69,6 +69,8 @@ public class CommunityInfoView {
 
     private Integer imgNum;
 
+    private String type;
+
     /**
      * 对口学校
      */

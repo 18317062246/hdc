@@ -652,12 +652,16 @@ body {
     color: #333;
     margin-bottom: 5px;
 }
-.contentTop-four input {
-    width: 675px !important;
+.contentTop-four .address {
+    width: 506px !important;
     height: 26px !important;
     border: 1px solid #E0E0E0 !important;
     border-radius: 6px !important;
     font-size: 10px;
+}
+.contentTop-four .layui-form-select input{
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
 }
 .contentTop-four p {
     font-size: 12px;
@@ -874,6 +878,22 @@ body {
     position: absolute;
     top: 36%;
     left: 93%;
+}
+
+.square2{
+    /* display: inline; */
+    border-radius: 0 6px 6px 0;
+    width: 40px;
+    height: 24px;
+    background: #F3F3F3;
+    border: 1px solid #E0E0E0;
+    text-align: center;
+    line-height: 26px;
+    font-size: 13px;
+    margin-top: 4px;
+    position: absolute;
+    top: 36%;
+    left: 100%;
 }
 #inputStyleTwo {
     width: 338px !important;

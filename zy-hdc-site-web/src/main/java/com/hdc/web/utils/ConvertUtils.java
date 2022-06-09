@@ -137,6 +137,7 @@ public class ConvertUtils {
             view.setIsLock(BoolToCString(model.getIsLock()));
             view.setPropertyNumber(model.getPropertyNumber());
             view.setImgNum(model.getImgNum());
+            view.setType(model.getIsNewEstate()!=null&& model.getIsNewEstate()?"一手":"二手");
             view.setBusinessZoneName(model.getZoneName());
             view.setEstateSchoolNum(model.getSchoolIds()==null?0: model.getSchoolIds().size());
             view.setCompleteYear(model.getCompletedYear());
@@ -299,6 +300,7 @@ public class ConvertUtils {
             view.setBuildingName(model.getBuildingName());
             view.setPropertyUsage(model.getPropertyUsagesStr());
             view.setStartFloor(model.getStartFloor());
+            view.setEstateBusinessType(model.getEstateBusinessType());
             view.setTotalFloors(model.getTotalFloors());
             view.setElevatorNumber(model.getElevatorNumber()==null?0:model.getElevatorNumber());
             view.setElevatorRoomNumber(model.getElevatorRoomNumber()==null?0:model.getElevatorRoomNumber());

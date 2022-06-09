@@ -1,7 +1,7 @@
 var tempCityID = "";
 var tempDistrictID = "";
 var tempWebDistrictID = "";
-
+var cityIDStr=null,districtIDStr=null,webDistrictIDStr=null,zoneIDStr=null,gscopeIDStr=null;
 
 $(function () {
     bindPropertyUsage($(".propertyUsage"));
