@@ -9,10 +9,7 @@ import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
@@ -33,8 +30,8 @@ public class ImageController {
     @ApiOperation(value = "上传文件")
     @PostMapping("uploadFile")
     @ResponseBody
-    public DataResult<FileResponse> uploadFile(MultipartFile request) throws IOException {
-        return DataResult.Success(imageService.uploadFile(request));
+    public DataResult<FileResponse> uploadFile(@RequestParam("file") MultipartFile file) throws IOException {
+        return DataResult.Success(imageService.uploadFile(file));
     }
 
     /**
@@ -43,7 +40,7 @@ public class ImageController {
     @ApiOperation(value = "上传图片")
     @PostMapping("uploadImg")
     @ResponseBody
-    public DataResult<FileResponse> uploadImg(MultipartFile file) throws IOException {
+    public DataResult<FileResponse> uploadImg(@RequestParam("file") MultipartFile file) throws IOException {
         return DataResult.Success(imageService.uploadImg(file));
     }
 }

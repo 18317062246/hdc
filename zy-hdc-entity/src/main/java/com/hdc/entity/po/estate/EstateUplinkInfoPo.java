@@ -70,7 +70,7 @@ public class EstateUplinkInfoPo {
     /**
      * 可注册公司
      **/
-    public Boolean isRegisterCompany;
+    public Boolean isRegisterCompany= false;
     /**
      * 知名公司
      **/

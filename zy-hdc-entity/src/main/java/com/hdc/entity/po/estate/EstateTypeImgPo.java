@@ -86,7 +86,7 @@ public class EstateTypeImgPo {
     /**
      * 是否主力户型
      **/
-    public Boolean isMain;
+    public Boolean isMain= false;
 
     /**
      * 创建时间(时间戳)

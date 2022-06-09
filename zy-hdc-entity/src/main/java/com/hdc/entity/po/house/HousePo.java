@@ -51,7 +51,7 @@ public class HousePo {
     /**
      * 是否特殊房号
      **/
-    public Boolean isSpecialRoomNo;
+    public Boolean isSpecialRoomNo= false;
 
     /**
      * 房号产证名
@@ -77,12 +77,12 @@ public class HousePo {
     /**
      * 是否一手
      **/
-    public Boolean isNewHouse;
+    public Boolean isNewHouse= false;
 
     /**
      * 是否双拼
      **/
-    public Boolean isDuplexHouse;
+    public Boolean isDuplexHouse= false;
 
     /**
      * 房屋用途
@@ -207,7 +207,7 @@ public class HousePo {
     /**
      * 是否关联户型图
      **/
-    public Boolean isHouseTypeImgLinked;
+    public Boolean isHouseTypeImgLinked= false;
 
     /**
      * 创建用户
@@ -246,7 +246,7 @@ public class HousePo {
     /**
      * 是否允许修改房号
      **/
-    public Boolean isNotUpdateRoomNo;
+    public Boolean isNotUpdateRoomNo= false;
 
     /**
      * 起始楼层
@@ -256,7 +256,7 @@ public class HousePo {
     /**
      * 是否公租房
      **/
-    public Boolean isPublicHouse;
+    public Boolean isPublicHouse= false;
     /**
      * 得房率
      **/

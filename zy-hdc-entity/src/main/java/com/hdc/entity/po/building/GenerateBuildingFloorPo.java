@@ -88,11 +88,11 @@ public class GenerateBuildingFloorPo {
     /**
      * 只租不售
      **/
-    public Boolean isOnlyRent;
+    public Boolean isOnlyRent= false;
     /**
      * 禁止放盘
      **/
-    public Boolean noPublic;
+    public Boolean noPublic= false;
     /**
      * 删除状态
      **/
