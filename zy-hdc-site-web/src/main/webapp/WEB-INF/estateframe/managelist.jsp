@@ -58,7 +58,7 @@
                         </div>
                         <div class="layui-inline selects-div-middle" >
                             <select class="selects" name="selectPropertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
-                                <option value="-1">物业类型</option>
+                                <option value="">物业类型</option>
                             </select>
                         </div>
                         <div class="layui-inline selects-div">

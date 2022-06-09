@@ -122,6 +122,7 @@
                                             <p class="lableTop">指导均价：</p>
                                             <input id="avgPrice" name="avgPrice" type="text" placeholder=""
                                                    class="layui-input block-input"/>
+                                            <p class="square2">元/平</p>
 
                                             <p class="lableTop">行家对应楼盘：</p>
                                             <input type="text" id="estateExpert" name="estateExpert" placeholder=""
