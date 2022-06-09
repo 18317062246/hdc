@@ -60,7 +60,7 @@ public class EstateImgPo {
     /**
      * 是否默认图
      **/
-    public Boolean isDefault;
+    public Boolean isDefault = false;
 
     /**
      * 图片顺序

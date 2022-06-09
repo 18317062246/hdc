@@ -24,7 +24,7 @@ public class BuildingStreetPo {
      * 街道号到
      * */
     public String streetNoTo;
-    public Boolean isPrimary;
+    public Boolean isPrimary = false;
     public Integer sequence;
     /**
      *  街道号（数字）从

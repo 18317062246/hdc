@@ -86,7 +86,7 @@ public class HouseTypeImgPo {
     /**
      * 是否主力户型
      **/
-    public Boolean isMain;
+    public Boolean isMain= false;
 
 
     /**

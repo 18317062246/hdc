@@ -77,12 +77,12 @@ public class HouseApiPo{
     /**
      * 是否一手
      **/
-    public Boolean isNewHouse;
+    public Boolean isNewHouse= false;
 
     /**
      * 是否双拼
      **/
-    public Boolean isDuplexHouse;
+    public Boolean isDuplexHouse= false;
 
     /**
      * 房屋用途
@@ -192,12 +192,12 @@ public class HouseApiPo{
     /**
      * 是否锁定
      **/
-    public Boolean isLock;
+    public Boolean isLock= false;
 
     /**
      * 是否回收站
      **/
-    public Boolean isRecycleBin;
+    public Boolean isRecycleBin= false;
 
     /**
      * 是否标记删除
@@ -207,7 +207,7 @@ public class HouseApiPo{
     /**
      * 是否关联户型图
      **/
-    public Boolean isHouseTypeImgLinked;
+    public Boolean isHouseTypeImgLinked= false;
 
     /**
      * 创建用户
@@ -246,7 +246,7 @@ public class HouseApiPo{
     /**
      * 是否允许修改房号
      **/
-    public Boolean isNotUpdateRoomNo;
+    public Boolean isNotUpdateRoomNo= false;
 
     /**
      * 起始楼层
@@ -256,7 +256,7 @@ public class HouseApiPo{
     /**
      * 是否公租房
      **/
-    public Boolean isPublicHouse;
+    public Boolean isPublicHouse= false;
     /**
      * 得房率
      **/
