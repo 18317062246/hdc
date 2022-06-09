@@ -11,6 +11,7 @@ import com.hdc.entity.dto.request.estate.*;
 import com.hdc.entity.dto.request.school.SearchSchoolRequest;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
+import com.hdc.entity.po.estate.EstateFilePo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.estate.EstateSchoolPo;
 import com.hdc.entity.po.school.SchoolPo;
@@ -91,6 +92,13 @@ public class EstateService {
         result = restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_SEARCH_SCHOOL, request, result.getClass());
         return result;
     }
+
+    public DataResult<List<EstateFilePo>> getEstateFileByEstateId(GetAllEstateFileRequest request) {
+        DataResult<List<EstateFilePo>> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_GETESTATEFILEBYESTATEID, request, result.getClass());
+        return result;
+    }
+
 
 
 

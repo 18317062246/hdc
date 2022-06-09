@@ -193,10 +193,10 @@
                                         <el-table-column prop="airConditioningOpenTime" label="空调开放时间"></el-table-column>
                                         <el-table-column prop="airFeeDesc" label="空调加班费"></el-table-column>
                                         <el-table-column prop="roomNumber" label="房间"></el-table-column>
-                                        <el-table-column prop="buildingSchools" label="对口学校">
+                                        <el-table-column label="对口学校">
                                             <template slot-scope="scope">
                                                 <div v-for="(val,index) in scope.row.buildingSchools" :key="index">
-                                                    <div>{{val.schoolName+','}}</div>
+                                                    <div>{{val.schoolName+'\n'}}</div>
                                                 </div>
                                             </template>
                                         </el-table-column>
@@ -274,17 +274,38 @@
                                 </el-tab-pane>
                                 <el-tab-pane label="楼书" name="ls">
                                     <el-upload
-                                            class="upload-demo"
-                                            action="/common/uploadFile"
+                                            ref="upload"
+                                            action
                                             :on-preview="handlePreview"
                                             :on-remove="handleRemove"
-                                            :before-remove="beforeRemove"
-                                            multiple
-                                            :limit="3"
-                                            :on-exceed="handleExceed"
-                                            :file-list="fileList">
-                                        <el-button size="small" type="primary">点击上传</el-button>
-                                        <div slot="tip" class="el-upload__tip">只能上传pdf文件</div>
+                                            :file-list="fileList"
+                                            :http-request="httpRequest"
+                                            accept="application/pdf"
+                                            :auto-upload="false">
+                                        <el-button slot="trigger" size="small" type="primary">选取文件</el-button>
+                                        <el-button style="margin-left: 10px;" size="small" type="success" @click="submitUpload">上传到服务器</el-button>
+                                        <span>只能上传pdf文件</span>
+
+                                        <div style="margin-top: 15px">
+                                            <el-table
+                                                    :data="tableEstateFileData"
+                                                    style="width: 100%">
+                                                <el-table-column
+                                                        prop="EstateFileID"
+                                                        label="楼盘文书编号"
+                                                        width="180">
+                                                </el-table-column>
+                                                <el-table-column
+                                                        prop="fileTitle"
+                                                        label="文件名称"
+                                                        width="180">
+                                                </el-table-column>
+                                                <el-table-column
+                                                        prop="filePath"
+                                                        label="文件地址">
+                                                </el-table-column>
+                                            </el-table>
+                                        </div>
                                     </el-upload>
                                 </el-tab-pane>
                                 <el-tab-pane label="楼盘优势" name="lpys">楼盘优势</el-tab-pane>
@@ -323,19 +344,28 @@
                                     <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
                                 </el-form-item>
                                 <el-form-item label="对口学校" :label-width="formLabelWidth">
-                                    <el-input type="textarea" v-model="buildingForm.buildingSchools">
-                                        <template slot-scope="scope">
-                                            <div v-for="(val,index) in scope.row.buildingSchools" :key="index">
-                                                <div>{{val.schoolName+','}}</div>
-                                            </div>
-                                        </template>
-                                    </el-input>
-                                </el-form-item>
-                                <el-form-item class="dialog-footer" style="margin-left: 500px">
-                                    <el-button @click="buildingInfoVisible = false" size="mini">取消</el-button>
-                                    <el-button type="danger" @click="updateBuilding(buildingForm)" size="mini">确定</el-button>
+                                    <el-select
+                                            v-model="buildingForm.buildingSchoolIds"
+                                            multiple
+                                            filterable
+                                            remote
+                                            reserve-keyword
+                                            placeholder="请输入对口学校"
+                                            :remote-method="remoteBuildingSchoolMethod"
+                                            :loading="buildingLoading">
+                                        <el-option
+                                                v-for="school in buildingSchoolOptions"
+                                                :key="school.schoolID"
+                                                :label="school.schoolName"
+                                                :value="school.schoolID">
+                                        </el-option>
+                                    </el-select>
                                 </el-form-item>
                             </el-form>
+                            <div slot="footer" style="text-align: center">
+                                <el-button @click="buildingInfoVisible = false">取消</el-button>
+                                <el-button type="danger" @click="updateBuilding(buildingForm)">确定</el-button>
+                            </div>
                         </el-dialog>
                         <el-dialog :title="buildingForm.buildingName" :visible.sync="buildingDetailInfoVisible" width="70%">
                             <el-table :data="tableBuildingDetailData" stripe style="width: 100%" size="mini">
@@ -423,11 +453,11 @@
                                         </el-form-item>
                                     </el-col>
                                 </el-row>
-                                <el-form-item class="dialog-footer" style="margin-left: 500px">
-                                    <el-button @click="buildingFloorInfoVisible = false" size="mini">取消</el-button>
-                                    <el-button type="danger" @click="updateBuildingFloor(buildingFloorForm)" size="mini">确定</el-button>
-                                </el-form-item>
                             </el-form>
+                            <div slot="footer" style="text-align: center">
+                                <el-button @click="buildingFloorInfoVisible = false">取消</el-button>
+                                <el-button type="danger" @click="updateBuildingFloor(buildingFloorForm)">确定</el-button>
+                            </div>
                         </el-dialog>
                         <el-dialog title="绑定对口学校" :visible.sync="estateSchoolVisible">
                             <el-form :model="schoolForm">
@@ -440,7 +470,7 @@
                                             reserve-keyword
                                             placeholder="请输入对口学校"
                                             :remote-method="remoteSchoolMethod"
-                                            :loading="loading" size="small" style="width: 300px">
+                                            :loading="loading" style="width: 300px">
                                         <el-option
                                                 v-for="school in estateSchools"
                                                 :key="school.schoolID"
@@ -468,6 +498,8 @@
         el: '#estateDetail',
         data() {
             return {
+                buildingLoading: false,
+                loading: false,
                 estateId: 0,
                 formLabelWidth: '100px',
                 buildingInfoVisible: false,
@@ -483,9 +515,17 @@
                 architectureTypes: [], // 建筑类型
                 stairTypes: [],
                 estateSchools: [],
+                buildingSchoolOptions: [],
+                estateFileFrom: {
+                    estateFileID: '',
+                    estateID: '',
+                    fileDesc: '',
+                    filePath: '',
+                    fileTitle: ''
+                },
                 schoolForm: {
                     schoolID: '',
-                    schoolName: ''
+                    schoolName: '',
                 },
                 buildingForm: {
                     architecturalStructure:'',
@@ -497,7 +537,8 @@
                     buildingNameFirstPY: '',
                     buildingNameFullPY: '',
                     buildingPeerCompanyEstates: '',
-                    buildingSchools: '',
+                    buildingSchools: [],
+                    buildingSchoolIds: [],
                     buildingType: '',
                     certName: '',
                     certNameFirstPY: '',
@@ -558,6 +599,7 @@
                     airConditioningOpenTime: '',
                     airFeeDesc: ''
                 },
+                tableEstateFileData: [],
                 tableBuildingData: [],
                 tableBuildingDetailData: [],
                 schoolData: [],
@@ -567,6 +609,9 @@
                     'https://fuss10.elemecdn.com/1/8e/aeffeb4de74e2fde4bd74fc7b4486jpeg.jpeg'
                 ],
                 fileList: [],
+                form: {
+                    goodsPic: '',
+                },
             }
         },
 
@@ -576,6 +621,53 @@
         },
 
         methods: {
+            httpRequest(param) {
+                this.uploadFile(param)
+            },
+
+            uploadChange() { // 选取了图片就进行上传
+                this.$refs.upload.submit()
+            },
+
+            // 上传文件异步方法
+            uploadFile(data) {
+                let params = new FormData()
+                params.append('file', data.file)
+                axios.post('/common/uploadFile', params, {headers: {'Content-Type': 'multipart/form-data'}}).then(
+                    response => {
+                        this.form.goodsPic = response.data.fileUrl
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                )
+            },
+            beforeUpload(file) { // 上传了图片前的校验
+                const isLt1M = file.size / 1024 / 1024 < 1
+                if (!isLt1M) {
+                    this.$message.error('上传的图片大小不能超过 1MB!')
+                }
+                const isSize = new Promise(function(resolve, reject) {
+                    const width = 800
+                    const height = 800
+                    const _URL = window.URL || window.webkitURL
+                    const img = new Image()
+                    img.onload = function() {
+                        const valid = img.width >= width && img.height >= height
+                        valid ? resolve() : reject()
+                    }
+                    img.src = _URL.createObjectURL(file)
+                }).then(() => {
+                    this.hideUpload = false
+                    if (this.$refs.upload.uploadFiles.length > 1) this.$refs.upload.uploadFiles.splice(0, 1)
+                    return file
+                }, () => {
+                    this.$message.error('上传的图片尺寸应不小于800*800px')
+                    return Promise.reject()
+                })
+                return isLt1M && isSize
+            },
             updateBuilding:function (formName) {
                 let datas = {
                     model: {
@@ -618,7 +710,7 @@
                         propertyUsages: formName.propertyUsages,
                         roomNoRule: formName.roomNoRule,
                         roomNumber: formName.roomNumber,
-                        schoolIds: formName.schoolIds,
+                        schoolIds: formName.buildingSchoolIds,
                         sequence: formName.sequence,
                         stairType: formName.stairType,
                         startFloor: formName.startFloor,
@@ -776,6 +868,15 @@
                     response => {
                         const result = response.data;
                         this.buildingForm = result.result;
+                        let buildingSchools = result.result.buildingSchools;
+                        let buildingSchoolIds = [];
+                        if (buildingSchools.length > 0) {
+                            this.buildingSchoolOptions = buildingSchools;
+                            buildingSchools.forEach((item,index) =>{
+                                buildingSchoolIds.push(item.schoolID);
+                            })
+                            this.buildingForm.buildingSchoolIds = buildingSchoolIds;
+                        }
                     }
                 ).catch(
                     response => {
@@ -855,7 +956,11 @@
                     case 'school':
                         this.estateId = this.$refs.estateID.value;
                         this.searchEstateSchoolApi();
-                        break
+                        break;
+                    case 'ls':
+                        this.estateId = this.$refs.estateID.value;
+                        this.searchLsApi();
+                        break;
                 }
             },
 
@@ -888,6 +993,22 @@
                     response => {
                         const result = response.data.result;
                         this.schoolData = result;
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+            searchLsApi() {
+                let datas = {
+                    estateID: this.estateId ,
+                }
+                const url = '/estateManage/getEstateFileByEstateId';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        this.tableEstateFileData = result;
                     }
                 ).catch(
                     response => {
@@ -990,23 +1111,46 @@
                     this.estateSchools = [];
                 }
             },
+            remoteBuildingSchoolMethod(query) {
+                if (query !== '') {
+                    this.buildingLoading = true;
+                    setTimeout(() => {
+                        this.buildingLoading = false;
+                        let datas = {
+                            schoolNameMatch: query,
+                            pageIndex: 1,
+                            pageSize: 20
+                        }
+                        const url = '/estateManage/searchSchool';
+                        axios.post(url, datas).then(
+                            response => {
+                                const data = response.data;
+                                this.buildingSchoolOptions = data.result.list;
+                            }
+                        ).catch(
+                            response => {
+                                this.$message.error('请求失败');
+                            },
+                        );
+                    }, 200);
+                } else {
+                    this.buildingSchoolOptions = [];
+                }
+            },
             handleSizeBuildingChange: function (size) {
                 this.pageSize = size
                 console.log(this.pageSize) // 每页下拉显示数据
                 this.searchBuildingApi();
             },
-
             handleCurrentBuildingChange: function (currentPage) {
                 this.currentPage = currentPage
                 console.log(this.currentPage) // 点击第几页
                 this.searchBuildingApi();
             },
-
             hoverEven(data) {
                 this.pickedIndex = data;
                 console.log(data)
             },
-
             jumpUrl(index) {
                 // 跳转
                 switch (index) {
@@ -1038,6 +1182,9 @@
                         window.location.href = '/recycleBin/estate-recycle-bin'
                         break;
                 }
+            },
+            submitUpload() {
+                this.$refs.upload.submit();
             },
             handleRemove(file, fileList) {
                 console.log(file, fileList);

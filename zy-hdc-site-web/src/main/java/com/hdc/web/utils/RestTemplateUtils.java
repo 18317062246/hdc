@@ -5,18 +5,25 @@ import com.hdc.entity.dto.ResultCode;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.web.config.AppConfig;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.io.FileUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
+import java.io.File;
 
 @Slf4j
 @Component
@@ -66,6 +73,38 @@ public class RestTemplateUtils {
 
         } catch (Exception ex) {
             log.error("请求url：" + url + ",参数" + JSONObject.toJSON(data) + "异常:" + ex.getMessage());
+            throw new RuntimeException(ResultCode.Fail.getCode().toString());
+        }
+    }
+
+
+    public <T> T postFormData(String url, MultipartFile mulFile, Class<T> classType) {
+        try {
+            url = appConfig.getServerUrl() + url;
+            HttpHeaders headers = new HttpHeaders();
+            HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
+            Cookie[] cookies = request.getCookies();
+            String token = null;
+            if (cookies != null) {
+                for (Cookie cookie : cookies) {
+                    if (cookie.getName().equals(ConstantUtils.TOKEN)) {
+                        token = cookie.getValue();
+                        break;
+                    }
+                }
+            }
+            File file = new File(mulFile.getOriginalFilename());
+            FileUtils.copyInputStreamToFile(mulFile.getInputStream(), file);
+            FileSystemResource resource = new FileSystemResource(file.getPath());
+            headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+            headers.add("token", token);
+            headers.add("cityId", String.valueOf(appConfig.getCityInfoId()));
+            MultiValueMap<String, Object> form = new LinkedMultiValueMap<>();
+            form.add("file", resource);
+            HttpEntity<MultiValueMap<String, Object>> param = new HttpEntity<>(form, headers);
+            ResponseEntity<T> resp = restTemplate.postForEntity(url, param, classType);
+            return resp.getBody();
+        } catch (Exception ex) {
             throw new RuntimeException(ResultCode.Fail.getCode().toString());
         }
     }

@@ -61,10 +61,10 @@
                     </el-option>
                 </el-select>
             </el-form-item>
-            <el-form-item class="dialog-footer" style="margin-left: 500px">
-                <el-button @click="districtFormVisible = false" size="mini">取消</el-button>
-                <el-button type="danger" @click="saveOrUpdateDistrictApi(districtForm)" size="mini">确定</el-button>
-            </el-form-item>
         </el-form>
+        <div slot="footer" style="text-align: center">
+            <el-button @click="districtFormVisible = false">取消</el-button>
+            <el-button type="danger" @click="saveOrUpdateDistrictApi(districtForm)">确定</el-button>
+        </div>
     </el-dialog>
 </div>

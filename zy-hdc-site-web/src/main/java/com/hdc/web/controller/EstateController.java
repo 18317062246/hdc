@@ -14,6 +14,7 @@ import com.hdc.entity.po.baseInfo.DistrictPo;
 import com.hdc.entity.po.baseInfo.LinePo;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
+import com.hdc.entity.po.estate.EstateFilePo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.estate.EstateSchoolPo;
 import com.hdc.entity.po.school.SchoolPo;
@@ -114,4 +115,11 @@ public class EstateController {
     public DataResult<PageInfo<SchoolPo>> searchSchool(@RequestBody SearchSchoolRequest request) {
         return estateService.searchSchool(request);
     }
+
+    @PostMapping("getEstateFileByEstateId")
+    @ResponseBody
+    public DataResult<List<EstateFilePo>> getEstateFileByEstateId(@RequestBody GetAllEstateFileRequest request) {
+        return estateService.getEstateFileByEstateId(request);
+    }
+
 }

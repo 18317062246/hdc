@@ -159,9 +159,9 @@
                 </el-col>
             </el-row>
         </el-form>
-        <div slot="footer" class="dialog-footer">
-            <el-button size="small" @click="storeFormVisible = false">取消</el-button>
-            <el-button type="danger" @click="saveOrUpdateStoreApi(storeForm)" size="mini">确定</el-button>
+        <div slot="footer" style="text-align: center">
+            <el-button @click="storeFormVisible = false">取消</el-button>
+            <el-button type="danger" @click="saveOrUpdateStoreApi(storeForm)">确定</el-button>
         </div>
     </el-dialog>
     <el-dialog title="查看门店详情" :visible.sync="seeStoreDetailVisible">

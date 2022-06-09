@@ -113,6 +113,15 @@ public class HdcServiceUrls {
 
 
 
+
+    /** 获取楼盘文书 */
+    public static final String URL_ESTATE_GETESTATEFILEBYESTATEID = "/estate/getEstateFileByEstateId";
+    /** 删除楼盘文书 */
+    public static final String URL_ESTATE_DELETEESTATEFILE = "/estate/deleteEstateFile";
+    /** 添加楼盘文书 */
+    public static final String URL_ESTATE_ADDESTATEFILE = "/estate/addEstateFile";
+
+
     public static final String URL_BUILDING_SEARCHBUILDING = "/building/searchBuilding";
 
     public static final String URL_BUILDING_GETBUILDINGBYID = "/building/getBuildingById";
