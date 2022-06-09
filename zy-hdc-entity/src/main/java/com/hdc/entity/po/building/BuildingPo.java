@@ -162,17 +162,17 @@ public class BuildingPo {
     /**
      * 禁止新增
      **/
-    public Boolean denyAdd;
+    public Boolean denyAdd = false;
 
     /**
      * 禁止修改
      **/
-    public Boolean denyUpdate;
+    public Boolean denyUpdate = false;
 
     /**
      * 禁止删除
      **/
-    public Boolean denyDelete;
+    public Boolean denyDelete = false;
 
     /**
      * 是否允许继承修改
@@ -182,7 +182,7 @@ public class BuildingPo {
     /**
      * 是否回收站
      **/
-    public Boolean isRecycleBin;
+    public Boolean isRecycleBin = false;
 
     /**
      * 是否删除
