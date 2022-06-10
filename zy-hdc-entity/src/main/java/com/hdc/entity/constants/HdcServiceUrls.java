@@ -202,6 +202,15 @@ public class HdcServiceUrls {
     public static final String URL_RECYCLEBIN_BATCHRESTOREHOUSE = "/recycleBin/batchRestoreHouse";
 
 
+    /** 学校搜索*/
+    public static final String URL_SCHOOL_SEARCHSCHOOL = "/school/searchSchool";
+    /** 学校批量删除*/
+    public static final String URL_SCHOOL_BATCHDELETE = "/school/batchDeleteSchool";
+    /** 学校ID获取招生简章*/
+    public static final String URL_SCHOOL_ADMISSIONS = "/school/searchSchoolAdmissions";
+    /** 根据ID删除招生简章*/
+    public static final String URL_SCHOOL_DELETEADMISSIONS = "/school/deleteSchoolAdmissions";
+
 
 
 

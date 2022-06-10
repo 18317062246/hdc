@@ -36,12 +36,16 @@ public class BuildingFloorPo {
     /**
      * 物业用途
      **/
-    public String PropertyUsageStr;
+    public String propertyUsageStr;
 
     /**
      * 房号规则
      **/
     public Integer roomNoRule;
+    /**
+     * 房号规则
+     **/
+    public String roomNoRuleStr;
     /**
      * 产权年限
      **/
@@ -130,4 +134,8 @@ public class BuildingFloorPo {
      * 楼盘业务类型1：住宅，2：写字楼，3：商铺
      **/
     public Integer estateBusinessType;
+    /**
+     * 楼盘业务类型1：住宅，2：写字楼，3：商铺
+     **/
+    public String estateBusinessTypeStr;
 }

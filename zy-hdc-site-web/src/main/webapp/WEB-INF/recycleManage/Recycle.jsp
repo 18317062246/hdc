@@ -39,9 +39,9 @@
                                 </el-col>
                                 <el-col :span="4">
                                     <el-select size="mini" clearable placeholder="楼盘" v-model="marketLevel">
-                                        <el-option value="1">全部</el-option>
-                                        <el-option value="2">一手代理楼盘</el-option>
-                                        <el-option value="3">二手楼盘</el-option>
+                                        <el-option value=>全部</el-option>
+                                        <el-option value=2>一手代理楼盘</el-option>
+                                        <el-option value=3>二手楼盘</el-option>
                                     </el-select>
                                 </el-col>
                                 <el-col :span="6">
@@ -49,14 +49,14 @@
                                         <el-input placeholder="请输入房源keyId" v-model="aplusId" size="mini"></el-input>
                                     </div>
                                 </el-col>
+                            </el-row>
+
+                            <el-row type="flex" style="padding: 10px 0;">
                                 <el-col :span="6">
                                     <div style="display: inline-block;width: 300px;">
                                         <el-input placeholder="请输入楼盘名称" v-model="estateNameMatch" size="mini"></el-input>
                                     </div>
                                 </el-col>
-                            </el-row>
-
-                            <el-row type="flex" style="padding: 10px 0;">
                                 <el-col :span="6">
                                     <div style="display: inline-block;width: 300px;">
                                         <el-input placeholder="请输入栋座单元" v-model="buildingNameMatch" size="mini"></el-input>
@@ -73,24 +73,39 @@
                                 </el-col>
                             </el-row>
                         </div>
+                        <el-button type="danger" size="mini" @click="batchRestore">恢复房源</el-button>
+                        <el-button type="danger" size="mini" @click="batchDelete">删除房源</el-button>
                         <!-- 下方表格 -->
                         <div class="app-main-middle">
-                            <el-table :data="RecycleTableData" stripe style="width: 100%" size="mini" @selection-change="handleSelectionChange">>
+                            <el-table
+                                    :data="RecycleTableData"
+                                    stripe
+                                    style="width: 100%"
+                                    size="mini"
+                                    @selection-change="handleSelectionChange"
+                                    ref="registTable"
+                            >
                                 <el-table-column type="selection" width="55" align="center"> </el-table-column>
                                 <el-table-column prop="districtName" label="行政区"></el-table-column>
                                 <el-table-column prop="zoneName" label="地理片区"></el-table-column>
-                                <el-table-column prop="houseID" label="房源编号"></el-table-column>
+                                <el-table-column prop="houseCode" label="房源编号"></el-table-column>
+                                <el-table-column prop="createTime" label="房源编号">
+                                    <template slot-scope="scope">
+                                        <el-button type="text" @click="newPage(scope.row.aplusId)">{{scope.row.houseCode}}</el-button>
+                                    </template>
+                                </el-table-column>
                                 <el-table-column prop="estateName" label="楼盘名称"></el-table-column>
                                 <el-table-column prop="buildingName" label="栋座单元"></el-table-column>
-                                <el-table-column prop="zoneID" label="房号"></el-table-column>
+                                <el-table-column prop="roomNo" label="房号"></el-table-column>
                                 <el-table-column prop="updateTime" label="删除时间"></el-table-column>
                                 <el-table-column prop="updateUserName" label="删除人	"></el-table-column>
                                 <el-table-column prop="createTime" label="操作">
                                     <template slot-scope="scope">
                                         <el-button @click="handleClick(scope.row)" type="text" size="small">恢复</el-button>
-                                        <el-button @click="del(true,scope.row)" type="text" size="small">删除</el-button>
+                                        <el-button @click="del(scope.row)" type="text" size="small">删除</el-button>
                                     </template>
                                 </el-table-column>
+                                <el-table-column prop="aplusId" label="aplusId" v-if="false"></el-table-column>
                             </el-table>
                         </div>
                     </div>
@@ -110,18 +125,31 @@
             </el-container>
         </el-container>
     </el-container>
-</div>
-<el-dialog
-        title="提示"
-        :visible.sync="dialogVisible"
-        width="30%"
-        :before-close="handleClose">
-    <span>这是一段信息</span>
-    <span slot="footer" class="dialog-footer">
-    <el-button @click="dialogVisible = false">取 消</el-button>
-    <el-button type="primary" @click="dialogVisible = false">确 定</el-button>
+    <%--//恢复弹出框--%>
+    <el-dialog
+            title="提示"
+            :visible.sync="restores"
+            width="30%"
+            :before-close="handleClose">
+        <span>确定要恢复选中的数据吗？</span>
+        <span slot="footer" class="dialog-footer">
+    <el-button @click="restores = false">取 消</el-button>
+    <el-button type="primary" @click="onRestore">确 定</el-button>
   </span>
-</el-dialog>
+    </el-dialog>
+    <%--//删除弹出框--%>
+    <el-dialog
+            title="提示"
+            :visible.sync="deletes"
+            width="30%"
+            :before-close="handleClose">
+        <span>确定要删除选中的数据吗？</span>
+        <span slot="footer" class="dialog-footer">
+    <el-button @click="deletes = false">取 消</el-button>
+    <el-button type="primary" @click="onDeletet">确 定</el-button>
+  </span>
+    </el-dialog>
+</div>
 </body>
 
 <script>
@@ -140,8 +168,8 @@
                 buildingNameMatch:'',
                 districts:[],
                 zones:[],
-                dialogVisible: false,
-
+                restores: false,//恢复弹框可视
+                deletes:false,//删除弹框可视
                 RecycleTableData:[],
                 RecycleTotal:0,
                 pickedIndex: 8,
@@ -257,10 +285,34 @@
                 this.searchRecycleBinApi();
             },
             handleClick(row) {
-                console.log(row);
+                let data = {};
+                data.houseIdList = [];
+                data.houseIdList.push(row.houseID);
+                axios.post('/recycleBin/batchRestoreHouse', data).then(
+                    response => {
+                        alert("删除成功");
+                        this.searchRecycleBinApi();
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
             },
-            del(status,data){
-
+            del(dataRow){
+                let data = {};
+                data.houseIdList = [];
+                data.houseIdList.push(dataRow.houseID);
+                axios.post('/recycleBin/batchDeleteHouse', data).then(
+                    response => {
+                        alert("删除成功");
+                        this.searchRecycleBinApi();
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
             },
             hoverEven(data) {
                 this.pickedIndex = data;
@@ -298,6 +350,78 @@
                         break;
                 }
             },
+            batchRestore(){
+                console.log(this.$refs.registTable.selection)
+                console.log(this.$refs.registTable.selection.length)
+                if(this.$refs.registTable.selection.length > 0){
+                    this.restores= true;
+                }else{
+                    this.opens();
+                }
+
+            },
+            batchDelete(){
+                console.log(this.$refs.registTable.selection)
+                console.log(this.$refs.registTable.selection.length)
+                if(this.$refs.registTable.selection.length > 0){
+                    this.deletes= true;
+                }else{
+                    this.opens();
+                }
+            },
+            handleClose(done) {
+                this.$confirm('确认关闭？')
+                    .then(_ => {
+                        done();
+                    })
+                    .catch(_ => {});
+            },
+            onDeletet(){
+                this.deletes = false;
+                let data = {};
+                data.houseIdList = [];
+                for (let i = 0; i < this.$refs.registTable.selection.length; i++) {
+                    data.houseIdList.push(this.$refs.registTable.selection[i].houseID)
+                }
+                axios.post('/recycleBin/batchDeleteHouse', data).then(
+                    response => {
+                        alert("删除成功");
+                        this.searchRecycleBinApi();
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+
+            },
+            onRestore(){
+                this.restores = false;
+                let data = {};
+                data.houseIdList = [];
+                for (let i = 0; i < this.$refs.registTable.selection.length; i++) {
+                    data.houseIdList.push(this.$refs.registTable.selection[i].houseID)
+                }
+                axios.post('/recycleBin/batchRestoreHouse', data).then(
+                    response => {
+                        alert("恢复成功");
+                        this.searchRecycleBinApi();
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
+            opens() {
+                this.$message({
+                    message: '请选择数据！',
+                    type: 'warning'
+                });
+            },
+            newPage(data){
+                window.open("http://10.7.11.39:11012/property/details?houseKeyId="+data)
+            }
         },
     })
 </script>
