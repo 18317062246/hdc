@@ -550,7 +550,7 @@ public class ConvertUtils {
 
             HouseTypeImgView view = new HouseTypeImgView();
             view.setImageUrl(model.getImgPath());
-            view.setRoomNumber("房型："+model.getRoomNumber()+"室"+model.getToiletNumber()+"卫"+model.getHallNumber()+"厅"+model.getBalconyNumber()+"阳");
+            view.setRoomNumber(model.getRoomNumber()+"室"+model.getToiletNumber()+"卫"+model.getHallNumber()+"厅"+model.getBalconyNumber()+"阳");
             view.setHouseTypeImgID(model.getHouseTypeImgID());
             view.setHouseTypeName(model.getHouseTypeName());
             return view;
