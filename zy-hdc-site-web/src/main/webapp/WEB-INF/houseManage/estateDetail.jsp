@@ -608,6 +608,11 @@
                         let data = response.data;
                         if (data.resultNo == 0) {
                            this.estateImages = data.result;
+                           if(data.result.length > 0) {
+                               data.result.forEach((item,index) =>{
+                                   this.srcList.push(item.imgPath);
+                               })
+                           }
                         }
                     }
                 ).catch(
