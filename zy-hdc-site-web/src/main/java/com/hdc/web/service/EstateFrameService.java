@@ -336,7 +336,7 @@ public class EstateFrameService {
 
             }
             setHouseTypeImgLinkRequest.setHouseTypeImgs(setHouseTypeImgLinkPos);
-            result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_CANCELHOUSETYPEIMGLINK, setHouseTypeImgLinkRequest, result.getClass());
+            result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_SETHOUSETYPEIMGLINK, setHouseTypeImgLinkRequest, result.getClass());
         } else {
             CancelHouseTypeImgLinkRequest cancelHouseTypeImgLinkRequest = new CancelHouseTypeImgLinkRequest();
             cancelHouseTypeImgLinkRequest.setHouseIds(request.getRoomCodes());
