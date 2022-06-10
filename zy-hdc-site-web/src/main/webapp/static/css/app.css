@@ -98,3 +98,20 @@ a {
 .el-tabs__item.is-active {
 	color: #EE6B6B;
 }
+
+.indexListBoxRow{
+	margin-top: 41px;
+	display: flex;
+	flex-wrap: wrap;
+}
+.indexList_box{
+	border-radius: 8px;
+	margin-bottom: 16px;
+	margin-right: 40px;
+	background-color: #fff;
+	width: calc((100% - 160px)/5);
+}
+
+.lastLine{
+	margin-right: 0 !important;
+}

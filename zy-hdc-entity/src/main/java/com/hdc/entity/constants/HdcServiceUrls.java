@@ -121,6 +121,8 @@ public class HdcServiceUrls {
     /** 添加楼盘文书 */
     public static final String URL_ESTATE_ADDESTATEFILE = "/estate/addEstateFile";
 
+    /** 根据楼盘id获取小区图 栋座图 */
+    public static final String URL_ESTATE_GETESTATEIMG = "/estate/getEstateImg";
 
     public static final String URL_BUILDING_SEARCHBUILDING = "/building/searchBuilding";
 

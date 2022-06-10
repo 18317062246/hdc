@@ -12,8 +12,10 @@ import com.hdc.entity.dto.request.school.SearchSchoolRequest;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.estate.EstateFilePo;
+import com.hdc.entity.po.estate.EstateImgPo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.estate.EstateSchoolPo;
+import com.hdc.entity.po.house.HouseTypeImgPo;
 import com.hdc.entity.po.school.SchoolPo;
 import com.hdc.web.utils.RestTemplateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -99,7 +101,29 @@ public class EstateService {
         return result;
     }
 
+    public DataResult<Boolean> addEstateFile(AddEstateFileRequest request) {
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_ADDESTATEFILE, request, result.getClass());
+        return result;
+    }
 
+    public DataResult<Boolean> deleteEstateFile(DeleteEstateFileRequest request) {
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_DELETEESTATEFILE, request, result.getClass());
+        return result;
+    }
+
+    public DataResult<List<EstateImgPo>> getEstateImg(GetEstateImgReguest request) {
+        DataResult<List<EstateImgPo>>  result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_GETESTATEIMG, request, result.getClass());
+        return result;
+    }
+
+    public DataResult<List<HouseTypeImgPo>> getHouseTypeImg(GetHouseTypeImgReguest request) {
+        DataResult<List<HouseTypeImgPo>>  result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_GETHOUSETYPEIMG, request, result.getClass());
+        return result;
+    }
 
 
 }

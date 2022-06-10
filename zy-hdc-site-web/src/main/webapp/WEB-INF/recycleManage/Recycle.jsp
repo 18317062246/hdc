@@ -9,9 +9,7 @@
 <body>
 <div id="app">
     <el-container>
-        <el-header style="height: 30px;">
-            <img src="/static/img/maxPic.png" style="width: 40px">
-        </el-header>
+        <jsp:include page="../include/header.jsp"/>
         <el-container class="el-container">
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
