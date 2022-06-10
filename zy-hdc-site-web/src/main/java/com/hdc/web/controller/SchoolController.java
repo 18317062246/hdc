@@ -2,10 +2,7 @@ package com.hdc.web.controller;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
-import com.hdc.entity.dto.request.school.BatchDeleteSchoolRequest;
-import com.hdc.entity.dto.request.school.DeleteSchoolAdmissionsRequest;
-import com.hdc.entity.dto.request.school.SearchSchoolAdmissionsRequest;
-import com.hdc.entity.dto.request.school.SearchSchoolRequest;
+import com.hdc.entity.dto.request.school.*;
 import com.hdc.entity.po.school.SchoolAdmissionsPo;
 import com.hdc.entity.po.school.SchoolPo;
 import com.hdc.web.service.RecycleBinService;
@@ -71,6 +68,37 @@ public class SchoolController {
     @ResponseBody
     public DataResult<Boolean> deleteSchoolAdmissions(@RequestBody DeleteSchoolAdmissionsRequest request) {
         return schoolService.deleteSchoolAdmissions(request);
+    }
+
+    /**
+     * 新增招生简章
+     */
+    @ApiOperation(value = "新增招生简章")
+    @PostMapping("addSchoolAdmissions")
+    @ResponseBody
+    public DataResult<Boolean> addSchoolAdmissions(@RequestBody AddSchoolAdmissionsRequest request) {
+        return schoolService.addSchoolAdmissions(request);
+    }
+
+    /**
+     * 根据ID获取招生简章
+     */
+    @ApiOperation(value = "根据ID获取招生简章")
+    @PostMapping("getSchoolAdmissionsById")
+    @ResponseBody
+    public DataResult<SchoolAdmissionsPo> getSchoolAdmissionsById(@RequestBody GetSchoolAdmissionsByIdRequest request) {
+        return schoolService.getSchoolAdmissionsById(request);
+    }
+
+    /**
+     * 更新招生简章
+     */
+    @ApiOperation(value = "更新招生简章")
+    @PostMapping("updateSchoolAdmissions")
+    @ResponseBody
+    public DataResult<Boolean> updateSchoolAdmissions(@RequestBody UpdateSchoolAdmissionsRequest request)
+    {
+        return schoolService.updateSchoolAdmissions(request);
     }
 
 }

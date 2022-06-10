@@ -9,9 +9,7 @@
 <body>
 <div id="app">
     <el-container>
-        <el-header style="height: 30px;">
-            <img src="/static/img/maxPic.png" style="width: 40px">
-        </el-header>
+        <jsp:include page="../include/header.jsp"/>
         <el-container class="el-container">
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
@@ -32,13 +30,13 @@
                                     </el-select>
                                 </el-col>
                                 <el-col :span="4">
-                                    <el-select size="mini" clearable placeholder="行政区" v-model="businessDistrictID" @change="getRegionsByBusinessDistrictID(businessDistrictID)">
-                                        <el-option v-for="item in districtDistrictOptions" :key="item.businessDistrictID" :label="item.businessDistrictName" :value="item.businessDistrictID"></el-option>
+                                    <el-select size="mini" clearable placeholder="行政区" v-model="districtID" @change="getGScopeByDistrictId(districtID)">
+                                        <el-option v-for="item in districtOptions" :key="item.districtID" :label="item.districtName" :value="item.districtID"></el-option>
                                     </el-select>
                                 </el-col>
                                 <el-col :span="4">
-                                    <el-select size ="mini" clearable placeholder="地理片区" v-model="zoneID">
-                                        <el-option v-for="item in regionsOptions" :key="item.zoneID" :label="item.zoneName" :value="item.zoneID"></el-option>
+                                    <el-select size="mini" clearable placeholder="版块" v-model="gscopeID">
+                                        <el-option v-for="item in gScopeOptions" :key="item.gscopeID" :label="item.gscopeName" :value="item.gscopeID"></el-option>
                                     </el-select>
                                 </el-col>
                                 <el-col :span="4">
@@ -104,7 +102,7 @@
                                     </template>
                                 </el-table-column>
                                 <el-table-column prop="districtName" label="城区"></el-table-column>
-                                <el-table-column prop="zoneName" label="地理片区"></el-table-column>
+                                <el-table-column prop="gscopeName" label="版块"></el-table-column>
                                 <el-table-column prop="detailAddress" label="地址"></el-table-column>
                                 <el-table-column prop="propertyUsagesStr" label="物业用途"></el-table-column>
                                 <el-table-column prop="buildingNum" label="栋座数"></el-table-column>
@@ -139,8 +137,8 @@
         el: '#app',
         data() {
             return {
-                businessDistrictID: '',
-                zoneID: '',
+                districtID: '',
+                gscopeID: '',
                 lineID: '',
                 schoolID: '',
                 marketLevel: '',
@@ -159,6 +157,8 @@
                 districtDistrictOptions: [],
                 regionsOptions: [],
                 schoolOptions: [],
+                districtOptions: [],
+                gScopeOptions: [],
             }
         },
 
@@ -167,8 +167,45 @@
             this.searchCityList();
             this.searchPropertyUsage();
             this.getAllBusinessDistrict();
+            this.getAllDistrict();
         },
         methods: {
+            getAllDistrict() {
+                let datas = {
+                    districtNameMatch: ''
+                }
+                const url = '/dictionaryManage/district/getAllDistrict';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.districtOptions = data.result
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                );
+            },
+            getGScopeByDistrictId:function(districtId) {
+                let datas = {
+                    districtID: districtId
+                }
+                const url = '/dictionaryManage/block/getGScopeByDistrictId';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.gScopeOptions = data.result
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                );
+            },
             getEstateById(estateId) {
                 window.open('/estateManage/getEstateById?estateId='+estateId);
             },
@@ -244,22 +281,22 @@
             },
             // 重置
             resetEstateForm() {
-                this.businessDistrictID = '';
+                this.districtID = '';
                 this.lineID = '';
                 this.cityValue = '';
                 this.estateName = '';
                 this.marketLevel = '';
                 this.propertyUsageValue = '';
-                this.zoneID = '';
+                this.gscopeID = '';
                 this.schoolID = '';
                 this.searchEstateApi();
             },
             searchEstateApi() {
                 let datas = {
                     cityId: this.cityValue,
-                    businessDistrictID: this.businessDistrictID,
+                    districtID: this.districtID,
                     lineID: this.lineID,
-                    zoneID: this.zoneID,
+                    gscopeID: this.gscopeID,
                     schoolID: this.schoolID,
                     propertyUsages: this.propertyUsageValue == '' ? [] : [this.propertyUsageValue],
                     estateName: this.estateName.trim(),
@@ -307,6 +344,7 @@
                     this.schoolOptions = [];
                 }
             },
+
             handleSizeEstateChange: function (size) {
                 this.pageSize = size
                 console.log(this.pageSize) // 每页下拉显示数据

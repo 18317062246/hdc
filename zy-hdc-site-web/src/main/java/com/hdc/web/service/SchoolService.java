@@ -48,4 +48,22 @@ public class SchoolService {
         result= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_DELETEADMISSIONS,request,result.getClass());
         return result;
     }
+
+    public DataResult<Boolean> addSchoolAdmissions(AddSchoolAdmissionsRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_ADDADMISSIONS,request,result.getClass());
+        return result;
+    }
+
+    public DataResult<SchoolAdmissionsPo> getSchoolAdmissionsById(GetSchoolAdmissionsByIdRequest request) {
+        DataResult<SchoolAdmissionsPo> result = new DataResult<SchoolAdmissionsPo>();
+        result= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_ADDADMISSIONSBYID,request,result.getClass());
+        return result;
+    }
+
+    public DataResult<Boolean> updateSchoolAdmissions(UpdateSchoolAdmissionsRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_UPDATEADMISSIONSBYID,request,result.getClass());
+        return result;
+    }
 }

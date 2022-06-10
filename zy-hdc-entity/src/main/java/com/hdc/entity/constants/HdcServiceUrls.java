@@ -121,6 +121,8 @@ public class HdcServiceUrls {
     /** 添加楼盘文书 */
     public static final String URL_ESTATE_ADDESTATEFILE = "/estate/addEstateFile";
 
+    /** 根据楼盘id获取小区图 栋座图 */
+    public static final String URL_ESTATE_GETESTATEIMG = "/estate/getEstateImg";
 
     public static final String URL_BUILDING_SEARCHBUILDING = "/building/searchBuilding";
 
@@ -208,6 +210,12 @@ public class HdcServiceUrls {
     public static final String URL_SCHOOL_ADMISSIONS = "/school/searchSchoolAdmissions";
     /** 根据ID删除招生简章*/
     public static final String URL_SCHOOL_DELETEADMISSIONS = "/school/deleteSchoolAdmissions";
+    /** 添加招生简章*/
+    public static final String URL_SCHOOL_ADDADMISSIONS = "/school/addSchoolAdmissions";
+    /** 根据ID获取招生简章*/
+    public static final String URL_SCHOOL_ADDADMISSIONSBYID = "/school/getSchoolAdmissionsById";
+    /** 更新招生简章*/
+    public static final String URL_SCHOOL_UPDATEADMISSIONSBYID = "/school/updateSchoolAdmissions";
 
 
 

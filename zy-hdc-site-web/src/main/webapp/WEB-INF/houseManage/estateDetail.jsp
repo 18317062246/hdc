@@ -240,35 +240,28 @@
                                 <el-tab-pane label="楼盘图片" name="lptp">
                                     <el-row type="flex">
                                         <el-col :span="20">
-                                            <el-button size="mini" type="danger" plain>小区图</el-button>
-                                            <el-button size="mini" type="danger" plain>平层图</el-button>
-                                            <el-button size="mini" type="danger" plain>户型图</el-button>
+                                            <el-button size="mini" type="danger" plain @click="searchEstateImgApi">小区图</el-button>
+                                            <el-button size="mini" type="danger" plain @click="searchHouseTypeImgApi">户型图</el-button>
                                         </el-col>
                                         <el-col :span="2">
                                             <el-upload
-                                                    class="upload-demo"
-                                                    action="https://jsonplaceholder.typicode.com/posts/"
+                                                    action
                                                     multiple
                                                     :limit="1">
                                                 <el-button size="mini">上传图片</el-button>
                                             </el-upload>
                                         </el-col>
-                                        <el-col :span="2">
-                                            <el-button size="mini">下载图片</el-button>
-                                        </el-col>
                                     </el-row>
-
-                                    <el-row type="flex" style="margin-top: 15px">
-                                        <el-col :span="5" v-for="(o, index) in 5" :key="o" :offset="index > 0 ? 2 : 0">
-                                            <el-card :body-style="{ padding: '0px' }">
-                                                <el-image style="width: 100px; height: 100px"
-                                                        :src="url"
-                                                        :preview-src-list="srcList">
-                                                </el-image>
-                                                <div style="padding: 14px;">
-                                                    <span>户型图</span>
-                                                </div>
-                                            </el-card>
+                                    <el-row class="indexListBoxRow">
+                                        <el-col class="indexList_box" v-for="(item,index) in estateImages"
+                                                :key="item.estateImgID"
+                                                :class="{ lastLine: (index + 1) % 5 == 0 }">
+                                        <div>
+                                            <el-image style="width: 100px; height: 100px"
+                                                      :src="item.imgPath"
+                                                      :preview-src-list="srcList">
+                                            </el-image>
+                                        </div>
                                         </el-col>
                                     </el-row>
                                 </el-tab-pane>
@@ -276,37 +269,26 @@
                                     <el-upload
                                             ref="upload"
                                             action
-                                            :on-preview="handlePreview"
-                                            :on-remove="handleRemove"
-                                            :file-list="fileList"
                                             :http-request="httpRequest"
+                                            :before-upload="beforeFileUpload"
                                             accept="application/pdf"
                                             :auto-upload="false">
                                         <el-button slot="trigger" size="small" type="primary">选取文件</el-button>
-                                        <el-button style="margin-left: 10px;" size="small" type="success" @click="submitUpload">上传到服务器</el-button>
-                                        <span>只能上传pdf文件</span>
-
-                                        <div style="margin-top: 15px">
-                                            <el-table
-                                                    :data="tableEstateFileData"
-                                                    style="width: 100%">
-                                                <el-table-column
-                                                        prop="EstateFileID"
-                                                        label="楼盘文书编号"
-                                                        width="180">
-                                                </el-table-column>
-                                                <el-table-column
-                                                        prop="fileTitle"
-                                                        label="文件名称"
-                                                        width="180">
-                                                </el-table-column>
-                                                <el-table-column
-                                                        prop="filePath"
-                                                        label="文件地址">
-                                                </el-table-column>
-                                            </el-table>
-                                        </div>
+                                        <el-button style="margin-left: 10px;" size="small" type="success" @click="submitUpload">上传</el-button>
+                                        <span style="font-size: 12px;color: #F56C6C">（说明：只能上传pdf文件，不超过6M）</span>
                                     </el-upload>
+                                    <div style="margin-top: 15px">
+                                        <el-table fit :data="tableEstateFileData" style="width: 100%">
+                                            <el-table-column prop="EstateFileID" label="楼盘文书编号" width="180"></el-table-column>
+                                            <el-table-column prop="fileTitle" label="文件名称" width="180"></el-table-column>
+                                            <el-table-column prop="filePath" label="文件地址"></el-table-column>
+                                            <el-table-column fixed="right" label="操作" width="100">
+                                                <template slot-scope="scope">
+                                                    <el-button @click="deleteEstateFile(scope.row.EstateFileID)" type="text" size="small">删除</el-button>
+                                                </template>
+                                            </el-table-column>
+                                        </el-table>
+                                    </div>
                                 </el-tab-pane>
                                 <el-tab-pane label="楼盘优势" name="lpys">楼盘优势</el-tab-pane>
                             </el-tabs>
@@ -512,6 +494,7 @@
                 activeName: 'first',
                 pickedIndex: 1,
                 listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '小区图管理', '户型图管理', '操作日志', '回收站'],
+                estateImages: [],
                 architectureTypes: [], // 建筑类型
                 stairTypes: [],
                 estateSchools: [],
@@ -603,15 +586,8 @@
                 tableBuildingData: [],
                 tableBuildingDetailData: [],
                 schoolData: [],
-                url: 'https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg',
-                srcList: [
-                    'https://fuss10.elemecdn.com/8/27/f01c15bb73e1ef3793e64e6b7bbccjpeg.jpeg',
-                    'https://fuss10.elemecdn.com/1/8e/aeffeb4de74e2fde4bd74fc7b4486jpeg.jpeg'
-                ],
+                srcList: [],
                 fileList: [],
-                form: {
-                    goodsPic: '',
-                },
             }
         },
 
@@ -621,6 +597,45 @@
         },
 
         methods: {
+            // 根据楼盘id获取小区图 栋座图
+            searchEstateImgApi() {
+                let datas = {
+                    estateId: this.estateId ,
+                }
+                const url = '/estateManage/getEstateImg';
+                axios.post(url, datas).then(
+                    response => {
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+                           this.estateImages = data.result;
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+
+            searchHouseTypeImgApi() {
+                let datas = {
+                    estateId: this.estateId ,
+                }
+                const url = '/estateManage/getHouseTypeImg';
+                axios.post(url, datas).then(
+                    response => {
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+                            this.estateImages = data.result;
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+
             httpRequest(param) {
                 this.uploadFile(param)
             },
@@ -633,9 +648,16 @@
             uploadFile(data) {
                 let params = new FormData()
                 params.append('file', data.file)
+                this.estateFileFrom.fileTitle = data.file.name;
                 axios.post('/common/uploadFile', params, {headers: {'Content-Type': 'multipart/form-data'}}).then(
                     response => {
-                        this.form.goodsPic = response.data.fileUrl
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+                            this.estateId = this.$refs.estateID.value;
+                            this.estateFileFrom.estateID = this.estateId;
+                            this.estateFileFrom.filePath = data.result.fileUrl;
+                            this.addEstateFile(this.estateFileFrom);
+                        }
                     }
                 ).catch(
                     response => {
@@ -643,7 +665,76 @@
                     },
                 )
             },
-            beforeUpload(file) { // 上传了图片前的校验
+            // 保存上次楼书文件接口
+            addEstateFile(formName) {
+                let datas = {
+                    estateFilePo:{
+                        estateID: formName.estateID,
+                        filePath: formName.filePath,
+                        fileTitle: formName.fileTitle
+                    }
+                }
+                const url = '/estateManage/addEstateFile';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        if (result) {
+                            this.$message({
+                                message: '上传成功',
+                                type: 'success',
+                                duration: 800,
+                                onClose:()=> {
+                                    this.searchLsApi();
+                                }
+                            });
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+
+            deleteEstateFile(estateFileID) {
+                this.$confirm('此操作将删除该数据, 是否继续?', '提示', {
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
+                }).then(() => {
+                    let datas = {
+                        estateFileID: estateFileID
+                    }
+                    const url = '/estateManage/deleteEstateFile';
+                    axios.post(url, datas).then(
+                        response => {
+                            const result = response.data.result;
+                            if (result) {
+                                this.$message({
+                                    message: '删除成功',
+                                    type: 'success',
+                                    duration: 800,
+                                    onClose:()=> {
+                                        this.searchLsApi();
+                                    }
+                                });
+                            }
+                        }
+                    ).catch(
+                        response => {
+                            this.$message.error('请求失败');
+                        },
+                    );
+                }).catch(() => {
+                    this.$message({
+                        type: 'info',
+                        message: '已取消删除'
+                    });
+                });
+            },
+
+            beforeUpload(file) {
+                // 上传了图片前的校验
                 const isLt1M = file.size / 1024 / 1024 < 1
                 if (!isLt1M) {
                     this.$message.error('上传的图片大小不能超过 1MB!')
@@ -961,6 +1052,9 @@
                         this.estateId = this.$refs.estateID.value;
                         this.searchLsApi();
                         break;
+                    case 'lptp':
+                        this.estateId = this.$refs.estateID.value;
+                        break;
                 }
             },
 
@@ -1182,6 +1276,14 @@
                         window.location.href = '/recycleBin/estate-recycle-bin'
                         break;
                 }
+            },
+
+            beforeFileUpload(file) {
+                const isLt6M = file.size / 1024 / 1024 <= 6
+                if (!isLt6M) {
+                    this.$message.error('上传文件大小不能超过 6MB!');
+                }
+                return isLt6M
             },
             submitUpload() {
                 this.$refs.upload.submit();
