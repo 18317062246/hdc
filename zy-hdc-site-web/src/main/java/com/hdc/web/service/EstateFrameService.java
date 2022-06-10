@@ -32,6 +32,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 
@@ -224,7 +225,7 @@ public class EstateFrameService {
 
     public DataResult<Boolean> editRoomDetail(RoomDetailView view){
         DataResult<Boolean> result = new DataResult<>();
-        if(view.getRoomSingle()){
+        if(Objects.equals(view.getRoomSingle(), "roomSingle")){
             HousePo housePo=new HousePo();
             housePo.setFloor(view.getFloor());
             housePo.setRoomNumber(view.getRoomNumber());

@@ -47,7 +47,7 @@ public class RecycleBinController {
     public DataResult<List<RecycleBinPo>> searchRecycleBins(@RequestBody SearchRecycleBinRequest request) {
         List<RecycleBinPo> recycleBinPos = recycleBinService.searchRecycleBins(request);
         DataResult<List<RecycleBinPo>> result= DataResult.Success(recycleBinPos);
-        result.total = recycleBinPos.get(0) != null ? recycleBinPos.get(0).getTotalCount() : 0;
+        result.total = recycleBinPos.size() > 0 ? recycleBinPos.get(0).getTotalCount() : 0;
         return result;
     }
 

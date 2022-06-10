@@ -373,64 +373,69 @@ $(function () {
             form.render('checkbox');
             form.render('radio');
         })
-    })
 
-    //新增房间
-    $(".tableList").on("click", ".mainAddRoom", function () {
-        var obj = $(this).parents("tr:eq(0)").prev();
-        var buildingID = $(obj).attr("buildingid");
-        var index = layer.open({
-            title: "新增房间",
-            type: 1,
-            skin: 'layui-layer-demo', //样式类名
-            anim: 2,
-            scrollbar: false,
-            area: ['600px', '385px'],
-            content: $(".addRoomHtml").html()
-        });
-
-        bindSelectDirection("direction");
-
-        //取消添加地理片区
-        $(".roomCancel").click(function () {
-            layer.close(index);
-        })
-
-
-        layui.use('form', function () {
-            var $ = layui.jquery,
-                form = layui.form;
-
-            form.on("radio(roomSingle)", function (data) {
-                var val = data.value;
-                if(val=="roomBatch"){
-                    $(".divSingle").css("display","none")
-                    $(".divBatch").css("display","flex")
-
-                }
-                if(val=="roomSingle"){
-                    $(".divSingle").css("display","flex")
-                    $(".divBatch").css("display","none")
-                }
+        //新增房间
+        $(".tableList").on("click", ".mainAddRoom", function () {
+            var obj = $(this).parents("tr:eq(0)").prev();
+            var buildingID = $(obj).attr("buildingid");
+            var index = layer.open({
+                title: "新增房间",
+                type: 1,
+                skin: 'layui-layer-demo', //样式类名
+                anim: 2,
+                scrollbar: false,
+                area: ['600px', '385px'],
+                content: $(".addRoomHtml").html()
             });
 
-            form.on("submit(roomSave)", function (data) {
-                data.field["buildingID"] = buildingID;
-                buttonConfirmAjax($("#roomSave"), function (callback) {
-                    ajaxDataResult($, "/estateframe/room/detail/edit", data.field, function (data) {
-                        callback(data);
-                    })
-                })
+            bindSelectDirection("direction");
 
-                return false;
+            //取消添加地理片区
+            $(".roomCancel").click(function () {
+                layer.close(index);
             })
 
-            form.render('select'); //刷新select选择框渲染
-            form.render('checkbox');
-            form.render('radio');
-        })
 
+            layui.use('form', function () {
+                var $ = layui.jquery,
+                    form = layui.form;
+
+                form.on("radio(roomSingle)", function (data) {
+                    var val = data.value;
+                    if(val=="roomBatch"){
+                        $(".divSingle").css("display","none")
+                        $(".divBatch").css("display","block")
+
+                    }
+                    if(val=="roomSingle"){
+                        $(".divSingle").css("display","block")
+                        $(".divBatch").css("display","none")
+                    }
+                });
+
+                form.on("submit(roomSave)", function (data) {
+                    data.field["buildingID"] = buildingID;
+                    console.log(data);
+                    buttonConfirmAjax($("#roomSave"), function (callback) {
+                        ajaxDataResult($, "/estateframe/room/detail/edit", data.field, function (data) {
+                            callback(data);
+                            queryRoomInfoList(null, null, renderRoom);
+                            layer.close(index);
+                        })
+                    })
+
+                    return false;
+                })
+
+                form.render('select'); //刷新select选择框渲染
+                form.render('checkbox');
+                form.render('radio');
+            })
+
+        })
     })
+
+
 
     //编辑房间
     $(".tableList").on("click", "#roomEdit", function () {

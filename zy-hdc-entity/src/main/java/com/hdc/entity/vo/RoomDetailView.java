@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 public class RoomDetailView {
 
-    private Boolean roomSingle;
+    private String roomSingle;
 
     /**
      * 房源id

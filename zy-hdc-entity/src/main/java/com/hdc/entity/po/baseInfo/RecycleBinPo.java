@@ -98,4 +98,8 @@ public class RecycleBinPo {
     public Date updateTime;
 
     public Integer TotalCount;
+
+    public void setAplusId(String id){
+        this.aplusId = UUID.fromString(id);
+    }
 }

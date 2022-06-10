@@ -609,3 +609,11 @@ CREATE TABLE [dbo].[EST_EstateFile](
     GO
 
 
+--初始化栋座房间数量
+
+UPDATE A
+SET A.[RoomNumber]=ISNULL((SELECT SUM(CASE WHEN [IsRecycleBin]=0 AND [IsDelete]=0 THEN 1 ELSE 0 END) AS Num
+                           FROM [dbo].[EST_House]
+    WHERE BuildingID=A.BuildingID ),0)
+    FROM [dbo].[EST_Building] A
+
