@@ -30,6 +30,8 @@
       ,G.[UpdateUserName]
       ,G.[UpdateTime]
       ,G.[EstateBusinessType]
+      ,G.[EstateBusinessTypeStr]
+      ,G.[RoomNoRuleStr]
     </sql>
     <sql id="selectFromFloor">
         SELECT
