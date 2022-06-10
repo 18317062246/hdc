@@ -160,12 +160,11 @@ $(function () {
         pageIndex = obj.curr;
         pageSize = obj.limit
         queryHouseTypeImageList(data, first, function (data) {
-
             if (data.data.length > 0) {
                 $("#layoutImg-top").empty();
                 $("#tmplImage").tmpl(data.data).appendTo("#layoutImg-top");
             } else {
-
+                $("#layoutImg-top").empty();
             }
             layui.use('form', function () {
                 var form = layui.form;
