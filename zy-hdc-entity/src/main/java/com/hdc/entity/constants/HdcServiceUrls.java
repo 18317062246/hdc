@@ -210,6 +210,12 @@ public class HdcServiceUrls {
     public static final String URL_SCHOOL_ADMISSIONS = "/school/searchSchoolAdmissions";
     /** 根据ID删除招生简章*/
     public static final String URL_SCHOOL_DELETEADMISSIONS = "/school/deleteSchoolAdmissions";
+    /** 添加招生简章*/
+    public static final String URL_SCHOOL_ADDADMISSIONS = "/school/addSchoolAdmissions";
+    /** 根据ID获取招生简章*/
+    public static final String URL_SCHOOL_ADDADMISSIONSBYID = "/school/getSchoolAdmissionsById";
+    /** 更新招生简章*/
+    public static final String URL_SCHOOL_UPDATEADMISSIONSBYID = "/school/updateSchoolAdmissions";
 
 
 
