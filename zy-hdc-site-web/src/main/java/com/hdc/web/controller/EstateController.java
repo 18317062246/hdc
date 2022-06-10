@@ -15,8 +15,10 @@ import com.hdc.entity.po.baseInfo.LinePo;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.estate.EstateFilePo;
+import com.hdc.entity.po.estate.EstateImgPo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.estate.EstateSchoolPo;
+import com.hdc.entity.po.house.HouseTypeImgPo;
 import com.hdc.entity.po.school.SchoolPo;
 import com.hdc.web.service.DictionaryService;
 import com.hdc.web.service.EstateService;
@@ -120,6 +122,30 @@ public class EstateController {
     @ResponseBody
     public DataResult<List<EstateFilePo>> getEstateFileByEstateId(@RequestBody GetAllEstateFileRequest request) {
         return estateService.getEstateFileByEstateId(request);
+    }
+
+    @PostMapping("addEstateFile")
+    @ResponseBody
+    public DataResult<Boolean> addEstateFile(@RequestBody AddEstateFileRequest request) {
+        return estateService.addEstateFile(request);
+    }
+
+    @PostMapping("deleteEstateFile")
+    @ResponseBody
+    public DataResult<Boolean> deleteEstateFile(@RequestBody DeleteEstateFileRequest request) {
+        return estateService.deleteEstateFile(request);
+    }
+
+    @PostMapping("getEstateImg")
+    @ResponseBody
+    public DataResult<List<EstateImgPo>> getEstateImg(@RequestBody GetEstateImgReguest request) {
+        return estateService.getEstateImg(request);
+    }
+
+    @PostMapping("getHouseTypeImg")
+    @ResponseBody
+    public DataResult<List<HouseTypeImgPo>> getHouseTypeImg(@RequestBody GetHouseTypeImgReguest request) {
+        return estateService.getHouseTypeImg(request);
     }
 
 }
