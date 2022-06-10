@@ -69,7 +69,7 @@ public class BuildingFloorService {
             buildingFloorDao.insert(x);
         });
         updateList.forEach(x -> {
-            buildingFloorDao.updateById(x);
+            buildingFloorDao.updateBatchById(x);
         });
         return true;
     }

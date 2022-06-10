@@ -115,6 +115,16 @@
         <include refid="spParams" />
     </select>
 
+    <select id="updateBatchById" parameterType="com.hdc.entity.po.building.BuildingFloorPo" resultType="java.lang.Integer">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        INSERT INTO @IDs VALUES(#{floorID})
+        EXEC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
+        @OperationType = 'BATCHUPDATE',
+        @FloorIDs = @IDs,
+        @FloorName=#{floorName},
+        <include refid="spParams" />
+    </select>
+
     <delete id="deleteForIds">
         DECLARE @IDs [dbo].[TYPE_TABLE_intID]
         <if test="ids!=null  and ids.size()>0">
