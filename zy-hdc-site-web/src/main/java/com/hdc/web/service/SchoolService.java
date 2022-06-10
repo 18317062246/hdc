@@ -1,0 +1,51 @@
+package com.hdc.web.service;
+
+import com.github.pagehelper.PageInfo;
+import com.hdc.entity.constants.HdcServiceUrls;
+import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.school.*;
+import com.hdc.entity.po.school.SchoolAdmissionsPo;
+import com.hdc.entity.po.school.SchoolPo;
+import com.hdc.web.utils.RestTemplateUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+/**
+ * 学校服务接
+ * */
+@Service
+public class SchoolService {
+    @Autowired
+    private RestTemplateUtils restTemplateUtils;
+
+
+
+    /**
+     * 搜索学校
+     */
+    public DataResult<PageInfo<SchoolPo>> searchSchool(SearchSchoolRequest request) {
+        DataResult<PageInfo<SchoolPo>>  result = new DataResult<PageInfo<SchoolPo>>();
+        result= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_SEARCHSCHOOL,request,result.getClass());
+        return result;
+    }
+
+    public DataResult<Boolean> batchDeleteSchool(BatchDeleteSchoolRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_BATCHDELETE,request,result.getClass());
+        return result;
+    }
+
+    public DataResult<List<SchoolAdmissionsPo>> searchSchoolAdmissions(SearchSchoolAdmissionsRequest request) {
+        DataResult<List<SchoolAdmissionsPo>> result = new DataResult<List<SchoolAdmissionsPo>>();
+        result= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_ADMISSIONS,request,result.getClass());
+        return result;
+    }
+
+    public DataResult<Boolean> deleteSchoolAdmissions(DeleteSchoolAdmissionsRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_DELETEADMISSIONS,request,result.getClass());
+        return result;
+    }
+}
