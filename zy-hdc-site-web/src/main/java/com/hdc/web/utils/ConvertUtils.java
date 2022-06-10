@@ -309,6 +309,7 @@ public class ConvertUtils {
             view.setDenyAdd(BoolToCString(model.getDenyAdd()) );
             view.setDenyDelete(BoolToCString(model.getDenyDelete()));
             view.setRoomNumber(model.getRoomNumber()==null?0: model.getRoomNumber());
+            view.setPropertyUsage(model.getPropertyUsagesStr());
             return view;
         };
         return DataResultPageInfoToPagingResult(dataResult, callbackFunction);
@@ -322,11 +323,12 @@ public class ConvertUtils {
             BuildingFloorInfoView view = new BuildingFloorInfoView();
             view.setFloorID(model.getFloorID());
             view.setFloor(model.getFloorName());
-            view.setPropertyUsage(String.valueOf(model.getPropertyUsage()));
+            view.setPropertyUsage(model.getPropertyUsageStr());
             view.setFloorDESC(model.getFloorDESC());
-            view.setNoPublic(model.getNoPublic() ? "是" : "否");
-            view.setIsOnlyRent(model.getIsOnlyRent() ? "是" : "否");
-            view.setRoomNoRule(model.getRoomNoRule());
+            view.setNoPublic(model.getNoPublic()!=null&& model.getNoPublic() ? "是" : "否");
+            view.setIsOnlyRent(model.getIsOnlyRent()!=null&& model.getIsOnlyRent() ? "是" : "否");
+            view.setRoomNoRule(model.getRoomNoRuleStr());
+            view.setFloorName(model.getFloorName());
             return view;
         };
         return DataResultListToPagingResult(dataResult, callbackFunction);
@@ -342,7 +344,10 @@ public class ConvertUtils {
             view.setRoomCode(model.getHouseID());
             view.setBuildingArea(model.getBuildingArea());
             view.setHouseRightName(model.getHouseRightName());
-            view.setHouseType(model.getHouseType()==null?null: model.getHouseType().toString());
+            view.setHouseType((model.getRoomNumber()==null?0:model.getRoomNumber())
+                    +"-"+(model.getHallNumber()==null?0: model.getHallNumber())
+                    +"-"+(model.getBalconyNumber()==null?0:model.getBalconyNumber())
+                    +"-"+(model.getToiletNumber()==null?0:model.getToiletNumber()));
             view.setIsLock((model.getIsLock()!=null&& model.getIsLock()) ? "是" : "否");
             view.setFloor(model.getFloor());
             return view;
@@ -367,10 +372,10 @@ public class ConvertUtils {
             view.setBalconyNumber(model.getBalconyNumber());
             view.setHallNumber(model.getHallNumber());
             view.setToiletNumber(model.getToiletNumber());
-            view.setIsDuplexHouse(BoolToString(model.getIsDuplexHouse()) );
-            view.setIsNewHouse(BoolToString(model.getIsNewHouse()));
-            view.setIsSpecialRoomNo(BoolToString(model.getIsSpecialRoomNo()));
-            view.setIsLock(BoolToString(model.getIsLock()));
+            view.setIsDuplexHouse(BoolToCheckBoxString(model.getIsDuplexHouse()) );
+            view.setIsNewHouse(BoolToCheckBoxString(model.getIsNewHouse()));
+            view.setIsSpecialRoomNo(BoolToCheckBoxString(model.getIsSpecialRoomNo()));
+            view.setIsLock(BoolToCheckBoxString(model.getIsLock()));
             view.setIsLock("true");
             return view;
         };
@@ -545,7 +550,7 @@ public class ConvertUtils {
 
             HouseTypeImgView view = new HouseTypeImgView();
             view.setImageUrl(model.getImgPath());
-            view.setRoomNumber("房型："+model.getRoomNumber()+"室"+model.getToiletNumber()+"卫"+model.getHallNumber()+"厅"+model.getBalconyNumber()+"阳");
+            view.setRoomNumber(model.getRoomNumber()+"室"+model.getToiletNumber()+"卫"+model.getHallNumber()+"厅"+model.getBalconyNumber()+"阳");
             view.setHouseTypeImgID(model.getHouseTypeImgID());
             view.setHouseTypeName(model.getHouseTypeName());
             return view;

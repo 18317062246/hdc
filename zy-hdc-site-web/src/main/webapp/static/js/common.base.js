@@ -242,6 +242,22 @@ var bindSelectDirection=function (name) {
     })
 }
 
+var bindSelectPropertyUsage=function (name) {
+    var request={enumName: "PropertyUsage", isShow: true};
+    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
+        var selectPropertyUsage =$("select[name='"+name+"']")[0];
+        $(selectPropertyUsage).html("<option value=''>物业类型</opton>");
+        $(data.data).each(function (i, e) {
+
+            $(selectPropertyUsage).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
+        });
+        layui.use('form', function () {
+            var form = layui.form;
+            form.render("select");
+        });
+    },false)
+}
+
 var bindSelectEstateBusinessType=function (estateBusinessTypeName) {
     var request={enumName: "EstateBusinessType", isShow: true};
     ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
@@ -255,13 +271,14 @@ var bindSelectEstateBusinessType=function (estateBusinessTypeName) {
             var form = layui.form;
             form.render("select");
         });
-    })
+    },false)
 }
 
 var bindRoomNoRule=function (roomNoRuleName) {
     var request={enumName: "RoomNoRule"};
     ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
         var roomNoRule =$("select[name='"+roomNoRuleName+"']")[0];
+
         $(roomNoRule).html("<option value=''>房号规则</opton>");
         $(data.data).each(function (i, e) {
             $(roomNoRule).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
@@ -270,7 +287,7 @@ var bindRoomNoRule=function (roomNoRuleName) {
             var form = layui.form;
             form.render("select");
         });
-    })
+    },false)
 }
 
 var clearSelect = function (obj) {
@@ -476,12 +493,13 @@ var ajaxDataResult=function($,url,data,callback){
     });
 }
 
-var ajaxPagingResult=function($,url,data,callback){
+var ajaxPagingResult=function($,url,data,callback,async){
     OpenLoading();
     $.ajax({
         type: "POST",
         url: url,
         data:  JSON.stringify(data),
+        async:async==null?true:async,
         contentType: "application/json",
         success: function (data) {
             console.log(data);

@@ -365,7 +365,7 @@ var jumpRoomGroupByFloorList=function (obj,first,data) {
 
             $("#tmpl3").tmpl(data.data[0]).appendTo('#theadRoomList');
         } else {
-            var notHtml = "<tr><th><input type='checkbox' name='vehicle' /></th><th>楼层</th></tr>";
+            var notHtml = "<tr><th><input type='checkbox' lay-skin='primary' name='vehicle' /></th><th>楼层</th></tr>";
             $(notHtml).appendTo("#theadRoomList");
         }
         layui.use('form', function () {
