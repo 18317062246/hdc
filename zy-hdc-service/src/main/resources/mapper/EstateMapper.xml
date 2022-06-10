@@ -461,7 +461,7 @@
             AND ZoneID =#{zoneID}
         </if>
         <if test="gscopeID!=null and gscopeID>0 ">
-            AND DistrictID =#{gscopeID}
+            AND GscopeID =#{gscopeID}
         </if>
         <if test="isBigEstate!=null">
             AND IsBigEstate =#{isBigEstate}
