@@ -15,6 +15,7 @@ public interface BuildingFloorMapper {
     Integer insert(BuildingFloorPo t);
 
     Integer updateById(BuildingFloorPo t);
+    Integer updateBatchById(BuildingFloorPo t);
 
     Integer deleteForIds(@Param("ids") List<Integer> floorIds, @Param("userNo") String userNo, @Param("userName") String userName);
 
