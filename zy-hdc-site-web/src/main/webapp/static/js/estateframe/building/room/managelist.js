@@ -91,6 +91,8 @@ $(function () {
                 buttonConfirmAjax($("#manageEdit"), function (callback) {
                     ajaxDataResult($, "/estateframe/room/batch/edit", data.field, function (data) {
                         callback(data);
+                        queryRoomGroupByFloorList(null, null, renderRoomGroupByFloorList);
+                        layer.close(index);
                     })
                 })
                 return false;
