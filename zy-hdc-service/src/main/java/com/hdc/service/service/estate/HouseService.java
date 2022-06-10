@@ -546,25 +546,25 @@ public class HouseService {
                     estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), x.getRoomNo());
             logList.add(logDetail);
         });
+        Integer result = houseDao.deleteHouse(request.getIds());
 
         operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Delete, logList);
-        Integer result = houseDao.deleteHouse(request.getIds());
-        List<ORMHouseIDPo> list = houseDao.getORMHouseIDByKeyIds(request.getIds());
-        List<String> houseKeyIds = list.stream().map(x -> x.getAPlusID()).collect(Collectors.toList());
-        if (CollectionUtils.isEmpty(houseKeyIds)) {
-            throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
-        }
-        String url = serviceAppConfig.URL_APlusApi + "batch-house-remove";
-        StringBuilder sbParameters = new StringBuilder();
-        sbParameters.append("{ 'HouseKeyIds':");
-        sbParameters.append(JSONUtils.toJSONString(houseKeyIds));
-        sbParameters.append(",");
-        sbParameters.append("'EmployeeNo':");
-        sbParameters.append(authUserUtils.getCurrentUserInfo().getUserNo());
-        sbParameters.append("}");
-        String parameters = sbParameters.toString();
-
-        String strs = restTemplateUtils.postReturnString(url, parameters);
+//        List<ORMHouseIDPo> list = houseDao.getORMHouseIDByKeyIds(request.getIds());
+//        List<String> houseKeyIds = list.stream().map(x -> x.getAPlusID()).collect(Collectors.toList());
+//        if (CollectionUtils.isEmpty(houseKeyIds)) {
+//            throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
+//        }
+//        String url = serviceAppConfig.URL_APlusApi + "batch-house-remove";
+//        StringBuilder sbParameters = new StringBuilder();
+//        sbParameters.append("{ 'HouseKeyIds':");
+//        sbParameters.append(JSONUtils.toJSONString(houseKeyIds));
+//        sbParameters.append(",");
+//        sbParameters.append("'EmployeeNo':");
+//        sbParameters.append(authUserUtils.getCurrentUserInfo().getUserNo());
+//        sbParameters.append("}");
+//        String parameters = sbParameters.toString();
+//
+//        String strs = restTemplateUtils.postReturnString(url, parameters);
         return result > -1;
     }
 
