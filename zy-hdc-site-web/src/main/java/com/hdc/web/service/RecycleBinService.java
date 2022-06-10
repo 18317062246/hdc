@@ -35,7 +35,7 @@ public class RecycleBinService {
 
     public DataResult<Integer> batchRestoreHouse (BatchRestoreHouseRequest request){
         DataResult<Integer> result = new DataResult<>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_RECYCLEBIN_SEARCHRECYCLEBIN,request,result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_RECYCLEBIN_BATCHRESTOREHOUSE,request,result.getClass());
         return result;
     }
 

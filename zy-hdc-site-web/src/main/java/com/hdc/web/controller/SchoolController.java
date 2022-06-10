@@ -1,0 +1,76 @@
+package com.hdc.web.controller;
+
+import com.github.pagehelper.PageInfo;
+import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.school.BatchDeleteSchoolRequest;
+import com.hdc.entity.dto.request.school.DeleteSchoolAdmissionsRequest;
+import com.hdc.entity.dto.request.school.SearchSchoolAdmissionsRequest;
+import com.hdc.entity.dto.request.school.SearchSchoolRequest;
+import com.hdc.entity.po.school.SchoolAdmissionsPo;
+import com.hdc.entity.po.school.SchoolPo;
+import com.hdc.web.service.RecycleBinService;
+import com.hdc.web.service.SchoolService;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+/**
+ * @author wbfancy
+ * @version 1.0
+ * @description: TODO
+ * @date 2022/6/9 14:02
+ */
+@Controller
+@RequestMapping("school")
+public class SchoolController {
+    @Autowired
+    private SchoolService schoolService;
+    @GetMapping("index")
+    public String recycleBin(Model model){
+        return "schoolManagements/index";
+
+    }
+    @PostMapping("searchSchool")
+    @ResponseBody
+    public DataResult<PageInfo<SchoolPo>> searchSchool(@RequestBody SearchSchoolRequest request) {
+        return schoolService.searchSchool(request);
+    }
+
+
+    /**
+     * 根据学校id列表批量删除学校
+     */
+    @ApiOperation(value = "根据学校id列表批量删除学校")
+    @PostMapping("batchDeleteSchool")
+    @ResponseBody
+    public DataResult<Boolean> batchDeleteSchool(@RequestBody BatchDeleteSchoolRequest request) {
+        return schoolService.batchDeleteSchool(request);
+    }
+
+
+    /**
+     * 根据SchoolID获取招生简章列表
+     */
+    @ApiOperation(value = "根据SchoolID获取招生简章列表")
+    @PostMapping("searchSchoolAdmissions")
+    @ResponseBody
+    public DataResult<List<SchoolAdmissionsPo>> searchSchoolAdmissions(@RequestBody SearchSchoolAdmissionsRequest request) {
+        return schoolService.searchSchoolAdmissions(request);
+    }
+
+
+    /**
+     * 根据ID删除招生简章
+     */
+    @ApiOperation(value = "根据ID删除招生简章")
+    @PostMapping("deleteSchoolAdmissions")
+    @ResponseBody
+    public DataResult<Boolean> deleteSchoolAdmissions(@RequestBody DeleteSchoolAdmissionsRequest request) {
+        return schoolService.deleteSchoolAdmissions(request);
+    }
+
+}
