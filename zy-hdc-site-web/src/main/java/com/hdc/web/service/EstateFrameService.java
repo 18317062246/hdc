@@ -164,12 +164,7 @@ public class EstateFrameService {
 
 
     public PagingResult<BuildingFloorInfoView> queryBuildingFloorInfoList(GetBuildingFloorByBuildingIdRequest request){
-/*        List<BuildingFloorInfoView> buildingFloorInfoViews=new ArrayList<>();
-        BuildingFloorInfoView buildingFloorInfoView=new BuildingFloorInfoView();
-        buildingFloorInfoView.setFloorID(1);
-        buildingFloorInfoView.setFloor("test");
-        buildingFloorInfoViews.add(buildingFloorInfoView);
-        return PagingResult.Success(buildingFloorInfoViews);*/
+
         DataResult<List<BuildingFloorPo>> result = new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_GETBUILDINGFLOORBYBUILDINGID, request, result.getClass());
         return ConvertUtils.BuildingFloorPosToBuildingFloorInfoViews(result) ;
@@ -177,7 +172,7 @@ public class EstateFrameService {
 
     public DataResult<Boolean> editBuildingFloorDetail(@RequestBody AddBuildingFloorRequest request){
         DataResult<Boolean> result = new DataResult<>();
-        if(request.getModel().getFloorID()>0){
+        if(request.getModel().getFloorID()!=null&& request.getModel().getFloorID()>0){
             result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_UPDATEBUILDINGFLOOR, request, result.getClass());
         }
         else{

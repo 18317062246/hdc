@@ -580,8 +580,8 @@
                                 </div>
 
                                 <div class="popEditBtns">
-                                    <div class="cancelAdd">取消</div>
-                                    <div class="popSave">保存</div>
+                                    <div class="cancelAdd" style="    margin: 0px auto;">取消</div>
+                                    <%--<div class="popSave">保存</div>--%>
                                 </div>
                             </form>
 
@@ -598,7 +598,7 @@
                                     </div>--%>
 
                                     <div class="CheckBox-two">
-                                        <input type="checkbox" id="isOnlyRent" title="只租不售" name="isOnlyRent" lay-filter="isOnlyRent" lay-skin="primary" checked/>
+                                        <input type="checkbox" id="isOnlyRent" title="只租不售" name="isOnlyRent" lay-filter="isOnlyRent" lay-skin="primary" />
                                     </div>
                                 </div>
                                 <div>
@@ -784,7 +784,7 @@
                                 <td>{{= isOnlyRent}}</td>
                                 <td>{{= roomNoRule}}</td>
                                 <td class="nowarp">
-                                    <div floorID="{{= floorID}}" class="tableEdit1 edit">编辑</div>
+                                    <div floorID="{{= floorID}}" floorName="{{= floorName}}" class="tableEdit1 edit">编辑</div>
                                     <div floorID="{{= floorID}}" class="tableEdit edit" id="delBuildingFloor">删除</div>
                                 </td>
                             </tr>

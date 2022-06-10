@@ -23,6 +23,8 @@ public class BuildingFloorInfoView {
      **/
     public String floorDESC;
 
+    public String floorName;
+
     /**
      * 只租不售
      **/

@@ -309,6 +309,7 @@ public class ConvertUtils {
             view.setDenyAdd(BoolToCString(model.getDenyAdd()) );
             view.setDenyDelete(BoolToCString(model.getDenyDelete()));
             view.setRoomNumber(model.getRoomNumber()==null?0: model.getRoomNumber());
+            view.setPropertyUsage(model.getPropertyUsagesStr());
             return view;
         };
         return DataResultPageInfoToPagingResult(dataResult, callbackFunction);
@@ -322,11 +323,12 @@ public class ConvertUtils {
             BuildingFloorInfoView view = new BuildingFloorInfoView();
             view.setFloorID(model.getFloorID());
             view.setFloor(model.getFloorName());
-            view.setPropertyUsage(String.valueOf(model.getPropertyUsage()));
+            view.setPropertyUsage(model.getPropertyUsageStr());
             view.setFloorDESC(model.getFloorDESC());
-            view.setNoPublic(model.getNoPublic() ? "是" : "否");
-            view.setIsOnlyRent(model.getIsOnlyRent() ? "是" : "否");
+            view.setNoPublic(model.getNoPublic()!=null&& model.getNoPublic() ? "是" : "否");
+            view.setIsOnlyRent(model.getIsOnlyRent()!=null&& model.getIsOnlyRent() ? "是" : "否");
             view.setRoomNoRule(model.getRoomNoRule());
+            view.setFloorName(model.getFloorName());
             return view;
         };
         return DataResultListToPagingResult(dataResult, callbackFunction);
