@@ -226,6 +226,22 @@ var bindCity = function (isCheck,value,cityObj) {
     return isCheck;
 }
 
+var bindSelectDirection=function (name) {
+    var request={enumName: "Direction"};
+    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
+        var selectDirection =$("select[name='"+name+"']")[0];
+        console.log("select[name='"+name+"']")
+        $(selectDirection).html("<option value=''>朝向</opton>");
+        $(data.data).each(function (i, e) {
+            $(selectDirection).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
+        });
+        layui.use('form', function () {
+            var form = layui.form;
+            form.render("select");
+        });
+    })
+}
+
 var bindSelectEstateBusinessType=function (estateBusinessTypeName) {
     var request={enumName: "EstateBusinessType", isShow: true};
     ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {

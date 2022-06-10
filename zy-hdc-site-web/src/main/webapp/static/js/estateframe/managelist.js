@@ -152,6 +152,12 @@ var queryEstateFrameInfoList= function (data,first,callback) {
 
         var communityName = $("#communityName").val();
         var propertyUsageID = $("#selectPropertyUsage").val();
+
+        var propertyUsages=[];
+        if(propertyUsageID!=null&&propertyUsageID!=""&&propertyUsageID!="-1"){
+            propertyUsages.push(propertyUsageID)
+        }
+
         var request={
             "pageIndex": pageIndex,
             "pageSize": pageSize,
@@ -161,6 +167,7 @@ var queryEstateFrameInfoList= function (data,first,callback) {
             "estateName": communityName,
             "cityId": cityID,
             "propertyUsageID": propertyUsageID,
+            "propertyUsages":propertyUsages,
             "parentEstateID":estateID,
             "isBigEstate":false
         };

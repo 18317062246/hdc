@@ -1,5 +1,5 @@
 var pageIndex=1;
-var pageSize=5;
+var pageSize=10000;
 var tempTotalCount = -1;
 
 $(function () {
