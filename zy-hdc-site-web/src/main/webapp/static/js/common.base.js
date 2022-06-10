@@ -278,6 +278,7 @@ var bindRoomNoRule=function (roomNoRuleName) {
     var request={enumName: "RoomNoRule"};
     ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
         var roomNoRule =$("select[name='"+roomNoRuleName+"']")[0];
+
         $(roomNoRule).html("<option value=''>房号规则</opton>");
         $(data.data).each(function (i, e) {
             $(roomNoRule).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");

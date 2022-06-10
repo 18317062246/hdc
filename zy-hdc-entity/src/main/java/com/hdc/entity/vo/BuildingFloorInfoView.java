@@ -37,5 +37,5 @@ public class BuildingFloorInfoView {
     /**
      * 房号规则
      **/
-    public Integer roomNoRule;
+    public String roomNoRule;
 }
