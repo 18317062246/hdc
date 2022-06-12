@@ -99,7 +99,7 @@ public class EstateFrameService {
                 DataResult<List<EnumItemPo>> puEnumItemPosDataResult= dictionaryService.queryPropertyUsageEnumItemPos(propertyUsages);
                 if(puEnumItemPosDataResult.getResultNo()==0){
                     BuildingPo buildingPo = new BuildingPo();
-                    buildingPo.setBuildingName(view.getBuildingName());
+                    buildingPo.setBuildingName(view.getPropertyUsage()!=null&& Objects.equals(view.getPropertyUsage(), "车位") ?view.getBuildingCarportName(): view.getBuildingName());
                     buildingPo.setCertName(view.getCertName());
                     buildingPo.setStartFloor(view.getStartFloor());
                     buildingPo.setTotalFloors(view.getTotalFloors());
@@ -258,7 +258,10 @@ public class EstateFrameService {
         else{
             BatchGenerateHouseRequest batchGenerateHouseRequest=new BatchGenerateHouseRequest();
             GenerateHousePo generateHousePo=new GenerateHousePo();
-            generateHousePo.setFloor(view.getFloor());
+            generateHousePo.setFloorFrom(view.getFloorFrom());
+            generateHousePo.setFloorTo(view.getFloorTo());
+            generateHousePo.setRoomNoTo(view.getRoomNoTo());
+            generateHousePo.setRoomNoFrom(view.getRoomNoFrom());
             generateHousePo.setRoomNumber(view.getRoomNumber());
             generateHousePo.setBalconyNumber(view.getBalconyNumber());
             generateHousePo.setHallNumber(view.getHallNumber());
@@ -266,7 +269,6 @@ public class EstateFrameService {
             generateHousePo.setActualArea(view.getActualArea());
             generateHousePo.setBuildingArea(view.getBuildingArea());
             generateHousePo.setBuildingID(view.getBuildingID());
-            generateHousePo.setFloor(view.getFloor());
             generateHousePo.setIsNewHouse(ConvertUtils.StringToBool( view.getIsNewHouse()));
             generateHousePo.setIsLock(ConvertUtils.StringToBool(view.getIsLock()));
             batchGenerateHouseRequest.setModel(generateHousePo);

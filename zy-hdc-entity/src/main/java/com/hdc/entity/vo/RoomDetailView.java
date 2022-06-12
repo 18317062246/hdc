@@ -9,6 +9,29 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 public class RoomDetailView {
 
+
+    /**
+     * 起始楼层
+     **/
+    public Integer floorFrom;
+
+    /**
+     * 终止楼层
+     **/
+    public Integer floorTo;
+
+    /**
+     * 房号起始
+     **/
+    public String roomNoFrom;
+
+    /**
+     * 房号终止
+     **/
+    public String roomNoTo;
+
+
+
     private String roomSingle;
 
     /**

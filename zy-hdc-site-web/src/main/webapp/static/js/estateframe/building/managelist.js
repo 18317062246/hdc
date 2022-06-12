@@ -483,6 +483,129 @@ $(function () {
             })
 
 
+            //新增车位
+            $(".tableList").on("click", ".addaddCrport", function () {
+                var obj = $(this).parents("tr:eq(0)").prev();
+                var buildingID = $(obj).attr("buildingid");
+                var index = layer.open({
+                    title: "新增车位",
+                    type: 1,
+                    skin: 'layui-layer-demo', //样式类名
+                    anim: 2,
+                    scrollbar: false,
+                    area: ['600px', '385px'],
+                    content: $(".addCarportHtml").html()
+                });
+
+                //取消添加地理片区
+                $(".carportCancel").click(function () {
+                    layer.close(index);
+                })
+
+
+                layui.use('form', function () {
+                    var $ = layui.jquery,
+                        form = layui.form;
+
+                    form.on("radio(radioCarport)", function (data) {
+                        var val = data.value;
+                        if(val=="roomBatch"){
+                            $(".divSingle").css("display","none")
+                            $(".divBatch").css("display","block")
+
+                        }
+                        if(val=="roomSingle"){
+                            $(".divSingle").css("display","block")
+                            $(".divBatch").css("display","none")
+                        }
+                    });
+
+                    form.on("submit(carportSave)", function (data) {
+                        data.field["buildingID"] = buildingID;
+                        data.field["roomSingle"] =  data.field["radioCarport"];
+                        buttonConfirmAjax($("#carportSave"), function (callback) {
+                            ajaxDataResult($, "/estateframe/room/detail/edit", data.field, function (data) {
+                                callback(data);
+                                queryCarportInfoList(null, null, renderCarport);
+                                layer.close(index);
+                            })
+                        })
+
+                        return false;
+                    })
+
+                    form.render('select'); //刷新select选择框渲染
+                    form.render('checkbox');
+                    form.render('radio');
+                })
+
+            })
+
+            //编辑车位
+            $(".tableList").on("click", "#carportEdit", function () {
+                var queryCarportDetail = function (roomCode, callback) {
+                    ajaxDataResult($, "/estateframe/room/detail", {"houseId": roomCode}, function (data) {
+                        callback(data);
+                    })
+                }
+                var renderCarportDetail = function (data) {
+                    $("#roomNo").val(data.result.roomNo);
+                    $("#floor").val(data.result.floor);
+                    $("#houseRightName").val(data.result.houseRightName);
+
+
+                    layui.use('form', function () {
+                        var form = layui.form;
+                        form.render("checkbox");
+                    });
+                }
+
+                var index = layer.open({
+                    title: "修改车位",
+                    type: 1,
+                    skin: 'layui-layer-demo', //样式类名
+                    anim: 2,
+                    scrollbar: false,
+                    area: ['600px', '385px'],
+                    content: $(".addCarportHtml").html()
+                });
+
+                $(".contentTop-one2").css("visibility","hidden")
+
+                //取消添加地理片区
+                $(".carportCancel").click(function () {
+                    layer.close(index);
+                })
+
+
+                var roomCode = $(this).attr("roomCode");
+                queryCarportDetail(roomCode, function (data) {
+                    renderCarportDetail(data);
+                });
+
+                layui.use('form', function () {
+                    var $ = layui.jquery,
+                        form = layui.form;
+
+                    form.on("submit(carportSave)", function (data) {
+                        data.field["houseId"] = roomCode;
+                        data.field["roomSingle"] =  data.field["radioCarport"];
+                        buttonConfirmAjax($("#carportSave"), function (callback) {
+                            ajaxDataResult($, "/estateframe/room/detail/edit", data.field, function (data) {
+                                callback(data);
+                                queryCarportInfoList(null, null, renderCarport);
+                                layer.close(index);
+                            })
+                        })
+
+                        return false;
+                    })
+
+                    form.render('select'); //刷新select选择框渲染
+                    form.render('checkbox');
+                    form.render('radio');
+                })
+            })
             isFirstRoomList = false;
         }
 
@@ -519,114 +642,7 @@ $(function () {
 
 
 
-    //新增车位
-    $(".tableList").on("click", ".addaddCrport", function () {
-        var obj = $(this).parents("tr:eq(0)").prev();
-        var buildingID = $(obj).attr("buildingid");
-        var index = layer.open({
-            title: "新增车位",
-            type: 1,
-            skin: 'layui-layer-demo', //样式类名
-            anim: 2,
-            scrollbar: false,
-            area: ['600px', '385px'],
-            content: $(".addCarportHtml").html()
-        });
 
-        //取消添加地理片区
-        $(".carportCancel").click(function () {
-            layer.close(index);
-        })
-
-
-        layui.use('form', function () {
-            var $ = layui.jquery,
-                form = layui.form;
-
-            form.on("radio(radioCarport)", function (data) {
-                var val = data.value;
-                if(val=="batch"){
-                    $(".divSingle").css("display","none")
-                    $(".divBatch").css("display","block")
-
-                }
-                if(val=="single"){
-                    $(".divSingle").css("display","block")
-                    $(".divBatch").css("display","none")
-                }
-            });
-
-            form.on("submit(carportSave)", function (data) {
-                data.field["buildingID"] = buildingID;
-                buttonConfirmAjax($("#carportSave"), function (callback) {
-                    ajaxDataResult($, "/estateframe/room/detail/edit", data.field, function (data) {
-                        callback(data);
-                    })
-                })
-
-                return false;
-            })
-
-            form.render('select'); //刷新select选择框渲染
-            form.render('checkbox');
-            form.render('radio');
-        })
-
-    })
-
-    //编辑车位
-    $(".tableList").on("click", "#carportEdit", function () {
-        var queryCarportDetail = function (roomCode, callback) {
-            ajaxDataResult($, "/estateframe/room/detail", {"houseId": roomCode}, function (data) {
-                callback(data);
-            })
-        }
-        var renderCarportDetail = function (data) {
-        }
-
-        var index = layer.open({
-            title: "修改车位",
-            type: 1,
-            skin: 'layui-layer-demo', //样式类名
-            anim: 2,
-            scrollbar: false,
-            area: ['600px', '385px'],
-            content: $(".addCarportHtml").html()
-        });
-
-        $(".contentTop-one2").css("visibility","hidden")
-
-        //取消添加地理片区
-        $(".carportCancel").click(function () {
-            layer.close(index);
-        })
-
-
-        var roomCode = $(this).attr("roomCode");
-        queryCarportDetail(roomCode, function (data) {
-            renderCarportDetail(data);
-        });
-
-        layui.use('form', function () {
-            var $ = layui.jquery,
-                form = layui.form;
-
-            form.on("submit(carportSave)", function (data) {
-                data.field["houseId"] = roomCode;
-                buttonConfirmAjax($("#carportSave"), function (callback) {
-                    ajaxDataResult($, "/estateframe/room/detail/edit", data.field, function (data) {
-                        callback(data);
-                    })
-                })
-
-                return false;
-            })
-
-            form.render('select'); //刷新select选择框渲染
-            form.render('checkbox');
-            form.render('radio');
-        })
-    })
 
     //批量删除栋座
     $("#delEstateBuilding").click(function (e) {
