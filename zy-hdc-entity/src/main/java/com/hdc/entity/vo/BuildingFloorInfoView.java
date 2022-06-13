@@ -23,6 +23,8 @@ public class BuildingFloorInfoView {
      **/
     public String floorDESC;
 
+    public String floorName;
+
     /**
      * 只租不售
      **/
@@ -35,5 +37,5 @@ public class BuildingFloorInfoView {
     /**
      * 房号规则
      **/
-    public Integer roomNoRule;
+    public String roomNoRule;
 }

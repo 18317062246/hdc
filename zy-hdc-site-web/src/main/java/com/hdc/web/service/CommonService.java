@@ -16,7 +16,7 @@ public class CommonService {
 
     public DataResult<FileResponse> uploadImg(MultipartFile request) {
         DataResult<FileResponse> result = new DataResult<>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_IMAGE_UPLOAD_IMG, request, result.getClass());
+        result = restTemplateUtils.postFormData(HdcServiceUrls.URL_IMAGE_UPLOAD_IMG, request, result.getClass());
         return result;
     }
 

@@ -112,6 +112,10 @@ public class HdcServiceUrls {
     public static final String URL_SCHOOL_SEARCH_SCHOOL = "/school/searchSchool";
 
 
+    /** 添加户型图 图片*/
+    public static final String URL_ESTATE_ADDSINGLEHOUSETYPEIMG = "/estate/addSingleHouseTypeImg";
+    /** 批量添加小区 栋座图片 */
+    public static final String URL_ESTATE_ADDESTATEIMG = "/estate/addEstateImg";
 
 
     /** 获取楼盘文书 */

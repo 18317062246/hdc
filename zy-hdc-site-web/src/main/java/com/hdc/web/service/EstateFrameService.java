@@ -32,6 +32,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 
@@ -98,7 +99,7 @@ public class EstateFrameService {
                 DataResult<List<EnumItemPo>> puEnumItemPosDataResult= dictionaryService.queryPropertyUsageEnumItemPos(propertyUsages);
                 if(puEnumItemPosDataResult.getResultNo()==0){
                     BuildingPo buildingPo = new BuildingPo();
-                    buildingPo.setBuildingName(view.getBuildingName());
+                    buildingPo.setBuildingName(view.getPropertyUsage()!=null&& Objects.equals(view.getPropertyUsage(), "车位") ?view.getBuildingCarportName(): view.getBuildingName());
                     buildingPo.setCertName(view.getCertName());
                     buildingPo.setStartFloor(view.getStartFloor());
                     buildingPo.setTotalFloors(view.getTotalFloors());
@@ -164,12 +165,7 @@ public class EstateFrameService {
 
 
     public PagingResult<BuildingFloorInfoView> queryBuildingFloorInfoList(GetBuildingFloorByBuildingIdRequest request){
-/*        List<BuildingFloorInfoView> buildingFloorInfoViews=new ArrayList<>();
-        BuildingFloorInfoView buildingFloorInfoView=new BuildingFloorInfoView();
-        buildingFloorInfoView.setFloorID(1);
-        buildingFloorInfoView.setFloor("test");
-        buildingFloorInfoViews.add(buildingFloorInfoView);
-        return PagingResult.Success(buildingFloorInfoViews);*/
+
         DataResult<List<BuildingFloorPo>> result = new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_GETBUILDINGFLOORBYBUILDINGID, request, result.getClass());
         return ConvertUtils.BuildingFloorPosToBuildingFloorInfoViews(result) ;
@@ -177,7 +173,7 @@ public class EstateFrameService {
 
     public DataResult<Boolean> editBuildingFloorDetail(@RequestBody AddBuildingFloorRequest request){
         DataResult<Boolean> result = new DataResult<>();
-        if(request.getModel().getFloorID()>0){
+        if(request.getModel().getFloorID()!=null&& request.getModel().getFloorID()>0){
             result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_UPDATEBUILDINGFLOOR, request, result.getClass());
         }
         else{
@@ -229,7 +225,7 @@ public class EstateFrameService {
 
     public DataResult<Boolean> editRoomDetail(RoomDetailView view){
         DataResult<Boolean> result = new DataResult<>();
-        if(view.getRoomSingle()){
+        if(Objects.equals(view.getRoomSingle(), "roomSingle")){
             HousePo housePo=new HousePo();
             housePo.setFloor(view.getFloor());
             housePo.setRoomNumber(view.getRoomNumber());
@@ -262,7 +258,11 @@ public class EstateFrameService {
         else{
             BatchGenerateHouseRequest batchGenerateHouseRequest=new BatchGenerateHouseRequest();
             GenerateHousePo generateHousePo=new GenerateHousePo();
+            generateHousePo.setFloorFrom(view.getFloorFrom());
+            generateHousePo.setFloorTo(view.getFloorTo());
             generateHousePo.setFloor(view.getFloor());
+            generateHousePo.setRoomNoTo(view.getRoomNoTo());
+            generateHousePo.setRoomNoFrom(view.getRoomNoFrom());
             generateHousePo.setRoomNumber(view.getRoomNumber());
             generateHousePo.setBalconyNumber(view.getBalconyNumber());
             generateHousePo.setHallNumber(view.getHallNumber());
@@ -270,7 +270,6 @@ public class EstateFrameService {
             generateHousePo.setActualArea(view.getActualArea());
             generateHousePo.setBuildingArea(view.getBuildingArea());
             generateHousePo.setBuildingID(view.getBuildingID());
-            generateHousePo.setFloor(view.getFloor());
             generateHousePo.setIsNewHouse(ConvertUtils.StringToBool( view.getIsNewHouse()));
             generateHousePo.setIsLock(ConvertUtils.StringToBool(view.getIsLock()));
             batchGenerateHouseRequest.setModel(generateHousePo);
@@ -340,7 +339,7 @@ public class EstateFrameService {
 
             }
             setHouseTypeImgLinkRequest.setHouseTypeImgs(setHouseTypeImgLinkPos);
-            result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_CANCELHOUSETYPEIMGLINK, setHouseTypeImgLinkRequest, result.getClass());
+            result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_SETHOUSETYPEIMGLINK, setHouseTypeImgLinkRequest, result.getClass());
         } else {
             CancelHouseTypeImgLinkRequest cancelHouseTypeImgLinkRequest = new CancelHouseTypeImgLinkRequest();
             cancelHouseTypeImgLinkRequest.setHouseIds(request.getRoomCodes());

@@ -451,10 +451,10 @@ public class EstateService {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         List<HouseTypeImgPo> imgPos = estateDao.getHouseTypeImgByEstateId(request.getHouseTypeImg().getEstateID());
-        if (CollectionUtils.isEmpty(imgPos)) {
-            throw new RuntimeException(ResultCode.EstateExistsHouseTypeImgs.getCode().toString());
-        }
-        if (imgPos.stream().filter((x) -> x.getHouseTypeName().equals(request.getHouseTypeImg().getHouseTypeName())).count() <= 0) {
+//        if (CollectionUtils.isEmpty(imgPos)) {
+//            throw new RuntimeException(ResultCode.EstateExistsHouseTypeImgs.getCode().toString());
+//        }
+        if (imgPos.stream().filter((x) -> x.getHouseTypeName().equals(request.getHouseTypeImg().getHouseTypeName())).count() < 0) {
             throw new RuntimeException(ResultCode.EstateExistsHouseTypeImgs.getCode().toString());
         }
         imgPos.add(request.getHouseTypeImg());

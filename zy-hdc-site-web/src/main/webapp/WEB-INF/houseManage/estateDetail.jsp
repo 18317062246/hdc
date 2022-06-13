@@ -247,8 +247,18 @@
                                             <el-upload
                                                     action
                                                     multiple
-                                                    :limit="1">
-                                                <el-button size="mini">上传图片</el-button>
+                                                    :http-request="httpImageRequest"
+                                                    :before-upload="beforeImageUpload">
+                                                <el-button size="mini">上传户型图</el-button>
+                                            </el-upload>
+                                        </el-col>
+                                        <el-col :span="2">
+                                            <el-upload
+                                                    action
+                                                    multiple
+                                                    :http-request="httpImageRequest1"
+                                                    :before-upload="beforeImageUpload">
+                                                <el-button size="mini">上传小区图</el-button>
                                             </el-upload>
                                         </el-col>
                                     </el-row>
@@ -267,14 +277,11 @@
                                 </el-tab-pane>
                                 <el-tab-pane label="楼书" name="ls">
                                     <el-upload
-                                            ref="upload"
                                             action
                                             :http-request="httpRequest"
                                             :before-upload="beforeFileUpload"
-                                            accept="application/pdf"
-                                            :auto-upload="false">
-                                        <el-button slot="trigger" size="small" type="primary">选取文件</el-button>
-                                        <el-button style="margin-left: 10px;" size="small" type="success" @click="submitUpload">上传</el-button>
+                                            accept="application/pdf">
+                                        <el-button slot="trigger" size="small" type="primary">上传文件</el-button>
                                         <span style="font-size: 12px;color: #F56C6C">（说明：只能上传pdf文件，不超过6M）</span>
                                     </el-upload>
                                     <div style="margin-top: 15px">
@@ -336,10 +343,10 @@
                                             :remote-method="remoteBuildingSchoolMethod"
                                             :loading="buildingLoading">
                                         <el-option
-                                                v-for="school in buildingSchoolOptions"
-                                                :key="school.schoolID"
-                                                :label="school.schoolName"
-                                                :value="school.schoolID">
+                                                v-for="buildingSchool in buildingSchoolOptions"
+                                                :key="buildingSchool.schoolID"
+                                                :label="buildingSchool.schoolName"
+                                                :value="buildingSchool.schoolID">
                                         </el-option>
                                     </el-select>
                                 </el-form-item>
@@ -493,7 +500,7 @@
                 buildingPoTotal: 0,
                 activeName: 'first',
                 pickedIndex: 1,
-                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '小区图管理', '户型图管理', '操作日志', '回收站'],
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '操作日志', '回收站'],
                 estateImages: [],
                 architectureTypes: [], // 建筑类型
                 stairTypes: [],
@@ -505,6 +512,18 @@
                     fileDesc: '',
                     filePath: '',
                     fileTitle: ''
+                },
+                houseTypeImgFrom: {
+                    houseTypeImgID: '',
+                    estateID: '',
+                    houseTypeName: '',
+                    imgPath: ''
+                },
+                estateImgFrom: {
+                    estateImgID: '',
+                    estateID: '',
+                    imgTitle: '',
+                    imgPath: ''
                 },
                 schoolForm: {
                     schoolID: '',
@@ -608,6 +627,11 @@
                         let data = response.data;
                         if (data.resultNo == 0) {
                            this.estateImages = data.result;
+                           if(data.result.length > 0) {
+                               data.result.forEach((item,index) =>{
+                                   this.srcList.push(item.imgPath);
+                               })
+                           }
                         }
                     }
                 ).catch(
@@ -635,7 +659,12 @@
                     },
                 );
             },
-
+            httpImageRequest(param) {
+                this.uploadImage(param)
+            },
+            httpImageRequest1(param) {
+                this.uploadImage1(param)
+            },
             httpRequest(param) {
                 this.uploadFile(param)
             },
@@ -643,7 +672,46 @@
             uploadChange() { // 选取了图片就进行上传
                 this.$refs.upload.submit()
             },
-
+            uploadImage(data) {
+                let params = new FormData()
+                params.append('file', data.file)
+                this.houseTypeImgFrom.houseTypeName = data.file.name;
+                axios.post('/common/uploadImg', params, {headers: {'Content-Type': 'multipart/form-data'}}).then(
+                    response => {
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+                            this.estateId = this.$refs.estateID.value;
+                            this.houseTypeImgFrom.estateID = this.estateId;
+                            this.houseTypeImgFrom.imgPath = data.result.fileUrl;
+                            this.addSingleHouseTypeImg(this.houseTypeImgFrom);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                )
+            },
+            uploadImage1(data) {
+                let params = new FormData()
+                params.append('file', data.file)
+                this.estateImgFrom.imgTitle = data.file.name;
+                axios.post('/common/uploadImg', params, {headers: {'Content-Type': 'multipart/form-data'}}).then(
+                    response => {
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+                            this.estateId = this.$refs.estateID.value;
+                            this.estateImgFrom.estateID = this.estateId;
+                            this.estateImgFrom.imgPath = data.result.fileUrl;
+                            this.addEstateImg(this.estateImgFrom);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                )
+            },
             // 上传文件异步方法
             uploadFile(data) {
                 let params = new FormData()
@@ -664,6 +732,103 @@
                         alert('接口请求失败');
                     },
                 )
+            },
+            addSingleHouseTypeImg(formName) {
+                let datas = {
+                    houseTypeImg:{
+                        estateID: formName.estateID,
+                        imgPath: formName.imgPath,
+                        houseTypeName: formName.houseTypeName
+                    }
+                }
+                const url = '/estateManage/addSingleHouseTypeImg';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        if (result) {
+                            this.$message({
+                                message: '上传成功',
+                                type: 'success',
+                                duration: 800,
+                                onClose:()=> {
+                                    this.searchHouseTypeImgApi();
+                                }
+                            });
+                        } else {
+                            this.$message.error(result.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+            addSingleHouseTypeImg(formName) {
+                let datas = {
+                    houseTypeImg:{
+                        estateID: formName.estateID,
+                        imgPath: formName.imgPath,
+                        houseTypeName: formName.houseTypeName
+                    }
+                }
+                const url = '/estateManage/addSingleHouseTypeImg';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        if (result) {
+                            this.$message({
+                                message: '上传成功',
+                                type: 'success',
+                                duration: 800,
+                                onClose:()=> {
+                                    this.searchHouseTypeImgApi();
+                                }
+                            });
+                        } else {
+                            this.$message.error(result.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+
+            addEstateImg(formName) {
+                let datas = {
+                    estateId: formName.estateID,
+                    estateImgs: [
+                        {
+                            imgTitle: formName.imgTitle,
+                            imgPath: formName.imgPath,
+                            estateID: formName.estateID,
+                        }
+                    ]
+                }
+                const url = '/estateManage/addEstateImg';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        if (result) {
+                            this.$message({
+                                message: '上传成功',
+                                type: 'success',
+                                duration: 800,
+                                onClose:()=> {
+                                    this.searchEstateImgApi();
+                                }
+                            });
+                        } else {
+                            this.$message.error(result.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
             },
             // 保存上次楼书文件接口
             addEstateFile(formName) {
@@ -687,6 +852,8 @@
                                     this.searchLsApi();
                                 }
                             });
+                        } else {
+                            this.$message.error(result.message);
                         }
                     }
                 ).catch(
@@ -733,32 +900,33 @@
                 });
             },
 
-            beforeUpload(file) {
+            beforeImageUpload(file) {
                 // 上传了图片前的校验
                 const isLt1M = file.size / 1024 / 1024 < 1
                 if (!isLt1M) {
                     this.$message.error('上传的图片大小不能超过 1MB!')
                 }
-                const isSize = new Promise(function(resolve, reject) {
-                    const width = 800
-                    const height = 800
-                    const _URL = window.URL || window.webkitURL
-                    const img = new Image()
-                    img.onload = function() {
-                        const valid = img.width >= width && img.height >= height
-                        valid ? resolve() : reject()
-                    }
-                    img.src = _URL.createObjectURL(file)
-                }).then(() => {
-                    this.hideUpload = false
-                    if (this.$refs.upload.uploadFiles.length > 1) this.$refs.upload.uploadFiles.splice(0, 1)
-                    return file
-                }, () => {
-                    this.$message.error('上传的图片尺寸应不小于800*800px')
-                    return Promise.reject()
-                })
-                return isLt1M && isSize
+                // const isSize = new Promise(function(resolve, reject) {
+                //     const width = 800
+                //     const height = 800
+                //     const _URL = window.URL || window.webkitURL
+                //     const img = new Image()
+                //     img.onload = function() {
+                //         const valid = img.width >= width && img.height >= height
+                //         valid ? resolve() : reject()
+                //     }
+                //     img.src = _URL.createObjectURL(file)
+                // }).then(() => {
+                //     this.hideUpload = false
+                //     if (this.$refs.upload.uploadFiles.length > 1) this.$refs.upload.uploadFiles.splice(0, 1)
+                //     return file
+                // }, () => {
+                //     this.$message.error('上传的图片尺寸应不小于800*800px')
+                //     return Promise.reject()
+                // })
+                return isLt1M // && isSize
             },
+
             updateBuilding:function (formName) {
                 let datas = {
                     model: {
@@ -1261,18 +1429,13 @@
                         window.location.href = '/dictionaryManage/index'
                         break;
                     case 4:
-                        window.location.href = ''
+                        window.location.href = '/school/index'
                         break
+
                     case 5:
-                        window.location.href = ''
-                        break
-                    case 6:
-                        window.location.href = ''
-                        break;
-                    case 7:
                         window.location.href = '/OpearteLog/index'
                         break;
-                    case 8:
+                    case 6:
                         window.location.href = '/recycleBin/estate-recycle-bin'
                         break;
                 }
@@ -1285,22 +1448,9 @@
                 }
                 return isLt6M
             },
-            submitUpload() {
-                this.$refs.upload.submit();
-            },
             handleRemove(file, fileList) {
                 console.log(file, fileList);
             },
-            handlePreview(file) {
-                console.log(file);
-            },
-            handleExceed(files, fileList) {
-                this.$message.warning(`当前限制选择 3 个文件，本次选择了 ${files.length} 个文件，共选择了 ${files.length + fileList.length} 个文件`);
-            },
-            beforeRemove(file, fileList) {
-                return this.$confirm(`确定移除 ${ file.name }？`);
-            },
-
         },
     })
 </script>
