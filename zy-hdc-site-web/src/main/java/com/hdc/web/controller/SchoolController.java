@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.ModelAndView;
 
 import java.util.List;
 
@@ -30,6 +31,15 @@ public class SchoolController {
     public String recycleBin(Model model){
         return "schoolManagements/index";
 
+    }
+
+    @GetMapping("schooladmissionsEdit")
+    public ModelAndView schooladmissionsEdit(GetSchoolAdmissionsByIdRequest request){
+        DataResult<SchoolAdmissionsPo> schoolAdmissionsById = schoolService.getSchoolAdmissionsById(request);
+        ModelAndView modelAndView = new ModelAndView("schoolManagements/schooladmissionsEdit");
+        modelAndView.addObject("data",schoolAdmissionsById.getResult());
+        modelAndView.addObject("name","test111");
+        return modelAndView;
     }
     @PostMapping("searchSchool")
     @ResponseBody
