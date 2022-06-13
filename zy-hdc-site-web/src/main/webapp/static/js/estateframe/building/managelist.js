@@ -959,6 +959,8 @@ $(function () {
                     buttonConfirmAjax($("#editBuildingFloorDetail"), function (callback) {
                         ajaxDataResult($, "/estateframe/building/floor/detail/edit",{"model":data.field} , function (data) {
                             callback(data);
+                            queryBuildingFloorList(null, null, renderBuildingFloorList);
+                            layer.close(index);
                         })
                     })
 

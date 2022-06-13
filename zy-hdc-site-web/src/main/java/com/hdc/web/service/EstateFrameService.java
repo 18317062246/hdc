@@ -260,6 +260,7 @@ public class EstateFrameService {
             GenerateHousePo generateHousePo=new GenerateHousePo();
             generateHousePo.setFloorFrom(view.getFloorFrom());
             generateHousePo.setFloorTo(view.getFloorTo());
+            generateHousePo.setFloor(view.getFloor());
             generateHousePo.setRoomNoTo(view.getRoomNoTo());
             generateHousePo.setRoomNoFrom(view.getRoomNoFrom());
             generateHousePo.setRoomNumber(view.getRoomNumber());
