@@ -12,9 +12,7 @@
 <%--<jsp:include page="../include/topNew.jsp"/>--%>
 <div id="estateFrame">
     <el-container>
-        <el-header style="height: 30px;background-color: #FFFFFF">
-            <img src="/static/img/maxPic.png" style="width: 40px">
-        </el-header>
+        <jsp:include page="../include/header.jsp"/>
         <el-container>
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
@@ -122,7 +120,7 @@
         data() {
             return {
                 pickedIndex: 2,
-                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '小区图管理', '户型图管理', '操作日志', '回收站'],
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '操作日志', '回收站'],
             }
         },
 
@@ -134,7 +132,20 @@
                 this.pickedIndex = data;
                 console.log(data)
             },
-
+            userLogout(){
+                let datas = {
+                }
+                const url = '/User/logout';
+                axios.post(url, datas).then(
+                    response => {
+                        location.href = "/login";
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
             jumpUrl(index) {
                 // 跳转
                 switch (index) {
@@ -151,7 +162,7 @@
                         window.location.href = '/dictionaryManage/index'
                         break;
                     case 4:
-                        window.location.href = ''
+                        window.location.href = '/school/index'
                         break
                     case 5:
                         window.location.href = ''
@@ -160,10 +171,10 @@
                         //小区图管理
                         window.location.href = ''
                         break;
-                    case 7:
+                    case 5:
                         window.location.href = '/OpearteLog/index'
                         break;
-                    case 8:
+                    case 6:
                         window.location.href = '/recycleBin/estate-recycle-bin'
                         break;
                 }

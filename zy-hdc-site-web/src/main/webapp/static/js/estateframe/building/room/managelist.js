@@ -91,6 +91,8 @@ $(function () {
                 buttonConfirmAjax($("#manageEdit"), function (callback) {
                     ajaxDataResult($, "/estateframe/room/batch/edit", data.field, function (data) {
                         callback(data);
+                        queryRoomGroupByFloorList(null, null, renderRoomGroupByFloorList);
+                        layer.close(index);
                     })
                 })
                 return false;
@@ -160,12 +162,11 @@ $(function () {
         pageIndex = obj.curr;
         pageSize = obj.limit
         queryHouseTypeImageList(data, first, function (data) {
-
             if (data.data.length > 0) {
                 $("#layoutImg-top").empty();
                 $("#tmplImage").tmpl(data.data).appendTo("#layoutImg-top");
             } else {
-
+                $("#layoutImg-top").empty();
             }
             layui.use('form', function () {
                 var form = layui.form;
@@ -365,7 +366,7 @@ var jumpRoomGroupByFloorList=function (obj,first,data) {
 
             $("#tmpl3").tmpl(data.data[0]).appendTo('#theadRoomList');
         } else {
-            var notHtml = "<tr><th><input type='checkbox' name='vehicle' /></th><th>楼层</th></tr>";
+            var notHtml = "<tr><th><input type='checkbox' lay-skin='primary' name='vehicle' /></th><th>楼层</th></tr>";
             $(notHtml).appendTo("#theadRoomList");
         }
         layui.use('form', function () {

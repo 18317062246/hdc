@@ -94,9 +94,7 @@ public class HouseService {
      */
     public Boolean batchGenerateHouse(BatchGenerateHouseRequest request) {
         //参数检查
-        if (request == null || request.getModel().getBuildingID() == null || request.getModel().getBuildingID() == 0
-                || request.getModel().getFloorFrom() == null || request.getModel().getFloorTo() == null
-                || request.getModel().getFloorFrom() < 0 || request.getModel().getFloorFrom() > request.getModel().getFloorTo()) {
+        if (request == null || request.getModel().getBuildingID() == null || request.getModel().getBuildingID() == 0) {
             throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
         }
         GenerateHousePo dto = request.getModel();
@@ -121,6 +119,9 @@ public class HouseService {
         List<Integer> cheWei = enumItems.stream().filter(x -> x.getItemName().equals("车位")).map(y -> y.getItemID()).collect(Collectors.toList());
         if (!CollectionUtils.isEmpty(cheWei)
                 && cheWei.get(0) == building.getBuildingType()) {
+            if ( request.getModel().getRoomNoFrom() == null || request.getModel().getRoomNoTo() == null) {
+                throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
+            }
             Integer roomNoFrom = Integer.parseInt(dto.getRoomNoFrom());
             Integer roomNoTo = Integer.parseInt(dto.getRoomNoTo());
             if (roomNoFrom == null || roomNoTo == null || roomNoFrom > roomNoTo) {
@@ -136,6 +137,10 @@ public class HouseService {
                 }
             }
         } else {
+            if (request.getModel().getFloorFrom() == null || request.getModel().getFloorTo() == null
+                    || request.getModel().getFloorFrom() < 0 || request.getModel().getFloorFrom() > request.getModel().getFloorTo()) {
+                throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
+            }
             //房号规则是否支持批量新增验证
             EnumItemCriteria roomNoRuleCriteria = new EnumItemCriteria();
             roomNoRuleCriteria.setEnumName(HDCEnumConstants.ROOMNO_RULE);

@@ -30,6 +30,8 @@ public class EstateFrameBuildingDetailView {
 
     private String buildingName;
 
+    private String buildingCarportName;
+
     private Integer roomCount;
 
     private String floorNum;

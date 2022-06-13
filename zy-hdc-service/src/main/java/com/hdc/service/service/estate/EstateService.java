@@ -91,7 +91,7 @@ public class EstateService {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         EstatePo estate = request.getModel();
-        Integer exists = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), null,request.getModel().getIsBigEstate());
+        Integer exists = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), null, request.getModel().getIsBigEstate());
         if (exists > 0) {
             throw new RuntimeException(ResultCode.EstateExists.getCode().toString());
         }
@@ -153,7 +153,7 @@ public class EstateService {
         if (oldEstate == null) {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
-        Integer i = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), estate.getEstateID(),estate.getIsBigEstate());
+        Integer i = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), estate.getEstateID(), estate.getIsBigEstate());
         if (i > 0) {
             throw new RuntimeException(ResultCode.EstateExists.getCode().toString());
         }
@@ -304,10 +304,10 @@ public class EstateService {
         //判断所有栋座（住宅）是否存在不为禁增、禁删、禁增的状态，存在则置null，便于前端清洗后锁定置不可用状态
         for (BuildingPo building : bulidings) {
             if (building.getDenyAdd() != null && building.getDenyDelete() != null) {
-                if (building.getBuildingType()!=null &&
+                if (building.getBuildingType() != null &&
                         building.getBuildingType().equals(buildingTypeItemId) &&
-                        ((building.getDenyAdd()!=null && !building.getDenyAdd())
-                                || (building.getDenyDelete()!=null && !building.getDenyDelete()))) {
+                        ((building.getDenyAdd() != null && !building.getDenyAdd())
+                                || (building.getDenyDelete() != null && !building.getDenyDelete()))) {
                     estate.setLockFlag(null);
                     break;
                 }
@@ -359,7 +359,7 @@ public class EstateService {
      * 判断楼盘是否存在 存在true  不存在false
      */
     public Boolean existsEstate(ExistsEstateRequest request) {
-        Integer result = estateDao.existsEstate(request.getCityID(), request.getDistrictID(), request.getEstateName(), request.getEstateID(),request.getIsBigEstate());
+        Integer result = estateDao.existsEstate(request.getCityID(), request.getDistrictID(), request.getEstateName(), request.getEstateID(), request.getIsBigEstate());
         return result > 0;
     }
 
@@ -451,10 +451,10 @@ public class EstateService {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         List<HouseTypeImgPo> imgPos = estateDao.getHouseTypeImgByEstateId(request.getHouseTypeImg().getEstateID());
-        if (CollectionUtils.isEmpty(imgPos)) {
-            throw new RuntimeException(ResultCode.EstateExistsHouseTypeImgs.getCode().toString());
-        }
-        if (imgPos.stream().filter((x) -> x.getHouseTypeName().equals(request.getHouseTypeImg().getHouseTypeName())).count() <= 0) {
+//        if (CollectionUtils.isEmpty(imgPos)) {
+//            throw new RuntimeException(ResultCode.EstateExistsHouseTypeImgs.getCode().toString());
+//        }
+        if (imgPos.stream().filter((x) -> x.getHouseTypeName().equals(request.getHouseTypeImg().getHouseTypeName())).count() < 0) {
             throw new RuntimeException(ResultCode.EstateExistsHouseTypeImgs.getCode().toString());
         }
         imgPos.add(request.getHouseTypeImg());
@@ -865,5 +865,31 @@ public class EstateService {
             Throwable throwable = new Throwable(ex.getMessage());
             throw new RuntimeException(throwable);
         }
+    }
+
+    /**
+     * 添加/修改楼盘优势
+     */
+    public Boolean addOrUpdateEstateAdvantage(AddOrUpdateEstateAdvantageRequest request) {
+        if (request.getEstateId() == null) {
+            throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
+        }
+        int result = 0;
+        if (estateDao.containsEstateAdditionInfo(request.getEstateId()) > 0) {
+            result = estateDao.updateEstateAdvantage(request.getEstateId(), request.getEstateAdvantage());
+        }else {
+            result = estateDao.addEstateAdvantage(request.getEstateId(), request.getEstateAdvantage());
+        }
+        return result > 0;
+    }
+
+    /**
+     * 获取楼盘优势
+     */
+    public String getEstateAdvantage(GetEstateAdvantageRequest request) {
+        if (request.getEstateId() == null) {
+            throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
+        }
+        return estateDao.getEstateAdvantage(request.getEstateId());
     }
 }

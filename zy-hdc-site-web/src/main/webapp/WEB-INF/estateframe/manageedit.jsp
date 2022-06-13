@@ -196,7 +196,7 @@
         data() {
             return {
                 pickedIndex: 0,
-                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '小区图管理', '户型图管理', '操作日志', '回收站'],
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '操作日志', '回收站'],
             }
         },
 
@@ -225,18 +225,13 @@
                         window.location.href = '/dictionaryManage/index'
                         break;
                     case 4:
-                        window.location.href = ''
+                        window.location.href = '/school/index'
                         break
+
                     case 5:
-                        window.location.href = ''
-                        break
-                    case 6:
-                        window.location.href = ''
-                        break;
-                    case 7:
                         window.location.href = '/OpearteLog/index'
                         break;
-                    case 8:
+                    case 6:
                         window.location.href = '/recycleBin/estate-recycle-bin'
                         break;
                 }

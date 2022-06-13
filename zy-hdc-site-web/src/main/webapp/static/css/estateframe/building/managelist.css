@@ -1200,7 +1200,7 @@ body {
 }
 .popEditBtns {
     display: flex;
-    margin-left: 350px;
+/*    margin-left: 350px;*/
     margin-top: 20px;
     cursor: pointer;
 }

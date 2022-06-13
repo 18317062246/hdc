@@ -228,17 +228,28 @@
 
                                 <div class="contentTop-two">
                                     <div class="inputBox">
-                                        <div class="inputBox-one2 divSingle" >
-                                            <div class="layui-inline inputWidth">
+                                        <div class="inputBox-one2 " >
+                                            <div class="layui-inline inputWidth divSingle">
                                                 <p>房间号</p>
                                                 <span>（必填）</span>
                                                 <input style="width:166px !important;;" type="text" name="roomNo" id="roomNo" placeholder="" class="layui-input inputWidth" />
                                             </div>
-                                            <div class="layui-inline inputWidth">
+                                            <div class="layui-inline inputWidth divSingle">
                                                 <p>楼层</p>
                                                 <span>（必填）</span>
                                                 <input style="width:166px !important;;" type="text"  name="floor" id="floor" placeholder="" class="layui-input inputWidth" />
                                             </div>
+                                            <div class="layui-inline inputWidth divBatch" style="display:none">
+                                                <p>起始房间号</p>
+                                                <span>（必填）</span>
+                                                <input style="width:166px !important;" type="text" name="roomNoFrom" id="roomNoFrom" placeholder="" class="layui-input inputWidth" />
+                                            </div>
+                                            <div class="layui-inline inputWidth divBatch" style="display:none">
+                                                <p>结束房间号</p>
+                                                <span>（必填）</span>
+                                                <input style="width:166px !important;" type="text" name="roomNoTo" id="roomNoTo" placeholder="" class="layui-input inputWidth" />
+                                            </div>
+
                                             <div class="layui-inline inputWidth xzfj">
                                                 <p>朝向</p>
                                                 <select class="" name="direction" id="direction" lay-filter="direction"  >
@@ -247,16 +258,16 @@
                                             </div>
 
                                         </div>
-                                        <div class="inputBox-one2 divBatch" style="display:none" >
-                                            <div class="layui-inline inputWidth">
-                                                <p>起始房间号</p>
-                                                <span>（必填）</span>
-                                                <input style="width:166px !important;;" type="text" name="roomNo" id="roomNo" placeholder="" class="layui-input inputWidth" />
-                                            </div>
-                                            <div class="layui-inline inputWidth">
+                                        <div class="inputBox-two">
+                                            <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>起始楼层</p>
                                                 <span>（必填）</span>
-                                                <input style="width:166px !important;;" type="text"  name="floor" id="floor" placeholder="" class="layui-input inputWidth" />
+                                                <input style="width:166px !important;" type="text"  name="floorFrom" id="floorFrom" placeholder="" class="layui-input inputWidth" />
+                                            </div>
+                                            <div class="layui-inline inputWidth divBatch" style="display:none">
+                                                <p>结束楼层</p>
+                                                <span>（必填）</span>
+                                                <input style="width:166px !important;" type="text"  name="floorTo" id="floorTo" placeholder="" class="layui-input inputWidth" />
                                             </div>
                                         </div>
                                         <div class="inputBox-two">
@@ -323,10 +334,10 @@
                             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
                                 <div class="contentTop-one2">
                                     <div class="layui-form-item">
-                                        <input type="radio" name="radioCarport" lay-filter="radioCarport" value="single" title="生成单个" checked>
+                                        <input type="radio" name="radioCarport" lay-filter="radioCarport" value="roomSingle" title="生成单个" checked>
                                     </div>
                                     <div class="layui-form-item">
-                                        <input type="radio" name="radioCarport" lay-filter="radioCarport" value="batch" title="批量生成车位">
+                                        <input type="radio" name="radioCarport" lay-filter="radioCarport" value="roomBatch" title="批量生成车位">
                                     </div>
                                 </div>
                                 <div class="inputBox">
@@ -334,27 +345,27 @@
                                         <div class="layui-inline inputWidth divBatch" style="display:none">
                                             <p>起始车位号</p>
                                             <span>（必填）</span>
-                                            <input style="width:177px !important" type="text" placeholder="" class="layui-input inputWidth" />
+                                            <input style="width:177px !important" type="text" name="roomNoFrom" id="roomNoFrom" placeholder="" class="layui-input inputWidth" />
                                         </div>
                                         <div class="layui-inline inputWidth divBatch" style="display:none">
                                             <p>结束车位号</p>
                                             <span>（必填）</span>
-                                            <input style="width:177px !important"  type="text" placeholder="" class="layui-input inputWidth" />
+                                            <input style="width:177px !important"  type="text" name="roomNoTo" id="roomNoTo" placeholder="" class="layui-input inputWidth" />
                                         </div>
                                         <div class="layui-inline inputWidth divSingle " >
                                             <p>车位号</p>
                                             <span>（必填）</span>
-                                            <input style="width:177px !important" type="text" placeholder="" class="layui-input inputWidth" />
+                                            <input style="width:177px !important" name="roomNo" id="roomNo" type="text" placeholder="" class="layui-input inputWidth" />
                                         </div>
                                         <div class="layui-inline inputWidth">
                                             <p>楼层</p>
                                             <span>（必填）</span>
-                                            <input style="width:177px !important"  type="text" placeholder="" class="layui-input inputWidth" />
+                                            <input style="width:177px !important" name="floor" id="floor"  type="text" placeholder="" class="layui-input inputWidth" />
                                         </div>
                                         <div class="layui-inline inputWidth divSingle">
                                             <p>车位产证名</p>
                                             <span>（必填）</span>
-                                            <input style="width:177px !important" type="text" placeholder="" class="layui-input inputWidth" />
+                                            <input style="width:177px !important" name="houseRightName" id="houseRightName" type="text" placeholder="" class="layui-input inputWidth" />
                                         </div>
                                     </div>
                                 </div>
@@ -409,7 +420,7 @@
                                     <div class="contentTop-two" style="display:none">
                                         <div class="layui-inline" >
                                             <p>车位名称</p>
-                                            <input type="text"  name="buildingName[{{= id}}]"   placeholder="请输入" class="layui-input inputWidth" />
+                                            <input type="text"  name="buildingCarportName[{{= id}}]"   placeholder="请输入" class="layui-input inputWidth" />
                                         </div>
                                     </div>
                                     <div class="contentTop-two">
@@ -580,8 +591,8 @@
                                 </div>
 
                                 <div class="popEditBtns">
-                                    <div class="cancelAdd">取消</div>
-                                    <div class="popSave">保存</div>
+                                    <div class="cancelAdd" style="    margin: 0px auto;">取消</div>
+                                    <%--<div class="popSave">保存</div>--%>
                                 </div>
                             </form>
 
@@ -598,7 +609,7 @@
                                     </div>--%>
 
                                     <div class="CheckBox-two">
-                                        <input type="checkbox" id="isOnlyRent" title="只租不售" name="isOnlyRent" lay-filter="isOnlyRent" lay-skin="primary" checked/>
+                                        <input type="checkbox" id="isOnlyRent" title="只租不售" name="isOnlyRent" lay-filter="isOnlyRent" lay-skin="primary" />
                                     </div>
                                 </div>
                                 <div>
@@ -784,7 +795,7 @@
                                 <td>{{= isOnlyRent}}</td>
                                 <td>{{= roomNoRule}}</td>
                                 <td class="nowarp">
-                                    <div floorID="{{= floorID}}" class="tableEdit1 edit">编辑</div>
+                                    <div floorID="{{= floorID}}" floorName="{{= floorName}}" class="tableEdit1 edit">编辑</div>
                                     <div floorID="{{= floorID}}" class="tableEdit edit" id="delBuildingFloor">删除</div>
                                 </td>
                             </tr>
@@ -861,7 +872,7 @@
         data() {
             return {
                 pickedIndex: 0,
-                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '小区图管理', '户型图管理', '操作日志', '回收站'],
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '操作日志', '回收站'],
             }
         },
 
@@ -890,18 +901,13 @@
                         window.location.href = '/dictionaryManage/index'
                         break;
                     case 4:
-                        window.location.href = ''
+                        window.location.href = '/school/index'
                         break
+
                     case 5:
-                        window.location.href = ''
-                        break
-                    case 6:
-                        window.location.href = ''
-                        break;
-                    case 7:
                         window.location.href = '/OpearteLog/index'
                         break;
-                    case 8:
+                    case 6:
                         window.location.href = '/recycleBin/estate-recycle-bin'
                         break;
                 }

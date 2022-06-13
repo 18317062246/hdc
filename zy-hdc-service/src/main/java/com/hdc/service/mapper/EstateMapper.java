@@ -168,4 +168,24 @@ public interface EstateMapper {
      * 添加楼盘文书
      */
     Integer addEstateFile(EstateFilePo po);
+
+    /**
+     * 是否包含楼盘优势
+     */
+    Integer containsEstateAdditionInfo(Integer estateID);
+
+    /**
+     * 添加楼盘优势
+     */
+    Integer addEstateAdvantage(@Param("estateID") Integer estateID, @Param("estateAdvantage") String estateAdvantage);
+
+    /**
+     * 修改楼盘优势
+     */
+    Integer updateEstateAdvantage(@Param("estateID") Integer estateID, @Param("estateAdvantage") String estateAdvantage);
+
+    /**
+     * 获取楼盘优势
+     */
+    String getEstateAdvantage(Integer estateID);
 }
