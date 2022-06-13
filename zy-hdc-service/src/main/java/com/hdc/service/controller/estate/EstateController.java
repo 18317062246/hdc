@@ -278,4 +278,25 @@ public class EstateController {
     public DataResult<List<EstateFilePo>> getEstateFileByEstateId(@RequestBody GetAllEstateFileRequest request) {
         return DataResult.Success(estateService.getAllEstateFileByEstateId(request));
     }
+
+
+    /**
+     * 添加/修改楼盘优势
+     */
+    @ApiOperation(value = "添加/修改楼盘优势")
+    @PostMapping("addOrUpdateEstateAdvantage")
+    @ResponseBody
+    public DataResult<Boolean> addOrUpdateEstateAdvantage(AddOrUpdateEstateAdvantageRequest request) {
+        return DataResult.Success(estateService.addOrUpdateEstateAdvantage(request));
+    }
+
+    /**
+     * 获取楼盘优势
+     */
+    @ApiOperation(value = "获取楼盘优势")
+    @PostMapping("getEstateAdvantage")
+    @ResponseBody
+    public DataResult<String> getEstateAdvantage(GetEstateAdvantageRequest request) {
+        return DataResult.Success(estateService.getEstateAdvantage(request));
+    }
 }

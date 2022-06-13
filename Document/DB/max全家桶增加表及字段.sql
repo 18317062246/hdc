@@ -617,3 +617,12 @@ SET A.[RoomNumber]=ISNULL((SELECT SUM(CASE WHEN [IsRecycleBin]=0 AND [IsDelete]=
     WHERE BuildingID=A.BuildingID ),0)
     FROM [dbo].[EST_Building] A
 
+
+
+修改序列起始值
+Seq_EstateImgID
+
+EST_Estate_AdditionInfo
+楼盘优势 EstateAdvantage
+
+
