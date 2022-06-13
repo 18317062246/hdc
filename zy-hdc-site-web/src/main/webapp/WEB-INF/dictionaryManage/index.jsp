@@ -1721,6 +1721,20 @@
                         break;
                 }
             },
+            userLogout(){
+                let datas = {
+                }
+                const url = '/User/logout';
+                axios.post(url, datas).then(
+                    response => {
+                        location.href = "/login";
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
             regionsSearch() {
                 if (this.regionsSelectQ == 'dlPq') {
                     // 地理片区

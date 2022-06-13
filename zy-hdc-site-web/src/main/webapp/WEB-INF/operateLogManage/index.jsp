@@ -208,7 +208,20 @@
             hoverEven(data) {
                 this.pickedIndex = data;
             },
-
+            userLogout(){
+                let datas = {
+                }
+                const url = '/User/logout';
+                axios.post(url, datas).then(
+                    response => {
+                        location.href = "/login";
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
             jumpUrl(index) {
                 // 跳转
                 switch (index) {

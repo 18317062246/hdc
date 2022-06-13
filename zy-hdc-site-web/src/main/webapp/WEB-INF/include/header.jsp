@@ -8,7 +8,7 @@
             <el-avatar icon="el-icon-user-solid" size="mini"></el-avatar>
         </el-col>
         <el-col :span="5">
-            <el-button type="text">退出</el-button>
+            <el-button type="text" @click="userLogout">退出</el-button>
         </el-col>
     </el-row>
 </el-header>
