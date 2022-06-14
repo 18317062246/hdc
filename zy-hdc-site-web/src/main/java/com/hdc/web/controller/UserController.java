@@ -32,6 +32,7 @@ public class UserController {
     @ResponseBody
     public DataResult<String> UserLogin(@RequestBody AuthorizeUserLoginRequest request, HttpServletResponse response) {
         DataResult<String> result = authorizedUserService.Login(request);
+
         if (result.getResultNo() == 0 && StringUtils.isNotEmpty(result.getResult())) {
             Cookie cookie = new Cookie(ConstantUtils.TOKEN, result.getResult());
             cookie.setMaxAge(appConfig.getCookieMaxAge());

@@ -9,6 +9,7 @@ import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.utils.JwtUtils;
+import com.hdc.utils.SHA256Utils;
 import lombok.ToString;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -31,17 +32,19 @@ import java.util.Locale;
 public   class MyInterceptor implements HandlerInterceptor {
     @Autowired
     private JwtInitProperties properties;
-    private static final String authKey = "Authorization";
-    private static final String authReplaceKey = "Basic ";
+//    private static final String authKey = "Authorization";
+//    private static final String authReplaceKey = "Basic ";
     @Autowired
     private ServiceAppConfig serviceAppConfig;
+   //无需验证URL
+   private static List<String> returnUrl = Arrays.asList("/authorizeduser/login");
 
-    //无需验证URL
-    private static List<String> returnUrl = Arrays.asList("/authorizeduser/login",
-            "/json/reply/a_addhouserequest",
-            "/json/reply/a_deletehouserequest",
-            "/json/reply/a_lockhouserequest",
-            "/json/reply/a_housetypeimgreguest");
+//    //无需验证URL
+//    private static List<String> returnUrl = Arrays.asList("/authorizeduser/login",
+//            "/json/reply/a_addhouserequest",
+//            "/json/reply/a_deletehouserequest",
+//            "/json/reply/a_lockhouserequest",
+//            "/json/reply/a_housetypeimgreguest");
 
 
     /**
@@ -56,25 +59,47 @@ public   class MyInterceptor implements HandlerInterceptor {
             }
         }
         //第三方认证
-        HandlerMethod handlerMethod = (HandlerMethod) o;
-        BasicAuthorizationCheck permission = findBasicAuthorizationCheck(handlerMethod);
-        if (permission != null && !StringUtils.isEmpty(permission.value())) {
-            String authorization = request.getHeader(authKey);
-            if (StringUtils.isEmpty(authorization)) {
-                return false;
-            }
+//        HandlerMethod handlerMethod = (HandlerMethod) o;
+//        BasicAuthorizationCheck permission = findBasicAuthorizationCheck(handlerMethod);
+//        if (permission != null && !StringUtils.isEmpty(permission.value())) {
+//            String authorization = request.getHeader(authKey);
+//            if (StringUtils.isEmpty(authorization)) {
+//                return false;
+//            }
+//
+//            String plainCreds = String.format("%s:%s", serviceAppConfig.THIRD_AUTH_USERNAME, serviceAppConfig.THIRD_AUTH_PASSWORD);
+//            byte[] plainCredsBytes = plainCreds.getBytes();
+//            byte[] base64CredsBytes = Base64.encodeBase64(plainCredsBytes);
+//            String base64Creds = new String(base64CredsBytes);
+//            return authorization.replace(authReplaceKey,"").equals(base64Creds);
+//        }
 
-            String plainCreds = String.format("%s:%s", serviceAppConfig.THIRD_AUTH_USERNAME, serviceAppConfig.THIRD_AUTH_PASSWORD);
-            byte[] plainCredsBytes = plainCreds.getBytes();
-            byte[] base64CredsBytes = Base64.encodeBase64(plainCredsBytes);
-            String base64Creds = new String(base64CredsBytes);
-            return authorization.replace(authReplaceKey,"").equals(base64Creds);
+        //第三方认证
+        String thirdToken = request.getHeader(ConstantUtils.HDC_TOKEN);
+        String thirdTime_Stamp = request.getHeader(ConstantUtils.HDC_TOKEN_TIME_STAMP);
+        String thirdToken_Key = request.getHeader(ConstantUtils.HDC_TOKEN_KEY);
+        if (!StringUtils.isEmpty(thirdToken) && !StringUtils.isEmpty(thirdTime_Stamp) && !StringUtils.isEmpty(thirdToken_Key)) {
+
+            Long startTime = Long.parseLong(thirdTime_Stamp);
+            Long endTime = System.currentTimeMillis();    //获取毫秒数
+            Long timeDifference = endTime - startTime;
+            Long second = timeDifference / 1000;  //计算秒
+            if (second > 60 * 3) {
+                //验证三分钟
+                throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+            }
+            if (thirdToken_Key.equals(serviceAppConfig.THIRD_AUTH_PUBLIC_KEY)) {
+                String authStr = SHA256Utils.getSHA256(serviceAppConfig.THIRD_AUTH_PRIVATE_KEY + "_" + thirdTime_Stamp);
+                if (!authStr.equals(thirdToken)) {
+                    throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+                }else {
+                    return true;
+                }
+            }
         }
         //本项目验证
         String token = request.getHeader(ConstantUtils.TOKEN);
         String cityid = request.getHeader(ConstantUtils.CITYID);
-
-
         if (StringUtils.isEmpty(token)) {
             token = request.getParameter(ConstantUtils.TOKEN);
             cityid = request.getParameter(ConstantUtils.CITYID);

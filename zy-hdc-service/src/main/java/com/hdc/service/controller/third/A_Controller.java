@@ -1,7 +1,12 @@
 package com.hdc.service.controller.third;
 
 import com.hdc.entity.dto.ApiDataResult;
+import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.estate.GetEstateImgReguest;
+import com.hdc.entity.dto.request.estate.GetHouseTypeImgReguest;
 import com.hdc.entity.dto.request.third.*;
+import com.hdc.entity.po.estate.EstateImgPo;
+import com.hdc.entity.po.house.HouseTypeImgPo;
 import com.hdc.entity.po.third.HouseTypeImgThirdPo;
 import com.hdc.service.service.third.A_Service;
 import io.swagger.annotations.ApiOperation;
@@ -74,6 +79,16 @@ public class A_Controller {
     @PostMapping("A_HouseTypeImgReguest")
     @ResponseBody
     public ApiDataResult<List<HouseTypeImgThirdPo>> houseTypeImg(@RequestBody A_HouseTypeImgReguest request) {
-        return  a_service.houseTypeImg(request);
+        return a_service.houseTypeImg(request);
+    }
+
+    /**
+     * 根据楼盘id获取小区图 栋座图
+     */
+    @ApiOperation(value = "根据楼盘id获取小区图 栋座图")
+    @PostMapping("A_GetEstateImg")
+    @ResponseBody
+    public ApiDataResult<List<EstateImgPo>> getEstateImg(@RequestBody A_GetEstateImgReguest request) {
+        return a_service.getEstateImg(request);
     }
 }
