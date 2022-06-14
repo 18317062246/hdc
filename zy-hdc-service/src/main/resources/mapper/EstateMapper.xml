@@ -745,7 +745,7 @@
 
 
   <!--根据楼盘id 获取户型图信息-->
-  <select id="getHouseTypeImgByEstateId"  parameterType="java.lang.Integer"  resultType="com.hdc.entity.po.estate.EstateTypeImgPo" >
+  <select id="getHouseTypeImgByEstateId"  parameterType="java.lang.Integer"  resultType="com.hdc.entity.po.house.HouseTypeImgPo" >
     SELECT [HouseTypeImgID]
             ,[EstateID]
             ,[HouseTypeName]

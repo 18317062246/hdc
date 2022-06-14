@@ -326,7 +326,11 @@ public class A_Service {
             if (temp == null) {
                 return ApiDataResult.Success(result);
             }
-            BeanUtils.copyProperties(temp, result);
+            temp.forEach(x->{
+                HouseTypeImgThirdPo pov=new HouseTypeImgThirdPo();
+                BeanUtils.copyProperties(x, pov);
+                result.add(pov);
+            });
             return ApiDataResult.Success(result);
         } catch (Exception ex) {
             log.error(ex.getMessage() + "Json:" + JSONObject.toJSONString(request));
