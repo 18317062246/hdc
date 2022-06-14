@@ -21,9 +21,9 @@ public class JwtAService {
     private static final String CLAIM_KEY_DEPARTMENT_NAME = "departmentName";
     private static final String CLAIM_KEY_CORPORATION_ID = "corporationId";
     private static final String CLAIM_KEY_CITY_ID = "cityId";
-
-    @Value("${jwt.secret}")
-    private String secret;
+//
+//    @Value("${jwt.secret}")
+//    private String secret;
 
 
 //    /**
@@ -53,27 +53,27 @@ public class JwtAService {
 //        }
 //        return identity;
 //    }
-
-    /**
-     *  从token中取出jwt的负载信息
-     * @param
-     * @return
-     * @author xingyk@centaline.com.cn
-     * @date 2021/12/31 10:03
-     */
-    private Claims getClaimsFromToken(String token) {
-        Claims claims;
-        try {
-            claims = Jwts.parser()
-                    .setSigningKey(secret)
-                    .parseClaimsJws(token)
-                    .getBody();
-        } catch (Exception e) {
-            claims = null;
-            log.info("JWT格式验证失败{}",token);
-        }
-        return claims;
-    }
+//
+//    /**
+//     *  从token中取出jwt的负载信息
+//     * @param
+//     * @return
+//     * @author xingyk@centaline.com.cn
+//     * @date 2021/12/31 10:03
+//     */
+//    private Claims getClaimsFromToken(String token) {
+//        Claims claims;
+//        try {
+//            claims = Jwts.parser()
+//                    .setSigningKey(secret)
+//                    .parseClaimsJws(token)
+//                    .getBody();
+//        } catch (Exception e) {
+//            claims = null;
+//            log.info("JWT格式验证失败{}",token);
+//        }
+//        return claims;
+//    }
 
 
 
