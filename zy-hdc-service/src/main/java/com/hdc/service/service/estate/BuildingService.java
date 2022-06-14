@@ -256,7 +256,7 @@ public class BuildingService {
      * 批量生成栋座
      */
     public Boolean batchGenerateBuilding(BatchGenerateBuildingRequest request) {
-        if (request.getModel() == null || request.getModel().getBuildingType() == 0) {
+        if (request.getModel() == null || request.getModel().getBuildingType() == null) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
         }
 
