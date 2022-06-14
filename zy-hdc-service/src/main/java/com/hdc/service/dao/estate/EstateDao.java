@@ -236,6 +236,12 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     public List<EstateImgPo> getEstateImgByEstateId(Integer estateId) {
         return estateMapper.getEstateImgByEstateId(estateId);
     }
+    /**
+     * 根据楼盘id获取楼盘小区图片 栋座图片信息
+     */
+    public List<EstateImgPo> getEstateImgByAPlusID(String aPlusID) {
+        return estateMapper.getEstateImgByAPlusID(aPlusID);
+    }
 
 
     /**

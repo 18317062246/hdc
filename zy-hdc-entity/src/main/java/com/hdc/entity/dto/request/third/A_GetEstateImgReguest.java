@@ -10,5 +10,5 @@ public class A_GetEstateImgReguest {
     /**
      * 楼盘ID
      **/
-    public Integer estateId;
+    public String aPlusID;
 }

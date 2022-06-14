@@ -338,9 +338,9 @@ public class A_Service {
      * 根据楼盘id获取小区图 栋座图
      */
     public ApiDataResult<List<EstateImgPo>> getEstateImg(A_GetEstateImgReguest request) {
-        if (request.getEstateId() == null) {
+        if (request.getAPlusID() == null) {
             return ApiDataResult.Fail(0x00000001, "参数错误!", null);
         }
-        return ApiDataResult.Success(estateDao.getEstateImgByEstateId(request.getEstateId()));
+        return ApiDataResult.Success(estateDao.getEstateImgByAPlusID(request.getAPlusID()));
     }
 }

@@ -657,6 +657,30 @@
     WHERE E.[IsDelete] = 0 AND  E.EstateID =#{value}
     </select>
 
+  <!--根据楼盘id 获取楼盘 小区图 栋座图-->
+  <select id="getEstateImgByAPlusID" parameterType="java.lang.String" resultType="com.hdc.entity.po.estate.EstateImgPo" >
+    SELECT [EstateImgID]
+            ,E.[EstateID]
+            ,E.[BuildingID]
+            ,B.[BuildingName]
+            ,[ImgPath]
+            ,[ImgType]
+            ,[ImgSubType]
+            ,[ImgTitle]
+            ,[ImgDesc]
+            ,[IsDefault]
+            ,E.[Sequence]
+            ,E.[IsDelete]
+            ,E.[CreateTime]
+            ,E.[UpdateTime]
+    FROM  [EST_EstateImg] AS E
+      LEFT JOIN [EST_Building] AS B ON E.[BuildingID] = B.[BuildingID]
+    WHERE E.[IsDelete] = 0 AND  E.EstateID IN
+    (
+      select [EstateID] from [dbo].[ORM_EstateID] where [APlusID]=#{value}
+     )
+  </select>
+
     <!--根据楼盘id 获取楼盘 小区图 栋座图-->
     <select id="getDefaultEstateImgByEstateId" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.estate.EstateImgPo" >
         SELECT  top 1 [EstateImgID]
