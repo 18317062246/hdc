@@ -4,7 +4,8 @@ package com.hdc.utils;
 * 常用常量
 * */
 public class ConstantUtils {
-    public final static String TOKEN = "token";
+    public final static String WEB_TOKEN = "hdcwebtoken";
+    public final static String A_TOKEN = "token";
     public final static String CITYID = "cityId";
     //时间差天数
     public final static long N_D = 1000 * 24 * 60 * 60;

@@ -98,10 +98,10 @@ public   class MyInterceptor implements HandlerInterceptor {
             }
         }
         //本项目验证
-        String token = request.getHeader(ConstantUtils.TOKEN);
+        String token = request.getHeader(ConstantUtils.WEB_TOKEN);
         String cityid = request.getHeader(ConstantUtils.CITYID);
         if (StringUtils.isEmpty(token)) {
-            token = request.getParameter(ConstantUtils.TOKEN);
+            token = request.getParameter(ConstantUtils.WEB_TOKEN);
             cityid = request.getParameter(ConstantUtils.CITYID);
         }
         if (StringUtils.isEmpty(token)) {

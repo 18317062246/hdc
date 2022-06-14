@@ -34,14 +34,19 @@ public class MyInterceptor implements HandlerInterceptor {
             return false;
         }
         String token = null;
+        //A+ token
+        String atoken = null;
         if (cookies != null) {
             for (Cookie cookie : cookies) {
-                if (cookie.getName().equals(ConstantUtils.TOKEN)) {
+                if (cookie.getName().equals(ConstantUtils.WEB_TOKEN)) {
                     token = cookie.getValue();
-                    break;
+                }
+                if (cookie.getName().equals(ConstantUtils.A_TOKEN)) {
+                    atoken = cookie.getValue();
                 }
             }
         }
+
         boolean isFlag = true;
         if (StringUtils.isEmpty(token)) {
             //未登录自动跳转界面

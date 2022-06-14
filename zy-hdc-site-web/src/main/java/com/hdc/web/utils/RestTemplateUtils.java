@@ -49,7 +49,7 @@ public class RestTemplateUtils {
             String token = null;
             if (cookies != null) {
                 for (Cookie cookie : cookies) {
-                    if (cookie.getName().equals(ConstantUtils.TOKEN)) {
+                    if (cookie.getName().equals(ConstantUtils.WEB_TOKEN)) {
                         token = cookie.getValue();
                         break;
                     }
@@ -59,8 +59,8 @@ public class RestTemplateUtils {
             headers.add("Accpet-Encoding", "gzip");
             headers.add("Content-Encoding", "UTF-8");
             headers.add("Content-Type", "application/json; charset=UTF-8");
-            headers.add("token", token);
-            headers.add("cityId", String.valueOf(appConfig.getCityInfoId()));
+            headers.add(ConstantUtils.WEB_TOKEN, token);
+            headers.add(ConstantUtils.CITYID, String.valueOf(appConfig.getCityInfoId()));
             HttpEntity formEntity = new HttpEntity(JSONObject.toJSON(data), headers);
             log.info(url);
             if(data!=null){
@@ -88,7 +88,7 @@ public class RestTemplateUtils {
             String token = null;
             if (cookies != null) {
                 for (Cookie cookie : cookies) {
-                    if (cookie.getName().equals(ConstantUtils.TOKEN)) {
+                    if (cookie.getName().equals(ConstantUtils.WEB_TOKEN)) {
                         token = cookie.getValue();
                         break;
                     }
@@ -98,8 +98,8 @@ public class RestTemplateUtils {
             FileUtils.copyInputStreamToFile(mulFile.getInputStream(), file);
             FileSystemResource resource = new FileSystemResource(file.getPath());
             headers.setContentType(MediaType.MULTIPART_FORM_DATA);
-            headers.add("token", token);
-            headers.add("cityId", String.valueOf(appConfig.getCityInfoId()));
+            headers.add(ConstantUtils.WEB_TOKEN, token);
+            headers.add(ConstantUtils.CITYID, String.valueOf(appConfig.getCityInfoId()));
             MultiValueMap<String, Object> form = new LinkedMultiValueMap<>();
             form.add("file", resource);
             HttpEntity<MultiValueMap<String, Object>> param = new HttpEntity<>(form, headers);
@@ -141,17 +141,6 @@ public class RestTemplateUtils {
         try {
             url = appConfig.getServerUrl() + url;
             HttpHeaders headers = new HttpHeaders();
-            HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
-            Cookie[] cookies = request.getCookies();
-            String token = null;
-            if (cookies != null) {
-                for (Cookie cookie : cookies) {
-                    if (cookie.getName().equals(ConstantUtils.TOKEN)) {
-                        token = cookie.getValue();
-                        break;
-                    }
-                }
-            }
             headers.add("Accept", "application/json");
             headers.add("Accpet-Encoding", "gzip");
             headers.add("Content-Encoding", "UTF-8");

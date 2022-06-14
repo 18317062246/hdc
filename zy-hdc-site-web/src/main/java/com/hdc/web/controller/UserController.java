@@ -34,7 +34,7 @@ public class UserController {
         DataResult<String> result = authorizedUserService.Login(request);
 
         if (result.getResultNo() == 0 && StringUtils.isNotEmpty(result.getResult())) {
-            Cookie cookie = new Cookie(ConstantUtils.TOKEN, result.getResult());
+            Cookie cookie = new Cookie(ConstantUtils.WEB_TOKEN, result.getResult());
             cookie.setMaxAge(appConfig.getCookieMaxAge());
             cookie.setPath("/");
             cookie.setHttpOnly(true);
@@ -48,7 +48,7 @@ public class UserController {
     @ResponseBody
     public void logout(HttpServletRequest request, HttpServletResponse response) {
         request.getSession().invalidate();
-        Cookie cookie = new Cookie(ConstantUtils.TOKEN,null);
+        Cookie cookie = new Cookie(ConstantUtils.WEB_TOKEN,null);
         cookie.setMaxAge(0);
         cookie.setPath("/");
         response.addCookie(cookie);

@@ -28,15 +28,15 @@ public class AuthUserUtils {
     public AuthorizedUserPo getCurrentUserInfo() {
         ServletRequestAttributes requestAttributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
         HttpServletRequest request = requestAttributes.getRequest();
-        String token = request.getHeader(ConstantUtils.TOKEN);
+        String token = request.getHeader(ConstantUtils.WEB_TOKEN);
         if (StringUtils.isEmpty(token)) {
-            token = request.getParameter(ConstantUtils.TOKEN);
+            token = request.getParameter(ConstantUtils.WEB_TOKEN);
         }
         if (StringUtils.isEmpty(token)) {
             Cookie[] cookies = request.getCookies();
             if (cookies != null) {
                 for (Cookie cookie : cookies) {
-                    if (cookie.getName().equals(ConstantUtils.TOKEN)) {
+                    if (cookie.getName().equals(ConstantUtils.WEB_TOKEN)) {
                         token = cookie.getValue();
                         break;
                     }
