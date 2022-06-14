@@ -86,7 +86,7 @@ public class A_Controller {
      * 根据楼盘id获取小区图 栋座图
      */
     @ApiOperation(value = "根据楼盘id获取小区图 栋座图")
-    @PostMapping("A_GetEstateImg")
+    @PostMapping("A_GetEstateImgReguest")
     @ResponseBody
     public ApiDataResult<List<EstateImgPo>> getEstateImg(@RequestBody A_GetEstateImgReguest request) {
         return a_service.getEstateImg(request);
