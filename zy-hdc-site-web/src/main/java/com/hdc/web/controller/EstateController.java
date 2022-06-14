@@ -61,13 +61,16 @@ public class EstateController {
         return estateService.searchEstate(request);
     }
 
-    @GetMapping("getEstateById")
+    @GetMapping("estateDetail")
     public String getEstateById(@RequestParam("estateId") Integer estateId, Model model) {
-        GetEstateByIdRequest request = new GetEstateByIdRequest();
-        request.setEstateId(estateId);
-        DataResult<EstatePo> estatePo = estateService.queryEstateDetail(request);
-        model.addAttribute("estatePo", estatePo.getResult());
+        model.addAttribute("estateId", estateId);
         return "houseManage/estateDetail";
+    }
+
+    @PostMapping("getEstateById")
+    @ResponseBody
+    public DataResult<EstatePo> getEstateById(@RequestBody GetEstateByIdRequest request) {
+        return estateService.queryEstateDetail(request);
     }
 
     @PostMapping("searchBuilding")
@@ -159,4 +162,11 @@ public class EstateController {
     public DataResult<Boolean> addEstateImg(@RequestBody AddEstateImgRequest request) {
         return estateService.addEstateImg(request);
     }
+
+    @PostMapping("editEstate")
+    @ResponseBody
+    public DataResult<Boolean> editEstate(@RequestBody EditEstateRequest request) {
+        return estateService.editEstate(request);
+    }
+
 }
