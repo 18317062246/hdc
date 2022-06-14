@@ -33,9 +33,18 @@ public class SwaggerConfig {
                 .description("用户token")
                 .modelRef(new ModelRef("string"))
                 .parameterType("header")
-                .required(true)
+                .required(false)
                 .build();
         parameters.add(tokenParameterBuilder.build());
+
+        ParameterBuilder atokenParameterBuilder = new ParameterBuilder();
+        atokenParameterBuilder.name(ConstantUtils.A_TOKEN) // Updates the parameter name
+                .description("A+ token")
+                .modelRef(new ModelRef("string"))
+                .parameterType("header")
+                .required(false)
+                .build();
+        parameters.add(atokenParameterBuilder.build());
 
         ParameterBuilder cityIdParameterBuilder = new ParameterBuilder();
         cityIdParameterBuilder.name(ConstantUtils.CITYID) // Updates the parameter name

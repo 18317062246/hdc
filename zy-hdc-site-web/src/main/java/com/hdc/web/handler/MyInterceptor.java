@@ -1,8 +1,10 @@
 package com.hdc.web.handler;
 
+import com.centaline.aplus.common.model.LoginUser;
 import com.hdc.config.JwtInitProperties;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.utils.ConstantUtils;
+import com.hdc.utils.JwtAService;
 import com.hdc.utils.JwtUtils;
 import lombok.ToString;
 import lombok.extern.slf4j.Slf4j;
@@ -22,6 +24,8 @@ public class MyInterceptor implements HandlerInterceptor {
 
     @Autowired
     private JwtInitProperties properties;
+    @Autowired
+    private  JwtAService jwtAService;
 
     /**
      * 在请求处理之前进行调用（Controller方法调用之前
@@ -48,17 +52,30 @@ public class MyInterceptor implements HandlerInterceptor {
         }
 
         boolean isFlag = true;
-        if (StringUtils.isEmpty(token)) {
+        //hdc web 和 A+ token为空
+        if (StringUtils.isEmpty(token) && StringUtils.isEmpty(atoken)) {
             //未登录自动跳转界面
             isFlag = false;
         } else {
-            try {
-                AuthorizedUserPo infoFromToken = JwtUtils.getInfoFromToken(token, properties.getPublicKey());
-                if (infoFromToken == null) {
+            if(!StringUtils.isEmpty(atoken)) {
+                if (!atoken.startsWith(properties.A_JWT_TOKEN_PREFIX)) {
+                    isFlag = false;
+                } else {
+                    LoginUser user = jwtAService.getUserFromToken(atoken.replace(properties.A_JWT_TOKEN_PREFIX, ""));
+                    if (user == null) {
+                        isFlag = false;
+                    }
+                }
+            }
+            if(!StringUtils.isEmpty(token)) {
+                try {
+                    AuthorizedUserPo infoFromToken = JwtUtils.getInfoFromToken(token, properties.getPublicKey());
+                    if (infoFromToken == null) {
+                        isFlag = false;
+                    }
+                } catch (Exception ex) {
                     isFlag = false;
                 }
-            } catch (Exception ex) {
-                isFlag = false;
             }
         }
         if (isFlag == false) {

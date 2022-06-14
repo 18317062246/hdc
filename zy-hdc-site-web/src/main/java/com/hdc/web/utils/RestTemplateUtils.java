@@ -7,6 +7,7 @@ import com.hdc.utils.SHA256Utils;
 import com.hdc.web.config.AppConfig;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.FileUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.HttpEntity;
@@ -47,11 +48,14 @@ public class RestTemplateUtils {
             HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
             Cookie[] cookies = request.getCookies();
             String token = null;
+            String atoken = null;
             if (cookies != null) {
                 for (Cookie cookie : cookies) {
                     if (cookie.getName().equals(ConstantUtils.WEB_TOKEN)) {
                         token = cookie.getValue();
-                        break;
+                    }
+                    if (cookie.getName().equals(ConstantUtils.A_TOKEN)) {
+                        atoken = cookie.getValue();
                     }
                 }
             }
@@ -59,7 +63,12 @@ public class RestTemplateUtils {
             headers.add("Accpet-Encoding", "gzip");
             headers.add("Content-Encoding", "UTF-8");
             headers.add("Content-Type", "application/json; charset=UTF-8");
-            headers.add(ConstantUtils.WEB_TOKEN, token);
+            if(!StringUtils.isEmpty(atoken)) {
+                headers.add(ConstantUtils.A_TOKEN, atoken);
+            }
+            if(!StringUtils.isEmpty(token)) {
+                headers.add(ConstantUtils.WEB_TOKEN, token);
+            }
             headers.add(ConstantUtils.CITYID, String.valueOf(appConfig.getCityInfoId()));
             HttpEntity formEntity = new HttpEntity(JSONObject.toJSON(data), headers);
             log.info(url);
@@ -86,11 +95,14 @@ public class RestTemplateUtils {
             HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
             Cookie[] cookies = request.getCookies();
             String token = null;
+            String atoken = null;
             if (cookies != null) {
                 for (Cookie cookie : cookies) {
                     if (cookie.getName().equals(ConstantUtils.WEB_TOKEN)) {
                         token = cookie.getValue();
-                        break;
+                    }
+                    if (cookie.getName().equals(ConstantUtils.A_TOKEN)) {
+                        atoken = cookie.getValue();
                     }
                 }
             }
@@ -98,7 +110,12 @@ public class RestTemplateUtils {
             FileUtils.copyInputStreamToFile(mulFile.getInputStream(), file);
             FileSystemResource resource = new FileSystemResource(file.getPath());
             headers.setContentType(MediaType.MULTIPART_FORM_DATA);
-            headers.add(ConstantUtils.WEB_TOKEN, token);
+            if(!StringUtils.isEmpty(atoken)) {
+                headers.add(ConstantUtils.A_TOKEN, atoken);
+            }
+            if(!StringUtils.isEmpty(token)) {
+                headers.add(ConstantUtils.WEB_TOKEN, token);
+            }
             headers.add(ConstantUtils.CITYID, String.valueOf(appConfig.getCityInfoId()));
             MultiValueMap<String, Object> form = new LinkedMultiValueMap<>();
             form.add("file", resource);

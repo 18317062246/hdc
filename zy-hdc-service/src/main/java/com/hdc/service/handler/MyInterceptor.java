@@ -1,5 +1,6 @@
 package com.hdc.service.handler;
 
+import com.centaline.aplus.common.model.LoginUser;
 import com.hdc.config.JwtInitProperties;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.third.A_AddHouseRequest;
@@ -8,6 +9,7 @@ import com.hdc.entity.dto.request.third.A_UpdateHouseRequest;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.utils.ConstantUtils;
+import com.hdc.utils.JwtAService;
 import com.hdc.utils.JwtUtils;
 import com.hdc.utils.SHA256Utils;
 import lombok.ToString;
@@ -36,6 +38,8 @@ public   class MyInterceptor implements HandlerInterceptor {
 //    private static final String authReplaceKey = "Basic ";
     @Autowired
     private ServiceAppConfig serviceAppConfig;
+    @Autowired
+    private JwtAService jwtAService;
    //无需验证URL
    private static List<String> returnUrl = Arrays.asList("/authorizeduser/login");
 
@@ -74,6 +78,12 @@ public   class MyInterceptor implements HandlerInterceptor {
 //            return authorization.replace(authReplaceKey,"").equals(base64Creds);
 //        }
 
+        //A+验证
+        String atoken = request.getHeader(ConstantUtils.A_TOKEN);
+        if(!StringUtils.isEmpty(atoken) && atoken.startsWith(properties.A_JWT_TOKEN_PREFIX)) {
+            log.info("A+ token:" + atoken);
+            return true;
+        }
         //第三方认证
         String thirdToken = request.getHeader(ConstantUtils.HDC_TOKEN);
         String thirdTime_Stamp = request.getHeader(ConstantUtils.HDC_TOKEN_TIME_STAMP);
