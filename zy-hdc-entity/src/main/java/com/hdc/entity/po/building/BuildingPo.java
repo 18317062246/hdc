@@ -230,6 +230,12 @@ public class BuildingPo {
      **/
     public List<BuildingSchoolPo> buildingSchools;
 
+
+    /**
+     * 学校信息集合
+     **/
+    public String schoolNameStr;
+
     /**
      * 学校楼盘对应关系
      **/
