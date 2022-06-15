@@ -360,6 +360,8 @@
         el: '#app',
         data() {
             return {
+                pickedIndex: 4,
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '操作日志', '回收站'],
                 schoolID:'${data.schoolID}',
                 districts:[],
                 gscopes:[],
@@ -549,6 +551,23 @@
                         alert('接口请求失败');
                     },
                 )
+            },
+            userLogout(){
+                let datas = {
+                }
+                const url = '/User/logout';
+                axios.post(url, datas).then(
+                    response => {
+                        location.href = "/login";
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
+            hoverEven(data) {
+                this.pickedIndex = data;
             },
             jumpUrl(index) {
                 // 跳转

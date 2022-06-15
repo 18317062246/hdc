@@ -87,7 +87,7 @@
                                 <el-tab-pane label="概况信息" name="gkxx">
                                     <el-row>
                                         <el-col :span="24" :push="20">
-                                            <el-button type="danger" v-if="!isEstateFromDisabled" size="mini" @click="saveEstate(estateFrom)">保存</el-button>
+                                            <el-button type="danger" v-if="!isEstateFromDisabled" size="mini" @click="saveEstate(estateFrom)" :disabled="isDisabled">保存</el-button>
                                             <el-button @click="cancelEditEstate" v-if="!isEstateFromDisabled" size="mini">取消</el-button>
                                             <el-button type="danger" size="mini" @click="editEstate" v-else>编辑</el-button>
                                         </el-col>
@@ -264,7 +264,7 @@
                                 <el-tab-pane label="基础设施" name="jjsz">
                                     <el-row>
                                         <el-col :span="24" :push="20">
-                                            <el-button type="danger" v-if="!isEstateFromDisabled" size="mini" @click="saveEstate(estateFrom)">保存</el-button>
+                                            <el-button type="danger" v-if="!isEstateFromDisabled" size="mini" @click="saveEstate(estateFrom)" :disabled="isDisabled">保存</el-button>
                                             <el-button @click="cancelEditEstate" v-if="!isEstateFromDisabled" size="mini">取消</el-button>
                                             <el-button type="danger" size="mini" @click="editEstate" v-else>编辑</el-button>
                                         </el-col>
@@ -433,10 +433,12 @@
                                         </el-pagination>
                                     </el-footer>
                                 </el-tab-pane>
-                                <el-tab-pane label="周边配套" name="zbpt">周边配套</el-tab-pane>
+                                <el-tab-pane label="周边配套" name="zbpt">
+                                    <iframe :src="'https://wap.centanet.com/cd/map/?lat=' + estateFrom.latitudes + '&lng=' + estateFrom.longitudes + '&third=true'" width="800" height="500"></iframe>
+                                </el-tab-pane>
                                 <el-tab-pane label="学校信息" name="school">
                                     <user-list v-if="activeName === 'school'" />
-                                    <el-button size="mini" @click="estateSchoolVisible = true">新增对口学校</el-button>
+                                    <el-button type="danger" size="mini" @click="estateSchoolVisible = true">新增对口学校</el-button>
                                     <el-descriptions v-for="school in schoolData" :key="school.schoolID" :title=school.schoolTypeName direction="vertical" :column="8" border size="mini" style="margin-top: 15px">
                                         <el-descriptions-item label="学校名称">{{ school.schoolName }}</el-descriptions-item>
                                         <el-descriptions-item label="学校等级">{{ school.schoolGradeName }}</el-descriptions-item>
@@ -450,29 +452,39 @@
                                         </el-descriptions-item>
                                     </el-descriptions>
                                 </el-tab-pane>
-                                <el-tab-pane label="地铁线图" name="dtxl">地铁线图</el-tab-pane>
+                                <el-tab-pane label="地铁线图" name="dtxl">
+                                    <el-row class="indexListBoxRow">
+                                        <el-col class="indexList_box" v-for="(item,index) in estateFrom.estateStations"
+                                                :key="item.stationID"
+                                                :class="{ lastLine: (index + 1) % 4 == 0 }">
+                                            <div>
+
+                                            </div>
+                                        </el-col>
+                                    </el-row>
+                                </el-tab-pane>
                                 <el-tab-pane label="楼盘图片" name="lptp">
                                     <el-row type="flex">
                                         <el-col :span="20">
                                             <el-button size="mini" type="danger" plain @click="searchEstateImgApi">小区图</el-button>
                                             <el-button size="mini" type="danger" plain @click="searchHouseTypeImgApi">户型图</el-button>
                                         </el-col>
-                                        <el-col :span="2">
+                                        <el-col :span="4">
                                             <el-upload
                                                     action
                                                     multiple
                                                     :http-request="httpImageRequest"
                                                     :before-upload="beforeImageUpload">
-                                                <el-button size="mini">上传户型图</el-button>
+                                                <el-button type="primary" size="mini">上传户型图<i class="el-icon-upload el-icon--right"></i></el-button>
                                             </el-upload>
                                         </el-col>
-                                        <el-col :span="2">
+                                        <el-col :span="4">
                                             <el-upload
                                                     action
                                                     multiple
                                                     :http-request="httpImageRequest1"
                                                     :before-upload="beforeImageUpload">
-                                                <el-button size="mini">上传小区图</el-button>
+                                                <el-button type="primary" size="mini">上传小区图<i class="el-icon-upload el-icon--right"></i></el-button>
                                             </el-upload>
                                         </el-col>
                                     </el-row>
@@ -707,6 +719,7 @@
         data() {
             return {
                 isEstateFromDisabled: true,
+                isDisabled: false,
                 buildingLoading: false,
                 loading: false,
                 estateId: 0,
@@ -802,17 +815,16 @@
                     isEstateImgLock: '',
                     estateWebName: '',
                     landUsage: '',
+                    estateStations: [],
                     estateDESC: '',
                     uplinkInfo: {
                         propertyLevel: '',
                         elevatorBrand: '',
                         network: '',
                         wallOut: '',
-                        elevatorBrand: '',
                         airConditioningType: '',
                         airFeeDesc: '',
                         airConditioning: '',
-                        elevatorBrand: '',
                         isRegisterCompany: '',
                         businessFloorAll: '',
                         floorHight: '',
@@ -941,6 +953,7 @@
                 this.isEstateFromDisabled = false;
             },
             saveEstate(model) {
+                this.isDisabled = true
                 let datas = {
                     model
                 }
@@ -949,6 +962,7 @@
                     response => {
                         let data = response.data;
                         if (data.result) {
+                            this.isDisabled = false;
                             this.isEstateFromDisabled = true;
                             this.$message({
                                 message: '保存成功',
@@ -959,11 +973,13 @@
                                 }
                             });
                         } else {
+                            this.isDisabled = false;
                             this.$message.error(data.message);
                         }
                     }
                 ).catch(
                     response => {
+                        this.isDisabled = false;
                         this.$message.error('请求失败');
                     },
                 );
@@ -984,17 +1000,20 @@
                                     elevatorBrand: '',
                                     network: '',
                                     wallOut: '',
-                                    elevatorBrand: '',
                                     airConditioningType: '',
                                     airFeeDesc: '',
                                     airConditioning: '',
-                                    elevatorBrand: '',
                                     isRegisterCompany: '',
-                                    propertyLevel: '',
                                     businessFloorAll: '',
-                                    floorArea: '',
+                                    floorHight: '',
+                                    floorArea: ''
                                 };
-                            }
+                            };
+                            if (data.result.defaultImg == null) {
+                                data.result.defaultImg = {
+                                    imgPath: ''
+                                };
+                            };
                             this.estateFrom = data.result;
                         }
                     }
@@ -1029,7 +1048,6 @@
                     },
                 );
             },
-
             searchHouseTypeImgApi() {
                 let datas = {
                     estateId: this.estateId ,
@@ -1040,6 +1058,11 @@
                         let data = response.data;
                         if (data.resultNo == 0) {
                             this.estateImages = data.result;
+                            if(data.result.length > 0) {
+                                data.result.forEach((item,index) =>{
+                                    this.srcList.push(item.imgPath);
+                                })
+                            }
                         }
                     }
                 ).catch(
@@ -1127,7 +1150,8 @@
                     houseTypeImg:{
                         estateID: formName.estateID,
                         imgPath: formName.imgPath,
-                        houseTypeName: formName.houseTypeName
+                        houseTypeName: formName.houseTypeName,
+                        houseTypeImgID: 0
                     }
                 }
                 const url = '/estateManage/addSingleHouseTypeImg';
@@ -1153,38 +1177,6 @@
                     },
                 );
             },
-            addSingleHouseTypeImg(formName) {
-                let datas = {
-                    houseTypeImg:{
-                        estateID: formName.estateID,
-                        imgPath: formName.imgPath,
-                        houseTypeName: formName.houseTypeName
-                    }
-                }
-                const url = '/estateManage/addSingleHouseTypeImg';
-                axios.post(url, datas).then(
-                    response => {
-                        const result = response.data.result;
-                        if (result) {
-                            this.$message({
-                                message: '上传成功',
-                                type: 'success',
-                                duration: 800,
-                                onClose:()=> {
-                                    this.searchHouseTypeImgApi();
-                                }
-                            });
-                        } else {
-                            this.$message.error(result.message);
-                        }
-                    }
-                ).catch(
-                    response => {
-                        this.$message.error('请求失败');
-                    },
-                );
-            },
-
             addEstateImg(formName) {
                 let datas = {
                     estateId: formName.estateID,
@@ -1193,6 +1185,7 @@
                             imgTitle: formName.imgTitle,
                             imgPath: formName.imgPath,
                             estateID: formName.estateID,
+                            estateImgID: 0
                         }
                     ]
                 }
