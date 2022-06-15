@@ -4,6 +4,7 @@
 <html lang="en">
 <head>
     <title>学校管理</title>
+    <script src="/static/lib/layui-v2.6.8/layui.js"></script>
     <jsp:include page="../include/headNew.jsp"/>
     <style>
         .app-main-btns .el-button:hover{
@@ -694,17 +695,18 @@
     })
     function previewImg(obj) {
         console.log(obj)
+        var imgDom = $(obj).parent().parent().find("img")[0]
         var img = new Image();
-        img.src = obj.src;
+        img.src = imgDom.src;
         var height = img.height + 50; // 原图片大小
         var width = img.width; //原图片大小
-        var imgHtml = "<img src='" + obj.src + "' width='500px' height='500px'/>";
+        var imgHtml = "<img src='" + imgDom.src + "' width='98%' height='98%'/>";
         //弹出层
         layer.open({
             type: 1,
             shade: 0.8,
             offset: 'auto',
-            area: [500 + 'px',550+'px'], // area: [width + 'px',height+'px'] //原图显示
+            area: [(width + 20) + 'px',(height + 20 )+'px'], //原图显示
             shadeClose:true,
             scrollbar: false,
             title: "图片预览", //不显示标题
