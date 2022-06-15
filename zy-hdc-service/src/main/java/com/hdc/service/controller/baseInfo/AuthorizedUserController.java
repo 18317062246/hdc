@@ -14,6 +14,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /*
 * 用户
 * */
@@ -36,7 +38,7 @@ public class AuthorizedUserController {
     @PostMapping("login")
     @ResponseBody
     public DataResult<String> login(@RequestBody AuthorizeUserLoginRequest request) {
-        String token = authorizedUserService.login(request);
+       String token = authorizedUserService.login(request);
         if (StringUtils.isNotEmpty(token)) {
             return DataResult.Success(token);
         }
