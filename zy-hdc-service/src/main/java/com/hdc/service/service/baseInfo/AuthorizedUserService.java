@@ -26,8 +26,6 @@ public class AuthorizedUserService {
     private AuthorizedUserDao authorizedUserDao;
     @Autowired
     private JwtInitProperties properties;
-    @Autowired
-    private AuthUserUtils authUserUtils;
 
     /**
     * 获取用户信息
