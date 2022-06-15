@@ -5,7 +5,9 @@ import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.authorizedUser.AuthorizeUserLoginRequest;
 import com.hdc.entity.dto.request.authorizedUser.GetAuthorizeUserByIdRequest;
 import com.hdc.entity.dto.request.authorizedUser.UpdateUserInfoByIdRequest;
+import com.hdc.entity.dto.request.authorizedUser.VerifyPermissionsRequest;
 import com.hdc.entity.dto.response.AuthorizedUserResponse;
+import com.hdc.service.dubbo.APermissionService;
 import com.hdc.service.service.baseInfo.AuthorizedUserService;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -14,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
 
 /*
@@ -26,6 +29,8 @@ public class AuthorizedUserController {
 
     @Autowired
     private AuthorizedUserService authorizedUserService;
+    @Autowired
+    private APermissionService aPermissionService;
 
     @ApiOperation(value = "根据UserNo获取用户信息")
     @PostMapping("getAuthorizeUserById")
@@ -38,7 +43,7 @@ public class AuthorizedUserController {
     @PostMapping("login")
     @ResponseBody
     public DataResult<String> login(@RequestBody AuthorizeUserLoginRequest request) {
-       String token = authorizedUserService.login(request);
+        String token = authorizedUserService.login(request);
         if (StringUtils.isNotEmpty(token)) {
             return DataResult.Success(token);
         }
@@ -50,5 +55,12 @@ public class AuthorizedUserController {
     @ResponseBody
     public DataResult<Boolean> updateUserInfoById(@RequestBody UpdateUserInfoByIdRequest request) {
         return DataResult.Success(authorizedUserService.updateUserInfoById(request));
+    }
+
+    @ApiOperation(value = "验证是否拥有权限 权限代码参见 https://docs.qq.com/sheet/DV1dBSm15Wm1Ubk1H?tab=pp1nhw")
+    @PostMapping("verifyPermissions")
+    @ResponseBody
+    public DataResult<HashMap<String, Boolean>> verifyPermissions(@RequestBody VerifyPermissionsRequest request) {
+        return DataResult.Success(aPermissionService.verifyPermissionsList(request.getCodes()));
     }
 }
