@@ -439,15 +439,19 @@ var bindBuildingSumo=function(obj,estateID){
 
             $(obj).append("<option value='" + e.buildingID + "'>" +e.buildingName + "</option>");
         });
+        console.log(2222,$(obj))
+        obj.each(function (index, item) {
+            //console.log(1111)
+            var buildingSumoObj = item.sumo
+            console.log("111", buildingSumoObj)
+            buildingSumoObj.reload()
+            //console.log(item)
+        });
 
-        var buildingSumoObj = $(obj)[0].sumo
+/*        var buildingSumoObj = $(obj)[0].sumo
         console.log("111",buildingSumoObj)
-        buildingSumoObj.reload()
-/*        obj.SumoSelect({
-            max:1,
-            search:true,
-            csvDispCount :  3
-        });*/
+        buildingSumoObj.reload()*/
+
     })
 }
 

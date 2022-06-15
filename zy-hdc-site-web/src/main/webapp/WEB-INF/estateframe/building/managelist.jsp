@@ -174,9 +174,7 @@
                                         <div class="layui-inline" style="margin-right:5px">
                                             <table class="layui-table">
                                                 <thead><tr><th>栋座</th></tr></thead>
-                                                <tbody>
-                                                <tr><td>1</td></tr>
-                                                <tr><td>2</td></tr>
+                                                <tbody id="tdBuildingRelationLeft">
                                                 </tbody>
                                             </table>
                                         </div>
@@ -184,9 +182,7 @@
                                         <div class="layui-inline">
                                             <table class="layui-table">
                                                 <thead><tr><th>合并入的栋座</th></tr></thead>
-                                                <tbody>
-                                                <tr><td>1</td></tr>
-                                                <tr><td>2</td></tr>
+                                                <tbody id="tdBuildingRelationRight">
                                                 </tbody>
 
                                             </table>
@@ -198,6 +194,23 @@
                                     <div id="saveBtn"  class="saveBtnLarge" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
                                 </div>
                             </form>
+</script>
+<script type="text/x-jquery-tmpl" id="tdBuildingRelationLeftTmpl" length="1">
+                <tr>
+                    <td>
+                        {{= fromBuildingName}}
+                    </td>
+                </tr>
+</script>
+<script type="text/x-jquery-tmpl" id="tdBuildingRelationRightTmpl" length="1">
+                <tr>
+                    <td>
+                                        <div class="layui-inline" style="width:100% !important">
+                                            <select lay-ignore multiple="multiple" placeholder="请选择" class="buildingSumo">
+                                            </select>
+                                        </div>
+                    </td>
+                </tr>
 </script>
 
 
