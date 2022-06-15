@@ -50,10 +50,10 @@
                                 <div class="main-bottom-btns-add">新增栋座</div>
                             </form>
 
-                            <div id="main-bottom-btns-edit">批量编辑</div>
+                            <div id="main-bottom-btns-edit" class="batchEditBuilding">批量编辑</div>
 
-                            <div id="main-bottom-btns-del">转移</div>
-                            <div id="main-bottom-btns-del">合并</div>
+                            <div id="transferEstateBuilding" onclick="transferbuilding(this)">转移</div>
+                            <div id="mergeEstateBuilding" onclick="mergebuilding(this)">合并</div>
                             <div id="delEstateBuilding">删除</div>
                         </div>
 
@@ -73,6 +73,7 @@
                                     </th>
                                     <th>栋座名称</th>
                                     <th>物业用途</th>
+                                    <th>栋座类型</th>
                                     <th>划盘用途</th>
                                     <th>起始层</th>
                                     <th>总层数</th>
@@ -111,6 +112,95 @@
 
 
 </body>
+
+<!-- 转移房间或车位 -->
+<script type="text/x-jquery-tmpl" class="transferRoomHtml">
+                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: 35px auto;">
+                                <div style="width: 320px;margin: 0 auto">
+                                    <div style="margin-top: 5px">请选择楼盘<span style="color:red">（必填）</span></div>
+                                    <div style="display: flex;margin-top: 5px">
+                                        <div class="layui-inline selects-div-superlarge">
+                                            <select lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div style="margin-top: 5px">请选择栋座<span style="color:red">（必填）</span></div>
+                                    <div style="display: flex;margin-top: 5px">
+                                        <div class="layui-inline selects-div-superlarge">
+                                            <select lay-ignore multiple="multiple" placeholder="请选择" class="buildingSumo">
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div  style="display: flex;margin: 20px auto; width: 192px;">
+                                    <div id="closeBtn" class="closeBtnLarge">取消</div>
+                                    <div id="saveBtn"  class="saveBtnLarge" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
+                                </div>
+                            </form>
+</script>
+
+<!-- 转移栋座 -->
+<script type="text/x-jquery-tmpl" class="transferBuildingHtml">
+                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: 35px auto;">
+                                <div style="width: 320px;margin: 0 auto">
+                                    <div style="margin-top: 5px">选中的栋座转移到</div>
+                                    <div style="display: flex;margin-top: 5px">
+                                        <div class="layui-inline selects-div-superlarge">
+                                            <select lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div  style="display: flex;margin: 20px auto; width: 192px;">
+                                    <div id="closeBtn" class="closeBtnLarge">取消</div>
+                                    <div id="saveBtn"  class="saveBtnLarge" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
+                                </div>
+                            </form>
+</script>
+
+<!-- 合并栋座 -->
+<script type="text/x-jquery-tmpl" class="mergeBuildingHtml">
+                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: 35px auto;">
+                                <div style="width: 320px;margin: 0 auto">
+                                    <div style="margin-top: 5px">选中的栋座合并到</div>
+                                    <div style="display: flex;margin-top: 5px">
+                                        <div class="layui-inline selects-div-superlarge">
+                                            <select lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div style="margin-top: 5px">栋座对应关系</div>
+                                    <div style="display: flex;margin-top: 5px">
+                                        <div class="layui-inline" style="margin-right:5px">
+                                            <table class="layui-table">
+                                                <thead><tr><th>栋座</th></tr></thead>
+                                                <tbody>
+                                                <tr><td>1</td></tr>
+                                                <tr><td>2</td></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <div class="layui-inline">
+                                            <table class="layui-table">
+                                                <thead><tr><th>合并入的栋座</th></tr></thead>
+                                                <tbody>
+                                                <tr><td>1</td></tr>
+                                                <tr><td>2</td></tr>
+                                                </tbody>
+
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div  style="display: flex;margin: 20px auto; width: 192px;">
+                                    <div id="closeBtn" class="closeBtnLarge">取消</div>
+                                    <div id="saveBtn"  class="saveBtnLarge" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
+                                </div>
+                            </form>
+</script>
+
+
 <!-- 房间列表 -->
 <script type="text/x-jquery-tmpl" id="tableListtwoTmpl">
                             <tr class='trRoom'><td colspan='11' class='tdRoom' id='tdRoom'>
@@ -124,7 +214,7 @@
                                         <a href="/estateframe/building/room/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
                                         <div buildingid={{= buildingid}} class="importRoom" name="importRoom" id="main-bottom-btns-edit">导入</div>
                                         <div buildingid={{= buildingid}} class="exportRoom" name="exportRoom" id="main-bottom-btns-edit">导出</div>
-                                        <div id="main-bottom-btns-edit">转移</div>
+                                        <div id="main-bottom-btns-edit" class="transferroom">转移</div>
                                         <div id="main-bottom-btns-del">合并</div>
                                         <div id="btnLock" class="main-bottom-btns-edit">锁定</div>
                                         <div id="btnUnlock"  class="main-bottom-btns-edit">解锁</div>
@@ -162,6 +252,25 @@
 
                         </script>
 
+<!-- 批量编辑栋座 -->
+<script type="text/x-jquery-tmpl" class="batchEditBuildingHtml">
+                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
+                                <div class="inputBox">
+                                    <div class="inputBox-one2 ">
+                                        <div class="layui-inline inputWidth" style="margin: 0 auto;">
+                                            <p>竣工年代</p>
+                                            <span>（必填）</span>
+                                            <input type="text" placeholder="" lay-verify="required"  class="batchEditBuildingCompleteYear" name="batchEditBuildingCompleteYear" id="batchEditBuildingCompleteYear"  class="layui-input inputWidth" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="TwoBtn2" style="margin: 20px auto; width: 200px;">
+                                    <div class="cancelBatchEditBuildingSave">取消</div>
+                                    <div id="batchEditBuildingSave"  class="batchEditBuildingSave" name="batchEditBuildingSave"  lay-submit lay-filter="batchEditBuildingSave" >保存</div>
+                                </div>
+                            </form>
+</script>
+
 <!-- 车位列表 -->
 <script type="text/x-jquery-tmpl" id="tableListthreeTmpl">
                             <tr class='trRoom'><td colspan='11' class='tdRoom' id='tdRoom'>
@@ -174,7 +283,7 @@
                                         <a href="/estateframe/building/room/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
                                         <div buildingid={{= buildingid}} class="importRoom" name="importRoom" id="main-bottom-btns-edit">导入</div>
                                         <div buildingid={{= buildingid}} class="exportRoom" name="exportRoom" id="main-bottom-btns-edit">导出</div>
-                                        <div id="main-bottom-btns-edit">转移</div>
+                                        <div id="main-bottom-btns-edit" class="transfercarport">转移</div>
                                         <div id="main-bottom-btns-del">合并</div>
                                         <div id="btnLockCarport" class="main-bottom-btns-edit">锁定</div>
                                         <div id="btnUnlockCarport"  class="main-bottom-btns-edit">解锁</div>
@@ -406,11 +515,11 @@
                                 <div class="contentTop">
                                     <div class="contentTop-one">
                                         <div class="layui-form-item">
-                                            <label class="layui-form-label borderNone">物业用途</label>
-                                            <input type="radio" name="propertyUsage[{{= id}}]" lay-filter="propertyUsage[{{= id}}]" value="住宅" title="住宅" checked>
-                                            <input type="radio" name="propertyUsage[{{= id}}]" lay-filter="propertyUsage[{{= id}}]" value="写字楼" title="写字楼">
-                                            <input type="radio" name="propertyUsage[{{= id}}]" lay-filter="propertyUsage[{{= id}}]" value="商铺" title="商铺">
-                                            <input type="radio" name="propertyUsage[{{= id}}]" lay-filter="propertyUsage[{{= id}}]" value="车位" title="车位">
+                                            <label class="layui-form-label borderNone">栋座类型</label>
+                                            <input type="radio" name="buildingType[{{= id}}]" lay-filter="buildingType[{{= id}}]" value="住宅" title="住宅" checked>
+                                            <input type="radio" name="buildingType[{{= id}}]" lay-filter="buildingType[{{= id}}]" value="写字楼" title="写字楼">
+                                            <input type="radio" name="buildingType[{{= id}}]" lay-filter="buildingType[{{= id}}]" value="商铺" title="商铺">
+                                            <input type="radio" name="buildingType[{{= id}}]" lay-filter="buildingType[{{= id}}]" value="车位" title="车位">
                                         </div>
 
                                         <div class="jianhao">
@@ -815,6 +924,7 @@
                         </td>
                         <td class="editFloor" buildingid="{{= buildingID}}">{{= buildingName}}</td>
                         <td>{{= propertyUsage}}</td>
+                        <td>{{= buildingTypeName}}</td>
                         <td>{{= estateBusinessType}}</td>
                         <td>{{= startFloor}}</td>
                         <td class="sumFloor" buildingid="{{= buildingID}}">{{= totalFloors}}</td>
@@ -823,7 +933,7 @@
                         <td>{{= stairTypeName}}</td>
                         <td>{{= denyAdd}}</td>
                         <td>{{= denyDelete}}</td>
-                        <td>{{= roomNumber}}<a testid="11" buildingid="{{= buildingID}}" propertyUsage="{{= propertyUsage}}" href="javascript:void(0);" class="tdRoomNum" id="tdRoomNum" ><img src="/static/img/展开箭头.png"></a></td>
+                        <td>{{= roomNumber}}<a testid="11" buildingid="{{= buildingID}}" buildingTypeName="{{= buildingTypeName}}" propertyUsage="{{= propertyUsage}}" href="javascript:void(0);" class="tdRoomNum" id="tdRoomNum" ><img src="/static/img/展开箭头.png"></a></td>
                     </tr>
 
 

@@ -71,4 +71,9 @@ public class EstateFrameBuildingInfoView {
      * 房间数
      **/
     public Integer roomNumber;
+
+    /**
+     * 栋座类型 名称
+     **/
+    public String buildingTypeName;
 }

@@ -60,6 +60,8 @@ public class EstateFrameBuildingDetailView {
 
     private String propertyUsage;
 
+    private String buildingType;
+
     /**
      * 栋座产权名
      **/

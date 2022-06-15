@@ -42,7 +42,7 @@
                                                class="layui-input block-input"/>
                                     </div>
                                     <div class="layui-inline">
-                                        <p class="lableTop">大盘名称：</p>
+                                        <p class="lableTop">大盘：</p>
                                         <select class="selects" name="parentEstateID" lay-verify="required" lay-reqtext="必选"  id="parentEstateID" lay-verify=""
                                                 lay-filter="parentEstateID">
                                             <option value="">大盘</option>
@@ -50,20 +50,20 @@
                                     </div>
                                     <div class="selectStyle">
                                         <div class="layui-inline marginRight">
-                                            <p class="lableTop">城市名称：</p>
+                                            <p class="lableTop">城市：</p>
                                             <select class="selects" name="cityID" id="cityID" lay-verify="required" lay-reqtext="必选"  lay-filter="cityID">
                                                 <option value="">城市</option>
                                             </select>
 
-                                            <p class="lableTop">城区名称：</p>
+                                            <p class="lableTop">官网行政区：</p>
                                             <select class="selects" name="districtID" lay-verify="required" lay-reqtext="必选"  id="districtID"
                                                     lay-filter="districtID">
-                                                <option value="">行政区</option>
+                                                <option value="">官网行政区</option>
                                             </select>
-                                            <p class="lableTop">官网城区：</p>
+                                            <p class="lableTop">行政区：</p>
                                             <select class="selects" name="webDistrictID" lay-verify="required" lay-reqtext="必选"  id="webDistrictID"
                                                     lay-filter="webDistrictID">
-                                                <option value="">城区</option>
+                                                <option value="">行政区</option>
                                             </select>
 
 

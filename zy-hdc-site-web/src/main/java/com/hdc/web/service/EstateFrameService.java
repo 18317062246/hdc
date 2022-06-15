@@ -6,8 +6,10 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.dto.request.building.*;
 import com.hdc.entity.dto.request.buildingFloor.*;
+import com.hdc.entity.dto.request.enumItem.SearchEnumItemRequest;
 import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
 import com.hdc.entity.dto.request.estate.GetHouseTypeImgReguest;
+import com.hdc.entity.dto.request.estate.TransferEstateRequest;
 import com.hdc.entity.dto.request.estateFrame.BindHouseTypeImageRequest;
 import com.hdc.entity.dto.request.estateFrame.QueryHouseTypeImageListRequest;
 import com.hdc.entity.dto.request.estateFrame.QueryRoomGroupByFloorListRequest;
@@ -52,6 +54,12 @@ public class EstateFrameService {
         return ConvertUtils.EstatePoToCommunityDetailView(result) ;
     }
 
+    public DataResult<Boolean> transferEstate(TransferEstateRequest request){
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_TRANSFERESTATE, request, result.getClass());
+        return result;
+    }
+
     public DataResult<Boolean>  importEstate(ImportEstateReguest request){
         DataResult<Boolean> result = new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_CHECKIMPORTESTATE, request, result.getClass());
@@ -61,6 +69,11 @@ public class EstateFrameService {
         return result ;
     }
 
+    public DataResult<Boolean> batchTransferBuilding( BatchTransferBuildingRequest request){
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_BATCHTANSFERBUILDING, request, result.getClass());
+        return result;
+    }
 
     public PagingResult<EstateFrameBuildingInfoView> queryEstateFrameBuildingInfoList(SearchBuildingRequest request){
         DataResult<PageInfo<BuildingPo>> result = new DataResult<>();
@@ -94,9 +107,10 @@ public class EstateFrameService {
                 editBuildingRequest.setModel(buildingPo);
                 result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_EDITBUILDING, editBuildingRequest, result.getClass());
             } else {
-                List<String> propertyUsages=new ArrayList<>();
-                propertyUsages.add(view.getPropertyUsage());
-                DataResult<List<EnumItemPo>> puEnumItemPosDataResult= dictionaryService.queryPropertyUsageEnumItemPos(propertyUsages);
+
+                SearchEnumItemRequest searchEnumItemRequest =new SearchEnumItemRequest();
+                searchEnumItemRequest.setEnumName("BuildingType");
+                PagingResult<EnumItemPo> puEnumItemPosDataResult= dictionaryService.queryEnumItemPosNew(searchEnumItemRequest);
                 if(puEnumItemPosDataResult.getResultNo()==0){
                     BuildingPo buildingPo = new BuildingPo();
                     buildingPo.setBuildingName(view.getPropertyUsage()!=null&& Objects.equals(view.getPropertyUsage(), "车位") ?view.getBuildingCarportName(): view.getBuildingName());
@@ -117,7 +131,10 @@ public class EstateFrameService {
                     buildingUplinkInfoPo.setAddress(view.getAddress());
                     buildingPo.setUplinkInfo(buildingUplinkInfoPo);
                     buildingPo.setStairType(view.getSelectStairType());
-                    buildingPo.setPropertyUsages(puEnumItemPosDataResult.getResult());
+                    EnumItemPo puEnumItemPoDataResult= puEnumItemPosDataResult.getData().stream().filter(t-> Objects.equals(t.getItemName(), view.getBuildingType())).findFirst().orElse(null);
+                    if(puEnumItemPoDataResult!=null){
+                        buildingPo.setBuildingType(puEnumItemPoDataResult.getItemID());
+                    }
                     buildings.add(buildingPo);
                 }
             }
@@ -162,6 +179,11 @@ public class EstateFrameService {
         return result;
     }
 
+    public DataResult<Boolean> updateBuildingCompleteYear( UpdateBuildingCompleteYearRequest request){
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_UPDATEBUILDINGCOMPLETEYEAR, request, result.getClass());
+        return result;
+    }
 
 
     public PagingResult<BuildingFloorInfoView> queryBuildingFloorInfoList(GetBuildingFloorByBuildingIdRequest request){
@@ -201,6 +223,12 @@ public class EstateFrameService {
 
         DataResult<Boolean> result = new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_DELETEBUILDINGFLOOR, request, result.getClass());
+        return result;
+    }
+
+    public  DataResult<Boolean> batchTransferHouse(BatchTransferHouseRequest request) {
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_BATCHTRANSFERHOUSE, request, result.getClass());
         return result;
     }
 

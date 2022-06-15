@@ -17,6 +17,30 @@ document.write(
     '<link rel="stylesheet" type="text/css" href="https://unpkg.com/layui@2.6.8/dist/css/layui.css" />' +
     '<script type="text/javascript" src="https://unpkg.com/layui@2.6.8/dist/layui.js"></script>');*/
 
+var jumpcheck = function (first, data,querycallback,rendercallback) {
+    console.log("数量对比 " + (tempTotalCount - data.totalCount));
+    if ((tempTotalCount - data.totalCount) == 0) {
+        console.log("数量无变化 " + tempTotalCount + " " + data.totalCount);
+    } else {
+        if (first != true) {//删除数量变化，可能导致页数有问题
+            console.log("数量有变化 " + tempTotalCount + " " + data.totalCount);
+            querycallback(null, null, rendercallback);
+        } else {
+            if(deleteflag==true){
+                deleteflag=false;
+                console.log("数量有变化但第一次 是删除" + tempTotalCount + " " + data.totalCount);
+                querycallback(null, null, rendercallback);
+            }
+            else{
+                console.log("数量有变化但第一次 不是删除" + tempTotalCount + " " + data.totalCount);
+            }
+
+        }
+        tempTotalCount = data.totalCount;
+    }
+}
+
+
 var importExcel=function (obj, convert, callback) {
     var files = obj.pushFile()
     var fileArr = Object.values(files)// 注意这里的数据需要是数组，所以需要转换一下
@@ -155,7 +179,7 @@ var bindDistrict = function (isCheck, cityID, value,districtObj) {
     }
     var request = {"pageIndex": 1, "pageSize": 100, "cityID": cityID};
     ajaxPagingResult($, "/dictionary/district/list", request, function (data) {
-        $(districtObj).html("<option value=''>行政区</opton>");
+        $(districtObj).html("<option value=''>官网行政区</opton>");
         $(data.data).each(function (i, e) {
             $(districtObj).append("<option value='" + e.districtID + "'>" + e.districtName + "</option>");
         });
@@ -192,7 +216,7 @@ var bindWebDistrict = function (isCheck,cityID, value,webDistrictObj) {
         return returnIsCheck;
     }
     ajaxPagingResult($, "/dictionary/webDistrict/list", {"pageIndex": 1, "pageSize": 100,"cityID": cityID}, function (data) {
-        $(webDistrictObj).html("<option value=''>城区</opton>");
+        $(webDistrictObj).html("<option value=''>行政区</opton>");
         $(data.data).each(function (i, e) {
             $(webDistrictObj).append("<option value='" + e.districtID + "'>" + e.districtName + "</option>");
         });
@@ -355,7 +379,6 @@ var getSumoSelectValues=function (obj){
     var arr=[];
     $.each(lis, function (i, e) {
         arr.push($(e).find("label").text())
-
     });
     return arr;
 }
@@ -372,6 +395,62 @@ var bindPropertyUsage=function (obj) {
         });
     })
 }
+
+
+var bindEstate=function(obj){
+    ajaxPagingResult($,"/bigestate/info/list",{
+        "pageIndex": 1,
+        "pageSize": 10000,
+        "isBigEstate":false,
+    },function (data) {
+        $(data.data).each(function (i, e) {
+            $(obj).append("<option value='" + e.estateID + "'>" +e.estateName + "</option>");
+        });
+        obj.SumoSelect({
+            max:1,
+            search:true,
+            csvDispCount :  3
+        });
+    })
+}
+
+var initBuildingSumo=function (obj) {
+    $(obj).empty();
+    obj.SumoSelect({
+        max:1,
+        search:true,
+        csvDispCount :  3
+    });
+}
+var clearBuildingSumo=function (obj) {
+    $(obj).empty();
+    var buildingSumoObj = $(obj)[0].sumo
+    console.log("111",buildingSumoObj)
+    buildingSumoObj.reload()
+}
+var bindBuildingSumo=function(obj,estateID){
+    ajaxPagingResult($,"/estateframe/building/info/list",{
+        "pageIndex": 1,
+        "pageSize": 10000,
+        "estateID":estateID,
+    },function (data) {
+        $(obj).empty();
+        $(data.data).each(function (i, e) {
+
+            $(obj).append("<option value='" + e.buildingID + "'>" +e.buildingName + "</option>");
+        });
+
+        var buildingSumoObj = $(obj)[0].sumo
+        console.log("111",buildingSumoObj)
+        buildingSumoObj.reload()
+/*        obj.SumoSelect({
+            max:1,
+            search:true,
+            csvDispCount :  3
+        });*/
+    })
+}
+
 var bindPropertyUsageValue=function (obj,data) {
     $(data.result.propertyUsageObjects).each(function (i, e) {
         $(obj)[0].sumo.selectItem(e.itemID.toString());
