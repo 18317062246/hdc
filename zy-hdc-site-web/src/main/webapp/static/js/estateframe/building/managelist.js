@@ -250,7 +250,6 @@ $(function () {
                     $(tobj).remove();
                 }
             });
-
             if (buildingTypeName == '车位') {
                 //$(thisObj).parents("tr:eq(0)").after($("#tableListthreeTmpl").html());
                 var tr=$(thisObj).parents("tr:eq(0)");

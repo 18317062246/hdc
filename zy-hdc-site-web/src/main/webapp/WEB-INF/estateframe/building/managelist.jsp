@@ -198,7 +198,7 @@
                                     <div id="saveBtn"  class="saveBtnLarge" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
                                 </div>
                             </form>
-</>
+</script>
 
 
 <!-- 房间列表 -->
