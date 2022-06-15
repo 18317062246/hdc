@@ -68,6 +68,10 @@ public class AuthUserUtils {
                    infoFromToken = new AuthorizedUserPo();
                    infoFromToken.setUserNo(loginUser.getEmployeeNo());
                    infoFromToken.setUserName(loginUser.getEmployeeName());
+                   infoFromToken.setUserKeyId(loginUser.getUserKeyId());
+                   infoFromToken.setRoleKeyId(loginUser.getRoleKeyId());
+                   infoFromToken.setCorporationKeyId(loginUser.getCorporationKeyId());
+                   infoFromToken.setDepartmentKeyId(loginUser.getDepartmentKeyId());
                }
             }
             if (infoFromToken == null) {

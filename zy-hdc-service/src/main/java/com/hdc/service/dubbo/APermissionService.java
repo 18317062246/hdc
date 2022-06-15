@@ -5,12 +5,15 @@ import com.centaline.aplus.securitycenter.DataResult;
 import com.centaline.aplus.securitycenter.permission.dto.CheckPermissionResultDto;
 import com.centaline.aplus.securitycenter.permission.query.VerifyPermissionQry;
 import com.centaline.aplus.securitycenter.permission.service.PermissionService;
-import com.centaline.aplus.securitycenter.system.dto.ParameterRpcDto;
-import com.centaline.aplus.securitycenter.system.query.ParameterRpcQry;
-import com.centaline.aplus.securitycenter.system.service.ParameterService;
+import com.hdc.auth.AuthUserUtils;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
+import com.hdc.service.config.ServiceAppConfig;
 import org.apache.dubbo.config.annotation.DubboReference;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -18,17 +21,30 @@ import java.util.List;
  * */
 @Service
 public class APermissionService {
-    @DubboReference(interfaceClass = ParameterService.class, registry = DubboRegistry.securitycenter)
-    private ParameterService parameterService;
+
+    @Autowired
+    private AuthUserUtils authUserUtils;
+    @Autowired
+    private ServiceAppConfig serviceAppConfig;
+
+
     @DubboReference(interfaceClass = PermissionService.class, registry = DubboRegistry.securitycenter)
     private PermissionService permissionService;
 
-
-    public DataResult<List<ParameterRpcDto>> queryParameterByCondition(ParameterRpcQry var1) {
-        return parameterService.queryParameterByCondition(var1);
-    }
-
-    public DataResult<List<CheckPermissionResultDto>> verifyPermissions(VerifyPermissionQry var1) {
-        return permissionService.verifyPermissions(var1);
+    public Boolean verifyPermissions(String code) {
+        if(!serviceAppConfig.verifyPermission) {
+            return true;
+        }
+        AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
+        List<String> codes = new ArrayList<>();
+        codes.add(code);
+        VerifyPermissionQry var1 = new VerifyPermissionQry();
+        var1.setUserKeyId(userPo.getUserKeyId());
+        var1.setPermissionCodes(codes);
+        DataResult<List<CheckPermissionResultDto>> result = permissionService.verifyPermissions(var1);
+        if (result == null || result.getFlag() == false || CollectionUtils.isEmpty(result.getData())) {
+            return false;
+        }
+        return result.getData().get(0).getIsAllowed();
     }
 }
