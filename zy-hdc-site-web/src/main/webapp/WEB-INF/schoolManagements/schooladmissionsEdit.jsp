@@ -35,28 +35,43 @@
             <el-container>
                 <el-main class="app-main">
                     <div>
-                        <div class="app-main-top"><span class="header-search-left">编辑${name}学校招生简章</span></div>
+                        <div class="app-main-top"><span class="header-search-left">编辑<b>${school.result.schoolName}</b>学校招生简章</span></div>
                         <!-- 各种表单选择框 -->
                         <div class="app-main-head">
                             <span style="color: red; font-size: 12px;">*</span>
-                            <span style="font-size: 12px;">简章年份</span>
-                            <div class="container">
-                                <div class="block">
-                                    <el-date-picker
-                                            v-model="guideYear"
-                                            type="year"
-                                            placeholder="选择年"
-                                            size="mini"
-                                            value-format="yyyy">
-                                    </el-date-picker>
+                            <span style="font-size: 12px;">选择年份</span>
+                            <div style="display: inline-block;">
+                                <div class="container">
+                                    <div class="block">
+                                        <el-date-picker
+                                                v-model="guideYear"
+                                                type="year"
+                                                placeholder="选择年"
+                                                size="mini"
+                                                value-format="yyyy"
+                                                <c:if test="${type == 'view'}">
+                                                :disabled=unlock
+                                                </c:if>
+                                        >
+                                        </el-date-picker>
+                                    </div>
                                 </div>
                             </div>
+
                         </div>
                         <!-- 下方表格 -->
                         <div class="app-main-middle">
+                            <span style="color: red; font-size: 12px;">*</span>
+                            <span style="font-size: 12px;">编辑内容</span>
                             <script id="editor" type="text/plain" style="width:1024px;height:500px;">
                             </script>
                         </div>
+
+                            <el-button type="danger" @click="edit_zsjz_btn" size="mini" v-if="type =='edit' && !unlock">保存</el-button>
+
+                            <el-button type="danger" @click="unlocks" size="mini" v-if="unlock">编辑</el-button>
+
+                        <el-button type="danger" @click="add_zsjz_btn" size="mini" v-if="type == 'add'">保存</el-button>
                     </div>
                 </el-main>
             </el-container>
@@ -70,8 +85,12 @@
         el: '#app',
         data() {
             return {
+                admissionsID:'${data.admissionsID}',
                 guideYear:'${data.guideYear}',
                 pickedIndex: 7,
+                type:'${type}',
+                unlock:${type == 'view'},
+                schoolID:'${school.result.schoolID}',
                 listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '小区图管理', '户型图管理', '操作日志', '回收站'],
             }
         },
@@ -131,10 +150,62 @@
                         'anchor'
                     ]]
                 });
-                UE.getEditor('editor').execCommand('insertHtml','<p>1234</p>')
+                var t = setInterval(function(){
+                    UE.getEditor('editor').execCommand('insertHtml','${data.description}')
+                    if('${type}' == 'view'){
+                        UE.getEditor('editor').setDisabled('fullscreen');
+                    }
+                    clearInterval(t);
+                }, 1000);
+
             },
 
-
+            unlocks(){
+                UE.getEditor('editor').setEnabled();
+                this.unlock = false;
+                this.type = 'edit';
+            },
+            add_zsjz_btn(){
+                if(this.guideYear == ''){
+                    this.$message({
+                        message: '请选择简章年份',
+                        type: 'warning'
+                    });
+                    return;
+                }
+                if(UE.getEditor('editor').getContent() == ''){
+                    this.$message({
+                        message: '请输入简章内容',
+                        type: 'warning'
+                    });
+                    return;
+                }
+                let data = {
+                    "description":UE.getEditor('editor').getContent(),
+                    "guideYear":this.guideYear,
+                    "schoolID":this.schoolID,
+                }
+                let model = {
+                    "model":data
+                };
+                const url = '/school/addSchoolAdmissions';
+                axios.post(url, model).then(
+                    response => {
+                        this.$message({
+                            message: '添加成功',
+                            type: 'success'
+                        });
+                        setTimeout(this.closeWindow,1500);
+                    }
+                ).catch(
+                    response => {
+                        this.$message({
+                            message: '请求失败',
+                            type: 'success'
+                        });
+                    },
+                );
+            },
             jumpUrl(index) {
                 // 跳转
                 switch (index) {
@@ -160,13 +231,43 @@
                         window.location.href = ''
                         break;
                     case 7:
-                        window.location.href = '/OpearteLog/index'
+                        window.location.href = '/opeartelog/index'
                         break;
                     case 8:
-                        window.location.href = '/recycleBin/estate-recycle-bin'
+                        window.location.href = '/recyclebin/index'
                         break;
                 }
             },
+            edit_zsjz_btn(){
+                let datas={};
+                let model = {
+                    "admissionsID":this.admissionsID,
+                    "description":UE.getEditor('editor').getContent(),
+                    "guideYear":this.guideYear,
+                }
+                datas.model = model;
+                this.$confirm('确定要修改当前信息吗？')
+                    .then(_ => {
+                        const url = '/school/updateSchoolAdmissions';
+                        axios.post(url, datas).then(
+                            response => {
+                                this.$message({
+                                    message: '编辑成功！',
+                                    type: 'success'
+                                });
+                                setTimeout(this.closeWindow,1500);
+                            }
+                        ).catch(
+                            response => {
+                                this.$message.error("请求失败")
+                            },
+                        );
+                    })
+                    .catch(_ => {});
+            },
+            closeWindow(){
+                window.location.href = "/school/index"
+            }
         },
     })
 </script>

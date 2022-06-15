@@ -220,6 +220,17 @@ public class HdcServiceUrls {
     public static final String URL_SCHOOL_ADDADMISSIONSBYID = "/school/getSchoolAdmissionsById";
     /** 更新招生简章*/
     public static final String URL_SCHOOL_UPDATEADMISSIONSBYID = "/school/updateSchoolAdmissions";
+    /** 根据学校id查找学校信息*/
+    public static final String URL_SCHOOL_GETSCHOOLBYID = "/school/getSchoolById";
+    /** 添加学校信息*/
+    public static final String URL_SCHOOL_ADDSCHOOL = "/school/addSchool";
+    /** 更新学校信息*/
+    public static final String URL_SCHOOL_UPDATESCHOOL = "/school/updateSchool";
+    /** 获取学校图片信息*/
+    public static final String URL_SCHOOL_SCHOOLIMAGEBYSCHOOLID = "/school/getSchoolImageBySchoolId";
+
+
+
 
 
 

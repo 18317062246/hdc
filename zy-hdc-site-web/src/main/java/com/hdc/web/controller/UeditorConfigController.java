@@ -36,13 +36,14 @@ public class UeditorConfigController {
     public void getUEConfig(HttpServletRequest request, HttpServletResponse response, MultipartFile file, String action) throws IOException {
         if("uploadimage".equals(action)){
             DataResult<FileResponse> resultData = commonService.uploadImg(file);
+            FileResponse result = resultData.getResult();
             Map<String, Object> map = new HashMap<String, Object>();
             map.put("state", "SUCCESS");
             map.put("original", "");
             map.put("size", file.getSize());
             map.put("title", file.getOriginalFilename());
             map.put("type", "");
-            map.put("url", resultData.getResult().getFileUrl());
+            map.put("url", result.getFileUrl());
             PrintWriter out = response.getWriter();
             out.print(JSON.toJSONString(map));
             out.flush();

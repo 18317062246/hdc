@@ -1,7 +1,9 @@
 package com.hdc.web.utils;
 
 import com.alibaba.fastjson.JSONObject;
+import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.ResultCode;
+import com.hdc.entity.dto.response.file.FileResponse;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.web.config.AppConfig;
 import lombok.extern.slf4j.Slf4j;
@@ -24,6 +26,7 @@ import javax.annotation.Resource;
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import java.io.File;
+import java.util.LinkedHashMap;
 
 @Slf4j
 @Component
@@ -103,6 +106,11 @@ public class RestTemplateUtils {
             form.add("file", resource);
             HttpEntity<MultiValueMap<String, Object>> param = new HttpEntity<>(form, headers);
             ResponseEntity<T> resp = restTemplate.postForEntity(url, param, classType);
+            DataResult body = (DataResult) resp.getBody();
+            LinkedHashMap result = (LinkedHashMap) body.getResult();
+            FileResponse fileResp = new FileResponse();
+            fileResp.setFileUrl(result.get("fileUrl").toString());
+            body.setResult(fileResp);
             return resp.getBody();
         } catch (Exception ex) {
             throw new RuntimeException(ResultCode.Fail.getCode().toString());

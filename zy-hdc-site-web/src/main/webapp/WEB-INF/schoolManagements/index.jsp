@@ -51,8 +51,8 @@
                         </div>
                         <!-- CURD BTNS-->
                         <div class="app-main-btns app-main-head" style="margin-top: 10px;">
-                            <el-button size="mini">新增学校</el-button>
-                            <el-button size="mini">编辑</el-button>
+                            <el-button size="mini" @click="addSchool">新增学校</el-button>
+                            <el-button size="mini" @click="editSchool">编辑</el-button>
                             <el-button size="mini" @click="del">删除</el-button>
 <%--                            <el-button size="mini">下载模板</el-button>--%>
 <%--                            <el-button size="mini">导入</el-button>--%>
@@ -128,74 +128,6 @@
             </el-table-column>
         </el-table>
     </el-dialog>
-    <%--//招生简章新增弹出框--%>
-    <el-dialog title="新增" :visible.sync="add_zsjz_isShow" width="40%" id="adclass">
-        <el-form ref="form" :model="zsjz_form" label-width="80px">
-            <el-form-item label="简章年份">
-                <span style="color: red; font-size: 12px;">(必填)</span>
-            </el-form-item>
-            <div class="container">
-                <div class="block">
-                    <el-date-picker
-                            v-model="zsjz_form.guideYear"
-                            type="year"
-                            placeholder="选择年"
-                            size="mini"
-                            value-format="yyyy">
-                    </el-date-picker>
-                </div>
-            </div>
-            <el-form-item label="简章内容">
-                <span style="color: red; font-size: 12px;">(必填)</span>
-            </el-form-item>
-            <el-input type="textarea" v-model="zsjz_form.description" rows="10"></el-input>
-            <div style="margin: 0 auto;width: 160px;margin-top: 10px;">
-                <el-button @click="add_zsjz_isShow=false">取消</el-button>
-                <el-button type="danger" @click="zsjz_onSubmit">保存</el-button>
-            </div>
-        </el-form>
-    </el-dialog>
-    <%--//招生简章编辑弹出框--%>
-    <el-dialog title="编辑" :visible.sync="edit_zsjz_isShow" width="40%" id="adclass">
-        <el-form ref="form" :model="zsjz_form" label-width="80px">
-            <el-form-item label="简章年份">
-                <span style="color: red; font-size: 12px;">(必填)</span>
-            </el-form-item>
-            <div class="container">
-                <div class="block">
-                    <el-date-picker
-                            v-model="zsjz_form.guideYear"
-                            type="year"
-                            placeholder="选择年"
-                            size="mini"
-                            value-format="yyyy"
-                            format="yyyy">
-                    </el-date-picker>
-                </div>
-            </div>
-            <el-form-item label="简章内容">
-                <span style="color: red; font-size: 12px;">(必填)</span>
-            </el-form-item>
-            <el-input type="textarea" v-model="zsjz_form.description" rows="10"></el-input>
-            <div style="margin: 0 auto;width: 160px;margin-top: 10px;">
-                <el-button @click="edit_zsjz_isShow=false">取消</el-button>
-                <el-button type="danger" @click="zsjz_edit_onSubmit">保存</el-button>
-            </div>
-        </el-form>
-    </el-dialog>
-    <%--//招生简章预览弹出框--%>
-    <el-dialog title="预览" :visible.sync="view_zsjz_isShow" width="40%" id="adclass">
-        <el-form ref="form" :model="zsjz_form" label-width="80px">
-            <span>简章年份：{{zsjz_form.guideYear}}</span>
-            <el-form-item label="简章内容">
-            </el-form-item>
-            <span>{{zsjz_form.description}}</span>
-            <div style="margin: 0 auto;width: 160px;margin-top: 10px;">
-                <el-button @click="view_zsjz_isShow=false">取消</el-button>
-                <el-button type="danger" @click="view_zsjz_isShow=false">保存</el-button>
-            </div>
-        </el-form>
-    </el-dialog>
 </div>
 </body>
 
@@ -220,13 +152,6 @@
                 zsjzDialogTitle:"",
                 zsjzData:[],
                 schoolID:'',//
-                add_zsjz_isShow:false,
-                edit_zsjz_isShow:false,
-                view_zsjz_isShow:false,
-                zsjz_form:{
-                    guideYear:'',
-                    description:'',
-                },
                 admissionID:'',
             }
         },
@@ -287,7 +212,21 @@
             hoverEven(data) {
                 this.pickedIndex = data;
             },
-
+            editSchool(){
+                if(0 == this.$refs.registTable.selection.length){
+                    this.$message({
+                        message: '请选择一条数据！',
+                        type: 'warning'
+                    });
+                }else if(1 < this.$refs.registTable.selection.length){
+                    this.$message({
+                        message: '请选择一条数据！',
+                        type: 'warning'
+                    });
+                }else{
+                    location.href = "/school/editSchool?schoolId=" +this.$refs.registTable.selection[0].schoolID ;
+                }
+            },
             userLogout(){
                 let datas = {
                 }
@@ -323,10 +262,10 @@
                         break
 
                     case 5:
-                        window.location.href = '/OpearteLog/index'
+                        window.location.href = '/opeartelog/index'
                         break;
                     case 6:
-                        window.location.href = '/recycleBin/estate-recycle-bin'
+                        window.location.href = '/recyclebin/index'
                         break;
                 }
             },
@@ -390,9 +329,6 @@
                     })
                     .catch(_ => {});
             },
-            newSubPage(data){
-                alert("正在开发:" + data)
-            },
             subDel(data){
                 this.$confirm('确定删除该条数据？')
                     .then(_ => {
@@ -428,124 +364,17 @@
                     })
                     .catch(_ => {});
             },
-            zsjz_onSubmit(){
-                if(this.zsjz_form.guideYear == ''){
-                    this.$message({
-                        message: '请选择简章年份',
-                        type: 'warning'
-                    });
-                    return;
-                }
-                if(this.zsjz_form.description == ''){
-                    this.$message({
-                        message: '请输入简章内容',
-                        type: 'warning'
-                    });
-                    return;
-                }
-                let data = {
-                    "description":this.zsjz_form.description,
-                    "guideYear":this.zsjz_form.guideYear,
-                    "schoolID":this.schoolID,
-                }
-                let model = {
-                    "model":data
-                };
-                const url = '/school/addSchoolAdmissions';
-                axios.post(url, model).then(
-                    response => {
-                        this.$message({
-                            message: '添加成功',
-                            type: 'success'
-                        });
-                        this.add_zsjz_isShow = false;
-                        this.zsjz_form.description = '';
-                        this.zsjz_form.guideYear = '';
-                        //刷新招生简章列表
-                        let datas = {"schoolID":this.schoolID}
-                        // 发ajax请求，用以获取数据
-                        const url = '/school/searchSchoolAdmissions';
-                        axios.post(url, datas).then(
-                            response => {
-                                const result = response.data.result;
-                                this.zsjzData = result;
-                            }
-                        ).catch(
-                            response => {
-                                alert('请求失败');
-                            },
-                        );
-                    }
-                ).catch(
-                    response => {
-                        this.$message({
-                            message: '请求失败',
-                            type: 'success'
-                        });
-                    },
-                );
-            },
             add_zsjz_btn(){
-                this.add_zsjz_isShow=true;
+                window.location.href="/school/schooladmissionsEdit?type=add&schoolID=" + this.schoolID
             },
             subEdit(data){
-                this.admissionID = data;
-                // 发ajax请求，用以获取数据
-                let datas={"admissionsID":data};
-                const url = '/school/getSchoolAdmissionsById';
-                axios.post(url, datas).then(
-                    response => {
-                        const result = response.data.result;
-                        this.zsjz_form.guideYear = result.guideYear + "";
-                        this.zsjz_form.description = result.description;
-                    }
-                ).catch(
-                    response => {
-                        alert('请求失败');
-                    },
-                );
-                this.edit_zsjz_isShow=true;
-            },
-            zsjz_edit_onSubmit(){
-                let datas={};
-                let model = {
-                    "admissionsID":this.admissionID,
-                    "description":this.zsjz_form.description,
-                    "guideYear":this.zsjz_form.guideYear,
-                }
-                datas.model = model;
-                const url = '/school/updateSchoolAdmissions';
-                axios.post(url, datas).then(
-                    response => {
-                        this.$message({
-                            message: '编辑成功！',
-                            type: 'success'
-                        });
-                    }
-                ).catch(
-                    response => {
-                        this.$message.error("请求失败")
-                    },
-                );
-                this.edit_zsjz_isShow=false;
+                window.location.href="/school/schooladmissionsEdit?type=edit&admissionsID=" + data + "&schoolID=" + this.schoolID;
             },
             subView(data){
-                this.admissionID = data;
-                // 发ajax请求，用以获取数据
-                let datas={"admissionsID":data};
-                const url = '/school/getSchoolAdmissionsById';
-                axios.post(url, datas).then(
-                    response => {
-                        const result = response.data.result;
-                        this.zsjz_form.guideYear = result.guideYear + "";
-                        this.zsjz_form.description = result.description;
-                    }
-                ).catch(
-                    response => {
-                        alert('请求失败');
-                    },
-                );
-                this.view_zsjz_isShow=true;
+                window.location.href="/school/schooladmissionsEdit?type=view&admissionsID=" + data  + "&schoolID=" + this.schoolID;
+            },
+            addSchool(){
+                window.location.href="/school/addSchool"
             }
         },
     })

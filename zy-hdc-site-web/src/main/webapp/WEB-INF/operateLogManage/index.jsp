@@ -127,7 +127,7 @@
             initSelect1(){
                 let datas1 = { "enumId": 11};
                 // 发ajax请求，用以获取数据
-                const url = '/OpearteLog/enumItemList';
+                const url = '/opeartelog/enumItemList';
                 axios.post(url, datas1).then(
                     response => {
                         this.enumIds = response.data.result;
@@ -141,7 +141,7 @@
             initSelect2(){
                 let datas1 = { "enumId": 12};
                 // 发ajax请求，用以获取数据
-                const url = '/OpearteLog/enumItemList';
+                const url = '/opeartelog/enumItemList';
                 axios.post(url, datas1).then(
                     response => {
                         this.OpertionItemSeles = response.data.result;
@@ -155,7 +155,7 @@
             initSelect3(){
                 let datas1 = { "enumId": 13};
                 // 发ajax请求，用以获取数据
-                const url = '/OpearteLog/enumItemList';
+                const url = '/opeartelog/enumItemList';
                 axios.post(url, datas1).then(
                     response => {
                         this.OpertionTypes = response.data.result;
@@ -179,7 +179,7 @@
                     operationType:this.OpertionType,
                 }
                 // 发ajax请求，用以获取数据
-                const url = '/OpearteLog/searchOperateLog';
+                const url = '/opeartelog/searchOperateLog';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -242,10 +242,10 @@
                         break
 
                     case 5:
-                        window.location.href = '/OpearteLog/index'
+                        window.location.href = '/opeartelog/index'
                         break;
                     case 6:
-                        window.location.href = '/recycleBin/estate-recycle-bin'
+                        window.location.href = '/recyclebin/index'
                         break;
                 }
             },

@@ -320,15 +320,15 @@ layui.use(['element', 'laypage', 'layer', 'form'], function () {
                     if ($this.attr("name") == "BuildingNameMatch") {
                         request["EstateNameMatch"] = $.trim($(".EstateNameMatch").eq(0).val());
                         request["BuildingNameMatch"] = $.trim($(".BuildingNameMatch").eq(0).val());
-                        ajaxUrl = "/RecycleBin/estate-recycle-bin-clearrepetitionbuiding";
+                        ajaxUrl = "/recyclebin/index-clearrepetitionbuiding";
                     } else if ($this.attr("name") == "EstateNameMatch") {
                         request["EstateNameMatch"] = $.trim($(".EstateNameMatch").eq(0).val());
-                        ajaxUrl = "/RecycleBin/estate-recycle-bin-estateclearrepetition";
+                        ajaxUrl = "/recyclebin/index-estateclearrepetition";
                     } else {
                         request["EstateNameMatch"] = $.trim($(".EstateNameMatch").eq(0).val());
                         request["BuildingNameMatch"] = $.trim($(".BuildingNameMatch").eq(0).val());
                         request["RoomNoMatch"] = $.trim($(".RoomNoMatch").eq(0).val());
-                        ajaxUrl = "/RecycleBin/estate-recycle-bin-clearrepetitionroom";
+                        ajaxUrl = "/recyclebin/index-clearrepetitionroom";
                     }
                     request["PageIndex"] = 1;
                     request["PageSize"] = 9999;
