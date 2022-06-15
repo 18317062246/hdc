@@ -44,10 +44,12 @@ public class EstateController {
     @PostMapping("searchEstate")
     @ResponseBody
     public DataResult<PageInfo<EstatePo>> searchEstate(@RequestBody SearchEstateRequest request) {
-        if(aPermissionService.verifyPermissions("nav.hdc.estate.manager")==false
-                && aPermissionService.verifyPermissions("nav.hdc.estate-big.manager")==false)
-        {
-            throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+        if (request.getIsBigEstate() != null && request.getIsBigEstate()) {
+            if (aPermissionService.verifyPermissions("nav.hdc.estate-big.manager") == false) {
+                throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+            }
+        } else if (aPermissionService.verifyPermissions("nav.hdc.estate.manager") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
         }
         return DataResult.Success(estateService.searchEstate(request));
     }

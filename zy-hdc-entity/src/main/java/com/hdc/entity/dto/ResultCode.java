@@ -24,6 +24,7 @@ public enum ResultCode {
      * 未授权
      **/
     Unauthorized(100, "Unauthorized"),
+    APlusUnauthorized(104, "未配置权限"),
     /**
      * 未授权
      **/
@@ -35,7 +36,7 @@ public enum ResultCode {
     //服务异常
     SERVICE_ERROR(110, "service error"),
     //数据库处理异常
-    SERVICE_DB_ERROR(110, "db service error"),
+    SERVICE_DB_ERROR(111, "db service error"),
 
     /**
      * 用户不存在
