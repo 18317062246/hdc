@@ -44,6 +44,22 @@
             margin-top: 50%;
             margin-left: 36%;
         }
+        .unitSearch {
+            display: inline-block;
+            margin-right: -5px;
+        }
+        .unitSearch .el-input{
+            width:100% !important;
+        }
+        .unitSearch .el-input__inner{
+            width:100% !important;
+        }
+        .unitSearch .el-input--suffix .el-input__inner{
+            width:100% !important;
+        }
+        .unitSearch .el-input__icon{
+            height:100%;
+        }
     </style>
 </head>
 <body>
@@ -254,13 +270,25 @@
                             </div>
                             <div style="width: 100%;">
                                 <p style="font-size: 12px;">对应小区</p>
-                                <el-input
-                                        type="textarea"
-                                        :rows="2"
-                                        placeholder="请输入内容"
-                                        v-model="textarea"
-                                        maxlength="200">
-                                </el-input>
+                                <div style="width: 100%;" class="unitSearch">
+                                    <p style="font-size: 12px;">对应小区</p>
+                                    <el-select
+                                            v-model="textarea"
+                                            multiple
+                                            filterable
+                                            remote
+                                            reserve-keyword
+                                            placeholder="请输入主营小区"
+                                            :remote-method="remoteEstateMethod"
+                                            :loading="loading" style="width: 100%;display: block;">
+                                        <el-option
+                                                v-for="estate in estateOptions"
+                                                :key="estate.estateID"
+                                                :label="estate.estateName"
+                                                :value="estate.estateID">
+                                        </el-option>
+                                    </el-select>
+                                </div>
                             </div>
                             </div>
                         </div>
@@ -339,7 +367,7 @@
                 schoolTypes:[],
                 schoolName:'${data.schoolName}',
                 schoolShortName:'${data.schoolShortName}',
-                textarea:'',
+                textarea:[],
                 districtID:${data.districtID},
                 gscopeID:${data.gscopeID},
                 schoolProperty:${data.schoolProperty},
@@ -363,6 +391,7 @@
                 enrollmentTel:'${data.enrollmentTel}',
                 options:[{label:"a",value:"a"},{label:"b",value:"b"},{label:"c",value:"c"}],
                 schoolImgs:[],
+                estateOptions:[],
             }
         },
         mounted() {
@@ -371,10 +400,38 @@
             this.initSelect4();
             this.initSelect5();
             this.featureLabel = dataSplit();
-
+            this.remoteEstateMethod('#');
         },
 
         methods: {
+            //小区楼盘信息下拉使用，只显示20条
+            remoteEstateMethod(query) {
+                if (query !== '') {
+                    this.loading = true;
+                    setTimeout(() => {
+                        this.loading = false;
+                        let datas = {
+                            estateName: query.trim(),
+                            pageIndex: 1,
+                            pageSize: 20
+                        }
+                        // 发ajax请求，用以获取数据
+                        const url = '/estateManage/searchEstate';
+                        axios.post(url, datas).then(
+                            response => {
+                                const result = response.data.result;
+                                this.estateOptions = result.list;
+                            }
+                        ).catch(
+                            response => {
+                                alert('请求失败');
+                            },
+                        );
+                    }, 200);
+                } else {
+                    this.estateOptions = [];
+                }
+            },
             initSelect1(){
                 // 发ajax请求，用以获取数据
                 const url = '/dictionaryManage/district/getAllDistrict';

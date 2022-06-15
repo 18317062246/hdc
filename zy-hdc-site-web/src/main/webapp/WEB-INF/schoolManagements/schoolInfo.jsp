@@ -388,7 +388,6 @@
             this.initSelect3();
             this.initSelect4();
             this.initSelect5();
-            this.remoteEstateMethod('#');
         },
 
         methods: {
