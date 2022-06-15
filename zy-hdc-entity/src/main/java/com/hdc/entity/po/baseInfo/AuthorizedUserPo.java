@@ -17,6 +17,18 @@ public class AuthorizedUserPo {
      */
     public String userName;
 
+
+    /**
+     * 用户ID
+     */
+    public String userKeyId;
+    /**
+     * 角色ID
+     */
+    public String roleKeyId;
+    private String departmentKeyId;
+    private String corporationKeyId;
+
     /**
      * 密码
      */

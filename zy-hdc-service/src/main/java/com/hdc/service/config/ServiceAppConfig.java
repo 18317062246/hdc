@@ -15,6 +15,10 @@ public class ServiceAppConfig {
     public String cityEnName;
     @Value("${hdc.server.city.corporationKeyId}")
     public String cityCorporationKeyId;
+    @Value("${hdc.server.verifypermission}")
+    public Boolean verifyPermission;
+
+
 
     /**
      * A+接口
