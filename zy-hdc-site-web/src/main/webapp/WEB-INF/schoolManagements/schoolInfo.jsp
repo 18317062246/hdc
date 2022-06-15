@@ -8,12 +8,6 @@
     <script src="/static/lib/layui-v2.6.8/layui.js"></script>
     <jsp:include page="../include/headNew.jsp"/>
     <style>
-        .app-main-btns .el-button:hover{
-            color:#606266;
-            border-color:#EE6B6B;
-            background-color:#EE6B6B;
-            !important;
-        }
         .el-select .el-input {
             width: 130px;
         }
@@ -383,6 +377,8 @@
                 estateOptions:[],
                 options:[{label:"a",value:"a"},{label:"b",value:"b"},{label:"c",value:"c"}],
                 schoolImgs:[],
+                pickedIndex: 4,
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '操作日志', '回收站'],
             }
         },
         mounted() {
@@ -537,6 +533,23 @@
                         alert('接口请求失败');
                     },
                 )
+            },
+            userLogout(){
+                let datas = {
+                }
+                const url = '/User/logout';
+                axios.post(url, datas).then(
+                    response => {
+                        location.href = "/login";
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
+            hoverEven(data) {
+                this.pickedIndex = data;
             },
             jumpUrl(index) {
                 // 跳转

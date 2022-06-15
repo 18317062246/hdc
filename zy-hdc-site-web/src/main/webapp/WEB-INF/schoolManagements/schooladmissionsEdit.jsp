@@ -9,12 +9,6 @@
     <title>学校管理</title>
     <jsp:include page="../include/headNew.jsp"/>
     <style>
-        .app-main-btns .el-button:hover{
-            color:#606266;
-            border-color:#EE6B6B;
-            background-color:#EE6B6B;
-            !important;
-        }
         .el-select .el-input {
             width: 130px;
         }
@@ -87,11 +81,11 @@
             return {
                 admissionsID:'${data.admissionsID}',
                 guideYear:'${data.guideYear}',
-                pickedIndex: 7,
                 type:'${type}',
                 unlock:${type == 'view'},
                 schoolID:'${school.result.schoolID}',
-                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '小区图管理', '户型图管理', '操作日志', '回收站'],
+                pickedIndex: 4,
+                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '操作日志', '回收站'],
             }
         },
         mounted() {
@@ -205,6 +199,9 @@
                         });
                     },
                 );
+            },
+            hoverEven(data) {
+                this.pickedIndex = data;
             },
             jumpUrl(index) {
                 // 跳转
