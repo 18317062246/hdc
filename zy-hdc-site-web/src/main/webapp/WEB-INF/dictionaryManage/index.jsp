@@ -1846,9 +1846,6 @@
             },
             removeBaseInfoFormItem(item) {
                 let index = this.baseInfoForms.indexOf(item)
-                // if (index == 0) {
-                //     return this.$message({type: 'warning',message: '第一条不能删除！'});
-                // }
                 if (index !== -1) {
                     this.baseInfoForms.splice(index, 1)
                 }

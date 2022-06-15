@@ -43,7 +43,7 @@
             </div>
         </el-dialog>
         <el-dialog :title='"新增"+ baseInfoForms[0].enumDescription' :visible.sync="addBaseInfoFormVisible" :close-on-click-modal="false">
-            <el-form :model="baseInfoForm" :ref="baseInfoForm" :rules="baseInfoCheck" v-for="baseInfoForm in baseInfoForms">
+            <el-form :model="baseInfoForm" :ref="baseInfoForm" :rules="baseInfoCheck" v-for="(baseInfoForm,index) in baseInfoForms" :key="index">
                 <el-row type="flex">
                     <el-col :span="10">
                         <el-form-item label="显示排序" :label-width="formLabelWidth" prop="sequence">
@@ -56,8 +56,8 @@
                         </el-form-item>
                     </el-col>
                     <el-col :span="4" :push="1">
-                        <el-button @click="addBaseInfoFormItem(baseInfoForm)" size="small" type="danger" icon="el-icon-plus" circle></el-button>
-                        <el-button @click.prevent="removeBaseInfoFormItem(baseInfoForm)" size="small" type="danger" icon="el-icon-delete" circle></el-button>
+                        <el-button v-if="index == 0" @click="addBaseInfoFormItem(baseInfoForm)" size="small" type="danger" icon="el-icon-plus" circle></el-button>
+                        <el-button v-if="index > 0" @click.prevent="removeBaseInfoFormItem(baseInfoForm)" size="small" type="danger" icon="el-icon-delete" circle></el-button>
                     </el-col>
                 </el-row>
             </el-form>

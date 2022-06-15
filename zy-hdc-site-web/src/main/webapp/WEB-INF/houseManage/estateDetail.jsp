@@ -453,21 +453,51 @@
                                     </el-descriptions>
                                 </el-tab-pane>
                                 <el-tab-pane label="地铁线图" name="dtxl">
-                                    <el-row class="indexListBoxRow">
-                                        <el-col class="indexList_box" v-for="(item,index) in estateFrom.estateStations"
-                                                :key="item.stationID"
-                                                :class="{ lastLine: (index + 1) % 4 == 0 }">
-                                            <div>
-
-                                            </div>
-                                        </el-col>
-                                    </el-row>
+                                    <el-form :model="item" :inline="true" v-for="(item,index) in estateFrom.estateStations" :key="index">
+                                        <el-row type="flex">
+                                            <el-col>
+                                                <el-form-item label="线路:">
+                                                    <el-select v-model="item.lineID" clearable placeholder="请选择"
+                                                               @change="searchStationType(item.lineID)">
+                                                        <el-option
+                                                                v-for="line in lineOptions"
+                                                                :key="line.lineID"
+                                                                :label="line.lineName"
+                                                                :value="line.lineID">
+                                                        </el-option>
+                                                    </el-select>
+                                                </el-form-item>
+                                                <el-form-item label="站点:">
+                                                    <el-select v-model="item.stationName" clearable placeholder="请选择"
+                                                               visible-change="searchStationType(item.lineID)">
+                                                        <el-option
+                                                                v-for="station in stationOptions"
+                                                                :key="station.stationID"
+                                                                :label="station.stationName"
+                                                                :value="station.stationID">
+                                                        </el-option>
+                                                    </el-select>
+                                                </el-form-item>
+                                                <el-button v-if="index == 0" @click="addEstateStationItem()" size="small" type="danger" icon="el-icon-plus" circle></el-button>
+                                                <el-button v-if="index > 0" @click.prevent="removeEstateStationItem(item)" size="small" type="danger" icon="el-icon-delete" circle></el-button>
+                                            </el-col>
+                                        </el-row>
+                                    </el-form>
                                 </el-tab-pane>
                                 <el-tab-pane label="楼盘图片" name="lptp">
                                     <el-row type="flex">
                                         <el-col :span="20">
                                             <el-button size="mini" type="danger" plain @click="searchEstateImgApi">小区图</el-button>
                                             <el-button size="mini" type="danger" plain @click="searchHouseTypeImgApi">户型图</el-button>
+                                        </el-col>
+                                        <el-col :span="3">
+                                            <el-upload
+                                                    action
+                                                    multiple
+                                                    :http-request="httpImageRequest1"
+                                                    :before-upload="beforeImageUpload">
+                                                <el-button type="primary" size="mini">上传小区图<i class="el-icon-upload el-icon--right"></i></el-button>
+                                            </el-upload>
                                         </el-col>
                                         <el-col :span="4">
                                             <el-upload
@@ -476,15 +506,6 @@
                                                     :http-request="httpImageRequest"
                                                     :before-upload="beforeImageUpload">
                                                 <el-button type="primary" size="mini">上传户型图<i class="el-icon-upload el-icon--right"></i></el-button>
-                                            </el-upload>
-                                        </el-col>
-                                        <el-col :span="4">
-                                            <el-upload
-                                                    action
-                                                    multiple
-                                                    :http-request="httpImageRequest1"
-                                                    :before-upload="beforeImageUpload">
-                                                <el-button type="primary" size="mini">上传小区图<i class="el-icon-upload el-icon--right"></i></el-button>
                                             </el-upload>
                                         </el-col>
                                     </el-row>
@@ -737,6 +758,8 @@
                 estateImages: [],
                 architectureTypes: [], // 建筑类型
                 propertyLevels: [],
+                lineOptions: [],
+                stationOptions: [],
                 airConditioningTypes: [],
                 architecturalStructures: [
                     {
@@ -987,7 +1010,7 @@
 
             getEstateById() {
                 let datas = {
-                    estateId: this.estateId ,
+                    estateId: this.estateId,
                 }
                 const url = '/estateManage/getEstateById';
                 axios.post(url, datas).then(
@@ -1014,6 +1037,15 @@
                                     imgPath: ''
                                 };
                             };
+                            if (data.result.estateStations.length == 0) {
+                                data.result.estateStations.push({
+                                    estateID: this.estateId,
+                                    lineID: '',
+                                    lineName: '',
+                                    stationID: '',
+                                    stationName: ''
+                                });
+                            }
                             this.estateFrom = data.result;
                         }
                     }
@@ -1022,6 +1054,24 @@
                         this.$message.error('请求失败');
                     },
                 );
+            },
+            addEstateStationItem() {
+                if (this.estateFrom.estateStations.length > 9) {
+                    return this.$message.error('最多只能添加10个地铁线路！');
+                }
+                this.estateFrom.estateStations.push({
+                    estateID: this.estateId,
+                    lineID: '',
+                    lineName: '',
+                    stationID: '',
+                    stationName: ''
+                });
+            },
+            removeEstateStationItem(item) {
+                let index = this.estateFrom.estateStations.indexOf(item)
+                if (index !== -1) {
+                    this.estateFrom.estateStations.splice(index, 1)
+                }
             },
 
             // 根据楼盘id获取小区图 栋座图
@@ -1608,6 +1658,9 @@
                     case 'gkxx':
                         this.estateId = this.$refs.estateID.value;
                         break;
+                    case 'dtxl':
+                        this.searchLineType();
+                        break;
                 }
             },
 
@@ -1731,6 +1784,45 @@
                 ).catch(
                     response => {
                         this.$message.error('请求失败');
+                    },
+                );
+            },
+            // 地铁路线
+            searchLineType() {
+                let datas = {
+                }
+                // 发ajax请求，用以获取数据
+                const url = '/dictionaryManage/line/searchLine';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        this.lineOptions = result;
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
+            // 地铁站点
+            searchStationType(lineId) {
+                if (lineId == '') {
+                    return this.stationOptions = [];
+                }
+                let datas = {
+                    pageIndex: this.currentPage,
+                    pageSize: 100,
+                    lineId: lineId
+                }
+                const url = '/dictionaryManage/station/searchStation';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        this.stationOptions = result.list;
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
                     },
                 );
             },
