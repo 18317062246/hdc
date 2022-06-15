@@ -137,4 +137,10 @@ public class EstateService {
         return result;
     }
 
+    public DataResult<Boolean> editEstate(EditEstateRequest request) {
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_EDITESTATE, request, result.getClass());
+        return result;
+    }
+
 }

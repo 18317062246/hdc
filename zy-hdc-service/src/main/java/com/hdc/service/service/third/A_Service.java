@@ -4,6 +4,7 @@ import com.alibaba.fastjson.JSONObject;
 import com.hdc.entity.constants.HDCEnumConstants;
 import com.hdc.entity.dto.ApiDataResult;
 import com.hdc.entity.dto.ResultCode;
+import com.hdc.entity.dto.request.estate.GetEstateImgReguest;
 import com.hdc.entity.dto.request.third.*;
 import com.hdc.entity.enums.FunctionModuleEnum;
 import com.hdc.entity.enums.OperationItemEnum;
@@ -15,6 +16,7 @@ import com.hdc.entity.po.criteria.HouseCriteria;
 import com.hdc.entity.po.criteria.UniqueHouseNoCriteria;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.enumItem.ORMEnumItemIDPo;
+import com.hdc.entity.po.estate.EstateImgPo;
 import com.hdc.entity.po.estate.EstateMappingPlusIDPo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.house.BatchUpdateHousePo;
@@ -66,15 +68,15 @@ public class A_Service {
     public ApiDataResult<String> addHouse(A_AddHouseRequest request) {
         try {
             if (request.getModel() == null || StringUtils.isEmpty(request.getBuildingKeyId()) || StringUtils.isEmpty(request.getModel().getRoomNo())) {
-                return ApiDataResult.Fail(0x00000001,  "房间请求参数错误!","00000000-0000-0000-0000-000000000000");
+                return ApiDataResult.Fail(0x00000001, "房间请求参数错误!", "00000000-0000-0000-0000-000000000000");
             }
 
-            HousePo dto =new HousePo();
-            BeanUtils.copyProperties(request.getModel(),dto);
+            HousePo dto = new HousePo();
+            BeanUtils.copyProperties(request.getModel(), dto);
             //根据栋座keyid 查找栋座id 和楼盘信息
             ORMBuildingID ormBuildingID = buildingDao.getOrmBuildingId(request.getBuildingKeyId());
             if (ormBuildingID == null) {
-                return ApiDataResult.Fail(0x00000020, "找不到A+中对应的栋座！","00000000-0000-0000-0000-000000000000");
+                return ApiDataResult.Fail(0x00000020, "找不到A+中对应的栋座！", "00000000-0000-0000-0000-000000000000");
             }
 
             //获取栋座类型对象（住宅）
@@ -84,23 +86,22 @@ public class A_Service {
             //获取栋座
             BuildingPo building = buildingDao.getById(ormBuildingID.getBuildingID());
             if (building == null) {
-                return ApiDataResult.Fail(0x00000002,"栋座未找到!", "00000000-0000-0000-0000-000000000000");
+                return ApiDataResult.Fail(0x00000002, "栋座未找到!", "00000000-0000-0000-0000-000000000000");
             }
             //获取楼盘
             EstatePo estate = estateDao.getById(building.getEstateID());
             if (estate == null) {
-                return ApiDataResult.Fail(0x00000002,"获取楼盘对象失败!", "00000000-0000-0000-0000-000000000000");
+                return ApiDataResult.Fail(0x00000002, "获取楼盘对象失败!", "00000000-0000-0000-0000-000000000000");
             }
             dto.setEstateID(estate.getEstateID());
             dto.setBuildingID(building.getBuildingID());
 
             //根据栋座id和房间号 查询回收站是否存在 xupptodo
-            List<String> rooms=new ArrayList<>();
+            List<String> rooms = new ArrayList<>();
             rooms.add(dto.getRoomNo());
-            Boolean recyclees = recycleBinDao.isHouseExitsRecycle(dto.getBuildingID(),rooms);
-            if (recyclees)
-            {
-                return ApiDataResult.Fail(0x00000002,"当前房间已存在回收站当中，无法新增!", "00000000-0000-0000-0000-000000000000");
+            Boolean recyclees = recycleBinDao.isHouseExitsRecycle(dto.getBuildingID(), rooms);
+            if (recyclees) {
+                return ApiDataResult.Fail(0x00000002, "当前房间已存在回收站当中，无法新增!", "00000000-0000-0000-0000-000000000000");
             }
 
             //房号规则验证
@@ -118,7 +119,7 @@ public class A_Service {
                                 && estate.getRoomNoRule() != null && estate.getRoomNoRule() != 0
                                 && !StringUtils.isEmpty(roomNoRuleItem.get(0).getItemValue())
                                 && !DataValidationUtils.isMatch(dto.getRoomNo(), roomNoRuleItem.get(0).getItemValue())) {
-                            return ApiDataResult.Fail(0x00000003,"房号不正确!", "00000000-0000-0000-0000-000000000000");
+                            return ApiDataResult.Fail(0x00000003, "房号不正确!", "00000000-0000-0000-0000-000000000000");
                         }
                     }
                 }
@@ -132,7 +133,7 @@ public class A_Service {
             uniqueHouse.setExcludedHouseIds(null);
             Integer isExists = houseDao.isUniqueHouseNo(uniqueHouse);
             if (isExists > 0) {
-                return ApiDataResult.Fail( 0x00000004,"房号在栋座范围内不唯一!", "00000000-0000-0000-0000-000000000000");
+                return ApiDataResult.Fail(0x00000004, "房号在栋座范围内不唯一!", "00000000-0000-0000-0000-000000000000");
             }
             dto.setCreateUserNo(request.getUserNo());
             dto.setCreateUserName(request.getUserName());
@@ -141,7 +142,7 @@ public class A_Service {
 
             ORMEnumItemIDPo ormEnumItemIDPo = houseDao.getEunmItemId(request.getDirectionKeyId());
             if (ormEnumItemIDPo == null) {
-                return ApiDataResult.Fail( 0x00000015,"找不到A+中对应的朝向！", "00000000-0000-0000-0000-000000000000");
+                return ApiDataResult.Fail(0x00000015, "找不到A+中对应的朝向！", "00000000-0000-0000-0000-000000000000");
             }
             dto.setDirection(ormEnumItemIDPo.getItemID());
             HousePo result = houseDao.insert(dto);
@@ -168,11 +169,11 @@ public class A_Service {
     public ApiDataResult<Boolean> deleteHouse(A_DeleteHouseRequest request) {
         try {
             if (CollectionUtils.isEmpty(request.getHouseKeyIds())) {
-                return ApiDataResult.Fail(0x00000001,"房间请求参数错误!", false);
+                return ApiDataResult.Fail(0x00000001, "房间请求参数错误!", false);
             }
             List<ORMHouseIDPo> houseormid = houseDao.getOrmHouseIds(request.getHouseKeyIds());
             if (CollectionUtils.isEmpty(houseormid)) {
-                return ApiDataResult.Fail(0x00000014,"找不到A+中对应的房源！", false);
+                return ApiDataResult.Fail(0x00000014, "找不到A+中对应的房源！", false);
             }
             HouseCriteria houseCriteria = new HouseCriteria();
             houseCriteria.setIncludedHouseId(houseormid.stream().map(x -> x.getHouseID()).collect(Collectors.toList()));
@@ -183,11 +184,11 @@ public class A_Service {
             EstatePo estate = estateDao.getById(houses.get(0).getEstateID());
 
             if (estate == null) {
-                return ApiDataResult.Fail(0x00000002,"获取楼盘对象失败!", false);
+                return ApiDataResult.Fail(0x00000002, "获取楼盘对象失败!", false);
             }
             BuildingPo building = buildingDao.getById(houses.get(0).getBuildingID());
             if (building == null) {
-                return ApiDataResult.Fail(0x00000002,"栋座未找到!", false);
+                return ApiDataResult.Fail(0x00000002, "栋座未找到!", false);
             }
             List<String> logList = new ArrayList<>();
             houses.forEach(x -> {
@@ -214,11 +215,11 @@ public class A_Service {
     public ApiDataResult<Boolean> updateHouse(A_UpdateHouseRequest request) {
         try {
             if (StringUtils.isEmpty(request.getHouseKeyId()) || StringUtils.isEmpty(request.getDirectionKeyId())) {
-                return ApiDataResult.Fail(0x00000001,"房间请求参数错误!", false);
+                return ApiDataResult.Fail(0x00000001, "房间请求参数错误!", false);
             }
             ORMHouseIDPo houseormid = houseDao.getOrmHouseId(request.getHouseKeyId());
             if (houseormid == null) {
-                return ApiDataResult.Fail(0x00000014,"找不到A+中对应的房源！", false);
+                return ApiDataResult.Fail(0x00000014, "找不到A+中对应的房源！", false);
             }
             HousePo house = houseDao.getById(houseormid.getHouseID());
             if (house == null) {
@@ -227,16 +228,16 @@ public class A_Service {
 
             EstatePo estate = estateDao.getById(house.getEstateID());
             if (estate == null) {
-                return ApiDataResult.Fail(0x00000002,"获取楼盘对象失败!", false);
+                return ApiDataResult.Fail(0x00000002, "获取楼盘对象失败!", false);
             }
             BuildingPo building = buildingDao.getById(house.getBuildingID());
             if (building == null) {
-                return ApiDataResult.Fail(0x00000002,"栋座未找到!", false);
+                return ApiDataResult.Fail(0x00000002, "栋座未找到!", false);
             }
 
             ORMEnumItemIDPo ormEnumItemIDPo = houseDao.getEunmItemId(request.getDirectionKeyId());
             if (ormEnumItemIDPo == null) {
-                return ApiDataResult.Fail( 0x00000015,"找不到A+中对应的朝向！", false);
+                return ApiDataResult.Fail(0x00000015, "找不到A+中对应的朝向！", false);
             }
             BatchUpdateHousePo batchUpdateHousePo = new BatchUpdateHousePo();
             batchUpdateHousePo.setActualArea(request.getActualArea());
@@ -269,11 +270,11 @@ public class A_Service {
     public ApiDataResult<Boolean> lockHouse(A_LockHouseRequest request) {
         try {
             if (StringUtils.isEmpty(request.getHouseKeyId()) || request.getBuildingArea() == null) {
-                return ApiDataResult.Fail(0x00000001,"房间请求参数错误!", false);
+                return ApiDataResult.Fail(0x00000001, "房间请求参数错误!", false);
             }
             ORMHouseIDPo houseormid = houseDao.getOrmHouseId(request.getHouseKeyId());
             if (houseormid == null) {
-                return ApiDataResult.Fail(0x00000014,"找不到A+中对应的房源！", false);
+                return ApiDataResult.Fail(0x00000014, "找不到A+中对应的房源！", false);
             }
             HousePo house = houseDao.getById(houseormid.getHouseID());
             if (house == null) {
@@ -281,11 +282,11 @@ public class A_Service {
             }
             EstatePo estate = estateDao.getById(house.getEstateID());
             if (estate == null) {
-                return ApiDataResult.Fail(0x00000002,"获取楼盘对象失败!", false);
+                return ApiDataResult.Fail(0x00000002, "获取楼盘对象失败!", false);
             }
             BuildingPo building = buildingDao.getById(house.getBuildingID());
             if (building == null) {
-                return ApiDataResult.Fail(0x00000002,"栋座未找到!", false);
+                return ApiDataResult.Fail(0x00000002, "栋座未找到!", false);
             }
             Integer result = houseDao.updateCCAIAreaAndLockHouse(house.getHouseID(), request.getBuildingArea(), request.getActualArea());
             String logDetail = String.format("CCAI回写%s-%s-%s 栋座下%s面积信息并锁定房间。",
@@ -311,25 +312,39 @@ public class A_Service {
             if (!StringUtils.isEmpty(request.getEstateKeyId())) {
                 EstateMappingPlusIDPo ormestate = estateDao.getOrmEstateId(request.getEstateKeyId());
                 if (ormestate == null) {
-                    return ApiDataResult.Fail(0x00000002,"获取楼盘对象失败!", result);
+                    return ApiDataResult.Fail(0x00000002, "获取楼盘对象失败!", result);
                 }
                 temp = estateDao.getHouseTypeImgByEstateId(ormestate.getEstateID());
             }
             if (!StringUtils.isEmpty(request.getHouseKeyId())) {
                 ORMHouseIDPo ormHouse = houseDao.getOrmHouseId(request.getHouseKeyId());
                 if (ormHouse == null) {
-                    return ApiDataResult.Fail(0x00000014,"找不到A+中对应的房源！", result);
+                    return ApiDataResult.Fail(0x00000014, "找不到A+中对应的房源！", result);
                 }
                 temp = houseDao.getHouseTypeImgs(ormHouse.getHouseID());
             }
             if (temp == null) {
                 return ApiDataResult.Success(result);
             }
-            BeanUtils.copyProperties(temp, result);
+            temp.forEach(x->{
+                HouseTypeImgThirdPo pov=new HouseTypeImgThirdPo();
+                BeanUtils.copyProperties(x, pov);
+                result.add(pov);
+            });
             return ApiDataResult.Success(result);
         } catch (Exception ex) {
             log.error(ex.getMessage() + "Json:" + JSONObject.toJSONString(request));
             return ApiDataResult.Fail(ResultCode.Fail, result);
         }
+    }
+
+    /**
+     * 根据楼盘id获取小区图 栋座图
+     */
+    public ApiDataResult<List<EstateImgPo>> getEstateImg(A_GetEstateImgReguest request) {
+        if (request.getAPlusID() == null) {
+            return ApiDataResult.Fail(0x00000001, "参数错误!", null);
+        }
+        return ApiDataResult.Success(estateDao.getEstateImgByAPlusID(request.getAPlusID()));
     }
 }

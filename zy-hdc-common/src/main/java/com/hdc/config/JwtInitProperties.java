@@ -40,6 +40,12 @@ public class JwtInitProperties implements ApplicationRunner {
     private DefaultListableBeanFactory defaultListableBeanFactory;
 
     /**
+     * A+ token 前缀
+     * */
+    @Value("${ajwt.token-prefix}")
+    public String A_JWT_TOKEN_PREFIX;
+
+    /**
      * 项目启动后创建bean
      *
      * @param args

@@ -1,6 +1,7 @@
 package com.hdc.service.config;
 
 
+import com.hdc.utils.ConstantUtils;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import springfox.documentation.builders.ApiInfoBuilder;
@@ -28,16 +29,25 @@ public class SwaggerConfig {
     public Docket createRestApi() {
         List<Parameter> parameters = new ArrayList<>();
         ParameterBuilder tokenParameterBuilder = new ParameterBuilder();
-        tokenParameterBuilder.name("token") // Updates the parameter name
+        tokenParameterBuilder.name(ConstantUtils.WEB_TOKEN) // Updates the parameter name
                 .description("用户token")
                 .modelRef(new ModelRef("string"))
                 .parameterType("header")
-                .required(true)
+                .required(false)
                 .build();
         parameters.add(tokenParameterBuilder.build());
 
+        ParameterBuilder atokenParameterBuilder = new ParameterBuilder();
+        atokenParameterBuilder.name(ConstantUtils.A_TOKEN) // Updates the parameter name
+                .description("A+ token")
+                .modelRef(new ModelRef("string"))
+                .parameterType("header")
+                .required(false)
+                .build();
+        parameters.add(atokenParameterBuilder.build());
+
         ParameterBuilder cityIdParameterBuilder = new ParameterBuilder();
-        cityIdParameterBuilder.name("cityId") // Updates the parameter name
+        cityIdParameterBuilder.name(ConstantUtils.CITYID) // Updates the parameter name
                 .description("城市ID")
                 .modelRef(new ModelRef("int"))
                 .parameterType("header")

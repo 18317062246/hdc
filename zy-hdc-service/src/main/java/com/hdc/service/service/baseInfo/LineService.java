@@ -6,6 +6,7 @@ import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.enums.FunctionModuleEnum;
 import com.hdc.entity.enums.OperationItemEnum;
 import com.hdc.entity.enums.OpertionTypeEnum;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.entity.po.baseInfo.LinePo;
 import com.hdc.entity.po.criteria.LineCriteria;
 import com.hdc.service.dao.baseInfo.LineDao;
@@ -53,7 +54,6 @@ public class LineService {
         if (checkName > 0) {
             throw new RuntimeException(ResultCode.LineExists.getCode().toString());
         }
-
         LinePo result = lineDao.insert(request.getModel());
         operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Add, String.format("添加地铁线%s。", result.getLineID()));
         return result.getLineID();

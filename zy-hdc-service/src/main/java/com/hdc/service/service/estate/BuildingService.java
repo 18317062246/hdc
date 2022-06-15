@@ -256,7 +256,7 @@ public class BuildingService {
      * 批量生成栋座
      */
     public Boolean batchGenerateBuilding(BatchGenerateBuildingRequest request) {
-        if (request.getModel() == null || request.getModel().getBuildingType() == 0) {
+        if (request.getModel() == null || request.getModel().getBuildingType() == null) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
         }
 
@@ -515,7 +515,9 @@ public class BuildingService {
         if (CollectionUtils.isEmpty(request.getBuildingIds())) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
         }
-        Integer result =buildingDao.updateCompleteYearByBuildingIds(request.getBuildingIds(), request.getCompleteYear());
+        Calendar c = Calendar.getInstance();//获取⼀个⽇历实例
+        c.set(request.getCompleteYear(), 0, 1);//设定⽇历的⽇期
+        Integer result =buildingDao.updateCompleteYearByBuildingIds(request.getBuildingIds(),c.getTime());
         return result > 0;
     }
 
