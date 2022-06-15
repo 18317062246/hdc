@@ -218,15 +218,7 @@ th{
     float: right;
     margin-right: 30px;
 }
-.search {
-    width: 70px;
-    height: 26px;
-    background-color: #EE6B6B;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    margin-left: 9px;
-}
+
 .reset {
     width: 70px;
     height: 26px;

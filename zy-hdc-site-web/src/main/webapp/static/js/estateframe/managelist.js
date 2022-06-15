@@ -22,10 +22,6 @@ $(function () {
     })
 
     $("#btnReset").click(function () {
-
-        tempSelectCity = "-1";
-        tempSelectDistrict = "-1";
-        tempSelectRegionSectionChange = "region";
         clearSelect("reset");
         $("#communityName").val("");
     })
@@ -102,6 +98,76 @@ $(function () {
     });
 })
 
+var bindSingleGscope = function (districtID,gscopeObj) {
+    var request = {"pageIndex": 1, "pageSize": 100, "districtID": districtID};
+    ajaxPagingResult($, "/dictionary/gscope/list", request, function (data) {
+        $(gscopeObj).html("<option value=''>板块</opton>");
+        console.log($(gscopeObj));
+        $(data.data).each(function (i, e) {
+            $(gscopeObj).append("<option value='" + e.gscopeID + "'>" + e.gscopeName + "</option>");
+        });
+        layui.use('form', function () {
+            var form = layui.form;
+            form.render("select");
+        });
+    })
+}
+
+var bindSingleBusinessZone = function (webDistrictID,zoneObj) {
+    var request = {"pageIndex": 1, "pageSize": 100, "districtID": webDistrictID};
+    ajaxPagingResult($, "/dictionary/businessZone/list", request, function (data) {
+        $(zoneObj).html("<option value=''>地理片区</opton>");
+        $(data.data).each(function (i, e) {
+            $(zoneObj).append("<option value='" + e.zoneID + "'>" + e.zoneName + "</option>");
+        });
+        layui.use('form', function () {
+            var form = layui.form;
+            form.render("select");
+        });
+    })
+}
+
+var transfer=function (e) {
+    var index = layer.open({
+        title: "转移楼盘信息",
+        type: 1,
+        skin: 'layui-layer-transferHtml', //样式类名
+        anim: 2,
+        scrollbar: false,
+        area: ['600px', '285px'],
+        content: $(".transferHtml").html(),
+        shade: [0.8, '#393D49'],
+    });
+
+    $("#closeBtn").click(function () {
+        layer.close(index);
+    })
+    var districtID = $(e).attr("districtid");
+    var businessDistrictID = $(e).attr("businessDistrictID");
+    var estateID = $(e).attr("estateID");
+
+    bindSingleGscope(districtID,$('#selectSingleGscope'))
+    bindSingleBusinessZone(businessDistrictID,$('#selectSingleZone'))
+    layui.use('form', function () {
+        var form = layui.form;
+        form.render("select");
+    });
+    $("#saveBtn").click(function () {
+        buttonAjax(this.target,  function (callback) {
+            ajaxDataResult($,"/estateframe/transfer",{
+                "gscopeID": $('#selectSingleGscope').val(),
+                "ids": [
+                    estateID
+                ],
+                "zoneID": $('#selectSingleZone').val()
+            },function (data) {
+                callback();
+                queryEstateFrameInfoList(null, null, render);
+                layer.close(index);
+            })
+        })
+    })
+}
 var del=function (obj){
     var estateID = $(obj).attr("estateID");
     var ids=[];

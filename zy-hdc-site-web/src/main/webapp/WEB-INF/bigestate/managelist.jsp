@@ -29,7 +29,7 @@
                         </div>
                         <div class="layui-inline selects-div-middle" >
                             <select class="selects" name="selectDistrict" id="selectDistrict" lay-verify="" lay-filter="selectDistrict">
-                                <option value="">行政区</option>
+                                <option value="">官网行政区</option>
                             </select>
                         </div>
                         <div class="layui-inline selects-div-middle" >
@@ -39,7 +39,7 @@
                         </div>
                         <div class="layui-inline selects-div-middle" >
                             <select class="selects" name="selectWebDistrict" id="selectWebDistrict" lay-verify="" lay-filter="selectWebDistrict">
-                                <option value="">官网城区</option>
+                                <option value="">行政区</option>
                             </select>
                         </div>
                         <div class="layui-inline selects-div-middle" >
@@ -54,7 +54,7 @@
                         <div class="layui-inline" >
                             <!-- 2个按钮 -->
                             <div class="btns">
-                                <input type="button" class="search" id="btnSearch"  value="搜索"/>
+                                <input type="button" class="search-middle" id="btnSearch"  value="搜索"/>
                                 <input type="button" class="reset" id="btnReset"  value="重置"/>
                             </div>
                         </div>
@@ -63,9 +63,9 @@
                     <!-- 下方表格 -->
                     <div class="main-bottom">
                         <div class="main-bottom-btns">
-                            <a href="/bigestate/manage/edit" target="view_window"><div class="search">新增</div> </a>
-                            <div id="main-bottom-btns-export" class="search">导出</div>
-                            <div id="main-bottom-btns-del" class="search">删除</div>
+                            <a href="/bigestate/manage/edit" target="view_window"><div class="search-middle">新增</div> </a>
+                            <div id="main-bottom-btns-export" class="search-middle">导出</div>
+                            <div id="main-bottom-btns-del" class="search-middle">删除</div>
                         </div>
                         <table class="layui-table" lay-even lay-skin="nob">
                             <colgroup>

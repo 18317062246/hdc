@@ -394,6 +394,44 @@ body {
     line-height: 26px;
 }
 
+#transferEstateBuilding{
+    width: 56px;
+    height: 26px;
+    margin-right: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+}
+
+#mergeEstateBuilding{
+    width: 56px;
+    height: 26px;
+    margin-right: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+}
+
+.layui-layer-mergeBuildingHtml .layui-layer-content{
+    overflow: auto !important;
+}
+
+.layui-layer-mergeBuildingHtml th{
+    width: 200px;
+}
+
 #main-bottom-btns-edit {
     width: 56px;
     height: 26px;
@@ -500,6 +538,31 @@ body {
     line-height: 40px;
     text-align: center;
 }
+
+.batchEditBuildingSave {
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B !important;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    color: #fff !important;
+    line-height: 40px;
+    text-align: center;
+}
+
+.cancelBatchEditBuildingSave {
+    color: #EE6B6B;
+    width: 92px;
+    height: 40px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    line-height: 40px;
+    text-align: center;
+    margin-right: 15px;
+}
+
 .addBuildingHtml {
     display: none;
 
