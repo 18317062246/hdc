@@ -4,6 +4,7 @@ import com.github.pagehelper.PageInfo;
 import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.school.*;
+import com.hdc.entity.po.estate.EstateSchoolPo;
 import com.hdc.entity.po.school.SchoolAdmissionsPo;
 import com.hdc.entity.po.school.SchoolImagePo;
 import com.hdc.entity.po.school.SchoolPo;
@@ -89,6 +90,12 @@ public class SchoolService {
     public DataResult<List<SchoolImagePo>> getSchoolImageBySchoolId(GetSchoolImageBySchoolIdRequest request) {
         DataResult<List<SchoolImagePo>> result = new DataResult<List<SchoolImagePo>>();
         result= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_SCHOOLIMAGEBYSCHOOLID,request,result.getClass());
+        return result;
+    }
+
+    public DataResult<List<EstateSchoolPo>> getEstateBySchoolId(GetEstateBySchoolIdRequest request) {
+        DataResult<List<EstateSchoolPo>> result = new DataResult<List<EstateSchoolPo>>();
+        result= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_GETESTATEBYSCHOOLID,request,result.getClass());
         return result;
     }
 }
