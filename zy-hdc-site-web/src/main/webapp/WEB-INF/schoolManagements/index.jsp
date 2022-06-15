@@ -6,12 +6,6 @@
     <title>学校管理</title>
     <jsp:include page="../include/headNew.jsp"/>
     <style>
-        .app-main-btns .el-button:hover{
-            color:#606266;
-            border-color:#EE6B6B;
-            background-color:#EE6B6B;
-            !important;
-        }
         .el-select .el-input {
             width: 130px;
         }
@@ -51,9 +45,9 @@
                         </div>
                         <!-- CURD BTNS-->
                         <div class="app-main-btns app-main-head" style="margin-top: 10px;">
-                            <el-button size="mini" @click="addSchool">新增学校</el-button>
-                            <el-button size="mini" @click="editSchool">编辑</el-button>
-                            <el-button size="mini" @click="del">删除</el-button>
+                            <el-button type="danger" size="mini" @click="addSchool" plain>新增学校</el-button>
+                            <el-button type="danger" size="mini" @click="editSchool" plain>编辑</el-button>
+                            <el-button type="danger" size="mini" @click="del" plain>删除</el-button>
 <%--                            <el-button size="mini">下载模板</el-button>--%>
 <%--                            <el-button size="mini">导入</el-button>--%>
 <%--                            <el-button size="mini">导出</el-button>--%>
@@ -241,7 +235,10 @@
                     },
                 );
             },
-
+            hoverEven(data) {
+                this.pickedIndex = data;
+                console.log(data)
+            },
             jumpUrl(index) {
                 // 跳转
                 switch (index) {
