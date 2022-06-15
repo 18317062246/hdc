@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @Controller
-@RequestMapping("OpearteLog")
+@RequestMapping("opeartelog")
 public class OpearteLogController {
     @Autowired
     OpeartionLogService opeartionLogService;

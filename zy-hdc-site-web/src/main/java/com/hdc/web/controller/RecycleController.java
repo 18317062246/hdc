@@ -13,12 +13,12 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
-@RequestMapping("recycleBin")
+@RequestMapping("recyclebin")
 public class RecycleController {
     @Autowired
     private RecycleBinService recycleBinService;
 
-    @GetMapping("estate-recycle-bin")
+    @GetMapping("index")
     public String recycleBin(Model model){
         model.addAttribute("urlRouteName","RecycleBin");
         model.addAttribute("Title","回收站");

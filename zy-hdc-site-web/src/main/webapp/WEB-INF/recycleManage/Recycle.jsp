@@ -260,7 +260,7 @@
 
 
                 // 发ajax请求，用以获取数据
-                const url = '/recycleBin/searchRecycleBins';
+                const url = '/recyclebin/searchRecycleBins';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data;
@@ -289,7 +289,7 @@
                 let data = {};
                 data.houseIdList = [];
                 data.houseIdList.push(row.houseID);
-                axios.post('/recycleBin/batchRestoreHouse', data).then(
+                axios.post('/recyclebin/batchRestoreHouse', data).then(
                     response => {
                         alert("删除成功");
                         this.searchRecycleBinApi();
@@ -304,7 +304,7 @@
                 let data = {};
                 data.houseIdList = [];
                 data.houseIdList.push(dataRow.houseID);
-                axios.post('/recycleBin/batchDeleteHouse', data).then(
+                axios.post('/recyclebin/batchDeleteHouse', data).then(
                     response => {
                         alert("删除成功");
                         this.searchRecycleBinApi();
@@ -352,10 +352,10 @@
                         break
 
                     case 5:
-                        window.location.href = '/OpearteLog/index'
+                        window.location.href = '/opeartelog/index'
                         break;
                     case 6:
-                        window.location.href = '/recycleBin/estate-recycle-bin'
+                        window.location.href = '/recyclebin/index'
                         break;
                 }
             },
@@ -392,7 +392,7 @@
                 for (let i = 0; i < this.$refs.registTable.selection.length; i++) {
                     data.houseIdList.push(this.$refs.registTable.selection[i].houseID)
                 }
-                axios.post('/recycleBin/batchDeleteHouse', data).then(
+                axios.post('/recyclebin/batchDeleteHouse', data).then(
                     response => {
                         alert("删除成功");
                         this.searchRecycleBinApi();
@@ -411,7 +411,7 @@
                 for (let i = 0; i < this.$refs.registTable.selection.length; i++) {
                     data.houseIdList.push(this.$refs.registTable.selection[i].houseID)
                 }
-                axios.post('/recycleBin/batchRestoreHouse', data).then(
+                axios.post('/recyclebin/batchRestoreHouse', data).then(
                     response => {
                         alert("恢复成功");
                         this.searchRecycleBinApi();

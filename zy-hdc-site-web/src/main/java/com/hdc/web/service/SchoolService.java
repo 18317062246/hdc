@@ -5,6 +5,7 @@ import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.school.*;
 import com.hdc.entity.po.school.SchoolAdmissionsPo;
+import com.hdc.entity.po.school.SchoolImagePo;
 import com.hdc.entity.po.school.SchoolPo;
 import com.hdc.web.utils.RestTemplateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -64,6 +65,30 @@ public class SchoolService {
     public DataResult<Boolean> updateSchoolAdmissions(UpdateSchoolAdmissionsRequest request) {
         DataResult<Boolean> result = new DataResult<Boolean>();
         result= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_UPDATEADMISSIONSBYID,request,result.getClass());
+        return result;
+    }
+
+    public DataResult<SchoolPo> getSchoolById(GetSchoolByIdRequest request) {
+        DataResult<SchoolPo> result = new DataResult<SchoolPo>();
+        result= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_GETSCHOOLBYID,request,result.getClass());
+        return result;
+    }
+
+    public DataResult<Boolean> addSchool(AddSchoolRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_ADDSCHOOL,request,result.getClass());
+        return result;
+    }
+
+    public DataResult<Boolean> updateSchool(UpdateSchoolRequest request) {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        result= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_UPDATESCHOOL,request,result.getClass());
+        return result;
+    }
+
+    public DataResult<List<SchoolImagePo>> getSchoolImageBySchoolId(GetSchoolImageBySchoolIdRequest request) {
+        DataResult<List<SchoolImagePo>> result = new DataResult<List<SchoolImagePo>>();
+        result= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_SCHOOLIMAGEBYSCHOOLID,request,result.getClass());
         return result;
     }
 }
