@@ -10,14 +10,14 @@
             <div>
                 <ul class="el-menu--collapse el-menu">
                     <div class="menu-wrapper">
-                        <a href="/estateManage/index">
+                        <a href="/estatemanage/index">
                             <li class="el-menu-item">
                                 <div class="menu-title">楼盘字典</div>
                             </li>
                         </a>
                     </div>
                     <div class="menu-wrapper">
-                        <a href="/dictionaryManage/district">
+                        <a href="/dictionarymanage/district">
                             <li class="el-menu-item">
                                 <div class="menu-title">字典参数</div>
                             </li>

@@ -391,7 +391,7 @@
         methods: {
             initSelect1(){
                 // 发ajax请求，用以获取数据
-                const url = '/dictionaryManage/district/getAllDistrict';
+                const url = '/dictionarymanage/district/getAllDistrict';
                 axios.post(url, {districtNameMatch:''}).then(
                     response => {
                         this.districts = response.data.result;
@@ -405,7 +405,7 @@
             initSelect2(item){
                 if(item != '' && item != null){
                     // 发ajax请求，用以获取数据
-                    const url = '/dictionaryManage/block/getGScopeByDistrictId';
+                    const url = '/dictionarymanage/block/getGScopeByDistrictId';
                     axios.post(url, {districtID:item}).then(
                         response => {
                             this.gscopes = response.data.result;
@@ -471,7 +471,7 @@
                             pageSize: 20
                         }
                         // 发ajax请求，用以获取数据
-                        const url = '/estateManage/searchEstate';
+                        const url = '/estatemanage/searchEstate';
                         axios.post(url, datas).then(
                             response => {
                                 const result = response.data.result;
@@ -558,13 +558,13 @@
                         window.location.href = '/bigestate/manage/list'
                         break;
                     case 1:
-                        window.location.href = '/estateManage/index'
+                        window.location.href = '/estatemanage/index'
                         break;
                     case 2:
                         window.location.href = '/estateframe/manage/list'
                         break;
                     case 3:
-                        window.location.href = '/dictionaryManage/index'
+                        window.location.href = '/dictionarymanage/index'
                         break;
                     case 4:
                         window.location.href = '/school/index'

@@ -980,7 +980,7 @@
                 let datas = {
                     model
                 }
-                const url = '/estateManage/editEstate';
+                const url = '/estatemanage/editEstate';
                 axios.post(url, datas).then(
                     response => {
                         let data = response.data;
@@ -1012,7 +1012,7 @@
                 let datas = {
                     estateId: this.estateId,
                 }
-                const url = '/estateManage/getEstateById';
+                const url = '/estatemanage/getEstateById';
                 axios.post(url, datas).then(
                     response => {
                         let data = response.data;
@@ -1079,7 +1079,7 @@
                 let datas = {
                     estateId: this.estateId ,
                 }
-                const url = '/estateManage/getEstateImg';
+                const url = '/estatemanage/getEstateImg';
                 axios.post(url, datas).then(
                     response => {
                         let data = response.data;
@@ -1102,7 +1102,7 @@
                 let datas = {
                     estateId: this.estateId ,
                 }
-                const url = '/estateManage/getHouseTypeImg';
+                const url = '/estatemanage/getHouseTypeImg';
                 axios.post(url, datas).then(
                     response => {
                         let data = response.data;
@@ -1204,7 +1204,7 @@
                         houseTypeImgID: 0
                     }
                 }
-                const url = '/estateManage/addSingleHouseTypeImg';
+                const url = '/estatemanage/addSingleHouseTypeImg';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -1239,7 +1239,7 @@
                         }
                     ]
                 }
-                const url = '/estateManage/addEstateImg';
+                const url = '/estatemanage/addEstateImg';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -1271,7 +1271,7 @@
                         fileTitle: formName.fileTitle
                     }
                 }
-                const url = '/estateManage/addEstateFile';
+                const url = '/estatemanage/addEstateFile';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -1304,7 +1304,7 @@
                     let datas = {
                         estateFileID: estateFileID
                     }
-                    const url = '/estateManage/deleteEstateFile';
+                    const url = '/estatemanage/deleteEstateFile';
                     axios.post(url, datas).then(
                         response => {
                             const result = response.data.result;
@@ -1411,7 +1411,7 @@
                         waterType: formName.waterType
                     }
                 }
-                const url = '/estateManage/editBuilding';
+                const url = '/estatemanage/editBuilding';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -1554,7 +1554,7 @@
                 let datas = {
                     buildingId: buildingId
                 }
-                const url = '/estateManage/getBuildingById';
+                const url = '/estatemanage/getBuildingById';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data;
@@ -1580,7 +1580,7 @@
                 let datas = {
                     buildingId: buildingId
                 }
-                const url = '/estateManage/getBuildingFloorByBuildingId';
+                const url = '/estatemanage/getBuildingFloorByBuildingId';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -1603,7 +1603,7 @@
                         estateId:  this.estateId,
                         schoolIds: [schoolId]
                     }
-                    const url = '/estateManage/deleteEstateSchool';
+                    const url = '/estatemanage/deleteEstateSchool';
                     axios.post(url, datas).then(
                         response => {
                             const result = response.data.result;
@@ -1671,7 +1671,7 @@
                     pageSize: this.pageSize,
 
                 }
-                const url = '/estateManage/searchBuilding';
+                const url = '/estatemanage/searchBuilding';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -1688,7 +1688,7 @@
                 let datas = {
                     estateId: this.estateId ,
                 }
-                const url = '/estateManage/getEstateSchoolByEstateId';
+                const url = '/estatemanage/getEstateSchoolByEstateId';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -1704,7 +1704,7 @@
                 let datas = {
                     estateID: this.estateId ,
                 }
-                const url = '/estateManage/getEstateFileByEstateId';
+                const url = '/estatemanage/getEstateFileByEstateId';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -1722,7 +1722,7 @@
                     enumId: 28,
                     isShow: true
                 }
-                const url = '/dictionaryManage/enum/searchEnumItem';
+                const url = '/dictionarymanage/enum/searchEnumItem';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
@@ -1740,7 +1740,7 @@
                     enumId: 32,
                     isShow: true
                 }
-                const url = '/dictionaryManage/enum/searchEnumItem';
+                const url = '/dictionarymanage/enum/searchEnumItem';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
@@ -1757,7 +1757,7 @@
                     enumId: 31,
                     isShow: true
                 }
-                const url = '/dictionaryManage/enum/searchEnumItem';
+                const url = '/dictionarymanage/enum/searchEnumItem';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
@@ -1775,7 +1775,7 @@
                     enumId: 17,
                     isShow: true
                 }
-                const url = '/dictionaryManage/enum/searchEnumItem';
+                const url = '/dictionarymanage/enum/searchEnumItem';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
@@ -1792,7 +1792,7 @@
                 let datas = {
                 }
                 // 发ajax请求，用以获取数据
-                const url = '/dictionaryManage/line/searchLine';
+                const url = '/dictionarymanage/line/searchLine';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -1814,7 +1814,7 @@
                     pageSize: 100,
                     lineId: lineId
                 }
-                const url = '/dictionaryManage/station/searchStation';
+                const url = '/dictionarymanage/station/searchStation';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -1832,7 +1832,7 @@
                     enumId: 15,
                     isShow: true
                 }
-                const url = '/dictionaryManage/enum/searchEnumItem';
+                const url = '/dictionarymanage/enum/searchEnumItem';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
@@ -1849,7 +1849,7 @@
                     estateId: this.estateId,
                     schoolIds: schoolId
                 }
-                const url = '/estateManage/addEstateSchool';
+                const url = '/estatemanage/addEstateSchool';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -1887,7 +1887,7 @@
                             pageIndex: 1,
                             pageSize: 20
                         }
-                        const url = '/estateManage/searchSchool';
+                        const url = '/estatemanage/searchSchool';
                         axios.post(url, datas).then(
                             response => {
                                 const data = response.data;
@@ -1913,7 +1913,7 @@
                             pageIndex: 1,
                             pageSize: 20
                         }
-                        const url = '/estateManage/searchSchool';
+                        const url = '/estatemanage/searchSchool';
                         axios.post(url, datas).then(
                             response => {
                                 const data = response.data;
@@ -1950,13 +1950,13 @@
                         window.location.href = '/bigestate/manage/list'
                         break;
                     case 1:
-                        window.location.href = '/estateManage/index'
+                        window.location.href = '/estatemanage/index'
                         break;
                     case 2:
                         window.location.href = '/estateframe/manage/list'
                         break;
                     case 3:
-                        window.location.href = '/dictionaryManage/index'
+                        window.location.href = '/dictionarymanage/index'
                         break;
                     case 4:
                         window.location.href = '/school/index'
