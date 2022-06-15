@@ -222,10 +222,10 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
             po.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
             po.setHouseTypeImgs(list);
             result = estateMapper.batchInsertHouseTypeImg(po);
-            if (houseTypeImgs.size() != result.size()) {
-                Throwable throwable = new Throwable("插入户型图数量异常 实际应为" + houseTypeImgs.size() + ",返回为:" + result.size());
-                throw new RuntimeException(ResultCode.Fail.getCode().toString(), throwable);
-            }
+//            if (houseTypeImgs.size() != result.size()) {
+//                Throwable throwable = new Throwable("插入户型图数量异常 实际应为" + houseTypeImgs.size() + ",返回为:" + result.size());
+//                throw new RuntimeException(ResultCode.Fail.getCode().toString(), throwable);
+//            }
         }
         return result == null ? 0 : result.size();
     }
