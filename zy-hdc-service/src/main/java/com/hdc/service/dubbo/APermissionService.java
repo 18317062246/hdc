@@ -40,10 +40,12 @@ public class APermissionService {
         if (StringUtils.isEmpty(code)) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
+        AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
         if (!serviceAppConfig.verifyPermission) {
             return true;
+        }else if(StringUtils.isEmpty(userPo.getUserKeyId())) {
+            return false;
         }
-        AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
         List<String> codes = new ArrayList<>();
         codes.add(code);
         VerifyPermissionQry var1 = new VerifyPermissionQry();
@@ -62,14 +64,20 @@ public class APermissionService {
         if (CollectionUtils.isEmpty(codes)) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
+        AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
         HashMap<String, Boolean> resultMap = new HashMap<>();
         if (!serviceAppConfig.verifyPermission) {
             codes.forEach(x -> {
                 resultMap.put(x, true);
             });
             return resultMap;
+        }else if(StringUtils.isEmpty(userPo.getUserKeyId())) {
+            //开启权限 无用户KEY 是从HDC登录 不给予权限
+            codes.forEach(x -> {
+                resultMap.put(x, false);
+            });
+            return resultMap;
         }
-        AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
         VerifyPermissionQry var1 = new VerifyPermissionQry();
         var1.setUserKeyId(userPo.getUserKeyId());
         var1.setRoleKeyId(userPo.getRoleKeyId());
