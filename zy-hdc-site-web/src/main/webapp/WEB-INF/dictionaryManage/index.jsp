@@ -17,13 +17,13 @@
                         <div class="app-main-top"><span class="header-search-left">字典参数</span></div>
                         <div>
                             <el-tabs v-model="activeName" type="card" @tab-click="handleClick">
-                                <el-tab-pane label="业务行政区" name="businessDistrict">
+                                <el-tab-pane label="行政区" name="businessDistrict">
                                     <jsp:include page="../dictionaryManage/businessDistrict.jsp"/>
                                 </el-tab-pane>
                                 <el-tab-pane label="地理片区" name="regions">
                                     <jsp:include page="../dictionaryManage/regions.jsp"/>
                                 </el-tab-pane>
-                                <el-tab-pane label="行政区" name="district">
+                                <el-tab-pane label="官网行政区" name="district">
                                     <jsp:include page="../dictionaryManage/district.jsp"/>
                                 </el-tab-pane>
 
@@ -200,13 +200,13 @@
                 addFormRegions: false,
                 districtCheck: {
                     districtName: [
-                        { required: true, message: '请输入行政区名称', trigger: 'blur' }
+                        { required: true, message: '请输入官网行政区名称', trigger: 'blur' }
                     ],
                     longitudes: [
-                        { required: true, message: '请输入行政区经度', trigger: 'blur' }
+                        { required: true, message: '请输入官网行政区经度', trigger: 'blur' }
                     ],
                     latitudes: [
-                        { required: true, message: '请输入行政区纬度', trigger: 'blur' }
+                        { required: true, message: '请输入官网行政区纬度', trigger: 'blur' }
                     ]
                 },
                 regionsCheck: {
@@ -224,13 +224,13 @@
                 },
                 blockCheck: {
                     districtID: [
-                        { required: true, message: '请输入行政区名称', trigger: 'change' }
+                        { required: true, message: '请输入官网行政区名称', trigger: 'change' }
                     ],
                     longitudes: [
-                        { required: true, message: '请输入行政区经度', trigger: 'blur' }
+                        { required: true, message: '请输入官网行政区经度', trigger: 'blur' }
                     ],
                     latitudes: [
-                        { required: true, message: '请输入行政区纬度', trigger: 'blur' }
+                        { required: true, message: '请输入官网行政区纬度', trigger: 'blur' }
                     ],
                     gscopeName: [
                         { required: true, message: '请输入版块名称', trigger: 'blur' }
@@ -249,7 +249,7 @@
                         { required: true, message: '请输入地铁线路名称', trigger: 'change' }
                     ],
                     districtName: [
-                        { required: true, message: '请输入行政区名称', trigger: 'change' }
+                        { required: true, message: '请输入官网行政区名称', trigger: 'change' }
                     ],
                     gscopeID: [
                         { required: true, message: '请输入板块名称', trigger: 'change' }
@@ -266,7 +266,7 @@
                         { required: true, message: '请输入门店名称', trigger: 'blur' }
                     ],
                     districtID: [
-                        { required: true, message: '请输入行政区名称', trigger: 'change' }
+                        { required: true, message: '请输入官网行政区名称', trigger: 'change' }
                     ],
                     gscopeID: [
                         { required: true, message: '请输入板块名称', trigger: 'change' }
