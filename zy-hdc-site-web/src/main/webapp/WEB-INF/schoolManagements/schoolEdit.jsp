@@ -281,6 +281,7 @@
                                             reserve-keyword
                                             placeholder="请输入主营小区"
                                             :remote-method="remoteEstateMethod"
+                                            :disabled="true"
                                             :loading="loading" style="width: 100%;display: block;">
                                         <el-option
                                                 v-for="estate in estateOptions"
@@ -370,7 +371,6 @@
                 schoolTypes:[],
                 schoolName:'${data.schoolName}',
                 schoolShortName:'${data.schoolShortName}',
-                textarea:[],
                 districtID:${data.districtID},
                 gscopeID:${data.gscopeID},
                 schoolProperty:${data.schoolProperty},
@@ -394,6 +394,7 @@
                 enrollmentTel:'${data.enrollmentTel}',
                 options:[{label:"a",value:"a"},{label:"b",value:"b"},{label:"c",value:"c"}],
                 schoolImgs:[],
+                textarea:[],
                 estateOptions:[],
             }
         },
@@ -403,10 +404,29 @@
             this.initSelect4();
             this.initSelect5();
             this.featureLabel = dataSplit();
-            this.remoteEstateMethod('#');
+            this.getEstate();
+            // this.remoteEstateMethod('#');
         },
 
         methods: {
+            getEstate(){
+                var datas = {"schoolId":this.schoolID}
+                // 发ajax请求，用以获取数据
+                const url = '/school/getEstateBySchoolId';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        for (let i = 0; i < result.length; i++) {
+                            this.textarea.push(result[i].estateID)
+                        }
+                        this.estateOptions =response.data.result;
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
             //小区楼盘信息下拉使用，只显示20条
             remoteEstateMethod(query) {
                 if (query !== '') {

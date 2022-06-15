@@ -29,7 +29,7 @@
                             <div class="layui-field-box">
                                 <div class="layui-form block" action="">
                                     <div class="layui-inline">
-                                        <p id="lableTop">大盘名称：</p>
+                                        <p id="lableTop" >大盘名称：</p>
                                         <input type="text" name="estateName" id="estateName" placeholder="" lay-verify="required"
                                                lay-reqtext="必填" class="layui-input block-input"/>
                                     </div>
@@ -39,7 +39,7 @@
                                                class="layui-input block-input"/>
                                     </div>
                                     <div class="layui-inline urbanRow">
-                                        <p id="lableTop">城市名称：</p>
+                                        <p id="lableTop" style="width: 80px !important;">城市：</p>
                                         <select class="selects" name="cityID" id="cityID" lay-verify="required" lay-reqtext="必选"
                                                 lay-filter="cityID">
                                             <option value="">城市</option>
@@ -48,13 +48,13 @@
 
                                     </div>
                                     <div class="layui-inline urbanRow">
-                                        <p id="lableTop">城区名称：</p>
+                                        <p id="lableTop" style="width: 80px !important;">官网行政区：</p>
                                         <select class="selects" name="districtID" id="districtID" lay-verify="required" lay-reqtext="必选"
                                                 lay-filter="districtID">
-                                            <option value="">行政区</option>
+                                            <option value="">官网行政区</option>
                                         </select>
 
-                                        <p id="lableTop-two" style="margin-right: 25px">板块：</p>
+                                        <p id="lableTop-two" style="width: 80px !important;">板块：</p>
                                         <select class="selects" name="gscopeID" id="gscopeID" lay-verify="required" lay-reqtext="必选"
                                                 lay-filter="gscopeID">
                                             <option value="">板块</option>
@@ -62,12 +62,12 @@
 
                                     </div>
                                     <div class="layui-inline urbanRow">
-                                        <p id="lableTop">官网城区：</p>
+                                        <p id="lableTop" style="width: 80px !important;">行政区：</p>
                                         <select class="selects" name="webDistrictID" id="webDistrictID" lay-verify="required"
                                                 lay-reqtext="必选" lay-filter="webDistrictID">
-                                            <option value="">城区</option>
+                                            <option value="">行政区</option>
                                         </select>
-                                        <p id="lableTop-two">地理片区：</p>
+                                        <p id="lableTop-two" style="width: 80px !important;">地理片区：</p>
                                         <select class="selects" name="zoneID" id="zoneID" lay-verify="required" lay-reqtext="必选"
                                                 lay-filter="zoneID">
                                             <option value="">地理片区</option>

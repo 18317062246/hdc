@@ -75,6 +75,38 @@ body{
     cursor: pointer !important;
 }
 
+.closeBtnLarge {
+    border: 1px solid #EE6B6B;
+    display: block;
+    width: 92px;
+    height: 40px;
+    background: white !important;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20) !important;
+    border-radius: 5px;
+    color: #EE6B6B;
+    text-align: center;
+    line-height: 40px;
+    margin: 0 auto;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.saveBtnLarge {
+    border: 1px solid #EE6B6B;
+    display: block;
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    color: #fff;
+    text-align: center;
+    line-height: 40px;
+    margin: 0 auto;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
 .layui-form-select dl dd.layui-this{
     background-color: #F5F7FA;
     color: #409EFF;
@@ -165,7 +197,7 @@ body{
     margin-top: 6px !important;
 
 }
-.search{
+.search-middle{
     background-color: #EE6B6B !important;
     width: 56px !important;
     height: 28px !important;
@@ -173,6 +205,7 @@ body{
     font-size: 12px !important;
     color: white !important;
     line-height: 28px !important;
+    border: none !important;
 }
 
 .search-long {
@@ -263,3 +296,13 @@ body ,tr ,div ,span, td ,th, a {
 .multiple span{
     margin-top: 0px !important;
 }
+
+.selects-div-superlarge{
+    width: 320px !important;
+}
+.selects-div-superlarge .SumoSelect{
+    width: 320px !important;
+
+}
+
+.layui-layer-content {overflow: visible !important;}

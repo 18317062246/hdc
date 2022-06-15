@@ -154,12 +154,6 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     }
 
 
-    /**
-     * 根据学校id获取楼盘对应学校信息
-     */
-    public List<EstateSchoolPo> getEstateSchoolBySchoolId(Integer schoolId) {
-        return estateMapper.getEstateSchoolBySchoolId(schoolId);
-    }
 
     /**
      * 根据学校id获取关联栋座的小区信息

@@ -145,6 +145,8 @@ public class ConvertUtils {
             view.setHouseNum(model.getHouseNum());
             view.setCreateTime(model.getCreateTime());
             view.setUpdateTime(model.getUpdateTime());
+            view.setDistrictID(model.getDistrictID());
+            view.setBusinessDistrictID(model.getBusinessDistrictID());
             view.setUpdateUserName(model.getUpdateUserName());
             view.setHouseTypeImgNum(model.getHouseTypeImgNum());
             view.setGscopeName(model.getGscopeName());
@@ -310,6 +312,7 @@ public class ConvertUtils {
             view.setDenyDelete(BoolToCString(model.getDenyDelete()));
             view.setRoomNumber(model.getRoomNumber()==null?0: model.getRoomNumber());
             view.setPropertyUsage(model.getPropertyUsagesStr());
+            view.setBuildingTypeName(model.getBuildingTypeName());
             return view;
         };
         return DataResultPageInfoToPagingResult(dataResult, callbackFunction);

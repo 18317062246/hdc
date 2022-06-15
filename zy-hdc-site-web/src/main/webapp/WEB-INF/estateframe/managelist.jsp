@@ -29,7 +29,7 @@
                         </div>
                         <div class="layui-inline selects-div-middle" >
                             <select class="selects" name="selectDistrict" id="selectDistrict" lay-verify="" lay-filter="selectDistrict">
-                                <option value="">行政区</option>
+                                <option value="">官网行政区</option>
                             </select>
                         </div>
                         <div class="layui-inline selects-div-middle" >
@@ -39,7 +39,7 @@
                         </div>
                         <div class="layui-inline selects-div-middle" >
                             <select class="selects" name="selectWebDistrict" id="selectWebDistrict" lay-verify="" lay-filter="selectWebDistrict">
-                                <option value="">官网城区</option>
+                                <option value="">行政区</option>
                             </select>
                         </div>
                         <div class="layui-inline selects-div-large" >
@@ -65,7 +65,7 @@
 
                         <!-- 2个按钮 -->
                         <div class="layui-inline">
-                            <input type="button" class="search" id="btnSearch"  value="搜索"/>
+                            <input type="button" class="search-middle" id="btnSearch"  value="搜索"/>
                             <input type="button" class="reset" id="btnReset"  value="重置"/>
                         </div>
                     </div>
@@ -73,8 +73,8 @@
                     <!-- 下方表格 -->
                     <div class="main-bottom">
                         <div class="main-bottom-btns">
-                            <div id="import" class="search">导入</div>
-                            <div id="export" class="search">导出</div>
+                            <div id="import" class="search-middle">导入</div>
+                            <div id="export" class="search-middle">导出</div>
                             <%--                <a href="/estateframe/manage/edit"  target="_blank"><div  class="search-long">新增一手框架</div></a>--%>
                             <div id="addBtn" class="search-long">新增二手框架</div>
                         </div>
@@ -199,9 +199,37 @@
                 <td>{{= createTime}}</td>
                 <td  class="nowarp">
 <%--                    <div><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">编辑</a></div>--%>
-                    <div><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">转移区域</a></div>
+                    <div><a target="_blank" class="edit" estateID="{{= estateID}}" businessDistrictID="{{= businessDistrictID}}" districtID="{{= districtID}}" onclick="transfer(this)">转移区域</a></div>
                     <div onclick="del(this)" estateID="{{= estateID}}" class="edit">删除</div>
                 </td>
             </tr>
+</script>
+
+<!-- 转移区域 -->
+<script type="text/x-jquery-tmpl" class="transferHtml">
+                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: 35px auto;">
+                                <div style="width: 445px;margin: 0 auto">
+                                    <div style="margin-top: 5px">选中的楼盘转移到</div>
+                                    <div style="display: flex;margin-top: 5px">
+                                        <div class="layui-inline selects-div-large" style="margin-right: 5px" >
+                                            <select class="selects" name="selectSingleGscope" id="selectSingleGscope" lay-verify="" lay-filter="selectSingleGscope">
+                                                <option value="">板块</option>
+                                            </select>
+                                        </div>
+                                        <div class="layui-inline selects-div-large" >
+                                            <select class="selects" name="selectSingleZone" id="selectSingleZone" lay-verify="" lay-filter="selectSingleZone">
+                                                <option value="">地理片区</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div style="margin-top: 5px;color: #EE6B6B;">
+                                        注意：只能够在所属的当前行政区下变更
+                                    </div>
+                                </div>
+                                <div  style="display: flex;margin: 20px auto; width: 192px;">
+                                    <div id="closeBtn" class="closeBtnLarge">取消</div>
+                                    <div id="saveBtn"  class="saveBtnLarge" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
+                                </div>
+                            </form>
 </script>
 </html>

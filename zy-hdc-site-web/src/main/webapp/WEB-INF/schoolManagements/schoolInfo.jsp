@@ -263,25 +263,25 @@
                                         maxlength="200">
                                 </el-input>
                             </div>
-                            <div style="width: 100%;" class="unitSearch">
-                                <p style="font-size: 12px;">对应小区</p>
-                                <el-select
-                                        v-model="textarea"
-                                        multiple
-                                        filterable
-                                        remote
-                                        reserve-keyword
-                                        placeholder="请输入主营小区"
-                                        :remote-method="remoteEstateMethod"
-                                        :loading="loading" style="width: 100%;display: block;">
-                                    <el-option
-                                            v-for="estate in estateOptions"
-                                            :key="estate.estateID"
-                                            :label="estate.estateName"
-                                            :value="estate.estateID">
-                                    </el-option>
-                                </el-select>
-                            </div>
+<%--                            <div style="width: 100%;" class="unitSearch">--%>
+<%--                                <p style="font-size: 12px;">对应小区</p>--%>
+<%--                                <el-select--%>
+<%--                                        v-model="textarea"--%>
+<%--                                        multiple--%>
+<%--                                        filterable--%>
+<%--                                        remote--%>
+<%--                                        reserve-keyword--%>
+<%--                                        placeholder="请输入主营小区"--%>
+<%--                                        :remote-method="remoteEstateMethod"--%>
+<%--                                        :loading="loading" style="width: 100%;display: block;">--%>
+<%--                                    <el-option--%>
+<%--                                            v-for="estate in estateOptions"--%>
+<%--                                            :key="estate.estateID"--%>
+<%--                                            :label="estate.estateName"--%>
+<%--                                            :value="estate.estateID">--%>
+<%--                                    </el-option>--%>
+<%--                                </el-select>--%>
+<%--                            </div>--%>
                             </div>
                         </div>
                         <br>

@@ -8,6 +8,7 @@ import com.hdc.entity.dto.request.file.ImportEstateReguest;
 import com.hdc.entity.dto.response.clean.ImportEstateResult;
 import com.hdc.entity.po.estate.*;
 import com.hdc.entity.po.house.HouseTypeImgPo;
+import com.hdc.service.dubbo.APermissionService;
 import com.hdc.service.service.estate.EstateService;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -31,6 +32,10 @@ public class EstateController {
 
     @Autowired
     private EstateService estateService;
+    @Autowired
+    private APermissionService aPermissionService;
+
+
 
     /**
      * 楼盘列表分页查询
@@ -39,6 +44,13 @@ public class EstateController {
     @PostMapping("searchEstate")
     @ResponseBody
     public DataResult<PageInfo<EstatePo>> searchEstate(@RequestBody SearchEstateRequest request) {
+        if (request.getIsBigEstate() != null && request.getIsBigEstate()) {
+            if (aPermissionService.verifyPermissions("nav.hdc.estate-big.manager") == false) {
+                throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+            }
+        } else if (aPermissionService.verifyPermissions("nav.hdc.estate.manager") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(estateService.searchEstate(request));
     }
 

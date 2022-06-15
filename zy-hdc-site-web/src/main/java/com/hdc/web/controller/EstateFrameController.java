@@ -2,11 +2,10 @@ package com.hdc.web.controller;
 
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
-import com.hdc.entity.dto.request.building.DeleteBuildingRequest;
-import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
-import com.hdc.entity.dto.request.building.SearchBuildingRequest;
+import com.hdc.entity.dto.request.building.*;
 import com.hdc.entity.dto.request.buildingFloor.*;
 import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
+import com.hdc.entity.dto.request.estate.TransferEstateRequest;
 import com.hdc.entity.dto.request.estateFrame.BindHouseTypeImageRequest;
 import com.hdc.entity.dto.request.estateFrame.QueryHouseTypeImageListRequest;
 import com.hdc.entity.dto.request.estateFrame.QueryRoomGroupByFloorListRequest;
@@ -15,6 +14,7 @@ import com.hdc.entity.dto.request.house.*;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.vo.*;
 import com.hdc.web.service.EstateFrameService;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -56,6 +56,13 @@ public class EstateFrameController {
         return dataResult;
     }
 
+    @PostMapping("/transfer")
+    @ResponseBody
+    public DataResult<Boolean> transferEstate(@RequestBody TransferEstateRequest request) {
+        DataResult<Boolean> dataResult =estateFrameService.transferEstate(request);
+        return dataResult;
+    }
+
     @PostMapping("/estate/import")
     @ResponseBody
     public DataResult<Boolean>  importEstate(@RequestBody ImportEstateReguest request){
@@ -69,6 +76,12 @@ public class EstateFrameController {
     public String buildingmanagelist(Model output) {
         output.addAttribute("Title","楼盘框架栋座列表");
         return "estateframe/building/managelist";
+    }
+
+    @PostMapping("/building/transfer")
+    @ResponseBody
+    public DataResult<Boolean> batchTransferBuilding(@RequestBody BatchTransferBuildingRequest request) {
+        return estateFrameService.batchTransferBuilding(request);
     }
 
     @PostMapping("/building/info/list")
@@ -99,6 +112,12 @@ public class EstateFrameController {
         return dataResult;
     }
 
+    @PostMapping("/building/completeyear/update")
+    @ResponseBody
+    public DataResult<Boolean> updateBuildingCompleteYear(@RequestBody UpdateBuildingCompleteYearRequest request) {
+        DataResult<Boolean> dataResult = estateFrameService.updateBuildingCompleteYear(request);
+        return dataResult;
+    }
 
     @PostMapping("/building/floor/info/list")
     @ResponseBody
@@ -133,8 +152,13 @@ public class EstateFrameController {
     @ResponseBody
     public DataResult<Boolean> deleteBuildingFloor(@RequestBody DeleteBuildingFloorRequest request) {
         DataResult<Boolean> dataResult = estateFrameService.deleteBuildingFloor(request);
-
         return dataResult;
+    }
+
+    @PostMapping("/room/transfer")
+    @ResponseBody
+    public DataResult<Boolean> batchTransferHouse(@RequestBody BatchTransferHouseRequest request) {
+        return estateFrameService.batchTransferHouse(request);
     }
 
     @PostMapping("/room/info/list")

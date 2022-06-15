@@ -93,6 +93,10 @@ public class CommunityInfoView {
      **/
     private Integer houseNum;
 
+    public Integer districtID;
+
+    public Integer businessDistrictID;
+
     /**
      * 创建日期(时间戳)
      **/

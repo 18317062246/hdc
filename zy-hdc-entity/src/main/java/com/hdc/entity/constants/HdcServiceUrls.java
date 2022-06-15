@@ -125,6 +125,8 @@ public class HdcServiceUrls {
     /** 添加楼盘文书 */
     public static final String URL_ESTATE_ADDESTATEFILE = "/estate/addEstateFile";
 
+    public static final String URL_ESTATE_TRANSFERESTATE = "/estate/transferEstate";
+
     /** 根据楼盘id获取小区图 栋座图 */
     public static final String URL_ESTATE_GETESTATEIMG = "/estate/getEstateImg";
 
@@ -137,7 +139,9 @@ public class HdcServiceUrls {
     public static final String URL_BUILDING_BATCHADDBUILDING = "/building/batchAddBuilding";
 
     public static final String URL_BUILDING_EDITBUILDING = "/building/editBuilding";
+    public static final String URL_BUILDING_BATCHTANSFERBUILDING= "/building/batchTransferBuilding";
 
+    public static final String URL_BUILDING_UPDATEBUILDINGCOMPLETEYEAR = "/building/updateBuildingCompleteYear";
 
     public static final String URL_BUILDINGFLOOR_GETBUILDINGFLOORBYBUILDINGID = "/buildingFloor/getBuildingFloorByBuildingId";
     public static final String URL_BUILDINGFLOOR_GETBUILDINGFLOORBYFLOORID = "/buildingFloor/getBuildingFloorByFloorId";
@@ -162,7 +166,7 @@ public class HdcServiceUrls {
     public static final String URL_HOUSE_BATCHUPDATEHOUSE = "/house/batchUpdateHouse";
     public static final String URL_HOUSE_SETHOUSETYPEIMGLINK = "/house/setHouseTypeImgLink";
 
-
+    public static final String URL_HOUSE_BATCHTRANSFERHOUSE =  "/house/batchTransferHouse";
 
     /** 业务行政区搜索 */
     public static final String URL_BUSINESSDISTRICT_SEARCHBUSINESSDISTRICT = "/businessDistrict/searchBusinessDistrict";
@@ -228,6 +232,8 @@ public class HdcServiceUrls {
     public static final String URL_SCHOOL_UPDATESCHOOL = "/school/updateSchool";
     /** 获取学校图片信息*/
     public static final String URL_SCHOOL_SCHOOLIMAGEBYSCHOOLID = "/school/getSchoolImageBySchoolId";
+    /** 根据学校id查找对应楼盘*/
+    public static final String URL_SCHOOL_GETESTATEBYSCHOOLID = "/school/getEstateBySchoolId";
 
 
 
