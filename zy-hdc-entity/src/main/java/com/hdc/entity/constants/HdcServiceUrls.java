@@ -228,6 +228,8 @@ public class HdcServiceUrls {
     public static final String URL_SCHOOL_UPDATESCHOOL = "/school/updateSchool";
     /** 获取学校图片信息*/
     public static final String URL_SCHOOL_SCHOOLIMAGEBYSCHOOLID = "/school/getSchoolImageBySchoolId";
+    /** 根据学校id查找对应楼盘*/
+    public static final String URL_SCHOOL_GETESTATEBYSCHOOLID = "/school/getEstateBySchoolId";
 
 
 

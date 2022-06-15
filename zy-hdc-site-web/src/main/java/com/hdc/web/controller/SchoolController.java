@@ -3,6 +3,7 @@ package com.hdc.web.controller;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.school.*;
+import com.hdc.entity.po.estate.EstateSchoolPo;
 import com.hdc.entity.po.school.SchoolAdmissionsPo;
 import com.hdc.entity.po.school.SchoolImagePo;
 import com.hdc.entity.po.school.SchoolPo;
@@ -166,6 +167,7 @@ public class SchoolController {
     public ModelAndView editSchool(GetSchoolByIdRequest request) {
         ModelAndView modelAndView = new ModelAndView("schoolManagements/schoolEdit");
         modelAndView.addObject("data",schoolService.getSchoolById(request).getResult());
+
         GetSchoolImageBySchoolIdRequest getSchoolImageBySchoolIdRequest = new GetSchoolImageBySchoolIdRequest();
         getSchoolImageBySchoolIdRequest.setSchoolID(request.getSchoolId());
         modelAndView.addObject("imgs",schoolService.getSchoolImageBySchoolId(getSchoolImageBySchoolIdRequest).getResult());
@@ -180,5 +182,15 @@ public class SchoolController {
     @ResponseBody
     public DataResult<List<SchoolImagePo>> getSchoolImageBySchoolId(@RequestBody GetSchoolImageBySchoolIdRequest request) {
         return schoolService.getSchoolImageBySchoolId(request);
+    }
+
+    /**
+     * 根据学校id查找对应楼盘
+     */
+    @ApiOperation(value = "根据学校id查找对应楼盘")
+    @PostMapping("getEstateBySchoolId")
+    @ResponseBody
+    public DataResult<List<EstateSchoolPo>> getEstateBySchoolId(@RequestBody GetEstateBySchoolIdRequest request) {
+        return schoolService.getEstateBySchoolId(request);
     }
 }
