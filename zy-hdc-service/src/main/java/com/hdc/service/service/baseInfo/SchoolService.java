@@ -171,7 +171,7 @@ public class SchoolService {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
         List<EstateSchoolPo> resultTemp = new ArrayList<>();
-        List<EstateSchoolPo> estateSchool = estateDao.getEstateSchoolBySchoolId(request.getSchoolId());
+        List<EstateSchoolPo> estateSchool = schoolDao.getEstateSchoolBySchoolId(request.getSchoolId());
         List<EstateSchoolPo> buildingSchool = estateDao.getBuildingEstateBySchoolId(request.getSchoolId());
         if (estateSchool != null) {
             estateSchool.forEach(x -> {

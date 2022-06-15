@@ -152,6 +152,12 @@ public class SchoolDao implements IBaseDao<SchoolPo, Integer> {
         return schoolMapper.getSchoolImageBySchoolId(schoolId);
     }
 
+    /**
+     * 根据学校id获取楼盘对应学校信息
+     */
+    public List<EstateSchoolPo> getEstateSchoolBySchoolId(Integer schoolId) {
+        return schoolMapper.getEstateSchoolBySchoolId(schoolId);
+    }
     public List<SchoolAdmissionsPo> getSchoolAdmissionsBySchoolId(Integer schoolId) {
         return schoolMapper.getSchoolAdmissionsBySchoolId(schoolId);
     }

@@ -68,11 +68,6 @@ public interface EstateMapper {
 
 
     /**
-     * 学校楼盘对应关系
-     */
-    List<EstateSchoolPo> getEstateSchoolBySchoolId(Integer schoolId);
-
-    /**
      * 根据楼盘id获取楼盘对应地铁线路 站点信息
      */
     List<EstateStationPo> getEstateStationByEstateId(Integer estateId);
