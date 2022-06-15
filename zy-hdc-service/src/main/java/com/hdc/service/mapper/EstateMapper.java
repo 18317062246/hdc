@@ -54,6 +54,7 @@ public interface EstateMapper {
      * 根据楼盘id获取楼盘小区图片 栋座图片信息
      */
     List<EstateImgPo> getEstateImgByEstateId(Integer estateId);
+    List<EstateImgPo> getEstateImgByAPlusID(String aPlusID);
 
     /**
      * 根据楼盘id获取楼盘小区默认图片 栋座图片信息
@@ -65,11 +66,6 @@ public interface EstateMapper {
      */
     List<EstatePeerCompanyEstatePo> getEstatePeerCompanyByEstateId(Integer estateId);
 
-
-    /**
-     * 学校楼盘对应关系
-     */
-    List<EstateSchoolPo> getEstateSchoolBySchoolId(Integer schoolId);
 
     /**
      * 根据楼盘id获取楼盘对应地铁线路 站点信息

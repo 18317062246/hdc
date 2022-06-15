@@ -41,6 +41,7 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
         t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
         Long id = buildingMapper.insert(t);
         t.setBuildingID(id);
+        buildingFloorMapper.batchAddByBuildingId(id);
         return t;
     }
 

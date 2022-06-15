@@ -15,6 +15,10 @@ public class ServiceAppConfig {
     public String cityEnName;
     @Value("${hdc.server.city.corporationKeyId}")
     public String cityCorporationKeyId;
+    @Value("${hdc.server.verifypermission}")
+    public Boolean verifyPermission;
+
+
 
     /**
      * A+接口
@@ -37,4 +41,15 @@ public class ServiceAppConfig {
      * */
     @Value("${hdc.third.auth.password}")
     public String THIRD_AUTH_PASSWORD;
+
+    /**
+     * 第三方认证 公钥
+     * */
+    @Value("${hdc.third.auth.public.key}")
+    public String THIRD_AUTH_PUBLIC_KEY;
+    /**
+     * 第三方认证 私钥
+     * */
+    @Value("${hdc.third.auth.private.key}")
+    public String THIRD_AUTH_PRIVATE_KEY;
 }

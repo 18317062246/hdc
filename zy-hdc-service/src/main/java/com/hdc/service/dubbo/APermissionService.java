@@ -1,0 +1,98 @@
+package com.hdc.service.dubbo;
+
+import com.centaline.aplus.common.constant.DubboRegistry;
+import com.centaline.aplus.securitycenter.DataResult;
+import com.centaline.aplus.securitycenter.permission.dto.CheckPermissionResultDto;
+import com.centaline.aplus.securitycenter.permission.query.VerifyPermissionQry;
+import com.centaline.aplus.securitycenter.permission.service.PermissionService;
+import com.hdc.auth.AuthUserUtils;
+import com.hdc.entity.dto.ResultCode;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
+import com.hdc.service.config.ServiceAppConfig;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.dubbo.config.annotation.DubboReference;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
+/**
+ * A+ 权限服务
+ * https://docs.qq.com/sheet/DV1dBSm15Wm1Ubk1H?tab=pp1nhw
+ * http://centa-space.centaline.com.cn/login?redirect=%2Fhome
+ * */
+@Service
+public class APermissionService {
+
+    @Autowired
+    private AuthUserUtils authUserUtils;
+    @Autowired
+    private ServiceAppConfig serviceAppConfig;
+
+
+    @DubboReference(interfaceClass = PermissionService.class, registry = DubboRegistry.securitycenter)
+    private PermissionService permissionService;
+
+    public Boolean verifyPermissions(String code) {
+        if (StringUtils.isEmpty(code)) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
+        if (!serviceAppConfig.verifyPermission) {
+            return true;
+        }else if(StringUtils.isEmpty(userPo.getUserKeyId())) {
+            return false;
+        }
+        List<String> codes = new ArrayList<>();
+        codes.add(code);
+        VerifyPermissionQry var1 = new VerifyPermissionQry();
+        var1.setUserKeyId(userPo.getUserKeyId());
+        var1.setRoleKeyId(userPo.getRoleKeyId());
+        var1.setPermissionCodes(codes);
+        var1.setCorporationKeyId(userPo.getCorporationKeyId());
+        DataResult<List<CheckPermissionResultDto>> result = permissionService.verifyPermissions(var1);
+        if (result == null || result.getFlag() == false || CollectionUtils.isEmpty(result.getData())) {
+            return false;
+        }
+        return result.getData().get(0).getIsAllowed();
+    }
+
+    public HashMap<String, Boolean> verifyPermissionsList(List<String> codes) {
+        if (CollectionUtils.isEmpty(codes)) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
+        HashMap<String, Boolean> resultMap = new HashMap<>();
+        if (!serviceAppConfig.verifyPermission) {
+            codes.forEach(x -> {
+                resultMap.put(x, true);
+            });
+            return resultMap;
+        }else if(StringUtils.isEmpty(userPo.getUserKeyId())) {
+            //开启权限 无用户KEY 是从HDC登录 不给予权限
+            codes.forEach(x -> {
+                resultMap.put(x, false);
+            });
+            return resultMap;
+        }
+        VerifyPermissionQry var1 = new VerifyPermissionQry();
+        var1.setUserKeyId(userPo.getUserKeyId());
+        var1.setRoleKeyId(userPo.getRoleKeyId());
+        var1.setPermissionCodes(codes);
+        var1.setCorporationKeyId(userPo.getCorporationKeyId());
+        DataResult<List<CheckPermissionResultDto>> result = permissionService.verifyPermissions(var1);
+        if (result == null || result.getFlag() == false || CollectionUtils.isEmpty(result.getData())) {
+            codes.forEach(x -> {
+                resultMap.put(x, false);
+            });
+            return resultMap;
+        }
+        result.getData().forEach(x -> {
+            resultMap.put(x.getPermissionCode(), x.getIsAllowed());
+        });
+        return resultMap;
+    }
+}

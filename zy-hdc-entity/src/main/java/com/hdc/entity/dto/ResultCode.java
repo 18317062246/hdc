@@ -24,6 +24,7 @@ public enum ResultCode {
      * 未授权
      **/
     Unauthorized(100, "Unauthorized"),
+    APlusUnauthorized(104, "未配置权限"),
     /**
      * 未授权
      **/
@@ -35,7 +36,7 @@ public enum ResultCode {
     //服务异常
     SERVICE_ERROR(110, "service error"),
     //数据库处理异常
-    SERVICE_DB_ERROR(110, "db service error"),
+    SERVICE_DB_ERROR(111, "db service error"),
 
     /**
      * 用户不存在
@@ -445,7 +446,7 @@ public enum ResultCode {
     /**
      * 该楼盘的房号规则不支持批量新增
      **/
-    HouseRuleNoAdd(0x00005007, "该楼盘的房号规则不支持批量新增!"),
+    HouseRuleNoAdd(0x00005007, "该栋座的房号规则不支持批量新增!"),
 
     /**
      * 批量新增后栋座【{0}】下的房间超过最大房间数量【{1}】，不能批量新增！

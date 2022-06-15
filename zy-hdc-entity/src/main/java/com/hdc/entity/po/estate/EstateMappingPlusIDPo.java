@@ -40,5 +40,7 @@ public class EstateMappingPlusIDPo {
     /**
      * 更新日期
      **/
-    public long updateTime;
+    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    public Date updateTime;
 }

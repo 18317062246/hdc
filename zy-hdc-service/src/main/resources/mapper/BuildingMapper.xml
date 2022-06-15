@@ -57,6 +57,7 @@
       ,B.PropertyUsagesStr
       ,B.AirConditioningOpenTimeStr
       ,B.AirFeeDescStr
+      ,B.SchoolNameStr
     </sql>
     <sql id="selectFromBuilding">
         SELECT

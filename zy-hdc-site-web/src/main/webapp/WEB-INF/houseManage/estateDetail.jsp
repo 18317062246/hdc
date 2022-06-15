@@ -23,150 +23,368 @@
                         <div class="app-main-head" style="height: 80px">
                             <el-row type="flex">
                                 <el-col :span="4">
-                                    <el-input value="${estatePo.estateID}" ref="estateID" style="display:none"></el-input>
-                                    <div style="font-size: 16px;font-weight: bold;"><p>${estatePo.estateName}</p></div>
+                                    <el-input value="${estateId}" ref="estateID" style="display:none"></el-input>
+                                    <div style="font-size: 16px;font-weight: bold;"><p>{{ estateFrom.estateName }}</p></div>
                                 </el-col>
                                 <el-col :span="4">
                                     <div style="font-size: 12px;font-weight: bold;margin-top: 18px;">
-                                        <p>【${estatePo.estateName}】
-                                            <c:if test="${estatePo.isEstateImgLock}">
-                                                <i class="el-icon-lock" style="text-align: center;width: 21px;height: 17px;background-color: #FCBA70;border-radius: 4px"></i>
-                                            </c:if>
+                                        <p>【{{ estateFrom.estateName }}】
+                                            <i class="el-icon-lock" v-if="estateFrom.isEstateImgLock" style="text-align: center;width: 21px;height: 17px;background-color: #FCBA70;border-radius: 4px"></i>
                                         </p>
                                     </div>
                                 </el-col>
                             </el-row>
                             <el-row type="flex" style="font-size: 12px;color: #999999;">
                                 <el-col :span="10">
-                                    ${estatePo.districtName}-${estatePo.gscopeName} / ${estatePo.detailAddress}
+                                    {{ estateFrom.districtName }}-{{ estateFrom.gscopeName }}/{{ estateFrom.detailAddress }}
                                 </el-col>
                                 <el-col :span="6">
-                                    楼盘编号：${estatePo.estateCode}
+                                    楼盘编号：{{ estateFrom.estateCode }}
                                 </el-col>
                             </el-row>
                         </div>
                         <div class="app-main-middle">
-                            <div class="sampleImg"><img src="${estatePo.defaultImg.imgPath}"></div>
+                            <div class="sampleImg"><img :src="estateFrom.defaultImg.imgPath"></div>
                             <div class="middle-font">
                                 <div class="middle-one">
-                                    <div>楼盘产证名：${estatePo.estateName}</div>
-                                    <div>首字母缩写：${estatePo.estateNameFirstPY}</div>
-                                    <div>总户数：${estatePo.propertyNumber}</div>
-                                    <div>房号规则：${estatePo.roomNoRule}</div>
-                                    <div>行家对应：中海康城</div>
+                                    <div>楼盘产证名：{{ estateFrom.estateName }}</div>
+                                    <div>首字母缩写：{{ estateFrom.estateNameFirstPY }}</div>
+                                    <div>总户数：{{ estateFrom.propertyNumber }}</div>
+                                    <div>房号规则：{{ estateFrom.roomNoRule }}</div>
+                                    <div>行家对应：</div>
                                 </div>
                                 <div class="middle-two">
-                                    <div>官网名称：${estatePo.districtName}</div>
-                                    <div>板块：${estatePo.gscopeName}</div>
-                                    <div>宗地号：${estatePo.landNumber}</div>
-                                    <div>竣工年代：${estatePo.completedYear}</div>
+                                    <div>官网名称：{{ estateFrom.estateWebName }}</div>
+                                    <div>板块：{{ estateFrom.gscopeName }}</div>
+                                    <div>宗地号：{{ estateFrom.landNumber }}</div>
+                                    <div>竣工年代：{{ estateFrom.completedYear }}</div>
                                 </div>
                                 <div class="middle-three">
-                                    <div>官网城区：${estatePo.estateName}</div>
-                                    <div>所属大盘：${estatePo.estateName}</div>
-                                    <div>物业用途：${estatePo.propertyUsagesStr}</div>
-                                    <div>指导均价：${estatePo.avgPrice} 元/平</div>
+                                    <div>官网城区：{{ estateFrom.districtName}}</div>
+                                    <div>所属大盘：</div>
+                                    <div>物业用途：{{ estateFrom.propertyUsagesStr }}</div>
+                                    <div>指导均价：{{ estateFrom.avgPrice }} 元/平</div>
                                 </div>
                             </div>
                             <div class="line"></div>
                             <div class="middle-bottom">
                                 <div class="title-one">端口房源对应名称</div>
                                 <div class="title-two">
-                                    新浪：${estatePo.estateName}
-                                    <div>搜房：${estatePo.estateName}</div>
-                                    <div>安居客：${estatePo.estateName}</div>
+                                    新浪：
+                                    <div>搜房：</div>
+                                    <div>安居客：</div>
                                 </div>
                                 <div style="margin-left: 10px">
-                                    <el-tag :type="${estatePo.showInWeb} =='true' ? 'warning' : 'info'">官网显示</el-tag>
-                                    <el-tag :type="${estatePo.isOnlyRent} =='true' ? 'warning' : 'info'">只租不售</el-tag>
-                                    <el-tag :type="${estatePo.noPublic} =='true' ? 'warning' : 'info'">禁止放盘</el-tag>
-                                    <el-tag :type="${estatePo.isEstateImgLock} =='true' ? 'warning' : 'info'">小区图锁定</el-tag>
+                                    <el-tag :type="estateFrom.showInWeb =='true' ? 'warning' : 'info'">官网显示</el-tag>
+                                    <el-tag :type="estateFrom.isOnlyRent =='true' ? 'warning' : 'info'">只租不售</el-tag>
+                                    <el-tag :type="estateFrom.noPublic =='true' ? 'warning' : 'info'">禁止放盘</el-tag>
+                                    <el-tag :type="estateFrom.isEstateImgLock =='true' ? 'warning' : 'info'">小区图锁定</el-tag>
                                 </div>
                             </div>
                         </div>
-
                         <div class="app-main-middle">
                             <el-tabs v-model="activeName" @tab-click="handleClick">
-                                <el-tab-pane label="概况信息" name="first">
-                                    <el-form>
-                                        <el-row>
-                                            <el-col :span="24" :push="20">
-                                                <el-button size="mini" @click="">编辑</el-button>
+                                <el-tab-pane label="概况信息" name="gkxx">
+                                    <el-row>
+                                        <el-col :span="24" :push="20">
+                                            <el-button type="danger" v-if="!isEstateFromDisabled" size="mini" @click="saveEstate(estateFrom)" :disabled="isDisabled">保存</el-button>
+                                            <el-button @click="cancelEditEstate" v-if="!isEstateFromDisabled" size="mini">取消</el-button>
+                                            <el-button type="danger" size="mini" @click="editEstate" v-else>编辑</el-button>
+                                        </el-col>
+                                    </el-row>
+                                    <el-form :model="estateFrom" :disabled="isEstateFromDisabled" ref="estateFromRef">
+                                        <el-row :gutter="10">
+                                            <el-col :span="4">
+                                                <el-form-item label="建筑类型:">
+                                                    <el-select v-model="estateFrom.architectureType" clearable placeholder="请选择">
+                                                        <el-option
+                                                                v-for="item in architectureTypes"
+                                                                :key="item.itemID"
+                                                                :label="item.itemName"
+                                                                :value="item.itemID">
+                                                        </el-option>
+                                                    </el-select>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="建筑结构:">
+                                                    <el-select v-model="estateFrom.architecturalStructure" clearable placeholder="请选择">
+                                                        <el-option
+                                                                v-for="item in architecturalStructures"
+                                                                :key="item.value"
+                                                                :label="item.label"
+                                                                :value="item.value">
+                                                        </el-option>
+                                                    </el-select>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="建筑面积:">
+                                                    <el-input v-model="estateFrom.buildingArea" style="width: 100%">
+                                                        <template slot="append">平</template>
+                                                    </el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="占地面积:">
+                                                    <el-input v-model="estateFrom.coverArea" style="width: 100%">
+                                                        <template slot="append">平</template>
+                                                    </el-input>
+                                                </el-form-item>
                                             </el-col>
                                         </el-row>
                                         <el-row :gutter="10">
-                                            <el-col :span="4"><el-form-item label="建筑类型:">
-                                                <span style="font-size: 12px">${estatePo.architectureType}</span>
-                                            </el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="建筑结构:"><span style="font-size: 12px">${estatePo.architecturalStructure}</span></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="建筑面积:">
-                                                <span style="font-size: 12px">${estatePo.buildingArea}平</span>
-                                            </el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="占地面积:"><span style="font-size: 12px">${estatePo.coverArea}平</span></el-form-item></el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="产证地址:">
+                                                    <el-input
+                                                            type="textarea"
+                                                            autosize
+                                                            placeholder="请输入内容"
+                                                            v-model="estateFrom.certAddress">
+                                                    </el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="产权年限:">
+                                                    <el-input v-model="estateFrom.propertyRightYears" placeholder="请输入内容"></el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="车位数量:">
+                                                    <el-input v-model="estateFrom.parkingSpace" placeholder="请输入内容"></el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="停车费:">
+                                                    <el-input v-model="estateFrom.parkingFee" style="width: 100%">
+                                                        <template slot="append">元/月</template>
+                                                    </el-input>
+                                                </el-form-item>
+                                            </el-col>
                                         </el-row>
                                         <el-row :gutter="10">
-                                            <el-col :span="4"><el-form-item label="产证地址:"><span style="font-size: 12px">${estatePo.certAddress}</span></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="产权年限:"><span style="font-size: 12px">${estatePo.propertyRightYears}</span></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="车位数量:"><span style="font-size: 12px">${estatePo.parkingSpace}</span></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="停车费:"><span style="font-size: 12px">${estatePo.parkingFee}元/月</span></el-form-item></el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="开发商:">
+                                                    <el-input v-model="estateFrom.developer" placeholder="请输入内容"></el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="绿化率:">
+                                                    <el-input v-model="estateFrom.greeningRate" placeholder="请输入内容">
+                                                        <template slot="append">%</template>
+                                                    </el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="容积率:">
+                                                    <el-input v-model="estateFrom.floorRate" placeholder="请输入内容">
+                                                        <template slot="append">%</template>
+                                                    </el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="经度:">
+                                                    <el-input v-model="estateFrom.longitudes" placeholder="请输入内容"></el-input>
+                                                </el-form-item>
+                                            </el-col>
                                         </el-row>
                                         <el-row :gutter="10">
-                                            <el-col :span="4"><el-form-item label="开发商:"><span style="font-size: 12px">${estatePo.developer}</span></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="绿化率:"><span style="font-size: 12px">${estatePo.greeningRate}</span></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="容积率:"><span style="font-size: 12px">${estatePo.floorRate}</span></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="经纬度:"><span style="font-size: 12px">${estatePo.longitudes},${estatePo.latitudes}</span></el-form-item></el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="纬度:">
+                                                    <el-input v-model="estateFrom.latitudes" placeholder="请输入内容"></el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="物业公司:">
+                                                    <el-input v-model="estateFrom.propertyCompany" placeholder="请输入内容"></el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="物业电话:">
+                                                    <el-input v-model="estateFrom.propertyCompanyTel" placeholder="请输入内容"></el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="管理费:">
+                                                    <el-input v-model="estateFrom.propertyManagementFeeDesc" placeholder="请输入内容">
+                                                        <template slot="append">元/m²/月</template>
+                                                    </el-input>
+                                                </el-form-item>
+                                            </el-col>
                                         </el-row>
                                         <el-row :gutter="10">
-                                            <el-col :span="4"><el-form-item label="物业公司:"><span style="font-size: 12px">${estatePo.propertyCompany}</span></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="物业电话:"><span style="font-size: 12px">${estatePo.propertyCompanyTel}</span></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="管理费:"><span style="font-size: 12px">${estatePo.propertyManagementFeeDesc}</span></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="供暖类型:"><span style="font-size: 12px">${estatePo.heatingType}</span></el-form-item></el-col>
-                                        </el-row>
-                                        <el-row :gutter="10">
-                                            <el-col :span="4"><el-form-item label="用水类型:"><span style="font-size: 12px">${estatePo.waterType}</span></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="用电类型:"><span style="font-size: 12px">${estatePo.electricityType}</span></el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="燃气:"><span style="font-size: 12px">${estatePo.gasType}</span></el-form-item></el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="供暖类型:">
+                                                    <el-select v-model="estateFrom.heatingType" clearable placeholder="请选择">
+                                                        <el-option
+                                                                v-for="item in heatingTypes"
+                                                                ey="item.itemID"
+                                                                :label="item.itemName"
+                                                                :value="item.itemID">
+                                                        </el-option>
+                                                    </el-select>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="用水类型:">
+                                                    <el-select v-model="estateFrom.waterType" clearable placeholder="请选择">
+                                                        <el-option label="民水" value="民水"></el-option>
+                                                        <el-option label="商水" value="商水"></el-option>
+                                                    </el-select>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="用电类型:">
+                                                    <el-select v-model="estateFrom.electricityType" clearable placeholder="请选择">
+                                                        <el-option label="民电" value="民电"></el-option>
+                                                        <el-option label="商电" value="商电"></el-option>
+                                                    </el-select>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="燃气:">
+                                                    <el-input v-model="estateFrom.gasType" placeholder="请输入内容"></el-input>
+                                                </el-form-item>
+                                            </el-col>
                                         </el-row>
                                         <el-row>
-                                            <el-col :span="24"><el-form-item label="楼盘概况:"><span style="font-size: 12px">${estatePo.estateFeature}</span></el-form-item></el-col>
+                                            <el-col :span="16">
+                                                <el-form-item label="楼盘概况:">
+                                                    <el-input
+                                                            type="textarea"
+                                                            :rows="4"
+                                                            placeholder="请输入内容"
+                                                            v-model="estateFrom.estateFeature">
+                                                    </el-input>
+                                                </el-form-item>
+                                            </el-col>
                                         </el-row>
                                     </el-form>
                                 </el-tab-pane>
                                 <el-tab-pane label="基础设施" name="jjsz">
-                                    <el-form>
-                                        <el-row>
-                                            <el-col :span="24" :push="20">
-                                                <el-button size="mini" @click="">编辑</el-button>
+                                    <el-row>
+                                        <el-col :span="24" :push="20">
+                                            <el-button type="danger" v-if="!isEstateFromDisabled" size="mini" @click="saveEstate(estateFrom)" :disabled="isDisabled">保存</el-button>
+                                            <el-button @click="cancelEditEstate" v-if="!isEstateFromDisabled" size="mini">取消</el-button>
+                                            <el-button type="danger" size="mini" @click="editEstate" v-else>编辑</el-button>
+                                        </el-col>
+                                    </el-row>
+                                    <el-form :model="estateFrom" :disabled="isEstateFromDisabled" ref="estateFromRef">
+                                        <el-row :gutter="10">
+                                            <el-col :span="4">
+                                                <el-form-item label="物业等级:">
+                                                    <el-select v-model="estateFrom.uplinkInfo.propertyLevel" clearable placeholder="请选择">
+                                                        <el-option
+                                                                v-for="item in propertyLevels"
+                                                                :key="item.itemID"
+                                                                :label="item.itemName"
+                                                                :value="item.itemID">
+                                                        </el-option>
+                                                    </el-select>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="土地用途:">
+                                                    <el-input v-model="estateFrom.landUsage" placeholder="请输入内容"></el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="电梯品牌:">
+                                                    <el-input v-model="estateFrom.uplinkInfo.elevatorBrand" placeholder="请输入内容"></el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="网络:">
+                                                    <el-input v-model="estateFrom.uplinkInfo.network" placeholder="请输入内容"></el-input>
+                                                </el-form-item>
                                             </el-col>
                                         </el-row>
                                         <el-row :gutter="10">
-                                            <el-col :span="4"><el-form-item label="物业等级:">${estatePo.uplinkInfo.propertyLevel}</el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="土地用途:">${estatePo.landUsage}</el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="电梯品牌:">${estatePo.uplinkInfo.elevatorBrand}</el-form-item></el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="外墙:">
+                                                    <el-input v-model="estateFrom.uplinkInfo.wallOut" placeholder="请输入内容"></el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="空调系统:">
+                                                    <el-input v-model="estateFrom.uplinkInfo.elevatorBrand" placeholder="请输入内容"></el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="空调类型:">
+                                                    <el-select v-model="estateFrom.uplinkInfo.airConditioningType" clearable placeholder="请选择">
+                                                        <el-option
+                                                                v-for="item in airConditioningTypes"
+                                                                :key="item.itemID"
+                                                                :label="item.itemName"
+                                                                :value="item.itemID">
+                                                        </el-option>
+                                                    </el-select>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="空调加班费:">
+                                                    <el-input v-model="estateFrom.uplinkInfo.airFeeDesc" placeholder="请输入内容"></el-input>
+                                                </el-form-item>
+                                            </el-col>
                                         </el-row>
                                         <el-row :gutter="10">
-                                            <el-col :span="4"><el-form-item label="网   络:">${estatePo.uplinkInfo.network}</el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="外   墙:">${estatePo.uplinkInfo.wallOut}</el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="空调系统:">${estatePo.uplinkInfo.elevatorBrand}</el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="空调类型:">${estatePo.uplinkInfo.airConditioningType}</el-form-item></el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="空调计费方式:">
+                                                    <el-input v-model="estateFrom.uplinkInfo.airConditioning" placeholder="请输入内容"></el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="空调开放时间:">
+                                                    <el-input v-model="estateFrom.uplinkInfo.elevatorBrand" placeholder="请输入内容">
+                                                    </el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="可注册公司:">
+                                                    <el-select v-model="estateFrom.uplinkInfo.isRegisterCompany" clearable placeholder="请选择">
+                                                        <el-option
+                                                                v-for="item in isRegisterCompanyOptions"
+                                                                :key="item.value"
+                                                                :label="item.label"
+                                                                :value="item.value">
+                                                        </el-option>
+                                                    </el-select>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="商业总层:">
+                                                    <el-input v-model="estateFrom.uplinkInfo.businessFloorAll" placeholder="请输入内容">
+                                                        <template slot="append">层</template>
+                                                    </el-input>
+                                                </el-form-item>
+                                            </el-col>
                                         </el-row>
                                         <el-row :gutter="10">
-                                            <el-col :span="4"><el-form-item label="空调加班费:">${estatePo.uplinkInfo.airFeeDesc}</el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="空调计费方式:">${estatePo.uplinkInfo.airConditioning}</el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="空调开放时间:">${estatePo.uplinkInfo.elevatorBrand}</el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="可注册公司:">${estatePo.uplinkInfo.isRegisterCompany}</el-form-item></el-col>
-                                        </el-row>
-                                        <el-row :gutter="10">
-                                            <el-col :span="4"><el-form-item label="商业总层:">${estatePo.uplinkInfo.propertyLevel}</el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="标准层高:">${estatePo.uplinkInfo.businessFloorAll}</el-form-item></el-col>
-                                            <el-col :span="4"><el-form-item label="标准层面积:">${estatePo.uplinkInfo.floorArea}</el-form-item></el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="标准层高:">
+                                                    <el-input v-model="estateFrom.uplinkInfo.floorHight" placeholder="请输入内容">
+                                                        <template slot="append">米</template>
+                                                    </el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="4">
+                                                <el-form-item label="标准层面积:">
+                                                    <el-input v-model="estateFrom.uplinkInfo.floorArea" placeholder="请输入内容">
+                                                        <template slot="append">平</template>
+                                                    </el-input>
+                                                </el-form-item>
+                                            </el-col>
                                         </el-row>
                                         <el-row>
-                                            <el-col :span="24">
+                                            <el-col :span="16">
                                                 <el-form-item label="备注:">
-                                                   <span style="font-size: 12px">
-                                                       ${estatePo.estateDESC}
-                                                   </span>
+                                                    <el-input
+                                                            type="textarea"
+                                                            :rows="4"
+                                                            placeholder="请输入内容"
+                                                            v-model="estateFrom.estateDESC">
+                                                    </el-input>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
@@ -193,12 +411,7 @@
                                         <el-table-column prop="airConditioningOpenTime" label="空调开放时间"></el-table-column>
                                         <el-table-column prop="airFeeDesc" label="空调加班费"></el-table-column>
                                         <el-table-column prop="roomNumber" label="房间"></el-table-column>
-                                        <el-table-column label="对口学校">
-                                            <template slot-scope="scope">
-                                                <div v-for="(val,index) in scope.row.buildingSchools" :key="index">
-                                                    <div>{{val.schoolName+'\n'}}</div>
-                                                </div>
-                                            </template>
+                                        <el-table-column prop="schoolNameStr" label="对口学校">
                                         </el-table-column>
                                         <el-table-column fixed="right" label="操作" width="100">
                                             <template slot-scope="scope">
@@ -220,10 +433,12 @@
                                         </el-pagination>
                                     </el-footer>
                                 </el-tab-pane>
-                                <el-tab-pane label="周边配套" name="zbpt">周边配套</el-tab-pane>
+                                <el-tab-pane label="周边配套" name="zbpt">
+                                    <iframe :src="'https://wap.centanet.com/cd/map/?lat=' + estateFrom.latitudes + '&lng=' + estateFrom.longitudes + '&third=true'" width="800" height="500"></iframe>
+                                </el-tab-pane>
                                 <el-tab-pane label="学校信息" name="school">
                                     <user-list v-if="activeName === 'school'" />
-                                    <el-button size="mini" @click="estateSchoolVisible = true">新增对口学校</el-button>
+                                    <el-button type="danger" size="mini" @click="estateSchoolVisible = true">新增对口学校</el-button>
                                     <el-descriptions v-for="school in schoolData" :key="school.schoolID" :title=school.schoolTypeName direction="vertical" :column="8" border size="mini" style="margin-top: 15px">
                                         <el-descriptions-item label="学校名称">{{ school.schoolName }}</el-descriptions-item>
                                         <el-descriptions-item label="学校等级">{{ school.schoolGradeName }}</el-descriptions-item>
@@ -237,28 +452,39 @@
                                         </el-descriptions-item>
                                     </el-descriptions>
                                 </el-tab-pane>
+                                <el-tab-pane label="地铁线图" name="dtxl">
+                                    <el-row class="indexListBoxRow">
+                                        <el-col class="indexList_box" v-for="(item,index) in estateFrom.estateStations"
+                                                :key="item.stationID"
+                                                :class="{ lastLine: (index + 1) % 4 == 0 }">
+                                            <div>
+
+                                            </div>
+                                        </el-col>
+                                    </el-row>
+                                </el-tab-pane>
                                 <el-tab-pane label="楼盘图片" name="lptp">
                                     <el-row type="flex">
                                         <el-col :span="20">
                                             <el-button size="mini" type="danger" plain @click="searchEstateImgApi">小区图</el-button>
                                             <el-button size="mini" type="danger" plain @click="searchHouseTypeImgApi">户型图</el-button>
                                         </el-col>
-                                        <el-col :span="2">
+                                        <el-col :span="4">
                                             <el-upload
                                                     action
                                                     multiple
                                                     :http-request="httpImageRequest"
                                                     :before-upload="beforeImageUpload">
-                                                <el-button size="mini">上传户型图</el-button>
+                                                <el-button type="primary" size="mini">上传户型图<i class="el-icon-upload el-icon--right"></i></el-button>
                                             </el-upload>
                                         </el-col>
-                                        <el-col :span="2">
+                                        <el-col :span="4">
                                             <el-upload
                                                     action
                                                     multiple
                                                     :http-request="httpImageRequest1"
                                                     :before-upload="beforeImageUpload">
-                                                <el-button size="mini">上传小区图</el-button>
+                                                <el-button type="primary" size="mini">上传小区图<i class="el-icon-upload el-icon--right"></i></el-button>
                                             </el-upload>
                                         </el-col>
                                     </el-row>
@@ -281,15 +507,20 @@
                                             :http-request="httpRequest"
                                             :before-upload="beforeFileUpload"
                                             accept="application/pdf">
-                                        <el-button slot="trigger" size="small" type="primary">上传文件</el-button>
-                                        <span style="font-size: 12px;color: #F56C6C">（说明：只能上传pdf文件，不超过6M）</span>
+                                        <el-button type="primary" size="mini">上传文件<i class="el-icon-upload el-icon--right"></i></el-button>
                                     </el-upload>
+                                    <span style="font-size: 12px;color: #F56C6C">（说明：只能上传pdf文件，不超过6M）</span>
                                     <div style="margin-top: 15px">
                                         <el-table fit :data="tableEstateFileData" style="width: 100%">
                                             <el-table-column prop="EstateFileID" label="楼盘文书编号" width="180"></el-table-column>
-                                            <el-table-column prop="fileTitle" label="文件名称" width="180"></el-table-column>
-                                            <el-table-column prop="filePath" label="文件地址"></el-table-column>
-                                            <el-table-column fixed="right" label="操作" width="100">
+                                            <el-table-column prop="fileTitle" label="文件名称" width="280">
+                                                <template slot-scope="scope">
+                                                    <el-button type="text" size="mini" @click="openFilePath(scope.row.filePath)">
+                                                        {{scope.row.fileTitle}}
+                                                    </el-button>
+                                                </template>
+                                            </el-table-column>
+                                            <el-table-column label="操作" width="100">
                                                 <template slot-scope="scope">
                                                     <el-button @click="deleteEstateFile(scope.row.EstateFileID)" type="text" size="small">删除</el-button>
                                                 </template>
@@ -469,9 +700,9 @@
                                     </el-select>
                                 </el-form-item>
                             </el-form>
-                            <div slot="footer" class="dialog-footer">
-                                <el-button @click="estateSchoolVisible = false" size="mini">取 消</el-button>
-                                <el-button type="danger" @click="addEstateSchool(schoolForm.schoolID)" size="mini">确 定</el-button>
+                            <div slot="footer" style="text-align: center">
+                                <el-button @click="estateSchoolVisible = false">取 消</el-button>
+                                <el-button type="danger" @click="addEstateSchool(schoolForm.schoolID)">确 定</el-button>
                             </div>
                         </el-dialog>
                     </div>
@@ -487,6 +718,8 @@
         el: '#estateDetail',
         data() {
             return {
+                isEstateFromDisabled: true,
+                isDisabled: false,
                 buildingLoading: false,
                 loading: false,
                 estateId: 0,
@@ -498,14 +731,106 @@
                 currentPage: 1,  // 当前页码
                 pageSize: 5,  // 每页显示的行数
                 buildingPoTotal: 0,
-                activeName: 'first',
+                activeName: 'gkxx',
                 pickedIndex: 1,
                 listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '操作日志', '回收站'],
                 estateImages: [],
                 architectureTypes: [], // 建筑类型
+                propertyLevels: [],
+                airConditioningTypes: [],
+                architecturalStructures: [
+                    {
+                        value: 0,
+                        label: '框架结构'
+                    },
+                    {
+                        value: 1,
+                        label: '钢混结构'
+                    },
+                    {
+                        value: 2,
+                        label: '砖混结构'
+                    },
+                    {
+                        value: 3,
+                        label: '框剪结构'
+                    }
+                ],
+                isRegisterCompanyOptions: [
+                    {
+                        value: false,
+                        label: '否'
+                    },
+                    {
+                        value: true,
+                        label: '是'
+                    }
+                ],
+                heatingTypes:[],
                 stairTypes: [],
                 estateSchools: [],
                 buildingSchoolOptions: [],
+                estateFrom: {
+                    estateID: '',
+                    estateName: '',
+                    architectureType: '',
+                    architecturalStructure: [],
+                    buildingArea: '',
+                    coverArea: '',
+                    certAddress: '',
+                    propertyRightYears: '',
+                    parkingSpace: '',
+                    parkingFee: '',
+                    developer: '',
+                    greeningRate: '',
+                    floorRate: '',
+                    longitudes: '',
+                    latitudes: '',
+                    propertyCompany: '',
+                    propertyCompanyTel: '',
+                    propertyManagementFeeDesc: '',
+                    heatingType: '',
+                    waterType: '',
+                    electricityType: '',
+                    gasType: '',
+                    estateFeature: '',
+                    isEstateImgLock: '',
+                    districtName: '',
+                    gscopeName: '',
+                    detailAddress: '',
+                    estateCode: '',
+                    defaultImg: {
+                        imgPath: '',
+                    },
+                    estateNameFirstPY: '',
+                    propertyNumber: '',
+                    roomNoRule: '',
+                    landNumber: '',
+                    completedYear: '',
+                    propertyUsagesStr: '',
+                    avgPrice: '',
+                    showInWeb: '',
+                    isOnlyRent: '',
+                    noPublic: '',
+                    isEstateImgLock: '',
+                    estateWebName: '',
+                    landUsage: '',
+                    estateStations: [],
+                    estateDESC: '',
+                    uplinkInfo: {
+                        propertyLevel: '',
+                        elevatorBrand: '',
+                        network: '',
+                        wallOut: '',
+                        airConditioningType: '',
+                        airFeeDesc: '',
+                        airConditioning: '',
+                        isRegisterCompany: '',
+                        businessFloorAll: '',
+                        floorHight: '',
+                        floorArea: '',
+                    }
+                },
                 estateFileFrom: {
                     estateFileID: '',
                     estateID: '',
@@ -613,9 +938,92 @@
         mounted() {
             this.searchArchitectureType();
             this.searchStairType();
+            this.searchHeatingType();
+            this.searchAirConditioningType();
+            this.searchPropertyLevel();
+            this.estateId = this.$refs.estateID.value;
+            this.getEstateById();
         },
 
         methods: {
+            cancelEditEstate() {
+                this.isEstateFromDisabled = true;
+            },
+            editEstate() {
+                this.isEstateFromDisabled = false;
+            },
+            saveEstate(model) {
+                this.isDisabled = true
+                let datas = {
+                    model
+                }
+                const url = '/estateManage/editEstate';
+                axios.post(url, datas).then(
+                    response => {
+                        let data = response.data;
+                        if (data.result) {
+                            this.isDisabled = false;
+                            this.isEstateFromDisabled = true;
+                            this.$message({
+                                message: '保存成功',
+                                type: 'success',
+                                duration: 800,
+                                onClose:()=> {
+                                    this.getEstateById();
+                                }
+                            });
+                        } else {
+                            this.isDisabled = false;
+                            this.$message.error(data.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.isDisabled = false;
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+
+            getEstateById() {
+                let datas = {
+                    estateId: this.estateId ,
+                }
+                const url = '/estateManage/getEstateById';
+                axios.post(url, datas).then(
+                    response => {
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+                            if(data.result.uplinkInfo == null) {
+                                data.result.uplinkInfo = {
+                                    propertyLevel: '',
+                                    elevatorBrand: '',
+                                    network: '',
+                                    wallOut: '',
+                                    airConditioningType: '',
+                                    airFeeDesc: '',
+                                    airConditioning: '',
+                                    isRegisterCompany: '',
+                                    businessFloorAll: '',
+                                    floorHight: '',
+                                    floorArea: ''
+                                };
+                            };
+                            if (data.result.defaultImg == null) {
+                                data.result.defaultImg = {
+                                    imgPath: ''
+                                };
+                            };
+                            this.estateFrom = data.result;
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+
             // 根据楼盘id获取小区图 栋座图
             searchEstateImgApi() {
                 let datas = {
@@ -640,7 +1048,6 @@
                     },
                 );
             },
-
             searchHouseTypeImgApi() {
                 let datas = {
                     estateId: this.estateId ,
@@ -651,6 +1058,11 @@
                         let data = response.data;
                         if (data.resultNo == 0) {
                             this.estateImages = data.result;
+                            if(data.result.length > 0) {
+                                data.result.forEach((item,index) =>{
+                                    this.srcList.push(item.imgPath);
+                                })
+                            }
                         }
                     }
                 ).catch(
@@ -738,7 +1150,8 @@
                     houseTypeImg:{
                         estateID: formName.estateID,
                         imgPath: formName.imgPath,
-                        houseTypeName: formName.houseTypeName
+                        houseTypeName: formName.houseTypeName,
+                        houseTypeImgID: 0
                     }
                 }
                 const url = '/estateManage/addSingleHouseTypeImg';
@@ -764,38 +1177,6 @@
                     },
                 );
             },
-            addSingleHouseTypeImg(formName) {
-                let datas = {
-                    houseTypeImg:{
-                        estateID: formName.estateID,
-                        imgPath: formName.imgPath,
-                        houseTypeName: formName.houseTypeName
-                    }
-                }
-                const url = '/estateManage/addSingleHouseTypeImg';
-                axios.post(url, datas).then(
-                    response => {
-                        const result = response.data.result;
-                        if (result) {
-                            this.$message({
-                                message: '上传成功',
-                                type: 'success',
-                                duration: 800,
-                                onClose:()=> {
-                                    this.searchHouseTypeImgApi();
-                                }
-                            });
-                        } else {
-                            this.$message.error(result.message);
-                        }
-                    }
-                ).catch(
-                    response => {
-                        this.$message.error('请求失败');
-                    },
-                );
-            },
-
             addEstateImg(formName) {
                 let datas = {
                     estateId: formName.estateID,
@@ -804,6 +1185,7 @@
                             imgTitle: formName.imgTitle,
                             imgPath: formName.imgPath,
                             estateID: formName.estateID,
+                            estateImgID: 0
                         }
                     ]
                 }
@@ -1223,6 +1605,9 @@
                     case 'lptp':
                         this.estateId = this.$refs.estateID.value;
                         break;
+                    case 'gkxx':
+                        this.estateId = this.$refs.estateID.value;
+                        break;
                 }
             },
 
@@ -1271,6 +1656,59 @@
                     response => {
                         const result = response.data.result;
                         this.tableEstateFileData = result;
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+            //供暖类型
+            searchHeatingType() {
+                let datas = {
+                    enumId: 28,
+                    isShow: true
+                }
+                const url = '/dictionaryManage/enum/searchEnumItem';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        this.heatingTypes = data.result;
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+            //空调类型
+            searchAirConditioningType() {
+                let datas = {
+                    enumId: 32,
+                    isShow: true
+                }
+                const url = '/dictionaryManage/enum/searchEnumItem';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        this.airConditioningTypes = data.result;
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+            searchPropertyLevel() {
+                let datas = {
+                    enumId: 31,
+                    isShow: true
+                }
+                const url = '/dictionaryManage/enum/searchEnumItem';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        this.propertyLevels = data.result;
                     }
                 ).catch(
                     response => {
@@ -1433,14 +1871,16 @@
                         break
 
                     case 5:
-                        window.location.href = '/OpearteLog/index'
+                        window.location.href = '/opeartelog/index'
                         break;
                     case 6:
-                        window.location.href = '/recycleBin/estate-recycle-bin'
+                        window.location.href = '/recyclebin/index'
                         break;
                 }
             },
-
+            openFilePath(filePath) {
+                window.open(filePath);
+            },
             beforeFileUpload(file) {
                 const isLt6M = file.size / 1024 / 1024 <= 6
                 if (!isLt6M) {

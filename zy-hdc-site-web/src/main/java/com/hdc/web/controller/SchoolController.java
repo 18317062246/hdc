@@ -3,7 +3,9 @@ package com.hdc.web.controller;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.school.*;
+import com.hdc.entity.po.estate.EstateSchoolPo;
 import com.hdc.entity.po.school.SchoolAdmissionsPo;
+import com.hdc.entity.po.school.SchoolImagePo;
 import com.hdc.entity.po.school.SchoolPo;
 import com.hdc.web.service.RecycleBinService;
 import com.hdc.web.service.SchoolService;
@@ -12,7 +14,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.ModelAndView;
 
+import javax.jws.WebParam;
 import java.util.List;
 
 /**
@@ -30,6 +34,29 @@ public class SchoolController {
     public String recycleBin(Model model){
         return "schoolManagements/index";
 
+    }
+
+    @GetMapping("schooladmissionsEdit")
+    public ModelAndView schooladmissionsEdit(GetSchoolAdmissionsByIdRequest request,String type,String schoolID){
+        ModelAndView modelAndView = new ModelAndView("schoolManagements/schooladmissionsEdit");
+        modelAndView.addObject("type",type);
+        GetSchoolByIdRequest getSchoolByIdRequest = new GetSchoolByIdRequest();
+        getSchoolByIdRequest.setSchoolId(Integer.valueOf(schoolID));
+        DataResult<SchoolPo> schoolById = schoolService.getSchoolById(getSchoolByIdRequest);
+        modelAndView.addObject("school",schoolById);
+        if("add".equals(type)){
+            return modelAndView;
+        }else{
+            DataResult<SchoolAdmissionsPo> schoolAdmissionsById = schoolService.getSchoolAdmissionsById(request);
+            modelAndView.addObject("data",schoolAdmissionsById.getResult());
+            return modelAndView;
+        }
+    }
+
+    @GetMapping("addSchool")
+    public ModelAndView addSchool(){
+        ModelAndView modelAndView = new ModelAndView("schoolManagements/schoolInfo");
+        return modelAndView;
     }
     @PostMapping("searchSchool")
     @ResponseBody
@@ -101,4 +128,69 @@ public class SchoolController {
         return schoolService.updateSchoolAdmissions(request);
     }
 
+
+    /**
+     * 根据学校id查找学校信息
+     */
+    @ApiOperation(value = "根据学校id查找学校信息")
+    @PostMapping("getSchoolById")
+    @ResponseBody
+    public DataResult<SchoolPo> getSchoolById(@RequestBody GetSchoolByIdRequest request)
+    {
+        return schoolService.getSchoolById(request);
+    }
+
+    /**
+     * 添加学校信息
+     */
+    @ApiOperation(value = "添加学校信息")
+    @PostMapping("addSchool")
+    @ResponseBody
+    public DataResult<Boolean> addSchool(@RequestBody AddSchoolRequest request) {
+        return schoolService.addSchool(request);
+    }
+
+    /**
+     * 更新学校信息
+     */
+    @ApiOperation(value = "更新学校信息")
+    @PostMapping("updateSchool")
+    @ResponseBody
+    public DataResult<Boolean> updateSchool(@RequestBody UpdateSchoolRequest request) {
+        return schoolService.updateSchool(request);
+    }
+    /**
+     * 更新学校信息页面
+     */
+    @ApiOperation(value = "更新学校信息页面")
+    @GetMapping("editSchool")
+    public ModelAndView editSchool(GetSchoolByIdRequest request) {
+        ModelAndView modelAndView = new ModelAndView("schoolManagements/schoolEdit");
+        modelAndView.addObject("data",schoolService.getSchoolById(request).getResult());
+
+        GetSchoolImageBySchoolIdRequest getSchoolImageBySchoolIdRequest = new GetSchoolImageBySchoolIdRequest();
+        getSchoolImageBySchoolIdRequest.setSchoolID(request.getSchoolId());
+        modelAndView.addObject("imgs",schoolService.getSchoolImageBySchoolId(getSchoolImageBySchoolIdRequest).getResult());
+        return modelAndView;
+    }
+
+    /**
+     * 获取学校图片信息
+     */
+    @ApiOperation(value = "获取学校图片信息")
+    @PostMapping("getSchoolImageBySchoolId")
+    @ResponseBody
+    public DataResult<List<SchoolImagePo>> getSchoolImageBySchoolId(@RequestBody GetSchoolImageBySchoolIdRequest request) {
+        return schoolService.getSchoolImageBySchoolId(request);
+    }
+
+    /**
+     * 根据学校id查找对应楼盘
+     */
+    @ApiOperation(value = "根据学校id查找对应楼盘")
+    @PostMapping("getEstateBySchoolId")
+    @ResponseBody
+    public DataResult<List<EstateSchoolPo>> getEstateBySchoolId(@RequestBody GetEstateBySchoolIdRequest request) {
+        return schoolService.getEstateBySchoolId(request);
+    }
 }

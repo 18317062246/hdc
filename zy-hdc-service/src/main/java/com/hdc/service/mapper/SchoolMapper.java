@@ -63,6 +63,11 @@ public interface SchoolMapper {
 
     List<SchoolImagePo> getSchoolImageBySchoolId(Integer id);
 
+
+    /**
+     * 学校楼盘对应关系
+     */
+    List<EstateSchoolPo> getEstateSchoolBySchoolId(Integer schoolId);
     Integer batchSchoolImageAdd(SchoolImagePo po);
 
     Integer updateSchoolImageDefault(SchoolImagePo po);
