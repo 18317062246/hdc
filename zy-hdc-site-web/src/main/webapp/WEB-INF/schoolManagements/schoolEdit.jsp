@@ -442,8 +442,12 @@
                         const url = '/estatemanage/searchEstate';
                         axios.post(url, datas).then(
                             response => {
-                                const result = response.data.result;
-                                this.estateOptions = result.list;
+                                const data = response.data;
+                                if (data.resultNo == 0){
+                                    this.estateOptions = data.result.list;
+                                } else {
+                                    this.$message.error(data.message);
+                                }
                             }
                         ).catch(
                             response => {
