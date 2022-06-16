@@ -8,7 +8,7 @@ import com.hdc.entity.dto.request.file.ImportEstateReguest;
 import com.hdc.entity.dto.response.clean.ImportEstateResult;
 import com.hdc.entity.po.estate.*;
 import com.hdc.entity.po.house.HouseTypeImgPo;
-import com.hdc.service.dubbo.APermissionService;
+import com.hdc.service.service.dubbo.APermissionService;
 import com.hdc.service.service.estate.EstateService;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;

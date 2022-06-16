@@ -1,4 +1,4 @@
-package com.hdc.service.dubbo;
+package com.hdc.service.service.dubbo;
 
 import com.centaline.aplus.common.constant.DubboRegistry;
 import com.centaline.aplus.securitycenter.DataResult;
