@@ -293,7 +293,7 @@ $(function () {
                     $(selectPropertyChiefNameObj).html("<option value=''>归属人</opton>");
                     $(data.result).each(function (i, e) {
                         console.log(1111,e)
-                        $(selectPropertyChiefNameObj).append("<option value='" + e.PropertyChiefKeyId + "'>" + e.PropertyChiefName + "</option>");
+                        $(selectPropertyChiefNameObj).append("<option value='" + e.PropertyChiefKeyId+"/"+e.PropertyChiefDeptKeyId + "'>" + e.PropertyChiefName + "</option>");
                     });
 
                     layui.use('form', function () {
@@ -309,13 +309,25 @@ $(function () {
                     })
 
                     $("#saveBtn").click(function (e) {
+
+
                         var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseRoom");
                         cbxButtonAjax(e.target, checked, function (item) {
                             return parseInt(item.attr("roomCode"));
                         }, function (ids, callback) {
 
                             ajaxDataResult($, "/estateframe/room/merge", {
-                                
+                                "isMergeContact": $('#isMergeContact')[0].checked,
+                                "isMergeDeal": $('#isMergeDeal')[0].checked,
+                                "isMergeEntrust": $('#isMergeEntrust')[0].checked,
+                                "isMergeFollow": $('#isMergeFollow')[0].checked,
+                                "isMergeKey": $('#isMergeKey')[0].checked,
+                                "isMergeSurvey": $('#isMergeSurvey')[0].checked,
+                                "originBuildingId": buildingIDRoom,
+                                "originHouseId": $('#mergeRoomInput1').val().split('[')[0],
+                                "propertyChiefDeptKeyId": $('#selectPropertyChiefName').val().split('/')[1],
+                                "propertyChiefKeyId": $('#selectPropertyChiefName').val().split('/')[0],
+                                "targetHouseId":  $('#mergeRoomInput2').val().split('[')[0],
                             }, function (data) {
                                 callback();
                                 queryRoomInfoList(null, null, renderRoom);

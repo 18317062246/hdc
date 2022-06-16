@@ -125,12 +125,12 @@
                                     </div>
                                     <div style="margin-top: 5px">资料合并</div>
                                     <div style="display: flex;margin-top: 5px">
-                                        <div><input id="cbx1" name="cbx1" class="cbxmergeRoom" type="checkbox" title="跟进记录" lay-skin="primary"></div>
-                                        <div><input id="cbx2" name="cbx2" class="cbxmergeRoom" type="checkbox"   title="联系人信息" lay-skin="primary"></div>
-                                        <div><input id="cbx3" name="cbx3" class="cbxmergeRoom" type="checkbox"   title="实勘" lay-skin="primary"></div>
-                                        <div><input id="cbx4" name="cbx4" class="cbxmergeRoom" type="checkbox"  title="委托" lay-skin="primary"></div>
-                                        <div><input id="cbx5" name="cbx5" class="cbxmergeRoom" type="checkbox"   title="钥匙" lay-skin="primary"></div>
-                                        <div><input id="cbx6" name="cbx6" class="cbxmergeRoom" type="checkbox"   title="成交记录" lay-skin="primary"></div>
+                                        <div><input id="isMergeFollow"  class="cbxmergeRoom" type="checkbox" title="跟进记录" lay-skin="primary"></div>
+                                        <div><input id="isMergeContact"  class="cbxmergeRoom" type="checkbox"   title="联系人信息" lay-skin="primary"></div>
+                                        <div><input id="isMergeSurvey"  class="cbxmergeRoom" type="checkbox"   title="实勘" lay-skin="primary"></div>
+                                        <div><input id="isMergeEntrust"  class="cbxmergeRoom" type="checkbox"  title="委托" lay-skin="primary"></div>
+                                        <div><input id="isMergeKey"  class="cbxmergeRoom" type="checkbox"   title="钥匙" lay-skin="primary"></div>
+                                        <div><input id="isMergeDeal"  class="cbxmergeRoom" type="checkbox"   title="成交记录" lay-skin="primary"></div>
 
                                     </div>
                                     <div style="margin-top: 5px">归属人</div>
