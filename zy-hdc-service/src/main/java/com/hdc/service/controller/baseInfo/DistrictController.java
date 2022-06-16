@@ -2,9 +2,11 @@ package com.hdc.service.controller.baseInfo;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.district.*;
 import com.hdc.entity.po.baseInfo.DistrictPo;
 import com.hdc.service.service.baseInfo.DistrictService;
+import com.hdc.service.service.dubbo.APermissionService;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +25,8 @@ public class DistrictController {
     @Autowired
     private DistrictService districtService;
 
+    @Autowired
+    private APermissionService aPermissionService;
     @ApiOperation(value = "根据行政区ID查找行政区")
     @PostMapping("gtDistrictById")
     @ResponseBody
@@ -34,6 +38,9 @@ public class DistrictController {
     @PostMapping("addDistrict")
     @ResponseBody
     public DataResult<Integer> addDistrict(@RequestBody AddDistrictRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.district.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(districtService.addDistrict(request));
     }
 
@@ -41,6 +48,9 @@ public class DistrictController {
     @PostMapping("updateDistrict")
     @ResponseBody
     public DataResult<Integer> updateDistrict(@RequestBody UpdateDistrictRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.district.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(districtService.updateDistrict(request));
     }
 
@@ -61,6 +71,9 @@ public class DistrictController {
     @PostMapping("deleteDistrictById")
     @ResponseBody
     public DataResult<Integer> deleteDistrictById(@RequestBody DeleteDistrictByIdRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.district.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(districtService.deleteDistrictById(request));
     }
 

@@ -8,13 +8,14 @@ import com.hdc.entity.dto.request.file.ImportEstateReguest;
 import com.hdc.entity.dto.response.clean.ImportEstateResult;
 import com.hdc.entity.po.estate.*;
 import com.hdc.entity.po.house.HouseTypeImgPo;
-import com.hdc.service.dubbo.APermissionService;
+import com.hdc.service.service.dubbo.APermissionService;
 import com.hdc.service.service.estate.EstateService;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -61,6 +62,13 @@ public class EstateController {
     @PostMapping("addEstate")
     @ResponseBody
     public DataResult<Boolean> addEstate(@RequestBody AddEstateRequest request) {
+        if (request.getModel().getIsBigEstate() != null && request.getModel().getIsBigEstate()) {
+            if (aPermissionService.verifyPermissions("hdc.estate-big.manager.add") == false) {
+                throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+            }
+        } else if (aPermissionService.verifyPermissions("hdc.estate.manager.information.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(estateService.addEstate(request));
     }
 
@@ -71,6 +79,13 @@ public class EstateController {
     @PostMapping("editEstate")
     @ResponseBody
     public DataResult<Boolean> editEstate(@RequestBody EditEstateRequest request) {
+        if (request.getModel().getIsBigEstate() != null && request.getModel().getIsBigEstate()) {
+            if (aPermissionService.verifyPermissions("hdc.estate-big.manager.edit") == false) {
+                throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+            }
+        } else if (aPermissionService.verifyPermissions("hdc.estate.manager.information.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(estateService.editEstate(request));
     }
 
@@ -122,6 +137,19 @@ public class EstateController {
     @PostMapping("deleteEstate")
     @ResponseBody
     public DataResult<Boolean> deleteEstate(@RequestBody DeleteEstateRequest request) {
+        if(!CollectionUtils.isEmpty(request.getIds())) {
+            GetEstateByIdRequest getEstateByIdRequest = new GetEstateByIdRequest();
+            getEstateByIdRequest.setEstateId(request.getIds().get(0));
+            EstatePo estatePo = estateService.getEstateById(getEstateByIdRequest);
+            if (estatePo != null && estatePo.getIsBigEstate() != null && estatePo.getIsBigEstate()) {
+                if (aPermissionService.verifyPermissions("hdc.estate-big.manager.delete") == false) {
+                    throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+                }
+            } else if (aPermissionService.verifyPermissions("hdc.estate.manager.information.edit") == false) {
+                throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+            }
+        }
+
         return DataResult.Success(estateService.deleteEstate(request));
     }
 
@@ -132,6 +160,9 @@ public class EstateController {
     @PostMapping("addEstateImg")
     @ResponseBody
     public DataResult<Boolean> addEstateImg(@RequestBody AddEstateImgRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.images.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(estateService.addEstateImg(request));
     }
 
@@ -142,6 +173,9 @@ public class EstateController {
     @PostMapping("addHouseTypeImg")
     @ResponseBody
     public DataResult<Boolean> addHouseTypeImg(@RequestBody AddHouseTypeImgRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.images.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(estateService.addHouseTypeImg(request));
     }
 
@@ -152,6 +186,9 @@ public class EstateController {
     @PostMapping("addSingleHouseTypeImg")
     @ResponseBody
     public DataResult<Boolean> addSingleHouseTypeImg(@RequestBody AddSingleHouseTypeImgRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.images.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(estateService.addSingleHouseTypeImg(request));
     }
 
@@ -238,6 +275,9 @@ public class EstateController {
     @PostMapping("editEstateSchools")
     @ResponseBody
     public DataResult<Boolean> editEstateSchools(@RequestBody EditEstateSchoolRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-school.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(estateService.editEstateSchools(request));
     }
 
@@ -248,6 +288,9 @@ public class EstateController {
     @PostMapping("addEstateSchool")
     @ResponseBody
     public DataResult<Boolean> addEstateSchools(@RequestBody AddEstateSchoolRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-school.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(estateService.addEstateSchools(request));
     }
 
@@ -258,6 +301,9 @@ public class EstateController {
     @PostMapping("deleteEstateSchool")
     @ResponseBody
     public DataResult<Boolean> deleteEstateSchools(@RequestBody DeleteEstateSchoolRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-school.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(estateService.deleteEstateSchools(request));
     }
 
@@ -268,6 +314,9 @@ public class EstateController {
     @PostMapping("addEstateFile")
     @ResponseBody
     public DataResult<Boolean> addEstateFile(@RequestBody AddEstateFileRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.brochure.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(estateService.addEstateFile(request));
     }
 
@@ -278,6 +327,9 @@ public class EstateController {
     @PostMapping("deleteEstateFile")
     @ResponseBody
     public DataResult<Boolean> deleteEstateFile(@RequestBody DeleteEstateFileRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.brochure.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(estateService.deleteEstateFile(request));
     }
 
@@ -299,6 +351,9 @@ public class EstateController {
     @PostMapping("addOrUpdateEstateAdvantage")
     @ResponseBody
     public DataResult<Boolean> addOrUpdateEstateAdvantage(AddOrUpdateEstateAdvantageRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.into-advantage.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(estateService.addOrUpdateEstateAdvantage(request));
     }
 

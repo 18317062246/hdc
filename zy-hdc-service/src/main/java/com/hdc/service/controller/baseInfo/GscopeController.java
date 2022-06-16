@@ -2,9 +2,11 @@ package com.hdc.service.controller.baseInfo;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.gscope.*;
 import com.hdc.entity.po.baseInfo.GscopePo;
 import com.hdc.service.service.baseInfo.GscopeService;
+import com.hdc.service.service.dubbo.APermissionService;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,6 +27,8 @@ import java.util.List;
 public class GscopeController {
     @Autowired
     private GscopeService gscopeService;
+    @Autowired
+    private APermissionService aPermissionService;
 
     /**
      * 增加板块
@@ -33,6 +37,9 @@ public class GscopeController {
     @PostMapping("addGscope")
     @ResponseBody
     public DataResult<Integer> addGscope(@RequestBody AddGscopeRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.geographical-plate.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(gscopeService.addGscope(request));
     }
 
@@ -44,6 +51,9 @@ public class GscopeController {
     @ResponseBody
     public DataResult<Integer> deleteGscopeById(@RequestBody DeleteGscopeByIdRequest request) {
 
+        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.geographical-plate.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(gscopeService.deleteGscopeById(request));
     }
 
@@ -75,6 +85,9 @@ public class GscopeController {
     @PostMapping("updateGscope")
     @ResponseBody
     public DataResult<Integer> updateGscope(@RequestBody UpdateGscopeRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.geographical-plate.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(gscopeService.updateGscope(request));
     }
 

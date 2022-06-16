@@ -400,7 +400,7 @@ public class BuildingService {
 
         //目标栋座
         BuildingCriteria targetSearch = new BuildingCriteria();
-        search.setIncludedBuildingId(request.getTargetBuildingIds());
+        targetSearch.setIncludedBuildingId(request.getTargetBuildingIds());
         List<BuildingPo> targetBuildings = buildingDao.searchBuildingByEstateId(targetSearch);
         if (CollectionUtils.isEmpty(targetBuildings)) {
             throw new RuntimeException(ResultCode.BuildingNotFound.getCode().toString());
@@ -427,7 +427,7 @@ public class BuildingService {
         }
         Integer result = buildingDao.batchMergeBuilding(request.getOriginBuildingIds(), request.getTargetBuildingIds(), request.getOriginEstateId(), request.getTargetEstateId());
         operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Merge, logList);
-        return result > -1;
+        return true;
     }
 
     /**

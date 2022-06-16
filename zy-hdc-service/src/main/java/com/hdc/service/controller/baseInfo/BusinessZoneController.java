@@ -2,9 +2,11 @@ package com.hdc.service.controller.baseInfo;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.po.baseInfo.BusinessZonePo;
 import com.hdc.service.service.baseInfo.BusinessZoneService;
+import com.hdc.service.service.dubbo.APermissionService;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,11 +25,17 @@ import org.springframework.web.bind.annotation.ResponseBody;
 public class BusinessZoneController {
     @Autowired
     private BusinessZoneService  businessZoneService;
+    @Autowired
+    private APermissionService aPermissionService;
 
     @ApiOperation(value = "添加地理片区")
     @PostMapping("addBusinessZone")
     @ResponseBody
     public DataResult<Integer> addBusinessZone(@RequestBody AddBusinessZoneRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.centa-net-district.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
+
         return DataResult.Success(businessZoneService.addBusinessZone(request));
     }
 
@@ -35,6 +43,10 @@ public class BusinessZoneController {
     @PostMapping("updateBusinessZone")
     @ResponseBody
     public DataResult<Integer> updateBusinessZone(@RequestBody UpdateBusinessZoneRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.centa-net-district.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
+
         return DataResult.Success(businessZoneService.updateBusinessZone(request));
     }
 
@@ -42,6 +54,10 @@ public class BusinessZoneController {
     @PostMapping("deleteBusinessZone")
     @ResponseBody
     public DataResult<Integer> deleteBusinessZone(@RequestBody DeleteBusinessZoneRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.centa-net-district.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
+
         return DataResult.Success(businessZoneService.deleteBusinessZone(request));
     }
 
