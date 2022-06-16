@@ -136,6 +136,8 @@ public class HdcServiceUrls {
 
     public static final String URL_BUILDING_DELETEBUILDINGBYID = "/building/deleteBuilding";
 
+    public static final String URL_BUILDING_BATCHMERGEBUILDING = "/building/batchMergeBuilding";
+
     public static final String URL_BUILDING_BATCHADDBUILDING = "/building/batchAddBuilding";
 
     public static final String URL_BUILDING_EDITBUILDING = "/building/editBuilding";

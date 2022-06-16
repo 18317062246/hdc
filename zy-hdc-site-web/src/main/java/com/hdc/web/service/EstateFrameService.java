@@ -179,6 +179,12 @@ public class EstateFrameService {
         return result;
     }
 
+    public DataResult<Boolean> batchMergeBuilding(BatchMergeBuildingRequest request){
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_BATCHMERGEBUILDING, request, result.getClass());
+        return result;
+    }
+
     public DataResult<Boolean> updateBuildingCompleteYear( UpdateBuildingCompleteYearRequest request){
         DataResult<Boolean> result = new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_UPDATEBUILDINGCOMPLETEYEAR, request, result.getClass());

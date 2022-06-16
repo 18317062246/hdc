@@ -140,7 +140,7 @@ var bindBusinessZone = function (isCheck, webDistrictID, value,zoneObj) {
     if (webDistrictID==null|| webDistrictID == "") {
         return returnIsCheck;
     }
-    var request = {"pageIndex": 1, "pageSize": 100, "districtID": webDistrictID};
+    var request = {"pageIndex": 1, "pageSize": 100, "businessDistrictID": webDistrictID};
     ajaxPagingResult($, "/dictionary/businessZone/list", request, function (data) {
         $(zoneObj).html("<option value=''>地理片区</opton>");
         $(data.data).each(function (i, e) {
@@ -436,7 +436,6 @@ var bindBuildingSumo=function(obj,estateID){
     },function (data) {
         $(obj).empty();
         $(data.data).each(function (i, e) {
-
             $(obj).append("<option value='" + e.buildingID + "'>" +e.buildingName + "</option>");
         });
         console.log(2222,$(obj))

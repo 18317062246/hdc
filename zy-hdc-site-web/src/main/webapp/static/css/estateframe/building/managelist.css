@@ -320,19 +320,32 @@ body {
     padding-top: 15px;
     cursor: pointer;
 }
+.arrow{
+    height: 28px;
+    line-height: 28px;
+    font-size: 20px !important;
+    color: #E0E0E0 !important;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+.cbxmergeRoom{
+    margin-right: 50px;
+}
+
 #main-bottom-btns-del {
     width: 56px;
     height: 26px;
     margin-right: 10px;
-    background: #F3F3F3;
+    background: #FFFFFF;
     border: 1px solid #E0E0E0;
     border-radius: 6px;
     font-family: MicrosoftYaHei;
     font-size: 12px;
-    color: #999999;
+    color: #333333;
     letter-spacing: 0;
     text-align: center;
-    line-height: 26px    ;
+    line-height: 26px;
 }
 #tableContentSearch {
     margin-left: 5px;

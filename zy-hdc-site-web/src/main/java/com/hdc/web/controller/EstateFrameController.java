@@ -112,6 +112,12 @@ public class EstateFrameController {
         return dataResult;
     }
 
+    @PostMapping("/building/merge")
+    @ResponseBody
+    public DataResult<Boolean> batchMergeBuilding(@RequestBody BatchMergeBuildingRequest request) {
+        return estateFrameService.batchMergeBuilding(request);
+    }
+
     @PostMapping("/building/completeyear/update")
     @ResponseBody
     public DataResult<Boolean> updateBuildingCompleteYear(@RequestBody UpdateBuildingCompleteYearRequest request) {

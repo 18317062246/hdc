@@ -263,6 +263,31 @@ $(function () {
         }
 
         if (isFirstRoomList||true) {//暂时找到解决方案，不用此判断
+            //合并房间
+            $(".tableList").off("click", ".mergeroom");
+            $(".tableList").on("click", ".mergeroom", function () {
+                var index = layer.open({
+                    title: "合并房间信息",
+                    type: 1,
+                    skin: 'layui-layer-mergeRoomHtml', //样式类名
+                    anim: 2,
+                    scrollbar: false,
+                    area: ['600px', '285px'],
+                    content: $(".mergeRoomHtml").html(),
+                    shade: [0.8, '#393D49'],
+                });
+
+                $("#closeBtn").click(function () {
+                    layer.close(index);
+                })
+                layui.use('form', function () {
+                    var form = layui.form;
+                    form.render("select");
+                    form.render("checkbox");
+                });
+
+            })
+
             //转移房间
             $(".tableList").off("click", ".transferroom");
             $(".tableList").on("click", ".transferroom", function (){
@@ -1319,7 +1344,7 @@ var mergebuilding=function (e) {
     var data = [];
     $.each(checked, function (i, e) {
         var item = $(e);
-        data.push({"fromBuildingName":parseInt(item.attr("buildingID"))});
+        data.push({"fromBuildingID":parseInt(item.attr("buildingID")),"fromBuildingName":item.attr("buildingName")});
     });
     $("#tdBuildingRelationLeft").empty();
     $("#tdBuildingRelationLeftTmpl").tmpl(data).appendTo("#tdBuildingRelationLeft");
@@ -1339,6 +1364,44 @@ var mergebuilding=function (e) {
             bindBuildingSumo($("select.buildingSumo"),parseInt(values));
         }
     });
+
+    $("#saveBtn").click(function (e) {
+        cbxButtonAjax(e.target, checked, function (item) {
+            return parseInt(item.attr("buildingID"));
+        }, function (ids, callback) {
+            var values = $('.estateSumo').val();
+            let rows = $("#tableBuildingRelationRight tr")
+            let tableBuildingRelationRight = []
+            for (let i=1, len = rows.length; i < len; i++) {
+                var a=$(rows[i]).children()[1];
+                console.log(a)
+                var toBuildingID=parseInt($(a).find('.buildingSumo').val());
+                let buildingID = $(rows[i]).children()[0].innerText
+                tableBuildingRelationRight.push({"fromBuildingID": buildingID,"toBuildingID":toBuildingID})
+            }
+            console.log(tableBuildingRelationRight)
+            var originBuildingIds=[];
+            var targetBuildingIds=[];
+            tableBuildingRelationRight.forEach(function (value,index){
+                originBuildingIds.push(value.fromBuildingID)
+                targetBuildingIds.push(value.toBuildingID)
+
+            })
+            var estateID = getQueryString("estateID");
+            var request={
+                "originBuildingIds": originBuildingIds,
+                "originEstateId": estateID,
+                "targetBuildingIds": targetBuildingIds,
+                "targetEstateId": parseInt(values)
+            }
+            console.log(request)
+            ajaxDataResult($,"/estateframe/building/merge",request,function (data) {
+                callback();
+                queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                layer.close(index);
+            })
+        })
+    })
 }
 
 //转移栋座
