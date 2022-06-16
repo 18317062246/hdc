@@ -68,7 +68,7 @@
                     </el-select>
                 </el-form-item>
                 <el-form-item label="行政区" :label-width="formLabelWidth" prop="districtName">
-                    <el-select clearable placeholder="请选择" v-model="stationForm.districtName">
+                    <el-select clearable placeholder="官网行政区" v-model="stationForm.districtName">
                         <el-option v-for="item in districtOptions" :key="item.districtID" :label="item.districtName" :value="item.districtID"></el-option>
                     </el-select>
                 </el-form-item>

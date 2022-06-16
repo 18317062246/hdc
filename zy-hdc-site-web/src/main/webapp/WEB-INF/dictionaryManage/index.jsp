@@ -334,8 +334,12 @@
                         const url = '/estatemanage/searchEstate';
                         axios.post(url, datas).then(
                             response => {
-                                const result = response.data.result;
-                                this.estateOptions = result.list;
+                                const data = response.data;
+                                if (data.resultNo == 0){
+                                    this.estateOptions = data.result.list;
+                                } else {
+                                    this.$message.error(data.message);
+                                }
                             }
                         ).catch(
                             response => {
@@ -1244,7 +1248,6 @@
                 if (enumId == '') {
                     return this.$message({type: 'warning',message: '编号ID为空，请检查数据！'});
                 }
-                this.editBaseInfoFormVisible = true;
                 let datas = {
                     enumId: enumId,
                     isShow: true
@@ -1254,6 +1257,10 @@
                     response => {
                         const data = response.data;
                         if (data.resultNo == 0) {
+                            if (data.result.length == 0) {
+                                return this.$message({type: 'warning',message: '请检查数据，为空不能编辑！'});
+                            }
+                            this.editBaseInfoFormVisible = true;
                             this.baseInfoForms = data.result
                         }
                     }

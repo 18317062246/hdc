@@ -35,23 +35,23 @@
             </el-pagination>
         </el-footer>
     </div>
-    <el-dialog :title="districtForm.districtID?'编辑行政区':'新增行政区'" :visible.sync="districtFormVisible">
+    <el-dialog :title="districtForm.districtID?'编辑官网行政区':'新增官网行政区'" :visible.sync="districtFormVisible">
         <el-form :model="districtForm" :rules="districtCheck" :ref="districtForm">
-            <el-form-item label="行政区名称" :label-width="formLabelWidth" prop="districtName">
+            <el-form-item label="官网行政区名称" label-width="110px" prop="districtName">
                 <el-input v-model="districtForm.districtName"></el-input>
             </el-form-item>
-            <el-form-item label="行政区经度" :label-width="formLabelWidth" prop="longitudes">
+            <el-form-item label="官网行政区经度" label-width="110px" prop="longitudes">
                 <el-input v-model="districtForm.longitudes"></el-input>
             </el-form-item>
-            <el-form-item label="行政区纬度" :label-width="formLabelWidth" prop="latitudes">
+            <el-form-item label="官网行政区纬度" label-width="110px" prop="latitudes">
                 <el-input v-model="districtForm.latitudes"></el-input>
                 <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
             </el-form-item>
 
-            <el-form-item label="可选项" :label-width="formLabelWidth">
+            <el-form-item label="可选项" label-width="110px">
                 <el-checkbox v-model="districtForm.showInWeb">是否官网显示</el-checkbox>
             </el-form-item>
-            <el-form-item label="显示排序" :label-width="formLabelWidth">
+            <el-form-item label="显示排序" label-width="110px">
                 <el-select clearable placeholder="请选择" v-model="districtForm.sequence">
                     <el-option
                             v-for="item in sequenceOptions"

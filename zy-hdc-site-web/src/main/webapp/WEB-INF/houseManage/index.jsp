@@ -308,9 +308,13 @@
                 const url = '/estatemanage/searchEstate';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.estateTableData = result.list;
-                        this.estateTotal = result.total;
+                        const data = response.data;
+                        if (data.resultNo == 0){
+                            this.estateTableData = data.result.list;
+                            this.estateTotal = data.result.total;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
