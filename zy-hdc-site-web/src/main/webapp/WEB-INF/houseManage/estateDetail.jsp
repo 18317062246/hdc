@@ -12,9 +12,7 @@
 <body>
 <div id="estateDetail">
     <el-container>
-        <el-header style="height: 30px;background-color: #FFFFFF">
-            <img src="/static/img/maxPic.png" style="width: 40px">
-        </el-header>
+        <jsp:include page="../include/header.jsp"/>
         <el-container class="el-container">
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
@@ -70,15 +68,15 @@
                             <div class="middle-bottom">
                                 <div class="title-one">端口房源对应名称</div>
                                 <div class="title-two">
-                                    新浪：
-                                    <div>搜房：</div>
-                                    <div>安居客：</div>
+                                    <span style="margin-right: 15px" v-for="(item,index) in estateFrom.estatePeerCompanyEstates" :key="index">
+                                        {{item.peerEstate}}
+                                    </span>
                                 </div>
-                                <div style="margin-left: 10px">
-                                    <el-tag :type="estateFrom.showInWeb =='true' ? 'warning' : 'info'">官网显示</el-tag>
-                                    <el-tag :type="estateFrom.isOnlyRent =='true' ? 'warning' : 'info'">只租不售</el-tag>
-                                    <el-tag :type="estateFrom.noPublic =='true' ? 'warning' : 'info'">禁止放盘</el-tag>
-                                    <el-tag :type="estateFrom.isEstateImgLock =='true' ? 'warning' : 'info'">小区图锁定</el-tag>
+                                <div>
+                                    <el-tag style="margin-left: 10px" :type="estateFrom.showInWeb =='true' ? 'warning' : 'info'">官网显示</el-tag>
+                                    <el-tag style="margin-left: 10px" :type="estateFrom.isOnlyRent =='true' ? 'warning' : 'info'">只租不售</el-tag>
+                                    <el-tag style="margin-left: 10px" :type="estateFrom.noPublic =='true' ? 'warning' : 'info'">禁止放盘</el-tag>
+                                    <el-tag style="margin-left: 10px" :type="estateFrom.isEstateImgLock =='true' ? 'warning' : 'info'">小区图锁定</el-tag>
                                 </div>
                             </div>
                         </div>
@@ -453,7 +451,14 @@
                                     </el-descriptions>
                                 </el-tab-pane>
                                 <el-tab-pane label="地铁线图" name="dtxl">
-                                    <el-form :model="item" :inline="true" v-for="(item,index) in estateFrom.estateStations" :key="index">
+                                    <el-row>
+                                        <el-col :span="24" :push="20">
+                                            <el-button type="danger" v-if="!isEstateFromDisabled" size="mini" @click="saveEstate(estateFrom)" :disabled="isDisabled">保存</el-button>
+                                            <el-button @click="cancelEditEstate" v-if="!isEstateFromDisabled" size="mini">取消</el-button>
+                                            <el-button type="danger" size="mini" @click="editEstate" v-else>编辑</el-button>
+                                        </el-col>
+                                    </el-row>
+                                    <el-form :model="item" :disabled="isEstateFromDisabled" :inline="true" v-for="(item,index) in estateFrom.estateStations" :key="index">
                                         <el-row type="flex">
                                             <el-col>
                                                 <el-form-item label="线路:">
@@ -468,8 +473,7 @@
                                                     </el-select>
                                                 </el-form-item>
                                                 <el-form-item label="站点:">
-                                                    <el-select v-model="item.stationName" clearable placeholder="请选择"
-                                                               visible-change="searchStationType(item.lineID)">
+                                                    <el-select v-model="item.stationID" clearable placeholder="请选择">
                                                         <el-option
                                                                 v-for="station in stationOptions"
                                                                 :key="station.stationID"
@@ -798,6 +802,7 @@
                     estateName: '',
                     architectureType: '',
                     architecturalStructure: [],
+                    estatePeerCompanyEstates: [],
                     buildingArea: '',
                     coverArea: '',
                     certAddress: '',
@@ -838,6 +843,7 @@
                     isEstateImgLock: '',
                     estateWebName: '',
                     landUsage: '',
+                    stationIds: [],
                     estateStations: [],
                     estateDESC: '',
                     uplinkInfo: {
@@ -976,10 +982,14 @@
                 this.isEstateFromDisabled = false;
             },
             saveEstate(model) {
-                this.isDisabled = true
+                this.isDisabled = true;
+                model.estateStations.forEach((k,index) => {
+                    model.stationIds.push(k.stationID)
+                })
                 let datas = {
                     model
                 }
+                console.log(datas);
                 const url = '/estatemanage/editEstate';
                 axios.post(url, datas).then(
                     response => {
@@ -1030,13 +1040,18 @@
                                     businessFloorAll: '',
                                     floorHight: '',
                                     floorArea: ''
-                                };
+                                }
                             };
                             if (data.result.defaultImg == null) {
                                 data.result.defaultImg = {
                                     imgPath: ''
-                                };
+                                }
                             };
+
+                            if (data.result.stationIds == null) {
+                                data.result.stationIds = []
+                            };
+
                             if (data.result.estateStations.length == 0) {
                                 data.result.estateStations.push({
                                     estateID: this.estateId,
@@ -1044,7 +1059,7 @@
                                     lineName: '',
                                     stationID: '',
                                     stationName: ''
-                                });
+                                })
                             }
                             this.estateFrom = data.result;
                         }
@@ -1942,6 +1957,20 @@
             hoverEven(data) {
                 this.pickedIndex = data;
                 console.log(data)
+            },
+            userLogout(){
+                let datas = {
+                }
+                const url = '/User/logout';
+                axios.post(url, datas).then(
+                    response => {
+                        location.href = "/login";
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
             },
             jumpUrl(index) {
                 // 跳转

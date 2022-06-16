@@ -20,6 +20,7 @@ import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.estate.EstateSchoolPo;
 import com.hdc.entity.po.house.HouseTypeImgPo;
 import com.hdc.entity.po.school.SchoolPo;
+import com.hdc.web.config.AppConfig;
 import com.hdc.web.service.DictionaryService;
 import com.hdc.web.service.EstateService;
 import org.springframework.stereotype.Controller;
@@ -42,6 +43,8 @@ public class EstateController {
     @Resource
     private DictionaryService dictionaryService;
 
+    @Resource
+    private AppConfig appConfig;
 
     @GetMapping("index")
     public String index(Model model) {
@@ -52,6 +55,7 @@ public class EstateController {
         SearchLineRequest searchLineRequest = new SearchLineRequest();
         DataResult<List<LinePo>> linePos = dictionaryService.searchLine(searchLineRequest);
         model.addAttribute("linePos", linePos.getResult());
+        model.addAttribute("cityValue", appConfig.getCityInfoId());
         return "houseManage/index";
     }
 
