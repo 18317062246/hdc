@@ -270,7 +270,6 @@
                                 </el-input>
                             </div>
                             <div style="width: 100%;">
-                                <p style="font-size: 12px;">对应小区</p>
                                 <div style="width: 100%;" class="unitSearch">
                                     <p style="font-size: 12px;">对应小区</p>
                                     <el-select
@@ -279,7 +278,7 @@
                                             filterable
                                             remote
                                             reserve-keyword
-                                            placeholder="请输入主营小区"
+                                            placeholder="无"
                                             :remote-method="remoteEstateMethod"
                                             :disabled="true"
                                             :loading="loading" style="width: 100%;display: block;">
@@ -361,6 +360,7 @@
         el: '#app',
         data() {
             return {
+                cityID:'${cityID}',
                 pickedIndex: 4,
                 listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '操作日志', '回收站'],
                 schoolID:'${data.schoolID}',
@@ -396,10 +396,12 @@
                 schoolImgs:[],
                 textarea:[],
                 estateOptions:[],
+                loading:false,
             }
         },
         mounted() {
             this.initSelect1();
+            this.initSelect2('${data.districtID}');
             this.initSelect3();
             this.initSelect4();
             this.initSelect5();
@@ -423,7 +425,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -447,7 +449,7 @@
                             }
                         ).catch(
                             response => {
-                                alert('请求失败');
+                                this.$message.error('请求失败');
                             },
                         );
                     }, 200);
@@ -464,7 +466,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -478,7 +480,7 @@
                         }
                     ).catch(
                         response => {
-                            alert('请求失败');
+                            this.$message.error('请求失败');
                         },
                     );
                 }
@@ -493,7 +495,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -507,7 +509,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -521,7 +523,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -568,7 +570,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('接口请求失败');
+                        this.$message.error('接口请求失败');
                     },
                 )
             },
@@ -582,7 +584,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -657,7 +659,7 @@
                     this.$message.error('学校地址不得为空');
                     return
                 }
-                if(this.featureLabel.indexOf('九年') != -1 && this.featureLabel.indexOf('十二年') != -1){
+                if(this.featureLabel.indexOf('九年一贯') != -1 && this.featureLabel.indexOf('十二年一贯') != -1){
                     this.$message.error('九年/十二年只能二选一');
                     return
                 }
@@ -665,16 +667,18 @@
                 let data = {};
                 let model = {};
                 let imgs = getImages();
+                model.cityID = this.cityID;
                 model.schoolID = this.schoolID;
                 model.districtID = this.districtID;
                 model.awardsInfo = this.awardsInfo;
                 model.enrollmentScore = this.enrollmentScore;
                 model.enrollmentTel = this.enrollmentTel;
+                model.featureLabel = '';
                 for (let i = 0; i < this.featureLabel.length; i++) {
-                    model.featureLabel += this.featureLabel[i] + ',';
+                    model.featureLabel += this.featureLabel[i].toString() + ',';
                 }
                 if(this.featureLabel.length > 0){
-                    model.featureLabel.substring(0,model.featureLabel.length - 1)
+                    model.featureLabel = model.featureLabel.substring(0,model.featureLabel.length - 1)
                 }
                 model.gscopeID = this.gscopeID;
                 model.headMasterInfo = this.headMasterInfo;
@@ -705,6 +709,7 @@
                             message: '修改成功！',
                             type: 'success'
                         });
+                        window.location.href="/school/index"
                     }
                 ).catch(
                     response => {

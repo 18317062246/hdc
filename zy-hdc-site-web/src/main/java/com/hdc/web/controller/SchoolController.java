@@ -11,6 +11,7 @@ import com.hdc.web.service.RecycleBinService;
 import com.hdc.web.service.SchoolService;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -30,6 +31,8 @@ import java.util.List;
 public class SchoolController {
     @Autowired
     private SchoolService schoolService;
+    @Value("${hdc.cityInfo.id}")
+    String cityID;
     @GetMapping("index")
     public String recycleBin(Model model){
         return "schoolManagements/index";
@@ -56,6 +59,7 @@ public class SchoolController {
     @GetMapping("addSchool")
     public ModelAndView addSchool(){
         ModelAndView modelAndView = new ModelAndView("schoolManagements/schoolInfo");
+        modelAndView.addObject("cityID",cityID);
         return modelAndView;
     }
     @PostMapping("searchSchool")
@@ -171,6 +175,7 @@ public class SchoolController {
         GetSchoolImageBySchoolIdRequest getSchoolImageBySchoolIdRequest = new GetSchoolImageBySchoolIdRequest();
         getSchoolImageBySchoolIdRequest.setSchoolID(request.getSchoolId());
         modelAndView.addObject("imgs",schoolService.getSchoolImageBySchoolId(getSchoolImageBySchoolIdRequest).getResult());
+        modelAndView.addObject("cityID",cityID);
         return modelAndView;
     }
 
