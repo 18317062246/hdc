@@ -76,6 +76,9 @@ public class BuildingService {
         if (estatePo == null) {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
+        if(building.getRoomNoRule()==null ||building.getRoomNoRule()==0) {
+            building.setRoomNoRule(estatePo.getRoomNoRule());
+        }
         if(building.getEstateBusinessType()==null)
         {
             building.setEstateBusinessType(estatePo.getEstateBusinessType());
@@ -108,6 +111,10 @@ public class BuildingService {
         }
 
         EstatePo estate = estateDao.getById(oldBuilding.getEstateID());
+
+        if(building.getRoomNoRule()==null ||building.getRoomNoRule()==0) {
+            building.setRoomNoRule(estate.getRoomNoRule());
+        }
         if (estate.getMarketLevel() != null && estate.getMarketLevel() == Byte.parseByte(MarketLevelEnum.XinFang.getValue().toString())) {
             List<Long> buildingIds = new ArrayList<>();
             buildingIds.add(building.getBuildingID());
@@ -220,6 +227,9 @@ public class BuildingService {
             }
             if(CollectionUtils.isEmpty(x.getPropertyUsages())) {
                 x.setPropertyUsages(estate.getPropertyUsages());
+            }
+            if(x.getRoomNoRule()==null ||x.getRoomNoRule()==0) {
+                x.setRoomNoRule(estate.getRoomNoRule());
             }
         });
         buildings.forEach((x) -> {
