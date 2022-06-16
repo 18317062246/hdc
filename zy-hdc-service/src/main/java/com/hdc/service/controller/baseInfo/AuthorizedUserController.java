@@ -7,7 +7,7 @@ import com.hdc.entity.dto.request.authorizedUser.GetAuthorizeUserByIdRequest;
 import com.hdc.entity.dto.request.authorizedUser.UpdateUserInfoByIdRequest;
 import com.hdc.entity.dto.request.authorizedUser.VerifyPermissionsRequest;
 import com.hdc.entity.dto.response.AuthorizedUserResponse;
-import com.hdc.service.dubbo.APermissionService;
+import com.hdc.service.service.dubbo.APermissionService;
 import com.hdc.service.service.baseInfo.AuthorizedUserService;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -17,7 +17,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
-import java.util.List;
 
 /*
 * 用户

@@ -39,6 +39,24 @@ public class MergeHouseRequest {
      * 是否合并业主查看日志
      **/
     public Boolean isMergeLog;
+    /**
+     * 实勘
+     **/
+    public Boolean isMergeSurvey;
+    /**
+     * 委托
+     **/
+    public Boolean isMergeEntrust;
+    /**
+     * 钥匙
+     **/
+    public Boolean isMergeKey;
+    /**
+     * 成交记录
+     **/
+    public Boolean isMergeDeal;
+
+
 
     /**
      * 归属人KeyId

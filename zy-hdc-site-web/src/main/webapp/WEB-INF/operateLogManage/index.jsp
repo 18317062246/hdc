@@ -56,7 +56,7 @@
                             <div style="display: inline-block;width: 200px;">
                                 <el-input placeholder="可输入操作人\关键字" v-model="keyword" size="mini"></el-input>
                             </div>
-                            <el-button type="danger" size="mini" @click="searchOperateLogApi">搜索</el-button>
+                            <el-button type="danger" size="mini" @click="searchBtn">搜索</el-button>
                             <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
                         </div>
                         <!-- 下方表格 -->
@@ -120,6 +120,31 @@
         },
 
         methods: {
+            searchBtn(){
+                let datas = {
+                    keyWordMatch: this.keyword,
+                    startTime: this.value1[0] == null ? '' : this.value1[0] + " 00:00:00",
+                    endTime: this.value1[1] == null ? '' : this.value1[1] + " 00:00:00",
+                    pageIndex: 1,
+                    pageSize: 20,
+                    moduleType:this.enumId,
+                    operationItem:this.OpertionItemSele,
+                    operationType:this.OpertionType,
+                }
+                // 发ajax请求，用以获取数据
+                const url = '/opeartelog/searchOperateLog';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        this.logTableData = result.list;
+                        this.logTotal = result.total;
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
             // 重置
             resetEstateForm() {
                 // this.$refs.loginFormRef.resetFields();
@@ -229,13 +254,13 @@
                         window.location.href = '/bigestate/manage/list'
                         break;
                     case 1:
-                        window.location.href = '/estateManage/index'
+                        window.location.href = '/estatemanage/index'
                         break;
                     case 2:
                         window.location.href = '/estateframe/manage/list'
                         break;
                     case 3:
-                        window.location.href = '/dictionaryManage/index'
+                        window.location.href = '/dictionarymanage/index'
                         break;
                     case 4:
                         window.location.href = '/school/index'

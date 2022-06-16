@@ -453,21 +453,51 @@
                                     </el-descriptions>
                                 </el-tab-pane>
                                 <el-tab-pane label="地铁线图" name="dtxl">
-                                    <el-row class="indexListBoxRow">
-                                        <el-col class="indexList_box" v-for="(item,index) in estateFrom.estateStations"
-                                                :key="item.stationID"
-                                                :class="{ lastLine: (index + 1) % 4 == 0 }">
-                                            <div>
-
-                                            </div>
-                                        </el-col>
-                                    </el-row>
+                                    <el-form :model="item" :inline="true" v-for="(item,index) in estateFrom.estateStations" :key="index">
+                                        <el-row type="flex">
+                                            <el-col>
+                                                <el-form-item label="线路:">
+                                                    <el-select v-model="item.lineID" clearable placeholder="请选择"
+                                                               @change="searchStationType(item.lineID)">
+                                                        <el-option
+                                                                v-for="line in lineOptions"
+                                                                :key="line.lineID"
+                                                                :label="line.lineName"
+                                                                :value="line.lineID">
+                                                        </el-option>
+                                                    </el-select>
+                                                </el-form-item>
+                                                <el-form-item label="站点:">
+                                                    <el-select v-model="item.stationName" clearable placeholder="请选择"
+                                                               visible-change="searchStationType(item.lineID)">
+                                                        <el-option
+                                                                v-for="station in stationOptions"
+                                                                :key="station.stationID"
+                                                                :label="station.stationName"
+                                                                :value="station.stationID">
+                                                        </el-option>
+                                                    </el-select>
+                                                </el-form-item>
+                                                <el-button v-if="index == 0" @click="addEstateStationItem()" size="small" type="danger" icon="el-icon-plus" circle></el-button>
+                                                <el-button v-if="index > 0" @click.prevent="removeEstateStationItem(item)" size="small" type="danger" icon="el-icon-delete" circle></el-button>
+                                            </el-col>
+                                        </el-row>
+                                    </el-form>
                                 </el-tab-pane>
                                 <el-tab-pane label="楼盘图片" name="lptp">
                                     <el-row type="flex">
                                         <el-col :span="20">
                                             <el-button size="mini" type="danger" plain @click="searchEstateImgApi">小区图</el-button>
                                             <el-button size="mini" type="danger" plain @click="searchHouseTypeImgApi">户型图</el-button>
+                                        </el-col>
+                                        <el-col :span="3">
+                                            <el-upload
+                                                    action
+                                                    multiple
+                                                    :http-request="httpImageRequest1"
+                                                    :before-upload="beforeImageUpload">
+                                                <el-button type="primary" size="mini">上传小区图<i class="el-icon-upload el-icon--right"></i></el-button>
+                                            </el-upload>
                                         </el-col>
                                         <el-col :span="4">
                                             <el-upload
@@ -476,15 +506,6 @@
                                                     :http-request="httpImageRequest"
                                                     :before-upload="beforeImageUpload">
                                                 <el-button type="primary" size="mini">上传户型图<i class="el-icon-upload el-icon--right"></i></el-button>
-                                            </el-upload>
-                                        </el-col>
-                                        <el-col :span="4">
-                                            <el-upload
-                                                    action
-                                                    multiple
-                                                    :http-request="httpImageRequest1"
-                                                    :before-upload="beforeImageUpload">
-                                                <el-button type="primary" size="mini">上传小区图<i class="el-icon-upload el-icon--right"></i></el-button>
                                             </el-upload>
                                         </el-col>
                                     </el-row>
@@ -737,6 +758,8 @@
                 estateImages: [],
                 architectureTypes: [], // 建筑类型
                 propertyLevels: [],
+                lineOptions: [],
+                stationOptions: [],
                 airConditioningTypes: [],
                 architecturalStructures: [
                     {
@@ -957,7 +980,7 @@
                 let datas = {
                     model
                 }
-                const url = '/estateManage/editEstate';
+                const url = '/estatemanage/editEstate';
                 axios.post(url, datas).then(
                     response => {
                         let data = response.data;
@@ -987,9 +1010,9 @@
 
             getEstateById() {
                 let datas = {
-                    estateId: this.estateId ,
+                    estateId: this.estateId,
                 }
-                const url = '/estateManage/getEstateById';
+                const url = '/estatemanage/getEstateById';
                 axios.post(url, datas).then(
                     response => {
                         let data = response.data;
@@ -1014,6 +1037,15 @@
                                     imgPath: ''
                                 };
                             };
+                            if (data.result.estateStations.length == 0) {
+                                data.result.estateStations.push({
+                                    estateID: this.estateId,
+                                    lineID: '',
+                                    lineName: '',
+                                    stationID: '',
+                                    stationName: ''
+                                });
+                            }
                             this.estateFrom = data.result;
                         }
                     }
@@ -1023,13 +1055,31 @@
                     },
                 );
             },
+            addEstateStationItem() {
+                if (this.estateFrom.estateStations.length > 9) {
+                    return this.$message.error('最多只能添加10个地铁线路！');
+                }
+                this.estateFrom.estateStations.push({
+                    estateID: this.estateId,
+                    lineID: '',
+                    lineName: '',
+                    stationID: '',
+                    stationName: ''
+                });
+            },
+            removeEstateStationItem(item) {
+                let index = this.estateFrom.estateStations.indexOf(item)
+                if (index !== -1) {
+                    this.estateFrom.estateStations.splice(index, 1)
+                }
+            },
 
             // 根据楼盘id获取小区图 栋座图
             searchEstateImgApi() {
                 let datas = {
                     estateId: this.estateId ,
                 }
-                const url = '/estateManage/getEstateImg';
+                const url = '/estatemanage/getEstateImg';
                 axios.post(url, datas).then(
                     response => {
                         let data = response.data;
@@ -1052,7 +1102,7 @@
                 let datas = {
                     estateId: this.estateId ,
                 }
-                const url = '/estateManage/getHouseTypeImg';
+                const url = '/estatemanage/getHouseTypeImg';
                 axios.post(url, datas).then(
                     response => {
                         let data = response.data;
@@ -1154,7 +1204,7 @@
                         houseTypeImgID: 0
                     }
                 }
-                const url = '/estateManage/addSingleHouseTypeImg';
+                const url = '/estatemanage/addSingleHouseTypeImg';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -1189,7 +1239,7 @@
                         }
                     ]
                 }
-                const url = '/estateManage/addEstateImg';
+                const url = '/estatemanage/addEstateImg';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -1221,7 +1271,7 @@
                         fileTitle: formName.fileTitle
                     }
                 }
-                const url = '/estateManage/addEstateFile';
+                const url = '/estatemanage/addEstateFile';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -1254,7 +1304,7 @@
                     let datas = {
                         estateFileID: estateFileID
                     }
-                    const url = '/estateManage/deleteEstateFile';
+                    const url = '/estatemanage/deleteEstateFile';
                     axios.post(url, datas).then(
                         response => {
                             const result = response.data.result;
@@ -1361,7 +1411,7 @@
                         waterType: formName.waterType
                     }
                 }
-                const url = '/estateManage/editBuilding';
+                const url = '/estatemanage/editBuilding';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -1504,7 +1554,7 @@
                 let datas = {
                     buildingId: buildingId
                 }
-                const url = '/estateManage/getBuildingById';
+                const url = '/estatemanage/getBuildingById';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data;
@@ -1530,7 +1580,7 @@
                 let datas = {
                     buildingId: buildingId
                 }
-                const url = '/estateManage/getBuildingFloorByBuildingId';
+                const url = '/estatemanage/getBuildingFloorByBuildingId';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -1553,7 +1603,7 @@
                         estateId:  this.estateId,
                         schoolIds: [schoolId]
                     }
-                    const url = '/estateManage/deleteEstateSchool';
+                    const url = '/estatemanage/deleteEstateSchool';
                     axios.post(url, datas).then(
                         response => {
                             const result = response.data.result;
@@ -1608,6 +1658,9 @@
                     case 'gkxx':
                         this.estateId = this.$refs.estateID.value;
                         break;
+                    case 'dtxl':
+                        this.searchLineType();
+                        break;
                 }
             },
 
@@ -1618,7 +1671,7 @@
                     pageSize: this.pageSize,
 
                 }
-                const url = '/estateManage/searchBuilding';
+                const url = '/estatemanage/searchBuilding';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -1635,7 +1688,7 @@
                 let datas = {
                     estateId: this.estateId ,
                 }
-                const url = '/estateManage/getEstateSchoolByEstateId';
+                const url = '/estatemanage/getEstateSchoolByEstateId';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -1651,7 +1704,7 @@
                 let datas = {
                     estateID: this.estateId ,
                 }
-                const url = '/estateManage/getEstateFileByEstateId';
+                const url = '/estatemanage/getEstateFileByEstateId';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -1669,7 +1722,7 @@
                     enumId: 28,
                     isShow: true
                 }
-                const url = '/dictionaryManage/enum/searchEnumItem';
+                const url = '/dictionarymanage/enum/searchEnumItem';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
@@ -1687,7 +1740,7 @@
                     enumId: 32,
                     isShow: true
                 }
-                const url = '/dictionaryManage/enum/searchEnumItem';
+                const url = '/dictionarymanage/enum/searchEnumItem';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
@@ -1704,7 +1757,7 @@
                     enumId: 31,
                     isShow: true
                 }
-                const url = '/dictionaryManage/enum/searchEnumItem';
+                const url = '/dictionarymanage/enum/searchEnumItem';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
@@ -1722,7 +1775,7 @@
                     enumId: 17,
                     isShow: true
                 }
-                const url = '/dictionaryManage/enum/searchEnumItem';
+                const url = '/dictionarymanage/enum/searchEnumItem';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
@@ -1734,13 +1787,52 @@
                     },
                 );
             },
+            // 地铁路线
+            searchLineType() {
+                let datas = {
+                }
+                // 发ajax请求，用以获取数据
+                const url = '/dictionarymanage/line/searchLine';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        this.lineOptions = result;
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
+            // 地铁站点
+            searchStationType(lineId) {
+                if (lineId == '') {
+                    return this.stationOptions = [];
+                }
+                let datas = {
+                    pageIndex: this.currentPage,
+                    pageSize: 100,
+                    lineId: lineId
+                }
+                const url = '/dictionarymanage/station/searchStation';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        this.stationOptions = result.list;
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
             //楼梯类型
             searchStairType() {
                 let datas = {
                     enumId: 15,
                     isShow: true
                 }
-                const url = '/dictionaryManage/enum/searchEnumItem';
+                const url = '/dictionarymanage/enum/searchEnumItem';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
@@ -1757,7 +1849,7 @@
                     estateId: this.estateId,
                     schoolIds: schoolId
                 }
-                const url = '/estateManage/addEstateSchool';
+                const url = '/estatemanage/addEstateSchool';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -1795,7 +1887,7 @@
                             pageIndex: 1,
                             pageSize: 20
                         }
-                        const url = '/estateManage/searchSchool';
+                        const url = '/estatemanage/searchSchool';
                         axios.post(url, datas).then(
                             response => {
                                 const data = response.data;
@@ -1821,7 +1913,7 @@
                             pageIndex: 1,
                             pageSize: 20
                         }
-                        const url = '/estateManage/searchSchool';
+                        const url = '/estatemanage/searchSchool';
                         axios.post(url, datas).then(
                             response => {
                                 const data = response.data;
@@ -1858,13 +1950,13 @@
                         window.location.href = '/bigestate/manage/list'
                         break;
                     case 1:
-                        window.location.href = '/estateManage/index'
+                        window.location.href = '/estatemanage/index'
                         break;
                     case 2:
                         window.location.href = '/estateframe/manage/list'
                         break;
                     case 3:
-                        window.location.href = '/dictionaryManage/index'
+                        window.location.href = '/dictionarymanage/index'
                         break;
                     case 4:
                         window.location.href = '/school/index'

@@ -29,19 +29,31 @@
                                     </el-select>
                                 </el-col>
                                 <el-col :span="4">
-                                    <el-select size="mini" clearable placeholder="地理片区" v-model="zoneId">
-                                        <el-option v-for="obj1 in zones"
-                                                   :value="obj1.zoneID"
-                                                   :label="obj1.zoneName"
-                                                   :key="obj1.zoneID">
+                                    <el-select
+                                            size="mini"
+                                            v-model="zoneId"
+                                            filterable
+                                            remote
+                                            reserve-keyword
+                                            placeholder="地理片区"
+                                            :remote-method="remoteZoneMethod"
+                                            :loading="loading" >
+                                        <el-option
+                                                v-for="obj in zones"
+                                                :key="obj.zoneID"
+                                                :label="obj.zoneName"
+                                                :value="obj.zoneID">
                                         </el-option>
                                     </el-select>
                                 </el-col>
                                 <el-col :span="4">
                                     <el-select size="mini" clearable placeholder="楼盘" v-model="marketLevel">
-                                        <el-option value=>全部</el-option>
-                                        <el-option value=2>一手代理楼盘</el-option>
-                                        <el-option value=3>二手楼盘</el-option>
+                                        <el-option
+                                                v-for="obj in marketLevelList"
+                                                :key="obj.value"
+                                                :label="obj.label"
+                                                :value="obj.value">
+                                        </el-option>
                                     </el-select>
                                 </el-col>
                                 <el-col :span="6">
@@ -54,21 +66,70 @@
                             <el-row type="flex" style="padding: 10px 0;">
                                 <el-col :span="6">
                                     <div style="display: inline-block;width: 300px;">
-                                        <el-input placeholder="请输入楼盘名称" v-model="estateNameMatch" size="mini"></el-input>
+                                        <el-select
+                                                size="mini"
+                                                v-model="estateNameMatch"
+                                                filterable
+                                                remote
+                                                reserve-keyword
+                                                placeholder="请输入楼盘名称"
+                                                :remote-method="remoteEstateMethod"
+                                                :loading="loading2" >
+                                            <el-option
+                                                    v-for="obj in estateList"
+                                                    :key="obj.estateName"
+                                                    :label="obj.estateName"
+                                                    :value="obj.estateName">
+                                            </el-option>
+                                        </el-select>
+
+<%--                                        <el-input placeholder="请输入楼盘名称" v-model="estateNameMatch" size="mini"></el-input>--%>
                                     </div>
                                 </el-col>
                                 <el-col :span="6">
                                     <div style="display: inline-block;width: 300px;">
-                                        <el-input placeholder="请输入栋座单元" v-model="buildingNameMatch" size="mini"></el-input>
+                                        <el-select
+                                                size="mini"
+                                                v-model="buildingNameMatch"
+                                                filterable
+                                                remote
+                                                reserve-keyword
+                                                placeholder="请输入栋座单元"
+                                                :remote-method="remoteBudingMethod"
+                                                :loading="loading3" >
+                                            <el-option
+                                                    v-for="obj in buildingList"
+                                                    :key="obj.buildingName"
+                                                    :label="obj.buildingName"
+                                                    :value="obj.buildingName">
+                                            </el-option>
+                                        </el-select>
+<%--                                        <el-input placeholder="请输入栋座单元" v-model="buildingNameMatch" size="mini"></el-input>--%>
                                     </div>
                                 </el-col>
                                 <el-col :span="6">
                                     <div style="display: inline-block;width: 300px;">
-                                        <el-input placeholder="请输入房间号" v-model="roomNoMatch" size="mini"></el-input>
+                                        <el-select
+                                                size="mini"
+                                                v-model="roomNoMatch"
+                                                filterable
+                                                remote
+                                                reserve-keyword
+                                                placeholder="请输入房间号"
+                                                :remote-method="remoteRoomMethod"
+                                                :loading="loading4" >
+                                            <el-option
+                                                    v-for="obj in rooms"
+                                                    :key="obj.roomNo"
+                                                    :label="obj.roomNo"
+                                                    :value="obj.roomNo">
+                                            </el-option>
+                                        </el-select>
+<%--                                        <el-input placeholder="请输入房间号" v-model="roomNoMatch" size="mini"></el-input>--%>
                                     </div>
                                 </el-col>
                                 <el-col :span="6">
-                                    <el-button type="danger" size="mini" @click="searchRecycleBinApi">搜索</el-button>
+                                    <el-button type="danger" size="mini" @click="searchBtn">搜索</el-button>
                                     <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
                                 </el-col>
                             </el-row>
@@ -169,11 +230,21 @@
                 buildingNameMatch:'',
                 districts:[],
                 zones:[],
+                estateList:[],
+                buildingList:[],
+                rooms:[],
+                marketLevelList:[
+                    {value:'',label:'全部'},{value:'2',label:'一手代理楼盘'},{value:'3',label:'二手楼盘'}
+                ],
                 restores: false,//恢复弹框可视
                 deletes:false,//删除弹框可视
                 RecycleTableData:[],
                 RecycleTotal:0,
                 pickedIndex: 6,
+                loading:false,
+                loading2:false,
+                loading3:false,
+                loading4:false,
                 listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '操作日志', '回收站'],
             }
         },
@@ -184,6 +255,177 @@
         },
 
         methods: {
+            //地理片区下拉使用，只显示20条
+            remoteZoneMethod(query) {
+                if (query !== '') {
+                    this.loading = true;
+                    setTimeout(() => {
+                        this.loading = false;
+                        let datas = {
+                            zoneNameMatch: query.trim(),
+                            pageIndex: 1,
+                            pageSize: 20
+                        }
+                        // 发ajax请求，用以获取数据
+                        const url = '/dictionary/businessZone/list';
+                        axios.post(url, datas).then(
+                            response => {
+                                const data = response.data;
+                                if (data.resultNo == 0){
+                                    this.zones = data.data;
+                                } else {
+                                    this.$message.error(data.message);
+                                }
+                            }
+                        ).catch(
+                            response => {
+                                this.$message.error('请求失败');
+                            },
+                        );
+                    }, 200);
+                } else {
+                    this.zones = [];
+                }
+            },
+            //楼盘下拉使用，只显示20条
+            remoteEstateMethod(query) {
+                if (query !== '') {
+                    this.loading2 = true;
+                    setTimeout(() => {
+                        this.loading2 = false;
+                        let datas = {
+                            estateNameMatch: query.trim(),
+                            pageIndex: 1,
+                            pageSize: 20
+                        }
+                        // 发ajax请求，用以获取数据
+                        const url = '/recyclebin/searchRecycleBins';
+                        axios.post(url, datas).then(
+                            response => {
+                                const data = response.data;
+                                if (data.resultNo == 0){
+                                    this.estateList = this.unique(data.result, "estateName");
+                                } else {
+                                    this.$message.error(data.message);
+                                }
+                            }
+                        ).catch(
+                            response => {
+                                this.$message.error('请求失败');
+                            },
+                        );
+                    }, 200);
+                } else {
+                    this.estateList = [];
+                }
+            },
+            //单元下拉使用
+            remoteBudingMethod(query) {
+                if (query !== '') {
+                    this.loading3 = true;
+                    setTimeout(() => {
+                        this.loading3 = false;
+                        let datas = {
+                            estateNameMatch: this.estateNameMatch,
+                            buildingNameMatch:query.trim(),
+                            pageIndex: 1,
+                            pageSize: 20
+                        }
+                        // 发ajax请求，用以获取数据
+                        const url = '/recyclebin/searchRecycleBins';
+                        axios.post(url, datas).then(
+                            response => {
+                                const data = response.data;
+                                if (data.resultNo == 0){
+                                    this.buildingList = this.unique(data.result, "buildingName");
+                                } else {
+                                    this.$message.error(data.message);
+                                }
+                            }
+                        ).catch(
+                            response => {
+                                this.$message.error('请求失败');
+                            },
+                        );
+                    }, 200);
+                } else {
+                    this.buildingList = [];
+                }
+            },
+            //房间下拉
+            remoteRoomMethod(query) {
+                if (query !== '') {
+                    this.loading4 = true;
+                    setTimeout(() => {
+                        this.loading4 = false;
+                        let datas = {
+                            estateNameMatch: this.estateNameMatch,
+                            buildingNameMatch:this.buildingNameMatch,
+                            roomNoMatch:query.trim(),
+                            pageIndex: 1,
+                            pageSize: 20
+                        }
+                        // 发ajax请求，用以获取数据
+                        const url = '/recyclebin/searchRecycleBins';
+                        axios.post(url, datas).then(
+                            response => {
+                                const data = response.data;
+                                if (data.resultNo == 0){
+                                    this.rooms = this.unique(data.result, "roomNo");
+                                } else {
+                                    this.$message.error(data.message);
+                                }
+                            }
+                        ).catch(
+                            response => {
+                                this.$message.error('请求失败');
+                            },
+                        );
+                    }, 200);
+                } else {
+                    this.rooms = [];
+                }
+            },
+            searchBtn(){
+                let datas = {
+                    pageIndex: 1,
+                    pageSize: 20,
+                }
+                if(this.aplusId != null && this.aplusId != ''){
+                    datas.aplusId=this.aplusId
+                }
+                if(this.buildingNameMatch != null && this.buildingNameMatch != ''){
+                    datas.buildingNameMatch=this.buildingNameMatch
+                }
+                if(this.districtId != null && this.districtId != ''){
+                    datas.districtId=this.districtId
+                }
+                if(this.estateNameMatch != null && this.estateNameMatch != ''){
+                    datas.estateNameMatch=this.estateNameMatch
+                }
+                if(this.marketLevel != null && this.marketLevel != ''){
+                    datas.marketLevel=this.marketLevel
+                }
+                if(this.roomNoMatch != null && this.roomNoMatch != ''){
+                    datas.roomNoMatch=this.roomNoMatch
+                }
+                if(this.zoneId != null && this.zoneId != ''){
+                    datas.zoneId=this.zoneId
+                }
+                // 发ajax请求，用以获取数据
+                const url = '/recyclebin/searchRecycleBins';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data;
+                        this.RecycleTableData = result.result;
+                        this.RecycleTotal = result.total;
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
             // 重置
             resetEstateForm() {
                 // this.$refs.loginFormRef.resetFields();
@@ -253,12 +495,6 @@
                 if(this.zoneId != null && this.zoneId != ''){
                     datas.zoneId=this.zoneId
                 }
-
-
-
-
-
-
                 // 发ajax请求，用以获取数据
                 const url = '/recyclebin/searchRecycleBins';
                 axios.post(url, datas).then(
@@ -291,12 +527,15 @@
                 data.houseIdList.push(row.houseID);
                 axios.post('/recyclebin/batchRestoreHouse', data).then(
                     response => {
-                        alert("删除成功");
+                        this.$message({
+                            message: '恢复成功！',
+                            type: 'success'
+                        });
                         this.searchRecycleBinApi();
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -306,12 +545,15 @@
                 data.houseIdList.push(dataRow.houseID);
                 axios.post('/recyclebin/batchDeleteHouse', data).then(
                     response => {
-                        alert("删除成功");
+                        this.$message({
+                            message: '删除成功！',
+                            type: 'success'
+                        });
                         this.searchRecycleBinApi();
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -328,7 +570,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -339,13 +581,13 @@
                         window.location.href = '/bigestate/manage/list'
                         break;
                     case 1:
-                        window.location.href = '/estateManage/index'
+                        window.location.href = '/estatemanage/index'
                         break;
                     case 2:
                         window.location.href = '/estateframe/manage/list'
                         break;
                     case 3:
-                        window.location.href = '/dictionaryManage/index'
+                        window.location.href = '/dictionarymanage/index'
                         break;
                     case 4:
                         window.location.href = '/school/index'
@@ -394,12 +636,15 @@
                 }
                 axios.post('/recyclebin/batchDeleteHouse', data).then(
                     response => {
-                        alert("删除成功");
+                        this.$message({
+                            message: '删除成功！',
+                            type: 'success'
+                        });
                         this.searchRecycleBinApi();
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
 
@@ -413,7 +658,10 @@
                 }
                 axios.post('/recyclebin/batchRestoreHouse', data).then(
                     response => {
-                        alert("恢复成功");
+                        this.$message({
+                            message: '恢复成功！',
+                            type: 'success'
+                        });
                         this.searchRecycleBinApi();
                     }
                 ).catch(
@@ -430,7 +678,11 @@
             },
             newPage(data){
                 window.open("http://10.7.11.39:11012/property/details?houseKeyId="+data)
-            }
+            },
+            unique(arr, val) {
+                const res = new Map()
+                return arr.filter((item) => !res.has(item[val]) && res.set(item[val], 1))
+            },
         },
     })
 </script>

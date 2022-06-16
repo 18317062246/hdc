@@ -38,8 +38,8 @@ public class RecycleBinDao {
      * 回收站列表
      */
     public List<RecycleBinPo> searchByCriterias(RecycleBinCriteria request) {
-        request.setOffset((request.getPageIndex()  - 1) * request.getPageSize());
-        request.setLimit(request.getOffset()+ request.getPageSize());
+        request.setOffset(request.getPageIndex() == 1 ? 1:request.getPageIndex() * request.getPageSize());
+        request.setLimit(request.getOffset()+ request.getPageSize() - 1);
         List<RecycleBinPo> resultList = recycleBinMapper.searchByCriterias(request);
         return resultList;
     }

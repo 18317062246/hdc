@@ -2,8 +2,10 @@ package com.hdc.service.controller.estate;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.building.*;
 import com.hdc.entity.po.building.BuildingPo;
+import com.hdc.service.service.dubbo.APermissionService;
 import com.hdc.service.service.estate.BuildingService;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -23,6 +25,8 @@ import org.springframework.web.bind.annotation.ResponseBody;
 public class BuildingController {
     @Autowired
     private BuildingService buildingService;
+    @Autowired
+    private APermissionService aPermissionService;
 
     /**
      * 栋座列表分页查询
@@ -41,6 +45,9 @@ public class BuildingController {
     @PostMapping("addBuilding")
     @ResponseBody
     public DataResult<Long> addBuilding(@RequestBody AddBuildingRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(buildingService.addBuilding(request));
     }
 
@@ -51,6 +58,9 @@ public class BuildingController {
     @PostMapping("editBuilding")
     @ResponseBody
     public DataResult<Boolean> editBuilding(@RequestBody EditBuildingRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(buildingService.editBuilding(request));
     }
 
@@ -81,6 +91,9 @@ public class BuildingController {
     @PostMapping("batchAddBuilding")
     @ResponseBody
     public DataResult<Boolean> batchAddBuilding(@RequestBody BatchAddBuildingRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(buildingService.batchAddBuilding(request));
     }
 
@@ -91,6 +104,9 @@ public class BuildingController {
     @PostMapping("batchGenerateBuilding")
     @ResponseBody
     public DataResult<Boolean> batchGenerateBuilding(@RequestBody BatchGenerateBuildingRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(buildingService.batchGenerateBuilding(request));
     }
 
@@ -101,6 +117,9 @@ public class BuildingController {
     @PostMapping("deleteBuilding")
     @ResponseBody
     public DataResult<Boolean> deleteBuilding(@RequestBody DeleteBuildingRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(buildingService.deleteBuilding(request));
     }
 
@@ -111,6 +130,9 @@ public class BuildingController {
     @PostMapping("batchTransferBuilding")
     @ResponseBody
     public DataResult<Boolean> batchTransferBuilding(@RequestBody BatchTransferBuildingRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(buildingService.batchTransferBuilding(request));
     }
 
@@ -121,6 +143,9 @@ public class BuildingController {
     @PostMapping("batchMergeBuilding")
     @ResponseBody
     public DataResult<Boolean> batchMergeBuilding(@RequestBody BatchMergeBuildingRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(buildingService.batchMergeBuilding(request));
     }
 
@@ -131,6 +156,9 @@ public class BuildingController {
     @PostMapping("batchSetLockBuilding")
     @ResponseBody
     public DataResult<Boolean> batchSetLockBuilding(@RequestBody BatchSetLockBuildingRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(buildingService.batchSetLockBuilding(request));
     }
 
@@ -141,6 +169,9 @@ public class BuildingController {
     @PostMapping("isInheritUpdateBuilding")
     @ResponseBody
     public DataResult<Boolean> isInheritUpdateBuilding(@RequestBody IsInheritUpdateBuildingRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(buildingService.isInheritUpdateBuilding(request));
     }
 
@@ -161,6 +192,9 @@ public class BuildingController {
     @PostMapping("updateBuildingCompleteYear")
     @ResponseBody
     public DataResult<Boolean> updateBuildingCompleteYear(@RequestBody UpdateBuildingCompleteYearRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(buildingService.updateBuildingCompleteYear(request));
     }
 
@@ -171,6 +205,9 @@ public class BuildingController {
     @PostMapping("batchUpdateBuildingSchool")
     @ResponseBody
     public DataResult<Boolean> batchUpdateBuildingSchool(@RequestBody BatchUpdateBuildingSchoolRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(buildingService.batchUpdateBuildingSchool(request));
     }
 }

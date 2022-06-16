@@ -1,10 +1,12 @@
 package com.hdc.service.controller.baseInfo;
 
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.enumItem.*;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.enumItem.EnumItemRelationPo;
 import com.hdc.service.service.baseInfo.EnumItemService;
+import com.hdc.service.service.dubbo.APermissionService;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,11 +27,16 @@ import java.util.List;
 public class EnumItemController {
     @Autowired
     private EnumItemService enumItemService;
+    @Autowired
+    private APermissionService aPermissionService;
 
     @ApiOperation(value = "批量添加枚举项")
     @PostMapping("batchAddEnumItem")
     @ResponseBody
     public DataResult<Boolean> batchAddEnumItem(@RequestBody BatchAddEnumItemRequest request) {
+        if (aPermissionService.verifyPermissions("nav.hdc.sys-dictionary") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(enumItemService.batchAddEnumItem(request));
     }
 
@@ -37,6 +44,9 @@ public class EnumItemController {
     @PostMapping("batchDeleteAndUpdateEnumItem")
     @ResponseBody
     public DataResult<Boolean> batchDeleteAndUpdateEnumItem(@RequestBody BatchDeleteAndUpdateEnumItemRequest request) {
+        if (aPermissionService.verifyPermissions("nav.hdc.sys-dictionary") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(enumItemService.batchDeleteAndUpdateEnumItem(request));
     }
 
@@ -44,6 +54,10 @@ public class EnumItemController {
     @PostMapping("searchEnumItem")
     @ResponseBody
     public DataResult<List<EnumItemPo>> searchEnumItem(@RequestBody SearchEnumItemRequest request) {
+        if (aPermissionService.verifyPermissions("nav.hdc.sys-dictionary") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
+
         return DataResult.Success(enumItemService.searchEnumItem(request));
     }
 
@@ -58,6 +72,9 @@ public class EnumItemController {
     @PostMapping("searchEnumItemRelationByCriteria")
     @ResponseBody
     public DataResult<List<EnumItemRelationPo>> searchEnumItemRelationByCriteria(@RequestBody SearchEnumItemRelationByCriteriaRequest request) {
+        if (aPermissionService.verifyPermissions("nav.hdc.sys-dictionary") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(enumItemService.searchEnumItemRelationByCriteria(request));
     }
 
@@ -65,6 +82,9 @@ public class EnumItemController {
     @PostMapping("updateEnumItemRelationList")
     @ResponseBody
     public DataResult<Integer> updateEnumItemRelationList(@RequestBody UpdateEnumItemRelationListRequest request) {
+        if (aPermissionService.verifyPermissions("nav.hdc.sys-dictionary") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(enumItemService.updateEnumItemRelationList(request));
     }
 }

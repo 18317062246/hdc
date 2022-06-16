@@ -481,6 +481,7 @@ public enum ResultCode {
     HouseDirectionNotFound(0x00005015, "找不到A+中对应的朝向！"),
 
     HouseIsContractProperty(0x00005016, "该房间CCES已为非不可售，不能删除！房间Code:{0}"),
+    HouseRuleError(0x00005017, "未找到该房号规则!"),
 
 
     /**

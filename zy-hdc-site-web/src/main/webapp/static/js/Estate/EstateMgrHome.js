@@ -196,7 +196,7 @@ $(function () {
         // OpenLoading();
         $.ajax({
             type: "POST",
-            url: "/estateManage/searchEstate",
+            url: "/estatemanage/searchEstate",
             dataType : 'json',
             contentType: "application/json;charset=utf-8",
             data: JSON.stringify(

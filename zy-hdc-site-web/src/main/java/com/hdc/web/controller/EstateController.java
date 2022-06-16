@@ -33,7 +33,7 @@ import java.util.List;
  * @author wbluokang
  */
 @Controller
-@RequestMapping("estateManage")
+@RequestMapping("estatemanage")
 public class EstateController {
 
     @Resource
@@ -61,7 +61,7 @@ public class EstateController {
         return estateService.searchEstate(request);
     }
 
-    @GetMapping("estateDetail")
+    @GetMapping("estatedetail")
     public String getEstateById(@RequestParam("estateId") Integer estateId, Model model) {
         model.addAttribute("estateId", estateId);
         return "houseManage/estateDetail";

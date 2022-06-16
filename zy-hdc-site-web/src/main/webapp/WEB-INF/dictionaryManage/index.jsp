@@ -331,11 +331,15 @@
                             pageSize: 20
                         }
                         // 发ajax请求，用以获取数据
-                        const url = '/estateManage/searchEstate';
+                        const url = '/estatemanage/searchEstate';
                         axios.post(url, datas).then(
                             response => {
-                                const result = response.data.result;
-                                this.estateOptions = result.list;
+                                const data = response.data;
+                                if (data.resultNo == 0){
+                                    this.estateOptions = data.result.list;
+                                } else {
+                                    this.$message.error(data.message);
+                                }
                             }
                         ).catch(
                             response => {
@@ -1244,7 +1248,6 @@
                 if (enumId == '') {
                     return this.$message({type: 'warning',message: '编号ID为空，请检查数据！'});
                 }
-                this.editBaseInfoFormVisible = true;
                 let datas = {
                     enumId: enumId,
                     isShow: true
@@ -1254,6 +1257,10 @@
                     response => {
                         const data = response.data;
                         if (data.resultNo == 0) {
+                            if (data.result.length == 0) {
+                                return this.$message({type: 'warning',message: '请检查数据，为空不能编辑！'});
+                            }
+                            this.editBaseInfoFormVisible = true;
                             this.baseInfoForms = data.result
                         }
                     }
@@ -1846,9 +1853,6 @@
             },
             removeBaseInfoFormItem(item) {
                 let index = this.baseInfoForms.indexOf(item)
-                // if (index == 0) {
-                //     return this.$message({type: 'warning',message: '第一条不能删除！'});
-                // }
                 if (index !== -1) {
                     this.baseInfoForms.splice(index, 1)
                 }
@@ -1874,13 +1878,13 @@
                         window.location.href = '/bigestate/manage/list'
                         break;
                     case 1:
-                        window.location.href = '/estateManage/index'
+                        window.location.href = '/estatemanage/index'
                         break;
                     case 2:
                         window.location.href = '/estateframe/manage/list'
                         break;
                     case 3:
-                        window.location.href = '/dictionaryManage/index'
+                        window.location.href = '/dictionarymanage/index'
                         break;
                     case 4:
                         window.location.href = '/school/index'

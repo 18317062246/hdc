@@ -34,9 +34,9 @@
             </el-pagination>
         </el-footer>
     </div>
-    <el-dialog :title="businessDistrictForm.businessDistrictID?'编辑官网行政区':'新增官网行政区'" :visible.sync="businessDistrictFormVisible">
+    <el-dialog :title="businessDistrictForm.businessDistrictID?'编辑行政区':'新增行政区'" :visible.sync="businessDistrictFormVisible">
         <el-form :model="businessDistrictForm" :ref="businessDistrictForm" :rules="businessDistrictCheck">
-            <el-form-item label="官网行政区名称" :label-width="formLabelWidth" prop="businessDistrictName">
+            <el-form-item label="行政区名称" :label-width="formLabelWidth" prop="businessDistrictName">
                 <el-input v-model="businessDistrictForm.businessDistrictName" autocomplete="off"></el-input>
             </el-form-item>
             <el-form-item label="显示排序" :label-width="formLabelWidth">
