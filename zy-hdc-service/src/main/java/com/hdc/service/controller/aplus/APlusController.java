@@ -27,26 +27,26 @@ public class APlusController {
     @Autowired
     private APlusService aPlusService;
 
-    @ApiOperation(value = "A+用户权限验证")
-    @PostMapping("APlusAuthorizedUser")
-    @ResponseBody
-    public DataResult<Boolean> APlusAuthorizedUser(APlusAuthorizedUserRequest request) {
-        return DataResult.Success(aPlusService.aPlusAuthorizedUser(request));
-    }
+//    @ApiOperation(value = "A+用户权限验证")
+//    @PostMapping("APlusAuthorizedUser")
+//    @ResponseBody
+//    public DataResult<Boolean> APlusAuthorizedUser(APlusAuthorizedUserRequest request) {
+//        return DataResult.Success(aPlusService.aPlusAuthorizedUser(request));
+//    }
 
-    @ApiOperation(value = "A+顶部导航")
-    @PostMapping("APlusNavigation")
-    @ResponseBody
-    public DataResult<List<NavigationBarsPo>> APlusNavigation(APlusNavigationRequest request) {
-        return DataResult.Success(aPlusService.aPlusNavigation(request));
-    }
-
-    @ApiOperation(value = "A+字典刷新")
-    @PostMapping("APlusRefreshSysParam")
-    @ResponseBody
-    public DataResult<String> APlusRefreshSysParam(APlusRefreshSysParamRequest request) {
-        return DataResult.Success(aPlusService.aPlusRefreshSysParam(request));
-    }
+//    @ApiOperation(value = "A+顶部导航")
+//    @PostMapping("APlusNavigation")
+//    @ResponseBody
+//    public DataResult<List<NavigationBarsPo>> APlusNavigation(APlusNavigationRequest request) {
+//        return DataResult.Success(aPlusService.aPlusNavigation(request));
+//    }
+//
+//    @ApiOperation(value = "A+字典刷新")
+//    @PostMapping("APlusRefreshSysParam")
+//    @ResponseBody
+//    public DataResult<String> APlusRefreshSysParam(APlusRefreshSysParamRequest request) {
+//        return DataResult.Success(aPlusService.aPlusRefreshSysParam(request));
+//    }
 
     @ApiOperation(value = "批量恢复房源接口")
     @PostMapping("batchRecoverHouse")
