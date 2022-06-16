@@ -40,7 +40,7 @@
                                 <el-checkbox label="85">小学</el-checkbox>
                                 <el-checkbox label="146">中学</el-checkbox>
                             </el-checkbox-group>
-                            <el-button type="danger" size="mini" @click="searchOperateLogApi">搜索</el-button>
+                            <el-button type="danger" size="mini" @click="searchBtn">搜索</el-button>
                             <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
                         </div>
                         <!-- CURD BTNS-->
@@ -160,6 +160,33 @@
                 this.schoolType = [];
                 this.schoolType = [];
                 this.select='1';
+            },
+            searchBtn(){
+                let datas = {
+                    pageIndex: 1,
+                    pageSize: 20,
+                    schoolType:this.schoolType,
+                }
+                if(this.select == '1' ){
+                    datas.schoolNameMatch = this.keyword;
+                }
+                if(this.select == '2' ){
+                    datas.districtNameMatch = this.keyword;
+                }
+
+                // 发ajax请求，用以获取数据
+                const url = '/school/searchSchool';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        this.logTableData = result.list;
+                        this.logTotal = result.total;
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
             },
             //请求列表数据接口
             searchOperateLogApi() {
