@@ -145,9 +145,9 @@ public class HouseService {
             EnumItemCriteria roomNoRuleCriteria = new EnumItemCriteria();
             roomNoRuleCriteria.setEnumName(HDCEnumConstants.ROOMNO_RULE);
             List<EnumItemPo> roomNoRuleListEnumItem = enumItemDao.searchByCriteria(roomNoRuleCriteria);
-            List<EnumItemPo> roomNoRuleItems = roomNoRuleListEnumItem.stream().filter(i -> i.getItemID() == building.getRoomNoRule()).collect(Collectors.toList());
+            List<EnumItemPo> roomNoRuleItems = roomNoRuleListEnumItem.stream().filter(i -> i.getItemID().equals(building.getRoomNoRule())).collect(Collectors.toList());
             if (CollectionUtils.isEmpty(roomNoRuleItems)) {
-                throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
+                throw new RuntimeException(ResultCode.HouseRuleError.getCode().toString());
             }
             EnumItemPo roomNoRuleItem = roomNoRuleItems.get(0);
             //26个英文字母
