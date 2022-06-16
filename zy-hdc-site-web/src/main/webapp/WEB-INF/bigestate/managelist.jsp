@@ -37,12 +37,12 @@
                                 <option value="">板块</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div-middle" >
+                        <div class="layui-inline selects-div-large" >
                             <select class="selects" name="selectWebDistrict" id="selectWebDistrict" lay-verify="" lay-filter="selectWebDistrict">
                                 <option value="">行政区</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div-middle" >
+                        <div class="layui-inline selects-div-large" >
                             <select class="selects" name="selectZone" id="selectZone" lay-verify="" lay-filter="selectZone">
                                 <option value="">地理片区</option>
                             </select>

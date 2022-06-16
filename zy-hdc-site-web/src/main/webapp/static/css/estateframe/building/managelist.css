@@ -327,10 +327,11 @@ body {
     color: #E0E0E0 !important;
     margin-left: 5px;
     margin-right: 5px;
+    cursor: pointer;
 }
 
-.cbxmergeRoom{
-    margin-right: 50px;
+.layui-layer-mergeRoomHtml .layui-form-checkbox{
+    margin-left: 0px !important;
 }
 
 #main-bottom-btns-del {
@@ -373,6 +374,14 @@ body {
     text-align: center;
     line-height: 26px;
     cursor: pointer;
+}
+
+.mergeRoomInput {
+    width: 218px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
 }
 
 #tableContentInput {
@@ -670,7 +679,7 @@ body {
     cursor: pointer;
 }
 .contentTop {
-    width: 750px;
+    width: 758px;
     height: 238px;
     background: #F3F3F3;
     border-radius: 6px;

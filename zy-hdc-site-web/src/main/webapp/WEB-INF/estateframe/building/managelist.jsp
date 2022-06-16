@@ -116,24 +116,25 @@
 <!-- 合并房间或车位 -->
 <script type="text/x-jquery-tmpl" class="mergeRoomHtml">
                             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: 35px auto;">
-                                <div style="width: 320px;margin: 0 auto">
+                                <div style="width: 475px;margin: 0 auto">
                                     <div style="margin-top: 5px">房间号合并</div>
                                     <div style="display: flex;margin-top: 5px">
-                                         <input type="text" name="tableContentInput" id="tableContentInput"  />
+                                         <input type="text" name="mergeRoomInput1" class="mergeRoomInput" readonly  id="mergeRoomInput1"  />
                                          <div class="arrow">→</div>
-                                         <input type="text" name="tableContentInput" id="tableContentInput"  />
+                                         <input type="text" name="mergeRoomInput2"  class="mergeRoomInput"  readonly  id="mergeRoomInput2"  />
                                     </div>
                                     <div style="margin-top: 5px">资料合并</div>
                                     <div style="display: flex;margin-top: 5px">
-                                        <input id="cbx1" name="cbx1" class="cbxmergeRoom" type="checkbox" title="跟进记录" lay-skin="primary">
-                                        <input id="cbx2" name="cbx2" class="cbxmergeRoom" type="checkbox"   title="联系人信息" lay-skin="primary">
-                                        <input id="cbx3" name="cbx3" class="cbxmergeRoom" type="checkbox"   title="实勘" lay-skin="primary">
-                                        <input id="cbx4" name="cbx4" class="cbxmergeRoom" type="checkbox"  title="委托" lay-skin="primary">
-                                        <input id="cbx5" name="cbx5" class="cbxmergeRoom" type="checkbox"   title="钥匙" lay-skin="primary">
-                                        <input id="cbx6" name="cbx6" class="cbxmergeRoom" type="checkbox"   title="成交记录" lay-skin="primary">
+                                        <div><input id="cbx1" name="cbx1" class="cbxmergeRoom" type="checkbox" title="跟进记录" lay-skin="primary"></div>
+                                        <div><input id="cbx2" name="cbx2" class="cbxmergeRoom" type="checkbox"   title="联系人信息" lay-skin="primary"></div>
+                                        <div><input id="cbx3" name="cbx3" class="cbxmergeRoom" type="checkbox"   title="实勘" lay-skin="primary"></div>
+                                        <div><input id="cbx4" name="cbx4" class="cbxmergeRoom" type="checkbox"  title="委托" lay-skin="primary"></div>
+                                        <div><input id="cbx5" name="cbx5" class="cbxmergeRoom" type="checkbox"   title="钥匙" lay-skin="primary"></div>
+                                        <div><input id="cbx6" name="cbx6" class="cbxmergeRoom" type="checkbox"   title="成交记录" lay-skin="primary"></div>
+
                                     </div>
                                     <div style="margin-top: 5px">归属人</div>
-                                                <select class="" name="direction" id="direction" lay-filter="direction"  >
+                                                <select class="" name="selectPropertyChiefName" id="selectPropertyChiefName" lay-filter="selectPropertyChiefName"  >
                                                     <option value="">归属人</option>
                                                 </select>
 
@@ -436,7 +437,7 @@
                                                 <p>实用面积</p>
                                                 <input style="width:166px !important;;" type="text" name="actualArea" id="actualArea"  placeholder="" class="layui-input inputWidth" />
                                             </div>
-                                            <div class="layui-inline inputWidth">
+                                            <div class="layui-inline inputWidth divSingle">
                                                 <p>房号产证名</p>
                                                 <input style="width:166px !important;;" type="text" name="houseRightName" id="houseRightName"  placeholder="" class="layui-input inputWidth" />
                                             </div>
@@ -617,7 +618,7 @@
                                         </div>
                                         <div class="layui-inline" style="    left: 42px;">
                                             <p style="visibility:hidden">梯户数</p>
-                                            <input type="text" placeholder="" style="width: 125px !important;" name="roomNumber[{{= id}}]"   class="layui-input inputWidth" />
+                                            <input type="text" placeholder="" style="width: 125px !important;" name="elevatorRoomNumber[{{= id}}]"   class="layui-input inputWidth" />
                                             <p class="square2">户</p>
                                         </div>
                                     </div>
@@ -627,7 +628,7 @@
                                             <p>栋座地址</p>
                                             <input type="text" placeholder=""   name="address[{{= id}}]"   class="address layui-input inputWidth" />
                                         </div>
-                                        <div class="layui-inline">
+                                        <div class="layui-inline" style="display:none">
                                             <p >划盘用途</p>
                                                 <select class="" name="estateBusinessType[{{= id}}]" id="estateBusinessType[{{= id}}]"  >
                                                     <option value="">划盘用途</option>
@@ -970,18 +971,18 @@
                                     </div>
 
                         </td>
-                        <td class="editFloor" buildingid="{{= buildingID}}">{{= buildingName}}</td>
+                        <td class="edit" buildingid="{{= buildingID}}">{{= buildingName}}</td>
                         <td>{{= propertyUsage}}</td>
                         <td>{{= buildingTypeName}}</td>
                         <td>{{= estateBusinessType}}</td>
                         <td>{{= startFloor}}</td>
-                        <td class="sumFloor" buildingid="{{= buildingID}}">{{= totalFloors}}</td>
+                        <td class="edit" buildingid="{{= buildingID}}">{{= totalFloors}}</td>
                         <td>{{= elevatorNumber}}/{{= elevatorRoomNumber}}</td>
                         <td>{{= completeYear}}</td>
                         <td>{{= stairTypeName}}</td>
                         <td>{{= denyAdd}}</td>
                         <td>{{= denyDelete}}</td>
-                        <td>{{= roomNumber}}<a testid="11" buildingid="{{= buildingID}}" buildingTypeName="{{= buildingTypeName}}" propertyUsage="{{= propertyUsage}}" href="javascript:void(0);" class="tdRoomNum" id="tdRoomNum" ><img src="/static/img/展开箭头.png"></a></td>
+                        <td class="edit"><a testid="11" buildingid="{{= buildingID}}" buildingTypeName="{{= buildingTypeName}}" propertyUsage="{{= propertyUsage}}" href="javascript:void(0);" class="tdRoomNum edit" id="tdRoomNum" >{{= roomNumber}}<img src="/static/img/展开箭头.png"></a></td>
                     </tr>
 
 

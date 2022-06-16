@@ -272,10 +272,60 @@ $(function () {
                     skin: 'layui-layer-mergeRoomHtml', //样式类名
                     anim: 2,
                     scrollbar: false,
-                    area: ['600px', '285px'],
+                    area: ['600px', '385px'],
                     content: $(".mergeRoomHtml").html(),
                     shade: [0.8, '#393D49'],
                 });
+                var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseRoom");
+                var ids = [];
+                $.each(checked, function (i, e) {
+                    var item = $(e);
+                    ids.push(parseInt(item.attr("roomCode")));
+                });
+                ajaxDataResult($, "/estateframe/room/propertychief", {
+                    "houseIds": ids
+                }, function (data) {
+                    $('#mergeRoomInput1').val(ids[0]+"["+data.result[0].PropertyNo+"]")
+                    $('#mergeRoomInput2').val(ids[1]+"["+data.result[1].PropertyNo+"]")
+                    console.log(data);
+
+                    var selectPropertyChiefNameObj=$('#selectPropertyChiefName');
+                    $(selectPropertyChiefNameObj).html("<option value=''>归属人</opton>");
+                    $(data.result).each(function (i, e) {
+                        console.log(1111,e)
+                        $(selectPropertyChiefNameObj).append("<option value='" + e.PropertyChiefKeyId + "'>" + e.PropertyChiefName + "</option>");
+                    });
+
+                    layui.use('form', function () {
+                        var form = layui.form;
+                        form.render("select");
+                        form.render("checkbox");
+                    });
+
+                    $(".arrow").click(function (e) {
+                        var temp = $('#mergeRoomInput2').val();
+                        $('#mergeRoomInput2').val($('#mergeRoomInput1').val())
+                        $('#mergeRoomInput1').val(temp)
+                    })
+
+                    $("#saveBtn").click(function (e) {
+                        var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseRoom");
+                        cbxButtonAjax(e.target, checked, function (item) {
+                            return parseInt(item.attr("roomCode"));
+                        }, function (ids, callback) {
+
+                            ajaxDataResult($, "/estateframe/room/merge", {
+                                
+                            }, function (data) {
+                                callback();
+                                queryRoomInfoList(null, null, renderRoom);
+                                layer.close(index);
+                            })
+                        })
+                    })
+                })
+
+
 
                 $("#closeBtn").click(function () {
                     layer.close(index);
@@ -338,10 +388,6 @@ $(function () {
                             layer.close(index);
                         })
                     })
-
-
-
-
                 })
             })
 

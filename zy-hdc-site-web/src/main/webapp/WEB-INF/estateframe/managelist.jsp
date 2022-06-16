@@ -32,7 +32,7 @@
                                 <option value="">官网行政区</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div-middle" >
+                        <div class="layui-inline selects-div-large" >
                             <select class="selects" name="selectGscope" id="selectGscope" lay-verify="" lay-filter="selectGscope">
                                 <option value="">板块</option>
                             </select>

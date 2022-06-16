@@ -1,5 +1,6 @@
 package com.hdc.web.controller;
 
+import com.alibaba.fastjson.JSONObject;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.dto.request.building.*;
@@ -12,9 +13,11 @@ import com.hdc.entity.dto.request.estateFrame.QueryRoomGroupByFloorListRequest;
 import com.hdc.entity.dto.request.file.ImportEstateReguest;
 import com.hdc.entity.dto.request.house.*;
 import com.hdc.entity.po.building.BuildingFloorPo;
+import com.hdc.entity.po.house.HousePropertyChiefPo;
 import com.hdc.entity.vo.*;
 import com.hdc.web.service.EstateFrameService;
 import io.swagger.annotations.ApiOperation;
+import org.omg.CORBA.Object;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -23,6 +26,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Controller
@@ -204,6 +208,19 @@ public class EstateFrameController {
     }
 
 
+    @PostMapping("/room/propertychief")
+    @ResponseBody
+    public DataResult<List<HousePropertyChiefPo>> housePropertyChief(@RequestBody HousePropertyChiefRequest request) {
+        List<HousePropertyChiefPo> a= (List<HousePropertyChiefPo>) JSONObject.parse("[{\"HouseKeyId\":\"edf2ed1e-1841-42f0-9d2c-0d5cac6143a2\",\"PropertyNo\":\"287772\",\"PropertyChiefKeyId\":\"5dfeba73-2291-4ed7-a98b-2937bd83d1ca\",\"PropertyChiefName\":\"西区事业部公共池\",\"PropertyChiefDeptKeyId\":\"08020110-0005-5b5f-85dd-20fe51058a93\",\"PropertyChiefDept\":\"西区事业部\"},{\"HouseKeyId\":\"f8b72f5d-d8c8-46ce-80b5-7b6fd49a0bf4\",\"PropertyNo\":\"287771\",\"PropertyChiefKeyId\":\"5dfeba73-2291-4ed7-a98b-2937bd83d1ca\",\"PropertyChiefName\":\"西区事业部公共池\",\"PropertyChiefDeptKeyId\":\"08020110-0005-5b5f-85dd-20fe51058a93\",\"PropertyChiefDept\":\"西区事业部\"}]");
+        return DataResult.Success(a);
+        //return estateFrameService.housePropertyChief(request);
+    }
+
+    @PostMapping("/room/merge")
+    @ResponseBody
+    public DataResult<Boolean> mergeHouse(@RequestBody MergeHouseRequest request) {
+        return estateFrameService.mergeHouse(request);
+    }
 
 
 
