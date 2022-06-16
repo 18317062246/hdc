@@ -2,9 +2,11 @@ package com.hdc.service.controller.baseInfo;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.station.*;
 import com.hdc.entity.po.baseInfo.StationPo;
 import com.hdc.service.service.baseInfo.StationService;
+import com.hdc.service.service.dubbo.APermissionService;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +26,8 @@ public class StationController {
     @Autowired
     private StationService stationService;
 
+    @Autowired
+    private APermissionService aPermissionService;
     /**
      * 根据地铁站ID查找地铁站
      */
@@ -41,6 +45,9 @@ public class StationController {
     @PostMapping("addStation")
     @ResponseBody
     public DataResult<Integer> addStation(@RequestBody AddStationRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.subway-station.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(stationService.addStation(request));
     }
 
@@ -52,6 +59,9 @@ public class StationController {
     @PostMapping("updateStation")
     @ResponseBody
     public DataResult<Integer> updateStation(@RequestBody UpdateStationRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.subway-station.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(stationService.updateStation(request));
     }
 
@@ -73,6 +83,9 @@ public class StationController {
     @PostMapping("batchDeleteStation")
     @ResponseBody
     public DataResult<Integer> batchDeleteStation(@RequestBody BatchDeleteStationRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.subway-station.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(stationService.batchDeleteStation(request));
     }
 

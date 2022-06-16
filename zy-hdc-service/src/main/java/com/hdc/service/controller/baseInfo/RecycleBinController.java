@@ -2,11 +2,13 @@ package com.hdc.service.controller.baseInfo;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.recycleBin.BatchDeleteHouseRequest;
 import com.hdc.entity.dto.request.recycleBin.BatchRestoreHouseRequest;
 import com.hdc.entity.dto.request.recycleBin.SearchRecycleBinRequest;
 import com.hdc.entity.po.baseInfo.RecycleBinPo;
 import com.hdc.service.service.baseInfo.RecycleBinService;
+import com.hdc.service.service.dubbo.APermissionService;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,6 +29,8 @@ import java.util.List;
 public class RecycleBinController {
     @Autowired
     private RecycleBinService recycleBinService;
+    @Autowired
+    private APermissionService aPermissionService;
 
     /**
      * 回收站搜索
@@ -35,6 +39,9 @@ public class RecycleBinController {
     @PostMapping("searchRecycleBin")
     @ResponseBody
     public DataResult<PageInfo<RecycleBinPo>> searchRecycleBin(@RequestBody SearchRecycleBinRequest request) {
+        if (aPermissionService.verifyPermissions("nav.hdc.recycle-bin") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(recycleBinService.searchRecycleBin(request));
     }
 
@@ -58,6 +65,9 @@ public class RecycleBinController {
     @PostMapping("batchDeleteHouse")
     @ResponseBody
     public DataResult<Integer> batchDeleteHouse(@RequestBody BatchDeleteHouseRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.recycle-bin.house.delete") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(recycleBinService.batchDeleteHouse(request));
     }
 
@@ -68,6 +78,9 @@ public class RecycleBinController {
     @PostMapping("batchRestoreHouse")
     @ResponseBody
     public DataResult<Integer> batchRestoreHouse(@RequestBody BatchRestoreHouseRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.recycle-bin.house.recovery") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
         return DataResult.Success(recycleBinService.batchRestoreHouse(request));
     }
 }
