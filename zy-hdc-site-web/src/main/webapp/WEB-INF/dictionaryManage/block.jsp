@@ -9,7 +9,7 @@
         <div style="float: right;">
             <el-select v-model="blockSelectQ" size="mini" style="width: 120px">
                 <el-option label="版块" value="bk"></el-option>
-                <el-option label="行政区" value="xzq"></el-option>
+                <el-option label="官网行政区" value="xzq"></el-option>
             </el-select>
             <el-input v-model="inputBlockContent" placeholder="请输入内容" size="mini" style="width: 240px"></el-input>
             <el-button type="danger" size="mini" @click="blockSearch">搜索</el-button>
@@ -24,7 +24,7 @@
                     <el-button type="text" size="mini" @click="editBlock(tableBlockData.row.gscopeID, 1)">{{tableBlockData.row.gscopeName}}</el-button>
                 </template>
             </el-table-column>
-            <el-table-column prop="districtName" label="行政区"></el-table-column>
+            <el-table-column prop="districtName" label="官网行政区"></el-table-column>
             <el-table-column prop="sequence" label="显示顺序"></el-table-column>
             <el-table-column prop="showInWeb" label="官网显示" :formatter="showInWebFormat"></el-table-column>
             <el-table-column prop="updateTime" label="更新时间"></el-table-column>
@@ -58,7 +58,7 @@
                     {{blockForm.gscopeName}}
                 </el-descriptions-item>
                 <el-descriptions-item>
-                    <template slot="label">行政区</template>
+                    <template slot="label">官网行政区</template>
                     {{blockForm.districtName}}
                 </el-descriptions-item>
                 <el-descriptions-item>
@@ -83,7 +83,7 @@
                 <el-input v-model="blockForm.gscopeName" autocomplete="off"></el-input>
             </el-form-item>
             <el-form-item label="行政区名称" :label-width="formLabelWidth" prop="districtID">
-                <el-select clearable placeholder="行政区" v-model="blockForm.districtID">
+                <el-select clearable placeholder="官网行政区" v-model="blockForm.districtID">
                     <el-option v-for="item in districtOptions" :key="item.districtID" :label="item.districtName" :value="item.districtID"></el-option>
                 </el-select>
             </el-form-item>

@@ -289,7 +289,7 @@ $(function () {
                         clearBuildingSumo($(".buildingSumo"));
                     }
                     else{
-                        bindBuildingSumo($(".buildingSumo"),parseInt(values));
+                        bindBuildingSumo($("select.buildingSumo"),parseInt(values));
                     }
                 });
 
@@ -346,7 +346,7 @@ $(function () {
                         clearBuildingSumo($(".buildingSumo"));
                     }
                     else{
-                        bindBuildingSumo($(".buildingSumo"),parseInt(values));
+                        bindBuildingSumo($("select.buildingSumo"),parseInt(values));
                     }
                 });
 
@@ -1314,6 +1314,31 @@ var mergebuilding=function (e) {
     $("#closeBtn").click(function () {
         layer.close(index);
     })
+
+    var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseEstateFrameBuilding");
+    var data = [];
+    $.each(checked, function (i, e) {
+        var item = $(e);
+        data.push({"fromBuildingName":parseInt(item.attr("buildingID"))});
+    });
+    $("#tdBuildingRelationLeft").empty();
+    $("#tdBuildingRelationLeftTmpl").tmpl(data).appendTo("#tdBuildingRelationLeft");
+
+    $("#tdBuildingRelationRight").empty();
+    $("#tdBuildingRelationRightTmpl").tmpl(data).appendTo("#tdBuildingRelationRight");
+
+    initBuildingSumo($('.buildingSumo'));
+    console.log(data)
+
+    $('.estateSumo').on( 'sumo:closed' , function(sumo) {
+        var values = $('.estateSumo').val();
+        if(values==null){
+            clearBuildingSumo($(".buildingSumo"));
+        }
+        else{
+            bindBuildingSumo($("select.buildingSumo"),parseInt(values));
+        }
+    });
 }
 
 //转移栋座

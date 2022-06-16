@@ -174,7 +174,7 @@
                 let datas = {
                     districtNameMatch: ''
                 }
-                const url = '/dictionaryManage/district/getAllDistrict';
+                const url = '/dictionarymanage/district/getAllDistrict';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
@@ -192,7 +192,7 @@
                 let datas = {
                     districtID: districtId
                 }
-                const url = '/dictionaryManage/block/getGScopeByDistrictId';
+                const url = '/dictionarymanage/block/getGScopeByDistrictId';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
@@ -207,13 +207,13 @@
                 );
             },
             getEstateById(estateId) {
-                window.open('/estateManage/estateDetail?estateId='+estateId);
+                window.open('/estatemanage/estatedetail?estateId='+estateId);
             },
             getAllBusinessDistrict() {
                 let datas = {
                     businessDistrictName: ''
                 }
-                const url = '/dictionaryManage/district/getAllBusinessDistrict';
+                const url = '/dictionarymanage/district/getAllBusinessDistrict';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
@@ -233,7 +233,7 @@
                     pageIndex: this.currentPage,
                     pageSize: 100
                 }
-                const url = '/dictionaryManage/regions/searchBusinessZone';
+                const url = '/dictionarymanage/regions/searchBusinessZone';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
@@ -305,12 +305,16 @@
                     pageSize: this.pageSize
                 }
                 // 发ajax请求，用以获取数据
-                const url = '/estateManage/searchEstate';
+                const url = '/estatemanage/searchEstate';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.estateTableData = result.list;
-                        this.estateTotal = result.total;
+                        const data = response.data;
+                        if (data.resultNo == 0){
+                            this.estateTableData = data.result.list;
+                            this.estateTotal = data.result.total;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -328,7 +332,7 @@
                             pageIndex: 1,
                             pageSize: 20
                         }
-                        const url = '/estateManage/searchSchool';
+                        const url = '/estatemanage/searchSchool';
                         axios.post(url, datas).then(
                             response => {
                                 const data = response.data;
@@ -379,13 +383,13 @@
                         window.location.href = '/bigestate/manage/list'
                         break;
                     case 1:
-                        window.location.href = '/estateManage/index'
+                        window.location.href = '/estatemanage/index'
                         break;
                     case 2:
                         window.location.href = '/estateframe/manage/list'
                         break;
                     case 3:
-                        window.location.href = '/dictionaryManage/index'
+                        window.location.href = '/dictionarymanage/index'
                         break;
                     case 4:
                         window.location.href = '/school/index'

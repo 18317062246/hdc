@@ -7,10 +7,12 @@ import com.hdc.entity.po.estate.EstateSchoolPo;
 import com.hdc.entity.po.school.SchoolAdmissionsPo;
 import com.hdc.entity.po.school.SchoolImagePo;
 import com.hdc.entity.po.school.SchoolPo;
+import com.hdc.web.config.AppConfig;
 import com.hdc.web.service.RecycleBinService;
 import com.hdc.web.service.SchoolService;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -30,6 +32,8 @@ import java.util.List;
 public class SchoolController {
     @Autowired
     private SchoolService schoolService;
+    @Autowired
+    private AppConfig appConfig;
     @GetMapping("index")
     public String recycleBin(Model model){
         return "schoolManagements/index";
@@ -56,6 +60,7 @@ public class SchoolController {
     @GetMapping("addSchool")
     public ModelAndView addSchool(){
         ModelAndView modelAndView = new ModelAndView("schoolManagements/schoolInfo");
+        modelAndView.addObject("cityID",appConfig.getCityInfoId());
         return modelAndView;
     }
     @PostMapping("searchSchool")
@@ -171,6 +176,7 @@ public class SchoolController {
         GetSchoolImageBySchoolIdRequest getSchoolImageBySchoolIdRequest = new GetSchoolImageBySchoolIdRequest();
         getSchoolImageBySchoolIdRequest.setSchoolID(request.getSchoolId());
         modelAndView.addObject("imgs",schoolService.getSchoolImageBySchoolId(getSchoolImageBySchoolIdRequest).getResult());
+        modelAndView.addObject("cityID",appConfig.getCityInfoId());
         return modelAndView;
     }
 

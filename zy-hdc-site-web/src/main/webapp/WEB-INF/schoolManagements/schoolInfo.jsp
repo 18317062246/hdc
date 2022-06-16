@@ -299,37 +299,6 @@
                             </el-upload>
                             <hr>
                             <div class="imageList" >
-<%--                                <div class="imageObj">--%>
-<%--                                    <img style="width: 100%;" src="https://imghdc.centainfo.com/images/2022-06-14-229aa6e3-ddc7-4ac3-98b7-3cca87572a5f.jpg">--%>
-<%--                                    <div class="mb" style="display: none;">--%>
-<%--                                        <button type="button" class="fmt">设为封面</button>--%>
-<%--                                    </div>--%>
-<%--                                    <div style="position: absolute; top: 0px; left: 0px;" class="image_fmt">--%>
-<%--                                        <img style="width: 100%;" src="http://10.7.19.31:8013/Resource/img/cover.png">--%>
-<%--                                    </div>--%>
-<%--                                    <div style="position: absolute; bottom: 0px; right: 0px;" class="view_image" >--%>
-<%--                                        <img style="width: 100%;" src="http://10.7.19.31:8013/Resource/img/look.png" onclick="previewImg(this)">--%>
-<%--                                    </div>--%>
-<%--                                    <div style="position: absolute; top: 0px; right: 0px;" class="close_image">--%>
-<%--                                        <i class="el-icon-close"></i>--%>
-<%--                                    </div>--%>
-<%--                                </div>--%>
-<%--                                <div class="imageObj">--%>
-<%--                                    <img style="width: auto;height: auto;max-width: 100%;max-height: 100%; " src="https://imghdc.centainfo.com/images/2022-06-14-229aa6e3-ddc7-4ac3-98b7-3cca87572a5f.jpg">--%>
-<%--                                    <div class="mb" style="display: none;">--%>
-<%--                                        <button type="button" class="fmt">设为封面</button>--%>
-<%--                                    </div>--%>
-<%--                                    <div style="position: absolute; top: 0px; left: 0px;" class="image_fmt">--%>
-<%--                                        <img style="width: 100%;" src="http://10.7.19.31:8013/Resource/img/cover.png">--%>
-<%--                                    </div>--%>
-<%--                                    <div style="position: absolute; bottom: 0px; right: 0px;" class="view_image" >--%>
-<%--                                        <img style="width: 100%;" src="http://10.7.19.31:8013/Resource/img/look.png" onclick="previewImg(this)">--%>
-<%--                                    </div>--%>
-<%--                                    <div style="position: absolute; top: 0px; right: 0px;" class="close_image">--%>
-<%--                                        <i class="el-icon-close"></i>--%>
-<%--                                    </div>--%>
-<%--                                </div>--%>
-
                             </div>
                         </div>
                     </div>
@@ -346,6 +315,7 @@
         el: '#app',
         data() {
             return {
+                cityID:'${cityID}',
                 districts:[],
                 gscopes:[],
                 propertys:[],
@@ -375,7 +345,6 @@
                 trafficInfo:'',
                 enrollmentTel:'',
                 estateOptions:[],
-                options:[{label:"a",value:"a"},{label:"b",value:"b"},{label:"c",value:"c"}],
                 schoolImgs:[],
                 pickedIndex: 4,
                 listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '操作日志', '回收站'],
@@ -391,28 +360,28 @@
         methods: {
             initSelect1(){
                 // 发ajax请求，用以获取数据
-                const url = '/dictionaryManage/district/getAllDistrict';
+                const url = '/dictionarymanage/district/getAllDistrict';
                 axios.post(url, {districtNameMatch:''}).then(
                     response => {
                         this.districts = response.data.result;
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
             initSelect2(item){
                 if(item != '' && item != null){
                     // 发ajax请求，用以获取数据
-                    const url = '/dictionaryManage/block/getGScopeByDistrictId';
+                    const url = '/dictionarymanage/block/getGScopeByDistrictId';
                     axios.post(url, {districtID:item}).then(
                         response => {
                             this.gscopes = response.data.result;
                         }
                     ).catch(
                         response => {
-                            alert('请求失败');
+                            this.$message.error('请求失败');
                         },
                     );
                 }
@@ -427,7 +396,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -441,7 +410,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -455,37 +424,9 @@
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
-            },
-            //小区楼盘信息下拉使用，只显示20条
-            remoteEstateMethod(query) {
-                if (query !== '') {
-                    this.loading = true;
-                    setTimeout(() => {
-                        this.loading = false;
-                        let datas = {
-                            estateName: query.trim(),
-                            pageIndex: 1,
-                            pageSize: 20
-                        }
-                        // 发ajax请求，用以获取数据
-                        const url = '/estateManage/searchEstate';
-                        axios.post(url, datas).then(
-                            response => {
-                                const result = response.data.result;
-                                this.estateOptions = result.list;
-                            }
-                        ).catch(
-                            response => {
-                                alert('请求失败');
-                            },
-                        );
-                    }, 200);
-                } else {
-                    this.estateOptions = [];
-                }
             },
             httpImageRequest1(param) {
                 this.uploadImage1(param)
@@ -530,7 +471,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('接口请求失败');
+                        this.$message.error('接口请求失败');
                     },
                 )
             },
@@ -544,7 +485,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -558,13 +499,13 @@
                         window.location.href = '/bigestate/manage/list'
                         break;
                     case 1:
-                        window.location.href = '/estateManage/index'
+                        window.location.href = '/estatemanage/index'
                         break;
                     case 2:
                         window.location.href = '/estateframe/manage/list'
                         break;
                     case 3:
-                        window.location.href = '/dictionaryManage/index'
+                        window.location.href = '/dictionarymanage/index'
                         break;
                     case 4:
                         window.location.href = '/school/index'
@@ -622,7 +563,7 @@
                     this.$message.error('学校地址不得为空');
                     return
                 }
-                if(this.featureLabel.indexOf('九年') != -1 && this.featureLabel.indexOf('十二年') != -1){
+                if(this.featureLabel.indexOf('九年一贯') != -1 && this.featureLabel.indexOf('十二年一贯') != -1){
                     this.$message.error('九年/十二年只能二选一');
                     return
                 }
@@ -630,16 +571,18 @@
                 let data = {};
                 let model = {};
                 let imgs = getImages();
-
+                model.cityID = this.cityID;
                 model.districtID = this.districtID;
                 model.awardsInfo = this.awardsInfo;
                 model.enrollmentScore = this.enrollmentScore;
                 model.enrollmentTel = this.enrollmentTel;
+                model.featureLabel = '';
                 for (let i = 0; i < this.featureLabel.length; i++) {
-                    model.featureLabel += this.featureLabel[i];
+                    model.featureLabel += this.featureLabel[i].toString() + ',';
                 }
-
-
+                if(this.featureLabel.length > 0){
+                    model.featureLabel = model.featureLabel.substring(0,model.featureLabel.length - 1)
+                }
                 model.gscopeID = this.gscopeID;
                 model.headMasterInfo = this.headMasterInfo;
                 model.latitudes = this.jwd.split(",")[0];
@@ -651,6 +594,7 @@
                 model.schoolImgs = imgs;
                 model.schoolInfo = this.schoolInfo;
                 model.schoolName = this.schoolName;
+                model.schoolShortName = this.schoolShortName;
                 model.schoolProperty = this.schoolProperty;
                 model.sequence = this.sequence;
                 model.schoolType = this.schoolType;
@@ -666,6 +610,7 @@
                             message: '添加成功！',
                             type: 'success'
                         });
+                        window.location.href="/school/index"
                     }
                 ).catch(
                     response => {

@@ -432,6 +432,10 @@ body {
     width: 200px;
 }
 
+.layui-layer-mergeBuildingHtml td{
+    height: 40px;
+}
+
 #main-bottom-btns-edit {
     width: 56px;
     height: 26px;
