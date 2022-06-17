@@ -58,6 +58,10 @@ public enum OperationItemEnum  {
      * */
     Store("Store","门店", 2000),
     /**
+     * 楼书
+     * */
+    EstateFile("EstateFile","楼书", 260),
+    /**
      * 导出清洗数据
      * */
     ExportCleanData("ExportCleanData","导出清洗数据", 210),

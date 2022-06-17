@@ -65,6 +65,10 @@ public enum OpertionTypeEnum {
      * 关联户型图
      */
     RelatedFamilyDiagram("RelatedFamilyDiagram", "关联户型图", 130),
+    /**
+     * 编辑
+     */
+    Edit("Edit", "编辑", 140),
     ;
 
     private Integer value;
