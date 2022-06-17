@@ -15,6 +15,11 @@ $(function () {
     else {
         bindCity(false,null,$("select[name='cityID']")[0]);
         bindCommunity(bigestateID);
+        if(bigestateID!=null){
+            queryCommunityDetail(bigestateID, function (data) {
+                renderCommunityDetail(data);
+            });
+        }
     }
 
     layui.use('form', function () {
@@ -50,7 +55,18 @@ $(function () {
     });
 })
 
-
+var renderCommunityDetail = function (data) {
+    $("#estateName").val(data.result.estateName);
+    $("#estateAlias").val(data.result.estateAlias);
+    $("#detailAddress").val(data.result.detailAddress);
+    $("#landNumber").val(data.result.landNumber);
+    bindCity(false, data.result.cityID,$("select[name='cityID']")[0]);
+    bindDistrict(false,data.result.cityID, data.result.districtID,$("select[name='districtID']")[0]);
+    bindWebDistrict(false,data.result.cityID, data.result.webDistrictID,$("select[name='webDistrictID']")[0]);
+    bindBusinessZone(false,data.result.webDistrictID, data.result.zoneID,$("select[name='zoneID']")[0])
+    bindGscope(false,data.result.districtID, data.result.gscopeID,$("select[name='gscopeID']")[0]);
+    bindPropertyUsageValue($(".propertyUsage"),data);
+}
 
 var render=function (data){
     $("#estateAlias").val(data.result.estateAlias);
@@ -94,11 +110,7 @@ var render=function (data){
     });
 }
 
-var queryEstateFrameDetail=function (estateID,callback) {
-    ajaxDataResult($,"/estateframe/detail", {"estateId":estateID},function (data) {
-        callback(data);
-    })
-}
+
 
 
 var bindCommunity=function(value){

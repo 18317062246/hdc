@@ -97,6 +97,8 @@ public class CommunityInfoView {
 
     public Integer businessDistrictID;
 
+    public String businessDistrictName;
+
     /**
      * 创建日期(时间戳)
      **/

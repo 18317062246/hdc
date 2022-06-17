@@ -67,9 +67,5 @@ var renderCommunityDetail = function (data) {
 
 
 
-var queryCommunityDetail = function (estateID, callback) {
-    ajaxDataResult($, "/estateframe/detail", {"estateId": estateID}, function (data) {
-        callback(data);
-    })
-}
+
 

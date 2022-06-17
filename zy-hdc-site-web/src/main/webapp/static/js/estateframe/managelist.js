@@ -9,7 +9,7 @@ var tempWebDistrictID = "";
 var cityIDStr="selectCity",districtIDStr="selectDistrict",webDistrictIDStr="selectWebDistrict",zoneIDStr="selectZone",gscopeIDStr="selectGscope";
 $(function () {
     var estateID = getQueryString("estateID");
-    bindCity(false,null,$("select[name='selectCity']")[0]);
+    bindCity(false,440300,$("select[name='selectCity']")[0],true);
     bindSelectPropertyUsage();
     queryEstateFrameInfoList(null, null, render);
     $("#btnSearch").click(function () {

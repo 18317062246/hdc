@@ -70,8 +70,8 @@
                                         </div>
 
                                         <div class="layui-inline marginRight">
-                                            <p class="lableTop">宗地号：</p>
-                                            <input id="landNumber" name="landNumber" type="text" placeholder=""
+                                            <p class="lableTop" style="visibility: hidden">占位：</p>
+                                            <input id="" name="" style="visibility: hidden" type="text" placeholder=""
                                                    class="layui-input block-input"/>
 
                                             <p class="lableTop">板块：</p>
@@ -98,6 +98,11 @@
                                     <div class="layui-inline">
                                         <p class="lableTop">楼盘别名：</p>
                                         <input id="estateAlias" name="estateAlias" type="text" placeholder=""
+                                               class="layui-input block-input"/>
+                                    </div>
+                                    <div class="layui-inline">
+                                        <p class="lableTop">宗地号：</p>
+                                        <input id="landNumber" name="landNumber" type="text" placeholder=""
                                                class="layui-input block-input"/>
                                     </div>
 

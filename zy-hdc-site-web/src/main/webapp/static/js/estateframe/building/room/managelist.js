@@ -364,7 +364,20 @@ var jumpRoomGroupByFloorList=function (obj,first,data) {
             //$("#tmpl1").tmpl(users).appendTo('#tmpl');
             $("#tmpl1").tmpl(data.data).appendTo('#tbodyRoomList');
 
-            $("#tmpl3").tmpl(data.data[0]).appendTo('#theadRoomList');
+            //console.log(111,data.data)
+
+
+            var l=0;
+            var tmpl3Data;
+            $(data.data).each(function (index, item) {
+                if(item.rooms.length>l){
+                    tmpl3Data=item;
+                    l=item.rooms.length;
+                }
+                //console.log("a",index,item.rooms.length);
+            })
+            //console.log(222,data.data[0])
+            $("#tmpl3").tmpl(tmpl3Data).appendTo('#theadRoomList');
         } else {
             var notHtml = "<tr><th><input type='checkbox' lay-skin='primary' name='vehicle' /></th><th>楼层</th></tr>";
             $(notHtml).appendTo("#theadRoomList");

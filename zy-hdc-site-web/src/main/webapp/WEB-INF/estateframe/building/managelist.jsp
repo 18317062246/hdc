@@ -149,7 +149,7 @@
 <!-- 转移房间或车位 -->
 <script type="text/x-jquery-tmpl" class="transferRoomHtml">
                             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: 35px auto;">
-                                <div style="width: 320px;margin: 0 auto">
+                                <div style="width: 440px;margin: 0 auto">
                                     <div style="margin-top: 5px">请选择楼盘<span style="color:red">（必填）</span></div>
                                     <div style="display: flex;margin-top: 5px">
                                         <div class="layui-inline selects-div-superlarge">
@@ -175,7 +175,7 @@
 <!-- 转移栋座 -->
 <script type="text/x-jquery-tmpl" class="transferBuildingHtml">
                             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: 35px auto;">
-                                <div style="width: 320px;margin: 0 auto">
+                                <div style="width: 440px;margin: 0 auto">
                                     <div style="margin-top: 5px">选中的栋座转移到</div>
                                     <div style="display: flex;margin-top: 5px">
                                         <div class="layui-inline selects-div-superlarge">
@@ -194,7 +194,7 @@
 <!-- 合并栋座 -->
 <script type="text/x-jquery-tmpl" class="mergeBuildingHtml">
                             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: 35px auto;">
-                                <div style="width: 320px;margin: 0 auto">
+                                <div style="width: 440px;margin: 0 auto">
                                     <div style="margin-top: 5px">选中的栋座合并到</div>
                                     <div style="display: flex;margin-top: 5px">
                                         <div class="layui-inline selects-div-superlarge">
@@ -826,7 +826,7 @@
                                             <p>生成楼层</p>
                                             <span>（必填）</span>
                                             <div class="inputBoxTwo">
-                                                <input type="text" placeholder="" class="layui-input inputStyle" id="floorName" name="floorName"/>
+                                                <input type="text" placeholder="" class="layui-input inputStyle" lay-verify="required" id="floorName" name="floorName"/>
                                                 <p class="square">层</p>
                                             </div>
                                         </div>
@@ -836,7 +836,7 @@
                                             <p>物业用途</p>
                                             <span>（必填）</span>
                                             <div class="inputBoxTwo xzlc" style="margin-left: 18px;">
-                                                <select class="selects" name="propertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
+                                                <select class="selects" name="propertyUsage" id="selectPropertyUsage" lay-verify="required" lay-filter="selectPropertyUsage">
                                                     <option value="">物业类型</option>
                                                 </select>
                                             </div>
@@ -845,8 +845,9 @@
                                     <div class="inputBox-two" >
                                         <div class="layui-inline inputWidth">
                                             <p>划盘用途</p>
+                                            <span>（必填）</span>
                                             <div class="inputBoxTwo xzlc" style="margin-left: 18px;">
-                                                <select class="selects" name="estateBusinessType" id="selectEstateBusinessType" lay-verify="" lay-filter="selectEstateBusinessType">
+                                                <select class="selects" name="estateBusinessType" id="selectEstateBusinessType" lay-verify="required" lay-filter="selectEstateBusinessType">
                                                     <option value="">划盘用途</option>
                                                 </select>
                                             </div>
@@ -971,12 +972,12 @@
                                     </div>
 
                         </td>
-                        <td class="edit" buildingid="{{= buildingID}}">{{= buildingName}}</td>
+                        <td class="edit editFloor" buildingid="{{= buildingID}}">{{= buildingName}}</td>
                         <td>{{= propertyUsage}}</td>
                         <td>{{= buildingTypeName}}</td>
                         <td>{{= estateBusinessType}}</td>
                         <td>{{= startFloor}}</td>
-                        <td class="edit" buildingid="{{= buildingID}}">{{= totalFloors}}</td>
+                        <td class="edit sumFloor" buildingid="{{= buildingID}}">{{= totalFloors}}</td>
                         <td>{{= elevatorNumber}}/{{= elevatorRoomNumber}}</td>
                         <td>{{= completeYear}}</td>
                         <td>{{= stairTypeName}}</td>

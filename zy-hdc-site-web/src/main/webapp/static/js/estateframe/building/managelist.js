@@ -4,6 +4,7 @@ var pageSize = 20;
 var tempTotalCount = -1;
 var radioIndex = 0
 var deleteflag=false;
+var bigestateID ;
 $(function () {
 
     //分页初始化
@@ -22,6 +23,7 @@ $(function () {
     });
     var estateID = getQueryString("estateID");
     queryEstateFrameDetail(estateID, function (data) {
+        bigestateID=data.result.parentEstateID
         renderEstateFrameDetail(data);
     });
 
@@ -1540,8 +1542,16 @@ var addBuildingHtmlPic = function () {
 
     bindSelectEstateBusinessType("estateBusinessType["+radioIndex+"]");
 
-    var sname='completeYear['+radioIndex+']';
-    bindDate("input[name='"+sname+"']");
+    var completeYearName='completeYear['+radioIndex+']';
+    bindDate("input[name='"+completeYearName+"']",function () {
+        queryCommunityDetail(bigestateID, function (data) {
+            console.log(333,bigestateID,$("input[id='"+completeYearName+"']"))
+            $("input[id='"+completeYearName+"']").val(data.result.completeYear)
+        });
+    });
+
+
+
 
     layui.use('form', function () {
         var $ = layui.jquery,
@@ -1568,9 +1578,8 @@ var addBuildingHtmlPic = function () {
 
         form.render('select'); //刷新select选择框渲染
         form.render('radio');
-
-
     });
+
 
     radioIndex = radioIndex + 1;
 }
@@ -1603,11 +1612,7 @@ var renderEstateFrameDetail = function (data) {
     $("#estateCode").text(data.result.estateCode);
 
 }
-var queryEstateFrameDetail = function (estateID, callback) {
-    ajaxDataResult($, "/estateframe/detail", {"estateId": estateID}, function (data) {
-        callback(data);
-    })
-}
+
 //楼盘框架详情
 
 
