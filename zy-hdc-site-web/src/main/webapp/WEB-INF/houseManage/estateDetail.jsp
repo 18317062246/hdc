@@ -450,7 +450,7 @@
                                         </el-descriptions-item>
                                     </el-descriptions>
                                 </el-tab-pane>
-                                <el-tab-pane label="地铁线图" name="dtxl">
+                                <el-tab-pane label="地铁线路" name="dtxl">
                                     <el-row>
                                         <el-col :span="24" :push="20">
                                             <el-button type="danger" v-if="!isEstateFromDisabled" size="mini" @click="saveEstate(estateFrom)" :disabled="isDisabled">保存</el-button>
@@ -1062,6 +1062,8 @@
                                 })
                             }
                             this.estateFrom = data.result;
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -1105,6 +1107,8 @@
                                    this.srcList.push(item.imgPath);
                                })
                            }
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -1128,6 +1132,8 @@
                                     this.srcList.push(item.imgPath);
                                 })
                             }
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -1161,6 +1167,8 @@
                             this.houseTypeImgFrom.estateID = this.estateId;
                             this.houseTypeImgFrom.imgPath = data.result.fileUrl;
                             this.addSingleHouseTypeImg(this.houseTypeImgFrom);
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -1181,6 +1189,8 @@
                             this.estateImgFrom.estateID = this.estateId;
                             this.estateImgFrom.imgPath = data.result.fileUrl;
                             this.addEstateImg(this.estateImgFrom);
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -1202,6 +1212,8 @@
                             this.estateFileFrom.estateID = this.estateId;
                             this.estateFileFrom.filePath = data.result.fileUrl;
                             this.addEstateFile(this.estateFileFrom);
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -1461,8 +1473,12 @@
                 const url = '/estateframe/building/floor/detail';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.buildingFloorForm = result;
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.buildingFloorForm = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1572,16 +1588,20 @@
                 const url = '/estatemanage/getBuildingById';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data;
-                        this.buildingForm = result.result;
-                        let buildingSchools = result.result.buildingSchools;
-                        let buildingSchoolIds = [];
-                        if (buildingSchools.length > 0) {
-                            this.buildingSchoolOptions = buildingSchools;
-                            buildingSchools.forEach((item,index) =>{
-                                buildingSchoolIds.push(item.schoolID);
-                            })
-                            this.buildingForm.buildingSchoolIds = buildingSchoolIds;
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.buildingForm = data.result;
+                            let buildingSchools = data.result.buildingSchools;
+                            let buildingSchoolIds = [];
+                            if (buildingSchools.length > 0) {
+                                this.buildingSchoolOptions = buildingSchools;
+                                buildingSchools.forEach((item,index) =>{
+                                    buildingSchoolIds.push(item.schoolID);
+                                })
+                                this.buildingForm.buildingSchoolIds = buildingSchoolIds;
+                            }
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -1598,9 +1618,13 @@
                 const url = '/estatemanage/getBuildingFloorByBuildingId';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.tableBuildingDetailData = result;
-                        this.buildingForm.buildingName = buildingName;
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.tableBuildingDetailData = data.result;
+                            this.buildingForm.buildingName = buildingName;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1689,9 +1713,13 @@
                 const url = '/estatemanage/searchBuilding';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.tableBuildingData = result.list;
-                        this.buildingPoTotal = result.total;
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.tableBuildingData = data.result.list;
+                            this.buildingPoTotal = data.result.total;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1706,8 +1734,12 @@
                 const url = '/estatemanage/getEstateSchoolByEstateId';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.schoolData = result;
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.schoolData = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1722,8 +1754,12 @@
                 const url = '/estatemanage/getEstateFileByEstateId';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.tableEstateFileData = result;
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.tableEstateFileData = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1741,7 +1777,11 @@
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
-                        this.heatingTypes = data.result;
+                        if (data.resultNo == 0) {
+                            this.heatingTypes = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1759,7 +1799,11 @@
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
-                        this.airConditioningTypes = data.result;
+                        if (data.resultNo == 0) {
+                            this.airConditioningTypes = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1776,7 +1820,11 @@
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
-                        this.propertyLevels = data.result;
+                        if (data.resultNo == 0) {
+                            this.propertyLevels = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1794,7 +1842,11 @@
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
-                        this.architectureTypes = data.result;
+                        if (data.resultNo == 0) {
+                            this.architectureTypes = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1810,8 +1862,12 @@
                 const url = '/dictionarymanage/line/searchLine';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.lineOptions = result;
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.lineOptions = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1832,8 +1888,12 @@
                 const url = '/dictionarymanage/station/searchStation';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.stationOptions = result.list;
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.stationOptions = data.result.list;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1851,7 +1911,11 @@
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
-                        this.stairTypes = data.result;
+                        if (data.resultNo == 0) {
+                            this.stairTypes = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1906,7 +1970,11 @@
                         axios.post(url, datas).then(
                             response => {
                                 const data = response.data;
-                                this.estateSchools = data.result.list;
+                                if (data.resultNo == 0) {
+                                    this.estateSchools = data.result.list;
+                                } else {
+                                    this.$message.error(data.message);
+                                }
                             }
                         ).catch(
                             response => {
@@ -1932,7 +2000,11 @@
                         axios.post(url, datas).then(
                             response => {
                                 const data = response.data;
-                                this.buildingSchoolOptions = data.result.list;
+                                if (data.resultNo == 0) {
+                                    this.buildingSchoolOptions = data.result.list;
+                                } else {
+                                    this.$message.error(data.message);
+                                }
                             }
                         ).catch(
                             response => {

@@ -336,7 +336,11 @@
                         axios.post(url, datas).then(
                             response => {
                                 const data = response.data;
-                                this.schoolOptions = data.result.list;
+                                if (data.resultNo == 0){
+                                    this.schoolOptions = data.result.list;
+                                } else {
+                                    this.$message.error(data.message);
+                                }
                             }
                         ).catch(
                             response => {
