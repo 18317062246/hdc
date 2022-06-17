@@ -61,6 +61,7 @@ public enum OperationItemEnum  {
      * 楼书
      * */
     EstateFile("EstateFile","楼书", 260),
+    EstateAdvantage("EstateFile","楼盘优势", 270),
     /**
      * 导出清洗数据
      * */

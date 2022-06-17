@@ -845,7 +845,9 @@ public class EstateService {
         }
 
         try {
-            return estateDao.deleteEstateFile(request.getEstateFileID()) > 0;
+            int result = estateDao.deleteEstateFile(request.getEstateFileID());
+            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateFile, OpertionTypeEnum.Delete, "删除楼盘文书："+request.getEstateFileID().toString());
+            return result > 0;
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());
             throw new RuntimeException(throwable);
@@ -860,7 +862,9 @@ public class EstateService {
             return false;
         }
         try {
-            return estateDao.addEstateFile(request.getEstateFilePo()) > 0;
+            int result = estateDao.addEstateFile(request.getEstateFilePo());
+            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateFile, OpertionTypeEnum.Add, String.format("新增楼盘文书%s %s", request.getEstateFilePo().getEstateID(), request.getEstateFilePo().getFileTitle()));
+            return result > 0;
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());
             throw new RuntimeException(throwable);
@@ -877,8 +881,11 @@ public class EstateService {
         int result = 0;
         if (estateDao.containsEstateAdditionInfo(request.getEstateId()) > 0) {
             result = estateDao.updateEstateAdvantage(request.getEstateId(), request.getEstateAdvantage());
-        }else {
+            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateAdvantage, OpertionTypeEnum.Add, String.format("新增楼盘优势 %s", request.getEstateId()));
+
+        } else {
             result = estateDao.addEstateAdvantage(request.getEstateId(), request.getEstateAdvantage());
+            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateAdvantage, OpertionTypeEnum.Edit, String.format("修改楼盘优势 %s", request.getEstateId()));
         }
         return result > 0;
     }
