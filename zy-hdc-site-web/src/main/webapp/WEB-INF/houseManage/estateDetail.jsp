@@ -12,9 +12,7 @@
 <body>
 <div id="estateDetail">
     <el-container>
-        <el-header style="height: 30px;background-color: #FFFFFF">
-            <img src="/static/img/maxPic.png" style="width: 40px">
-        </el-header>
+        <jsp:include page="../include/header.jsp"/>
         <el-container class="el-container">
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
@@ -70,15 +68,15 @@
                             <div class="middle-bottom">
                                 <div class="title-one">端口房源对应名称</div>
                                 <div class="title-two">
-                                    新浪：
-                                    <div>搜房：</div>
-                                    <div>安居客：</div>
+                                    <span style="margin-right: 15px" v-for="(item,index) in estateFrom.estatePeerCompanyEstates" :key="index">
+                                        {{item.peerEstate}}
+                                    </span>
                                 </div>
-                                <div style="margin-left: 10px">
-                                    <el-tag :type="estateFrom.showInWeb =='true' ? 'warning' : 'info'">官网显示</el-tag>
-                                    <el-tag :type="estateFrom.isOnlyRent =='true' ? 'warning' : 'info'">只租不售</el-tag>
-                                    <el-tag :type="estateFrom.noPublic =='true' ? 'warning' : 'info'">禁止放盘</el-tag>
-                                    <el-tag :type="estateFrom.isEstateImgLock =='true' ? 'warning' : 'info'">小区图锁定</el-tag>
+                                <div>
+                                    <el-tag style="margin-left: 10px" :type="estateFrom.showInWeb =='true' ? 'warning' : 'info'">官网显示</el-tag>
+                                    <el-tag style="margin-left: 10px" :type="estateFrom.isOnlyRent =='true' ? 'warning' : 'info'">只租不售</el-tag>
+                                    <el-tag style="margin-left: 10px" :type="estateFrom.noPublic =='true' ? 'warning' : 'info'">禁止放盘</el-tag>
+                                    <el-tag style="margin-left: 10px" :type="estateFrom.isEstateImgLock =='true' ? 'warning' : 'info'">小区图锁定</el-tag>
                                 </div>
                             </div>
                         </div>
@@ -92,9 +90,9 @@
                                             <el-button type="danger" size="mini" @click="editEstate" v-else>编辑</el-button>
                                         </el-col>
                                     </el-row>
-                                    <el-form :model="estateFrom" :disabled="isEstateFromDisabled" ref="estateFromRef">
-                                        <el-row :gutter="10">
-                                            <el-col :span="4">
+                                    <el-form :model="estateFrom" :disabled="isEstateFromDisabled" ref="estateFromRef" label-width="auto">
+                                        <el-row :gutter="20">
+                                            <el-col :span="5">
                                                 <el-form-item label="建筑类型:">
                                                     <el-select v-model="estateFrom.architectureType" clearable placeholder="请选择">
                                                         <el-option
@@ -106,7 +104,7 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="建筑结构:">
                                                     <el-select v-model="estateFrom.architecturalStructure" clearable placeholder="请选择">
                                                         <el-option
@@ -118,23 +116,23 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="建筑面积:">
-                                                    <el-input v-model="estateFrom.buildingArea" style="width: 100%">
+                                                    <el-input v-model="estateFrom.buildingArea">
                                                         <template slot="append">平</template>
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="占地面积:">
-                                                    <el-input v-model="estateFrom.coverArea" style="width: 100%">
+                                                    <el-input v-model="estateFrom.coverArea">
                                                         <template slot="append">平</template>
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row :gutter="10">
-                                            <el-col :span="4">
+                                        <el-row :gutter="20">
+                                            <el-col :span="5">
                                                 <el-form-item label="产证地址:">
                                                     <el-input
                                                             type="textarea"
@@ -144,67 +142,67 @@
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="产权年限:">
                                                     <el-input v-model="estateFrom.propertyRightYears" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="车位数量:">
                                                     <el-input v-model="estateFrom.parkingSpace" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="停车费:">
-                                                    <el-input v-model="estateFrom.parkingFee" style="width: 100%">
+                                                    <el-input v-model="estateFrom.parkingFee">
                                                         <template slot="append">元/月</template>
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row :gutter="10">
-                                            <el-col :span="4">
+                                        <el-row :gutter="20">
+                                            <el-col :span="5">
                                                 <el-form-item label="开发商:">
                                                     <el-input v-model="estateFrom.developer" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="绿化率:">
                                                     <el-input v-model="estateFrom.greeningRate" placeholder="请输入内容">
                                                         <template slot="append">%</template>
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="容积率:">
                                                     <el-input v-model="estateFrom.floorRate" placeholder="请输入内容">
                                                         <template slot="append">%</template>
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="经度:">
                                                     <el-input v-model="estateFrom.longitudes" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row :gutter="10">
-                                            <el-col :span="4">
+                                        <el-row :gutter="20">
+                                            <el-col :span="5">
                                                 <el-form-item label="纬度:">
                                                     <el-input v-model="estateFrom.latitudes" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="物业公司:">
                                                     <el-input v-model="estateFrom.propertyCompany" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="物业电话:">
                                                     <el-input v-model="estateFrom.propertyCompanyTel" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="管理费:">
                                                     <el-input v-model="estateFrom.propertyManagementFeeDesc" placeholder="请输入内容">
                                                         <template slot="append">元/m²/月</template>
@@ -212,8 +210,8 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row :gutter="10">
-                                            <el-col :span="4">
+                                        <el-row :gutter="20">
+                                            <el-col :span="5">
                                                 <el-form-item label="供暖类型:">
                                                     <el-select v-model="estateFrom.heatingType" clearable placeholder="请选择">
                                                         <el-option
@@ -225,7 +223,7 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="用水类型:">
                                                     <el-select v-model="estateFrom.waterType" clearable placeholder="请选择">
                                                         <el-option label="民水" value="民水"></el-option>
@@ -233,7 +231,7 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="用电类型:">
                                                     <el-select v-model="estateFrom.electricityType" clearable placeholder="请选择">
                                                         <el-option label="民电" value="民电"></el-option>
@@ -241,14 +239,14 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="燃气:">
                                                     <el-input v-model="estateFrom.gasType" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
                                         <el-row>
-                                            <el-col :span="16">
+                                            <el-col :span="20">
                                                 <el-form-item label="楼盘概况:">
                                                     <el-input
                                                             type="textarea"
@@ -269,9 +267,9 @@
                                             <el-button type="danger" size="mini" @click="editEstate" v-else>编辑</el-button>
                                         </el-col>
                                     </el-row>
-                                    <el-form :model="estateFrom" :disabled="isEstateFromDisabled" ref="estateFromRef">
-                                        <el-row :gutter="10">
-                                            <el-col :span="4">
+                                    <el-form :model="estateFrom" :disabled="isEstateFromDisabled" ref="estateFromRef" label-width="auto">
+                                        <el-row :gutter="20">
+                                            <el-col :span="5">
                                                 <el-form-item label="物业等级:">
                                                     <el-select v-model="estateFrom.uplinkInfo.propertyLevel" clearable placeholder="请选择">
                                                         <el-option
@@ -283,34 +281,29 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="土地用途:">
                                                     <el-input v-model="estateFrom.landUsage" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="电梯品牌:">
                                                     <el-input v-model="estateFrom.uplinkInfo.elevatorBrand" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="网络:">
                                                     <el-input v-model="estateFrom.uplinkInfo.network" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row :gutter="10">
-                                            <el-col :span="4">
+                                        <el-row :gutter="20">
+                                            <el-col :span="5">
                                                 <el-form-item label="外墙:">
                                                     <el-input v-model="estateFrom.uplinkInfo.wallOut" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
-                                                <el-form-item label="空调系统:">
-                                                    <el-input v-model="estateFrom.uplinkInfo.elevatorBrand" placeholder="请输入内容"></el-input>
-                                                </el-form-item>
-                                            </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="空调类型:">
                                                     <el-select v-model="estateFrom.uplinkInfo.airConditioningType" clearable placeholder="请选择">
                                                         <el-option
@@ -322,25 +315,25 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="空调加班费:">
                                                     <el-input v-model="estateFrom.uplinkInfo.airFeeDesc" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                        </el-row>
-                                        <el-row :gutter="10">
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="空调计费方式:">
                                                     <el-input v-model="estateFrom.uplinkInfo.airConditioning" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                        </el-row>
+                                        <el-row :gutter="20">
+                                            <el-col :span="5">
                                                 <el-form-item label="空调开放时间:">
-                                                    <el-input v-model="estateFrom.uplinkInfo.elevatorBrand" placeholder="请输入内容">
+                                                    <el-input v-model="estateFrom.uplinkInfo.airConditioningOpenTime" placeholder="请输入内容">
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="可注册公司:">
                                                     <el-select v-model="estateFrom.uplinkInfo.isRegisterCompany" clearable placeholder="请选择">
                                                         <el-option
@@ -352,23 +345,23 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="商业总层:">
                                                     <el-input v-model="estateFrom.uplinkInfo.businessFloorAll" placeholder="请输入内容">
                                                         <template slot="append">层</template>
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
-                                        </el-row>
-                                        <el-row :gutter="10">
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="标准层高:">
                                                     <el-input v-model="estateFrom.uplinkInfo.floorHight" placeholder="请输入内容">
                                                         <template slot="append">米</template>
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                        </el-row>
+                                        <el-row :gutter="20">
+                                            <el-col :span="5">
                                                 <el-form-item label="标准层面积:">
                                                     <el-input v-model="estateFrom.uplinkInfo.floorArea" placeholder="请输入内容">
                                                         <template slot="append">平</template>
@@ -377,7 +370,7 @@
                                             </el-col>
                                         </el-row>
                                         <el-row>
-                                            <el-col :span="16">
+                                            <el-col :span="20">
                                                 <el-form-item label="备注:">
                                                     <el-input
                                                             type="textarea"
@@ -452,8 +445,15 @@
                                         </el-descriptions-item>
                                     </el-descriptions>
                                 </el-tab-pane>
-                                <el-tab-pane label="地铁线图" name="dtxl">
-                                    <el-form :model="item" :inline="true" v-for="(item,index) in estateFrom.estateStations" :key="index">
+                                <el-tab-pane label="地铁线路" name="dtxl">
+                                    <el-row>
+                                        <el-col :span="24" :push="20">
+                                            <el-button type="danger" v-if="!isEstateFromDisabled" size="mini" @click="saveEstate(estateFrom)" :disabled="isDisabled">保存</el-button>
+                                            <el-button @click="cancelEditEstate" v-if="!isEstateFromDisabled" size="mini">取消</el-button>
+                                            <el-button type="danger" size="mini" @click="editEstate" v-else>编辑</el-button>
+                                        </el-col>
+                                    </el-row>
+                                    <el-form :model="item" :disabled="isEstateFromDisabled" :inline="true" v-for="(item,index) in estateFrom.estateStations" :key="index">
                                         <el-row type="flex">
                                             <el-col>
                                                 <el-form-item label="线路:">
@@ -468,8 +468,7 @@
                                                     </el-select>
                                                 </el-form-item>
                                                 <el-form-item label="站点:">
-                                                    <el-select v-model="item.stationName" clearable placeholder="请选择"
-                                                               visible-change="searchStationType(item.lineID)">
+                                                    <el-select v-model="item.stationID" clearable placeholder="请选择">
                                                         <el-option
                                                                 v-for="station in stationOptions"
                                                                 :key="station.stationID"
@@ -798,6 +797,7 @@
                     estateName: '',
                     architectureType: '',
                     architecturalStructure: [],
+                    estatePeerCompanyEstates: [],
                     buildingArea: '',
                     coverArea: '',
                     certAddress: '',
@@ -838,6 +838,7 @@
                     isEstateImgLock: '',
                     estateWebName: '',
                     landUsage: '',
+                    stationIds: [],
                     estateStations: [],
                     estateDESC: '',
                     uplinkInfo: {
@@ -976,10 +977,14 @@
                 this.isEstateFromDisabled = false;
             },
             saveEstate(model) {
-                this.isDisabled = true
+                this.isDisabled = true;
+                model.estateStations.forEach((k,index) => {
+                    model.stationIds.push(k.stationID)
+                })
                 let datas = {
                     model
                 }
+                console.log(datas);
                 const url = '/estatemanage/editEstate';
                 axios.post(url, datas).then(
                     response => {
@@ -1030,13 +1035,18 @@
                                     businessFloorAll: '',
                                     floorHight: '',
                                     floorArea: ''
-                                };
+                                }
                             };
                             if (data.result.defaultImg == null) {
                                 data.result.defaultImg = {
                                     imgPath: ''
-                                };
+                                }
                             };
+
+                            if (data.result.stationIds == null) {
+                                data.result.stationIds = []
+                            };
+
                             if (data.result.estateStations.length == 0) {
                                 data.result.estateStations.push({
                                     estateID: this.estateId,
@@ -1044,9 +1054,11 @@
                                     lineName: '',
                                     stationID: '',
                                     stationName: ''
-                                });
+                                })
                             }
                             this.estateFrom = data.result;
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -1090,6 +1102,8 @@
                                    this.srcList.push(item.imgPath);
                                })
                            }
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -1113,6 +1127,8 @@
                                     this.srcList.push(item.imgPath);
                                 })
                             }
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -1146,6 +1162,8 @@
                             this.houseTypeImgFrom.estateID = this.estateId;
                             this.houseTypeImgFrom.imgPath = data.result.fileUrl;
                             this.addSingleHouseTypeImg(this.houseTypeImgFrom);
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -1166,6 +1184,8 @@
                             this.estateImgFrom.estateID = this.estateId;
                             this.estateImgFrom.imgPath = data.result.fileUrl;
                             this.addEstateImg(this.estateImgFrom);
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -1187,6 +1207,8 @@
                             this.estateFileFrom.estateID = this.estateId;
                             this.estateFileFrom.filePath = data.result.fileUrl;
                             this.addEstateFile(this.estateFileFrom);
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -1446,8 +1468,12 @@
                 const url = '/estateframe/building/floor/detail';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.buildingFloorForm = result;
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.buildingFloorForm = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1557,16 +1583,20 @@
                 const url = '/estatemanage/getBuildingById';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data;
-                        this.buildingForm = result.result;
-                        let buildingSchools = result.result.buildingSchools;
-                        let buildingSchoolIds = [];
-                        if (buildingSchools.length > 0) {
-                            this.buildingSchoolOptions = buildingSchools;
-                            buildingSchools.forEach((item,index) =>{
-                                buildingSchoolIds.push(item.schoolID);
-                            })
-                            this.buildingForm.buildingSchoolIds = buildingSchoolIds;
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.buildingForm = data.result;
+                            let buildingSchools = data.result.buildingSchools;
+                            let buildingSchoolIds = [];
+                            if (buildingSchools.length > 0) {
+                                this.buildingSchoolOptions = buildingSchools;
+                                buildingSchools.forEach((item,index) =>{
+                                    buildingSchoolIds.push(item.schoolID);
+                                })
+                                this.buildingForm.buildingSchoolIds = buildingSchoolIds;
+                            }
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -1583,9 +1613,13 @@
                 const url = '/estatemanage/getBuildingFloorByBuildingId';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.tableBuildingDetailData = result;
-                        this.buildingForm.buildingName = buildingName;
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.tableBuildingDetailData = data.result;
+                            this.buildingForm.buildingName = buildingName;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1674,9 +1708,13 @@
                 const url = '/estatemanage/searchBuilding';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.tableBuildingData = result.list;
-                        this.buildingPoTotal = result.total;
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.tableBuildingData = data.result.list;
+                            this.buildingPoTotal = data.result.total;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1691,8 +1729,12 @@
                 const url = '/estatemanage/getEstateSchoolByEstateId';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.schoolData = result;
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.schoolData = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1707,8 +1749,12 @@
                 const url = '/estatemanage/getEstateFileByEstateId';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.tableEstateFileData = result;
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.tableEstateFileData = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1726,7 +1772,11 @@
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
-                        this.heatingTypes = data.result;
+                        if (data.resultNo == 0) {
+                            this.heatingTypes = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1744,7 +1794,11 @@
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
-                        this.airConditioningTypes = data.result;
+                        if (data.resultNo == 0) {
+                            this.airConditioningTypes = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1761,7 +1815,11 @@
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
-                        this.propertyLevels = data.result;
+                        if (data.resultNo == 0) {
+                            this.propertyLevels = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1779,7 +1837,11 @@
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
-                        this.architectureTypes = data.result;
+                        if (data.resultNo == 0) {
+                            this.architectureTypes = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1795,8 +1857,12 @@
                 const url = '/dictionarymanage/line/searchLine';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.lineOptions = result;
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.lineOptions = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1817,8 +1883,12 @@
                 const url = '/dictionarymanage/station/searchStation';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.stationOptions = result.list;
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.stationOptions = data.result.list;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1836,7 +1906,11 @@
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
-                        this.stairTypes = data.result;
+                        if (data.resultNo == 0) {
+                            this.stairTypes = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -1891,7 +1965,11 @@
                         axios.post(url, datas).then(
                             response => {
                                 const data = response.data;
-                                this.estateSchools = data.result.list;
+                                if (data.resultNo == 0) {
+                                    this.estateSchools = data.result.list;
+                                } else {
+                                    this.$message.error(data.message);
+                                }
                             }
                         ).catch(
                             response => {
@@ -1917,7 +1995,11 @@
                         axios.post(url, datas).then(
                             response => {
                                 const data = response.data;
-                                this.buildingSchoolOptions = data.result.list;
+                                if (data.resultNo == 0) {
+                                    this.buildingSchoolOptions = data.result.list;
+                                } else {
+                                    this.$message.error(data.message);
+                                }
                             }
                         ).catch(
                             response => {
@@ -1942,6 +2024,20 @@
             hoverEven(data) {
                 this.pickedIndex = data;
                 console.log(data)
+            },
+            userLogout(){
+                let datas = {
+                }
+                const url = '/User/logout';
+                axios.post(url, datas).then(
+                    response => {
+                        location.href = "/login";
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
             },
             jumpUrl(index) {
                 // 跳转

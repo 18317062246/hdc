@@ -626,3 +626,49 @@ EST_Estate_AdditionInfo
 楼盘优势 EstateAdvantage
 
 
+
+update [dbo].[CFG_EnumItem]  set ItemNo=20 where ItemName='数据字典参数' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='FunctionModule');
+update [dbo].[CFG_EnumItem]  set ItemNo=40 where ItemName='回收站' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='FunctionModule');
+update [dbo].[CFG_EnumItem]  set ItemNo=30 where ItemName='导出/入数据' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='FunctionModule');
+update [dbo].[CFG_EnumItem]  set ItemNo=10 where ItemName='楼盘管理' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='FunctionModule');
+update [dbo].[CFG_EnumItem]  set ItemNo=240	where ItemName='删除房源' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=160	where ItemName='医院' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=180	where ItemName='楼盘基本信息' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=100	where ItemName='学校' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=30	where ItemName='房间' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=170	where ItemName='公园绿地' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=20	where ItemName='栋座单元' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=120	where ItemName='地铁站点' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=110	where ItemName='地铁线路' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=2000	where ItemName='门店' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=50	where ItemName='行政区' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=40	where ItemName='周边设施' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=200	where ItemName='导入清洗数据' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=190	where ItemName='导入楼盘数据' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=90	where ItemName='临近主干道' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=130	where ItemName='地标' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=80	where ItemName='商圈' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=70	where ItemName='板块' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=220	where ItemName='恢复房源' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=150	where ItemName='大楼盘' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=140	where ItemName='环路' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=210	where ItemName='导出清洗数据' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=60	where ItemName='地理片区' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=10	where ItemName='楼盘' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+update [dbo].[CFG_EnumItem]  set ItemNo=260	where ItemName='楼书' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionItem');
+
+
+update [dbo].[CFG_EnumItem]  set ItemNo=90	where ItemName='导入' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionType');
+update [dbo].[CFG_EnumItem]  set ItemNo=60	where ItemName='锁定' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionType');
+update [dbo].[CFG_EnumItem]  set ItemNo=100	where ItemName='导出' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionType');
+update [dbo].[CFG_EnumItem]  set ItemNo=50	where ItemName='合并' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionType');
+update [dbo].[CFG_EnumItem]  set ItemNo=110	where ItemName='恢复' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionType');
+update [dbo].[CFG_EnumItem]  set ItemNo=30	where ItemName='删除' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionType');
+update [dbo].[CFG_EnumItem]  set ItemNo=10	where ItemName='新增' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionType');
+update [dbo].[CFG_EnumItem]  set ItemNo=70	where ItemName='解锁' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionType');
+update [dbo].[CFG_EnumItem]  set ItemNo=80	where ItemName='设置' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionType');
+update [dbo].[CFG_EnumItem]  set ItemNo=20	where ItemName='变更' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionType');
+update [dbo].[CFG_EnumItem]  set ItemNo=40	where ItemName='转移' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionType');
+update [dbo].[CFG_EnumItem]  set ItemNo=120	where ItemName='取消关联' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionType');
+update [dbo].[CFG_EnumItem]  set ItemNo=130	where ItemName='关联户型图' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionType');
+update [dbo].[CFG_EnumItem]  set ItemNo=140	where ItemName='编辑' and EnumID in (select  EnumID from [dbo].[CFG_Enum]  where enumname='OpertionType');
