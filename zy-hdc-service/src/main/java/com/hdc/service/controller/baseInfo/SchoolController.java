@@ -41,7 +41,7 @@ public class SchoolController {
     @ResponseBody
     public DataResult<SchoolPo> getSchoolById(@RequestBody GetSchoolByIdRequest request)
     {
-        if (aPermissionService.verifyPermissions(" nav.hdc.school.manager") == false) {
+        if (aPermissionService.verifyPermissions("nav.hdc.school.manager") == false) {
             throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
         }
         return DataResult.Success(schoolService.getSchoolById(request));
@@ -80,7 +80,7 @@ public class SchoolController {
     @PostMapping("searchSchool")
     @ResponseBody
     public DataResult<PageInfo<SchoolPo>> searchSchool(@RequestBody SearchSchoolRequest request) {
-        if (aPermissionService.verifyPermissions(" nav.hdc.school.manager") == false) {
+        if (aPermissionService.verifyPermissions("nav.hdc.school.manager") == false) {
             throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
         }
         return DataResult.Success(schoolService.searchSchool(request));

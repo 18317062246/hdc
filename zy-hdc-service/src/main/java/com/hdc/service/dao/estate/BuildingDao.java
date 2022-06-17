@@ -60,7 +60,15 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
 
     @Override
     public BuildingPo getById(Long buildingId) {
-        return buildingMapper.getById(buildingId);
+        BuildingPo po= buildingMapper.getById(buildingId);
+        if(po!=null)
+        {
+            if(po.getRoomNumber()==null)
+            {
+                po.setRoomNumber(0);
+            }
+        }
+        return po;
     }
 
     /**

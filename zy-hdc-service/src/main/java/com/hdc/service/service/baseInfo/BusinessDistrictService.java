@@ -9,6 +9,7 @@ import com.hdc.entity.enums.OperationItemEnum;
 import com.hdc.entity.enums.OpertionTypeEnum;
 import com.hdc.entity.po.baseInfo.BusinessDistrictPo;
 import com.hdc.entity.po.criteria.BusinessDistrictCriteria;
+import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.dao.baseInfo.BusinessDistrictDao;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
@@ -27,8 +28,8 @@ public class BusinessDistrictService {
     private BusinessDistrictDao businessDistrictDao;
     @Autowired
     private OperationLogService operationLogService;
-    @Resource
-    private AuthUserUtils authUserUtils;
+    @Autowired
+    private ServiceAppConfig serviceAppConfig;
 
     /**
      * 添加业务行政区
@@ -103,12 +104,18 @@ public class BusinessDistrictService {
     public List<BusinessDistrictPo> searchBusinessDistrict(GetAllBusinessDistrictRequest request) {
         BusinessDistrictCriteria criteria = new BusinessDistrictCriteria();
         BeanUtils.copyProperties(request, criteria);
+        if(criteria.getCityID()==null || criteria.getCityID()==0) {
+            criteria.setCityID(serviceAppConfig.cityId);
+        }
         return businessDistrictDao.searchByCriteria(criteria);
     }
 
     public PageInfo<BusinessDistrictPo> searchBusinessDistrict(SearchBusinessDistrictRequest request) {
         BusinessDistrictCriteria criteria = new BusinessDistrictCriteria();
         BeanUtils.copyProperties(request, criteria);
+        if(criteria.getCityID()==null || criteria.getCityID()==0) {
+            criteria.setCityID(serviceAppConfig.cityId);
+        }
         return businessDistrictDao.searchByCriteriaForPage(criteria);
     }
 
