@@ -394,9 +394,13 @@
                 const url = 'store/searchStore';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.tableStoreData = result.list;
-                        this.storeTotal = result.total;
+                        const data = response.data;
+                        if (data.resultNo == 0 ) {
+                            this.tableStoreData = data.result.list;
+                            this.storeTotal = data.result.total;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -413,9 +417,13 @@
                 const url = 'station/searchStation';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.tableStationData = result.list;
-                        this.stationTotal = result.total;
+                        const data = response.data;
+                        if (data.resultNo == 0 ) {
+                            this.tableStationData = data.result.list;
+                            this.stationTotal = data.result.total;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -433,9 +441,13 @@
                 const url = 'district/searchDistrict';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.tableData = result.list;
-                        this.districtTotal = result.total;
+                        const data = response.data;
+                        if (data.resultNo == 0 ) {
+                            this.tableData = data.result.list;
+                            this.districtTotal = data.result.total;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -453,9 +465,13 @@
                 const url = 'businessDistrict/searchBusinessDistrict';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.tableBusinessDistrictData = result.list;
-                        this.businessDistrictTotal = result.total;
+                        const data = response.data;
+                        if (data.resultNo == 0 ) {
+                            this.tableBusinessDistrictData = data.result.list;
+                            this.businessDistrictTotal = data.result.total;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -471,8 +487,12 @@
                 const url = 'line/searchLine';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.tableLineData = result;
+                        const data = response.data;
+                        if (data.resultNo == 0 ) {
+                            this.tableLineData = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -491,8 +511,12 @@
                 const url = 'regions/searchBusinessZone';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.tableRegionsData = result.list;
+                        const data = response.data;
+                        if (data.resultNo == 0 ) {
+                            this.tableRegionsData = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -521,9 +545,13 @@
                 const url = 'block/searchGScope';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.tableBlockData = result.list;
-                        this.blockTotal = result.total;
+                        const data = response.data;
+                        if (data.resultNo == 0 ) {
+                            this.tableBlockData = data.result.list;
+                            this.blockTotal = data.result.total;
+                        } else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -619,6 +647,8 @@
                         const data = response.data;
                         if (data.resultNo == 0) {
                             this.districtOptions = data.result
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -637,6 +667,8 @@
                         const data = response.data;
                         if (data.resultNo == 0) {
                             this.districtDistrictOptions = data.result
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -655,6 +687,8 @@
                         const data = response.data;
                         if (data.resultNo == 0) {
                             this.gScopeOptions = data.result
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -819,6 +853,8 @@
                             this.storeForm.statusString = data.result.status == "0" ? "营运" : data.result.status == "1" ? "休眠" : data.result.status == "2" ? "撤铺" : "";
                             this.storeForm.centaBoxSwitchString = data.result.centaBoxSwitch ? "是" : "否";
                             this.storeForm.houseListString = esName;
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -847,6 +883,8 @@
                         const data = response.data;
                         if (data.resultNo == 0) {
                             this.lineForm = data.result
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -924,6 +962,8 @@
                         const data = response.data;
                         if (data.resultNo == 0) {
                             this.stationForm = data.result
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -947,6 +987,8 @@
                         const data = response.data;
                         if (data.resultNo == 0) {
                             this.districtForm = data.result
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -977,6 +1019,8 @@
                         if (data.resultNo == 0) {
                             this.blockForm = data.result;
                             this.blockForm.showInWebString = data.result.showInWeb ? '是' : '否';
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -1128,6 +1172,8 @@
                         const data = response.data;
                         if (data.resultNo == 0) {
                             this.regionsForm = data.result
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -1236,6 +1282,8 @@
                         const data = response.data;
                         if (data.resultNo == 0) {
                             this.businessDistrictForm = data.result
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -1262,6 +1310,8 @@
                             }
                             this.editBaseInfoFormVisible = true;
                             this.baseInfoForms = data.result
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
