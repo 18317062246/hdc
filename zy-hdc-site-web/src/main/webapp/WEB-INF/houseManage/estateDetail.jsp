@@ -90,9 +90,9 @@
                                             <el-button type="danger" size="mini" @click="editEstate" v-else>编辑</el-button>
                                         </el-col>
                                     </el-row>
-                                    <el-form :model="estateFrom" :disabled="isEstateFromDisabled" ref="estateFromRef">
-                                        <el-row :gutter="10">
-                                            <el-col :span="4">
+                                    <el-form :model="estateFrom" :disabled="isEstateFromDisabled" ref="estateFromRef" label-width="auto">
+                                        <el-row :gutter="20">
+                                            <el-col :span="5">
                                                 <el-form-item label="建筑类型:">
                                                     <el-select v-model="estateFrom.architectureType" clearable placeholder="请选择">
                                                         <el-option
@@ -104,7 +104,7 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="建筑结构:">
                                                     <el-select v-model="estateFrom.architecturalStructure" clearable placeholder="请选择">
                                                         <el-option
@@ -116,23 +116,23 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="建筑面积:">
-                                                    <el-input v-model="estateFrom.buildingArea" style="width: 100%">
+                                                    <el-input v-model="estateFrom.buildingArea">
                                                         <template slot="append">平</template>
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="占地面积:">
-                                                    <el-input v-model="estateFrom.coverArea" style="width: 100%">
+                                                    <el-input v-model="estateFrom.coverArea">
                                                         <template slot="append">平</template>
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row :gutter="10">
-                                            <el-col :span="4">
+                                        <el-row :gutter="20">
+                                            <el-col :span="5">
                                                 <el-form-item label="产证地址:">
                                                     <el-input
                                                             type="textarea"
@@ -142,67 +142,67 @@
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="产权年限:">
                                                     <el-input v-model="estateFrom.propertyRightYears" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="车位数量:">
                                                     <el-input v-model="estateFrom.parkingSpace" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="停车费:">
-                                                    <el-input v-model="estateFrom.parkingFee" style="width: 100%">
+                                                    <el-input v-model="estateFrom.parkingFee">
                                                         <template slot="append">元/月</template>
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row :gutter="10">
-                                            <el-col :span="4">
+                                        <el-row :gutter="20">
+                                            <el-col :span="5">
                                                 <el-form-item label="开发商:">
                                                     <el-input v-model="estateFrom.developer" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="绿化率:">
                                                     <el-input v-model="estateFrom.greeningRate" placeholder="请输入内容">
                                                         <template slot="append">%</template>
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="容积率:">
                                                     <el-input v-model="estateFrom.floorRate" placeholder="请输入内容">
                                                         <template slot="append">%</template>
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="经度:">
                                                     <el-input v-model="estateFrom.longitudes" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row :gutter="10">
-                                            <el-col :span="4">
+                                        <el-row :gutter="20">
+                                            <el-col :span="5">
                                                 <el-form-item label="纬度:">
                                                     <el-input v-model="estateFrom.latitudes" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="物业公司:">
                                                     <el-input v-model="estateFrom.propertyCompany" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="物业电话:">
                                                     <el-input v-model="estateFrom.propertyCompanyTel" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="管理费:">
                                                     <el-input v-model="estateFrom.propertyManagementFeeDesc" placeholder="请输入内容">
                                                         <template slot="append">元/m²/月</template>
@@ -210,8 +210,8 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row :gutter="10">
-                                            <el-col :span="4">
+                                        <el-row :gutter="20">
+                                            <el-col :span="5">
                                                 <el-form-item label="供暖类型:">
                                                     <el-select v-model="estateFrom.heatingType" clearable placeholder="请选择">
                                                         <el-option
@@ -223,7 +223,7 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="用水类型:">
                                                     <el-select v-model="estateFrom.waterType" clearable placeholder="请选择">
                                                         <el-option label="民水" value="民水"></el-option>
@@ -231,7 +231,7 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="用电类型:">
                                                     <el-select v-model="estateFrom.electricityType" clearable placeholder="请选择">
                                                         <el-option label="民电" value="民电"></el-option>
@@ -239,14 +239,14 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="燃气:">
                                                     <el-input v-model="estateFrom.gasType" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
                                         <el-row>
-                                            <el-col :span="16">
+                                            <el-col :span="20">
                                                 <el-form-item label="楼盘概况:">
                                                     <el-input
                                                             type="textarea"
@@ -267,9 +267,9 @@
                                             <el-button type="danger" size="mini" @click="editEstate" v-else>编辑</el-button>
                                         </el-col>
                                     </el-row>
-                                    <el-form :model="estateFrom" :disabled="isEstateFromDisabled" ref="estateFromRef">
-                                        <el-row :gutter="10">
-                                            <el-col :span="4">
+                                    <el-form :model="estateFrom" :disabled="isEstateFromDisabled" ref="estateFromRef" label-width="auto">
+                                        <el-row :gutter="20">
+                                            <el-col :span="5">
                                                 <el-form-item label="物业等级:">
                                                     <el-select v-model="estateFrom.uplinkInfo.propertyLevel" clearable placeholder="请选择">
                                                         <el-option
@@ -281,34 +281,29 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="土地用途:">
                                                     <el-input v-model="estateFrom.landUsage" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="电梯品牌:">
                                                     <el-input v-model="estateFrom.uplinkInfo.elevatorBrand" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="网络:">
                                                     <el-input v-model="estateFrom.uplinkInfo.network" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row :gutter="10">
-                                            <el-col :span="4">
+                                        <el-row :gutter="20">
+                                            <el-col :span="5">
                                                 <el-form-item label="外墙:">
                                                     <el-input v-model="estateFrom.uplinkInfo.wallOut" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
-                                                <el-form-item label="空调系统:">
-                                                    <el-input v-model="estateFrom.uplinkInfo.elevatorBrand" placeholder="请输入内容"></el-input>
-                                                </el-form-item>
-                                            </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="空调类型:">
                                                     <el-select v-model="estateFrom.uplinkInfo.airConditioningType" clearable placeholder="请选择">
                                                         <el-option
@@ -320,25 +315,25 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="空调加班费:">
                                                     <el-input v-model="estateFrom.uplinkInfo.airFeeDesc" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                        </el-row>
-                                        <el-row :gutter="10">
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="空调计费方式:">
                                                     <el-input v-model="estateFrom.uplinkInfo.airConditioning" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                        </el-row>
+                                        <el-row :gutter="20">
+                                            <el-col :span="5">
                                                 <el-form-item label="空调开放时间:">
-                                                    <el-input v-model="estateFrom.uplinkInfo.elevatorBrand" placeholder="请输入内容">
+                                                    <el-input v-model="estateFrom.uplinkInfo.airConditioningOpenTime" placeholder="请输入内容">
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="可注册公司:">
                                                     <el-select v-model="estateFrom.uplinkInfo.isRegisterCompany" clearable placeholder="请选择">
                                                         <el-option
@@ -350,23 +345,23 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="商业总层:">
                                                     <el-input v-model="estateFrom.uplinkInfo.businessFloorAll" placeholder="请输入内容">
                                                         <template slot="append">层</template>
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
-                                        </el-row>
-                                        <el-row :gutter="10">
-                                            <el-col :span="4">
+                                            <el-col :span="5">
                                                 <el-form-item label="标准层高:">
                                                     <el-input v-model="estateFrom.uplinkInfo.floorHight" placeholder="请输入内容">
                                                         <template slot="append">米</template>
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="4">
+                                        </el-row>
+                                        <el-row :gutter="20">
+                                            <el-col :span="5">
                                                 <el-form-item label="标准层面积:">
                                                     <el-input v-model="estateFrom.uplinkInfo.floorArea" placeholder="请输入内容">
                                                         <template slot="append">平</template>
@@ -375,7 +370,7 @@
                                             </el-col>
                                         </el-row>
                                         <el-row>
-                                            <el-col :span="16">
+                                            <el-col :span="20">
                                                 <el-form-item label="备注:">
                                                     <el-input
                                                             type="textarea"
