@@ -12,6 +12,7 @@ import com.hdc.entity.po.baseInfo.StationPo;
 import com.hdc.entity.po.baseInfo.StorePo;
 import com.hdc.entity.po.criteria.StoreCriteria;
 import com.hdc.entity.po.estate.EstateStorePo;
+import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.dao.baseInfo.StoreDao;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,14 +34,18 @@ public class StoreService {
     StoreDao storeDao;
     @Autowired
     OperationLogService operationLogService;
-    @Resource
-    private AuthUserUtils authUserUtils;
+
+    @Autowired
+    private ServiceAppConfig serviceAppConfig;
     /**
      * 门店搜索
      */
     public PageInfo<StorePo> searchStore(SearchStoreRequest request) {
         StoreCriteria storeCriteria = new StoreCriteria();
         BeanUtils.copyProperties(request,storeCriteria);
+        if(storeCriteria.getCityId()==null || storeCriteria.getCityId()==0) {
+            storeCriteria.setCityId(serviceAppConfig.cityId);
+        }
         return storeDao.searchStation(storeCriteria);
     }
 

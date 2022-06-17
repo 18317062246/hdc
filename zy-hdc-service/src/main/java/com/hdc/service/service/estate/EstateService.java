@@ -19,6 +19,7 @@ import com.hdc.entity.po.criteria.EstateCriteria;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.estate.*;
 import com.hdc.entity.po.house.HouseTypeImgPo;
+import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.dao.baseInfo.*;
 import com.hdc.service.dao.estate.BuildingDao;
 import com.hdc.service.dao.estate.EstateDao;
@@ -68,8 +69,8 @@ public class EstateService {
     @Autowired
     private RecycleBinDao recycleBinDao;
 
-    @Resource
-    private AuthUserUtils authUserUtils;
+    @Autowired
+    private ServiceAppConfig serviceAppConfig;
 
     /**
      * 楼盘列表分页查询
@@ -77,6 +78,9 @@ public class EstateService {
     public PageInfo<EstatePo> searchEstate(SearchEstateRequest request) {
         EstateCriteria criteria = new EstateCriteria();
         BeanUtils.copyProperties(request, criteria);
+        if(criteria.getCityId()==null || criteria.getCityId()==0) {
+            criteria.setCityId(serviceAppConfig.cityId);
+        }
         return estateDao.searchByCriteria(criteria);
     }
 

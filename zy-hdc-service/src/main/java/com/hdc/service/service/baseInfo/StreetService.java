@@ -14,6 +14,7 @@ import com.hdc.entity.po.baseInfo.StreetPo;
 import com.hdc.entity.po.criteria.StoreCriteria;
 import com.hdc.entity.po.criteria.StreetCriteria;
 import com.hdc.entity.po.estate.EstateStorePo;
+import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.dao.baseInfo.StreetDao;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,8 +36,9 @@ public class StreetService {
     StreetDao streetDao;
     @Autowired
     OperationLogService operationLogService;
-    @Resource
-    private AuthUserUtils authUserUtils;
+
+    @Autowired
+    private ServiceAppConfig serviceAppConfig;
 
     /**
      * 根据id查找街道信息
@@ -112,6 +114,9 @@ public class StreetService {
     public PageInfo<StreetPo> searchStreet(SearchStreetRequest request) {
         StreetCriteria streetCriteria = new StreetCriteria();
         BeanUtils.copyProperties(request,streetCriteria);
+        if(streetCriteria.getCityID()==null || streetCriteria.getCityID()==0) {
+            streetCriteria.setCityID(serviceAppConfig.cityId);
+        }
         return streetDao.searchStreet(streetCriteria);
     }
 }
