@@ -513,7 +513,7 @@
                     response => {
                         const data = response.data;
                         if (data.resultNo == 0 ) {
-                            this.tableRegionsData = data.result;
+                            this.tableRegionsData = data.result.list;
                         } else {
                             this.$message.error(data.message);
                         }
