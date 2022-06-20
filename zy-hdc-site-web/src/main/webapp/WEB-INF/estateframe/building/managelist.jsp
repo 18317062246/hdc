@@ -258,7 +258,7 @@
                                         <form class="layui-form" action="">
                                             <div id="mainAddRoom" class="mainAddRoom">新增房间</div>
                                         </form>
-                                        <a href="/estateframe/building/room/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
+                                        <a href="/hdc/estateframe/building/room/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
                                         <div buildingid={{= buildingid}} class="importRoom" name="importRoom" id="main-bottom-btns-edit">导入</div>
                                         <div buildingid={{= buildingid}} class="exportRoom" name="exportRoom" id="main-bottom-btns-edit">导出</div>
                                         <div id="main-bottom-btns-edit" class="transferroom">转移</div>
