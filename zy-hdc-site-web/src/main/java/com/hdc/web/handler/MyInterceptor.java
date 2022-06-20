@@ -45,6 +45,8 @@ public class MyInterceptor implements HandlerInterceptor {
         }
         if(!StringUtils.isEmpty(atoken)) {
             log.info("atoken is :{}", atoken);
+        }else {
+            log.info("atoken is empty");
         }
         boolean isFlag = true;
         //hdc web 和 A+ token为空
