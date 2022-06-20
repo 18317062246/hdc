@@ -1060,26 +1060,26 @@
                 // 跳转
                 switch (index) {
                     case 0:
-                        window.location.href = '/bigestate/manage/list'
+                        window.location.href = '/hdc/bigestate/manage/list'
                         break;
                     case 1:
-                        window.location.href = '/estatemanage/index'
+                        window.location.href = '/hdc/estatemanage/index'
                         break;
                     case 2:
-                        window.location.href = '/estateframe/manage/list'
+                        window.location.href = '/hdc/estateframe/manage/list'
                         break;
                     case 3:
-                        window.location.href = '/dictionarymanage/index'
+                        window.location.href = '/hdc/dictionarymanage/index'
                         break;
                     case 4:
-                        window.location.href = '/school/index'
+                        window.location.href = '/hdc/school/index'
                         break
 
                     case 5:
-                        window.location.href = '/opeartelog/index'
+                        window.location.href = '/hdc/opeartelog/index'
                         break;
                     case 6:
-                        window.location.href = '/recyclebin/index'
+                        window.location.href = '/hdc/recyclebin/index'
                         break;
                 }
             },
