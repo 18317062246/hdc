@@ -55,9 +55,21 @@
             <artifactId>aplus-securitycenter-provider</artifactId>
             <version>0.0.4-SNAPSHOT</version>
         </dependency>
+
+        <!-- poi-->
+
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi</artifactId>
+            <version>3.9</version>
+        </dependency>
+        <!--xls(07)-->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>3.9</version>
+        </dependency>
     </dependencies>
-
-
     <build>
         <resources>
             <resource>

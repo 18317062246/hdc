@@ -13,6 +13,9 @@
             margin-top: 10px;
             margin-bottom:0;!important;
         }
+        .el-upload-list .el-upload-list--text{
+            display: none; !important;
+        }
     </style>
 </head>
 <body>
@@ -48,9 +51,19 @@
                             <el-button type="danger" size="mini" @click="addSchool" plain>新增学校</el-button>
                             <el-button type="danger" size="mini" @click="editSchool" plain>编辑</el-button>
                             <el-button type="danger" size="mini" @click="del" plain>删除</el-button>
-<%--                            <el-button size="mini">下载模板</el-button>--%>
-<%--                            <el-button size="mini">导入</el-button>--%>
-<%--                            <el-button size="mini">导出</el-button>--%>
+                            <el-button type="danger" size="mini" plain>下载模板</el-button>
+                            <el-upload
+                                    class="upload-demo"
+                                    action=".xls"
+                                    :multiple="false"
+                                    :before-upload="beforeUpload"
+                                    :on-change="handleChange"
+                                    :file-list="fileList"
+                                    :http-request="httpImageRequest1"
+                                    style="display: inline-block;">
+                                <el-button type="danger" size="mini" plain>导入</el-button>
+                            </el-upload>
+                            <el-button type="danger" size="mini" plain>导出</el-button>
                         </div>
                         <!-- 下方表格 -->
                         <div class="app-main-middle">
@@ -126,7 +139,7 @@
 </body>
 
 <script>
-    new Vue({
+    var vue = new Vue({
         el: '#app',
         data() {
             return {
@@ -147,13 +160,31 @@
                 zsjzData:[],
                 schoolID:'',//
                 admissionID:'',
+                fileList:[],
+
             }
         },
         mounted() {
             this.searchOperateLogApi()
+            hideText();
         },
 
         methods: {
+
+            beforeUpload(file) {
+                const fileSuffix = file.name.substring(file.name.lastIndexOf(".") + 1);
+                const whiteList = ["xls"];
+                if (whiteList.indexOf(fileSuffix) === -1) {
+                    this.$message({
+                        message: '只能上传xls文件',
+                        type: 'warning'
+                    });
+                    return false;
+                }
+            },
+            handleChange(file, fileList) {
+                this.fileList = fileList.slice(-3);
+            },
             // 重置
             resetEstateForm() {
                 this.keyword = '';
@@ -178,13 +209,18 @@
                 const url = '/school/searchSchool';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.logTableData = result.list;
-                        this.logTotal = result.total;
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+                            const result = response.data.result;
+                            this.logTableData = result.list;
+                            this.logTotal = result.total;
+                        }else{
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('接口请求失败');
                     },
                 );
             },
@@ -207,13 +243,18 @@
                 const url = '/school/searchSchool';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.logTableData = result.list;
-                        this.logTotal = result.total;
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+                            const result = response.data.result;
+                            this.logTableData = result.list;
+                            this.logTotal = result.total;
+                        }else{
+                            this.$message.error('接口请求失败');
+                        }
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('接口请求失败');
                     },
                 );
             },
@@ -258,7 +299,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('接口请求失败');
                     },
                 );
             },
@@ -300,12 +341,17 @@
                 const url = '/school/searchSchoolAdmissions';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.zsjzData = result;
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+                            const result = response.data.result;
+                            this.zsjzData = result;
+                        }else{
+                            this.$message.error('接口请求失败');
+                        }
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error(data.message);
                     },
                 );
                 this.zsjzDialog = true;
@@ -333,10 +379,15 @@
                 }
                 axios.post('/school/batchDeleteSchool', data).then(
                     response => {
-                        this.$message({
-                            message: '删除成功！',
-                            type: 'success'
-                        });
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+                            this.$message({
+                                message: '删除成功！',
+                                type: 'success'
+                            });
+                        }else{
+                            this.$message.error(data.message);
+                        }
                         this.searchOperateLogApi();
                     }
                 ).catch(
@@ -361,22 +412,32 @@
                         const url = '/school/deleteSchoolAdmissions';
                         axios.post(url, datas).then(
                             response => {
-                                this.$message({
-                                    message: '删除成功！',
-                                    type: 'success'
-                                });
+                                let data = response.data;
+                                if (data.resultNo == 0) {
+                                    this.$message({
+                                        message: '删除成功！',
+                                        type: 'success'
+                                    });
+                                }else{
+                                    this.$message.error('接口请求失败');
+                                }
                                 //刷新招生简章列表
                                 let datas = {"schoolID":this.schoolID}
                                 // 发ajax请求，用以获取数据
                                 const url = '/school/searchSchoolAdmissions';
                                 axios.post(url, datas).then(
                                     response => {
-                                        const result = response.data.result;
-                                        this.zsjzData = result;
+                                        let data = response.data;
+                                        if (data.resultNo == 0) {
+                                            const result = response.data.result;
+                                            this.zsjzData = result;
+                                        }else{
+                                            this.$message.error('接口请求失败');
+                                        }
                                     }
                                 ).catch(
                                     response => {
-                                        alert('请求失败');
+                                        this.$message.error('接口请求失败');
                                     },
                                 );
                             }
@@ -399,9 +460,36 @@
             },
             addSchool(){
                 window.location.href="/school/addSchool"
-            }
+            },
+            httpImageRequest1(param) {
+                this.uploadFile(param)
+            },
+            uploadFile(data) {
+                let params = new FormData()
+                params.append('file', data.file)
+                axios.post('/school/importSchoolExcel', params, {headers: {'Content-Type': 'multipart/form-data'}}).then(
+                    response => {
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+                            this.$message({
+                                message: '导入成功',
+                                type: 'success'
+                            });
+                        }else{
+                            this.$message.error('接口请求失败');
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('接口请求失败');
+                    },
+                )
+            },
         },
     })
+    function hideText(){
+        $(".el-upload-list--text").attr("style","display:none;")
+    }
 </script>
 
 </html>

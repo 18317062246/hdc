@@ -149,8 +149,7 @@
                                 <el-table-column type="selection" width="55" align="center"> </el-table-column>
                                 <el-table-column prop="districtName" label="行政区"></el-table-column>
                                 <el-table-column prop="zoneName" label="地理片区"></el-table-column>
-                                <el-table-column prop="houseCode" label="房源编号"></el-table-column>
-                                <el-table-column prop="createTime" label="房源编号">
+                                <el-table-column prop="houseCode" label="房源编号">
                                     <template slot-scope="scope">
                                         <el-button type="text" @click="newPage(scope.row.aplusId)">{{scope.row.houseCode}}</el-button>
                                     </template>
