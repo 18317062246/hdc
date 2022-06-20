@@ -488,9 +488,11 @@
                                             <el-button size="mini" type="danger" plain @click="searchEstateImgApi">小区图</el-button>
                                             <el-button size="mini" type="danger" plain @click="searchHouseTypeImgApi">户型图</el-button>
                                         </el-col>
-                                        <el-col :span="3">
+                                        <el-col :span="4">
                                             <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="addUploadImage">新增</el-button>
-                                            <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="">编辑</el-button>
+                                            <el-button type="danger" v-if="!isEstateFromDisabled" size="mini" @click="editEstateImg(estateImages)" :disabled="isDisabled">保存</el-button>
+                                            <el-button @click="cancelEditEstate" v-if="!isEstateFromDisabled" size="mini">取消</el-button>
+                                            <el-button type="danger" size="mini" @click="editEstate" v-else>编辑</el-button>
                                         </el-col>
                                     </el-row>
                                     <el-form :disabled="isEstateFromDisabled">
@@ -519,7 +521,6 @@
                                                               maxlength="50"
                                                               show-word-limit>
                                                     </el-input>
-
                                                     <el-input v-if="item.imgType!=25" v-model="item.roomNumber" style="width: 100px;margin: 10px 0;">
                                                         <template slot="append">室</template>
                                                     </el-input>
@@ -751,13 +752,15 @@
                                         action
                                         list-type="picture"
                                         ref="uploadImage"
+                                        accept="image/jpeg,image/jpg,image/png"
                                         :limit="1"
-                                        :http-request="this.uploadImageType == 1 ? httpImageRequest : httpImageRequest1"
+                                        :http-request="this.uploadImageType == 1 ? httpImageRequest : httpEstateImageRequest"
                                         :before-upload="beforeImageUpload"
-<%--                                        :class="{ hide: hideUploadBtn}"--%>
-<%--                                        :on-change="handleEditChange"--%>
+<%--                                        :class="{'hide': hideUploadBtn}"--%>
+                                        :on-change="handleEditChange"
                                         :auto-upload="false">
                                     <el-button type="primary" size="mini">上传<i class="el-icon-upload el-icon--right"></i></el-button>
+                                    <span style="font-size: 12px;color: #F56C6C">（说明：上传图片只能是 JPG、JPEG、PNG 格式! 不超过1M）</span>
                                 </el-upload>
                                 <el-select v-if="this.uploadImageType == 2" style="margin: 10px 0;" v-model="estateImgFrom.imgSubType" clearable placeholder="请选择小区图类型">
                                     <el-option
@@ -825,6 +828,7 @@
                 pageSize: 5,  // 每页显示的行数
                 buildingPoTotal: 0,
                 activeName: 'gkxx',
+                hideUploadBtn: 0,
                 pickedIndex: 1,
                 listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '操作日志', '回收站'],
                 estateImages: [],
@@ -955,7 +959,8 @@
                     imgTitle: '',
                     imgPath: '',
                     imgSubType: '',
-                    imgDesc: ''
+                    imgDesc: '',
+                    imgType: 25
                 },
                 schoolForm: {
                     schoolID: '',
@@ -1224,20 +1229,20 @@
             httpImageRequest(param) {
                 this.uploadImage(param)
             },
-            httpImageRequest1(param) {
-                this.uploadImage1(param)
+            httpEstateImageRequest(param) {
+                this.uploadEstateImage(param)
             },
             httpRequest(param) {
                 this.uploadFile(param)
             },
 
             submitImageUpload() {
-                if (this.uploadImageType == 1 && this.houseTypeImgFrom.imgPath == '') {
-                    return this.$message.error("请上传户型图，不能为空！");
-                }
-                if (this.uploadImageType == 2 && this.estateImgFrom.imgPath == '') {
-                    return this.$message.error("请上传小区图，不能为空！");
-                }
+                // if (this.uploadImageType == 1 && this.houseTypeImgFrom.imgPath == '') {
+                //     return this.$message.error("请上传户型图，不能为空！");
+                // }
+                // if (this.uploadImageType == 2 && this.estateImgFrom.imgPath == '') {
+                //     return this.$message.error("请上传小区图，不能为空！");
+                // }
                 this.$refs.uploadImage.submit();
                 this.uploadImageVisible = false;
             },
@@ -1248,7 +1253,6 @@
                     response => {
                         let data = response.data;
                         if (data.resultNo == 0) {
-                            this.houseTypeImgFrom.estateID = this.estateId;
                             this.houseTypeImgFrom.imgPath = data.result.fileUrl;
                             this.addSingleHouseTypeImg(this.houseTypeImgFrom);
                         } else {
@@ -1261,14 +1265,13 @@
                     },
                 )
             },
-            uploadImage1(data) {
+            uploadEstateImage(data) {
                 let params = new FormData()
                 params.append('file', data.file)
                 axios.post('/common/uploadImg', params, {headers: {'Content-Type': 'multipart/form-data'}}).then(
                     response => {
                         let data = response.data;
                         if (data.resultNo == 0) {
-                            this.estateImgFrom.estateID = this.estateId;
                             this.estateImgFrom.imgPath = data.result.fileUrl;
                             this.addEstateImg(this.estateImgFrom);
                         } else {
@@ -1309,7 +1312,7 @@
                 if (this.uploadImageType == 1) {
                     this.houseTypeImgFrom = {
                             houseTypeImgID: 0,
-                            estateID: '',
+                            estateID: this.estateId,
                             houseTypeName: '',
                             imgPath: '',
                             roomNumber: '',
@@ -1319,16 +1322,16 @@
                             shareArea: '',
                             buildingArea: '',
                             actualArea: '',
-
                     }
                 } else {
                     this.estateImgFrom =  {
                             estateImgID: 0,
-                            estateID: '',
+                            estateID: this.estateId,
                             imgTitle: '',
                             imgPath: '',
                             imgSubType: '',
-                            imgDesc: ''
+                            imgDesc: '',
+                            imgType: 25,
                     }
                 }
             },
@@ -1375,18 +1378,20 @@
             addEstateImg(formName) {
                 let datas = {
                     estateId: formName.estateID,
-                    imgType: 25,
+                    imageType: formName.imgType,
                     estateImgs: [
                         {
                             imgTitle: formName.imgTitle,
                             imgPath: formName.imgPath,
                             estateID: formName.estateID,
+                            imgType: formName.imgType,
                             estateImgID: formName.estateImgID,
                             imgSubType: formName.imgSubType,
                             imgDesc: formName.imgDesc
                         }
                     ]
                 }
+                console.log(datas)
                 const url = '/estatemanage/addEstateImg';
                 axios.post(url, datas).then(
                     response => {
@@ -1410,6 +1415,39 @@
                     },
                 );
             },
+
+            editEstateImg(estateImgs) {
+                this.isDisabled = true;
+                let datas = {
+                    estateId: this.estateId,
+                    imageType: 25,
+                    estateImgs: estateImgs
+                }
+                console.log(datas)
+                const url = '/estatemanage/addEstateImg';
+                axios.post(url, datas).then(
+                    response => {
+                        const result = response.data.result;
+                        if (result) {
+                            this.$message({
+                                message: '修改成功',
+                                type: 'success',
+                                duration: 800,
+                                onClose:()=> {
+                                    this.searchEstateImgApi();
+                                }
+                            });
+                        } else {
+                            this.$message.error(result.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+
             // 保存上次楼书文件接口
             addEstateFile(formName) {
                 let datas = {
@@ -1481,10 +1519,14 @@
             },
 
             beforeImageUpload(file) {
+                const isJPG = file.type === 'image/jpeg' || file.type === 'image/png' || file.type === 'image/jpg';
                 // 上传了图片前的校验
                 const isLt1M = file.size / 1024 / 1024 < 1
                 if (!isLt1M) {
                     this.$message.error('上传的图片大小不能超过 1MB!')
+                }
+                if (!isJPG) {
+                    this.$message.error('上传图片只能是 JPG、JPEG、PNG 格式!');
                 }
                 // const isSize = new Promise(function(resolve, reject) {
                 //     const width = 800
@@ -1504,7 +1546,7 @@
                 //     this.$message.error('上传的图片尺寸应不小于800*800px')
                 //     return Promise.reject()
                 // })
-                return isLt1M // && isSize
+                return isLt1M && isJPG// && isSize
             },
 
             updateBuilding:function (formName) {
@@ -2187,26 +2229,26 @@
                 // 跳转
                 switch (index) {
                     case 0:
-                        window.location.href = '/bigestate/manage/list'
+                        window.location.href = '/hdc/bigestate/manage/list'
                         break;
                     case 1:
-                        window.location.href = '/estatemanage/index'
+                        window.location.href = '/hdc/estatemanage/index'
                         break;
                     case 2:
-                        window.location.href = '/estateframe/manage/list'
+                        window.location.href = '/hdc/estateframe/manage/list'
                         break;
                     case 3:
-                        window.location.href = '/dictionarymanage/index'
+                        window.location.href = '/hdc/dictionarymanage/index'
                         break;
                     case 4:
-                        window.location.href = '/school/index'
+                        window.location.href = '/hdc/school/index'
                         break
 
                     case 5:
-                        window.location.href = '/opeartelog/index'
+                        window.location.href = '/hdc/opeartelog/index'
                         break;
                     case 6:
-                        window.location.href = '/recyclebin/index'
+                        window.location.href = '/hdc/recyclebin/index'
                         break;
                 }
             },
