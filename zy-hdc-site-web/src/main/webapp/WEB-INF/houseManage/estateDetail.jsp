@@ -500,6 +500,11 @@
                                                     :key="item.estateImgID"
                                                     :class="{ lastLine: (index + 1) % 5 == 0 }">
                                                 <div>
+<%--                                                    <div style="position: absolute; top: 0px; left: 0px;"--%>
+<%--                                                         class="image_fmt">--%>
+<%--                                                        <img v-if="item.isDefault" style="width: 100%;" src="http://10.7.19.31:8013/Resource/img/cover.png">--%>
+<%--                                                    </div>--%>
+                                                    <img v-if="item.isDefault" style="width: 20%;" src="http://10.7.19.31:8013/Resource/img/cover.png">
                                                     <el-image style="width: 100%; height: 180px"
                                                               :src="item.imgPath"
                                                               :preview-src-list="srcList">
@@ -546,17 +551,22 @@
                                                         <template slot="prepend">实用面积</template>
                                                     </el-input>
                                                 </div>
+
                                                 <el-button @click.prevent="removeEstateImageItem(item)" type="danger" icon="el-icon-delete" circle></el-button>
+                                                <el-button v-if="item.imgType==25"
+                                                           type="danger" round
+                                                           @click.prevent="isDefaultEstateImage(item, estateImages)"
+                                                           size="mini">设为封面</el-button>
+
                                             </el-col>
                                         </el-row>
                                     </el-form>
                                     <div style="text-align: center">
                                         <el-button type="danger"
                                                    v-if="!isEstateFromDisabled"
-                                                   size="mini"
                                                    @click="updateEstateImages(estateImages)"
                                                    :disabled="isDisabled">保存</el-button>
-                                        <el-button @click="cancelEditEstate" v-if="!isEstateFromDisabled" size="mini">取消</el-button>
+                                        <el-button @click="cancelEditEstate" v-if="!isEstateFromDisabled">取消</el-button>
                                     </div>
                                 </el-tab-pane>
                                 <el-tab-pane label="楼书" name="ls">
@@ -2312,6 +2322,14 @@
                 if (index !== -1) {
                     this.estateImages.splice(index, 1)
                 }
+            },
+            isDefaultEstateImage (item, estateImages) {
+                estateImages.forEach((es,index) => {
+                    es.isDefault = false
+                })
+                console.log(estateImages)
+                item.isDefault = true;
+                console.log(item)
             },
         },
     })
