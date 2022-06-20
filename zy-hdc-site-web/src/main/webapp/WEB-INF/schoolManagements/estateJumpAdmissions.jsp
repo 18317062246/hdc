@@ -93,6 +93,7 @@
                         let data = response.data;
                         if (data.resultNo == 0) {
                             const result = response.data.result;
+                            UE.getEditor('editor').setContent('');
                             UE.getEditor('editor').execCommand('insertHtml',result.description)
                         }else{
                             this.$message.error('接口请求失败');
