@@ -1,6 +1,6 @@
 package com.hdc.service.service.baseInfo;
 
-import com.hdc.auth.AuthUserUtils;
+import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.enumItem.*;
 import com.hdc.entity.enums.FunctionModuleEnum;
@@ -10,10 +10,8 @@ import com.hdc.entity.po.criteria.EnumItemCriteria;
 import com.hdc.entity.po.criteria.EnumItemRelationCriteria;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.enumItem.EnumItemRelationPo;
-import com.hdc.service.dao.baseInfo.BusinessZoneDao;
 import com.hdc.service.dao.baseInfo.EnumItemDao;
 import org.apache.commons.lang3.StringUtils;
-import org.checkerframework.checker.units.qual.A;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

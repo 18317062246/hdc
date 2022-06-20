@@ -1,21 +1,16 @@
 package com.hdc.service.handler;
 
-import com.centaline.aplus.common.model.LoginUser;
 import com.hdc.config.JwtInitProperties;
 import com.hdc.entity.dto.ResultCode;
-import com.hdc.entity.dto.request.third.A_AddHouseRequest;
-import com.hdc.entity.dto.request.third.A_HouseTypeImgReguest;
-import com.hdc.entity.dto.request.third.A_UpdateHouseRequest;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.utils.ConstantUtils;
-import com.hdc.utils.JwtAService;
+import com.hdc.service.service.dubbo.JwtAService;
 import com.hdc.utils.JwtUtils;
 import com.hdc.utils.SHA256Utils;
 import lombok.ToString;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.tomcat.util.codec.binary.Base64;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.method.HandlerMethod;
@@ -23,7 +18,6 @@ import org.springframework.web.servlet.HandlerInterceptor;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;

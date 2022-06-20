@@ -1,7 +1,6 @@
 package com.hdc.service.service.baseInfo;
 
 import com.github.pagehelper.PageInfo;
-import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.po.baseInfo.BusinessZonePo;
@@ -16,7 +15,6 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
 import java.util.List;
 
 /**

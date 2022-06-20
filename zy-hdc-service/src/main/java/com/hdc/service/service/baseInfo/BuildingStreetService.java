@@ -1,7 +1,7 @@
 package com.hdc.service.service.baseInfo;
 
 
-import com.hdc.auth.AuthUserUtils;
+import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.buildingStreet.AddOrUpdateBuildingStreetRequest;
 import com.hdc.entity.dto.request.buildingStreet.GetBuildingStreetByBuildingIdRequest;
@@ -9,7 +9,6 @@ import com.hdc.entity.enums.FunctionModuleEnum;
 import com.hdc.entity.enums.OperationItemEnum;
 import com.hdc.entity.enums.OpertionTypeEnum;
 import com.hdc.entity.po.building.BuildingStreetPo;
-import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.dao.baseInfo.BuildingStreetDao;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;

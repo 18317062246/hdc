@@ -2,7 +2,7 @@ package com.hdc.service.service.estate;
 
 import com.alibaba.druid.support.json.JSONUtils;
 import com.github.pagehelper.PageInfo;
-import com.hdc.auth.AuthUserUtils;
+import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.constants.HDCEnumConstants;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.house.*;
