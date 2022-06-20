@@ -39,14 +39,11 @@ public class MyInterceptor implements HandlerInterceptor {
         }
         String token = null;
         //A+ token
-        String atoken = null;
+        String atoken = request.getHeader(ConstantUtils.A_TOKEN);
         if (cookies != null) {
             for (Cookie cookie : cookies) {
                 if (cookie.getName().equals(ConstantUtils.WEB_TOKEN)) {
                     token = cookie.getValue();
-                }
-                if (cookie.getName().equals(ConstantUtils.A_TOKEN)) {
-                    atoken = cookie.getValue();
                 }
             }
         }

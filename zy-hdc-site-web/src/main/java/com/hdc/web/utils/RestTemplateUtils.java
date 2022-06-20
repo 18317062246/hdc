@@ -51,14 +51,11 @@ public class RestTemplateUtils {
             HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
             Cookie[] cookies = request.getCookies();
             String token = null;
-            String atoken = null;
+            String atoken = request.getHeader(ConstantUtils.A_TOKEN);
             if (cookies != null) {
                 for (Cookie cookie : cookies) {
                     if (cookie.getName().equals(ConstantUtils.WEB_TOKEN)) {
                         token = cookie.getValue();
-                    }
-                    if (cookie.getName().equals(ConstantUtils.A_TOKEN)) {
-                        atoken = cookie.getValue();
                     }
                 }
             }
@@ -98,14 +95,11 @@ public class RestTemplateUtils {
             HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
             Cookie[] cookies = request.getCookies();
             String token = null;
-            String atoken = null;
+            String atoken = request.getHeader(ConstantUtils.A_TOKEN);
             if (cookies != null) {
                 for (Cookie cookie : cookies) {
                     if (cookie.getName().equals(ConstantUtils.WEB_TOKEN)) {
                         token = cookie.getValue();
-                    }
-                    if (cookie.getName().equals(ConstantUtils.A_TOKEN)) {
-                        atoken = cookie.getValue();
                     }
                 }
             }
