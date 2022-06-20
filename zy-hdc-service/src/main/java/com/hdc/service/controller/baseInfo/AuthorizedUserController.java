@@ -66,10 +66,17 @@ public class AuthorizedUserController {
     public DataResult<HashMap<String, Boolean>> verifyPermissions(@RequestBody VerifyPermissionsRequest request) {
         return DataResult.Success(aPermissionService.verifyPermissionsList(request.getCodes()));
     }
+
     @ApiOperation(value = "获取当前登录人信息")
     @PostMapping("getCurrentUser")
     @ResponseBody
     public DataResult<AuthorizedUserPo> getCurrentUser() {
-        return DataResult.Success(authUserUtils.getCurrentUserInfo());
+        AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo result = new AuthorizedUserPo();
+        if (userPo != null) {
+            result.setUserNo(userPo.getUserNo());
+            result.setUserName(userPo.getUserName());
+        }
+        return DataResult.Success(result);
     }
 }
