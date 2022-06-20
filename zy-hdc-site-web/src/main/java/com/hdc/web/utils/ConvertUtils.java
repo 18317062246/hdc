@@ -139,6 +139,7 @@ public class ConvertUtils {
             view.setImgNum(model.getImgNum());
             view.setType(model.getIsNewEstate()!=null&& model.getIsNewEstate()?"一手":"二手");
             view.setBusinessZoneName(model.getZoneName());
+            view.setBusinessDistrictName(model.getBusinessDistrictName());
             view.setEstateSchoolNum(model.getSchoolIds()==null?0: model.getSchoolIds().size());
             view.setCompleteYear(model.getCompletedYear());
             view.setEstateNum(model.getEstateNum());
@@ -150,6 +151,8 @@ public class ConvertUtils {
             view.setUpdateUserName(model.getUpdateUserName());
             view.setHouseTypeImgNum(model.getHouseTypeImgNum());
             view.setGscopeName(model.getGscopeName());
+            view.setCityName(model.getCityName());
+
             return view;
         };
         PagingResult<CommunityInfoView> pagingResult = DataResultPageInfoToPagingResult(dataResult, callbackFunction);

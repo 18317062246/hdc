@@ -1,21 +1,19 @@
 package com.hdc.service.service.baseInfo;
 
-import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.enums.FunctionModuleEnum;
 import com.hdc.entity.enums.OperationItemEnum;
 import com.hdc.entity.enums.OpertionTypeEnum;
-import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.entity.po.baseInfo.LinePo;
 import com.hdc.entity.po.criteria.LineCriteria;
+import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.dao.baseInfo.LineDao;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -29,8 +27,9 @@ public class LineService {
     LineDao lineDao;
     @Autowired
     OperationLogService operationLogService;
-    @Resource
-    private AuthUserUtils authUserUtils;
+
+    @Autowired
+    private ServiceAppConfig serviceAppConfig;
     /**
      * 根据地铁线ID查找地铁线
      **/
@@ -94,6 +93,9 @@ public class LineService {
     public List<LinePo> searchLine(SearchLineRequest request) {
         LineCriteria lineCriteria = new LineCriteria();
         BeanUtils.copyProperties(request,lineCriteria);
+        if(lineCriteria.getCityId()==null || lineCriteria.getCityId()==0) {
+            lineCriteria.setCityId(serviceAppConfig.cityId);
+        }
         return lineDao.SearchByCriteria(lineCriteria);
     }
 

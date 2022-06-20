@@ -97,6 +97,8 @@ public class CommunityInfoView {
 
     public Integer businessDistrictID;
 
+    public String businessDistrictName;
+
     /**
      * 创建日期(时间戳)
      **/
@@ -123,4 +125,5 @@ public class CommunityInfoView {
      **/
     public String gscopeName;
 
+    public String cityName;
 }

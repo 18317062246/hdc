@@ -1,23 +1,14 @@
 package com.hdc.service.dao.estate;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
-import com.github.pagehelper.PageHelper;
-import com.github.pagehelper.PageInfo;
-import com.hdc.auth.AuthUserUtils;
-import com.hdc.entity.dto.request.gscope.CheckGscopeNameRequest;
-import com.hdc.entity.po.baseInfo.GscopePo;
-import com.hdc.entity.po.building.BatchBuildingFloorPo;
+import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.GenerateBuildingFloorPo;
-import com.hdc.entity.po.criteria.GscopeCriteria;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.BuildingFloorMapper;
-import com.hdc.service.mapper.GscopeMapper;
-import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
-import java.util.Date;
 import java.util.List;
 
 @Component
@@ -64,6 +55,9 @@ public class BuildingFloorDao implements IBaseDao<BuildingFloorPo, Integer> {
 
     @Override
     public BuildingFloorPo getById(Integer integer) {
+
+        String name=authUserUtils.getCurrentUserInfo().getUserNo();
+        String names=authUserUtils.getCurrentUserInfo().getUserName();
         return buildingFloorMapper.getById(integer);
     }
 

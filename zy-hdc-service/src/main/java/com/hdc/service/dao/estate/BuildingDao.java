@@ -3,7 +3,7 @@ package com.hdc.service.dao.estate;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
-import com.hdc.auth.AuthUserUtils;
+import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.po.building.*;
 import com.hdc.entity.po.criteria.BuildingByEstatePeerCompanyCriteria;
 import com.hdc.entity.po.criteria.BuildingCriteria;
@@ -18,7 +18,6 @@ import javax.annotation.Resource;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Component
@@ -60,7 +59,15 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
 
     @Override
     public BuildingPo getById(Long buildingId) {
-        return buildingMapper.getById(buildingId);
+        BuildingPo po= buildingMapper.getById(buildingId);
+        if(po!=null)
+        {
+            if(po.getRoomNumber()==null)
+            {
+                po.setRoomNumber(0);
+            }
+        }
+        return po;
     }
 
     /**

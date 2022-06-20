@@ -1,25 +1,19 @@
 package com.hdc.service.service.baseInfo;
 
 import com.github.pagehelper.PageInfo;
-import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.district.*;
-import com.hdc.entity.dto.request.station.CheckStationNameRequest;
 import com.hdc.entity.enums.FunctionModuleEnum;
 import com.hdc.entity.enums.OperationItemEnum;
 import com.hdc.entity.enums.OpertionTypeEnum;
 import com.hdc.entity.po.baseInfo.DistrictPo;
-import com.hdc.entity.po.baseInfo.LinePo;
-import com.hdc.entity.po.baseInfo.StationPo;
 import com.hdc.entity.po.criteria.DistrictCriteria;
+import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.dao.baseInfo.DistrictDao;
-import net.bytebuddy.asm.Advice;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
 import java.util.List;
 
 /**
@@ -31,8 +25,8 @@ public class DistrictService {
     DistrictDao districtDao;
     @Autowired
     OperationLogService operationLogService;
-    @Resource
-    private AuthUserUtils authUserUtils;
+    @Autowired
+    private ServiceAppConfig serviceAppConfig;
     /**
      * 根据行政区ID查找行政区
      */
@@ -97,6 +91,9 @@ public class DistrictService {
     public PageInfo<DistrictPo> searchDistrict(SearchDistrictRequest request) {
         DistrictCriteria districtCriteria = new DistrictCriteria();
         BeanUtils.copyProperties(request,districtCriteria);
+        if(districtCriteria.getCityID()==null || districtCriteria.getCityID()==0) {
+            districtCriteria.setCityID(serviceAppConfig.cityId);
+        }
         return districtDao.searchDistrict(districtCriteria);
     }
     /**

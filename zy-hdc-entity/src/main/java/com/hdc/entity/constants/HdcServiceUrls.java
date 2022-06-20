@@ -4,6 +4,11 @@ public class HdcServiceUrls {
 
     public static final String URL_USER_LOGIN = "/authorizedUser/login";
 
+    public static final String URL_USER_GET = "/authorizedUser/getCurrentUser";
+
+
+
+
 
     /** 行政区搜索 */
     public static final String URL_DICTIONARY_SEARCH_DISTRICT = "/district/searchDistrict";
@@ -136,6 +141,8 @@ public class HdcServiceUrls {
 
     public static final String URL_BUILDING_DELETEBUILDINGBYID = "/building/deleteBuilding";
 
+    public static final String URL_BUILDING_BATCHMERGEBUILDING = "/building/batchMergeBuilding";
+
     public static final String URL_BUILDING_BATCHADDBUILDING = "/building/batchAddBuilding";
 
     public static final String URL_BUILDING_EDITBUILDING = "/building/editBuilding";
@@ -167,6 +174,10 @@ public class HdcServiceUrls {
     public static final String URL_HOUSE_SETHOUSETYPEIMGLINK = "/house/setHouseTypeImgLink";
 
     public static final String URL_HOUSE_BATCHTRANSFERHOUSE =  "/house/batchTransferHouse";
+
+    public static final String URL_HOUSE_HOUSEPROPERTYCHIEF = "/house/housePropertyChief";
+
+    public static final String URL_HOUSE_MERGEHOUSE = "/house/mergeHouse";
 
     /** 业务行政区搜索 */
     public static final String URL_BUSINESSDISTRICT_SEARCHBUSINESSDISTRICT = "/businessDistrict/searchBusinessDistrict";

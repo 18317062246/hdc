@@ -7,7 +7,7 @@
         <el-descriptions :column="1" size="mini" border>
             <el-descriptions-item v-for="item in enumList" :label="item.enumDescription" :key="item.enumID" >
                 <div class="tag-group">
-                    <el-tag v-for="enumItem in enumItemList" :key="enumItem.itemID"
+                    <el-tag style="margin-right: 10px" v-for="enumItem in enumItemList" :key="enumItem.itemID"
                             type="info" effect="plain" v-if="enumItem.enumID==item.enumID">
                         {{ enumItem.itemName }}
                     </el-tag>

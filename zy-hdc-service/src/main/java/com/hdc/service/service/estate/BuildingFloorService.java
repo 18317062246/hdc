@@ -39,6 +39,7 @@ public class BuildingFloorService {
         if (request.getFloorId() == null || request.getFloorId() == 0) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
+
         return buildingFloorDao.getById(request.getFloorId());
     }
 

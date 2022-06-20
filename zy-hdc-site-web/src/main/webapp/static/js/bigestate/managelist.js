@@ -11,7 +11,7 @@ var tempWebDistrictID = "";
 var cityIDStr="selectCity",districtIDStr="selectDistrict",webDistrictIDStr="selectWebDistrict",zoneIDStr="selectZone",gscopeIDStr="selectGscope";
 $(function () {
 	queryCommunityInfoList(null, null, render);
-	bindCity(false,null,$("select[name='selectCity']")[0]);
+	bindCity(false,440300,$("select[name='selectCity']")[0],true);
 	$("#btnSearch").click(function () {
 		pageIndex = 1;
 		queryCommunityInfoList(null, null, render);
@@ -63,7 +63,7 @@ $(function () {
 			})
 		})
 	})
-
+	
 
 	layui.use('form', function(){
 		var form = layui.form;

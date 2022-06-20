@@ -13,9 +13,7 @@
 <body>
 <div id="building">
     <el-container>
-        <el-header style="height: 30px;background-color: #FFFFFF">
-            <img src="/static/img/maxPic.png" style="width: 40px">
-        </el-header>
+        <jsp:include page="../../include/header.jsp"/>
         <el-container>
             <jsp:include page="../../include/aside.jsp"/>
             <el-container>
@@ -113,10 +111,43 @@
 
 </body>
 
+<!-- 合并房间或车位 -->
+<script type="text/x-jquery-tmpl" class="mergeRoomHtml">
+                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: 35px auto;">
+                                <div style="width: 475px;margin: 0 auto">
+                                    <div style="margin-top: 5px">房间号合并</div>
+                                    <div style="display: flex;margin-top: 5px">
+                                         <input type="text" name="mergeRoomInput1" class="mergeRoomInput" readonly  id="mergeRoomInput1"  />
+                                         <div class="arrow">→</div>
+                                         <input type="text" name="mergeRoomInput2"  class="mergeRoomInput"  readonly  id="mergeRoomInput2"  />
+                                    </div>
+                                    <div style="margin-top: 5px">资料合并</div>
+                                    <div style="display: flex;margin-top: 5px">
+                                        <div><input id="isMergeFollow"  class="cbxmergeRoom" type="checkbox" title="跟进记录" lay-skin="primary"></div>
+                                        <div><input id="isMergeContact"  class="cbxmergeRoom" type="checkbox"   title="联系人信息" lay-skin="primary"></div>
+                                        <div><input id="isMergeSurvey"  class="cbxmergeRoom" type="checkbox"   title="实勘" lay-skin="primary"></div>
+                                        <div><input id="isMergeEntrust"  class="cbxmergeRoom" type="checkbox"  title="委托" lay-skin="primary"></div>
+                                        <div><input id="isMergeKey"  class="cbxmergeRoom" type="checkbox"   title="钥匙" lay-skin="primary"></div>
+                                        <div><input id="isMergeDeal"  class="cbxmergeRoom" type="checkbox"   title="成交记录" lay-skin="primary"></div>
+
+                                    </div>
+                                    <div style="margin-top: 5px">归属人</div>
+                                                <select class="" name="selectPropertyChiefName" id="selectPropertyChiefName" lay-filter="selectPropertyChiefName"  >
+                                                    <option value="">归属人</option>
+                                                </select>
+
+                                </div>
+                                <div  style="display: flex;margin: 20px auto; width: 192px;">
+                                    <div id="closeBtn" class="closeBtnLarge">取消</div>
+                                    <div id="saveBtn"  class="saveBtnLarge" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
+                                </div>
+                            </form>
+</script>
+
 <!-- 转移房间或车位 -->
 <script type="text/x-jquery-tmpl" class="transferRoomHtml">
                             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: 35px auto;">
-                                <div style="width: 320px;margin: 0 auto">
+                                <div style="width: 440px;margin: 0 auto">
                                     <div style="margin-top: 5px">请选择楼盘<span style="color:red">（必填）</span></div>
                                     <div style="display: flex;margin-top: 5px">
                                         <div class="layui-inline selects-div-superlarge">
@@ -142,7 +173,7 @@
 <!-- 转移栋座 -->
 <script type="text/x-jquery-tmpl" class="transferBuildingHtml">
                             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: 35px auto;">
-                                <div style="width: 320px;margin: 0 auto">
+                                <div style="width: 440px;margin: 0 auto">
                                     <div style="margin-top: 5px">选中的栋座转移到</div>
                                     <div style="display: flex;margin-top: 5px">
                                         <div class="layui-inline selects-div-superlarge">
@@ -161,7 +192,7 @@
 <!-- 合并栋座 -->
 <script type="text/x-jquery-tmpl" class="mergeBuildingHtml">
                             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: 35px auto;">
-                                <div style="width: 320px;margin: 0 auto">
+                                <div style="width: 440px;margin: 0 auto">
                                     <div style="margin-top: 5px">选中的栋座合并到</div>
                                     <div style="display: flex;margin-top: 5px">
                                         <div class="layui-inline selects-div-superlarge">
@@ -172,16 +203,16 @@
                                     <div style="margin-top: 5px">栋座对应关系</div>
                                     <div style="display: flex;margin-top: 5px">
                                         <div class="layui-inline" style="margin-right:5px">
-                                            <table class="layui-table">
-                                                <thead><tr><th>栋座</th></tr></thead>
+                                            <table class="layui-table" id="tableBuildingRelationLeft">
+                                                <thead><tr><th style="display:none">隐藏</th><th>栋座</th></tr></thead>
                                                 <tbody id="tdBuildingRelationLeft">
                                                 </tbody>
                                             </table>
                                         </div>
 
                                         <div class="layui-inline">
-                                            <table class="layui-table">
-                                                <thead><tr><th>合并入的栋座</th></tr></thead>
+                                            <table class="layui-table" id="tableBuildingRelationRight">
+                                                <thead><tr><th style="display:none">隐藏</th><th>合并入的栋座</th></tr></thead>
                                                 <tbody id="tdBuildingRelationRight">
                                                 </tbody>
 
@@ -197,6 +228,7 @@
 </script>
 <script type="text/x-jquery-tmpl" id="tdBuildingRelationLeftTmpl" length="1">
                 <tr>
+                    <td style="display:none">{{= fromBuildingID}}</td>
                     <td>
                         {{= fromBuildingName}}
                     </td>
@@ -204,7 +236,9 @@
 </script>
 <script type="text/x-jquery-tmpl" id="tdBuildingRelationRightTmpl" length="1">
                 <tr>
+                    <td style="display:none">{{= fromBuildingID}}</td>
                     <td>
+
                                         <div class="layui-inline" style="width:100% !important">
                                             <select lay-ignore multiple="multiple" placeholder="请选择" class="buildingSumo">
                                             </select>
@@ -224,11 +258,11 @@
                                         <form class="layui-form" action="">
                                             <div id="mainAddRoom" class="mainAddRoom">新增房间</div>
                                         </form>
-                                        <a href="/estateframe/building/room/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
+                                        <a href="/hdc/estateframe/building/room/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
                                         <div buildingid={{= buildingid}} class="importRoom" name="importRoom" id="main-bottom-btns-edit">导入</div>
                                         <div buildingid={{= buildingid}} class="exportRoom" name="exportRoom" id="main-bottom-btns-edit">导出</div>
                                         <div id="main-bottom-btns-edit" class="transferroom">转移</div>
-                                        <div id="main-bottom-btns-del">合并</div>
+                                        <div id="main-bottom-btns-del" class="mergeroom">合并</div>
                                         <div id="btnLock" class="main-bottom-btns-edit">锁定</div>
                                         <div id="btnUnlock"  class="main-bottom-btns-edit">解锁</div>
                                         <input type="text" name="tableContentInput" id="tableContentInput"  />
@@ -354,12 +388,12 @@
                                             <div class="layui-inline inputWidth divSingle">
                                                 <p>房间号</p>
                                                 <span>（必填）</span>
-                                                <input style="width:166px !important;;" type="text" name="roomNo" id="roomNo" placeholder="" class="layui-input inputWidth" />
+                                                <input style="width:166px !important;" type="text" name="roomNo" id="roomNo" placeholder="" class="layui-input inputWidth" />
                                             </div>
                                             <div class="layui-inline inputWidth divSingle">
                                                 <p>楼层</p>
                                                 <span>（必填）</span>
-                                                <input style="width:166px !important;;" type="text"  name="floor" id="floor" placeholder="" class="layui-input inputWidth" />
+                                                <input style="width:166px !important;" type="text"  name="floor" id="floor" lay-verify="number" placeholder="" class="layui-input inputWidth" />
                                             </div>
                                             <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>起始房间号</p>
@@ -401,7 +435,7 @@
                                                 <p>实用面积</p>
                                                 <input style="width:166px !important;;" type="text" name="actualArea" id="actualArea"  placeholder="" class="layui-input inputWidth" />
                                             </div>
-                                            <div class="layui-inline inputWidth">
+                                            <div class="layui-inline inputWidth divSingle">
                                                 <p>房号产证名</p>
                                                 <input style="width:166px !important;;" type="text" name="houseRightName" id="houseRightName"  placeholder="" class="layui-input inputWidth" />
                                             </div>
@@ -582,7 +616,7 @@
                                         </div>
                                         <div class="layui-inline" style="    left: 42px;">
                                             <p style="visibility:hidden">梯户数</p>
-                                            <input type="text" placeholder="" style="width: 125px !important;" name="roomNumber[{{= id}}]"   class="layui-input inputWidth" />
+                                            <input type="text" placeholder="" style="width: 125px !important;" name="elevatorRoomNumber[{{= id}}]"   class="layui-input inputWidth" />
                                             <p class="square2">户</p>
                                         </div>
                                     </div>
@@ -592,7 +626,7 @@
                                             <p>栋座地址</p>
                                             <input type="text" placeholder=""   name="address[{{= id}}]"   class="address layui-input inputWidth" />
                                         </div>
-                                        <div class="layui-inline">
+                                        <div class="layui-inline" style="display:none">
                                             <p >划盘用途</p>
                                                 <select class="" name="estateBusinessType[{{= id}}]" id="estateBusinessType[{{= id}}]"  >
                                                     <option value="">划盘用途</option>
@@ -772,7 +806,7 @@
 
 <!-- 新增楼层 -->
 <script type="text/x-jquery-tmpl" class="addEstateHtml">
-                            <form class="layui-form layui-form-pane" action="" style="margin-left:45px; margin-top: 10px;">
+                            <form class="layui-form layui-form-pane" action="" style="margin: 10px auto;width: 334px;">
                                 <div class="CheckBox">
 <%--                                    <div class="CheckBox-one">
                                         <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary"
@@ -790,7 +824,7 @@
                                             <p>生成楼层</p>
                                             <span>（必填）</span>
                                             <div class="inputBoxTwo">
-                                                <input type="text" placeholder="" class="layui-input inputStyle" id="floorName" name="floorName"/>
+                                                <input type="text" placeholder="" class="layui-input inputStyle" lay-verify="required" id="floorName" name="floorName"/>
                                                 <p class="square">层</p>
                                             </div>
                                         </div>
@@ -800,7 +834,7 @@
                                             <p>物业用途</p>
                                             <span>（必填）</span>
                                             <div class="inputBoxTwo xzlc" style="margin-left: 18px;">
-                                                <select class="selects" name="propertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
+                                                <select class="selects" name="propertyUsage" id="selectPropertyUsage" lay-verify="required" lay-filter="selectPropertyUsage">
                                                     <option value="">物业类型</option>
                                                 </select>
                                             </div>
@@ -809,8 +843,9 @@
                                     <div class="inputBox-two" >
                                         <div class="layui-inline inputWidth">
                                             <p>划盘用途</p>
+                                            <span>（必填）</span>
                                             <div class="inputBoxTwo xzlc" style="margin-left: 18px;">
-                                                <select class="selects" name="estateBusinessType" id="selectEstateBusinessType" lay-verify="" lay-filter="selectEstateBusinessType">
+                                                <select class="selects" name="estateBusinessType" id="selectEstateBusinessType" lay-verify="required" lay-filter="selectEstateBusinessType">
                                                     <option value="">划盘用途</option>
                                                 </select>
                                             </div>
@@ -927,26 +962,26 @@
 </script>
 
 <script type="text/x-jquery-tmpl" id="tdEstateFrameBuildingInfoTmpl" length="11">
-                    <tr buildingid="{{= buildingID}}">
+                    <tr buildingid="{{= buildingID}}" buildingName="{{= buildingName}}">
                         <td>
-                                    <input type="checkbox" name="cbxChooseEstateFrameBuilding" lay-skin="primary" buildingid="{{= buildingID}}" class="cbxChooseEstateFrameBuilding" " lay-filter="cbxChooseEstateFrameBuilding">
+                                    <input type="checkbox" name="cbxChooseEstateFrameBuilding" lay-skin="primary" buildingName="{{= buildingName}}" buildingid="{{= buildingID}}" class="cbxChooseEstateFrameBuilding" " lay-filter="cbxChooseEstateFrameBuilding">
                                     <div class="layui-unselect layui-form-checkbox"   lay-skin="primary">
                                         <i class="layui-icon layui-icon-ok"></i>
                                     </div>
 
                         </td>
-                        <td class="editFloor" buildingid="{{= buildingID}}">{{= buildingName}}</td>
+                        <td class="edit editFloor" buildingid="{{= buildingID}}">{{= buildingName}}</td>
                         <td>{{= propertyUsage}}</td>
                         <td>{{= buildingTypeName}}</td>
                         <td>{{= estateBusinessType}}</td>
                         <td>{{= startFloor}}</td>
-                        <td class="sumFloor" buildingid="{{= buildingID}}">{{= totalFloors}}</td>
+                        <td class="edit sumFloor" buildingid="{{= buildingID}}">{{= totalFloors}}</td>
                         <td>{{= elevatorNumber}}/{{= elevatorRoomNumber}}</td>
                         <td>{{= completeYear}}</td>
                         <td>{{= stairTypeName}}</td>
                         <td>{{= denyAdd}}</td>
                         <td>{{= denyDelete}}</td>
-                        <td>{{= roomNumber}}<a testid="11" buildingid="{{= buildingID}}" buildingTypeName="{{= buildingTypeName}}" propertyUsage="{{= propertyUsage}}" href="javascript:void(0);" class="tdRoomNum" id="tdRoomNum" ><img src="/static/img/展开箭头.png"></a></td>
+                        <td class="edit"><a testid="11" buildingid="{{= buildingID}}" buildingTypeName="{{= buildingTypeName}}" propertyUsage="{{= propertyUsage}}" href="javascript:void(0);" class="tdRoomNum edit" id="tdRoomNum" >{{= roomNumber}}<img src="/static/img/展开箭头.png"></a></td>
                     </tr>
 
 
@@ -1007,31 +1042,44 @@
                 this.pickedIndex = data;
                 console.log(data)
             },
-
+            userLogout(){
+                let datas = {
+                }
+                const url = '/User/logout';
+                axios.post(url, datas).then(
+                    response => {
+                        location.href = "/login";
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
             jumpUrl(index) {
                 // 跳转
                 switch (index) {
                     case 0:
-                        window.location.href = '/bigestate/manage/list'
+                        window.location.href = '/hdc/bigestate/manage/list'
                         break;
                     case 1:
-                        window.location.href = '/estatemanage/index'
+                        window.location.href = '/hdc/estatemanage/index'
                         break;
                     case 2:
-                        window.location.href = '/estateframe/manage/list'
+                        window.location.href = '/hdc/estateframe/manage/list'
                         break;
                     case 3:
-                        window.location.href = '/dictionarymanage/index'
+                        window.location.href = '/hdc/dictionarymanage/index'
                         break;
                     case 4:
-                        window.location.href = '/school/index'
+                        window.location.href = '/hdc/school/index'
                         break
 
                     case 5:
-                        window.location.href = '/opeartelog/index'
+                        window.location.href = '/hdc/opeartelog/index'
                         break;
                     case 6:
-                        window.location.href = '/recyclebin/index'
+                        window.location.href = '/hdc/recyclebin/index'
                         break;
                 }
             },

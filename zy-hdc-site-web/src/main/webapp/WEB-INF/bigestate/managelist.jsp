@@ -23,7 +23,7 @@
                     <!-- 各种表单选择框 -->
                     <div class="main-top">
                         <div class="layui-inline selects-div-middle" >
-                            <select class="" placeholder="城市"  name="selectCity" id="selectCity" lay-verify="" lay-filter="selectCity">
+                            <select class="selects" placeholder="城市"  name="selectCity" id="selectCity" lay-verify="" lay-filter="selectCity">
                                 <option value="">城市</option>
                             </select>
                         </div>
@@ -37,12 +37,12 @@
                                 <option value="">板块</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div-middle" >
+                        <div class="layui-inline selects-div-large" >
                             <select class="selects" name="selectWebDistrict" id="selectWebDistrict" lay-verify="" lay-filter="selectWebDistrict">
                                 <option value="">行政区</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div-middle" >
+                        <div class="layui-inline selects-div-large" >
                             <select class="selects" name="selectZone" id="selectZone" lay-verify="" lay-filter="selectZone">
                                 <option value="">地理片区</option>
                             </select>
@@ -63,7 +63,7 @@
                     <!-- 下方表格 -->
                     <div class="main-bottom">
                         <div class="main-bottom-btns">
-                            <a href="/bigestate/manage/edit" target="view_window"><div class="search-middle">新增</div> </a>
+                            <a href="/hdc/bigestate/manage/edit" target="view_window"><div class="search-middle">新增</div> </a>
                             <div id="main-bottom-btns-export" class="search-middle">导出</div>
                             <div id="main-bottom-btns-del" class="search-middle">删除</div>
                         </div>
@@ -77,7 +77,10 @@
                             <tr>
                                 <th class="checkTh"><input type="checkbox" name="" class="cbxChooseAll" lay-skin="primary" lay-filter="cbxChooseAll"></th>
                                 <th>大盘名称</th>
-                                <th>城区</th>
+                                <th>城市</th>
+                                <th>官网行政区</th>
+                                <th>板块</th>
+                                <th>行政区</th>
                                 <th>地理片区</th>
                                 <th>大盘地址</th>
                                 <th>楼盘数</th>
@@ -133,26 +136,26 @@
                 // 跳转
                 switch (index) {
                     case 0:
-                        window.location.href = '/bigestate/manage/list'
+                        window.location.href = '/hdc/bigestate/manage/list'
                         break;
                     case 1:
-                        window.location.href = '/estatemanage/index'
+                        window.location.href = '/hdc/estatemanage/index'
                         break;
                     case 2:
-                        window.location.href = '/estateframe/manage/list'
+                        window.location.href = '/hdc/estateframe/manage/list'
                         break;
                     case 3:
-                        window.location.href = '/dictionarymanage/index'
+                        window.location.href = '/hdc/dictionarymanage/index'
                         break;
                     case 4:
-                        window.location.href = '/school/index'
+                        window.location.href = '/hdc/school/index'
                         break
 
                     case 5:
-                        window.location.href = '/opeartelog/index'
+                        window.location.href = '/hdc/opeartelog/index'
                         break;
                     case 6:
-                        window.location.href = '/recyclebin/index'
+                        window.location.href = '/hdc/recyclebin/index'
                         break;
                 }
             },
@@ -170,10 +173,13 @@
                         </div>
                     </td>
                     <td><a target="_blank" class='edit' href="edit?estateID={{= estateID}}">{{= estateName}}</a></td>
+                    <td>{{= cityName}}</td>
                     <td>{{= districtName}}</td>
+                    <td>{{= gscopeName}}</td>
+                    <td>{{= businessDistrictName}}</td>
                     <td>{{= businessZoneName}}</td>
                     <td>{{= detailAddress}}</td>
-                    <td><a class='edit' href="/estateframe/manage/list?estateID={{= estateID}}">{{= estateNum}}</a></td>
+                    <td><a class='edit' href="/hdc/estateframe/manage/list?estateID={{= estateID}}">{{= estateNum}}</a></td>
                     <td>{{= buildingNum}}</td>
                     <td>{{= houseNum}}</td>
                     <td>{{= createTime}}</td>

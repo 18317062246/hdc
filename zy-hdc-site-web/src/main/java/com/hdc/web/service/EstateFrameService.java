@@ -20,10 +20,7 @@ import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.building.BuildingUplinkInfoPo;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.estate.EstatePo;
-import com.hdc.entity.po.house.GenerateHousePo;
-import com.hdc.entity.po.house.HousePo;
-import com.hdc.entity.po.house.HouseTypeImgPo;
-import com.hdc.entity.po.house.SetHouseTypeImgLinkPo;
+import com.hdc.entity.po.house.*;
 import com.hdc.entity.vo.*;
 import com.hdc.web.utils.ConvertUtils;
 import com.hdc.web.utils.RestTemplateUtils;
@@ -123,9 +120,8 @@ public class EstateFrameService {
                     buildingPo.setEstateID(view.getEstateID());
                     buildingPo.setCertName(view.getCertName());
                     buildingPo.setCompleteYear(view.getCompleteYear());
-                    buildingPo.setElevatorRoomNumber(view.getElevatorRoomNumber());
                     buildingPo.setElevatorNumber(view.getElevatorNumber());
-                    buildingPo.setRoomNumber(view.getRoomNumber());
+                    buildingPo.setElevatorRoomNumber(view.getElevatorRoomNumber());
                     buildingPo.setEstateBusinessType(view.getEstateBusinessType());
                     BuildingUplinkInfoPo buildingUplinkInfoPo = new BuildingUplinkInfoPo();
                     buildingUplinkInfoPo.setAddress(view.getAddress());
@@ -176,6 +172,12 @@ public class EstateFrameService {
 
         DataResult<Boolean> result = new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_DELETEBUILDINGBYID, request, result.getClass());
+        return result;
+    }
+
+    public DataResult<Boolean> batchMergeBuilding(BatchMergeBuildingRequest request){
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_BATCHMERGEBUILDING, request, result.getClass());
         return result;
     }
 
@@ -315,6 +317,17 @@ public class EstateFrameService {
         return result;
     }
 
+    public DataResult<List<HousePropertyChiefPo>> housePropertyChief( HousePropertyChiefRequest request){
+        DataResult<List<HousePropertyChiefPo>> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_HOUSEPROPERTYCHIEF, request, result.getClass());
+        return result;
+    }
+
+    public DataResult<Boolean> mergeHouse(@RequestBody MergeHouseRequest request){
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_MERGEHOUSE, request, result.getClass());
+        return result;
+    }
 
 
     public PagingResult<RoomGroupByFloorView> queryRoomGroupByFloorList(QueryRoomGroupByFloorListRequest request){

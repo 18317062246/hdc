@@ -1,7 +1,7 @@
 package com.hdc.service.service.baseInfo;
 
 
-import com.hdc.auth.AuthUserUtils;
+import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.buildingStreet.AddOrUpdateBuildingStreetRequest;
 import com.hdc.entity.dto.request.buildingStreet.GetBuildingStreetByBuildingIdRequest;

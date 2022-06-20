@@ -39,7 +39,7 @@ $(function () {
             layer.close(index);
         })
         queryHouseTypeImageList(null, null, renderHouseTypeImageList);
-        layui.use('upload', function(){
+/*        layui.use('upload', function(){
             var upload = layui.upload;
 
             //执行实例
@@ -53,7 +53,19 @@ $(function () {
                     //请求异常回调
                 }
             });
-        });
+        });*/
+
+        $("#selectUpload").click(function(e) {
+            var index = layer.open({
+                title: "上传户型图",
+                type: 1,
+                skin: 'layui-layer-layoutPicUploadHtml', //样式类名
+                anim: 2,
+                scrollbar: false,
+                area: ['620px', '500px'],
+                content: $(".layoutPicUploadHtml").html()
+            });
+        })
     })
 
     //批量编辑
@@ -64,7 +76,7 @@ $(function () {
             skin: 'layui-layer-demo', //样式类名
             anim: 2,
             scrollbar: false,
-            area: ['810px', '500px'],
+            area: ['810px', '300px'],
             content: $(".batchEditHtml").html()
         });
 
@@ -364,7 +376,20 @@ var jumpRoomGroupByFloorList=function (obj,first,data) {
             //$("#tmpl1").tmpl(users).appendTo('#tmpl');
             $("#tmpl1").tmpl(data.data).appendTo('#tbodyRoomList');
 
-            $("#tmpl3").tmpl(data.data[0]).appendTo('#theadRoomList');
+            //console.log(111,data.data)
+
+
+            var l=0;
+            var tmpl3Data;
+            $(data.data).each(function (index, item) {
+                if(item.rooms.length>l){
+                    tmpl3Data=item;
+                    l=item.rooms.length;
+                }
+                //console.log("a",index,item.rooms.length);
+            })
+            //console.log(222,data.data[0])
+            $("#tmpl3").tmpl(tmpl3Data).appendTo('#theadRoomList');
         } else {
             var notHtml = "<tr><th><input type='checkbox' lay-skin='primary' name='vehicle' /></th><th>楼层</th></tr>";
             $(notHtml).appendTo("#theadRoomList");

@@ -9,7 +9,7 @@ var tempWebDistrictID = "";
 var cityIDStr="selectCity",districtIDStr="selectDistrict",webDistrictIDStr="selectWebDistrict",zoneIDStr="selectZone",gscopeIDStr="selectGscope";
 $(function () {
     var estateID = getQueryString("estateID");
-    bindCity(false,null,$("select[name='selectCity']")[0]);
+    bindCity(false,440300,$("select[name='selectCity']")[0],true);
     bindSelectPropertyUsage();
     queryEstateFrameInfoList(null, null, render);
     $("#btnSearch").click(function () {
@@ -18,7 +18,7 @@ $(function () {
     })
 
     $("#addBtn").click(function () {
-        window.open("/estateframe/manage/edit?bigestateID="+estateID);
+        window.open("/hdc/estateframe/manage/edit?bigestateID="+estateID);
     })
 
     $("#btnReset").click(function () {
@@ -114,7 +114,7 @@ var bindSingleGscope = function (districtID,gscopeObj) {
 }
 
 var bindSingleBusinessZone = function (webDistrictID,zoneObj) {
-    var request = {"pageIndex": 1, "pageSize": 100, "districtID": webDistrictID};
+    var request = {"pageIndex": 1, "pageSize": 100, "businessDistrictID": webDistrictID};
     ajaxPagingResult($, "/dictionary/businessZone/list", request, function (data) {
         $(zoneObj).html("<option value=''>地理片区</opton>");
         $(data.data).each(function (i, e) {

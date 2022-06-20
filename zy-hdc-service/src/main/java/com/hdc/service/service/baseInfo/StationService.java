@@ -8,6 +8,7 @@ import com.hdc.entity.enums.OperationItemEnum;
 import com.hdc.entity.enums.OpertionTypeEnum;
 import com.hdc.entity.po.baseInfo.StationPo;
 import com.hdc.entity.po.criteria.StationCriteria;
+import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.dao.baseInfo.StationDao;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +24,8 @@ public class StationService {
     StationDao stationDao;
     @Autowired
     OperationLogService operationLogService;
+    @Autowired
+    private ServiceAppConfig serviceAppConfig;
     /**
      * 根据地铁站ID查找地铁站
      */
@@ -91,6 +94,9 @@ public class StationService {
     public PageInfo<StationPo> searchStation(SearchStationRequest request) {
         StationCriteria stationCriteria = new StationCriteria();
         BeanUtils.copyProperties(request,stationCriteria);
+        if(stationCriteria.getCityId()==null || stationCriteria.getCityId()==0) {
+            stationCriteria.setCityId(serviceAppConfig.cityId);
+        }
         return stationDao.searchStation(stationCriteria);
     }
 

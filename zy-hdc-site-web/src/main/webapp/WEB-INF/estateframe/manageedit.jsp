@@ -11,9 +11,7 @@
 <body>
 <div id="estateframeEdit">
     <el-container>
-        <el-header style="height: 30px;background-color: #FFFFFF">
-            <img src="/static/img/maxPic.png" style="width: 40px">
-        </el-header>
+        <jsp:include page="../include/header.jsp"/>
         <el-container>
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
@@ -70,8 +68,8 @@
                                         </div>
 
                                         <div class="layui-inline marginRight">
-                                            <p class="lableTop">宗地号：</p>
-                                            <input id="landNumber" name="landNumber" type="text" placeholder=""
+                                            <p class="lableTop" style="visibility: hidden">占位：</p>
+                                            <input id="" name="" style="visibility: hidden" type="text" placeholder=""
                                                    class="layui-input block-input"/>
 
                                             <p class="lableTop">板块：</p>
@@ -98,6 +96,11 @@
                                     <div class="layui-inline">
                                         <p class="lableTop">楼盘别名：</p>
                                         <input id="estateAlias" name="estateAlias" type="text" placeholder=""
+                                               class="layui-input block-input"/>
+                                    </div>
+                                    <div class="layui-inline">
+                                        <p class="lableTop">宗地号：</p>
+                                        <input id="landNumber" name="landNumber" type="text" placeholder=""
                                                class="layui-input block-input"/>
                                     </div>
 
@@ -208,31 +211,44 @@
                 this.pickedIndex = data;
                 console.log(data)
             },
-
+            userLogout(){
+                let datas = {
+                }
+                const url = '/User/logout';
+                axios.post(url, datas).then(
+                    response => {
+                        location.href = "/login";
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
             jumpUrl(index) {
                 // 跳转
                 switch (index) {
                     case 0:
-                        window.location.href = '/bigestate/manage/list'
+                        window.location.href = '/hdc/bigestate/manage/list'
                         break;
                     case 1:
-                        window.location.href = '/estatemanage/index'
+                        window.location.href = '/hdc/estatemanage/index'
                         break;
                     case 2:
-                        window.location.href = '/estateframe/manage/list'
+                        window.location.href = '/hdc/estateframe/manage/list'
                         break;
                     case 3:
-                        window.location.href = '/dictionarymanage/index'
+                        window.location.href = '/hdc/dictionarymanage/index'
                         break;
                     case 4:
-                        window.location.href = '/school/index'
+                        window.location.href = '/hdc/school/index'
                         break
 
                     case 5:
-                        window.location.href = '/opeartelog/index'
+                        window.location.href = '/hdc/opeartelog/index'
                         break;
                     case 6:
-                        window.location.href = '/recyclebin/index'
+                        window.location.href = '/hdc/recyclebin/index'
                         break;
                 }
             },

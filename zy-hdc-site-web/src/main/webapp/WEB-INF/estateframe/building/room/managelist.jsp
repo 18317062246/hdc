@@ -11,9 +11,7 @@
 <body>
 <div id="room">
     <el-container>
-        <el-header style="height: 30px;background-color: #FFFFFF">
-            <img src="/static/img/maxPic.png" style="width: 40px">
-        </el-header>
+        <jsp:include page="../../../include/header.jsp"/>
         <el-container>
             <jsp:include page="../../../include/aside.jsp"/>
             <el-container>
@@ -85,37 +83,71 @@
                 this.pickedIndex = data;
                 console.log(data)
             },
-
+            userLogout(){
+                let datas = {
+                }
+                const url = '/User/logout';
+                axios.post(url, datas).then(
+                    response => {
+                        location.href = "/login";
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
             jumpUrl(index) {
                 // 跳转
                 switch (index) {
                     case 0:
-                        window.location.href = '/bigestate/manage/list'
+                        window.location.href = '/hdc/bigestate/manage/list'
                         break;
                     case 1:
-                        window.location.href = '/estatemanage/index'
+                        window.location.href = '/hdc/estatemanage/index'
                         break;
                     case 2:
-                        window.location.href = '/estateframe/manage/list'
+                        window.location.href = '/hdc/estateframe/manage/list'
                         break;
                     case 3:
-                        window.location.href = '/dictionarymanage/index'
+                        window.location.href = '/hdc/dictionarymanage/index'
                         break;
                     case 4:
-                        window.location.href = '/school/index'
+                        window.location.href = '/hdc/school/index'
                         break
 
                     case 5:
-                        window.location.href = '/opeartelog/index'
+                        window.location.href = '/hdc/opeartelog/index'
                         break;
                     case 6:
-                        window.location.href = '/recyclebin/index'
+                        window.location.href = '/hdc/recyclebin/index'
                         break;
                 }
             },
         },
     })
 </script>
+
+<div type="text/x-jquery-tmpl" class="layoutPicUploadHtml">
+    <form class="layui-form layui-form-pane" action="" style="width: 100%;margin:35px auto;width: 431px;">
+        <div>
+            <div id="uploadPic" class="search-middle">上传图片</div>
+
+        </div>
+        <div style="display: flex;">
+            <input id="houseFloor" name="houseFloor" type="text" placeholder="" class="layui-input inputWidthSmall"/>
+            <p class="square">室</p>
+            <input id="houseFloor" name="houseFloor" type="text" placeholder="" class="layui-input inputWidthSmall"/>
+            <p class="square">厅</p>
+            <input id="houseFloor" name="houseFloor" type="text" placeholder="" class="layui-input inputWidthSmall"/>
+            <p class="square">卫</p>
+            <input id="houseFloor" name="houseFloor" type="text" placeholder="" class="layui-input inputWidthSmall"/>
+            <p class="square">阳台</p>
+        </div>
+
+    </form>
+
+</div>
 
 <!-- 户型图关联 -->
 <script type="text/x-jquery-tmpl" class="layoutPicHtml" >
@@ -219,7 +251,7 @@
 </script>
 <script id="tmpl2" type="type/x-jquery-tmpl">
 
-    {{each(i,room) rooms}} <td><input column="{{= room.column}}" roomCode="{{= room.roomCode}}" class="cellCheckRoom" name="cellCheckRoom" type="checkbox" lay-skin="primary" lay-filter="cellCheckRoom"/><span class="roomSpan">{{= room.roomNo}}</span><span class="roomSpan">{{= room.buildingArea}}</span> </td>  {{/each}}
+    {{each(i,room) rooms}} <td><input column="{{= room.column}}" roomCode="{{= room.roomCode}}" class="cellCheckRoom" name="cellCheckRoom" type="checkbox" lay-skin="primary" lay-filter="cellCheckRoom"/><span class="roomSpan">{{= room.roomNo}}</span><span class="roomSpan">{{= room.buildingArea}}m²</span> </td>  {{/each}}
 </script>
 
 

@@ -11,6 +11,25 @@ body {
     top: 25px;
 }
 
+.inputWidthSmall {
+
+    width: 64px;
+    height: 28px;
+}
+
+.square{
+    /* display: inline; */
+    /* border-radius: 0 6px 6px 0; */
+    width: 40px;
+    height: 28px;
+    background: #F3F3F3;
+    /* border: 1px solid #E0E0E0; */
+    text-align: center;
+    line-height: 28px;
+    font-size: 13px;
+    margin-right: 5px;
+}
+
 .roomSpan{
     width: 50px;
     display:inline-block;

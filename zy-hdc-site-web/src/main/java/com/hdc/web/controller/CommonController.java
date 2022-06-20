@@ -1,9 +1,9 @@
 package com.hdc.web.controller;
 
-import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.response.file.FileResponse;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.entity.vo.HeadView;
 import com.hdc.web.service.CommonService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,21 +20,12 @@ import java.io.IOException;
 public class CommonController {
 
     @Autowired
-    private AuthUserUtils authUserUtils;
-
-    @Autowired
     private CommonService commonService;
 
     @RequestMapping("/common/getHead")
     @ResponseBody
-    public DataResult<HeadView> GetHead() {
-        HeadView view = new HeadView();
-        try {
-            view.loginUserName = authUserUtils.getCurrentUserInfo().getUserName();
-            return DataResult.Success(view);
-        } catch (Exception ex) {
-            throw new RuntimeException(ResultCode.Fail.getCode().toString());
-        }
+    public DataResult<AuthorizedUserPo> GetHead() {
+        return commonService.getCurrentUser();
     }
 
     /**

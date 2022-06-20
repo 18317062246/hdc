@@ -25,11 +25,11 @@ public class ServiceAppConfig {
      * */
     @Value("${hdc.server.api.aPlusApi}")
     public String URL_APlusApi;
-    /**
-     * A+权限接口
-     * */
-    @Value("${hdc.server.api.aPlusRoleApi}")
-    public String URL_APlusRoleApi;
+//    /**
+//     * A+权限接口
+//     * */
+//    @Value("${hdc.server.api.aPlusRoleApi}")
+//    public String URL_APlusRoleApi;
 
     /**
      * 第三方认证

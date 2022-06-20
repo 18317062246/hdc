@@ -1,7 +1,6 @@
 package com.hdc.service.service.baseInfo;
 
 import com.github.pagehelper.PageInfo;
-import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.po.baseInfo.BusinessZonePo;
@@ -9,13 +8,13 @@ import com.hdc.entity.po.criteria.BusinessZoneCriteria;
 import com.hdc.entity.enums.FunctionModuleEnum;
 import com.hdc.entity.enums.OperationItemEnum;
 import com.hdc.entity.enums.OpertionTypeEnum;
+import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.dao.baseInfo.BusinessZoneDao;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
 import java.util.List;
 
 /**
@@ -27,9 +26,8 @@ public class BusinessZoneService {
     private BusinessZoneDao businessZoneDao;
     @Autowired
     private OperationLogService operationLogService;
-    @Resource
-    private AuthUserUtils authUserUtils;
-
+    @Autowired
+    private ServiceAppConfig serviceAppConfig;
     /**
      * 添加地理片区
      */
@@ -92,6 +90,9 @@ public class BusinessZoneService {
     public PageInfo<BusinessZonePo> searchBusinessZone(SearchBusinessZoneRequest request) {
         BusinessZoneCriteria criteria = new BusinessZoneCriteria();
         BeanUtils.copyProperties(request, criteria);
+        if(criteria.getCityID()==null || criteria.getCityID()==0) {
+            criteria.setCityID(serviceAppConfig.cityId);
+        }
         return businessZoneDao.searchByCriteria(criteria);
     }
 

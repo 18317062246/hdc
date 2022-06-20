@@ -17,6 +17,14 @@
     width: 130px !important;
 }
 
+.selects-div-large{
+    width: 200px;
+}
+
+.selects-div-large .layui-form-select{
+    width: 200px !important;
+}
+
 .iconfont {
 	font-family: "iconfont" !important;
 	font-size: 30px;

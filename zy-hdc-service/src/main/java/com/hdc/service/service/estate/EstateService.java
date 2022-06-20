@@ -1,7 +1,6 @@
 package com.hdc.service.service.estate;
 
 import com.github.pagehelper.PageInfo;
-import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.constants.HDCEnumConstants;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.estate.*;
@@ -19,6 +18,7 @@ import com.hdc.entity.po.criteria.EstateCriteria;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.estate.*;
 import com.hdc.entity.po.house.HouseTypeImgPo;
+import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.dao.baseInfo.*;
 import com.hdc.service.dao.estate.BuildingDao;
 import com.hdc.service.dao.estate.EstateDao;
@@ -29,9 +29,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
-import org.springframework.web.bind.annotation.RequestBody;
 
-import javax.annotation.Resource;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -68,8 +66,8 @@ public class EstateService {
     @Autowired
     private RecycleBinDao recycleBinDao;
 
-    @Resource
-    private AuthUserUtils authUserUtils;
+    @Autowired
+    private ServiceAppConfig serviceAppConfig;
 
     /**
      * 楼盘列表分页查询
@@ -77,6 +75,9 @@ public class EstateService {
     public PageInfo<EstatePo> searchEstate(SearchEstateRequest request) {
         EstateCriteria criteria = new EstateCriteria();
         BeanUtils.copyProperties(request, criteria);
+        if(criteria.getCityId()==null || criteria.getCityId()==0) {
+            criteria.setCityId(serviceAppConfig.cityId);
+        }
         return estateDao.searchByCriteria(criteria);
     }
 
@@ -845,7 +846,9 @@ public class EstateService {
         }
 
         try {
-            return estateDao.deleteEstateFile(request.getEstateFileID()) > 0;
+            int result = estateDao.deleteEstateFile(request.getEstateFileID());
+            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateFile, OpertionTypeEnum.Delete, "删除楼盘文书："+request.getEstateFileID().toString());
+            return result > 0;
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());
             throw new RuntimeException(throwable);
@@ -860,7 +863,9 @@ public class EstateService {
             return false;
         }
         try {
-            return estateDao.addEstateFile(request.getEstateFilePo()) > 0;
+            int result = estateDao.addEstateFile(request.getEstateFilePo());
+            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateFile, OpertionTypeEnum.Add, String.format("新增楼盘文书%s %s", request.getEstateFilePo().getEstateID(), request.getEstateFilePo().getFileTitle()));
+            return result > 0;
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());
             throw new RuntimeException(throwable);
@@ -877,8 +882,11 @@ public class EstateService {
         int result = 0;
         if (estateDao.containsEstateAdditionInfo(request.getEstateId()) > 0) {
             result = estateDao.updateEstateAdvantage(request.getEstateId(), request.getEstateAdvantage());
-        }else {
+            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateAdvantage, OpertionTypeEnum.Add, String.format("新增楼盘优势 %s", request.getEstateId()));
+
+        } else {
             result = estateDao.addEstateAdvantage(request.getEstateId(), request.getEstateAdvantage());
+            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateAdvantage, OpertionTypeEnum.Edit, String.format("修改楼盘优势 %s", request.getEstateId()));
         }
         return result > 0;
     }

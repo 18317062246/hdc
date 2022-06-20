@@ -7,8 +7,10 @@ import com.hdc.entity.dto.request.authorizedUser.GetAuthorizeUserByIdRequest;
 import com.hdc.entity.dto.request.authorizedUser.UpdateUserInfoByIdRequest;
 import com.hdc.entity.dto.request.authorizedUser.VerifyPermissionsRequest;
 import com.hdc.entity.dto.response.AuthorizedUserResponse;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.service.dubbo.APermissionService;
 import com.hdc.service.service.baseInfo.AuthorizedUserService;
+import com.hdc.service.utils.AuthUserUtils;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -30,6 +32,8 @@ public class AuthorizedUserController {
     private AuthorizedUserService authorizedUserService;
     @Autowired
     private APermissionService aPermissionService;
+    @Autowired
+    private AuthUserUtils authUserUtils;
 
     @ApiOperation(value = "根据UserNo获取用户信息")
     @PostMapping("getAuthorizeUserById")
@@ -61,5 +65,18 @@ public class AuthorizedUserController {
     @ResponseBody
     public DataResult<HashMap<String, Boolean>> verifyPermissions(@RequestBody VerifyPermissionsRequest request) {
         return DataResult.Success(aPermissionService.verifyPermissionsList(request.getCodes()));
+    }
+
+    @ApiOperation(value = "获取当前登录人信息")
+    @PostMapping("getCurrentUser")
+    @ResponseBody
+    public DataResult<AuthorizedUserPo> getCurrentUser() {
+        AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo result = new AuthorizedUserPo();
+        if (userPo != null) {
+            result.setUserNo(userPo.getUserNo());
+            result.setUserName(userPo.getUserName());
+        }
+        return DataResult.Success(result);
     }
 }

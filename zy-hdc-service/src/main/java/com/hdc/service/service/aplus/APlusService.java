@@ -30,95 +30,95 @@ public class APlusService {
     @Autowired
     private RestTemplateUtils restTemplateUtils;
 
-    /**
-     * A+用户权限验证
-     */
-    public Boolean aPlusAuthorizedUser(APlusAuthorizedUserRequest request) {
+//    /**
+//     * A+用户权限验证
+//     */
+//    public Boolean aPlusAuthorizedUser(APlusAuthorizedUserRequest request) {
+//
+//        if (CollectionUtils.isEmpty(request.getAuthorizationList()) || StringUtils.isEmpty(request.getStaffNo())) {
+//            throw new RuntimeException(ResultCode.APlusServiceParameterError.getCode().toString());
+//        }
+//        List<AplusApiResultPo<Boolean>> aPlusResult = new ArrayList<>();
+//        request.getAuthorizationList().forEach(x -> {
+//            NewsitePowerCheckRequestPo checkPo = new NewsitePowerCheckRequestPo();
+//            checkPo.setCityName(serviceAppConfig.cityCname);
+//            checkPo.setCorporationKeyId(serviceAppConfig.cityCorporationKeyId);
+//            checkPo.setEmployeeNo(request.getStaffNo());
+//            checkPo.setPowerKey(x);
+//            String result = restTemplateUtils.postReturnString(serviceAppConfig.URL_APlusRoleApi + "newsite-power-check", JSONObject.toJSONString(checkPo));
+//            if (!StringUtils.isEmpty(result)) {
+//                try {
+//                    aPlusResult.add(JSON.parseObject(result, new AplusApiResultPo<Boolean>().getClass()));
+//                } catch (Exception ex) {
+//                    Throwable throwable = new Throwable(ex.getMessage());
+//                    throw new RuntimeException(throwable);
+//                }
+//            }
+//        });
+//        if (!CollectionUtils.isEmpty(aPlusResult) && aPlusResult.stream().filter(x -> x.result).count() > 0) {
+//            return true;
+//        }
+//        throw new RuntimeException(ResultCode.APlusAuthorizedUserFail.getCode().toString());
+//    }
 
-        if (CollectionUtils.isEmpty(request.getAuthorizationList()) || StringUtils.isEmpty(request.getStaffNo())) {
-            throw new RuntimeException(ResultCode.APlusServiceParameterError.getCode().toString());
-        }
-        List<AplusApiResultPo<Boolean>> aPlusResult = new ArrayList<>();
-        request.getAuthorizationList().forEach(x -> {
-            NewsitePowerCheckRequestPo checkPo = new NewsitePowerCheckRequestPo();
-            checkPo.setCityName(serviceAppConfig.cityCname);
-            checkPo.setCorporationKeyId(serviceAppConfig.cityCorporationKeyId);
-            checkPo.setEmployeeNo(request.getStaffNo());
-            checkPo.setPowerKey(x);
-            String result = restTemplateUtils.postReturnString(serviceAppConfig.URL_APlusRoleApi + "newsite-power-check", JSONObject.toJSONString(checkPo));
-            if (!StringUtils.isEmpty(result)) {
-                try {
-                    aPlusResult.add(JSON.parseObject(result, new AplusApiResultPo<Boolean>().getClass()));
-                } catch (Exception ex) {
-                    Throwable throwable = new Throwable(ex.getMessage());
-                    throw new RuntimeException(throwable);
-                }
-            }
-        });
-        if (!CollectionUtils.isEmpty(aPlusResult) && aPlusResult.stream().filter(x -> x.result).count() > 0) {
-            return true;
-        }
-        throw new RuntimeException(ResultCode.APlusAuthorizedUserFail.getCode().toString());
-    }
+//    /**
+//     * A+顶部导航
+//     */
+//    public List<NavigationBarsPo> aPlusNavigation(APlusNavigationRequest request) {
+//        if (StringUtils.isEmpty(request.getUId()) || StringUtils.isEmpty(request.getDepartId())
+//                || StringUtils.isEmpty(request.getDepartName()) || StringUtils.isEmpty(request.getUserName())
+//                || StringUtils.isEmpty(request.getStaffNo())) {
+//            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+//        }
+//        NavigationBarsRequestPo po = new NavigationBarsRequestPo();
+//        po.setUid(request.getUId());
+//        po.setDepartId(request.getDepartId());
+//        po.setDepartName(request.getDepartName());
+//        po.setUName(request.getUserName());
+//        po.setUserNo(request.getStaffNo());
+//        po.setCorporationKeyId(serviceAppConfig.cityCorporationKeyId);
+//        String result = restTemplateUtils.postReturnString(serviceAppConfig.URL_APlusApi + "navigations", JSONObject.toJSONString(po));
+//        if (!StringUtils.isEmpty(result)) {
+//            try {
+//                AplusApiResultPo<List<NavigationBarsPo>> te = JSON.parseObject(result, new AplusApiResultPo<List<NavigationBarsPo>>().getClass());
+//                if (te.getFlag()) {
+//                    return te.getResult();
+//                } else {
+//                    Throwable throwable = new Throwable(te.getErrorMsg());
+//                    throw new RuntimeException(throwable);
+//                }
+//            } catch (Exception ex) {
+//                Throwable throwable = new Throwable(ex.getMessage());
+//                throw new RuntimeException(throwable);
+//            }
+//        }
+//        throw new RuntimeException(ResultCode.APlusServiceError.getCode().toString());
+//    }
 
-    /**
-     * A+顶部导航
-     */
-    public List<NavigationBarsPo> aPlusNavigation(APlusNavigationRequest request) {
-        if (StringUtils.isEmpty(request.getUId()) || StringUtils.isEmpty(request.getDepartId())
-                || StringUtils.isEmpty(request.getDepartName()) || StringUtils.isEmpty(request.getUserName())
-                || StringUtils.isEmpty(request.getStaffNo())) {
-            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
-        }
-        NavigationBarsRequestPo po = new NavigationBarsRequestPo();
-        po.setUid(request.getUId());
-        po.setDepartId(request.getDepartId());
-        po.setDepartName(request.getDepartName());
-        po.setUName(request.getUserName());
-        po.setUserNo(request.getStaffNo());
-        po.setCorporationKeyId(serviceAppConfig.cityCorporationKeyId);
-        String result = restTemplateUtils.postReturnString(serviceAppConfig.URL_APlusApi + "navigations", JSONObject.toJSONString(po));
-        if (!StringUtils.isEmpty(result)) {
-            try {
-                AplusApiResultPo<List<NavigationBarsPo>> te = JSON.parseObject(result, new AplusApiResultPo<List<NavigationBarsPo>>().getClass());
-                if (te.getFlag()) {
-                    return te.getResult();
-                } else {
-                    Throwable throwable = new Throwable(te.getErrorMsg());
-                    throw new RuntimeException(throwable);
-                }
-            } catch (Exception ex) {
-                Throwable throwable = new Throwable(ex.getMessage());
-                throw new RuntimeException(throwable);
-            }
-        }
-        throw new RuntimeException(ResultCode.APlusServiceError.getCode().toString());
-    }
-
-    /**
-     * A+字典刷新
-     */
-    public String aPlusRefreshSysParam(APlusRefreshSysParamRequest request) {
-        SystemParameterRefreshRequestPo po = new SystemParameterRefreshRequestPo();
-        po.setCorporationKeyId(serviceAppConfig.cityCorporationKeyId);
-        String result = restTemplateUtils.postReturnString(serviceAppConfig.URL_APlusApi + "systemparameter-refresh", JSONObject.toJSONString(po));
-
-        if (!StringUtils.isEmpty(result)) {
-            try {
-                AplusApiResultPo<String> te = JSON.parseObject(result, new AplusApiResultPo<String>().getClass());
-                if (te.getFlag()) {
-                    return te.getResult();
-                } else {
-                    Throwable throwable = new Throwable(te.getErrorMsg());
-                    throw new RuntimeException(throwable);
-                }
-            } catch (Exception ex) {
-                Throwable throwable = new Throwable(ex.getMessage());
-                throw new RuntimeException(throwable);
-            }
-        }
-        throw new RuntimeException(ResultCode.APlusServiceError.getCode().toString());
-    }
+//    /**
+//     * A+字典刷新
+//     */
+//    public String aPlusRefreshSysParam(APlusRefreshSysParamRequest request) {
+//        SystemParameterRefreshRequestPo po = new SystemParameterRefreshRequestPo();
+//        po.setCorporationKeyId(serviceAppConfig.cityCorporationKeyId);
+//        String result = restTemplateUtils.postReturnString(serviceAppConfig.URL_APlusApi + "systemparameter-refresh", JSONObject.toJSONString(po));
+//
+//        if (!StringUtils.isEmpty(result)) {
+//            try {
+//                AplusApiResultPo<String> te = JSON.parseObject(result, new AplusApiResultPo<String>().getClass());
+//                if (te.getFlag()) {
+//                    return te.getResult();
+//                } else {
+//                    Throwable throwable = new Throwable(te.getErrorMsg());
+//                    throw new RuntimeException(throwable);
+//                }
+//            } catch (Exception ex) {
+//                Throwable throwable = new Throwable(ex.getMessage());
+//                throw new RuntimeException(throwable);
+//            }
+//        }
+//        throw new RuntimeException(ResultCode.APlusServiceError.getCode().toString());
+//    }
 
     /**
      * 批量恢复房源接口

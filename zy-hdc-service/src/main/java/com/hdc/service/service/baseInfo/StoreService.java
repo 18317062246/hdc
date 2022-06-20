@@ -1,28 +1,18 @@
 package com.hdc.service.service.baseInfo;
 
 import com.github.pagehelper.PageInfo;
-import com.hdc.auth.AuthUserUtils;
 import com.hdc.entity.dto.ResultCode;
-import com.hdc.entity.dto.request.station.CheckStationNameRequest;
 import com.hdc.entity.dto.request.store.*;
 import com.hdc.entity.enums.FunctionModuleEnum;
 import com.hdc.entity.enums.OperationItemEnum;
 import com.hdc.entity.enums.OpertionTypeEnum;
-import com.hdc.entity.po.baseInfo.StationPo;
 import com.hdc.entity.po.baseInfo.StorePo;
 import com.hdc.entity.po.criteria.StoreCriteria;
-import com.hdc.entity.po.estate.EstateStorePo;
+import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.dao.baseInfo.StoreDao;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import javax.annotation.Resource;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.TreeSet;
-import java.util.stream.Collectors;
 
 /**
  * 门店服务
@@ -33,14 +23,18 @@ public class StoreService {
     StoreDao storeDao;
     @Autowired
     OperationLogService operationLogService;
-    @Resource
-    private AuthUserUtils authUserUtils;
+
+    @Autowired
+    private ServiceAppConfig serviceAppConfig;
     /**
      * 门店搜索
      */
     public PageInfo<StorePo> searchStore(SearchStoreRequest request) {
         StoreCriteria storeCriteria = new StoreCriteria();
         BeanUtils.copyProperties(request,storeCriteria);
+        if(storeCriteria.getCityId()==null || storeCriteria.getCityId()==0) {
+            storeCriteria.setCityId(serviceAppConfig.cityId);
+        }
         return storeDao.searchStation(storeCriteria);
     }
 
