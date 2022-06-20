@@ -63,7 +63,7 @@
                     <!-- 下方表格 -->
                     <div class="main-bottom">
                         <div class="main-bottom-btns">
-                            <a href="/bigestate/manage/edit" target="view_window"><div class="search-middle">新增</div> </a>
+                            <a href="/hdc/bigestate/manage/edit" target="view_window"><div class="search-middle">新增</div> </a>
                             <div id="main-bottom-btns-export" class="search-middle">导出</div>
                             <div id="main-bottom-btns-del" class="search-middle">删除</div>
                         </div>
@@ -179,7 +179,7 @@
                     <td>{{= businessDistrictName}}</td>
                     <td>{{= businessZoneName}}</td>
                     <td>{{= detailAddress}}</td>
-                    <td><a class='edit' href="/estateframe/manage/list?estateID={{= estateID}}">{{= estateNum}}</a></td>
+                    <td><a class='edit' href="/hdc/estateframe/manage/list?estateID={{= estateID}}">{{= estateNum}}</a></td>
                     <td>{{= buildingNum}}</td>
                     <td>{{= houseNum}}</td>
                     <td>{{= createTime}}</td>
