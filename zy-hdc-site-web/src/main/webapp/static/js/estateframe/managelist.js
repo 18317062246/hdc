@@ -18,7 +18,7 @@ $(function () {
     })
 
     $("#addBtn").click(function () {
-        window.open("/estateframe/manage/edit?bigestateID="+estateID);
+        window.open("/hdc/estateframe/manage/edit?bigestateID="+estateID);
     })
 
     $("#btnReset").click(function () {

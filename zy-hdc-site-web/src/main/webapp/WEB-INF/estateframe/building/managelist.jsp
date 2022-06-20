@@ -258,7 +258,7 @@
                                         <form class="layui-form" action="">
                                             <div id="mainAddRoom" class="mainAddRoom">新增房间</div>
                                         </form>
-                                        <a href="/estateframe/building/room/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
+                                        <a href="/hdc/estateframe/building/room/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
                                         <div buildingid={{= buildingid}} class="importRoom" name="importRoom" id="main-bottom-btns-edit">导入</div>
                                         <div buildingid={{= buildingid}} class="exportRoom" name="exportRoom" id="main-bottom-btns-edit">导出</div>
                                         <div id="main-bottom-btns-edit" class="transferroom">转移</div>
@@ -388,12 +388,12 @@
                                             <div class="layui-inline inputWidth divSingle">
                                                 <p>房间号</p>
                                                 <span>（必填）</span>
-                                                <input style="width:166px !important;;" type="text" name="roomNo" id="roomNo" placeholder="" class="layui-input inputWidth" />
+                                                <input style="width:166px !important;" type="text" name="roomNo" id="roomNo" placeholder="" class="layui-input inputWidth" />
                                             </div>
                                             <div class="layui-inline inputWidth divSingle">
                                                 <p>楼层</p>
                                                 <span>（必填）</span>
-                                                <input style="width:166px !important;;" type="text"  name="floor" id="floor" placeholder="" class="layui-input inputWidth" />
+                                                <input style="width:166px !important;" type="text"  name="floor" id="floor" lay-verify="number" placeholder="" class="layui-input inputWidth" />
                                             </div>
                                             <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>起始房间号</p>
@@ -806,7 +806,7 @@
 
 <!-- 新增楼层 -->
 <script type="text/x-jquery-tmpl" class="addEstateHtml">
-                            <form class="layui-form layui-form-pane" action="" style="margin-left:45px; margin-top: 10px;">
+                            <form class="layui-form layui-form-pane" action="" style="margin: 10px auto;width: 334px;">
                                 <div class="CheckBox">
 <%--                                    <div class="CheckBox-one">
                                         <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary"

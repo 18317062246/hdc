@@ -63,7 +63,7 @@
                     <!-- 下方表格 -->
                     <div class="main-bottom">
                         <div class="main-bottom-btns">
-                            <a href="/bigestate/manage/edit" target="view_window"><div class="search-middle">新增</div> </a>
+                            <a href="/hdc/bigestate/manage/edit" target="view_window"><div class="search-middle">新增</div> </a>
                             <div id="main-bottom-btns-export" class="search-middle">导出</div>
                             <div id="main-bottom-btns-del" class="search-middle">删除</div>
                         </div>
@@ -77,7 +77,10 @@
                             <tr>
                                 <th class="checkTh"><input type="checkbox" name="" class="cbxChooseAll" lay-skin="primary" lay-filter="cbxChooseAll"></th>
                                 <th>大盘名称</th>
-                                <th>城区</th>
+                                <th>城市</th>
+                                <th>官网行政区</th>
+                                <th>板块</th>
+                                <th>行政区</th>
                                 <th>地理片区</th>
                                 <th>大盘地址</th>
                                 <th>楼盘数</th>
@@ -170,10 +173,13 @@
                         </div>
                     </td>
                     <td><a target="_blank" class='edit' href="edit?estateID={{= estateID}}">{{= estateName}}</a></td>
+                    <td>{{= cityName}}</td>
                     <td>{{= districtName}}</td>
+                    <td>{{= gscopeName}}</td>
+                    <td>{{= businessDistrictName}}</td>
                     <td>{{= businessZoneName}}</td>
                     <td>{{= detailAddress}}</td>
-                    <td><a class='edit' href="/estateframe/manage/list?estateID={{= estateID}}">{{= estateNum}}</a></td>
+                    <td><a class='edit' href="/hdc/estateframe/manage/list?estateID={{= estateID}}">{{= estateNum}}</a></td>
                     <td>{{= buildingNum}}</td>
                     <td>{{= houseNum}}</td>
                     <td>{{= createTime}}</td>
