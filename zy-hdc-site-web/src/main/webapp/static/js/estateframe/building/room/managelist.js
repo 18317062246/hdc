@@ -21,6 +21,8 @@ $(function () {
 
     queryRoomGroupByFloorList(null, null, renderRoomGroupByFloorList);
 
+
+
     // 关联户型图
     $(".layoutPic").click(function(e) {
         var index = layer.open({
@@ -29,31 +31,16 @@ $(function () {
             skin: 'layui-layer-demo', //样式类名
             anim: 2,
             scrollbar: false,
-            area: ['810px', '500px'],
+            area: ['710px', '530px'],
             content: $(".layoutPicHtml").html()
         });
         bindHouseTypeImageGroup();
-        //bindRoomType();
         //取消添加地理片区
         $(".layoutPicCancel").click(function() {
             layer.close(index);
         })
         queryHouseTypeImageList(null, null, renderHouseTypeImageList);
-/*        layui.use('upload', function(){
-            var upload = layui.upload;
 
-            //执行实例
-            var uploadInst = upload.render({
-                elem: '#selectUpload' //绑定元素
-                ,url: '/upload/' //上传接口
-                ,done: function(res){
-                    //上传完毕回调
-                }
-                ,error: function(){
-                    //请求异常回调
-                }
-            });
-        });*/
 
         $("#selectUpload").click(function(e) {
             var index = layer.open({
@@ -64,6 +51,22 @@ $(function () {
                 scrollbar: false,
                 area: ['620px', '500px'],
                 content: $(".layoutPicUploadHtml").html()
+            });
+
+            layui.use('upload', function(){
+                var upload = layui.upload;
+
+                //执行实例
+                var uploadInst = upload.render({
+                    elem: '#uploadPic' //绑定元素
+                    ,url: '/upload/' //上传接口
+                    ,done: function(res){
+                        //上传完毕回调
+                    }
+                    ,error: function(){
+                        //请求异常回调
+                    }
+                });
             });
         })
     })
@@ -213,11 +216,11 @@ $(function () {
         var check=$(this).attr('check');
         if(check=="1"){
             $(this).attr('check','0')
-            $(this).css("border","0px solid red");
+            $(this).css("border","2px solid white");
         }
         else {
             $(this).attr('check','1')
-            $(this).css("border","1px solid red");
+            $(this).css("border","2px solid red");
         }
 
 
