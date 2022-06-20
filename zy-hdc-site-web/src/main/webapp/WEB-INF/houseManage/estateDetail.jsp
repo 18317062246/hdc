@@ -490,14 +490,13 @@
                                         </el-col>
                                         <el-col :span="4">
                                             <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="addUploadImage">新增</el-button>
-                                            <el-button type="danger" v-if="!isEstateFromDisabled" size="mini" @click="editEstateImg(estateImages)" :disabled="isDisabled">保存</el-button>
-                                            <el-button @click="cancelEditEstate" v-if="!isEstateFromDisabled" size="mini">取消</el-button>
-                                            <el-button type="danger" size="mini" @click="editEstate" v-else>编辑</el-button>
+                                            <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="editEstate">编辑</el-button>
                                         </el-col>
                                     </el-row>
                                     <el-form :disabled="isEstateFromDisabled">
                                         <el-row class="indexListBoxRow">
-                                            <el-col class="indexList_box" v-for="(item,index) in estateImages"
+                                            <el-col class="indexList_box"
+                                                    v-for="(item,index) in estateImages"
                                                     :key="item.estateImgID"
                                                     :class="{ lastLine: (index + 1) % 5 == 0 }">
                                                 <div>
@@ -506,7 +505,8 @@
                                                               :preview-src-list="srcList">
                                                     </el-image>
 
-                                                    <el-select v-if="item.imgType==25" style="margin: 10px 0;" v-model="item.imgSubType" clearable placeholder="请选择小区图类型">
+                                                    <el-select v-if="item.imgType==25" style="margin: 5px 0;" v-model="item.imgSubType" clearable
+                                                               placeholder="请选择小区图类型">
                                                         <el-option
                                                                 v-for="item in estateImgTypeOptions"
                                                                 :key="item.itemID"
@@ -514,33 +514,50 @@
                                                                 :value="item.itemID">
                                                         </el-option>
                                                     </el-select>
-                                                    <el-input v-if="item.imgType==25" style="margin: 10px 0;"
+                                                    <el-input v-if="item.imgType==25" style="margin: 5px 0;"
                                                               type="textarea"
                                                               placeholder="请输入图片描述"
                                                               v-model="item.imgDesc"
                                                               maxlength="50"
                                                               show-word-limit>
                                                     </el-input>
-                                                    <el-input v-if="item.imgType!=25" v-model="item.roomNumber" style="width: 100px;margin: 10px 0;">
+                                                    <el-input v-if="item.imgType!=25" :min="0" :max="9" v-model="item.roomNumber" style="width: 100px;margin: 5px 0;">
                                                         <template slot="append">室</template>
                                                     </el-input>
                                                     <el-input v-if="item.imgType!=25" v-model="item.hallNumber" style="width: 110px">
                                                         <template slot="append">厅</template>
                                                     </el-input>
-                                                    <el-input v-if="item.imgType!=25" v-model="item.toiletNumber" style="width: 100px;margin: 10px 0;">
+                                                    <el-input v-if="item.imgType!=25" v-model="item.toiletNumber" style="width: 100px;margin: 5px 0;">
                                                         <template slot="append">卫</template>
                                                     </el-input>
                                                     <el-input v-if="item.imgType!=25" v-model="item.balconyNumber" style="width: 110px">
                                                         <template slot="append">阳台</template>
                                                     </el-input>
-                                                    <el-input v-if="item.imgType!=25" style="margin: 10px 0;" v-model="item.houseTypeName" placeholder="户型名称"></el-input>
-                                                    <el-input v-if="item.imgType!=25" style="margin: 10px 0;" v-model="item.shareArea" placeholder="分摊面积"></el-input>
-                                                    <el-input v-if="item.imgType!=25" style="margin: 10px 0;" v-model="item.buildingArea" placeholder="建筑面积"></el-input>
-                                                    <el-input v-if="item.imgType!=25" style="margin: 10px 0;" v-model="item.actualArea" placeholder="实用面积"></el-input>
+                                                    <el-input v-if="item.imgType!=25" style="margin: 5px 0;" v-model="item.houseTypeName">
+                                                        <template slot="prepend">户型名称</template>
+                                                    </el-input>
+                                                    <el-input v-if="item.imgType!=25" style="margin: 5px 0;" v-model="item.shareArea">
+                                                        <template slot="prepend">分摊面积</template>
+                                                    </el-input>
+                                                    <el-input v-if="item.imgType!=25" style="margin: 5px 0;" v-model="item.buildingArea">
+                                                        <template slot="prepend">建筑面积</template>
+                                                    </el-input>
+                                                    <el-input v-if="item.imgType!=25" style="margin: 5px 0;" v-model="item.actualArea">
+                                                        <template slot="prepend">实用面积</template>
+                                                    </el-input>
                                                 </div>
+                                                <el-button @click.prevent="removeEstateImageItem(item)" type="danger" icon="el-icon-delete" circle></el-button>
                                             </el-col>
                                         </el-row>
                                     </el-form>
+                                    <div style="text-align: center">
+                                        <el-button type="danger"
+                                                   v-if="!isEstateFromDisabled"
+                                                   size="mini"
+                                                   @click="updateEstateImages(estateImages)"
+                                                   :disabled="isDisabled">保存</el-button>
+                                        <el-button @click="cancelEditEstate" v-if="!isEstateFromDisabled" size="mini">取消</el-button>
+                                    </div>
                                 </el-tab-pane>
                                 <el-tab-pane label="楼书" name="ls">
                                     <el-upload
@@ -762,7 +779,7 @@
                                     <el-button type="primary" size="mini">上传<i class="el-icon-upload el-icon--right"></i></el-button>
                                     <span style="font-size: 12px;color: #F56C6C">（说明：上传图片只能是 JPG、JPEG、PNG 格式! 不超过1M）</span>
                                 </el-upload>
-                                <el-select v-if="this.uploadImageType == 2" style="margin: 10px 0;" v-model="estateImgFrom.imgSubType" clearable placeholder="请选择小区图类型">
+                                <el-select v-if="this.uploadImageType == 2" style="margin: 5px 0;" v-model="estateImgFrom.imgSubType" clearable placeholder="请选择小区图类型">
                                     <el-option
                                             v-for="item in estateImgTypeOptions"
                                             :key="item.itemID"
@@ -770,29 +787,29 @@
                                             :value="item.itemID">
                                     </el-option>
                                 </el-select>
-                                <el-input v-if="this.uploadImageType == 2" style="margin: 10px 0;"
+                                <el-input v-if="this.uploadImageType == 2" style="margin: 5px 0;"
                                           type="textarea"
                                           placeholder="请输入图片描述"
                                           v-model="estateImgFrom.imgDesc"
                                           maxlength="50"
                                           show-word-limit></el-input>
 
-                                <el-input v-if="this.uploadImageType == 1" v-model="houseTypeImgFrom.roomNumber" style="width: 100px;margin: 10px 0;">
+                                <el-input v-if="this.uploadImageType == 1" v-model="houseTypeImgFrom.roomNumber" style="width: 100px;margin: 5px 0;">
                                     <template slot="append">室</template>
                                 </el-input>
                                 <el-input v-if="this.uploadImageType == 1" v-model="houseTypeImgFrom.hallNumber" style="width: 110px">
                                     <template slot="append">厅</template>
                                 </el-input>
-                                <el-input v-if="this.uploadImageType == 1" v-model="houseTypeImgFrom.toiletNumber" style="width: 100px;margin: 10px 0;">
+                                <el-input v-if="this.uploadImageType == 1" v-model="houseTypeImgFrom.toiletNumber" style="width: 100px;margin: 5px 0;">
                                     <template slot="append">卫</template>
                                 </el-input>
                                 <el-input v-if="this.uploadImageType == 1" v-model="houseTypeImgFrom.balconyNumber" style="width: 110px">
                                     <template slot="append">阳台</template>
                                 </el-input>
-                                <el-input v-if="this.uploadImageType == 1" style="margin: 10px 0;" v-model="houseTypeImgFrom.houseTypeName" placeholder="户型名称"></el-input>
-                                <el-input v-if="this.uploadImageType == 1" style="margin: 10px 0;" v-model="houseTypeImgFrom.shareArea" placeholder="分摊面积"></el-input>
-                                <el-input v-if="this.uploadImageType == 1" style="margin: 10px 0;" v-model="houseTypeImgFrom.buildingArea" placeholder="建筑面积"></el-input>
-                                <el-input v-if="this.uploadImageType == 1" style="margin: 10px 0;" v-model="houseTypeImgFrom.actualArea" placeholder="实用面积"></el-input>
+                                <el-input v-if="this.uploadImageType == 1" style="margin: 5px 0;" v-model="houseTypeImgFrom.houseTypeName" placeholder="户型名称"></el-input>
+                                <el-input v-if="this.uploadImageType == 1" style="margin: 5px 0;" v-model="houseTypeImgFrom.shareArea" placeholder="分摊面积"></el-input>
+                                <el-input v-if="this.uploadImageType == 1" style="margin: 5px 0;" v-model="houseTypeImgFrom.buildingArea" placeholder="建筑面积"></el-input>
+                                <el-input v-if="this.uploadImageType == 1" style="margin: 5px 0;" v-model="houseTypeImgFrom.actualArea" placeholder="实用面积"></el-input>
                             </div>
                             <div slot="footer" style="text-align: center">
                                 <el-button @click="uploadImageVisible = false">取消</el-button>
@@ -1076,7 +1093,7 @@
                 axios.post(url, datas).then(
                     response => {
                         let data = response.data;
-                        if (data.result) {
+                        if (data.resultNo == 0) {
                             this.isDisabled = false;
                             this.isEstateFromDisabled = true;
                             this.$message({
@@ -1416,33 +1433,47 @@
                 );
             },
 
-            editEstateImg(estateImgs) {
+            updateEstateImages(estateImgs) {
                 this.isDisabled = true;
-                let datas = {
-                    estateId: this.estateId,
-                    imageType: 25,
-                    estateImgs: estateImgs
+                let datas = {}
+                if (this.uploadImageType == 1) {
+                    // 户型
+                    datas = {
+                        estateId: this.estateId,
+                        houseTypeImgs: estateImgs
+                    }
+                } else {
+                    // 小区图
+                    datas = {
+                        estateId: this.estateId,
+                        imageType: 25,
+                        estateImgs: estateImgs
+                    }
                 }
                 console.log(datas)
-                const url = '/estatemanage/addEstateImg';
+                const url = this.uploadImageType == 1 ? '/estatemanage/addHouseTypeImg' : '/estatemanage/addEstateImg';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        if (result) {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.isEstateFromDisabled = true;
+                            this.isDisabled = false;
                             this.$message({
                                 message: '修改成功',
                                 type: 'success',
                                 duration: 800,
                                 onClose:()=> {
-                                    this.searchEstateImgApi();
+                                    this.uploadImageType == 1 ? this.searchHouseTypeImgApi() : this.searchEstateImgApi()
                                 }
                             });
                         } else {
-                            this.$message.error(result.message);
+                            this.isDisabled = false;
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
                     response => {
+                        this.isDisabled = false;
                         this.$message.error('请求失败');
                     },
                 );
@@ -2267,7 +2298,14 @@
             },
             handleEditChange(file, fileList) {
                 this.hideUploadBtn = fileList.length >= 1;
-            }
+            },
+
+            removeEstateImageItem(item) {
+                let index = this.estateImages.indexOf(item)
+                if (index !== -1) {
+                    this.estateImages.splice(index, 1)
+                }
+            },
         },
     })
 </script>
