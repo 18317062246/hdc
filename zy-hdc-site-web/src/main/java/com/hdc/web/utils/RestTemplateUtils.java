@@ -57,6 +57,11 @@ public class RestTemplateUtils {
                     if (cookie.getName().equals(ConstantUtils.WEB_TOKEN)) {
                         token = cookie.getValue();
                     }
+                    if(StringUtils.isEmpty(atoken)) {
+                        if (cookie.getName().equals(ConstantUtils.A_TOKEN)) {
+                            atoken = cookie.getValue();
+                        }
+                    }
                 }
             }
             headers.add("Accept", "application/json");
@@ -100,6 +105,11 @@ public class RestTemplateUtils {
                 for (Cookie cookie : cookies) {
                     if (cookie.getName().equals(ConstantUtils.WEB_TOKEN)) {
                         token = cookie.getValue();
+                    }
+                    if(StringUtils.isEmpty(atoken)) {
+                        if (cookie.getName().equals(ConstantUtils.A_TOKEN)) {
+                            atoken = cookie.getValue();
+                        }
                     }
                 }
             }
