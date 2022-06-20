@@ -128,13 +128,17 @@
     })
 </script>
 
+<%--上传户型图--%>
 <script type="text/x-jquery-tmpl" class="layoutPicUploadHtml">
     <form class="layui-form layui-form-pane" action="" style="width: 100%;margin:35px auto;width: 431px;">
-        <div>
+        <div >
+            <div id="layoutPicUploadBuildingName"></div>
             <div id="uploadPic" >上传图片</div>
-
         </div>
-        <div style="display: flex;">
+        <div class="divPic">
+            <img class="layui-upload-img" id="imgPic"/>
+        </div>
+        <div class="layoutPicUploadDiv3">
             <input id="houseFloor" name="houseFloor" type="text" placeholder="" class="layui-input inputWidthSmall"/>
             <p class="square">室</p>
             <input id="houseFloor" name="houseFloor" type="text" placeholder="" class="layui-input inputWidthSmall"/>
@@ -145,6 +149,10 @@
             <p class="square">阳台</p>
         </div>
 
+                <div style="text-align:center; margin:30px auto;display: flex;width: 208px;">
+                    <div  id="btnlayoutPicUploadClose" name="btnlayoutPicUploadClose" class="btnlayoutPicUploadClose" >取 消 </div>
+                    <div class="btnlayoutPicUploadEdit" lay-submit_ext=""  lay-submit name="btnlayoutPicUploadEdit" id="btnlayoutPicUploadEdit" lay-filter="btnlayoutPicUploadEdit" >提 交 </div>
+                </div>
     </form>
 
 </script>

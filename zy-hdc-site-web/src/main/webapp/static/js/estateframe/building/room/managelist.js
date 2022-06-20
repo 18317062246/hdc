@@ -14,9 +14,13 @@ $(function () {
         return;
     }
     var estateID = getQueryString("estateID");
+    var buildingName
+    var estateName
     queryEstateFrameBuildingDetail(buildingID, function (data) {
+        buildingName= data.result.buildingName;
+        estateName= data.result.estateName
         renderEstateFrameBuildingDetail(data);
-    });
+    },true);
 
 
     queryRoomGroupByFloorList(null, null, renderRoomGroupByFloorList);
@@ -43,28 +47,71 @@ $(function () {
 
 
         $("#selectUpload").click(function(e) {
-            var index = layer.open({
+            var indexSelectUpload = layer.open({
                 title: "上传户型图",
                 type: 1,
                 skin: 'layui-layer-layoutPicUploadHtml', //样式类名
                 anim: 2,
                 scrollbar: false,
-                area: ['620px', '500px'],
+                area: ['620px', '600px'],
                 content: $(".layoutPicUploadHtml").html()
             });
 
+            $(".btnlayoutPicUploadClose").click(function() {
+                layer.close(indexSelectUpload);
+            })
+
+            $('#layoutPicUploadBuildingName').text(estateName+" "+buildingName)
             layui.use('upload', function(){
                 var upload = layui.upload;
 
                 //执行实例
                 var uploadInst = upload.render({
                     elem: '#uploadPic' //绑定元素
-                    ,url: '/upload/' //上传接口
-                    ,done: function(res){
+                    ,url: '/common/uploadImg' //上传接口
+                    ,auto:false
+                    ,bindAction: '#btnlayoutPicUploadEdit'
+                    ,choose: function(obj){
+                        var files = obj.pushFile();
+                        obj.preview(function(index, file, result){
+                            $('#imgPic').attr('src', result);
+                        });
+                    }
+                    ,before: function(obj){
+                        OpenLoading();
+                    }
+                    ,done: function(res, index, upload){
+                        if(res.resultNo==0){
+                            var fileUrl= res.result.fileUrl
+                            ajaxDataResult($, "/estatemanage/addSingleHouseTypeImg", {
+                                "houseTypeImg": {
+                                    "estateID": estateID,
+                                    "imgPath": fileUrl,
+                                    "houseTypeName": "1",
+                                    "houseTypeImgID": 0,
+                                    "roomNumber": "1",
+                                    "hallNumber": "1",
+                                    "toiletNumber": "1",
+                                    "balconyNumber": "1",
+                                    "shareArea": "1",
+                                    "buildingArea": "1",
+                                    "actualArea": "1"
+                                }
+                            }, function (data) {
+                                callback(data);
+                            })
+                        }
+                        else{
+                            layer.msg("请求错误:" + res.message, { icon: 2 });
+                        }
+                        console.log(res)
+                        CloseLoading();
+
                         //上传完毕回调
                     }
-                    ,error: function(){
-                        //请求异常回调
+                    ,error: function(index, upload){
+                        layer.msg("请求错误" + data.message, { icon: 2 });
+                        CloseLoading();
                     }
                 });
             });

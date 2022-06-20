@@ -556,10 +556,11 @@ var cbxButtonAjax=function (target,checked,callbackArray,callbackAjax) {
 }
 
 
-var ajaxDataResult=function($,url,data,callback){
+var ajaxDataResult=function($,url,data,callback,async){
     OpenLoading();
     $.ajax({
         type: "POST",
+        async:async==null?true:async,
         url: url,
         data:  JSON.stringify(data),
         contentType: "application/json",

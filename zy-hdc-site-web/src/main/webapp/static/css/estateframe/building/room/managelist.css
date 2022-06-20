@@ -368,7 +368,13 @@ body {
     box-shadow: 0 2px 4px 0 rgba(238,107,107,0.25);
     border-radius: 5px;
 }
+#layoutPicUploadBuildingName{
+    float: left;
+    font-weight: bold;
+}
 #uploadPic {
+    margin-bottom: 10px;
+    margin-top: -5px;
     width: 80px;
     height: 26px;
     margin-right: 10px;
@@ -382,6 +388,7 @@ body {
     box-shadow: 0 2px 4px 0 rgba(238,107,107,0.25);
     border-radius: 5px;
     cursor: pointer;
+    float: right;
 }
 
 .layui-table img {
@@ -793,6 +800,27 @@ body {
     overflow-x: hidden !important;
 }
 
+.layoutPicUploadDiv3{
+    display: flex;
+    margin-top: 10px;
+}
+
+.divPic {
+    clear: both;
+    height: 300px;
+    margin-top: 10px;
+}
+
+#imgPic{
+
+    height: 300px;
+}
+
+img[src=“”],
+img:not([src]) {
+    opacity: 0;
+}
+
 .layoutBtns {
     display: flex;
     cursor: pointer;
@@ -811,6 +839,20 @@ body {
     color: #EE6B6B;
     margin-right: 20px;
 }
+
+#btnlayoutPicUploadClose {
+    width: 92px;
+    height: 40px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    line-height: 40px;
+    text-align: center;
+    color: #EE6B6B;
+    margin-right: 20px;
+}
+
 .layoutPicSave {
     border: 1px solid #EE6B6B;
     width: 92px;
@@ -822,6 +864,19 @@ body {
     line-height: 40px;
     text-align: center;
 }
+
+#btnlayoutPicUploadEdit {
+    border: 1px solid #EE6B6B;
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    color: #fff;
+    line-height: 40px;
+    text-align: center;
+}
+
 
 .layui-form-select {
     width: 160px !important;
