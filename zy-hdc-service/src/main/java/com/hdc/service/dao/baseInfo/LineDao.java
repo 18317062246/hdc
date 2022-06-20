@@ -1,9 +1,8 @@
 package com.hdc.service.dao.baseInfo;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
-import com.hdc.auth.AuthUserUtils;
+import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.dto.request.line.CheckLineNameRequest;
-import com.hdc.entity.dto.request.line.SearchLineRequest;
 import com.hdc.entity.po.baseInfo.LinePo;
 import com.hdc.entity.po.criteria.LineCriteria;
 import com.hdc.service.impl.IBaseDao;

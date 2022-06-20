@@ -5,7 +5,9 @@ import com.centaline.aplus.securitycenter.DataResult;
 import com.centaline.aplus.securitycenter.permission.dto.CheckPermissionResultDto;
 import com.centaline.aplus.securitycenter.permission.query.VerifyPermissionQry;
 import com.centaline.aplus.securitycenter.permission.service.PermissionService;
-import com.hdc.auth.AuthUserUtils;
+import com.centaline.aplus.securitycenter.user.dto.LoginUserRpcDto;
+import com.centaline.aplus.securitycenter.user.service.UserService;
+import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.config.ServiceAppConfig;
@@ -35,6 +37,8 @@ public class APermissionService {
 
     @DubboReference(interfaceClass = PermissionService.class, registry = DubboRegistry.securitycenter)
     private PermissionService permissionService;
+    @DubboReference(interfaceClass = UserService.class, registry = DubboRegistry.securitycenter)
+    private UserService userService;
 
     public Boolean verifyPermissions(String code) {
         if (StringUtils.isEmpty(code)) {
@@ -43,7 +47,7 @@ public class APermissionService {
         AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
         if (!serviceAppConfig.verifyPermission) {
             return true;
-        }else if(StringUtils.isEmpty(userPo.getUserKeyId())) {
+        } else if (StringUtils.isEmpty(userPo.getUserKeyId())) {
             return false;
         }
         List<String> codes = new ArrayList<>();
@@ -71,7 +75,7 @@ public class APermissionService {
                 resultMap.put(x, true);
             });
             return resultMap;
-        }else if(StringUtils.isEmpty(userPo.getUserKeyId())) {
+        } else if (StringUtils.isEmpty(userPo.getUserKeyId())) {
             //开启权限 无用户KEY 是从HDC登录 不给予权限
             codes.forEach(x -> {
                 resultMap.put(x, false);
@@ -94,5 +98,21 @@ public class APermissionService {
             resultMap.put(x.getPermissionCode(), x.getIsAllowed());
         });
         return resultMap;
+    }
+
+    /**
+     * 根据userKey 获取当前登录用户信息
+     *
+     * @param
+     * @return
+     * @author xingyk@centaline.com.cn
+     * @date 2022/6/18 12:20
+     */
+    public LoginUserRpcDto queryLoginUserInfo(String userKey) {
+        DataResult<LoginUserRpcDto> result = userService.queryLoginUserInfo(userKey);
+        if (result.getFlag() != null && result.getFlag()) {
+            return result.getData();
+        }
+        return null;
     }
 }

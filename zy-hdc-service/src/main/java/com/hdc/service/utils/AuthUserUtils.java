@@ -1,11 +1,12 @@
-package com.hdc.auth;
+package com.hdc.service.utils;
 
 import com.centaline.aplus.common.model.LoginUser;
+import com.centaline.aplus.securitycenter.user.dto.LoginUserRpcDto;
 import com.hdc.config.JwtInitProperties;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
+import com.hdc.service.service.dubbo.JwtAService;
 import com.hdc.utils.ConstantUtils;
-import com.hdc.utils.JwtAService;
 import com.hdc.utils.JwtUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -63,7 +64,7 @@ public class AuthUserUtils {
                 infoFromToken = JwtUtils.getInfoFromToken(token, properties.getPublicKey());
             }
             if(!StringUtils.isEmpty(atoken)) {
-                LoginUser loginUser=jwtAService.getUserFromToken(atoken.replace(properties.A_JWT_TOKEN_PREFIX,""));
+                LoginUserRpcDto loginUser=jwtAService.getUserFromToken(atoken.replace(properties.A_JWT_TOKEN_PREFIX,""));
                if(loginUser!=null) {
                    infoFromToken = new AuthorizedUserPo();
                    infoFromToken.setUserNo(loginUser.getEmployeeNo());
