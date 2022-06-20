@@ -774,12 +774,17 @@
                                         :http-request="this.uploadImageType == 1 ? httpImageRequest : httpEstateImageRequest"
                                         :before-upload="beforeImageUpload"
 <%--                                        :class="{'hide': hideUploadBtn}"--%>
+                                        :file-list="fileList"
                                         :on-change="handleEditChange"
                                         :auto-upload="false">
                                     <el-button type="primary" size="mini">上传<i class="el-icon-upload el-icon--right"></i></el-button>
                                     <span style="font-size: 12px;color: #F56C6C">（说明：上传图片只能是 JPG、JPEG、PNG 格式! 不超过1M）</span>
                                 </el-upload>
-                                <el-select v-if="this.uploadImageType == 2" style="margin: 5px 0;" v-model="estateImgFrom.imgSubType" clearable placeholder="请选择小区图类型">
+                                <el-select v-if="this.uploadImageType == 2"
+                                           style="margin: 5px 0;"
+                                           v-model="estateImgFrom.imgSubType"
+                                           clearable
+                                           placeholder="请选择小区图类型">
                                     <el-option
                                             v-for="item in estateImgTypeOptions"
                                             :key="item.itemID"
@@ -787,7 +792,8 @@
                                             :value="item.itemID">
                                     </el-option>
                                 </el-select>
-                                <el-input v-if="this.uploadImageType == 2" style="margin: 5px 0;"
+                                <el-input v-if="this.uploadImageType == 2"
+                                          style="margin: 5px 0;"
                                           type="textarea"
                                           placeholder="请输入图片描述"
                                           v-model="estateImgFrom.imgDesc"
@@ -1203,6 +1209,7 @@
                         if (data.resultNo == 0) {
                            this.estateImages = data.result;
                            if(data.result.length > 0) {
+                               this.srcList = [];
                                data.result.forEach((item,index) =>{
                                    this.srcList.push(item.imgPath);
                                })
@@ -1229,6 +1236,7 @@
                         if (data.resultNo == 0) {
                             this.estateImages = data.result;
                             if(data.result.length > 0) {
+                                this.srcList = [];
                                 data.result.forEach((item,index) =>{
                                     this.srcList.push(item.imgPath);
                                 })
@@ -1290,7 +1298,7 @@
                         let data = response.data;
                         if (data.resultNo == 0) {
                             this.estateImgFrom.imgPath = data.result.fileUrl;
-                            this.addEstateImg(this.estateImgFrom);
+                            this.addSingleEstateImg(this.estateImgFrom);
                         } else {
                             this.$message.error(data.message);
                         }
@@ -1326,6 +1334,7 @@
 
             addUploadImage() {
                 this.uploadImageVisible = true;
+                this.fileList = [];
                 if (this.uploadImageType == 1) {
                     this.houseTypeImgFrom = {
                             houseTypeImgID: 0,
@@ -1356,6 +1365,7 @@
             addSingleHouseTypeImg(formName) {
                 let datas = {
                     houseTypeImg:{
+
                         estateID: formName.estateID,
                         imgPath: formName.imgPath,
                         houseTypeName: formName.houseTypeName,
@@ -1392,24 +1402,22 @@
                     },
                 );
             },
-            addEstateImg(formName) {
+            addSingleEstateImg(formName) {
                 let datas = {
-                    estateId: formName.estateID,
-                    imageType: formName.imgType,
-                    estateImgs: [
-                        {
-                            imgTitle: formName.imgTitle,
-                            imgPath: formName.imgPath,
-                            estateID: formName.estateID,
-                            imgType: formName.imgType,
-                            estateImgID: formName.estateImgID,
-                            imgSubType: formName.imgSubType,
-                            imgDesc: formName.imgDesc
-                        }
-                    ]
+                    estateImg: {
+                        estateId: formName.estateID,
+                        imageType: formName.imgType,
+                        imgTitle: formName.imgTitle,
+                        imgPath: formName.imgPath,
+                        estateID: formName.estateID,
+                        imgType: formName.imgType,
+                        estateImgID: formName.estateImgID,
+                        imgSubType: formName.imgSubType,
+                        imgDesc: formName.imgDesc
+                    },
                 }
                 console.log(datas)
-                const url = '/estatemanage/addEstateImg';
+                const url = '/estatemanage/addSingleEstateImg';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data.result;
@@ -2240,7 +2248,6 @@
             },
             hoverEven(data) {
                 this.pickedIndex = data;
-                console.log(data)
             },
             userLogout(){
                 let datas = {

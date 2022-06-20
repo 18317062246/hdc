@@ -161,6 +161,12 @@ public class EstateController {
         return estateService.addSingleHouseTypeImg(request);
     }
 
+    @PostMapping("addSingleEstateImg")
+    @ResponseBody
+    public DataResult<Boolean> addSingleEstateImg(@RequestBody AddSingleEstateImgRequest request) {
+        return estateService.addSingleEstateImg(request);
+    }
+
     @PostMapping("addHouseTypeImg")
     @ResponseBody
     public DataResult<Boolean> addHouseTypeImg(@RequestBody AddHouseTypeImgRequest request) {

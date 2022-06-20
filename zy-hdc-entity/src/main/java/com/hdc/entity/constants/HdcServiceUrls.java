@@ -119,6 +119,8 @@ public class HdcServiceUrls {
 
     /** 添加户型图 图片*/
     public static final String URL_ESTATE_ADDSINGLEHOUSETYPEIMG = "/estate/addSingleHouseTypeImg";
+    public static final String URL_ESTATE_ADDSINGLEESTATEIMG = "/estate/addSingleEstateImg";
+
     /** 批量添加户型图片 */
     public static final String URL_ESTATE_ADDHOUSETYPEIMG = "/estate/addHouseTypeImg";
 

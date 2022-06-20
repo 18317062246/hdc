@@ -131,6 +131,12 @@ public class EstateService {
         return result;
     }
 
+    public DataResult<Boolean> addSingleEstateImg(AddSingleEstateImgRequest request) {
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_ADDSINGLEESTATEIMG, request, result.getClass());
+        return result;
+    }
+
     public DataResult<Boolean> addHouseTypeImg(AddHouseTypeImgRequest request) {
         DataResult<Boolean> result = new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_ADDHOUSETYPEIMG, request, result.getClass());

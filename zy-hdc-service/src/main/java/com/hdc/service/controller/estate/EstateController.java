@@ -167,6 +167,19 @@ public class EstateController {
     }
 
     /**
+     * 添加小区 图片
+     */
+    @ApiOperation(value = "添加小区图 图片")
+    @PostMapping("addSingleEstateImg")
+    @ResponseBody
+    public DataResult<Boolean> addSingleEstateImg(@RequestBody AddSingleEstateImgRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.images.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
+        return DataResult.Success(estateService.addSingleEstateImg(request));
+    }
+
+    /**
      * 替换现有户型图 图片
      */
     @ApiOperation(value = "替换现有户型图 图片")

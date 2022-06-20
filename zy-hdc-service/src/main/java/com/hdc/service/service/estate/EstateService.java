@@ -463,6 +463,16 @@ public class EstateService {
         return result > -1;
     }
 
+    public Boolean addSingleEstateImg(AddSingleEstateImgRequest request) {
+        if (request.getEstateImg() == null || request.getEstateImg().getEstateID() == null) {
+            throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
+        }
+        List<EstateImgPo> imgPos = estateDao.getEstateImgByEstateId(request.getEstateImg().getEstateID());
+        imgPos.add(request.getEstateImg());
+        Integer result = estateDao.batchInsertEstateImg(request.getEstateImg().getEstateID(), request.estateImg.getImgType(), imgPos);
+        return result > -1;
+    }
+
     /**
      * 根据楼盘id获取小区图 栋座图
      */
