@@ -82,9 +82,11 @@
                             <thead>
                             <tr>
                                 <th>楼盘名称</th>
-                                <th>城区</th>
-                                <th>片区</th>
+                                <th>城市</th>
+                                <th>官网行政区</th>
                                 <th>板块</th>
+                                <th>行政区</th>
+                                <th>地理片区</th>
                                 <th>地址</th>
                                 <th>类型</th>
                                 <th>栋座数</th>
@@ -186,9 +188,11 @@
 <script type="text/x-jquery-tmpl" id="tdEstateFrameInfoTmpl" length="11">
             <tr>
                 <td><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">{{= estateName}}</a></td>
+                <td>{{= cityName}}</td>
                 <td>{{= districtName}}</td>
-                <td>{{= businessZoneName}}</td>
                 <td>{{= gscopeName}}</td>
+                <td>{{= businessDistrictName}}</td>
+                <td>{{= businessZoneName}}</td>
                 <td>{{= detailAddress}}</td>
                 <td>{{= type}}</td>
                 <td><a  class='edit' href="/estateframe/building/manage/list?estateID={{= estateID}}">{{= buildingNum}}</a></td>

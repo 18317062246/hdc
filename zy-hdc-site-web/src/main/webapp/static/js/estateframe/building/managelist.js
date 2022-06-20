@@ -1557,8 +1557,7 @@ var addBuildingHtmlPic = function () {
         var $ = layui.jquery,
             form = layui.form;
 
-        form.on("radio(propertyUsage["+radioIndex+"])", function (data) {
-
+        form.on("radio(buildingType["+radioIndex+"])", function (data) {
             if(data.value=="车位"){
                 $(this).parent().parent().parent().css("height","140px")
                 $(this).parent().parent().next().css("display","block")

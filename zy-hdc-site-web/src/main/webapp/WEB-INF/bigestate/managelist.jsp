@@ -77,7 +77,10 @@
                             <tr>
                                 <th class="checkTh"><input type="checkbox" name="" class="cbxChooseAll" lay-skin="primary" lay-filter="cbxChooseAll"></th>
                                 <th>大盘名称</th>
-                                <th>城区</th>
+                                <th>城市</th>
+                                <th>官网行政区</th>
+                                <th>板块</th>
+                                <th>行政区</th>
                                 <th>地理片区</th>
                                 <th>大盘地址</th>
                                 <th>楼盘数</th>
@@ -170,7 +173,10 @@
                         </div>
                     </td>
                     <td><a target="_blank" class='edit' href="edit?estateID={{= estateID}}">{{= estateName}}</a></td>
+                    <td>{{= cityName}}</td>
                     <td>{{= districtName}}</td>
+                    <td>{{= gscopeName}}</td>
+                    <td>{{= businessDistrictName}}</td>
                     <td>{{= businessZoneName}}</td>
                     <td>{{= detailAddress}}</td>
                     <td><a class='edit' href="/estateframe/manage/list?estateID={{= estateID}}">{{= estateNum}}</a></td>

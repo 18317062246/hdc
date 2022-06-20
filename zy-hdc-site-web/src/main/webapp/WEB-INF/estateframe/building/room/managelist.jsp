@@ -128,6 +128,27 @@
     })
 </script>
 
+<div type="text/x-jquery-tmpl" class="layoutPicUploadHtml">
+    <form class="layui-form layui-form-pane" action="" style="width: 100%;margin:35px auto;width: 431px;">
+        <div>
+            <div id="uploadPic" class="search-middle">上传图片</div>
+
+        </div>
+        <div style="display: flex;">
+            <input id="houseFloor" name="houseFloor" type="text" placeholder="" class="layui-input inputWidthSmall"/>
+            <p class="square">室</p>
+            <input id="houseFloor" name="houseFloor" type="text" placeholder="" class="layui-input inputWidthSmall"/>
+            <p class="square">厅</p>
+            <input id="houseFloor" name="houseFloor" type="text" placeholder="" class="layui-input inputWidthSmall"/>
+            <p class="square">卫</p>
+            <input id="houseFloor" name="houseFloor" type="text" placeholder="" class="layui-input inputWidthSmall"/>
+            <p class="square">阳台</p>
+        </div>
+
+    </form>
+
+</div>
+
 <!-- 户型图关联 -->
 <script type="text/x-jquery-tmpl" class="layoutPicHtml" >
             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
@@ -230,7 +251,7 @@
 </script>
 <script id="tmpl2" type="type/x-jquery-tmpl">
 
-    {{each(i,room) rooms}} <td><input column="{{= room.column}}" roomCode="{{= room.roomCode}}" class="cellCheckRoom" name="cellCheckRoom" type="checkbox" lay-skin="primary" lay-filter="cellCheckRoom"/><span class="roomSpan">{{= room.roomNo}}</span><span class="roomSpan">{{= room.buildingArea}}</span> </td>  {{/each}}
+    {{each(i,room) rooms}} <td><input column="{{= room.column}}" roomCode="{{= room.roomCode}}" class="cellCheckRoom" name="cellCheckRoom" type="checkbox" lay-skin="primary" lay-filter="cellCheckRoom"/><span class="roomSpan">{{= room.roomNo}}</span><span class="roomSpan">{{= room.buildingArea}}m²</span> </td>  {{/each}}
 </script>
 
 

@@ -151,6 +151,8 @@ public class ConvertUtils {
             view.setUpdateUserName(model.getUpdateUserName());
             view.setHouseTypeImgNum(model.getHouseTypeImgNum());
             view.setGscopeName(model.getGscopeName());
+            view.setCityName(model.getCityName());
+
             return view;
         };
         PagingResult<CommunityInfoView> pagingResult = DataResultPageInfoToPagingResult(dataResult, callbackFunction);

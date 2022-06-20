@@ -388,12 +388,12 @@
                                             <div class="layui-inline inputWidth divSingle">
                                                 <p>房间号</p>
                                                 <span>（必填）</span>
-                                                <input style="width:166px !important;;" type="text" name="roomNo" id="roomNo" placeholder="" class="layui-input inputWidth" />
+                                                <input style="width:166px !important;" type="text" name="roomNo" id="roomNo" placeholder="" class="layui-input inputWidth" />
                                             </div>
                                             <div class="layui-inline inputWidth divSingle">
                                                 <p>楼层</p>
                                                 <span>（必填）</span>
-                                                <input style="width:166px !important;;" type="text"  name="floor" id="floor" placeholder="" class="layui-input inputWidth" />
+                                                <input style="width:166px !important;" type="text"  name="floor" id="floor" lay-verify="number" placeholder="" class="layui-input inputWidth" />
                                             </div>
                                             <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>起始房间号</p>
@@ -806,7 +806,7 @@
 
 <!-- 新增楼层 -->
 <script type="text/x-jquery-tmpl" class="addEstateHtml">
-                            <form class="layui-form layui-form-pane" action="" style="margin-left:45px; margin-top: 10px;">
+                            <form class="layui-form layui-form-pane" action="" style="margin: 10px auto;width: 334px;">
                                 <div class="CheckBox">
 <%--                                    <div class="CheckBox-one">
                                         <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary"
