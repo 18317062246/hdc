@@ -1,5 +1,6 @@
 package com.hdc.web.service;
 
+import cn.hutool.core.bean.BeanUtil;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
@@ -9,9 +10,20 @@ import com.hdc.entity.po.school.SchoolAdmissionsPo;
 import com.hdc.entity.po.school.SchoolImagePo;
 import com.hdc.entity.po.school.SchoolPo;
 import com.hdc.web.utils.RestTemplateUtils;
+import org.apache.poi.hssf.usermodel.HSSFWorkbook;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -21,7 +33,7 @@ import java.util.List;
 public class SchoolService {
     @Autowired
     private RestTemplateUtils restTemplateUtils;
-
+    private int[] rows = {1,3,4,5,6,7,8,9,10,13,24};
 
 
     /**
@@ -97,5 +109,54 @@ public class SchoolService {
         DataResult<List<EstateSchoolPo>> result = new DataResult<List<EstateSchoolPo>>();
         result= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_GETESTATEBYSCHOOLID,request,result.getClass());
         return result;
+    }
+
+    public DataResult<Boolean> importSchoolExcel(MultipartFile file) throws IOException {
+        DataResult<Boolean> result = new DataResult<Boolean>();
+
+        List<int[]> rowsList = Arrays.asList(rows);
+
+        InputStream inputStream = file.getInputStream();
+
+        //创建工作薄
+        Workbook workbook = new XSSFWorkbook(inputStream);
+
+        //获得工作表
+        Sheet sheet = workbook.getSheetAt(1);
+
+        //获得行
+        //先检查数据是否合法,必填数据是否填写
+        for (int i = 1; i <= sheet.getLastRowNum(); i++) {
+            Row row = sheet.getRow(i);
+            //获得单元格
+            for (int j = 0; j < row.getLastCellNum(); j++) {
+                Cell cell = row.getCell(j);
+                cell.setCellType(1);
+                if (rowsList.contains(j)) {
+                    result = DataResult.Fail(-1,"line: + "+i+1+",row:"+j+"为必填项不得为空",false);
+                    return result;
+                }
+            }
+        }
+
+        //excel转PO
+        List<SchoolPo> excelToSchoolPO = new ArrayList<>();
+        for (int i = 1; i <= sheet.getLastRowNum(); i++) {
+            excelToSchoolPO.add(excelRowToSchool(sheet.getRow(i)));
+        }
+        inputStream.close();
+
+        result = DataResult.Success(true,"导入成功");
+        return result;
+    }
+
+
+    public SchoolPo excelRowToSchool(Row row){
+        SchoolPo schoolPo = new SchoolPo();
+        for (int i = 0; i < row.getLastCellNum(); i++) {
+            row.getCell(i).setCellType(1);
+        }
+        schoolPo.setSchoolName(row.getCell(0).getStringCellValue());
+        return schoolPo;
     }
 }
