@@ -4,6 +4,11 @@ public class HdcServiceUrls {
 
     public static final String URL_USER_LOGIN = "/authorizedUser/login";
 
+    public static final String URL_USER_GET = "/authorizedUser/getCurrentUser";
+
+
+
+
 
     /** 行政区搜索 */
     public static final String URL_DICTIONARY_SEARCH_DISTRICT = "/district/searchDistrict";
