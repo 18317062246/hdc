@@ -218,7 +218,7 @@
                                                     <el-select v-model="estateFrom.heatingType" clearable placeholder="请选择">
                                                         <el-option
                                                                 v-for="item in heatingTypes"
-                                                                ey="item.itemID"
+                                                                :key="item.itemID"
                                                                 :label="item.itemName"
                                                                 :value="item.itemID">
                                                         </el-option>
@@ -261,7 +261,7 @@
                                         </el-row>
                                     </el-form>
                                 </el-tab-pane>
-                                <el-tab-pane label="基础设施" name="jjsz">
+                                <el-tab-pane label="基础设施" name="jcss">
                                     <el-row>
                                         <el-col :span="24" :push="20">
                                             <el-button type="danger" v-if="!isEstateFromDisabled" size="mini" @click="saveEstate(estateFrom)" :disabled="isDisabled">保存</el-button>
@@ -462,7 +462,7 @@
                                             <el-col>
                                                 <el-form-item label="线路:">
                                                     <el-select v-model="item.lineID" clearable placeholder="请选择"
-                                                               @change="searchStationType(item.lineID)">
+                                                               @change="searchStationType(item)">
                                                         <el-option
                                                                 v-for="line in lineOptions"
                                                                 :key="line.lineID"
@@ -472,7 +472,15 @@
                                                     </el-select>
                                                 </el-form-item>
                                                 <el-form-item label="站点:">
-                                                    <el-select v-model="item.stationID" clearable placeholder="请选择">
+                                                    <el-select v-if="item.stationOptions.length > 0" v-model="item.stationID" clearable placeholder="请选择">
+                                                        <el-option
+                                                                v-for="station in item.stationOptions"
+                                                                :key="station.stationID"
+                                                                :label="station.stationName"
+                                                                :value="station.stationID">
+                                                        </el-option>
+                                                    </el-select>
+                                                    <el-select v-else v-model="item.stationID" clearable placeholder="请选择">
                                                         <el-option
                                                                 v-for="station in stationOptions"
                                                                 :key="station.stationID"
@@ -1097,8 +1105,6 @@
             this.searchArchitectureType();
             this.searchStairType();
             this.searchHeatingType();
-            this.searchAirConditioningType();
-            this.searchPropertyLevel();
             this.getEstateById();
         },
 
@@ -1159,6 +1165,7 @@
                     response => {
                         let data = response.data;
                         if (data.resultNo == 0) {
+                            //处理null
                             if(data.result.uplinkInfo == null) {
                                 data.result.uplinkInfo = {
                                     propertyLevel: '',
@@ -1174,23 +1181,26 @@
                                     floorArea: ''
                                 }
                             };
+                            //处理null
                             if (data.result.defaultImg == null) {
                                 data.result.defaultImg = {
                                     imgPath: ''
                                 }
                             };
-
+                            //处理null
                             if (data.result.stationIds == null) {
                                 data.result.stationIds = []
                             };
 
+                            // 查询地铁线路信息为空默认展示一条记录
                             if (data.result.estateStations.length == 0) {
                                 data.result.estateStations.push({
                                     estateID: this.estateId,
                                     lineID: '',
                                     lineName: '',
                                     stationID: '',
-                                    stationName: ''
+                                    stationName: '',
+                                    stationOptions: []
                                 })
                             }
                             this.estateFrom = data.result;
@@ -1213,7 +1223,8 @@
                     lineID: '',
                     lineName: '',
                     stationID: '',
-                    stationName: ''
+                    stationName: '',
+                    stationOptions: []
                 });
             },
             removeEstateStationItem(item) {
@@ -1914,6 +1925,10 @@
                     case 'dzxx':
                         this.searchBuildingApi();
                         break;
+                    case 'jcss':
+                        this.searchPropertyLevel();
+                        this.searchAirConditioningType();
+                        break;
                     case 'school':
                         this.searchEstateSchoolApi();
                         break;
@@ -2130,21 +2145,26 @@
                 );
             },
             // 地铁站点
-            searchStationType(lineId) {
-                if (lineId == '') {
-                    return this.stationOptions = [];
+            searchStationType(item) {
+                if (item.lineID == '') {
+                    this.stationOptions = [];
+                    item.stationOptions = [];
+                    return
                 }
                 let datas = {
                     pageIndex: this.currentPage,
                     pageSize: 100,
-                    lineId: lineId
+                    lineId: item.lineID
                 }
                 const url = '/dictionarymanage/station/searchStation';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
                         if (data.resultNo == 0) {
+                            this.stationOptions = [];
                             this.stationOptions = data.result.list;
+                            item.stationOptions = [];
+                            item.stationOptions = data.result.list;
                         } else {
                             this.$message.error(data.message);
                         }
