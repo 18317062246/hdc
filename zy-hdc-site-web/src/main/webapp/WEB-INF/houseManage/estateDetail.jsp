@@ -440,7 +440,9 @@
                                         <el-descriptions-item label="公/私">{{ school.schoolPropertyName }}</el-descriptions-item>
                                         <el-descriptions-item label="特色标签">{{ school.featureLabel }}</el-descriptions-item>
                                         <el-descriptions-item label="入学积分">{{ school.enrollmentScore }}</el-descriptions-item>
-                                        <el-descriptions-item label="招生简章">查看</el-descriptions-item>
+                                        <el-descriptions-item label="招生简章">
+                                            <el-button type="text" size="mini" @click="seeEstateSchool(school.schoolID)">查看</el-button>
+                                        </el-descriptions-item>
                                         <el-descriptions-item label="学校地址">{{ school.schoolAddress }}</el-descriptions-item>
                                         <el-descriptions-item label="操作">
                                             <el-button type="text" size="mini" @click="deleteEstateSchool(school.schoolID)">删除</el-button>
@@ -1111,9 +1113,11 @@
             },
             saveEstate(model) {
                 this.isDisabled = true;
+                // being 处理地铁线路数据
                 model.estateStations.forEach((k,index) => {
                     model.stationIds.push(k.stationID)
                 })
+                // end
                 let datas = {
                     model
                 }
@@ -1856,6 +1860,9 @@
                         this.$message.error('请求失败');
                     },
                 );
+            },
+            seeEstateSchool: function (schoolId) {
+                window.open("/school/estateJumpSchool?schoolID=" + schoolId);
             },
             deleteEstateSchool: function (schoolId) {
                 this.$confirm('此操作将删除该数据, 是否继续?', '提示', {
