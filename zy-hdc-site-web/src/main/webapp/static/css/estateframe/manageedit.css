@@ -8,6 +8,10 @@ body {
     height: 2000px;
 }
 
+.sumoDiv .SumoSelect{
+    width: 416px
+}
+
 .square2{
     /* display: inline; */
     /* border-radius: 0 6px 6px 0; */

@@ -408,20 +408,25 @@ var bindPropertyUsage=function (obj) {
 
 
 
-var bindEstate=function(obj){
+var bindEstate=function(obj,isBigEstate,bigestateID){
     ajaxPagingResult($,"/bigestate/info/list",{
         "pageIndex": 1,
         "pageSize": 10000,
-        "isBigEstate":false,
+        "isBigEstate":isBigEstate==null?false:isBigEstate,
     },function (data) {
         $(data.data).each(function (i, e) {
             $(obj).append("<option value='" + e.estateID + "'>"+e.businessDistrictName+" " +e.businessZoneName+" "+ e.estateName + "</option>");
         });
-        obj.SumoSelect({
+        var sumo= obj.SumoSelect({
             max:1,
             search:true,
             csvDispCount :  3
         });
+        if(bigestateID!=null){
+            console.log("aaa"+bigestateID)
+            $(obj)[0].sumo.selectItem(bigestateID.toString());
+        }
+
     })
 }
 

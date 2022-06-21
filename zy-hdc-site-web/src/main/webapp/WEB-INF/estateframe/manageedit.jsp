@@ -39,11 +39,13 @@
                                         <input id="detailAddress" name="detailAddress" type="text" placeholder=""
                                                class="layui-input block-input"/>
                                     </div>
-                                    <div class="layui-inline">
+                                    <div class="layui-inline sumoDiv">
                                         <p class="lableTop">大盘：</p>
-                                        <select class="selects" name="parentEstateID" lay-verify="required" lay-reqtext="必选"  id="parentEstateID" lay-verify=""
+<%--                                        <select class="selects" name="parentEstateID" lay-verify="required" lay-reqtext="必选"  id="parentEstateID" lay-verify=""
                                                 lay-filter="parentEstateID">
                                             <option value="">大盘</option>
+                                        </select>--%>
+                                        <select lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
                                         </select>
                                     </div>
                                     <div class="selectStyle">
