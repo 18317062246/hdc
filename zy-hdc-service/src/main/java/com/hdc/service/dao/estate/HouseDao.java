@@ -157,7 +157,7 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     /**
      * 关联户型图
      */
-    public Integer setHouseTypeImgLink(List<Long> houseIDs, Long houseTypeImgID, Byte marketLevel) {
+    public Integer setHouseTypeImgLink(List<Long> houseIDs, Integer houseTypeImgID, Byte marketLevel) {
         return houseMapper.setHouseTypeImgLink(houseIDs, houseTypeImgID, marketLevel);
     }
 

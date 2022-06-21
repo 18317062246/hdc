@@ -792,9 +792,18 @@ public class HouseService {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
         List<HouseTypeImgPo> estateHouseTypeImgs = estateDao.getHouseTypeImgByEstateId(estate.getEstateID());
-        if (CollectionUtils.isEmpty(estateHouseTypeImgs) ||
-                estateHouseTypeImgs.stream().filter(x -> x.getHouseTypeImgID().equals(houseImg.getHouseTypeImgID())).count() <= 0) {
-            throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
+        if (CollectionUtils.isEmpty(estateHouseTypeImgs)) {
+            throw new RuntimeException(ResultCode.HouseTypeImgNotFound.getCode().toString());
+        }
+        boolean vis = false;
+        for (HouseTypeImgPo po : estateHouseTypeImgs) {
+            if (po.getHouseTypeImgID().equals(houseImg.getHouseTypeImgID())) {
+                vis = true;
+                break;
+            }
+        }
+        if (vis == false) {
+            throw new RuntimeException(ResultCode.HouseTypeImgNotFound.getCode().toString());
         }
         BuildingPo building = buildingDao.getById(house.getBuildingID());
         if (building == null) {
@@ -804,7 +813,7 @@ public class HouseService {
                 estate.getEstateCode(), estate.getEstateName(), building.getBuildingName());
         Integer result = houseDao.setHouseTypeImgLink(request.getHouseTypeImgs().stream().map(x -> x.getHouseID()).distinct().collect(Collectors.toList()),
                 houseImg.getHouseTypeImgID(), estate.getMarketLevel());
-        if(result > -1) {
+        if (result > -1) {
             operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.RelatedFamilyDiagram, logDetail);
         }
         return result > -1;

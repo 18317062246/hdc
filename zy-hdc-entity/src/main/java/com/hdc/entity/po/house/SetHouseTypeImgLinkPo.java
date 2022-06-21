@@ -16,12 +16,12 @@ public class SetHouseTypeImgLinkPo {
     /**
      * 房间id
      **/
-    public long houseID;
+    public Long houseID;
 
     /**
      * 户型图id
      **/
-    public Long houseTypeImgID;
+    public Integer houseTypeImgID;
 
     /**
      * 创建时间

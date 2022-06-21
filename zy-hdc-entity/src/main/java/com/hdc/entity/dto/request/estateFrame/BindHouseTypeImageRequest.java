@@ -7,7 +7,7 @@ import java.util.List;
 
 @Data
 public class BindHouseTypeImageRequest {
-    private List<Long> houseTypeImgIDs;
+    private List<Integer> houseTypeImgIDs;
 
     private List<Long> roomCodes;
 
