@@ -15,6 +15,7 @@ import com.hdc.entity.po.building.BuildingSchoolPo;
 import com.hdc.entity.po.criteria.BuildingCriteria;
 import com.hdc.entity.po.criteria.EnumItemCriteria;
 import com.hdc.entity.po.criteria.EstateCriteria;
+import com.hdc.entity.po.criteria.StationCriteria;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.estate.*;
 import com.hdc.entity.po.house.HouseTypeImgPo;
@@ -68,6 +69,9 @@ public class EstateService {
 
     @Autowired
     private ServiceAppConfig serviceAppConfig;
+
+    @Autowired
+    private StationDao stationDao;
 
     /**
      * 楼盘列表分页查询
@@ -266,7 +270,20 @@ public class EstateService {
         estate.setSchoolIds(estate.getEstateSchools().stream()
                 .map((x) -> x.getSchoolID())
                 .collect(Collectors.toList()));
-        estate.setEstateStations(estateDao.getEstateStationByEstateId(estate.getEstateID()));
+        List<EstateStationPo> estateStationPos = estateDao.getEstateStationByEstateId(estate.getEstateID());
+        // begin 需要知道地铁线路对应的所有站点信息
+        if (!CollectionUtils.isEmpty(estateStationPos)) {
+            StationCriteria stationCriteria = new StationCriteria();
+            stationCriteria.setPageIndex(1);
+            stationCriteria.setPageSize(100);
+            estateStationPos.stream().forEach(estateStationPo -> {
+                stationCriteria.setLineId(estateStationPo.getLineID());
+                PageInfo<StationPo> stationPos = stationDao.searchStation(stationCriteria);
+                estateStationPo.setStationOptions(stationPos.getList());
+            });
+        }
+        // end
+        estate.setEstateStations(estateStationPos);
         estate.setEstatePeerCompanyEstates(estateDao.getPeerCompanyByEstateId(estate.getEstateID()));
         if (estate.getRoomNoRule() != null && estate.getRoomNoRule() > 0) {
             EnumItemCriteria roomNoRuleCriteria = new EnumItemCriteria();

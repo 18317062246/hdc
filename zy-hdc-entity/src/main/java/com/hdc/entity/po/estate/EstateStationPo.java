@@ -2,10 +2,12 @@ package com.hdc.entity.po.estate;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.hdc.entity.constants.JwtConstants;
+import com.hdc.entity.po.baseInfo.StationPo;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  *楼盘对应地铁站实体
@@ -37,6 +39,8 @@ public class EstateStationPo {
      * 地铁站点名称
      **/
     public String stationName;
+
+    public List<StationPo> stationOptions;
 
     /**
      * 创建时间
