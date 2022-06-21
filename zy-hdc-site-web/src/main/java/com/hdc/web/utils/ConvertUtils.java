@@ -550,13 +550,13 @@ public class ConvertUtils {
                 return null;
             }
 
-            if(request.getHouseTypeName()!=null&& !Objects.equals(request.getHouseTypeName(), "-1") && request.getHouseTypeName()!=model.getHouseTypeName()){
+            if(request.getHouseTypeName()!=null&& !Objects.equals(request.getHouseTypeName(), "-1") && !Objects.equals(request.getHouseTypeName(), model.getHouseTypeName())){
                 return null;
             }
 
             HouseTypeImgView view = new HouseTypeImgView();
             view.setImageUrl(model.getImgPath());
-            view.setRoomNumber(model.getRoomNumber()+"室"+model.getToiletNumber()+"卫"+model.getHallNumber()+"厅"+model.getBalconyNumber()+"阳");
+            view.setRoomNumber((model.getRoomNumber()==null?0:model.getRoomNumber())+"室"+(model.getToiletNumber()==null?0:model.getToiletNumber())+"卫"+(model.getHallNumber()==null?0:model.getHallNumber())+"厅"+(model.getBalconyNumber()==null?0:model.getBalconyNumber())+"阳台");
             view.setHouseTypeImgID(model.getHouseTypeImgID());
             view.setHouseTypeName(model.getHouseTypeName());
             return view;

@@ -128,13 +128,17 @@
     })
 </script>
 
-<div type="text/x-jquery-tmpl" class="layoutPicUploadHtml">
+<%--上传户型图--%>
+<script type="text/x-jquery-tmpl" class="layoutPicUploadHtml">
     <form class="layui-form layui-form-pane" action="" style="width: 100%;margin:35px auto;width: 431px;">
-        <div>
-            <div id="uploadPic" class="search-middle">上传图片</div>
-
+        <div >
+            <div id="layoutPicUploadBuildingName"></div>
+            <div id="uploadPic" >上传图片</div>
         </div>
-        <div style="display: flex;">
+        <div class="divPic">
+            <img class="layui-upload-img" id="imgPic"/>
+        </div>
+        <div class="layoutPicUploadDiv3">
             <input id="houseFloor" name="houseFloor" type="text" placeholder="" class="layui-input inputWidthSmall"/>
             <p class="square">室</p>
             <input id="houseFloor" name="houseFloor" type="text" placeholder="" class="layui-input inputWidthSmall"/>
@@ -145,9 +149,13 @@
             <p class="square">阳台</p>
         </div>
 
+                <div style="text-align:center; margin:30px auto;display: flex;width: 208px;">
+                    <div  id="btnlayoutPicUploadClose" name="btnlayoutPicUploadClose" class="btnlayoutPicUploadClose" >取 消 </div>
+                    <div class="btnlayoutPicUploadEdit" lay-submit_ext=""  lay-submit name="btnlayoutPicUploadEdit" id="btnlayoutPicUploadEdit" lay-filter="btnlayoutPicUploadEdit" >提 交 </div>
+                </div>
     </form>
 
-</div>
+</script>
 
 <!-- 户型图关联 -->
 <script type="text/x-jquery-tmpl" class="layoutPicHtml" >
@@ -155,14 +163,14 @@
                 <div class="selectBox">
                     <div class="layui-form-item">
                         <label class="layui-form-label borderNone">户型类别</label>
-                        <div class="layui-input-block">
+                        <div class="layui-input-block" style="left:-26px">
                             <select name="selectHousemodeltype" id="selectHousemodeltype" lay-verify="required" lay-filter="selectHousemodeltype">
                             </select>
                         </div>
                     </div>
-                    <div class="layui-form-item">
+                    <div class="layui-form-item" style="margin-left: -49px;">
                         <label class="layui-form-label borderNone">房型</label>
-                        <div class="layui-input-block">
+                        <div class="layui-input-block" style="left:-37px">
                             <select name="selectRoomType" id="selectRoomType" lay-verify="required"  lay-filter="selectRoomType">
                                         <option value="-1">全部</option>
                                         <option value="1">一室</option>
@@ -232,9 +240,9 @@
         </script>
 <script id="tmplImage" type="text/x-jquery-tmpl">
 
-                        <div class="layoutCard-one" houseTypeImgID="{{= houseTypeImgID}}" id="layoutCard-one">
+                        <div class="layoutCard-one" style="border:2px solid white" houseTypeImgID="{{= houseTypeImgID}}" id="layoutCard-one">
                             <div class="layoutCardImg">
-                                <img src="{{= imageUrl}}">
+                                <img  src="{{= imageUrl}}">
                                 <p class="layoutFont">房型：{{= roomNumber}}</p>
                             </div>
                         </div>
