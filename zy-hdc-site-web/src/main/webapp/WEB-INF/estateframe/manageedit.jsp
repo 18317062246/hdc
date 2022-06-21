@@ -108,7 +108,7 @@
 
 
                                     <div class="selectStyle-two inputMarginTop">
-                                        <div class="layui-inline marginRight">
+                                        <div class="layui-inline marginRight sumoPropertyUsageDiv">
                                             <p class="lableTop">物业用途：</p>
                                             <select lay-ignore multiple="multiple" placeholder="请选择" class=" propertyUsage">
                                             </select>
