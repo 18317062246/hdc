@@ -56,7 +56,47 @@ $(function () {
             layer.close(index);
         })
         queryHouseTypeImageList(null, null, renderHouseTypeImageList);
+        layui.use('form', function() {
+            var $ = layui.jquery,
+                form = layui.form;
+            //绑定户型图
+            form.on("submit(layoutPicSave)", function (data) {
+                data.field["buildingID"]=buildingID;
+                data.field["state"]=1;
+                var child = $(data.elem).parents('form').find('.layoutCard-one');
+                var houseTypeImgIDs=[];
+                child.each(function (index, item) {
+                    var check = $(this).attr("check");
+                    if(check=="1"){
+                        var houseTypeImgID = $(this).attr("houseTypeImgID");
+                        houseTypeImgIDs.push(houseTypeImgID)
+                    }
+                });
+                data.field["houseTypeImgIDs"]=houseTypeImgIDs;
 
+                var roomCodes=[]
+                var child = $('body').find('.cellCheckRoom');
+                child.each(function (index, item) {
+                    if(item.checked==true){
+                        var roomCode = $(this).attr("roomCode");
+                        roomCodes.push(roomCode)
+                    }
+                });
+                data.field["roomCodes"]=roomCodes;
+
+                buttonConfirmAjax($("#manageEdit"), function (callback) {
+                    ajaxDataResult($, "/estateframe/housetype/bindimage", data.field, function (data) {
+                        callback(data);
+                        queryRoomGroupByFloorList(null, null, renderRoomGroupByFloorList);
+                        layer.close(index);
+                    })
+                })
+
+                return false;
+            })
+            form.render('select'); //刷新select选择框渲染nn
+            form.render('checkbox');
+        })
 
         $("#selectUpload").click(function(e) {
             var indexSelectUpload = layer.open({
@@ -209,6 +249,7 @@ $(function () {
         buttonConfirmAjax($("#manageEdit"), function (callback) {
             ajaxDataResult($, "/estateframe/housetype/bindimage", data, function (data) {
                 callback(data);
+                queryRoomGroupByFloorList(null, null, renderRoomGroupByFloorList);
             })
         })
     })
@@ -369,39 +410,7 @@ $(function () {
             form.render('checkbox');
         });
 
-        //绑定户型图
-        form.on("submit(layoutPicSave)", function (data) {
-            data.field["buildingID"]=buildingID;
-            data.field["state"]=1;
-            var child = $(data.elem).parents('form').find('.layoutCard-one');
-            var houseTypeImgIDs=[];
-            child.each(function (index, item) {
-                var check = $(this).attr("check");
-                if(check=="1"){
-                    var houseTypeImgID = $(this).attr("houseTypeImgID");
-                    houseTypeImgIDs.push(houseTypeImgID)
-                }
-            });
-            data.field["houseTypeImgIDs"]=houseTypeImgIDs;
 
-            var roomCodes=[]
-            var child = $('body').find('.cellCheckRoom');
-            child.each(function (index, item) {
-                if(item.checked==true){
-                    var roomCode = $(this).attr("roomCode");
-                    roomCodes.push(roomCode)
-                }
-            });
-            data.field["roomCodes"]=roomCodes;
-
-            buttonConfirmAjax($("#manageEdit"), function (callback) {
-                ajaxDataResult($, "/estateframe/housetype/bindimage", data.field, function (data) {
-                    callback(data);
-                })
-            })
-
-            return false;
-        })
 
         form.render('select'); //刷新select选择框渲染nn
         form.render('checkbox');
