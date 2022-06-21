@@ -188,6 +188,8 @@ public class HdcServiceUrls {
 
     public static final String URL_HOUSE_MERGEHOUSE = "/house/mergeHouse";
 
+    public static final String URL_HOUSE_GETHOUSETYPEIMGBYID ="/house/getHouseTypeImgById";
+
     /** 业务行政区搜索 */
     public static final String URL_BUSINESSDISTRICT_SEARCHBUSINESSDISTRICT = "/businessDistrict/searchBusinessDistrict";
     /** 业务行政区下拉 */

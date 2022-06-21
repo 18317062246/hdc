@@ -41,6 +41,10 @@ body {
     width: 50px;
     display:inline-block;
 }
+#imgPicView{
+    margin: 10px;
+    width: 690px
+}
 .iconfont {
     font-family: "iconfont" !important;
     font-size: 30px;

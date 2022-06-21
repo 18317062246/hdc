@@ -289,6 +289,27 @@ $(function () {
         queryHouseTypeImageList(null, null, renderHouseTypeImageList);
     })
 
+    //显示户型图
+    $("body").on("click", ".viewImage", function () {
+        var index = layer.open({
+            title: "查看户型图",
+            type: 1,
+            skin: 'layui-layer-demo', //样式类名
+            anim: 2,
+            scrollbar: false,
+            area: ['710px', '530px'],
+            content: $(".layoutPicViewHtml").html()
+        });
+
+        queryRoomHouseTypeImg($(this).attr('roomCode'),function (data) {
+            if(data.result.length>0){
+                $('#imgPicView').attr('src', data.result[0].imgPath);
+            }
+            console.log(data)
+        })
+
+    })
+
     //点击户型图
     $("body").on("click", ".layoutCard-one", function () {
         var housetypeimgidthis = $(this).attr("housetypeimgid");

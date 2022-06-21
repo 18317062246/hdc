@@ -603,6 +603,14 @@ var queryCommunityDetail = function (estateID, callback) {
     })
 }
 
+var queryRoomHouseTypeImg = function (houseId, callback) {
+    ajaxPagingResult($, "/estateframe/room/housetypeimg", {
+        "houseId": houseId
+    }, function (data) {
+        callback(data);
+    })
+}
+
 var ajaxPagingResult=function($,url,data,callback,async){
     OpenLoading();
     $.ajax({

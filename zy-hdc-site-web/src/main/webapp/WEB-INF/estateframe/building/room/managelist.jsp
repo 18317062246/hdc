@@ -128,6 +128,11 @@
     })
 </script>
 
+<%--展示户型图--%>
+<script type="text/x-jquery-tmpl" class="layoutPicViewHtml">
+    <img id="imgPicView" src="">
+</script>
+
 <%--上传户型图--%>
 <script type="text/x-jquery-tmpl" class="layoutPicUploadHtml">
     <form class="layui-form layui-form-pane" action="" style="width: 100%;margin:35px auto;width: 431px;">
@@ -248,6 +253,7 @@
                                 <img  src="{{= imageUrl}}">
                                 <p class="layoutFont">房型：{{= roomNumber}}</p>
                             </div>
+                            <div style="width: 25px;height: 25px;background-color: thistle;position: absolute;top: 85px;"></div>
                         </div>
 
 </script>
@@ -262,7 +268,7 @@
 </script>
 <script id="tmpl2" type="type/x-jquery-tmpl">
 
-    {{each(i,room) rooms}} <td><input column="{{= room.column}}" roomCode="{{= room.roomCode}}" class="cellCheckRoom" name="cellCheckRoom" type="checkbox" lay-skin="primary" lay-filter="cellCheckRoom"/><span class="roomSpan">{{= room.roomNo}}</span><span class="roomSpan">{{= room.buildingArea}}m²</span> </td>  {{/each}}
+    {{each(i,room) rooms}} <td><input column="{{= room.column}}" roomCode="{{= room.roomCode}}" class="cellCheckRoom" name="cellCheckRoom" type="checkbox" lay-skin="primary" lay-filter="cellCheckRoom"/><span class="roomSpan">{{= room.roomNo}}</span><span class="roomSpan">{{= room.buildingArea}}m²</span>{{if 1==0}}<span roomCode="{{= room.roomCode}}" class="edit viewImage ">查看户型图</span>{{/if}} </td>  {{/each}}
 </script>
 
 

@@ -13,6 +13,7 @@ import com.hdc.entity.dto.request.estateFrame.QueryRoomGroupByFloorListRequest;
 import com.hdc.entity.dto.request.file.ImportEstateReguest;
 import com.hdc.entity.dto.request.house.*;
 import com.hdc.entity.po.building.BuildingFloorPo;
+import com.hdc.entity.po.estate.EstateHouseTypeImgPo;
 import com.hdc.entity.po.house.HousePropertyChiefPo;
 import com.hdc.entity.vo.*;
 import com.hdc.web.service.EstateFrameService;
@@ -263,5 +264,11 @@ public class EstateFrameController {
     public PagingResult<HouseTypeImageGroupView> queryHouseTypeImageGroupList(@RequestBody QueryHouseTypeImageListRequest request){
         PagingResult<HouseTypeImageGroupView> pagingResults= estateFrameService.queryHouseTypeImageGroupList(request);
         return pagingResults;
+    }
+
+    @PostMapping("/room/housetypeimg")
+    @ResponseBody
+    public DataResult<List<EstateHouseTypeImgPo>> getHouseTypeImgById(@RequestBody GetHouseTypeImgByIdRequest request) {
+        return estateFrameService.getHouseTypeImgById(request);
     }
 }

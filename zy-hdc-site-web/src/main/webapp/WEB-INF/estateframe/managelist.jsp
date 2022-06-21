@@ -73,8 +73,8 @@
                     <!-- 下方表格 -->
                     <div class="main-bottom">
                         <div class="main-bottom-btns">
-                            <div id="import" class="search-middle">导入</div>
-                            <div id="export" class="search-middle">导出</div>
+<%--                            <div id="import" class="search-middle">导入</div>
+                            <div id="export" class="search-middle">导出</div>--%>
                             <%--                <a href="/estateframe/manage/edit"  target="_blank"><div  class="search-long">新增一手框架</div></a>--%>
                             <div id="addBtn" class="search-long">新增二手框架</div>
                         </div>
