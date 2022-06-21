@@ -14,7 +14,7 @@ $(function () {
     }
     else {
         bindCity(false,null,$("select[name='cityID']")[0]);
-        bindCommunity(bigestateID);
+        //bindCommunity(bigestateID);
         bindEstate($(".estateSumo"),true,bigestateID);
         if(bigestateID!=null){
             queryCommunityDetail(bigestateID, function (data) {
@@ -96,7 +96,7 @@ var render=function (data){
         bigestateID=data.result.parentEstateID;
     }
     bindEstate($(".estateSumo"),true,bigestateID);
-    bindCommunity(bigestateID);
+    //bindCommunity(bigestateID);
 
     $('#cbx1').prop("checked", data.result.cbx1);
     $('#cbx2').prop("checked", data.result.cbx2);
