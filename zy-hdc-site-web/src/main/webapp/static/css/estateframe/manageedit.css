@@ -8,6 +8,10 @@ body {
     height: 2000px;
 }
 
+.sumoPropertyUsageDiv .SumoSelect{
+    width: 249px
+}
+
 .sumoDiv .SumoSelect{
     width: 416px
 }
