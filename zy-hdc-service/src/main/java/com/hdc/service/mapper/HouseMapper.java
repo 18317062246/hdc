@@ -85,7 +85,7 @@ public interface HouseMapper {
      /**
       * 关联户型图
       */
-     Integer setHouseTypeImgLink(@Param("houseIds") List<Long> houseIDs, @Param("houseTypeImgID") Long houseTypeImgID, @Param("marketLevel") Byte marketLevel);
+     Integer setHouseTypeImgLink(@Param("houseIds") List<Long> houseIDs, @Param("houseTypeImgID") Integer houseTypeImgID, @Param("marketLevel") Byte marketLevel);
 
 
      /**

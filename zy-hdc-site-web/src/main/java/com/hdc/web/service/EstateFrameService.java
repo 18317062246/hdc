@@ -371,7 +371,7 @@ public class EstateFrameService {
             List<SetHouseTypeImgLinkPo> setHouseTypeImgLinkPos=new ArrayList<>();
 
             for (Long roomCode :request.getRoomCodes()){
-                for (Long houseTypeImgID  :request.getHouseTypeImgIDs()){
+                for (Integer houseTypeImgID  :request.getHouseTypeImgIDs()){
                     SetHouseTypeImgLinkPo setHouseTypeImgLinkPo=new SetHouseTypeImgLinkPo();
                     setHouseTypeImgLinkPo.setHouseID(roomCode);
                     setHouseTypeImgLinkPo.setHouseTypeImgID(houseTypeImgID);
