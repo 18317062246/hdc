@@ -108,8 +108,12 @@ public class HdcServiceUrls {
     public static final String URL_ESTATE_GETESTATESCHOOLBYESTATEID = "/estate/getEstateSchoolByEstateId";
     public static final String URL_ESTATE_DELETEESTATESCHOOL = "/estate/deleteEstateSchool";
     public static final String URL_ESTATE_ADDESTATESCHOOL = "/estate/addEstateSchool";
-    public static final String URL_ESTATE_CHECKIMPORTESTATE="/estate/checkImportEstate";
-    public static final String URL_ESTATE_IMPORTESTATE="/estate/importEstate";
+    public static final String URL_ESTATE_CHECKIMPORTESTATE ="/estate/checkImportEstate";
+    public static final String URL_ESTATE_IMPORTESTATE ="/estate/importEstate";
+    public static final String URL_ESTATE_ADDORUPDATEESTATEADVANTAGE ="/estate/addOrUpdateEstateAdvantage";
+    public static final String URL_ESTATE_GETESTATEADVANTAGE ="/estate/getEstateAdvantage";
+
+
 
     public static final String URL_IMAGE_UPLOAD_IMG = "/image/uploadImg";
     public static final String URL_IMAGE_UPLOAD_FILE = "/image/uploadFile";
@@ -119,6 +123,11 @@ public class HdcServiceUrls {
 
     /** 添加户型图 图片*/
     public static final String URL_ESTATE_ADDSINGLEHOUSETYPEIMG = "/estate/addSingleHouseTypeImg";
+    public static final String URL_ESTATE_ADDSINGLEESTATEIMG = "/estate/addSingleEstateImg";
+
+    /** 批量添加户型图片 */
+    public static final String URL_ESTATE_ADDHOUSETYPEIMG = "/estate/addHouseTypeImg";
+
     /** 批量添加小区 栋座图片 */
     public static final String URL_ESTATE_ADDESTATEIMG = "/estate/addEstateImg";
 

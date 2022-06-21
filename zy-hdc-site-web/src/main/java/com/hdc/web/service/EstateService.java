@@ -131,6 +131,18 @@ public class EstateService {
         return result;
     }
 
+    public DataResult<Boolean> addSingleEstateImg(AddSingleEstateImgRequest request) {
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_ADDSINGLEESTATEIMG, request, result.getClass());
+        return result;
+    }
+
+    public DataResult<Boolean> addHouseTypeImg(AddHouseTypeImgRequest request) {
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_ADDHOUSETYPEIMG, request, result.getClass());
+        return result;
+    }
+
     public DataResult<Boolean> addEstateImg(AddEstateImgRequest request) {
         DataResult<Boolean> result = new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_ADDESTATEIMG, request, result.getClass());
@@ -142,5 +154,18 @@ public class EstateService {
         result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_EDITESTATE, request, result.getClass());
         return result;
     }
+
+    public DataResult<Boolean> addOrUpdateEstateAdvantage(AddOrUpdateEstateAdvantageRequest request) {
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_ADDORUPDATEESTATEADVANTAGE, request, result.getClass());
+        return result;
+    }
+
+    public DataResult<String> getEstateAdvantage(GetEstateAdvantageRequest request) {
+        DataResult<String> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_GETESTATEADVANTAGE, request, result.getClass());
+        return result;
+    }
+
 
 }

@@ -161,6 +161,18 @@ public class EstateController {
         return estateService.addSingleHouseTypeImg(request);
     }
 
+    @PostMapping("addSingleEstateImg")
+    @ResponseBody
+    public DataResult<Boolean> addSingleEstateImg(@RequestBody AddSingleEstateImgRequest request) {
+        return estateService.addSingleEstateImg(request);
+    }
+
+    @PostMapping("addHouseTypeImg")
+    @ResponseBody
+    public DataResult<Boolean> addHouseTypeImg(@RequestBody AddHouseTypeImgRequest request) {
+        return estateService.addHouseTypeImg(request);
+    }
+
     @PostMapping("addEstateImg")
     @ResponseBody
     public DataResult<Boolean> addEstateImg(@RequestBody AddEstateImgRequest request) {
@@ -171,6 +183,18 @@ public class EstateController {
     @ResponseBody
     public DataResult<Boolean> editEstate(@RequestBody EditEstateRequest request) {
         return estateService.editEstate(request);
+    }
+
+    @PostMapping("addOrUpdateEstateAdvantage")
+    @ResponseBody
+    public DataResult<Boolean> addOrUpdateEstateAdvantage(@RequestBody AddOrUpdateEstateAdvantageRequest request) {
+        return estateService.addOrUpdateEstateAdvantage(request);
+    }
+
+    @PostMapping("getEstateAdvantage")
+    @ResponseBody
+    public DataResult<String> getEstateAdvantage(@RequestBody GetEstateAdvantageRequest request) {
+        return estateService.getEstateAdvantage(request);
     }
 
 }

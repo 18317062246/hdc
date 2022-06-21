@@ -207,6 +207,7 @@ body{
     color: white !important;
     line-height: 28px !important;
     border: none !important;
+    text-align: center;
 }
 
 .search-long {
@@ -217,6 +218,7 @@ body{
     font-size: 12px !important;
     color: white !important;
     line-height: 28px !important;
+    text-align: center;
 }
 
 .main-bottom .main-bottom-btns {
