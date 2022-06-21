@@ -6,6 +6,9 @@
     <title>楼盘字典概况</title>
     <jsp:include page="../include/headNew.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/resource/layui/css/1-2 楼盘字段-概况.css" />
+    <script type="text/javascript" charset="utf-8" src="/static/ueditor/ueditor.config.js"></script>
+    <script type="text/javascript" charset="utf-8" src="/static/ueditor/ueditor.all.js"></script>
+    <script type="text/javascript" charset="utf-8" src="/static/ueditor/lang/zh-cn/zh-cn.js"></script>
 </head>
 </head>
 
@@ -596,7 +599,14 @@
                                         </el-table>
                                     </div>
                                 </el-tab-pane>
-                                <el-tab-pane label="楼盘优势" name="lpys">楼盘优势</el-tab-pane>
+                                <el-tab-pane label="楼盘优势" name="lpys">
+                                    <div style="margin-bottom: 10px">
+                                        <el-button v-if="isAddOrUpdateEstateAdvantage"  type="danger" size="mini" @click="addOrUpdateEstateAdvantage">保存</el-button>
+                                        <el-button @click="cancelEditEstate" v-if="isAddOrUpdateEstateAdvantage" size="mini">取消</el-button>
+                                        <el-button type="danger" size="mini" @click="editEstateAdvantage" v-else>编辑</el-button>
+                                    </div>
+                                    <script id="editor" type="text/plain" style="width:1024px;height:500px;"></script>
+                                </el-tab-pane>
                             </el-tabs>
                         </div>
                         <el-dialog :title="buildingForm.buildingName" :visible.sync="buildingInfoVisible">
@@ -846,6 +856,7 @@
         data() {
             return {
                 uploadImageType: '', //上传图片类型  1 户型图 2 小区图
+                isAddOrUpdateEstateAdvantage: false,
                 uploadImageVisible: false,
                 isEstateFromDisabled: true,
                 isDisabled: false,
@@ -1092,6 +1103,8 @@
         methods: {
             cancelEditEstate() {
                 this.isEstateFromDisabled = true;
+                // 控制楼盘优势按钮是否显示
+                this.isAddOrUpdateEstateAdvantage = false;
             },
             editEstate() {
                 this.isEstateFromDisabled = false;
@@ -1392,8 +1405,8 @@
                 const url = '/estatemanage/addSingleHouseTypeImg';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        if (result) {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
                             this.$message({
                                 message: '上传成功',
                                 type: 'success',
@@ -1403,7 +1416,7 @@
                                 }
                             });
                         } else {
-                            this.$message.error(result.message);
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -1430,8 +1443,8 @@
                 const url = '/estatemanage/addSingleEstateImg';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        if (result) {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
                             this.$message({
                                 message: '上传成功',
                                 type: 'success',
@@ -1441,7 +1454,7 @@
                                 }
                             });
                         } else {
-                            this.$message.error(result.message);
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -1509,8 +1522,8 @@
                 const url = '/estatemanage/addEstateFile';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        if (result) {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
                             this.$message({
                                 message: '上传成功',
                                 type: 'success',
@@ -1520,7 +1533,7 @@
                                 }
                             });
                         } else {
-                            this.$message.error(result.message);
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -1907,6 +1920,10 @@
                         break;
                     case 'dtxl':
                         this.searchLineType();
+                        break;
+                    case 'lpys':
+                        this.initUEditor();
+                        this.getEstateAdvantage();
                         break;
                 }
             },
@@ -2327,10 +2344,134 @@
                 estateImages.forEach((es,index) => {
                     es.isDefault = false
                 })
-                console.log(estateImages)
                 item.isDefault = true;
-                console.log(item)
             },
+
+            // 楼盘优势功能
+            initUEditor() {
+                let ue = UE.getEditor('editor',{
+                    autoFloatEnabled: false, //是否保持toolbar位置不动
+                    elementPathEnabled: false, //是否启用元素路径，默认是true显示
+                    initialFrameWidth: 900,
+                    toolbars:[[
+                        'source', //源代码
+                        'undo', //撤销
+                        'redo', //重做
+                        'indent', //首行缩进
+                        'underline', //下划线
+                        'formatmatch', //格式刷
+                        'selectall', //全选
+                        'preview', //预览
+                        'horizontal', //分隔线
+                        'removeformat', //清除格式
+                        'fontsize', //字号
+                        'paragraph', //段落格式
+                        'justifyleft', //居左对齐
+                        'justifyright', //居右对齐
+                        'justifycenter', //居中对齐
+                        'justifyjustify', //两端对齐
+                        'forecolor', //字体颜色
+                        'backcolor', //背景色
+                        'insertorderedlist', //有序列表
+                        'imageleft', //左浮动
+                        'imageright', //右浮动
+                        'imagecenter', //居中
+                        'lineheight', //行间距
+                        'inserttable', //插入表格
+                        'mergeright', //右合并单元格
+                        'mergedown', //下合并单元格
+                        'deleterow', //删除行
+                        'deletecol', //删除列
+                        'splittorows', //拆分成行
+                        'splittocols', //拆分成列
+                        'splittocells', //完全拆分单元格
+                        'deletecaption', //删除表格标题
+                        'inserttitle', //插入标题
+                        'mergecells', //合并多个单元格
+                        'deletetable', //删除表格
+                        'insertparagraphbeforetable', //"表格前插入行"
+                        'edittable', //表格属性
+                        'edittd', //单元格属性
+                        'link', //超链接
+                        'simpleupload', //图片上传
+                        'insertvideo',//视频上传
+                        'anchor'
+                    ]]
+                });
+            },
+            editEstateAdvantage(){
+                UE.getEditor('editor').setEnabled();
+                this.isAddOrUpdateEstateAdvantage = true;
+            },
+            getEstateAdvantage() {
+                let datas = {
+                    estateId: this.estateId
+                }
+                const url = '/estatemanage/getEstateAdvantage';
+                axios.post(url, datas).then(
+                    response => {
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+                            let ue = UE.getEditor('editor');
+                            ue.ready(function() {
+                                ue.execCommand('cleardoc');
+                                ue.execCommand('insertHtml', data.result)
+                            });
+                            //设置当前编辑区域不可编辑
+                            ue.setDisabled();
+                        } else {
+                            this.$message.error(data.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.$message({
+                            message: '请求失败',
+                            type: 'error'
+                        });
+                    },
+                );
+            },
+            addOrUpdateEstateAdvantage() {
+                if(UE.getEditor('editor').getContent() == ''){
+                    this.$message({
+                        message: '请输入楼盘优势内容',
+                        type: 'warning'
+                    });
+                    return;
+                }
+                let datas = {
+                    estateId: this.estateId,
+                    estateAdvantage: UE.getEditor('editor').getContent()
+                }
+                const url = '/estatemanage/addOrUpdateEstateAdvantage';
+                axios.post(url, datas).then(
+                    response => {
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+                            this.isAddOrUpdateEstateAdvantage = false;
+                            this.$message({
+                                message: '保存成功',
+                                type: 'success',
+                                duration: 800,
+                                onClose:()=> {
+                                    this.getEstateAdvantage();
+                                }
+                            });
+                        } else {
+                            this.$message.error(data.message);
+                        }
+
+                    }
+                ).catch(
+                    response => {
+                        this.$message({
+                            message: '请求失败',
+                            type: 'error'
+                        });
+                    },
+                );
+            }
         },
     })
 </script>

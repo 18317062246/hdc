@@ -185,4 +185,16 @@ public class EstateController {
         return estateService.editEstate(request);
     }
 
+    @PostMapping("addOrUpdateEstateAdvantage")
+    @ResponseBody
+    public DataResult<Boolean> addOrUpdateEstateAdvantage(@RequestBody AddOrUpdateEstateAdvantageRequest request) {
+        return estateService.addOrUpdateEstateAdvantage(request);
+    }
+
+    @PostMapping("getEstateAdvantage")
+    @ResponseBody
+    public DataResult<String> getEstateAdvantage(@RequestBody GetEstateAdvantageRequest request) {
+        return estateService.getEstateAdvantage(request);
+    }
+
 }

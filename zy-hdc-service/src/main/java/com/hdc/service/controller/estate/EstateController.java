@@ -363,7 +363,7 @@ public class EstateController {
     @ApiOperation(value = "添加/修改楼盘优势")
     @PostMapping("addOrUpdateEstateAdvantage")
     @ResponseBody
-    public DataResult<Boolean> addOrUpdateEstateAdvantage(AddOrUpdateEstateAdvantageRequest request) {
+    public DataResult<Boolean> addOrUpdateEstateAdvantage(@RequestBody AddOrUpdateEstateAdvantageRequest request) {
         if (aPermissionService.verifyPermissions("hdc.estate.manager.into-advantage.edit") == false) {
             throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
         }
@@ -376,7 +376,7 @@ public class EstateController {
     @ApiOperation(value = "获取楼盘优势")
     @PostMapping("getEstateAdvantage")
     @ResponseBody
-    public DataResult<String> getEstateAdvantage(GetEstateAdvantageRequest request) {
+    public DataResult<String> getEstateAdvantage(@RequestBody GetEstateAdvantageRequest request) {
         return DataResult.Success(estateService.getEstateAdvantage(request));
     }
 }

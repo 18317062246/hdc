@@ -155,4 +155,17 @@ public class EstateService {
         return result;
     }
 
+    public DataResult<Boolean> addOrUpdateEstateAdvantage(AddOrUpdateEstateAdvantageRequest request) {
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_ADDORUPDATEESTATEADVANTAGE, request, result.getClass());
+        return result;
+    }
+
+    public DataResult<String> getEstateAdvantage(GetEstateAdvantageRequest request) {
+        DataResult<String> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_GETESTATEADVANTAGE, request, result.getClass());
+        return result;
+    }
+
+
 }

@@ -108,8 +108,12 @@ public class HdcServiceUrls {
     public static final String URL_ESTATE_GETESTATESCHOOLBYESTATEID = "/estate/getEstateSchoolByEstateId";
     public static final String URL_ESTATE_DELETEESTATESCHOOL = "/estate/deleteEstateSchool";
     public static final String URL_ESTATE_ADDESTATESCHOOL = "/estate/addEstateSchool";
-    public static final String URL_ESTATE_CHECKIMPORTESTATE="/estate/checkImportEstate";
-    public static final String URL_ESTATE_IMPORTESTATE="/estate/importEstate";
+    public static final String URL_ESTATE_CHECKIMPORTESTATE ="/estate/checkImportEstate";
+    public static final String URL_ESTATE_IMPORTESTATE ="/estate/importEstate";
+    public static final String URL_ESTATE_ADDORUPDATEESTATEADVANTAGE ="/estate/addOrUpdateEstateAdvantage";
+    public static final String URL_ESTATE_GETESTATEADVANTAGE ="/estate/getEstateAdvantage";
+
+
 
     public static final String URL_IMAGE_UPLOAD_IMG = "/image/uploadImg";
     public static final String URL_IMAGE_UPLOAD_FILE = "/image/uploadFile";
