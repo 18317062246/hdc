@@ -769,9 +769,10 @@
                                     </div>
                                 </div>
                                 <div>
+                                            <div class='divSingle'>
                                             <p class="p-single">描述</p>
                                             <input type="text" placeholder="请输入"  style="width: 300px !important;" class="layui-input input-single" id="floorDESC" name="floorDESC"/>
-
+                                            </div>
                                             <p  class="p-single">物业用途</p>
                                             <div class="input-single bjlc">
                                             <select class="" name="propertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">

@@ -12,9 +12,16 @@ body {
 }
 
 .inputWidthSmall {
-
     width: 64px;
     height: 28px;
+}
+
+.inputWidthLarge {
+    width: 426px;
+    height: 28px;
+    margin-top: 10px;
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
 }
 
 .square{
@@ -809,10 +816,11 @@ body {
     clear: both;
     height: 300px;
     margin-top: 10px;
+    width: 426px;
 }
 
 #imgPic{
-
+    width: 100%;
     height: 300px;
 }
 
@@ -825,7 +833,7 @@ img:not([src]) {
     display: flex;
     cursor: pointer;
     margin: 15px auto;
-    width: 209px;
+    width: 220px;
 }
 .layoutPicCancel {
     width: 92px;

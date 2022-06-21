@@ -139,20 +139,23 @@
             <img class="layui-upload-img" id="imgPic"/>
         </div>
         <div class="layoutPicUploadDiv3">
-            <input id="houseFloor" name="houseFloor" type="text" placeholder="" class="layui-input inputWidthSmall"/>
+            <input id="roomNumber" name="roomNumber" type="text" placeholder="" class="layui-input inputWidthSmall"/>
             <p class="square">室</p>
-            <input id="houseFloor" name="houseFloor" type="text" placeholder="" class="layui-input inputWidthSmall"/>
+            <input id="hallNumber" name="hallNumber" type="text" placeholder="" class="layui-input inputWidthSmall"/>
             <p class="square">厅</p>
-            <input id="houseFloor" name="houseFloor" type="text" placeholder="" class="layui-input inputWidthSmall"/>
+            <input id="toiletNumber" name="toiletNumber" type="text" placeholder="" class="layui-input inputWidthSmall"/>
             <p class="square">卫</p>
-            <input id="houseFloor" name="houseFloor" type="text" placeholder="" class="layui-input inputWidthSmall"/>
+            <input id="balconyNumber" name="balconyNumber" type="text" placeholder="" class="layui-input inputWidthSmall"/>
             <p class="square">阳台</p>
         </div>
-
-                <div style="text-align:center; margin:30px auto;display: flex;width: 208px;">
-                    <div  id="btnlayoutPicUploadClose" name="btnlayoutPicUploadClose" class="btnlayoutPicUploadClose" >取 消 </div>
-                    <div class="btnlayoutPicUploadEdit" lay-submit_ext=""  lay-submit name="btnlayoutPicUploadEdit" id="btnlayoutPicUploadEdit" lay-filter="btnlayoutPicUploadEdit" >提 交 </div>
-                </div>
+        <input id="houseTypeName" name="houseTypeName" type="text" placeholder="户型名称" class="layui-input inputWidthLarge"/>
+        <input id="shareArea" name="shareArea" type="text" placeholder="分摊面积" class="layui-input inputWidthLarge"/>
+        <input id="buildingArea" name="buildingArea" type="text" placeholder="建筑面积" class="layui-input inputWidthLarge"/>
+        <input id="actualArea" name="actualArea" type="text" placeholder="实用面积" class="layui-input inputWidthLarge"/>
+        <div style="text-align:center; margin:30px auto;display: flex;width: 208px;">
+             <div  id="btnlayoutPicUploadClose" name="btnlayoutPicUploadClose" class="btnlayoutPicUploadClose" >取 消 </div>
+             <div class="btnlayoutPicUploadEdit" lay-submit_ext=""  lay-submit name="btnlayoutPicUploadEdit" id="btnlayoutPicUploadEdit" lay-filter="btnlayoutPicUploadEdit" >提 交 </div>
+        </div>
     </form>
 
 </script>
