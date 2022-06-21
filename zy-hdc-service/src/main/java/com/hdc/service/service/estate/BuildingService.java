@@ -10,6 +10,7 @@ import com.hdc.entity.enums.OperationItemEnum;
 import com.hdc.entity.enums.OpertionTypeEnum;
 import com.hdc.entity.po.building.BatchLockBuildingPo;
 import com.hdc.entity.po.building.BuildingPo;
+import com.hdc.entity.po.building.BuildingSchoolPo;
 import com.hdc.entity.po.building.IsInheritUpdateBuildingPo;
 import com.hdc.entity.po.criteria.BuildingByEstatePeerCompanyCriteria;
 import com.hdc.entity.po.criteria.BuildingCriteria;
@@ -182,7 +183,10 @@ public class BuildingService {
         }
         building.setPropertyUsages(buildingDao.getBuildingPropertyUsageByBuildingId(request.getBuildingId()));
         building.setBuildingPeerCompanyEstates(buildingDao.getPeerCompanyByBuildingId(request.getBuildingId()));
-        building.setBuildingSchools(schoolDao.getEstateSchoolByBuildingId(request.getBuildingId()));
+        List<BuildingSchoolPo> buildingSchools = schoolDao.getEstateSchoolByBuildingId(request.getBuildingId());
+        building.setBuildingSchools(buildingSchools);
+        List<Integer> schoolIds = buildingSchools.stream().map(BuildingSchoolPo::getSchoolID).collect(Collectors.toList());
+        building.setSchoolIds(schoolIds);
         building.setUplinkInfo(buildingUplinkInfoDao.getByBuildingId(request.getBuildingId()));
         return building;
     }

@@ -653,16 +653,16 @@
                                 </el-form-item>
                                 <el-form-item label="对口学校" :label-width="formLabelWidth">
                                     <el-select
-                                            v-model="buildingForm.buildingSchoolIds"
+                                            v-model="buildingForm.schoolIds"
                                             multiple
                                             filterable
                                             remote
                                             reserve-keyword
                                             placeholder="请输入对口学校"
-                                            :remote-method="remoteBuildingSchoolMethod"
-                                            :loading="buildingLoading">
+                                            :remote-method="remoteSchoolMethod"
+                                            :loading="loading">
                                         <el-option
-                                                v-for="buildingSchool in buildingSchoolOptions"
+                                                v-for="buildingSchool in estateSchools"
                                                 :key="buildingSchool.schoolID"
                                                 :label="buildingSchool.schoolName"
                                                 :value="buildingSchool.schoolID">
@@ -870,7 +870,6 @@
                 uploadImageVisible: false,
                 isEstateFromDisabled: true,
                 isDisabled: false,
-                buildingLoading: false,
                 loading: false,
                 estateId: ${estateId},
                 formLabelWidth: '100px',
@@ -923,7 +922,6 @@
                 estateImgTypeOptions: [],
                 stairTypes: [],
                 estateSchools: [],
-                buildingSchoolOptions: [],
                 estateFrom: {
                     estateID: '',
                     estateName: '',
@@ -1668,7 +1666,7 @@
                         propertyUsages: formName.propertyUsages,
                         roomNoRule: formName.roomNoRule,
                         roomNumber: formName.roomNumber,
-                        schoolIds: formName.buildingSchoolIds,
+                        schoolIds: formName.schoolIds,
                         sequence: formName.sequence,
                         stairType: formName.stairType,
                         startFloor: formName.startFloor,
@@ -1832,13 +1830,8 @@
                         if (data.resultNo == 0) {
                             this.buildingForm = data.result;
                             let buildingSchools = data.result.buildingSchools;
-                            let buildingSchoolIds = [];
                             if (buildingSchools.length > 0) {
-                                this.buildingSchoolOptions = buildingSchools;
-                                buildingSchools.forEach((item,index) =>{
-                                    buildingSchoolIds.push(item.schoolID);
-                                })
-                                this.buildingForm.buildingSchoolIds = buildingSchoolIds;
+                                this.estateSchools = buildingSchools;
                             }
                         } else {
                             this.$message.error(data.message);
@@ -2258,36 +2251,6 @@
                     }, 200);
                 } else {
                     this.estateSchools = [];
-                }
-            },
-            remoteBuildingSchoolMethod(query) {
-                if (query !== '') {
-                    this.buildingLoading = true;
-                    setTimeout(() => {
-                        this.buildingLoading = false;
-                        let datas = {
-                            schoolNameMatch: query,
-                            pageIndex: 1,
-                            pageSize: 20
-                        }
-                        const url = '/estatemanage/searchSchool';
-                        axios.post(url, datas).then(
-                            response => {
-                                const data = response.data;
-                                if (data.resultNo == 0) {
-                                    this.buildingSchoolOptions = data.result.list;
-                                } else {
-                                    this.$message.error(data.message);
-                                }
-                            }
-                        ).catch(
-                            response => {
-                                this.$message.error('请求失败');
-                            },
-                        );
-                    }, 200);
-                } else {
-                    this.buildingSchoolOptions = [];
                 }
             },
             handleSizeBuildingChange: function (size) {
