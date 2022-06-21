@@ -1929,6 +1929,7 @@
                         this.searchLsApi();
                         break;
                     case 'lptp':
+                        this.searchEstateImgApi();
                         this.searchEstateImgType();
                         break;
                     case 'gkxx':
