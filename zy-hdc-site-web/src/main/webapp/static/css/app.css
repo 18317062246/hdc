@@ -115,3 +115,7 @@ a {
 .lastLine{
 	margin-right: 0 !important;
 }
+
+.hide{
+	display: none !important;
+}

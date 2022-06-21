@@ -16,9 +16,11 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.ModelAndView;
 
 import javax.jws.WebParam;
+import java.io.IOException;
 import java.util.List;
 
 /**
@@ -198,5 +200,26 @@ public class SchoolController {
     @ResponseBody
     public DataResult<List<EstateSchoolPo>> getEstateBySchoolId(@RequestBody GetEstateBySchoolIdRequest request) {
         return schoolService.getEstateBySchoolId(request);
+    }
+
+    /**
+     * 导入学校excel
+     */
+    @ApiOperation(value = "导入学校excel")
+    @PostMapping("importSchoolExcel")
+    @ResponseBody
+    public DataResult<Boolean> importSchoolExcel(MultipartFile file) throws IOException {
+        return schoolService.importSchoolExcel(file);
+    }
+
+    /**
+     * 楼盘跳转招生简章
+     */
+    @ApiOperation(value = "楼盘跳转招生简章")
+    @GetMapping("estateJumpSchool")
+    public ModelAndView importSchoolExcel(Integer schoolID){
+        ModelAndView modelAndView = new ModelAndView("schoolManagements/estateJumpAdmissions");
+        modelAndView.addObject("schoolID",schoolID);
+        return modelAndView;
     }
 }

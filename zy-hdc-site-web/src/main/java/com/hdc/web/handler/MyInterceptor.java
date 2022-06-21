@@ -41,11 +41,14 @@ public class MyInterceptor implements HandlerInterceptor {
                 if (cookie.getName().equals(ConstantUtils.WEB_TOKEN)) {
                     token = cookie.getValue();
                 }
+                if(StringUtils.isEmpty(atoken)) {
+                    if (cookie.getName().equals(ConstantUtils.A_TOKEN)) {
+                        atoken = cookie.getValue();
+                    }
+                }
             }
         }
-        if(!StringUtils.isEmpty(atoken)) {
-            log.info("atoken is :{}", atoken);
-        }
+        log.info("atoken is :{}", StringUtils.isEmpty(atoken)?"empty":atoken);
         boolean isFlag = true;
         //hdc web 和 A+ token为空
         if (StringUtils.isEmpty(token) && StringUtils.isEmpty(atoken)) {
