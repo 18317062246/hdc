@@ -408,7 +408,7 @@ var bindPropertyUsage=function (obj) {
 
 
 
-var bindEstate=function(obj,isBigEstate,bigestateID){
+var bindEstate=function(obj,isBigEstate,bigestateID,max){
     ajaxPagingResult($,"/bigestate/info/list",{
         "pageIndex": 1,
         "pageSize": 10000,
@@ -418,7 +418,7 @@ var bindEstate=function(obj,isBigEstate,bigestateID){
             $(obj).append("<option value='" + e.estateID + "'>"+e.businessDistrictName+" " +e.businessZoneName+" "+ e.estateName + "</option>");
         });
         var sumo= obj.SumoSelect({
-            max:1,
+            max:max==null?1:max,
             search:true,
             csvDispCount :  3
         });

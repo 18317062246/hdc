@@ -15,6 +15,7 @@ $(function () {
     } else {
         bindCity(false,null,$("select[name='cityID']")[0]);
     }
+    bindEstate($(".estateSumo"),true,null,100);
 
     layui.use('form', function () {
         var form = layui.form;

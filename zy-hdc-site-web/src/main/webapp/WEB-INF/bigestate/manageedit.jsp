@@ -21,13 +21,13 @@
                     <form class="layui-form" action="">
                         <!-- 新增&编辑部分 -->
                         <div class="main-content">
-                            <span>大盘信息</span>
+                            <span class="bigEstateTitle">大盘信息</span>
                             <hr>
 
                             <div class="layui-field-box">
                                 <div class="layui-form block" action="">
                                     <div class="layui-inline">
-                                        <p id="lableTop" >大盘名称：</p>
+                                        <div style="display: flex;"><p id="lableTop" >大盘名称：</p><p id="lableTop" class="required-fields">（必填）</p></div>
                                         <input type="text" name="estateName" id="estateName" placeholder="" lay-verify="required"
                                                lay-reqtext="必填" class="layui-input block-input"/>
                                     </div>
@@ -37,36 +37,48 @@
                                                class="layui-input block-input"/>
                                     </div>
                                     <div class="layui-inline urbanRow">
-                                        <p id="lableTop" style="width: 80px !important;">城市：</p>
-                                        <select class="selects" name="cityID" id="cityID" lay-verify="required" lay-reqtext="必选"
+                                        <div style="display: flex;width: 120px">
+                                            <p id="lableTop">城市：</p><p id="lableTop" class="required-fields">（必填）</p>
+                                        </div>
+                                        <select class="selects" name="cityID" id="cityID" lay-verify="required" lay-reqtext="必填"
                                                 lay-filter="cityID">
                                             <option value="">城市</option>
                                         </select>
-
-
+                                        <div style="display: flex;width: 133px">
+                                            <p id="lableTop-two">宗地号：</p>
+                                        </div>
+                                        <input type="text" name="landNumber" id="landNumber" placeholder=""
+                                               class="layui-input block-input"/>
                                     </div>
                                     <div class="layui-inline urbanRow">
-                                        <p id="lableTop" style="width: 80px !important;">官网行政区：</p>
-                                        <select class="selects" name="districtID" id="districtID" lay-verify="required" lay-reqtext="必选"
+                                        <div style="display: flex;width: 120px">
+                                        <p id="lableTop" >官网行政区：</p><p id="lableTop" class="required-fields">（必填）</p>
+                                        </div>
+                                        <select class="selects" name="districtID" id="districtID" lay-verify="required" lay-reqtext="必填"
                                                 lay-filter="districtID">
                                             <option value="">官网行政区</option>
                                         </select>
-
-                                        <p id="lableTop-two" style="width: 80px !important;">板块：</p>
-                                        <select class="selects" name="gscopeID" id="gscopeID" lay-verify="required" lay-reqtext="必选"
+                                        <div style="display: flex;width: 133px">
+                                        <p id="lableTop-two" >板块：</p><p id="lableTop" class="required-fields">（必填）</p>
+                                        </div>
+                                        <select class="selects" name="gscopeID" id="gscopeID" lay-verify="required" lay-reqtext="必填"
                                                 lay-filter="gscopeID">
                                             <option value="">板块</option>
                                         </select>
 
                                     </div>
                                     <div class="layui-inline urbanRow">
-                                        <p id="lableTop" style="width: 80px !important;">行政区：</p>
+                                        <div style="display: flex;width: 120px">
+                                        <p id="lableTop" >行政区：</p><p id="lableTop" class="required-fields">（必填）</p>
+                                        </div>
                                         <select class="selects" name="webDistrictID" id="webDistrictID" lay-verify="required"
-                                                lay-reqtext="必选" lay-filter="webDistrictID">
+                                                lay-reqtext="必填" lay-filter="webDistrictID">
                                             <option value="">行政区</option>
                                         </select>
-                                        <p id="lableTop-two" style="width: 80px !important;">地理片区：</p>
-                                        <select class="selects" name="zoneID" id="zoneID" lay-verify="required" lay-reqtext="必选"
+                                        <div style="display: flex;">
+                                        <p id="lableTop-two" >地理片区：</p><p id="lableTop" class="required-fields">（必填）</p>
+                                        </div>
+                                        <select class="selects" name="zoneID" id="zoneID" lay-verify="required" lay-reqtext="必填"
                                                 lay-filter="zoneID">
                                             <option value="">地理片区</option>
                                         </select>
@@ -75,23 +87,28 @@
                                 <!-- 右侧的input框 -->
                                 <div class="layui-form  marginLeft block" action="">
                                     <div class="layui-inline">
-                                        <p id="lableTop">楼盘地址：</p>
-                                        <input type="text" name="detailAddress" id="detailAddress" placeholder=""
-                                               class="layui-input block-input"/>
+                                        <div style="display: flex;"><p id="lableTop">楼盘地址：</p><p id="lableTop" class="required-fields">（必填）</p></div>
+                                        <input type="text" name="detailAddress" id="detailAddress" placeholder="" lay-verify="required"
+                                               lay-reqtext="必填" class="layui-input block-input"/>
 
                                     </div>
-                                    <div class="layui-inline">
+                                    <div class="layui-inline sumoEstateDiv">
+                                        <p id="lableTop">关联楼盘：</p>
+                                        <select lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
+                                        </select>
+                                    </div>
+<%--                                    <div class="layui-inline">
                                         <p id="lableTop">宗地号：</p>
                                         <input type="text" name="landNumber" id="landNumber" placeholder=""
                                                class="layui-input block-input"/>
-                                    </div>
+                                    </div>--%>
 
 
                                     <div class="layui-inline urbanRow">
 
                                         <p id="lableTop">竣工年代：</p>
                                         <input type="text" name="completeYear" id="completeYear" placeholder="" lay-verify="required"
-                                               lay-reqtext="必填" class="layui-input urban block-input"/>
+                                               lay-reqtext="必填" class="layui-input  block-input"/>
                                     </div>
                                     <div class="layui-inline urbanRow">
                                         <p id="lableTop">物业用途：</p>

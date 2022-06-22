@@ -215,7 +215,17 @@ body {
     margin-top: 10px;
     margin-left: 10px;
 }
-.main-content span {
+#landNumber{
+    width: 193px;
+}
+#completeYear{
+    width: 200px;
+}
+.sumoEstateDiv .SumoSelect{
+    width: 100%;
+}
+
+.bigEstateTitle {
     display: inline-block;
     font-size: 14px;
     color: #333333;
