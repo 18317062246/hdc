@@ -64,6 +64,7 @@ public class BuildingService {
     /**
      * 添加栋座
      */
+    @Transactional
     public Long addBuilding(AddBuildingRequest request) {
         if (request.getModel() == null || request.getModel().getBuildingName() == null || request.getModel().getEstateID() == null) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
@@ -101,6 +102,7 @@ public class BuildingService {
     /**
      * 编辑栋座
      */
+    @Transactional
     public Boolean editBuilding(EditBuildingRequest request) {
         if (request.getModel() == null || request.getModel().getBuildingName() == null || request.getModel().getEstateID() == null) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
@@ -269,6 +271,7 @@ public class BuildingService {
     /**
      * 批量生成栋座
      */
+    @Transactional
     public Boolean batchGenerateBuilding(BatchGenerateBuildingRequest request) {
         if (request.getModel() == null || request.getModel().getBuildingType() == null) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
@@ -313,6 +316,7 @@ public class BuildingService {
     /**
      * 删除栋座
      */
+    @Transactional
     public Boolean deleteBuilding(DeleteBuildingRequest request) {
         if (CollectionUtils.isEmpty(request.getIds())) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
@@ -347,6 +351,7 @@ public class BuildingService {
     /**
      * 批量转移栋座
      */
+    @Transactional
     public Boolean batchTransferBuilding(BatchTransferBuildingRequest request) {
         if (CollectionUtils.isEmpty(request.getBuildingIds()) || request.getTargetEstateId() == 0) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
@@ -386,6 +391,7 @@ public class BuildingService {
     /**
      * 批量合并楼盘
      */
+    @Transactional
     public Boolean batchMergeBuilding(BatchMergeBuildingRequest request) {
         if (CollectionUtils.isEmpty(request.getOriginBuildingIds()) || request.getTargetEstateId() == 0 || CollectionUtils.isEmpty(request.getTargetBuildingIds()) || request.getOriginEstateId() == 0) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
@@ -447,6 +453,7 @@ public class BuildingService {
     /**
      * 批量锁定/解锁
      */
+    @Transactional
     public Boolean batchSetLockBuilding(BatchSetLockBuildingRequest request) {
         if (CollectionUtils.isEmpty(request.getBuildingIds()) || (request.getDenyAdd() == null && request.getDenyDelete() == null)) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
@@ -496,6 +503,7 @@ public class BuildingService {
     /**
      * 设置栋座继承修改
      */
+    @Transactional
     public Boolean isInheritUpdateBuilding(IsInheritUpdateBuildingRequest request) {
         if (request.getEstateID() == null || request.getEstateID() == 0) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
@@ -525,6 +533,7 @@ public class BuildingService {
     /**
      * 修改栋座竣工年份
      */
+    @Transactional
     public Boolean updateBuildingCompleteYear(UpdateBuildingCompleteYearRequest request) {
         if (CollectionUtils.isEmpty(request.getBuildingIds())) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
@@ -538,6 +547,7 @@ public class BuildingService {
     /**
      * 批量更新栋座学校
      */
+    @Transactional
     public Boolean batchUpdateBuildingSchool(BatchUpdateBuildingSchoolRequest request) {
         if (CollectionUtils.isEmpty(request.getBuildingIds())) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());

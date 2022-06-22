@@ -21,7 +21,7 @@ public class WebSecurityConfig implements WebMvcConfigurer {
         registry.addInterceptor(getSessionInterceptor())
                 .addPathPatterns("/**")
                 //登录页面
-                .excludePathPatterns("/AuthorizedUser/Login")
+                .excludePathPatterns("/authorizedUser/login")
                 .excludePathPatterns("/swagger-ui.html")
                 .excludePathPatterns("/configuration/**")
                 .excludePathPatterns("/swagger-resources/**")

@@ -13,6 +13,7 @@ import com.hdc.service.dao.baseInfo.BuildingStreetDao;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
@@ -56,6 +57,7 @@ public class BuildingStreetService {
     /**
      * 添加/修改/删除栋座街道关联信息
      */
+    @Transactional
     public Boolean addOrUpdateBuildingStreet(AddOrUpdateBuildingStreetRequest request) {
 
         if (request.getModel() == null) {
