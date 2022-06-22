@@ -18,7 +18,14 @@ $(function () {
     })
 
     $("#addBtn").click(function () {
-        window.open("/hdc/estateframe/manage/edit?bigestateID="+estateID);
+        if(estateID==null){
+            window.open("/hdc/estateframe/manage/edit");
+        }
+        else{
+            window.open("/hdc/estateframe/manage/edit?bigestateID="+estateID);
+        }
+
+
     })
 
     $("#btnReset").click(function () {

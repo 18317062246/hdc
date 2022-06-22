@@ -30,6 +30,13 @@ $(function () {
             data.field["propertyUsages"] = getSumoSelectValues($(".propertyUsage"));
             data.field["estateID"]=estateID;
             data.field["isBigEstate"]=false;
+
+            var values = $('.estateSumo').val();
+            if(values!=null){
+                data.field["parentEstateID"]=parseInt(values);
+            }
+
+            console.log(parseInt(values),"11111");
             console.log(data.field);
             buttonConfirmAjax($("#manageEdit"), function (callback) {
                 ajaxDataResult($, "/bigestate/detail/edit", data.field, function (data) {
