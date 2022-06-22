@@ -457,6 +457,11 @@ public class EstateService {
 //        if (inUseHouseTypeImgs == null || inUseHouseTypeImgs.size()==0 || intersect.size() != inUseHouseTypeImgs.size()) {
 //            throw new RuntimeException(ResultCode.EstateHouseTypeImgsInUse.getCode().toString());
 //        }
+        List<HouseTypeImgPo> imgPos = estateDao.getHouseTypeImgByEstateId(request.getEstateId());
+        List<String> houseTypeNames =  request.getHouseTypeImgs().stream().map(HouseTypeImgPo :: getHouseTypeName).collect(Collectors.toList());
+        if (imgPos.stream().anyMatch(h -> houseTypeNames.contains(h.getHouseTypeName()))) {
+            throw new RuntimeException(ResultCode.EstateExistsHouseTypeImgs.getCode().toString());
+        }
         Integer result = estateDao.batchInsertHouseTypeImg(request.getEstateId(), request.getHouseTypeImgs());
         return result > -1;
     }
@@ -472,7 +477,7 @@ public class EstateService {
 //        if (CollectionUtils.isEmpty(imgPos)) {
 //            throw new RuntimeException(ResultCode.EstateExistsHouseTypeImgs.getCode().toString());
 //        }
-        if (imgPos.stream().filter((x) -> x.getHouseTypeName().equals(request.getHouseTypeImg().getHouseTypeName())).count() < 0) {
+        if (imgPos.stream().anyMatch(h -> h.getHouseTypeName().equals(request.getHouseTypeImg().getHouseTypeName()))) {
             throw new RuntimeException(ResultCode.EstateExistsHouseTypeImgs.getCode().toString());
         }
         imgPos.add(request.getHouseTypeImg());

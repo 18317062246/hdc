@@ -39,11 +39,13 @@
                                         <input id="detailAddress" name="detailAddress" type="text" placeholder=""
                                                class="layui-input block-input"/>
                                     </div>
-                                    <div class="layui-inline">
+                                    <div class="layui-inline sumoDiv">
                                         <p class="lableTop">大盘：</p>
-                                        <select class="selects" name="parentEstateID" lay-verify="required" lay-reqtext="必选"  id="parentEstateID" lay-verify=""
+<%--                                        <select class="selects" name="parentEstateID" lay-verify="required" lay-reqtext="必选"  id="parentEstateID" lay-verify=""
                                                 lay-filter="parentEstateID">
                                             <option value="">大盘</option>
+                                        </select>--%>
+                                        <select lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
                                         </select>
                                     </div>
                                     <div class="selectStyle">
@@ -106,7 +108,7 @@
 
 
                                     <div class="selectStyle-two inputMarginTop">
-                                        <div class="layui-inline marginRight">
+                                        <div class="layui-inline marginRight sumoPropertyUsageDiv">
                                             <p class="lableTop">物业用途：</p>
                                             <select lay-ignore multiple="multiple" placeholder="请选择" class=" propertyUsage">
                                             </select>
@@ -166,7 +168,7 @@
 
                         <div class="main-content-two">
                             <span>端口房源对应名称</span>
-                            <span class="searchVillage">查询磐石小区</span>
+                            <%--<span class="searchVillage">查询磐石小区</span>--%>
                             <hr>
                             <div class="layui-inline marginLeftTop">
                                 <div class="layui-inline marginRight">

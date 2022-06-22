@@ -259,8 +259,8 @@
                                             <div id="mainAddRoom" class="mainAddRoom">新增房间</div>
                                         </form>
                                         <a href="/hdc/estateframe/building/room/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
-                                        <div buildingid={{= buildingid}} class="importRoom" name="importRoom" id="main-bottom-btns-edit">导入</div>
-                                        <div buildingid={{= buildingid}} class="exportRoom" name="exportRoom" id="main-bottom-btns-edit">导出</div>
+<%--                                        <div buildingid={{= buildingid}} class="importRoom" name="importRoom" id="main-bottom-btns-edit">导入</div>
+                                        <div buildingid={{= buildingid}} class="exportRoom" name="exportRoom" id="main-bottom-btns-edit">导出</div>--%>
                                         <div id="main-bottom-btns-edit" class="transferroom">转移</div>
                                         <div id="main-bottom-btns-del" class="mergeroom">合并</div>
                                         <div id="btnLock" class="main-bottom-btns-edit">锁定</div>
@@ -769,9 +769,10 @@
                                     </div>
                                 </div>
                                 <div>
+                                            <div class='divSingle'>
                                             <p class="p-single">描述</p>
                                             <input type="text" placeholder="请输入"  style="width: 300px !important;" class="layui-input input-single" id="floorDESC" name="floorDESC"/>
-
+                                            </div>
                                             <p  class="p-single">物业用途</p>
                                             <div class="input-single bjlc">
                                             <select class="" name="propertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">

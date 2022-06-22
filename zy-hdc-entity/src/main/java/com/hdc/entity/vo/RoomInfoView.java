@@ -24,7 +24,10 @@ public class RoomInfoView {
      * 建筑面积
      **/
     public BigDecimal buildingArea;
-
+    /**
+     * 是否关联户型图
+     **/
+    public Boolean isHouseTypeImgLinked;
 
     /**
      * 房号产证名

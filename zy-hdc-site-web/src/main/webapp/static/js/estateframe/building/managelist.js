@@ -1302,6 +1302,9 @@ $(function () {
                 area: ['460px', '460px'],
                 content: $(".tableEditHtml").html()
             });
+
+            $('.divSingle').css("display","none");
+
             bindSelectPropertyUsage("propertyUsage");
             bindSelectEstateBusinessType("estateBusinessType");
             bindRoomNoRule("roomNoRule");
@@ -1339,6 +1342,7 @@ $(function () {
                         ajaxDataResult($, "/estateframe/building/floor/detail/batch/edit",{"models":list} , function (data) {
                             callback();
                             queryBuildingFloorList(null, null, renderBuildingFloorList);
+                            layer.close(index);
                         })
                     })
                     return false;

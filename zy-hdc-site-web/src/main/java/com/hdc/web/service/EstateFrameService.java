@@ -19,6 +19,7 @@ import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.building.BuildingUplinkInfoPo;
 import com.hdc.entity.po.enumItem.EnumItemPo;
+import com.hdc.entity.po.estate.EstateHouseTypeImgPo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.house.*;
 import com.hdc.entity.vo.*;
@@ -424,5 +425,11 @@ public class EstateFrameService {
         else{
             return PagingResult.Fail(houseTypeImgViewPagingResult);
         }
+    }
+
+    public DataResult<List<EstateHouseTypeImgPo>> getHouseTypeImgById(@RequestBody GetHouseTypeImgByIdRequest request){
+        DataResult<List<EstateHouseTypeImgPo>> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_GETHOUSETYPEIMGBYID, request, result.getClass());
+        return result;
     }
 }

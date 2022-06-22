@@ -14,7 +14,8 @@ $(function () {
     }
     else {
         bindCity(false,null,$("select[name='cityID']")[0]);
-        bindCommunity(bigestateID);
+        //bindCommunity(bigestateID);
+        bindEstate($(".estateSumo"),true,bigestateID);
         if(bigestateID!=null){
             queryCommunityDetail(bigestateID, function (data) {
                 renderCommunityDetail(data);
@@ -94,7 +95,8 @@ var render=function (data){
     if(data.result.parentEstateID!=null){
         bigestateID=data.result.parentEstateID;
     }
-    bindCommunity(bigestateID);
+    bindEstate($(".estateSumo"),true,bigestateID);
+    //bindCommunity(bigestateID);
 
     $('#cbx1').prop("checked", data.result.cbx1);
     $('#cbx2').prop("checked", data.result.cbx2);
@@ -114,6 +116,7 @@ var render=function (data){
 
 
 var bindCommunity=function(value){
+    return;
     var districtID = $("#districtID").val();
     var cityID = $("#cityID").val();
     var zoneID, gscopeID;

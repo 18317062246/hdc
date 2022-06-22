@@ -356,6 +356,7 @@ public class ConvertUtils {
                     +"-"+(model.getToiletNumber()==null?0:model.getToiletNumber()));
             view.setIsLock((model.getIsLock()!=null&& model.getIsLock()) ? "是" : "否");
             view.setFloor(model.getFloor());
+            view.setIsHouseTypeImgLinked(model.getIsHouseTypeImgLinked());
             return view;
         };
         return DataResultPageInfoToPagingResult(dataResult, callbackFunction);
