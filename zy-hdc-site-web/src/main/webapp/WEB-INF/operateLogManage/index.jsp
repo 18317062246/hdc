@@ -135,13 +135,18 @@
                 const url = '/opeartelog/searchOperateLog';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.logTableData = result.list;
-                        this.logTotal = result.total;
+                        if(response.data.resultNo == '0'){
+                            const result = response.data.result;
+                            this.logTableData = result.list;
+                            this.logTotal = result.total;
+                        }else{
+                            this.$message.error(response.data.message);
+                        }
+
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -155,11 +160,16 @@
                 const url = '/opeartelog/enumItemList';
                 axios.post(url, datas1).then(
                     response => {
-                        this.enumIds = response.data.result;
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+                            this.enumIds = response.data.result;
+                        }else {
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -173,7 +183,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -187,7 +197,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -207,13 +217,18 @@
                 const url = '/opeartelog/searchOperateLog';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data.result;
-                        this.logTableData = result.list;
-                        this.logTotal = result.total;
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+                            const result = response.data.result;
+                            this.logTableData = result.list;
+                            this.logTotal = result.total;
+                        }else{
+                            this.$message.error(data.message);
+                        }
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -243,7 +258,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
