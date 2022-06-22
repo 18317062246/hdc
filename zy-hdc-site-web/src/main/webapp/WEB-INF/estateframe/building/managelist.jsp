@@ -388,22 +388,22 @@
                                             <div class="layui-inline inputWidth divSingle">
                                                 <p>房间号</p>
                                                 <span>（必填）</span>
-                                                <input style="width:166px !important;" type="text" name="roomNo" id="roomNo" placeholder="" class="layui-input inputWidth" />
+                                                <input style="width:166px !important;" type="text" lay-verify="required" name="roomNo" id="roomNo" placeholder="" class="layui-input inputWidth inputSingleRequiredVerify" />
                                             </div>
                                             <div class="layui-inline inputWidth divSingle">
                                                 <p>楼层</p>
                                                 <span>（必填）</span>
-                                                <input style="width:166px !important;" type="text"  name="floor" id="floor" lay-verify="number" placeholder="" class="layui-input inputWidth" />
+                                                <input style="width:166px !important;" type="text"  name="floor" id="floor" lay-verify="number" placeholder="" class="layui-input inputWidth inputSingleNumberVerify" />
                                             </div>
                                             <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>起始房间号</p>
                                                 <span>（必填）</span>
-                                                <input style="width:166px !important;" type="text" name="roomNoFrom" id="roomNoFrom" placeholder="" class="layui-input inputWidth" />
+                                                <input style="width:166px !important;" type="text" name="roomNoFrom"  id="roomNoFrom" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify" />
                                             </div>
                                             <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>结束房间号</p>
                                                 <span>（必填）</span>
-                                                <input style="width:166px !important;" type="text" name="roomNoTo" id="roomNoTo" placeholder="" class="layui-input inputWidth" />
+                                                <input style="width:166px !important;" type="text" name="roomNoTo"  id="roomNoTo" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify" />
                                             </div>
 
                                             <div class="layui-inline inputWidth xzfj">
@@ -418,12 +418,12 @@
                                             <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>起始楼层</p>
                                                 <span>（必填）</span>
-                                                <input style="width:166px !important;" type="text"  name="floorFrom" id="floorFrom" placeholder="" class="layui-input inputWidth" />
+                                                <input style="width:166px !important;" type="text"  name="floorFrom"  id="floorFrom" placeholder="" class="layui-input inputWidth inputBatchNumberVerify" />
                                             </div>
                                             <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>结束楼层</p>
                                                 <span>（必填）</span>
-                                                <input style="width:166px !important;" type="text"  name="floorTo" id="floorTo" placeholder="" class="layui-input inputWidth" />
+                                                <input style="width:166px !important;" type="text"  name="floorTo"  id="floorTo" placeholder="" class="layui-input inputWidth inputBatchNumberVerify" />
                                             </div>
                                         </div>
                                         <div class="inputBox-two">
@@ -655,7 +655,7 @@
                                     <div class="buildingAdress divRoomNoRule">
                                         <p>房号规则</p>
                                         <span>（必填）</span>
-                                            <select class="" name="roomNoRule" lay-verify="required" lay-reqtext="必选"  id="roomNoRule" lay-verify=""
+                                            <select class="" name="roomNoRule" lay-verify="required"   id="roomNoRule" lay-verify=""
                                                     lay-filter="roomNoRule">
                                                 <option value="">房号规则</option>
                                             </select>
@@ -782,7 +782,7 @@
 
                                             <p  class="p-single">房号规则</p>
                                             <div class="input-single bjlc">
-                                            <select class="" name="roomNoRule" lay-verify="required" lay-reqtext="必选"  id="roomNoRule" lay-verify=""
+                                            <select class="" name="roomNoRule" lay-verify="required"   id="roomNoRule" lay-verify=""
                                                     lay-filter="roomNoRule">
                                                 <option value="">房号规则</option>
                                             </select>
@@ -866,7 +866,7 @@
                                             <p>房号规则</p>
                                             <span>（必填）</span>
                                             <div class="inputBoxTwo" style="margin-left: 18px !important;">
-                                                <select class="" name="roomNoRule" lay-verify="required" lay-reqtext="必选"  id="roomNoRule" lay-verify=""
+                                                <select class="" name="roomNoRule" lay-verify="required"   id="roomNoRule" lay-verify=""
                                                         lay-filter="roomNoRule">
                                                     <option value="">房号规则</option>
                                                 </select>

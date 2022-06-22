@@ -20,6 +20,17 @@ public class EstatePo {
      **/
     public Integer estateID;
 
+
+    /**
+     * 关联楼盘 用于DB修改
+     **/
+    public List<Integer> subEstateIds;
+
+    /**
+     * 关联楼盘 用于前端展示
+     **/
+    public List<SimpleEstatePo> subEstateIdInfo;
+
     /**
      * 城市id
      **/

@@ -253,7 +253,7 @@
                                 <img  src="{{= imageUrl}}">
                                 <p class="layoutFont">房型：{{= roomNumber}}</p>
                             </div>
-                            <div style="width: 25px;height: 25px;background-color: thistle;position: absolute;top: 85px;"></div>
+                            <img path="{{= imageUrl}}" class="imgBig" style="cursor: pointer;width: 25px;height: 25px;background-color: thistle;position: absolute;top: 90px;margin-left: 5px;" src="http://localhost:8081/static/img/look.png"/>
                         </div>
 
 </script>

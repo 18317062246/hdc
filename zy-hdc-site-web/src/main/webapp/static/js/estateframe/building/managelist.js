@@ -41,7 +41,7 @@ $(function () {
             content: $(".batchEditBuildingHtml").html(),
             shade: [0.8, '#393D49']
         });
-        bindDate("#batchEditBuildingCompleteYear");
+        bindDate("#batchEditBuildingCompleteYear",null,"year");
         $(".cancelBatchEditBuildingSave").click(function () {
             layer.close(index);
         })
@@ -642,13 +642,16 @@ $(function () {
                     form.on("radio(roomSingle)", function (data) {
                         var val = data.value;
                         if(val=="roomBatch"){
-                            $(".divSingle").css("display","none")
-                            $(".divBatch").css("display","block")
-
+                            displaynone('.divSingle');
+                            displayblock(".divBatch")
+                            addVerifyNumber('.inputBatchNumberVerify');
+                            addVerifyRequired('.inputBatchRequiredVerify');
                         }
                         if(val=="roomSingle"){
-                            $(".divSingle").css("display","block")
-                            $(".divBatch").css("display","none")
+                            displayblock('.divSingle');
+                            displaynone('.divBatch');
+                            addVerifyNumber('.inputSingleNumberVerify');
+                            addVerifyRequired('.inputSingleRequiredVerify');
                         }
                     });
 
@@ -919,6 +922,7 @@ $(function () {
             ajaxDataResult($, "/estateframe/building/delete", {"ids": ids}, function (data) {
                 callback();
                 queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                console.log(11111)
             })
         })
     })
@@ -1025,16 +1029,26 @@ $(function () {
                 data.field["buildingID"] = buildingID;
                 data.field["estateID"] = estateID;
                 console.log(data.field)
-                var list=[];
-                list.push(data.field);
+
+
 
                 buttonConfirmAjax($("#editEstateFrameBuildingDetail"), function (callback) {
-                    ajaxDataResult($, "/estateframe/building/detail/edit", list, function (data) {
-                        callback(data);
-                        queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
-                        layer.close(index);
-                    })
+                    queryEstateFrameBuildingDetail(buildingID, function (estateFrameBuildingDetail) {
+                        console.log("aaaa"+estateFrameBuildingDetail.result.buildingType+"bbbb"+estateFrameBuildingDetail.result.stairType)
+                        data.field["buildingType"]=estateFrameBuildingDetail.result.buildingType;
+                        data.field["stairType"]=estateFrameBuildingDetail.result.stairType;
+
+                        var list = [];
+                        list.push(data.field);
+
+                        ajaxDataResult($, "/estateframe/building/detail/edit", list, function (data) {
+                            callback(data);
+                            queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                            layer.close(index);
+                        })
+                    });
                 })
+
 
                 return false;
             })
@@ -1302,7 +1316,7 @@ $(function () {
                 area: ['460px', '460px'],
                 content: $(".tableEditHtml").html()
             });
-
+            //displaynone('.divSingle');
             $('.divSingle').css("display","none");
 
             bindSelectPropertyUsage("propertyUsage");

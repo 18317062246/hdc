@@ -85,6 +85,11 @@ public class EstateFrameBuildingDetailView {
     public Integer elevatorRoomNumber;
 
     /**
+     * 楼梯类型
+     **/
+    public Integer stairType;
+
+    /**
      * 地址
      **/
     public String address;

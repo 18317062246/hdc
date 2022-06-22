@@ -13,6 +13,7 @@ import com.hdc.service.dao.baseInfo.DistrictDao;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -41,6 +42,7 @@ public class DistrictService {
     /**
      * 添加行政区
      */
+    @Transactional
     public Integer addDistrict(AddDistrictRequest request) {
         CheckDistrictNameRequest checkDistrictNameRequest = new CheckDistrictNameRequest();
         checkDistrictNameRequest.setDistrictId(request.getModel().getDistrictID());
@@ -58,6 +60,7 @@ public class DistrictService {
     /**
      * 根据ID更新行政区信息
      */
+    @Transactional
     public Integer updateDistrict(UpdateDistrictRequest request) {
         CheckDistrictNameRequest checkDistrictNameRequest = new CheckDistrictNameRequest();
         checkDistrictNameRequest.setDistrictId(request.getModel().getDistrictID());
@@ -108,6 +111,7 @@ public class DistrictService {
     /**
      * 根据行政区ID删除行政区
      */
+    @Transactional
     public Integer deleteDistrictById(DeleteDistrictByIdRequest request) {
         if (request.getDistrictId() == null || request.getDistrictId() <= 0) {
             throw new RuntimeException(ResultCode.DistrictNotFound.getCode().toString());

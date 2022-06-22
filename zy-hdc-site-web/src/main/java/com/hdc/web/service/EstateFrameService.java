@@ -99,6 +99,8 @@ public class EstateFrameService {
                 buildingPo.setDenyDelete(ConvertUtils.StringToBool(view.getCbxDenyDelete()));
                 buildingPo.setBuildingID(view.getBuildingID());
                 buildingPo.setEstateID(view.getEstateID());
+                buildingPo.setStairType(view.getStairType());
+                buildingPo.setBuildingType(view.getBuildingType()==null?null:Integer.parseInt(view.getBuildingType()));
                 BuildingUplinkInfoPo buildingUplinkInfoPo = new BuildingUplinkInfoPo();
                 buildingUplinkInfoPo.setAddress(view.getAddress());
                 buildingPo.setUplinkInfo(buildingUplinkInfoPo);

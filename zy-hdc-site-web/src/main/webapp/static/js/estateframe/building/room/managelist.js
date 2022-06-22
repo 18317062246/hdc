@@ -338,7 +338,7 @@ $(function () {
             skin: 'layui-layer-demo', //样式类名
             anim: 2,
             scrollbar: false,
-            area: ['710px', '530px'],
+            area: ['710px', '630px'],
             content: $(".layoutPicViewHtml").html()
         });
 
@@ -351,6 +351,21 @@ $(function () {
 
     })
 
+    //放大户型图
+    $("body").on("click", ".imgBig", function (event) {
+        event.stopPropagation();
+        var index = layer.open({
+            title: "查看户型图",
+            type: 1,
+            skin: 'layui-layer-demo', //样式类名
+            anim: 2,
+            scrollbar: false,
+            area: ['710px', '630px'],
+            content: $(".layoutPicViewHtml").html()
+        });
+        var path= $(this).attr("path");
+        $('#imgPicView').attr('src', path);
+    })
     //点击户型图
     $("body").on("click", ".layoutCard-one", function () {
         var housetypeimgidthis = $(this).attr("housetypeimgid");
