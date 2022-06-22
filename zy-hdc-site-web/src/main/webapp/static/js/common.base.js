@@ -476,12 +476,31 @@ var bindPropertyUsageValue=function (obj,data) {
     });
 }
 
-var bindDate=function (idf,callback){
+var displaynone=function (obj) {
+    $(obj).css("display","none");
+    $(obj +" :input").attr("lay-verify","");
+    $(obj).attr("lay-verify","");
+}
+
+var displayblock=function (obj) {
+    $(obj).css("display","block");
+}
+
+var addVerifyNumber=function (obj) {
+    $(obj).attr("lay-verify","number");
+}
+
+var addVerifyRequired=function (obj) {
+    $(obj).attr("lay-verify","required");
+}
+
+var bindDate=function (idf,callback,type){
     layui.use('laydate', function(){
         var laydate = layui.laydate;
         //执行一个laydate实例
         laydate.render({
-            elem: idf //指定元素
+            elem: idf, //指定元素
+            type:type==null?"year":type
         });
         if(callback!=null){
             callback();

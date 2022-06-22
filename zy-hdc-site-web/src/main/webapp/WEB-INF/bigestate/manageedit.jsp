@@ -29,7 +29,7 @@
                                     <div class="layui-inline">
                                         <div style="display: flex;"><p id="lableTop" >大盘名称：</p><p id="lableTop" class="required-fields">（必填）</p></div>
                                         <input type="text" name="estateName" id="estateName" placeholder="" lay-verify="required"
-                                               lay-reqtext="必填" class="layui-input block-input"/>
+                                                class="layui-input block-input"/>
                                     </div>
                                     <div class="layui-inline">
                                         <p id="lableTop">楼盘别名：</p>
@@ -40,7 +40,7 @@
                                         <div style="display: flex;width: 120px">
                                             <p id="lableTop">城市：</p><p id="lableTop" class="required-fields">（必填）</p>
                                         </div>
-                                        <select class="selects" name="cityID" id="cityID" lay-verify="required" lay-reqtext="必填"
+                                        <select class="selects" name="cityID" id="cityID" lay-verify="required"
                                                 lay-filter="cityID">
                                             <option value="">城市</option>
                                         </select>
@@ -54,14 +54,14 @@
                                         <div style="display: flex;width: 120px">
                                         <p id="lableTop" >官网行政区：</p><p id="lableTop" class="required-fields">（必填）</p>
                                         </div>
-                                        <select class="selects" name="districtID" id="districtID" lay-verify="required" lay-reqtext="必填"
+                                        <select class="selects" name="districtID" id="districtID" lay-verify="required"
                                                 lay-filter="districtID">
                                             <option value="">官网行政区</option>
                                         </select>
                                         <div style="display: flex;width: 133px">
                                         <p id="lableTop-two" >板块：</p><p id="lableTop" class="required-fields">（必填）</p>
                                         </div>
-                                        <select class="selects" name="gscopeID" id="gscopeID" lay-verify="required" lay-reqtext="必填"
+                                        <select class="selects" name="gscopeID" id="gscopeID" lay-verify="required"
                                                 lay-filter="gscopeID">
                                             <option value="">板块</option>
                                         </select>
@@ -72,13 +72,13 @@
                                         <p id="lableTop" >行政区：</p><p id="lableTop" class="required-fields">（必填）</p>
                                         </div>
                                         <select class="selects" name="webDistrictID" id="webDistrictID" lay-verify="required"
-                                                lay-reqtext="必填" lay-filter="webDistrictID">
+                                                 lay-filter="webDistrictID">
                                             <option value="">行政区</option>
                                         </select>
                                         <div style="display: flex;">
                                         <p id="lableTop-two" >地理片区：</p><p id="lableTop" class="required-fields">（必填）</p>
                                         </div>
-                                        <select class="selects" name="zoneID" id="zoneID" lay-verify="required" lay-reqtext="必填"
+                                        <select class="selects" name="zoneID" id="zoneID" lay-verify="required"
                                                 lay-filter="zoneID">
                                             <option value="">地理片区</option>
                                         </select>
@@ -89,7 +89,7 @@
                                     <div class="layui-inline">
                                         <div style="display: flex;"><p id="lableTop">楼盘地址：</p><p id="lableTop" class="required-fields">（必填）</p></div>
                                         <input type="text" name="detailAddress" id="detailAddress" placeholder="" lay-verify="required"
-                                               lay-reqtext="必填" class="layui-input block-input"/>
+                                                class="layui-input block-input"/>
 
                                     </div>
                                     <div class="layui-inline sumoEstateDiv">
@@ -108,7 +108,7 @@
 
                                         <p id="lableTop">竣工年代：</p>
                                         <input type="text" name="completeYear" id="completeYear" placeholder="" lay-verify="required"
-                                               lay-reqtext="必填" class="layui-input  block-input"/>
+                                                class="layui-input  block-input"/>
                                     </div>
                                     <div class="layui-inline urbanRow">
                                         <p id="lableTop">物业用途：</p>
