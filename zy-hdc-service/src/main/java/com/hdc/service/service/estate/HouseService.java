@@ -33,7 +33,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
@@ -93,7 +92,6 @@ public class HouseService {
     /**
      * 批量添加房间
      */
-    @Transactional
     public Boolean batchGenerateHouse(BatchGenerateHouseRequest request) {
         //参数检查
         if (request == null || request.getModel().getBuildingID() == null || request.getModel().getBuildingID() == 0) {
@@ -261,7 +259,6 @@ public class HouseService {
     /**
      * 编辑房间
      */
-    @Transactional
     public Boolean editHouse(EditHouseRequest request) {
         if (request.getModel() == null || request.getModel().getHouseID() == null || request.getModel().getHouseID() <= 0) {
             throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
@@ -374,7 +371,6 @@ public class HouseService {
     /**
      * 添加房间
      */
-    @Transactional
     public Boolean addHouse(AddHouseRequest request) {
 
         if (request.getModel() == null || request.getModel().getBuildingID() == null || request.getModel().getBuildingID() == 0) {
@@ -521,7 +517,6 @@ public class HouseService {
     /**
      * 删除房间
      */
-    @Transactional
     public Boolean deleteHouse(DeleteHouseRequest request) {
 
         if (CollectionUtils.isEmpty(request.getIds())) {
@@ -581,7 +576,6 @@ public class HouseService {
     /**
      * 批量转移房间
      */
-    @Transactional
     public Boolean batchTransferHouse(BatchTransferHouseRequest request) {
 
         if (CollectionUtils.isEmpty(request.getHouseIds()) || request.getOriginBuildingId() == null || request.getTargetBuildingId() == null
@@ -644,7 +638,6 @@ public class HouseService {
     /**
      * 合并房间
      */
-    @Transactional
     public Boolean mergeHouse(MergeHouseRequest request) {
 
         if (request.getOriginBuildingId() == null || request.getOriginHouseId() == null || request.getTargetHouseId() == null
@@ -738,7 +731,6 @@ public class HouseService {
     /**
      * 根据房间id集合设置房间锁定/解锁
      */
-    @Transactional
     public Boolean batchSetLockHouse(BatchSetLockHouseRequest request) {
 
         if (CollectionUtils.isEmpty(request.getHouseIds())) {
@@ -785,7 +777,6 @@ public class HouseService {
     /**
      * 根设置户型图关联
      */
-    @Transactional
     public Boolean setHouseTypeImgLink(SetHouseTypeImgLinkRequest request) {
 
         if (CollectionUtils.isEmpty(request.getHouseTypeImgs())) {
@@ -831,7 +822,6 @@ public class HouseService {
     /**
      * 取消户型图关联
      */
-    @Transactional
     public Boolean cancelHouseTypeImgLink(CancelHouseTypeImgLinkRequest request) {
 
         if (CollectionUtils.isEmpty(request.getHouseIds())) {
@@ -878,7 +868,6 @@ public class HouseService {
     /**
      * 批量修改房间信息
      */
-    @Transactional
     public Boolean batchUpdateHouse(BatchUpdateHouseRequest request) {
 
         if (CollectionUtils.isEmpty(request.getHouseIds())) {
@@ -925,7 +914,6 @@ public class HouseService {
     /**
      * 批量设置一手房
      */
-    @Transactional
     public Boolean batchSetIsNewHouse(BatchSetIsNewHouseRequest request) {
 
         if (CollectionUtils.isEmpty(request.getHouseIds())) {

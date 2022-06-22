@@ -29,7 +29,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import java.math.BigDecimal;
@@ -89,7 +88,6 @@ public class EstateService {
     /**
      * 添加楼盘
      */
-    @Transactional
     public Boolean addEstate(AddEstateRequest request) {
         if (request.getModel() == null || request.getModel().getDistrictID() == 0
                 || request.getModel().getGscopeID() == 0 || request.getModel().getZoneID() == 0
@@ -150,7 +148,6 @@ public class EstateService {
     /**
      * 修改楼盘信息
      */
-    @Transactional
     public Boolean editEstate(EditEstateRequest request) {
 
         EstatePo estate = request.getModel();
@@ -342,7 +339,6 @@ public class EstateService {
     /**
      * 批量转移楼盘区域
      */
-    @Transactional
     public Boolean transferEstate(TransferEstateRequest request) {
 
         if (request.getGscopeID() == null || request.getGscopeID() == 0 || CollectionUtils.isEmpty(request.getIds()) || request.getZoneID() == null || request.getZoneID() == 0) {
@@ -405,7 +401,6 @@ public class EstateService {
     /**
      * 删除楼盘
      */
-    @Transactional
     public Boolean deleteEstate(DeleteEstateRequest request) {
 
         if (CollectionUtils.isEmpty(request.getIds())) {
@@ -442,7 +437,6 @@ public class EstateService {
     /**
      * 批量添加小区 栋座图片
      */
-    @Transactional
     public Boolean addEstateImg(AddEstateImgRequest request) {
         if (CollectionUtils.isEmpty(request.getEstateImgs())) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
@@ -454,7 +448,6 @@ public class EstateService {
     /**
      * 替换现有户型图 图片
      */
-    @Transactional
     public Boolean addHouseTypeImg(AddHouseTypeImgRequest request) {
         if (request.getHouseTypeImgs() == null || request.getEstateId() == null) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
@@ -476,7 +469,6 @@ public class EstateService {
     /**
      * 添加户型图 图片
      */
-    @Transactional
     public Boolean addSingleHouseTypeImg(AddSingleHouseTypeImgRequest request) {
         if (request.getHouseTypeImg() == null || request.getHouseTypeImg().getEstateID() == null) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
@@ -539,7 +531,6 @@ public class EstateService {
     /**
      * 设置楼盘Public
      */
-    @Transactional
     public Boolean setEstatePublicState(SetEstatePublicStateRequest request) {
         if (request.getEstateIds() == null) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
@@ -566,7 +557,6 @@ public class EstateService {
         return result > 0;
     }
 
-    @Transactional
     public Boolean setMarketLevelToThreeByEstateId(SetMarketLevelToThreeByEstateIdRequest request) {
         if (request.getEstateIds() == null) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
@@ -606,7 +596,6 @@ public class EstateService {
     /**
      * 导入楼盘 ImportEstate
      */
-    @Transactional
     public ImportEstateResult importEstate(ImportEstateReguest request) {
         if (CollectionUtils.isEmpty(request.getEstatePos())) {
             throw new RuntimeException(ResultCode.EstateImportNoData.getCode().toString());
@@ -789,7 +778,6 @@ public class EstateService {
         return getEstateSchool(request.getEstateId(), false);
     }
 
-    @Transactional
     public Boolean editEstateSchools(EditEstateSchoolRequest request) {
         if (request.getEstateId() == null || request.getSchoolIds() == null) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
@@ -803,7 +791,6 @@ public class EstateService {
         return true;
     }
 
-    @Transactional
     public Boolean addEstateSchools(AddEstateSchoolRequest request) {
         if (request.getEstateId() == null || request.getSchoolIds() == null) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
@@ -825,7 +812,6 @@ public class EstateService {
         return true;
     }
 
-    @Transactional
     public Boolean deleteEstateSchools(DeleteEstateSchoolRequest request) {
         if (request.getEstateId() == null || request.getSchoolIds() == null) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
@@ -886,7 +872,6 @@ public class EstateService {
     /**
      * 删除楼盘文书
      */
-    @Transactional
     public Boolean deleteEstateFile(DeleteEstateFileRequest request) {
         if (request.getEstateFileID() == null) {
             return false;
@@ -905,7 +890,6 @@ public class EstateService {
     /**
      * 添加楼盘文书
      */
-    @Transactional
     public Boolean addEstateFile(AddEstateFileRequest request) {
         if (request.getEstateFilePo() == null) {
             return false;
@@ -923,7 +907,6 @@ public class EstateService {
     /**
      * 添加/修改楼盘优势
      */
-    @Transactional
     public Boolean addOrUpdateEstateAdvantage(AddOrUpdateEstateAdvantageRequest request) {
         if (request.getEstateId() == null) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());

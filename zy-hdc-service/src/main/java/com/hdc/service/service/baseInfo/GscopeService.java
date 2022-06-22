@@ -15,7 +15,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -31,7 +30,6 @@ public class GscopeService {
     /**
      * 增加板块
      */
-    @Transactional
     public Integer addGscope(AddGscopeRequest request) {
         CheckGscopeNameRequest checkGscopeNameRequest = new CheckGscopeNameRequest();
         checkGscopeNameRequest.setDistrictId(request.getModel().getDistrictID());
@@ -51,7 +49,6 @@ public class GscopeService {
     /**
      * 根据ID删除板块信息
      */
-    @Transactional
     public Integer deleteGscopeById(DeleteGscopeByIdRequest request) {
         GscopePo gscopePo = gscopeDao.getById(request.getGscopeId());
         if (gscopePo == null) {
@@ -102,7 +99,6 @@ public class GscopeService {
     /**
      * 根据城市ID和板块ID更新板块信息
      */
-    @Transactional
     public Integer updateGscope(UpdateGscopeRequest request) {
         GscopePo gscopeInDb = gscopeDao.getById(request.getModel().getGscopeID());
         if (gscopeInDb == null) {

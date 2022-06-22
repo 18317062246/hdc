@@ -17,7 +17,6 @@ import com.hdc.service.dao.estate.EstateDao;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import java.util.ArrayList;
@@ -50,7 +49,6 @@ public class SchoolService {
     /**
      * 添加学校信息
      */
-    @Transactional
     public Boolean addSchool(AddSchoolRequest request) {
         if (request.getModel() == null || request.getModel().getSchoolName() == null) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
@@ -81,7 +79,6 @@ public class SchoolService {
     /**
      * 更新学校信息u
      */
-    @Transactional
     public Boolean updateSchool(UpdateSchoolRequest request) {
         if (request.getModel() == null || request.getModel().getSchoolName() == null || request.getModel().getSchoolID() == null) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
@@ -131,7 +128,6 @@ public class SchoolService {
     /**
      * 根据学校id列表批量删除学校
      */
-    @Transactional
     public Boolean batchDeleteSchool(BatchDeleteSchoolRequest request) {
 
         if (CollectionUtils.isEmpty(request.getSchoolIdList())) {
@@ -198,7 +194,6 @@ public class SchoolService {
     /**
      * 新增或更新学校图片
      */
-    @Transactional
     public Boolean addOrUpdateSchoolImage(AddOrUpdateSchoolImageRequest request) {
         if (CollectionUtils.isEmpty(request.getSchoolImages())) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
@@ -240,7 +235,6 @@ public class SchoolService {
     /**
      * 新增招生简章
      */
-    @Transactional
     public Boolean addSchoolAdmissions(AddSchoolAdmissionsRequest request) {
         if (request.getModel() == null || request.getModel().getSchoolID() == null || request.getModel().getSchoolID() == 0
                 || request.getModel().getGuideYear() == null || request.getModel().getGuideYear() == 0) {
@@ -263,7 +257,6 @@ public class SchoolService {
     /**
      * 更新招生简章
      */
-    @Transactional
     public Boolean updateSchoolAdmissions(UpdateSchoolAdmissionsRequest request) {
         if (request.getModel() == null || request.getModel().getAdmissionsID() == null || request.getModel().getAdmissionsID() == 0) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
@@ -285,7 +278,6 @@ public class SchoolService {
     /**
      * 根据ID删除招生简章
      */
-    @Transactional
     public Boolean deleteSchoolAdmissions(DeleteSchoolAdmissionsRequest request) {
         if (request.getAdmissionsID() == null || request.getAdmissionsID() == 0) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
