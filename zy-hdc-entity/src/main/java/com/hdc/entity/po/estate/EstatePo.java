@@ -24,11 +24,11 @@ public class EstatePo {
     /**
      * 关联楼盘
      **/
-    public List<Integer> SubEstateIds;
+    public List<Integer> subEstateIds;
     /**
      * 关联楼盘
      **/
-    public List<EstatePo> SubEstateInfos;
+    public List<EstatePo> subEstateInfos;
     /**
      * 城市id
      **/
