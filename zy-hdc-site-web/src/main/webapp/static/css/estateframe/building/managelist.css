@@ -878,6 +878,7 @@ body {
 .inputBox-one {
     display: flex;
     /*flex-direction: column;*/
+    margin-top: 5px;
 }
 .inputBox-one2 {
     display: flex;
