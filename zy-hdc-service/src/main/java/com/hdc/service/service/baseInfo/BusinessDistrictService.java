@@ -14,6 +14,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -32,6 +33,7 @@ public class BusinessDistrictService {
     /**
      * 添加业务行政区
      */
+    @Transactional
     public Boolean addBusinessDistrict(AddBusinessDistrictRequest request) {
         if (request.getModel() == null || !StringUtils.isNotEmpty(request.getModel().getBusinessDistrictName())) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
@@ -57,6 +59,7 @@ public class BusinessDistrictService {
     /**
      * 更新业务行政区
      */
+    @Transactional
     public Boolean updateBusinessDistrict(UpdateBusinessDistrictRequest request) {
         if (request.getModel() == null || !StringUtils.isNotEmpty(request.getModel().getBusinessDistrictName())
                 || request.getModel().getUpdateTime()==null) {
@@ -130,6 +133,7 @@ public class BusinessDistrictService {
     /**
      * 根据地理id删除业务行政区
      */
+    @Transactional
     public Boolean deleteBusinessDistrict(DeleteBusinessDistrictRequest request) {
         BusinessDistrictPo businessDistrict = businessDistrictDao.getById(request.getBusinessDistrictId());
         if (businessDistrict == null) {

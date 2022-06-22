@@ -16,6 +16,7 @@ import com.hdc.service.mapper.RecycleBinMapper;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -41,6 +42,7 @@ public class RecycleBinService {
     /**
      * 批量删除房源
      */
+    @Transactional
     public Integer batchDeleteHouse(BatchDeleteHouseRequest request) {
         if (request.getHouseIdList().size() == 0) {
             throw new RuntimeException(ResultCode.RecycleBinIdListEmpty.getCode().toString());
@@ -53,6 +55,7 @@ public class RecycleBinService {
     /**
      * 批量恢复房源
      */
+    @Transactional
     public Integer batchRestoreHouse(BatchRestoreHouseRequest request) {
         if (request.getHouseIdList().size() == 0) {
             throw new RuntimeException(ResultCode.RecycleBinIdListEmpty.getCode().toString());

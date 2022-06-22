@@ -13,6 +13,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -45,6 +46,7 @@ public class LineService {
     /**
      * 添加地铁线
      **/
+    @Transactional
     public Integer addLine(AddLineRequest request) {
         if (request.getModel() == null || !StringUtils.isNotEmpty(request.getModel().getLineName())) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
@@ -61,6 +63,7 @@ public class LineService {
     /**
      * 根据ID更新地铁线信息
      **/
+    @Transactional
     public Integer updateLine(UpdateLineRequest request) {
         LinePo line = new LinePo();
         BeanUtils.copyProperties(request.getModel(),line);
@@ -102,6 +105,7 @@ public class LineService {
     /**
      * 根据地铁线ID列表批量删除地铁线
      **/
+    @Transactional
     public Integer batchDeleteLine(BatchDeleteLineRequest request) {
         if (request.getLineIdList().size() == 0)
         {

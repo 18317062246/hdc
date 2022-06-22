@@ -14,6 +14,7 @@ import com.hdc.service.dao.baseInfo.StreetDao;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * 街道服务
@@ -41,6 +42,7 @@ public class StreetService {
     /**
      * 添加街道信息
      */
+    @Transactional
     public Integer addStreet(AddStreetRequest request) {
         CheckStreetNameRequest checkStreetNameRequest = new CheckStreetNameRequest();
         checkStreetNameRequest.setStreetId(request.getModel().getStreetID());
@@ -59,6 +61,7 @@ public class StreetService {
     /**
      * 更新街道信息
      */
+    @Transactional
     public Integer updateStreet(UpdateStreetRequest request) {
         CheckStreetNameRequest checkStreetNameRequest = new CheckStreetNameRequest();
         checkStreetNameRequest.setStreetId(request.getModel().getStreetID());
@@ -90,6 +93,7 @@ public class StreetService {
     /**
      * 根据街道id列表批量删除街道
      */
+    @Transactional
     public Integer deleteStreetById(DeleteStreetByIdRequest request) {
         Integer integer = streetDao.deleteStreetById(request);
         operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Street, OpertionTypeEnum.Delete, "删除街道ID:"+request.getStreetId());

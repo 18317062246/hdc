@@ -78,6 +78,7 @@ public class BuildingFloorService {
     /**
      * 删除栋座楼层
      */
+    @Transactional
     public Boolean deleteBuildingFloor(DeleteBuildingFloorRequest request) {
         if (request.getBuildingID() == null && CollectionUtils.isEmpty(request.getFloorIds())) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
@@ -105,6 +106,7 @@ public class BuildingFloorService {
     /**
      * 批量新增栋座楼层 按起始楼层来
      */
+    @Transactional
     public Boolean batchGenerateBuildingFloor(BatchGenerateBuildingFloorRequest request) {
         if (request.getModel() == null || request.getModel().getStartFloor() == null || request.getModel().getTotalFloors() == null || request.getModel().getBuildingID() == null) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
@@ -115,6 +117,7 @@ public class BuildingFloorService {
     /**
      * 批量新增栋座楼层 按起始楼层来
      */
+    @Transactional
     public Boolean updateBuildingFloor(UpdateBuildingFloorRequest request) {
         if (request.getModel() == null || request.getModel().getBuildingID() == null || request.getModel().getFloorID() == null || StringUtils.isEmpty(request.getModel().getFloorName())) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
@@ -130,6 +133,7 @@ public class BuildingFloorService {
     /**
      * 批量新增栋座楼层 按起始楼层来
      */
+    @Transactional
     public Boolean addBuildingFloor(AddBuildingFloorRequest request) {
         if (request.getModel() == null || request.getModel().getBuildingID() == null || StringUtils.isEmpty(request.getModel().getFloorName())) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
