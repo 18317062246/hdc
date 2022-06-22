@@ -1,7 +1,7 @@
 package com.hdc.service.service.dubbo;
 
 import com.centaline.aplus.common.constant.DubboRegistry;
-import com.centaline.aplus.securitycenter.DataResult;
+import com.centaline.aplus.securitycenter.SecurityCenterDataResult;
 import com.centaline.aplus.securitycenter.permission.dto.CheckPermissionResultDto;
 import com.centaline.aplus.securitycenter.permission.query.VerifyPermissionQry;
 import com.centaline.aplus.securitycenter.permission.service.PermissionService;
@@ -57,7 +57,7 @@ public class APermissionService {
         var1.setRoleKeyId(userPo.getRoleKeyId());
         var1.setPermissionCodes(codes);
         var1.setCorporationKeyId(userPo.getCorporationKeyId());
-        DataResult<List<CheckPermissionResultDto>> result = permissionService.verifyPermissions(var1);
+        SecurityCenterDataResult<List<CheckPermissionResultDto>> result = permissionService.verifyPermissions(var1);
         if (result == null || result.getFlag() == false || CollectionUtils.isEmpty(result.getData())) {
             return false;
         }
@@ -87,7 +87,7 @@ public class APermissionService {
         var1.setRoleKeyId(userPo.getRoleKeyId());
         var1.setPermissionCodes(codes);
         var1.setCorporationKeyId(userPo.getCorporationKeyId());
-        DataResult<List<CheckPermissionResultDto>> result = permissionService.verifyPermissions(var1);
+        SecurityCenterDataResult<List<CheckPermissionResultDto>> result = permissionService.verifyPermissions(var1);
         if (result == null || result.getFlag() == false || CollectionUtils.isEmpty(result.getData())) {
             codes.forEach(x -> {
                 resultMap.put(x, false);
@@ -109,7 +109,7 @@ public class APermissionService {
      * @date 2022/6/18 12:20
      */
     public LoginUserRpcDto queryLoginUserInfo(String userKey) {
-        DataResult<LoginUserRpcDto> result = userService.queryLoginUserInfo(userKey);
+        SecurityCenterDataResult<LoginUserRpcDto> result = userService.queryLoginUserInfo(userKey);
         if (result.getFlag() != null && result.getFlag()) {
             return result.getData();
         }
