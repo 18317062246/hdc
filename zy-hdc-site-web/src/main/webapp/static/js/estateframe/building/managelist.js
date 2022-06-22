@@ -1025,16 +1025,26 @@ $(function () {
                 data.field["buildingID"] = buildingID;
                 data.field["estateID"] = estateID;
                 console.log(data.field)
-                var list=[];
-                list.push(data.field);
+
+
 
                 buttonConfirmAjax($("#editEstateFrameBuildingDetail"), function (callback) {
-                    ajaxDataResult($, "/estateframe/building/detail/edit", list, function (data) {
-                        callback(data);
-                        queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
-                        layer.close(index);
-                    })
+                    queryEstateFrameBuildingDetail(buildingID, function (estateFrameBuildingDetail) {
+                        console.log("aaaa"+estateFrameBuildingDetail.result.buildingType+"bbbb"+estateFrameBuildingDetail.result.stairType)
+                        data.field["buildingType"]=estateFrameBuildingDetail.result.buildingType;
+                        data.field["stairType"]=estateFrameBuildingDetail.result.stairType;
+
+                        var list = [];
+                        list.push(data.field);
+
+                        ajaxDataResult($, "/estateframe/building/detail/edit", list, function (data) {
+                            callback(data);
+                            queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                            layer.close(index);
+                        })
+                    });
                 })
+
 
                 return false;
             })
