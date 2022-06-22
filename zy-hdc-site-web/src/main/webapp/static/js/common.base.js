@@ -479,6 +479,7 @@ var bindPropertyUsageValue=function (obj,data) {
 var displaynone=function (obj) {
     $(obj).css("display","none");
     $(obj +" :input").attr("lay-verify","");
+    $(obj).attr("lay-verify","");
 }
 
 var displayblock=function (obj) {
