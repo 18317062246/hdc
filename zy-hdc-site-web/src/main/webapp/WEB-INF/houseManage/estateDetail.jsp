@@ -51,7 +51,14 @@
                                     <div>首字母缩写：{{ estateFrom.estateNameFirstPY }}</div>
                                     <div>总户数：{{ estateFrom.propertyNumber }}</div>
                                     <div>房号规则：{{ estateFrom.roomNoRule }}</div>
-                                    <div>行家对应：</div>
+                                    <div>行家对应：
+                                        <span style="margin-right: 15px"
+                                              v-for="(item,index) in estateFrom.estatePeerCompanyEstates"
+                                              :key="index"
+                                              v-if="item.enumDescription=='行家楼盘'">
+                                            {{item.itemName}}：  {{item.peerEstate}}
+                                        </span>
+                                    </div>
                                 </div>
                                 <div class="middle-two">
                                     <div>官网名称：{{ estateFrom.estateWebName }}</div>
@@ -70,8 +77,11 @@
                             <div class="middle-bottom">
                                 <div class="title-one">端口房源对应名称</div>
                                 <div class="title-two">
-                                    <span style="margin-right: 15px" v-for="(item,index) in estateFrom.estatePeerCompanyEstates" :key="index">
-                                        {{item.peerEstate}}
+                                    <span style="margin-right: 15px"
+                                          v-for="(item,index) in estateFrom.estatePeerCompanyEstates"
+                                          :key="index"
+                                          v-if="item.enumDescription=='端口配置'">
+                                        {{item.itemName}}：  {{item.peerEstate}}
                                     </span>
                                 </div>
                                 <div>
@@ -192,6 +202,7 @@
                                             <el-col :span="5">
                                                 <el-form-item label="经度:">
                                                     <el-input type="number" min="0" v-model="estateFrom.longitudes" placeholder="请输入内容"></el-input>
+                                                    <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
