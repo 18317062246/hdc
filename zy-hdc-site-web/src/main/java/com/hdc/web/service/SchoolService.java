@@ -39,6 +39,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * 学校服务接
@@ -49,7 +50,7 @@ public class SchoolService {
     private RestTemplateUtils restTemplateUtils;
     @Autowired
     private AppConfig appConfig;
-    private int[] rows = {1,3,4,5,6,7,8,9,10,13,24};
+    private int[] rows = {0,2,3,4,5,6,7,8,9,12,23};
     private List<DistrictPo> districtList = null;
     private List<EnumItemPo> schoolTypeList = null;
     private List<EnumItemPo> schoolGradeList = null;
@@ -136,7 +137,8 @@ public class SchoolService {
         initData();
         DataResult<Boolean> result = new DataResult<Boolean>();
 
-        List<int[]> rowsList = Arrays.asList(rows);
+        List<Integer> rowsList = Arrays.stream(rows).boxed().collect(Collectors.toList());
+
 
         InputStream inputStream = file.getInputStream();
 
@@ -153,10 +155,13 @@ public class SchoolService {
             //获得单元格
             for (int j = 0; j < row.getLastCellNum(); j++) {
                 Cell cell = row.getCell(j);
-                cell.setCellType(1);
-                if (rowsList.contains(j)) {
-                    result = DataResult.Fail(-1,"line: + "+i+1+",row:"+j+"为必填项不得为空",false);
-                    return result;
+                if(cell == null){
+                    if(rowsList.contains(j)){
+                        result = DataResult.Fail(-1,"line:"+i+",row:"+j+"为必填项不得为空",false);
+                        return result;
+                    }
+                }else{
+                    cell.setCellType(1);
                 }
             }
         }
@@ -175,11 +180,13 @@ public class SchoolService {
         SchoolPo schoolPo = new SchoolPo();
         //将单元格属性更新为文本型
         for (int i = 0; i < row.getLastCellNum(); i++) {
-            row.getCell(i).setCellType(1);
+            if(row.getCell(i) != null){
+                row.getCell(i).setCellType(1);
+            }
         }
         //赋值学校对象
         schoolPo.setSchoolName(row.getCell(0).getStringCellValue());
-        schoolPo.setSchoolShortName(StringUtils.isEmpty(row.getCell(1).getStringCellValue()) ? null : row.getCell(1).getStringCellValue());
+        schoolPo.setSchoolShortName(row.getCell(1)==null ? null : row.getCell(1).getStringCellValue());
         schoolPo.setSchoolAddress(row.getCell(2).getStringCellValue());
         schoolPo.setSchoolGrade(this.schoolGradeList.stream().filter(obj -> obj.getItemName().equals(row.getCell(3).getStringCellValue())).findAny().orElse(null).getItemID());
         schoolPo.setDistrictID(this.districtList.stream().filter(obj -> obj.getDistrictName().equals(row.getCell(4).getStringCellValue())).findAny().orElse(null).getDistrictID());
@@ -188,18 +195,18 @@ public class SchoolService {
         schoolPo.setLatitudes(Float.parseFloat(row.getCell(7).getStringCellValue()));
         schoolPo.setLongitudes(Float.parseFloat(row.getCell(8).getStringCellValue()));
         schoolPo.setSchoolProperty(this.schooPropertysList.stream().filter(obj -> obj.getItemName().equals(row.getCell(9).getStringCellValue())).findAny().orElse(null).getItemID());
-        schoolPo.setSequence(StringUtils.isEmpty(row.getCell(10).getStringCellValue()) ? null : Integer.parseInt(row.getCell(10).getStringCellValue()));
-        schoolPo.setRecommendLabel(StringUtils.isEmpty(row.getCell(11).getStringCellValue()) ? null : row.getCell(11).getStringCellValue());
-        schoolPo.setEnrollmentScore(StringUtils.isEmpty(row.getCell(13).getStringCellValue()) ? null : BigDecimal.valueOf(Long.parseLong(row.getCell(13).getStringCellValue())));
-        schoolPo.setFeatureLabel(row.getCell(14).getStringCellValue());
-        schoolPo.setSchoolInfo(row.getCell(15).getStringCellValue());
-        schoolPo.setHeadMasterInfo(row.getCell(16).getStringCellValue());
-        schoolPo.setTeachersInfo(row.getCell(17).getStringCellValue());
-        schoolPo.setFacilitiesInfo(row.getCell(18).getStringCellValue());
-        schoolPo.setAwardsInfo(row.getCell(19).getStringCellValue());
-        schoolPo.setSchoolFeature(row.getCell(20).getStringCellValue());
-        schoolPo.setTrafficInfo(row.getCell(21).getStringCellValue());
-        schoolPo.setEnrollmentTel(row.getCell(22).getStringCellValue());
+        schoolPo.setSequence(row.getCell(10) == null ? null :Integer.parseInt(row.getCell(10).getStringCellValue()));
+        schoolPo.setRecommendLabel(row.getCell(11).getStringCellValue() == null ? null : row.getCell(11).getStringCellValue());
+        schoolPo.setEnrollmentScore(row.getCell(13) == null || StringUtils.isEmpty(row.getCell(13).getStringCellValue()) ? null: BigDecimal.valueOf(Long.parseLong(row.getCell(13).getStringCellValue())));
+        schoolPo.setFeatureLabel(row.getCell(14) == null ? null :row.getCell(14) == null ? null :row.getCell(20).getStringCellValue());
+        schoolPo.setSchoolInfo(row.getCell(15) == null ? null :row.getCell(15).getStringCellValue());
+        schoolPo.setHeadMasterInfo(row.getCell(16) == null ? null :row.getCell(16).getStringCellValue());
+        schoolPo.setTeachersInfo(row.getCell(17) == null ? null :row.getCell(17).getStringCellValue());
+        schoolPo.setFacilitiesInfo(row.getCell(18) == null ? null :row.getCell(18).getStringCellValue());
+        schoolPo.setAwardsInfo(row.getCell(19) == null ? null :row.getCell(19).getStringCellValue());
+        schoolPo.setSchoolFeature(row.getCell(20) == null ? null :row.getCell(20).getStringCellValue());
+        schoolPo.setTrafficInfo(row.getCell(21) == null ? null :row.getCell(21).getStringCellValue());
+        schoolPo.setEnrollmentTel(row.getCell(22) == null ? null :row.getCell(22).getStringCellValue());
         schoolPo.setCityID(appConfig.getCityInfoId());
         //封装学校请求参数添加
         AddSchoolRequest addSchoolRequest = new AddSchoolRequest();
@@ -217,7 +224,8 @@ public class SchoolService {
         List<SchoolPo> schoolPos = JSON.parseObject(JSON.toJSONString(resultSchoolPo)).getJSONObject("result").getJSONArray("list").toJavaList(SchoolPo.class);
         //赋值招生简章
         SchoolAdmissionsPo schoolAdmissionsPo = new SchoolAdmissionsPo();
-        schoolAdmissionsPo.setGuideYear(Integer.parseInt(row.getCell(12).getStringCellValue()));
+        Double v = Double.parseDouble(row.getCell(12).getStringCellValue());
+        schoolAdmissionsPo.setGuideYear(v.intValue());
         schoolAdmissionsPo.setDescription(row.getCell(23).getStringCellValue());
         schoolAdmissionsPo.setSchoolID(schoolPos.get(0).getSchoolID());
         //封装招生简章请求参数
@@ -226,16 +234,15 @@ public class SchoolService {
         //添加招生简章
         restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_ADDADMISSIONS,admissionsRequest,result.getClass());
         //添加对应小区
-        String[] estateIds = row.getCell(24).getStringCellValue().split(",");
-
-//        for (int i = 0; i < estateIds.length; i++) {
-//            EditEstateSchoolRequest editEstateSchoolRequest = new EditEstateSchoolRequest();
-//            editEstateSchoolRequest.setEstateId(Integer.parseInt(estateIds[i]));
-//            editEstateSchoolRequest.setSchoolIds();
-//        }
-//
-//        result= restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_EDITESTATESCHOOLS,editEstateSchoolRequest,result.getClass());
-
+        if(row.getCell(24) != null && !StringUtils.isEmpty(row.getCell(24).getStringCellValue())){
+            String[] estateIds = row.getCell(24).getStringCellValue().split(",");
+            AddEstateSchoolRequest addEstateSchoolRequest = new AddEstateSchoolRequest();
+            addEstateSchoolRequest.setSchoolID(schoolPos.get(0).getSchoolID());
+            int[] estates = Arrays.asList(estateIds).stream().mapToInt(Integer::parseInt).toArray();
+            addEstateSchoolRequest.setEstateIds(estates);
+            restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_ADDESTATESCHOOL,addEstateSchoolRequest,result.getClass());
+            System.out.println(1);
+        }
     }
 
     public void initData(){

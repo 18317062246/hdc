@@ -213,4 +213,14 @@ public class SchoolController {
     public DataResult<Boolean> getSchoolAdmissionsExists(@RequestBody GetSchoolAdmissionsExistsRequest request) {
         return DataResult.Success(schoolService.getSchoolAdmissionsExists(request));
     }
+
+    /**
+     * 导入添加招生简章对应小区管理关系
+     */
+    @ApiOperation(value = "导入添加招生简章对应小区管理关系")
+    @PostMapping("addEstateSchool")
+    @ResponseBody
+    public DataResult<Boolean> addEstateSchool(@RequestBody AddEstateSchoolRequest request) {
+        return DataResult.Success(schoolService.addEstateSchool(request));
+    }
 }
