@@ -259,7 +259,7 @@ public class SchoolController {
             row.createCell(9).setCellValue(schoolPos.get(i).getSchoolPropertyName());
             row.createCell(10).setCellValue(schoolPos.get(i).getSequence() == null ? "" : schoolPos.get(i).getSequence().toString());
             row.createCell(11).setCellValue(schoolPos.get(i).getRecommendLabel() == null ? "" : schoolPos.get(i).getRecommendLabel());
-//            row.createCell(12).setCellValue(schoolPos.get(i).getSchoolName());
+            row.createCell(12).setCellValue(schoolPos.get(i).getEnrollmentYear() == null ? "" : schoolPos.get(i).getEnrollmentYear()+"");
             row.createCell(13).setCellValue(schoolPos.get(i).getEnrollmentScore() == null ? "" : (Integer)schoolPos.get(i).getEnrollmentScore().intValue()+"");
             row.createCell(14).setCellValue(schoolPos.get(i).getFeatureLabel() == null ? "" : schoolPos.get(i).getFeatureLabel());
             row.createCell(15).setCellValue(schoolPos.get(i).getSchoolInfo() == null ? "" : schoolPos.get(i).getSchoolInfo());
@@ -270,7 +270,7 @@ public class SchoolController {
             row.createCell(20).setCellValue(schoolPos.get(i).getSchoolFeature() == null ? "" : schoolPos.get(i).getSchoolFeature());
             row.createCell(21).setCellValue(schoolPos.get(i).getTrafficInfo() == null ? "" : schoolPos.get(i).getTrafficInfo());
             row.createCell(22).setCellValue(schoolPos.get(i).getEnrollmentTel() == null ? "" : schoolPos.get(i).getEnrollmentTel());
-//            row.createCell(0).setCellValue(schoolPos.get(i).getTrafficInfo());
+
 
 
             //招生简章年份+招生简章描述
@@ -279,11 +279,8 @@ public class SchoolController {
             DataResult<List<SchoolAdmissionsPo>> listDataResult = schoolService.searchSchoolAdmissions(searchSchoolAdmissionsRequest);
             List<SchoolAdmissionsPo> result1 = JSON.parseObject(JSON.toJSONString(listDataResult)).getJSONArray("result").toJavaList(SchoolAdmissionsPo.class);
             if(result1 != null && result1.size() > 0){
-                row.createCell(12).setCellValue(result1.get(0).getGuideYear());
                 row.createCell(23).setCellValue(result1.get(0).getDescription());
             }
-
-
             //获取对应小区IDS
             GetEstateBySchoolIdRequest getEstateBySchoolIdRequest = new GetEstateBySchoolIdRequest();
             getEstateBySchoolIdRequest.setSchoolId(schoolPos.get(i).getSchoolID());

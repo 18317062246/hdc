@@ -7,6 +7,7 @@ import com.alibaba.fastjson.JSONObject;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.district.GetAllDistrictRequest;
 import com.hdc.entity.dto.request.enumItem.SearchEnumItemRequest;
 import com.hdc.entity.dto.request.estate.EditEstateSchoolRequest;
@@ -31,14 +32,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+import sun.misc.Cleaner;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -184,6 +183,16 @@ public class SchoolService {
                 row.getCell(i).setCellType(1);
             }
         }
+        SearchSchoolRequest searchSchoolRequests = new SearchSchoolRequest();
+        searchSchoolRequests.setSchoolNameMatch(row.getCell(0).getStringCellValue());
+        searchSchoolRequests.setPageIndex(1);
+        searchSchoolRequests.setPageSize(10);
+        DataResult<PageInfo<SchoolPo>>  resultSchoolPos = new DataResult<PageInfo<SchoolPo>>();
+        resultSchoolPos= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_SEARCHSCHOOL,searchSchoolRequests,resultSchoolPos.getClass());
+        List<SchoolPo> schoolPosc = JSON.parseObject(JSON.toJSONString(resultSchoolPos)).getJSONObject("result").getJSONArray("list").toJavaList(SchoolPo.class);
+        if(schoolPosc.size() > 0){
+            throw new RuntimeException(ResultCode.SchoolExists.getCode().toString());
+        }
         //赋值学校对象
         schoolPo.setSchoolName(row.getCell(0).getStringCellValue());
         schoolPo.setSchoolShortName(row.getCell(1)==null ? null : row.getCell(1).getStringCellValue());
@@ -196,7 +205,9 @@ public class SchoolService {
         schoolPo.setLongitudes(Float.parseFloat(row.getCell(8).getStringCellValue()));
         schoolPo.setSchoolProperty(this.schooPropertysList.stream().filter(obj -> obj.getItemName().equals(row.getCell(9).getStringCellValue())).findAny().orElse(null).getItemID());
         schoolPo.setSequence(row.getCell(10) == null ? null :Integer.parseInt(row.getCell(10).getStringCellValue()));
-        schoolPo.setRecommendLabel(row.getCell(11).getStringCellValue() == null ? null : row.getCell(11).getStringCellValue());
+        schoolPo.setRecommendLabel(row.getCell(11) == null ? null : row.getCell(11).getStringCellValue());
+        Double v = Double.parseDouble(row.getCell(12).getStringCellValue());
+        schoolPo.setEnrollmentYear(v.intValue());
         schoolPo.setEnrollmentScore(row.getCell(13) == null || StringUtils.isEmpty(row.getCell(13).getStringCellValue()) ? null: BigDecimal.valueOf(Long.parseLong(row.getCell(13).getStringCellValue())));
         schoolPo.setFeatureLabel(row.getCell(14) == null ? null :row.getCell(14) == null ? null :row.getCell(20).getStringCellValue());
         schoolPo.setSchoolInfo(row.getCell(15) == null ? null :row.getCell(15).getStringCellValue());
@@ -224,8 +235,8 @@ public class SchoolService {
         List<SchoolPo> schoolPos = JSON.parseObject(JSON.toJSONString(resultSchoolPo)).getJSONObject("result").getJSONArray("list").toJavaList(SchoolPo.class);
         //赋值招生简章
         SchoolAdmissionsPo schoolAdmissionsPo = new SchoolAdmissionsPo();
-        Double v = Double.parseDouble(row.getCell(12).getStringCellValue());
-        schoolAdmissionsPo.setGuideYear(v.intValue());
+        Calendar calendar = Calendar.getInstance();
+        schoolAdmissionsPo.setGuideYear(calendar.get(Calendar.YEAR));
         schoolAdmissionsPo.setDescription(row.getCell(23).getStringCellValue());
         schoolAdmissionsPo.setSchoolID(schoolPos.get(0).getSchoolID());
         //封装招生简章请求参数
@@ -241,7 +252,6 @@ public class SchoolService {
             int[] estates = Arrays.asList(estateIds).stream().mapToInt(Integer::parseInt).toArray();
             addEstateSchoolRequest.setEstateIds(estates);
             restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_ADDESTATESCHOOL,addEstateSchoolRequest,result.getClass());
-            System.out.println(1);
         }
     }
 
