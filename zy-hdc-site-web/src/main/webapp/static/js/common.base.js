@@ -479,6 +479,25 @@ var bindPropertyUsageValue=function (obj,data) {
     $(obj)[0].sumo.reload()
 }
 
+
+
+var displaynone2=function (obj) {
+    $(obj).css("display","none");
+    $(obj).find('input').each(function (index,item) {
+        console.log("bbb",$(item).attr("lay-verify"))
+        $(item).attr("lay-verify",$(item).attr("lay-verify")+"close");
+    })
+}
+
+var displayblock2=function (obj) {
+
+    $(obj).find('input').each(function (index,item) {
+        console.log("ccc",$(item).attr("lay-verify"))
+        $(item).attr("lay-verify",$(item).attr("lay-verify").replace("close", ""));
+    })
+    $(obj).css("display","block");
+}
+
 var displaynone=function (obj) {
     $(obj).css("display","none");
     $(obj +" :input").attr("lay-verify","");
@@ -498,12 +517,13 @@ var addVerifyRequired=function (obj) {
 }
 
 var bindDate=function (idf,callback,type){
+
     layui.use('laydate', function(){
         var laydate = layui.laydate;
         //执行一个laydate实例
         laydate.render({
             elem: idf, //指定元素
-            type:type
+            type:(!type==true)?"date":type
         });
         if(callback!=null){
             callback();

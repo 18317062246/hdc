@@ -73,7 +73,10 @@ $(function () {
                     }
                 });
                 data.field["houseTypeImgIDs"]=houseTypeImgIDs;
-
+                if(houseTypeImgIDs.length<1){
+                    layer.msg("请选择数据(最少勾选一条数据)！")
+                    return;
+                }
                 var roomCodes=[]
                 var child = $('body').find('.cellCheckRoom');
                 child.each(function (index, item) {

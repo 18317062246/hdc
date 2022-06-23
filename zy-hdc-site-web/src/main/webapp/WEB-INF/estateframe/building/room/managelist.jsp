@@ -221,17 +221,17 @@
                         <td>
 
                             <div class="layui-form-item">
-                                <label class="layui-form-label">建筑面积</label>
+                                <label class="layui-form-label" style="display:flex">建筑面积<p class="required-fields">（必填）</p></label>
                                 <div class="layui-input-block">
-                                    <input type="text" id="buildingArea" name="buildingArea" maxlength="10" value="" lay-verify="float_num" placeholder="请输入面积(m²)..." autocomplete="off" class="layui-input">
+                                    <input type="text" id="buildingArea" name="buildingArea" maxlength="10" value="" lay-verify="number" placeholder="请输入面积(m²)..." autocomplete="off" class="layui-input">
                                 </div>
                             </div>
                         </td>
                         <td>
                             <div class="layui-form-item">
-                                <label class="layui-form-label">实用面积</label>
+                                <label class="layui-form-label" style="display:flex">实用面积<p class="required-fields">（必填）</p></label>
                                 <div class="layui-input-block">
-                                    <input type="text" id="actualArea" name="actualArea" maxlength="10" value="" lay-verify="float_num" placeholder="请输入面积(m²)..." autocomplete="off" class="layui-input">
+                                    <input type="text" id="actualArea" name="actualArea" maxlength="10" value="" lay-verify="number" placeholder="请输入面积(m²)..." autocomplete="off" class="layui-input">
                                 </div>
                             </div>
                         </td>
