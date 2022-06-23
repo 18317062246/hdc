@@ -331,7 +331,7 @@
 <%--                                        <div buildingid={{= buildingid}} class="importRoom" name="importRoom" id="main-bottom-btns-edit">导入</div>
                                         <div buildingid={{= buildingid}} class="exportRoom" name="exportRoom" id="main-bottom-btns-edit">导出</div>--%>
                                         <div id="main-bottom-btns-edit" class="transfercarport">转移</div>
-                                        <div id="main-bottom-btns-del">合并</div>
+                                        <div id="main-bottom-btns-del" class="mergecarport">合并</div>
                                         <div id="btnLockCarport" class="main-bottom-btns-edit">锁定</div>
                                         <div id="btnUnlockCarport"  class="main-bottom-btns-edit">解锁</div>
                                         <input type="text" name="tableContentInputCarport" id="tableContentInputCarport"  />
