@@ -500,7 +500,7 @@ var bindDate=function (idf,callback,type){
         //执行一个laydate实例
         laydate.render({
             elem: idf, //指定元素
-            type:type==null?"year":type
+            type:type
         });
         if(callback!=null){
             callback();
@@ -677,6 +677,19 @@ var getQueryString =function(name)
     if(r!=null)return  unescape(r[2]); return null;
 }
 
+var checkMultipleSelectRequired=function (obj) {
+    var val=$(obj).val();
+    console.log(val,"aaaaaaaaaaaaa")
+    if(val==null||val==""){
+        var cname = $(obj).attr("cname");
+        if(cname==null||cname==""){
+            cname="必填项"
+        }
+        layer.msg(cname+'不能为空',{icon: 5})
+        return false
+    }
+    return true;
+}
 /*$(document).ready(function() {
     //窗口被放大和缩小时自动适配
     ChangeWindow();

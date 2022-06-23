@@ -1562,10 +1562,12 @@ var addBuildingHtmlPic = function () {
 
     var completeYearName='completeYear['+radioIndex+']';
     bindDate("input[name='"+completeYearName+"']",function () {
-        queryCommunityDetail(bigestateID, function (data) {
-            console.log(333,bigestateID,$("input[id='"+completeYearName+"']"))
-            $("input[id='"+completeYearName+"']").val(data.result.completeYear)
-        });
+        if(bigestateID!=null&&bigestateID!=""&&bigestateID!=0){
+            queryCommunityDetail(bigestateID, function (data) {
+                console.log(333,bigestateID,$("input[id='"+completeYearName+"']"))
+                $("input[id='"+completeYearName+"']").val(data.result.completeYear)
+            });
+        }
     });
 
 

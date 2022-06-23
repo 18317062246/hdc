@@ -25,6 +25,11 @@ $(function () {
             data.field["estateID"] = estateID;
             data.field["isBigEstate"]=true;
             console.log(data.field);
+
+            if(!checkMultipleSelectRequired($(".propertyUsage"))){
+                return false;
+            }
+
             buttonConfirmAjax($("#manageEdit"), function (callback) {
                 ajaxDataResult($, "/bigestate/detail/edit", data.field, function (data) {
                     callback(data);

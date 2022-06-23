@@ -36,6 +36,10 @@ $(function () {
                 data.field["parentEstateID"]=parseInt(values);
             }
 
+            if(!checkMultipleSelectRequired($(".propertyUsage"))){
+                return false;
+            }
+
             console.log(parseInt(values),"11111");
             console.log(data.field);
             buttonConfirmAjax($("#manageEdit"), function (callback) {
