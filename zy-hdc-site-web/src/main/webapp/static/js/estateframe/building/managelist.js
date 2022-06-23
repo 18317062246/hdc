@@ -31,6 +31,12 @@ $(function () {
 
     //批量编辑栋座
     $(".batchEditBuilding").click(function (e) {
+        var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseEstateFrameBuilding");
+        if(checked==null||checked.length<1){
+            layer.msg("请选择数据(最少勾选一条数据)！")
+            return;
+        }
+
         var index = layer.open({
             title: "批量编辑栋座",
             type: 1,
@@ -47,7 +53,6 @@ $(function () {
         })
 
         $("body").on("click", "#batchEditBuildingSave", function (){
-            var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseEstateFrameBuilding");
             console.log(checked)
             cbxButtonAjax(e.target, checked, function (item) {
                 return parseInt(item.attr("buildingID"));
@@ -265,9 +270,14 @@ $(function () {
         }
 
         if (isFirstRoomList||true) {//暂时找到解决方案，不用此判断
-            //合并房间
+            //合并房间或车位
             $(".tableList").off("click", ".mergeroom");
             $(".tableList").on("click", ".mergeroom", function () {
+                var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseRoom");
+                if(checked==null||checked.length<1){
+                    layer.msg("请选择数据(最少勾选一条数据)！")
+                    return;
+                }
                 var index = layer.open({
                     title: "合并房间信息",
                     type: 1,
@@ -278,7 +288,7 @@ $(function () {
                     content: $(".mergeRoomHtml").html(),
                     shade: [0.8, '#393D49'],
                 });
-                var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseRoom");
+
                 var ids = [];
                 $.each(checked, function (i, e) {
                     var item = $(e);
@@ -355,6 +365,11 @@ $(function () {
             //转移房间
             $(".tableList").off("click", ".transferroom");
             $(".tableList").on("click", ".transferroom", function (){
+                var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseRoom");
+                if(checked==null||checked.length<1){
+                    layer.msg("请选择数据(最少勾选一条数据)！")
+                    return;
+                }
                 var index = layer.open({
                     title: "转移房间至",
                     type: 1,
@@ -387,7 +402,7 @@ $(function () {
                     form.render("select");
                 });
                 $("#saveBtn").click(function (e) {
-                    var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseRoom");
+
                     cbxButtonAjax(e.target, checked, function (item) {
                         return parseInt(item.attr("roomCode"));
                     }, function (ids, callback) {
@@ -408,6 +423,11 @@ $(function () {
             //转移车位
             $(".tableList").off("click", ".transfercarport");
             $(".tableList").on("click", ".transfercarport", function (){
+                var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseCarport");
+                if(checked==null||checked.length<1){
+                    layer.msg("请选择数据(最少勾选一条数据)！")
+                    return;
+                }
                 var index = layer.open({
                     title: "转移车位至",
                     type: 1,
@@ -440,7 +460,7 @@ $(function () {
                     form.render("select");
                 });
                 $("#saveBtn").click(function (e) {
-                    var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseCarport");
+
                     cbxButtonAjax(e.target, checked, function (item) {
                         return parseInt(item.attr("carportCode"));
                     }, function (ids, callback) {
@@ -1306,7 +1326,11 @@ $(function () {
 
         //批量编辑楼层
         $(".batchEdit").click(function (e) {
-
+            var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseBuildingFloor");
+            if(checked==null||checked.length<1){
+                layer.msg("请选择数据(最少勾选一条数据)！")
+                return;
+            }
             var index = layer.open({
                 title: "批量编辑楼层",
                 type: 1,
@@ -1331,7 +1355,7 @@ $(function () {
                     form = layui.form;
 
                 form.on("submit(editBuildingFloorDetail)", function (data) {
-                    var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseBuildingFloor");
+
                     cbxButtonAjax(e.target, checked, function (item) {
                         return item.attr("floorID");
                     }, function (ids, callback) {
@@ -1401,6 +1425,11 @@ $(function () {
 })
 //合并栋座
 var mergebuilding=function (e) {
+    var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseEstateFrameBuilding");
+    if(checked==null||checked.length<1){
+        layer.msg("请选择数据(最少勾选一条数据)！")
+        return;
+    }
     var index = layer.open({
         title: "合并栋座信息",
         type: 1,
@@ -1417,8 +1446,6 @@ var mergebuilding=function (e) {
     $("#closeBtn").click(function () {
         layer.close(index);
     })
-
-    var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseEstateFrameBuilding");
     var data = [];
     $.each(checked, function (i, e) {
         var item = $(e);
@@ -1484,6 +1511,11 @@ var mergebuilding=function (e) {
 
 //转移栋座
 var transferbuilding=function (e) {
+    var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseEstateFrameBuilding");
+    if(checked==null||checked.length<1){
+        layer.msg("请选择数据(最少勾选一条数据)！")
+        return;
+    }
     var index = layer.open({
         title: "转移栋座信息",
         type: 1,
@@ -1506,7 +1538,6 @@ var transferbuilding=function (e) {
         form.render("select");
     });
     $("#saveBtn").click(function (e) {
-        var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseEstateFrameBuilding");
         console.log(checked)
         cbxButtonAjax(e.target, checked, function (item) {
             return parseInt(item.attr("buildingID"));

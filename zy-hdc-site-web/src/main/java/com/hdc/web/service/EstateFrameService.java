@@ -113,7 +113,7 @@ public class EstateFrameService {
                 PagingResult<EnumItemPo> puEnumItemPosDataResult= dictionaryService.queryEnumItemPosNew(searchEnumItemRequest);
                 if(puEnumItemPosDataResult.getResultNo()==0){
                     BuildingPo buildingPo = new BuildingPo();
-                    buildingPo.setBuildingName(view.getPropertyUsage()!=null&& Objects.equals(view.getPropertyUsage(), "车位") ?view.getBuildingCarportName(): view.getBuildingName());
+                    buildingPo.setBuildingName(view.getBuildingType()!=null&& Objects.equals(view.getBuildingType(), "车位") ?view.getBuildingCarportName(): view.getBuildingName());
                     buildingPo.setCertName(view.getCertName());
                     buildingPo.setStartFloor(view.getStartFloor());
                     buildingPo.setTotalFloors(view.getTotalFloors());
