@@ -427,6 +427,7 @@ var bindEstate=function(obj,isBigEstate,bigestateIDs,max){
             $(bigestateIDs).each(function (index,item) {
                 $(obj)[0].sumo.selectItem(item.toString());
             })
+            $(obj)[0].sumo.reload()
         }
     })
 }
@@ -475,6 +476,7 @@ var bindPropertyUsageValue=function (obj,data) {
     $(data.result.propertyUsageObjects).each(function (i, e) {
         $(obj)[0].sumo.selectItem(e.itemID.toString());
     });
+    $(obj)[0].sumo.reload()
 }
 
 var displaynone=function (obj) {

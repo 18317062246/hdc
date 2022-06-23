@@ -139,11 +139,13 @@ public class EstateService {
             }
             String logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息%s。",
                     estate.getEstateID());
-            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Add, logUplinkInfoDetail);
+            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Add, logUplinkInfoDetail);
         }
+
         String logDetail = String.format("新增楼盘%s-%s - 城区名称: %s - 地理片区: %s - 板块:%s 。",
                 estate.getEstateCode(), estate.getEstateName(), district.getDistrictName(), zone.getZoneName(), estate.getGscopeName());
-        operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Add, logDetail);
+        operationLogService.insert("EstateFrame".equals(request.getModel().getOperationSource()) ? FunctionModuleEnum.EstateFrame : FunctionModuleEnum.EstateManager
+                , OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Add, logDetail);
         return result.getEstateID() > 0;
     }
 
@@ -224,13 +226,16 @@ public class EstateService {
             throw new RuntimeException(throwable);
         }
         if (!StringUtils.isEmpty(logDetail)) {
-            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Change, logDetail);
+            operationLogService.insert("EstateFrame".equals(request.getModel().getOperationSource()) ? FunctionModuleEnum.EstateFrame : FunctionModuleEnum.EstateManager
+                    , OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Change, logDetail);
         }
         if (!StringUtils.isEmpty(logDetail2)) {
-            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Lock, logDetail2);
+            operationLogService.insert("EstateFrame".equals(request.getModel().getOperationSource()) ? FunctionModuleEnum.EstateFrame : FunctionModuleEnum.EstateManager
+                    , OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Lock, logDetail2);
         }
         if (!StringUtils.isEmpty(logDetail3)) {
-            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Unlock, logDetail3);
+            operationLogService.insert("EstateFrame".equals(request.getModel().getOperationSource()) ? FunctionModuleEnum.EstateFrame : FunctionModuleEnum.EstateManager
+                    , OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Unlock, logDetail3);
         }
         if (request.getModel().getUplinkInfo() != null) {
             request.getModel().getUplinkInfo().setEstateID(estate.getEstateID());
@@ -245,7 +250,8 @@ public class EstateService {
                 logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息%s。",
                         estate.getEstateCode());
             }
-            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Add, logUplinkInfoDetail);
+            operationLogService.insert("EstateFrame".equals(request.getModel().getOperationSource()) ? FunctionModuleEnum.EstateFrame : FunctionModuleEnum.EstateManager
+                    , OperationItemEnum.Estate, OpertionTypeEnum.Add, logUplinkInfoDetail);
         }
         return result > 0;
     }
@@ -430,7 +436,8 @@ public class EstateService {
                 });
             }
             if (logList.size() > 0) {
-                operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Delete, logList);
+                operationLogService.batchInsert("EstateFrame".equals(request.getOperationSource()) ? FunctionModuleEnum.EstateFrame : FunctionModuleEnum.EstateManager
+                        , OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Delete, logList);
             }
         }
 
@@ -445,6 +452,15 @@ public class EstateService {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         Integer result = estateDao.batchInsertEstateImg(request.getEstateId(), request.getImageType(), request.getEstateImgs());
+        List<String> logList = new ArrayList<>();
+        request.getEstateImgs().forEach(x->{
+            String logDetail = String.format("批量添加小区图片%s-%s。", request.getEstateId(), x.getImgTitle());
+            logList.add(logDetail);
+
+        });
+        operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage, OpertionTypeEnum.Add,
+                logList);
+
         return result > -1;
     }
 
@@ -461,6 +477,14 @@ public class EstateService {
 //            throw new RuntimeException(ResultCode.EstateHouseTypeImgsInUse.getCode().toString());
 //        }
         Integer result = estateDao.batchInsertHouseTypeImg(request.getEstateId(), request.getHouseTypeImgs());
+        List<String> logList = new ArrayList<>();
+        request.getHouseTypeImgs().forEach(x->{
+            String logDetail = String.format("批量添加小区户型图 %s-%s。", request.getEstateId(), x.getHouseTypeName());
+            logList.add(logDetail);
+
+        });
+        operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage, OpertionTypeEnum.Add,
+                logList);
         return result > -1;
     }
 
@@ -477,6 +501,9 @@ public class EstateService {
         }
         imgPos.add(request.getHouseTypeImg());
         Integer result = estateDao.batchInsertHouseTypeImg(request.getHouseTypeImg().getEstateID(), imgPos);
+
+        operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage, OpertionTypeEnum.Add,
+                String.format("添加户型图 %s-%s。", request.getHouseTypeImg().getEstateID(), request.getHouseTypeImg().getHouseTypeName()));
         return result > -1;
     }
 
@@ -487,6 +514,9 @@ public class EstateService {
         List<EstateImgPo> imgPos = estateDao.getEstateImgByEstateId(request.getEstateImg().getEstateID());
         imgPos.add(request.getEstateImg());
         Integer result = estateDao.batchInsertEstateImg(request.getEstateImg().getEstateID(), request.estateImg.getImgType(), imgPos);
+        operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage, OpertionTypeEnum.Add,
+                String.format("添加楼盘图片 %s-%s。", request.getEstateImg().getEstateID(), request.getEstateImg().getImgTitle()));
+
         return result > -1;
     }
 
@@ -779,6 +809,14 @@ public class EstateService {
         }
         try {
             estateDao.editEstateSchools(request.getEstateId(), request.getSchoolIds());
+            StringBuilder schoolIds = new StringBuilder();
+            request.getSchoolIds().forEach(x -> {
+                schoolIds.append(x.toString() + ",");
+            });
+            //写日志
+            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.SchoolInfo,
+                    OpertionTypeEnum.Edit, String.format("编辑楼盘学校 楼盘ID %s,学校ID %s", request.getEstateId(), schoolIds.toString()));
+
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());
             throw new RuntimeException(throwable);
@@ -792,14 +830,21 @@ public class EstateService {
         }
         try {
             List<EstateSchoolPo> schools = getEstateSchool(request.getEstateId(), false);
+            StringBuilder schoolIdLogs = new StringBuilder();
             List<Integer> schoolIds = schools.stream()
                     .map((x) -> x.getSchoolID())
                     .collect(Collectors.toList());
             schoolIds.forEach(x -> {
                 request.getSchoolIds().add(x);
+                schoolIdLogs.append(x.toString() + ",");
             });
             request.setSchoolIds(request.getSchoolIds().stream().distinct().collect(Collectors.toList()));
             estateDao.editEstateSchools(request.getEstateId(), request.getSchoolIds());
+
+            //写日志
+            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.SchoolInfo,
+                    OpertionTypeEnum.Edit, String.format("新增楼盘学校 楼盘ID %s,学校ID %s", request.getEstateId(), schoolIds.toString()));
+
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());
             throw new RuntimeException(throwable);
@@ -816,12 +861,18 @@ public class EstateService {
             List<Integer> schoolIds = schools.stream()
                     .map((x) -> x.getSchoolID())
                     .collect(Collectors.toList());
+            StringBuilder schoolIdLogs = new StringBuilder();
             request.getSchoolIds().forEach(x -> {
                 schoolIds.remove(x);
+                schoolIdLogs.append(x.toString() + ",");
             });
 
             request.setSchoolIds(schoolIds.stream().distinct().collect(Collectors.toList()));
             estateDao.editEstateSchools(request.getEstateId(), request.getSchoolIds());
+            //写日志
+            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.SchoolInfo,
+                    OpertionTypeEnum.Delete, String.format("删除楼盘学校 楼盘ID %s,学校ID %s", request.getEstateId(), schoolIds.toString()));
+
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());
             throw new RuntimeException(throwable);
@@ -891,6 +942,7 @@ public class EstateService {
         }
         try {
             int result = estateDao.addEstateFile(request.getEstateFilePo());
+
             operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateFile, OpertionTypeEnum.Add, String.format("新增楼盘文书%s %s", request.getEstateFilePo().getEstateID(), request.getEstateFilePo().getFileTitle()));
             return result > 0;
         } catch (Exception ex) {

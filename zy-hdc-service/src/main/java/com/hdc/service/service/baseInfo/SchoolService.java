@@ -198,7 +198,10 @@ public class SchoolService {
         if (CollectionUtils.isEmpty(request.getSchoolImages())) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
-        return schoolDao.addOrUpdateSchoolImage(request.getSchoolImages());
+        boolean result = schoolDao.addOrUpdateSchoolImage(request.getSchoolImages());
+        operationLogService.insert(FunctionModuleEnum.SchoolManager, OperationItemEnum.SchoolInfo,
+                OpertionTypeEnum.Change, String.format("更新学校图片 %s。", request.getSchoolImages().get(0).getSchoolID()));
+        return result;
     }
 
     /**
@@ -297,5 +300,12 @@ public class SchoolService {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
         return schoolDao.getSchoolAdmissionsExists(request.getSchoolID(), request.getGuideYear()) > 0;
+    }
+
+    /**
+     * 导入添加招生简章对应小区管理关系
+     */
+    public Boolean addEstateSchool(AddEstateSchoolRequest request) {
+        return schoolDao.addEstateSchool(request.getSchoolID(), request.getEstateIds()) > 0;
     }
 }

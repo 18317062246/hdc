@@ -315,10 +315,10 @@ body ,tr ,div ,span, td ,th, a {
 
 .layui-layer-content {overflow: visible !important;}
 
-.layui-anim{
+.layui-form-select .layui-anim{
     width: 100%;
 }
 
-input{
+input[type="text"] {
     padding-left: 10px;
 }
