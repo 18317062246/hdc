@@ -15,4 +15,8 @@ public class DeleteEstateRequest {
      **/
     @ApiModelProperty(value = "ID集合", required = true)
     public List<Integer> ids;
+    /**
+     * 操作来源  楼盘框架操作传下 EstateFrame
+     **/
+    public String OperationSource;
 }

@@ -814,7 +814,7 @@ public class HouseService {
         Integer result = houseDao.setHouseTypeImgLink(request.getHouseTypeImgs().stream().map(x -> x.getHouseID()).distinct().collect(Collectors.toList()),
                 houseImg.getHouseTypeImgID(), estate.getMarketLevel());
         if (result > -1) {
-            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Set, logDetail);
+            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Set, logDetail);
         }
         return result > -1;
     }
@@ -844,7 +844,7 @@ public class HouseService {
                 estate.getEstateCode(), estate.getEstateName(), building.getBuildingName());
         Integer result = houseDao.cancelHouseTypeImgLink(request.getHouseIds());
         if (result > -1) {
-            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Edit, logDetail);
+            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Edit, logDetail);
         }
         return result > -1;
     }

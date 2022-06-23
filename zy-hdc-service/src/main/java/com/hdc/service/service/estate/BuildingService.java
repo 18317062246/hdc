@@ -1,6 +1,5 @@
 package com.hdc.service.service.estate;
 
-import com.alibaba.druid.wall.violation.ErrorCode;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.building.*;
@@ -21,9 +20,7 @@ import com.hdc.service.dao.estate.BuildingUplinkInfoDao;
 import com.hdc.service.dao.estate.EstateDao;
 import com.hdc.service.dao.estate.HouseDao;
 import com.hdc.service.service.baseInfo.OperationLogService;
-import com.hdc.utils.DateFormatUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.checkerframework.checker.units.qual.A;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
