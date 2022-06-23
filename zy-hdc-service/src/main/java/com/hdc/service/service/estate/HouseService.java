@@ -252,7 +252,7 @@ public class HouseService {
                     estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), x);
             logList.add(logDetail);
         });
-        operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Add, logList);
+        operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Add, logList);
         return true;
     }
 
@@ -363,7 +363,7 @@ public class HouseService {
 
         // 记录操作日志
         if (!StringUtils.isEmpty(logDetail) && result > 0) {
-            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Change, logDetail);
+            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Change, logDetail);
         }
         return result > 0;
     }
@@ -466,7 +466,7 @@ public class HouseService {
         //写日志
         String logDetail = String.format("新增%s-%s-%s房间%s。", estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), dto.getRoomNo());
         if (result.getHouseID() > 0) {
-            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Add, logDetail);
+            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Add, logDetail);
         }
         return result.getHouseID() > 0;
     }
@@ -553,7 +553,7 @@ public class HouseService {
         });
         Integer result = houseDao.deleteHouse(request.getIds());
 
-        operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Delete, logList);
+        operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Delete, logList);
 //        List<ORMHouseIDPo> list = houseDao.getORMHouseIDByKeyIds(request.getIds());
 //        List<String> houseKeyIds = list.stream().map(x -> x.getAPlusID()).collect(Collectors.toList());
 //        if (CollectionUtils.isEmpty(houseKeyIds)) {
@@ -630,7 +630,7 @@ public class HouseService {
             logList.add(logDetail);
 
         });
-        operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Transfer, logList);
+        operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Transfer, logList);
 
         return true;
     }
@@ -691,7 +691,7 @@ public class HouseService {
         String logDetail = String.format("合并%s-%s-%s房间%s到%s。",
                 estate.getEstateCode(), estate.getEstateName(), originBuilding.getBuildingName(), originHouse.getRoomNo(), targetHouse.getRoomNo());
         if (result > -1) {
-            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Merge, logDetail);
+            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Merge, logDetail);
         }
         return result > -1;
     }
@@ -766,9 +766,9 @@ public class HouseService {
         });
         if(result > -1) {
             if (request.getIsLock()) {
-                operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Lock, logList);
+                operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Lock, logList);
             } else {
-                operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Unlock, logList);
+                operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Unlock, logList);
             }
         }
         return result > -1;
@@ -814,7 +814,7 @@ public class HouseService {
         Integer result = houseDao.setHouseTypeImgLink(request.getHouseTypeImgs().stream().map(x -> x.getHouseID()).distinct().collect(Collectors.toList()),
                 houseImg.getHouseTypeImgID(), estate.getMarketLevel());
         if (result > -1) {
-            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.RelatedFamilyDiagram, logDetail);
+            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Set, logDetail);
         }
         return result > -1;
     }
@@ -844,7 +844,7 @@ public class HouseService {
                 estate.getEstateCode(), estate.getEstateName(), building.getBuildingName());
         Integer result = houseDao.cancelHouseTypeImgLink(request.getHouseIds());
         if (result > -1) {
-            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.CancelRelated, logDetail);
+            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Edit, logDetail);
         }
         return result > -1;
     }
@@ -906,7 +906,7 @@ public class HouseService {
         bh.setHouseIds(request.getHouseIds());
         Integer result = houseDao.batchUpdateHouse(bh);
         if(result > -1) {
-            operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Change, logList);
+            operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Change, logList);
         }
         return result > -1;
     }
@@ -943,7 +943,7 @@ public class HouseService {
         });
         Integer result = houseDao.batchSetIsNewHouse(request.getHouseIds());
         if(result > -1) {
-            operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Change, logList);
+            operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Change, logList);
         }
         return result > -1;
     }

@@ -11,11 +11,17 @@ public  enum FunctionModuleEnum {
      */
     DictionaryParam("DictionaryParam", "字典参数", 20),
     /**
-     * 导出/导入数据
+     * 楼盘框架
      */
-    ExportOrImportData("ExportOrImportData", "导出/导入数据", 30),
-    //回收站
+    EstateFrame("EstateFrame", "楼盘框架", 30),
+    /**
+     * 回收站
+     */
     RecycleBin("RecycleBin", "回收站", 40),
+    /**
+     * 学校管理
+     */
+    SchoolManager("SchoolManager", "学校管理", 50),
     ;
 
     private Integer value;

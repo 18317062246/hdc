@@ -758,7 +758,7 @@ public class EstateService {
             List<String> logDetail = estateDao.importEstate(request.getEstatePos());
             //写日志
             if (logDetail.size() > 0) {
-                operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.ImportEstateData, OpertionTypeEnum.Import, logDetail);
+                operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImportInfo, OpertionTypeEnum.Import, logDetail);
             }
         }
         result.setResult(true);
