@@ -100,4 +100,8 @@ public interface SchoolMapper {
      * 根据栋座id获取栋座对应学校信息
      */
     List<BuildingSchoolPo> getEstateSchoolByBuildingId(Long buildingId);
+    /**
+     * 导入添加招生简章对应小区管理关系
+     */
+    Integer addEstateSchool(@Param("schoolID")Integer schoolID, @Param("estateIds")int[] estateIds);
 }

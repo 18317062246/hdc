@@ -315,7 +315,7 @@
         WHERE [AdmissionsID]=#{value}
 	  </select>
     <select id="getSchoolAdmissionsBySchoolId"  parameterType="java.lang.Integer"  resultType="com.hdc.entity.po.school.SchoolAdmissionsPo">
-        SELECT [AdmissionsID],[SchoolID],[Guide],[GuideYear],[IsDelete],[CreateTime],[UpdateTime] FROM   [dbo].[EDU_SchoolAdmissions]
+        SELECT [AdmissionsID],[SchoolID],[Guide],[GuideYear],[IsDelete],[Description],[CreateTime],[UpdateTime] FROM   [dbo].[EDU_SchoolAdmissions]
         WHERE [SchoolID]=#{value} and IsDelete=0 ORDER BY  [GuideYear] ASC
 	</select>
 
@@ -352,4 +352,12 @@
         ,S.EstateID,S.BuildingID,S.BuildingName
         FROM [dbo].[V_HDC_ORM_Building_School]   S WHERE S.BuildingID = #{value}
     </select>
+    <insert id="addEstateSchool">
+        <foreach collection="estateIds" item="id" index="index">
+            if exists (select * from [dbo].[ORM_Building_School] where SchoolID=#{schoolID} and BuildingID= #{id})
+            UPDATE [dbo].[ORM_Building_School] SET UpdateTime = getdate() where SchoolID=#{schoolID} and BuildingID= #{id};
+            ELSE
+            INSERT INTO [dbo].[ORM_Building_School](SchoolID,BuildingID) values(#{schoolID},#{id});
+        </foreach>
+    </insert>
 </mapper>

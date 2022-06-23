@@ -301,4 +301,11 @@ public class SchoolService {
         }
         return schoolDao.getSchoolAdmissionsExists(request.getSchoolID(), request.getGuideYear()) > 0;
     }
+
+    /**
+     * 导入添加招生简章对应小区管理关系
+     */
+    public Boolean addEstateSchool(AddEstateSchoolRequest request) {
+        return schoolDao.addEstateSchool(request.getSchoolID(), request.getEstateIds()) > 0;
+    }
 }

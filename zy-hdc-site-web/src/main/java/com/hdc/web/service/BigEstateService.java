@@ -97,7 +97,7 @@ public class BigEstateService {
             estatePo.setEstateBusinessType(0);
             estatePo.setDetailAddress(view.getDetailAddress());
             estatePo.setSubEstateIds(view.getSubEstateIds());
-
+            estatePo.setOperationSource("EstateFrame");
             if(view.getEstateID()!=null&& view.getEstateID()>0){
                 AddEstateRequest request =new AddEstateRequest();
                 request.setModel(estatePo);
@@ -120,6 +120,7 @@ public class BigEstateService {
     public DataResult<Boolean> deleteCommunity(DeleteEstateRequest request){
 
         DataResult<Boolean> result = new DataResult<Boolean>();
+        request.setOperationSource("EstateFrame");
         result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_DELETEESTATE, request, result.getClass());
         return result;
     }

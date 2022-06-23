@@ -260,7 +260,7 @@ public class SchoolController {
             row.createCell(10).setCellValue(schoolPos.get(i).getSequence() == null ? "" : schoolPos.get(i).getSequence().toString());
             row.createCell(11).setCellValue(schoolPos.get(i).getRecommendLabel() == null ? "" : schoolPos.get(i).getRecommendLabel());
 //            row.createCell(12).setCellValue(schoolPos.get(i).getSchoolName());
-            row.createCell(13).setCellValue(schoolPos.get(i).getEnrollmentScore() == null ? "" : schoolPos.get(i).getEnrollmentScore().toString());
+            row.createCell(13).setCellValue(schoolPos.get(i).getEnrollmentScore() == null ? "" : (Integer)schoolPos.get(i).getEnrollmentScore().intValue()+"");
             row.createCell(14).setCellValue(schoolPos.get(i).getFeatureLabel() == null ? "" : schoolPos.get(i).getFeatureLabel());
             row.createCell(15).setCellValue(schoolPos.get(i).getSchoolInfo() == null ? "" : schoolPos.get(i).getSchoolInfo());
             row.createCell(16).setCellValue(schoolPos.get(i).getHeadMasterInfo() == null ? "" : schoolPos.get(i).getHeadMasterInfo());
