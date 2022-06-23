@@ -14,8 +14,9 @@ $(function () {
         });
     } else {
         bindCity(false,null,$("select[name='cityID']")[0]);
+        bindEstate($(".estateSumo"),true,null,100);
     }
-    bindEstate($(".estateSumo"),true,null,100);
+
 
     layui.use('form', function () {
         var form = layui.form;
@@ -28,6 +29,10 @@ $(function () {
 
             if(!checkMultipleSelectRequired($(".propertyUsage"))){
                 return false;
+            }
+
+            if($('.estateSumo').val()!=null){
+                data.field["subEstateIds"]= $('.estateSumo').val()
             }
 
             buttonConfirmAjax($("#manageEdit"), function (callback) {
@@ -69,6 +74,10 @@ var renderCommunityDetail = function (data) {
     bindBusinessZone(false,data.result.webDistrictID, data.result.zoneID,$("select[name='zoneID']")[0])
     bindGscope(false,data.result.districtID, data.result.gscopeID,$("select[name='gscopeID']")[0]);
     bindPropertyUsageValue($(".propertyUsage"),data);
+
+    bindEstate($(".estateSumo"),true, data.result.subEstateIds,100);
+
+
 }
 
 

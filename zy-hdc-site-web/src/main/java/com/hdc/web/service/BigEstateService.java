@@ -96,6 +96,7 @@ public class BigEstateService {
             estatePo.setEstatePeerCompanyEstates(ConvertUtils.toEstatePeerCompanyEstatePos(pcEnumItemPosDataResult.getData(),pcEnumItemPosDataResult2.getData(), view.getSinaName(),view.getSofangName(),view.getAnjukeName(),view.getEstateExpert()));
             estatePo.setEstateBusinessType(0);
             estatePo.setDetailAddress(view.getDetailAddress());
+            estatePo.setSubEstateIds(view.getSubEstateIds());
 
             if(view.getEstateID()!=null&& view.getEstateID()>0){
                 AddEstateRequest request =new AddEstateRequest();
