@@ -97,12 +97,16 @@
                                 <el-tab-pane label="概况信息" name="gkxx">
                                     <el-row>
                                         <el-col :span="24" :push="20">
-                                            <el-button type="danger" v-if="!isEstateFromDisabled" size="mini" @click="saveEstate(estateFrom)" :disabled="isDisabled">保存</el-button>
-                                            <el-button @click="cancelEditEstate" v-if="!isEstateFromDisabled" size="mini">取消</el-button>
-                                            <el-button type="danger" size="mini" @click="editEstate" v-else>编辑</el-button>
+                                            <el-button type="danger"
+                                                       v-if="!isEstateFromGKXXDisabled"
+                                                       size="mini"
+                                                       @click="saveEstateGKXX(estateFrom)"
+                                                       :disabled="isGKXXDisabled">保存</el-button>
+                                            <el-button @click="cancelEditEstate(1)" v-if="!isEstateFromGKXXDisabled" size="mini">取消</el-button>
+                                            <el-button type="danger" size="mini" @click="editEstate(1)" v-else>编辑</el-button>
                                         </el-col>
                                     </el-row>
-                                    <el-form :model="estateFrom" :rules="gkxxCheck" :disabled="isEstateFromDisabled" :ref="estateFrom" label-width="auto">
+                                    <el-form :model="estateFrom" :rules="gkxxCheck" :disabled="isEstateFromGKXXDisabled" :ref="estateFrom" label-width="auto">
                                         <el-row :gutter="20">
                                             <el-col :span="5">
                                                 <el-form-item label="建筑类型:" prop="architectureType">
@@ -208,11 +212,6 @@
                                         </el-row>
                                         <el-row :gutter="20">
                                             <el-col :span="5">
-                                                <el-form-item label="纬度:">
-                                                    <el-input type="number" min="0" v-model="estateFrom.latitudes" placeholder="请输入内容"></el-input>
-                                                </el-form-item>
-                                            </el-col>
-                                            <el-col :span="5">
                                                 <el-form-item label="物业公司:" prop="propertyCompany">
                                                     <el-input v-model="estateFrom.propertyCompany" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
@@ -227,6 +226,11 @@
                                                     <el-input type="number" min="0" v-model="estateFrom.propertyManagementFeeDesc" placeholder="请输入内容">
                                                         <template slot="append">元/m²/月</template>
                                                     </el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="5">
+                                                <el-form-item label="纬度:">
+                                                    <el-input type="number" min="0" v-model="estateFrom.latitudes" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
@@ -282,12 +286,16 @@
                                 <el-tab-pane label="基础设施" name="jcss">
                                     <el-row>
                                         <el-col :span="24" :push="20">
-                                            <el-button type="danger" v-if="!isEstateFromDisabled" size="mini" @click="saveEstate(estateFrom)" :disabled="isDisabled">保存</el-button>
-                                            <el-button @click="cancelEditEstate" v-if="!isEstateFromDisabled" size="mini">取消</el-button>
-                                            <el-button type="danger" size="mini" @click="editEstate" v-else>编辑</el-button>
+                                            <el-button type="danger"
+                                                       v-if="!isEstateFromJCSSDisabled"
+                                                       size="mini"
+                                                       @click="saveEstateJJSS(estateFrom)"
+                                                       :disabled="isJJSSDisabled">保存</el-button>
+                                            <el-button @click="cancelEditEstate(2)" v-if="!isEstateFromJCSSDisabled" size="mini">取消</el-button>
+                                            <el-button type="danger" size="mini" @click="editEstate(2)" v-else>编辑</el-button>
                                         </el-col>
                                     </el-row>
-                                    <el-form :model="estateFrom" :disabled="isEstateFromDisabled" ref="estateFromRef" label-width="auto">
+                                    <el-form :model="estateFrom" :disabled="isEstateFromJCSSDisabled" label-width="auto">
                                         <el-row :gutter="20">
                                             <el-col :span="5">
                                                 <el-form-item label="物业等级:">
@@ -470,12 +478,12 @@
                                 <el-tab-pane label="地铁线路" name="dtxl">
                                     <el-row>
                                         <el-col :span="24" :push="20">
-                                            <el-button type="danger" v-if="!isEstateFromDisabled" size="mini" @click="saveEstate(estateFrom)" :disabled="isDisabled">保存</el-button>
-                                            <el-button @click="cancelEditEstate" v-if="!isEstateFromDisabled" size="mini">取消</el-button>
-                                            <el-button type="danger" size="mini" @click="editEstate" v-else>编辑</el-button>
+                                            <el-button type="danger" v-if="!isEstateFromDTXLDisabled" size="mini" @click="saveEstateDTXL(estateFrom)" :disabled="isDTXLDisabled">保存</el-button>
+                                            <el-button @click="cancelEditEstate(3)" v-if="!isEstateFromDTXLDisabled" size="mini">取消</el-button>
+                                            <el-button type="danger" size="mini" @click="editEstate(3)" v-else>编辑</el-button>
                                         </el-col>
                                     </el-row>
-                                    <el-form :model="item" :disabled="isEstateFromDisabled" :inline="true" v-for="(item,index) in estateFrom.estateStations" :key="index">
+                                    <el-form :model="item" :disabled="isEstateFromDTXLDisabled" :inline="true" v-for="(item,index) in estateFrom.estateStations" :key="index">
                                         <el-row type="flex">
                                             <el-col>
                                                 <el-form-item label="线路:">
@@ -523,10 +531,10 @@
                                         </el-col>
                                         <el-col :span="4">
                                             <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="addUploadImage">新增</el-button>
-                                            <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="editEstate">编辑</el-button>
+                                            <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="editEstate(4)">编辑</el-button>
                                         </el-col>
                                     </el-row>
-                                    <el-form :disabled="isEstateFromDisabled">
+                                    <el-form :disabled="isEstateFromLPTPDisabled">
                                         <el-row class="indexListBoxRow">
                                             <el-col class="indexList_box"
                                                     v-for="(item,index) in estateImages"
@@ -640,10 +648,10 @@
                                     </el-form>
                                     <div style="text-align: center">
                                         <el-button type="danger"
-                                                   v-if="!isEstateFromDisabled"
+                                                   v-if="!isEstateFromLPTPDisabled"
                                                    @click="updateEstateImages(estateImages)"
-                                                   :disabled="isDisabled">保存</el-button>
-                                        <el-button @click="cancelEditEstate" v-if="!isEstateFromDisabled">取消</el-button>
+                                                   :disabled="isLPTPDisabled">保存</el-button>
+                                        <el-button @click="cancelEditEstate(4)" v-if="!isEstateFromLPTPDisabled">取消</el-button>
                                     </div>
                                 </el-tab-pane>
                                 <el-tab-pane label="楼书" name="ls">
@@ -675,9 +683,11 @@
                                 </el-tab-pane>
                                 <el-tab-pane label="楼盘优势" name="lpys">
                                     <div style="margin-bottom: 10px">
-                                        <el-button v-if="isAddOrUpdateEstateAdvantage"  type="danger" size="mini" @click="addOrUpdateEstateAdvantage">保存</el-button>
-                                        <el-button @click="cancelEditEstate" v-if="isAddOrUpdateEstateAdvantage" size="mini">取消</el-button>
-                                        <el-button type="danger" size="mini" @click="editEstateAdvantage" v-else>编辑</el-button>
+                                        <el-button v-if="isAddOrUpdateEstateAdvantage"
+                                                   type="danger" size="mini"
+                                                   @click="addOrUpdateEstateAdvantage">保存</el-button>
+                                        <el-button @click="cancelEditEstate(5)" v-if="isAddOrUpdateEstateAdvantage" size="mini">取消</el-button>
+                                        <el-button type="danger" size="mini" @click="editEstate(5)" v-else>编辑</el-button>
                                     </div>
                                     <script id="editor" type="text/plain" style="width:1024px;height:500px;"></script>
                                 </el-tab-pane>
@@ -1007,8 +1017,14 @@
                 uploadImageType: '', //上传图片类型  1 户型图 2 小区图
                 isAddOrUpdateEstateAdvantage: false,
                 uploadImageVisible: false,
-                isEstateFromDisabled: true,
-                isDisabled: false,
+                isEstateFromGKXXDisabled: true,
+                isEstateFromJCSSDisabled: true,
+                isEstateFromDTXLDisabled: true,
+                isEstateFromLPTPDisabled: true,
+                isGKXXDisabled: false,
+                isJCSSDisabled: false,
+                isDTXLDisabled: false,
+                isLPTPDisabled: false,
                 loading: false,
                 estateId: ${estateId},
                 formLabelWidth: '100px',
@@ -1448,34 +1464,59 @@
         },
 
         methods: {
-            cancelEditEstate() {
-                this.isEstateFromDisabled = true;
-                // 控制楼盘优势按钮是否显示
-                this.isAddOrUpdateEstateAdvantage = false;
+            cancelEditEstate(type) {
+                switch (type) {
+                    case 1:
+                        this.isEstateFromGKXXDisabled = true
+                        break;
+                    case 2:
+                        this.isEstateFromJCSSDisabled = true
+                        break;
+                    case 3:
+                        this.isEstateFromDTXLDisabled = true
+                        break;
+                    case 4:
+                        this.isEstateFromLPTPDisabled = true
+                        break
+                    case 5:
+                        this.isAddOrUpdateEstateAdvantage = false
+                        break;
+                }
             },
-            editEstate() {
-                this.isEstateFromDisabled = false;
+            editEstate(type) {
+                switch (type) {
+                    case 1:
+                        this.isEstateFromGKXXDisabled = false
+                        break;
+                    case 2:
+                        this.isEstateFromJCSSDisabled = false
+                        break;
+                    case 3:
+                        this.isEstateFromDTXLDisabled = false
+                        break;
+                    case 4:
+                        this.isEstateFromLPTPDisabled = false
+                        break
+                    case 5:
+                        UE.getEditor('editor').setEnabled();
+                        this.isAddOrUpdateEstateAdvantage = true;
+                        break;
+                }
             },
-            saveEstate(model) {
+            saveEstateGKXX(model) {
                 this.$refs[model].validate((valid) => {
                     if (valid) {
-                        this.isDisabled = true;
-                        // being 处理地铁线路数据
-                        model.estateStations.forEach((k,index) => {
-                            model.stationIds.push(k.stationID)
-                        })
-                        // end
+                        this.isGKXXDisabled = true;
                         let datas = {
                             model
                         }
-                        console.log(datas);
                         const url = '/estatemanage/editEstate';
                         axios.post(url, datas).then(
                             response => {
                                 let data = response.data;
                                 if (data.resultNo == 0) {
-                                    this.isDisabled = false;
-                                    this.isEstateFromDisabled = true;
+                                    this.isGKXXDisabled = false;
+                                    this.isEstateFromGKXXDisabled = true;
                                     this.$message({
                                         message: '保存成功',
                                         type: 'success',
@@ -1485,13 +1526,13 @@
                                         }
                                     });
                                 } else {
-                                    this.isDisabled = false;
+                                    this.isGKXXDisabled = false;
                                     this.$message.error(data.message);
                                 }
                             }
                         ).catch(
                             response => {
-                                this.isDisabled = false;
+                                this.isGKXXDisabled = false;
                                 this.$message.error('请求失败');
                             },
                         );
@@ -1501,7 +1542,76 @@
                     }
                 });
             },
-
+            saveEstateJJSS(model) {
+                this.isJJSSDisabled = true;
+                let datas = {
+                    model
+                }
+                const url = '/estatemanage/editEstate';
+                axios.post(url, datas).then(
+                    response => {
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+                            this.isJJSSDisabled = false;
+                            this.isEstateFromJCSSDisabled = true;
+                            this.$message({
+                                message: '保存成功',
+                                type: 'success',
+                                duration: 800,
+                                onClose:()=> {
+                                    this.getEstateById();
+                                }
+                            });
+                        } else {
+                            this.isJJSSDisabled = false;
+                            this.$message.error(data.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.isJJSSDisabled = false;
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+            saveEstateDTXL(model) {
+                this.isDTXLDisabled = true;
+                // being 处理地铁线路数据
+                model.estateStations.forEach((k,index) => {
+                    model.stationIds.push(k.stationID)
+                })
+                // end
+                let datas = {
+                    model
+                }
+                console.log(datas);
+                const url = '/estatemanage/editEstate';
+                axios.post(url, datas).then(
+                    response => {
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+                            this.isDTXLDisabled = false;
+                            this.isEstateFromDTXLDisabled = true;
+                            this.$message({
+                                message: '保存成功',
+                                type: 'success',
+                                duration: 800,
+                                onClose:()=> {
+                                    this.getEstateById();
+                                }
+                            });
+                        } else {
+                            this.isDTXLDisabled = false;
+                            this.$message.error(data.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.isDTXLDisabled = false;
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
             getEstateById() {
                 let datas = {
                     estateId: this.estateId,
@@ -1870,7 +1980,7 @@
                     response => {
                         const data = response.data;
                         if (data.resultNo == 0) {
-                            this.isEstateFromDisabled = true;
+                            this.isEstateFromLPTPDisabled = true;
                             this.isDisabled = false;
                             this.$message({
                                 message: '修改成功',
@@ -2761,10 +2871,6 @@
                         'anchor'
                     ]]
                 });
-            },
-            editEstateAdvantage(){
-                UE.getEditor('editor').setEnabled();
-                this.isAddOrUpdateEstateAdvantage = true;
             },
             getEstateAdvantage() {
                 let datas = {
