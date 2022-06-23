@@ -29,7 +29,7 @@ public class EstatePo {
     /**
      * 关联楼盘 用于前端展示
      **/
-    public List<SimpleEstatePo> subEstateIdInfo;
+    public List<SimpleEstatePo> subEstateInfo;
 
     /**
      * 城市id
