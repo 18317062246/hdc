@@ -202,6 +202,7 @@ body{
 .required-fields{
     color:red
 }
+
 .search-middle{
     background-color: #EE6B6B !important;
     width: 56px !important;
@@ -313,3 +314,7 @@ body ,tr ,div ,span, td ,th, a {
 }
 
 .layui-layer-content {overflow: visible !important;}
+
+.layui-anim{
+    width: 100%;
+}

@@ -615,7 +615,7 @@
   </select>
   <!--判断楼盘是否存在-->
   <select id="existsEstate" resultType="java.lang.Integer">
-        SELECT COUNT(0) FROM [dbo].[V_HDC_EST_Estate] AS E
+        SELECT COUNT(0) FROM [dbo].[V_HDC_EST_Estate] AS E with(nolock)
         WHERE E.CityID = #{cityId} AND E.IsDelete = 0 AND  E.[IsRecycleBin] = 0 AND E.DistrictID = #{districtID}  AND E.EstateName = LTRIM(RTRIM(#{estateName}))
     <if test="estateId!=null and estateId!=0">
         AND EstateID != #{estateId}
@@ -1048,5 +1048,8 @@
   <select id="getEstateAdvantage" resultType="java.lang.String" parameterType="java.lang.Integer">
     SELECT EstateAdvantage FROM [dbo].[EST_Estate_AdditionInfo]
     WHERE EstateID=#{value}
+  </select>
+  <select id="getSubEstateByParentId" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.estate.SimpleEstatePo">
+    select EstateID,EstateType,EstateName,ParentEstateID,IsBigEstate from [dbo].[EST_Estate] with(nolock) where ParentEstateID=#{value}  and isDelete=0
   </select>
 </mapper>
