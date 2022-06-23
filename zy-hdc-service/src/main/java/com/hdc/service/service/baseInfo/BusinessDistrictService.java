@@ -144,7 +144,7 @@ public class BusinessDistrictService {
             throw new RuntimeException(ResultCode.BusinessDistrictNotDelete.getCode().toString(), throwable);
         }
         Integer result = businessDistrictDao.markForDelete(request.getBusinessDistrictId());
-        operationLogService.insert(FunctionModuleEnum.RecycleBin.DictionaryParam, OperationItemEnum.District,
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District,
                 OpertionTypeEnum.Delete, String.format("删除业务行政区%s。", businessDistrict.getBusinessDistrictName()));
 
         return result>0;

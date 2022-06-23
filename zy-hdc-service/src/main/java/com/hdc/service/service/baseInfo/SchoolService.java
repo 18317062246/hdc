@@ -71,7 +71,7 @@ public class SchoolService {
             schoolDao.addOrUpdateSchoolImage(schoolImagePos);
         }
         if(result.getSchoolID() > 0) {
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.School, OpertionTypeEnum.Add, String.format("新增学校%s。", school.getSchoolName()));
+            operationLogService.insert(FunctionModuleEnum.SchoolManager, OperationItemEnum.School, OpertionTypeEnum.Add, String.format("新增学校%s。", school.getSchoolName()));
         }
         return result.getSchoolID() > 0;
     }
@@ -111,7 +111,7 @@ public class SchoolService {
             schoolDao.addOrUpdateSchoolImage(schoolImagePos);
         }
         if (school.schoolName != schoolInDB.schoolName && result > 0) {
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.School, OpertionTypeEnum.Change, String.format("学校名称由%s变更为%s。", schoolInDB.getSchoolName(), school.getSchoolName()));
+            operationLogService.insert(FunctionModuleEnum.SchoolManager, OperationItemEnum.School, OpertionTypeEnum.Change, String.format("学校名称由%s变更为%s。", schoolInDB.getSchoolName(), school.getSchoolName()));
         }
         return result > 0;
     }
@@ -147,7 +147,7 @@ public class SchoolService {
             deleteSchoolList.forEach(x -> {
                 operationContentList.add(String.format("删除学校%s。", x.getSchoolName()));
             });
-            operationLogService.batchInsert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.School, OpertionTypeEnum.Delete, operationContentList);
+            operationLogService.batchInsert(FunctionModuleEnum.SchoolManager, OperationItemEnum.School, OpertionTypeEnum.Delete, operationContentList);
 
         }
         return result > -1;
@@ -249,7 +249,7 @@ public class SchoolService {
 
         Integer result = schoolDao.insertSchoolAdmissions(schoolAdmissionsPo);
         if (result > 0) {
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.School, OpertionTypeEnum.Add, String.format("学校%s,新增学校招生简章%s。", schoolAdmissionsPo.getSchoolID(), result));
+            operationLogService.insert(FunctionModuleEnum.SchoolManager, OperationItemEnum.SchoolInfo, OpertionTypeEnum.Add, String.format("学校%s,新增学校招生简章%s。", schoolAdmissionsPo.getSchoolID(), result));
         }
         return result > 0;
     }
@@ -270,7 +270,7 @@ public class SchoolService {
         Integer result = schoolDao.updateSchoolAdmissionsById(request.getModel());
 
         if (result > 0) {
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.School, OpertionTypeEnum.Change, String.format("学校%s,修改招生简章%s。", schoolInDB.getSchoolID(), schoolInDB.getAdmissionsID()));
+            operationLogService.insert(FunctionModuleEnum.SchoolManager, OperationItemEnum.SchoolInfo, OpertionTypeEnum.Change, String.format("学校%s,修改招生简章%s。", schoolInDB.getSchoolID(), schoolInDB.getAdmissionsID()));
         }
         return result > 0;
     }
@@ -284,7 +284,7 @@ public class SchoolService {
         }
         Integer result = schoolDao.markSchoolAdmissionsForDelete(request.getAdmissionsID());
         if (result > 0) {
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.School, OpertionTypeEnum.Delete, String.format("删除招生简章%s。", request.getAdmissionsID()));
+            operationLogService.insert(FunctionModuleEnum.SchoolManager, OperationItemEnum.SchoolInfo, OpertionTypeEnum.Delete, String.format("删除招生简章%s。", request.getAdmissionsID()));
         }
         return result > 0;
     }

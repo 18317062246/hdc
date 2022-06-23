@@ -1,7 +1,6 @@
 package com.hdc.service.service.baseInfo;
 
 
-import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.buildingStreet.AddOrUpdateBuildingStreetRequest;
 import com.hdc.entity.dto.request.buildingStreet.GetBuildingStreetByBuildingIdRequest;
@@ -15,7 +14,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
-import javax.annotation.Resource;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,8 +27,6 @@ public class BuildingStreetService {
     private BuildingStreetDao buildingStreetDao;
     @Autowired
     private OperationLogService operationLogService;
-    @Resource
-    private AuthUserUtils authUserUtils;
 
 
     /**

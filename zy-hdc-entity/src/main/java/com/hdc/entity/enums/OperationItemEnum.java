@@ -2,13 +2,45 @@ package com.hdc.entity.enums;
 
 public enum OperationItemEnum  {
     /**
-     * 导入清洗数据
-     * */
-    ImportCleanData("ImportCleanData","导入清洗数据", 200),
-    /**
      * 楼盘
      * */
     Estate("Estate","楼盘", 10),
+    /**
+     * 栋座单元
+     * */
+    BuildUnit("Build","栋座", 20),
+    /**
+     * 房间
+     * */
+    Room("Room","房间", 30),
+    /**
+     * 楼层
+     * */
+    BuildingFloor("BuildingFloor","楼层", 40),
+    /**
+     * 行政区
+     * */
+    District("District","行政区", 50),
+    /**
+     * 地理片区
+     * */
+    Zone("Zone","地理片区", 60),
+    /**
+     * 板块
+     * */
+    Gscope("Gscope","板块", 70),
+    /**
+     * 板块
+     * */
+    BusinessDistrict("BusinessDistrict","官网行政区", 80),
+    /**
+     * 临近主干道
+     * */
+    NearMainRoad("NearMainRoad","临近主干道", 90),
+    /**
+     * 学校
+     * */
+    School("School","学校", 100),
     /**
      * 地铁线路
      * */
@@ -30,38 +62,29 @@ public enum OperationItemEnum  {
      * */
     BigEstate("BigEstate","大楼盘", 150),
     /**
-     * 医院
+     * 学校信息
      * */
-    Hospital("Hospital","医院", 160),
+    SchoolInfo("SchoolInfo","学校信息", 160),
     /**
-     * 公园绿地
+     * 楼盘图片
      * */
-    ParkGreenland("ParkGreenland","公园绿地", 170),
+    EstateImage("EstateImage","楼盘图片", 170),
     /**
      * 楼盘基本信息
      * */
     EstateBasicInfo("EstateBasicInfo","楼盘基本信息", 180),
     /**
-     * 导入楼盘数据
+     * 楼盘导入数据
      * */
-    ImportEstateData("ImportEstateData","导入楼盘数据", 190),
+    EstateImportInfo("EstateImportInfo","楼盘导入数据", 190),
     /**
-     * 栋座单元
+     * 楼盘基础设施
      * */
-    BuildUnit("BuildUnit","栋座单元", 20),
+    EstateBaseInfo("EstateBasicInfo","楼盘基础设施", 200),
     /**
-     * 学校
+     * 导入清洗数据
      * */
-    School("School","学校", 100),
-    /**
-     * 门店
-     * */
-    Store("Store","门店", 2000),
-    /**
-     * 楼书
-     * */
-    EstateFile("EstateFile","楼书", 260),
-    EstateAdvantage("EstateFile","楼盘优势", 270),
+    ImportCleanData("ImportCleanData","导入清洗数据", 200),
     /**
      * 导出清洗数据
      * */
@@ -75,37 +98,18 @@ public enum OperationItemEnum  {
      * */
     DeleteEstate("DeleteEstate","删除房源", 240),
     /**
-     * 房间
-     * */
-    Room("Room","房间", 30),
-    /**
-     * 周边设施
-     * */
-    AroundFacilities("AroundFacilities","周边设施", 40),
-    /**
-     * 行政区
-     * */
-    District("District","行政区", 50),
-    /**
-     * 地理片区
-     * */
-    Zone("Zone","地理片区", 60),
-    /**
-     * 板块
-     * */
-    Gscope("Gscope","板块", 70),
-    /**
-     * 商圈
-     * */
-    Circle("Circle","商圈", 80),
-    /**
-     * 临近主干道
-     * */
-    NearMainRoad("NearMainRoad","临近主干道", 90),
-    /**
      * 街道
      * */
     Street("Street","街道", 250),
+    /**
+     * 门店
+     * */
+    Store("Store","门店", 2000),
+    /**
+     * 楼书
+     * */
+    EstateFile("EstateFile","楼书", 260),
+    EstateAdvantage("EstateFile","楼盘优势", 270),
     ;
 
     private Integer value;
