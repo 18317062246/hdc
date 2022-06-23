@@ -184,7 +184,7 @@
                     <td>{{= houseNum}}</td>
                     <td>{{= createTime}}</td>
                     <td>{{= updateTime}}</td>
-                    <th>{{= updateUserName}}</th>
+                    <td>{{= updateUserName}}</td>
 <%--                    <td  class="nowarp">
                         <div><a target="_blank" class='edit' href="edit?estateID={{= estateID}}">编辑</a></div>
                     </td>--%>
