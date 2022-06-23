@@ -200,7 +200,7 @@ body{
 }
 
 .required-fields{
-    color:red
+    color:red !important;
 }
 
 .search-middle{

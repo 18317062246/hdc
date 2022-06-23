@@ -437,7 +437,7 @@
                                         type: 'success'
                                     });
                                 }else{
-                                    this.$message.error('接口请求失败');
+                                    this.$message.error(data.message);
                                 }
                                 //刷新招生简章列表
                                 let datas = {"schoolID":this.schoolID}
@@ -495,12 +495,13 @@
                             });
                             this.searchOperateLogApi();
                         }else{
-                            this.$message.error('接口请求失败');
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
                     response => {
-                        this.$message.error('接口请求失败');
+                        let data = response.data;
+                        this.$message.error(data.message);
                     },
                 )
             },

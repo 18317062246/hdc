@@ -880,6 +880,11 @@ body {
     /*flex-direction: column;*/
     margin-top: 5px;
 }
+
+.layui-layer-addBuildingHtml .layui-layer-content {
+    overflow: auto !important;
+}
+
 .inputBox-one2 {
     display: flex;
 }
@@ -1383,5 +1388,5 @@ body {
 
 .p-single{
     margin-left: 20px;
-    margin-top: 5px;
+    margin-top: 10px;
 }

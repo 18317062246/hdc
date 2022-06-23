@@ -885,7 +885,7 @@ $(function () {
 
                     form.on("radio(radioCarport)", function (data) {
                         var val = data.value;
-                        if(val=="roomBatch"){
+/*                        if(val=="roomBatch"){
                             $(".divSingle").css("display","none")
                             $(".divBatch").css("display","block")
 
@@ -893,6 +893,18 @@ $(function () {
                         if(val=="roomSingle"){
                             $(".divSingle").css("display","block")
                             $(".divBatch").css("display","none")
+                        }*/
+                        if(val=="roomBatch"){
+                            displaynone('.divSingle');
+                            displayblock(".divBatch")
+                            addVerifyNumber('.inputBatchNumberVerify');
+                            addVerifyRequired('.inputBatchRequiredVerify');
+                        }
+                        if(val=="roomSingle"){
+                            displayblock('.divSingle');
+                            displaynone('.divBatch');
+                            addVerifyNumber('.inputSingleNumberVerify');
+                            addVerifyRequired('.inputSingleRequiredVerify');
                         }
                     });
 
@@ -1037,7 +1049,7 @@ $(function () {
         var index = layer.open({
             title: "新增栋座",
             type: 1,
-            skin: 'layui-layer-demo', //样式类名
+            skin: 'layui-layer-addBuildingHtml', //样式类名
             anim: 2,
             scrollbar: false,
             area: ['786px', '663px'],
@@ -1695,17 +1707,28 @@ var addBuildingHtmlPic = function () {
         form.on("radio(buildingType["+radioIndex+"])", function (data) {
             if(data.value=="车位"){
                 $(this).parent().parent().parent().css("height","140px")
-                $(this).parent().parent().next().css("display","block")
-                $(this).parent().parent().next().next().css("display","none")
+                console.log("ddd",$(this).parent().parent().next().html())
+                displayblock2($(this).parent().parent().next());
+
+                //$(this).parent().parent().next().css("display","block")
+                displaynone2($(this).parent().parent().next().next())
+                displaynone2($(this).parent().parent().next().next().next())
+                displaynone2($(this).parent().parent().next().next().next().next())
+                /*$(this).parent().parent().next().next().css("display","none")
                 $(this).parent().parent().next().next().next().css("display","none")
-                $(this).parent().parent().next().next().next().next().css("display","none")
+                $(this).parent().parent().next().next().next().next().css("display","none")*/
+                addVerifyRequired();
             }
             else{
                 $(this).parent().parent().parent().css("height","238px")
-                $(this).parent().parent().next().css("display","none")
-                $(this).parent().parent().next().next().css("display","block")
+                displaynone2($(this).parent().parent().next())
+                //$(this).parent().parent().next().css("display","none")
+                displayblock2($(this).parent().parent().next().next());
+                displayblock2($(this).parent().parent().next().next().next());
+                displayblock2($(this).parent().parent().next().next().next().next());
+                /*$(this).parent().parent().next().next().css("display","block")
                 $(this).parent().parent().next().next().next().css("display","block")
-                $(this).parent().parent().next().next().next().next().css("display","block")
+                $(this).parent().parent().next().next().next().next().css("display","block")*/
             }
 
         });

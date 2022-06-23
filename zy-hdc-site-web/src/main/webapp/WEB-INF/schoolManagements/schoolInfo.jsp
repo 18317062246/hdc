@@ -166,7 +166,14 @@
                                 </div>
                                 <div class="els sub">
                                     <p style="font-size: 12px;">入学积分</p>
-                                    <el-input v-model="enrollmentScore" placeholder="请输入内容" size="mini"></el-input>
+                                    <el-input v-model="enrollmentScore" placeholder="请输入内容" size="mini" class="input-with-select">
+                                        <el-select v-model="enrollmentYear" slot="prepend" placeholder="2020" size="mini">
+                                            <el-option label="2020" value="2020"></el-option>
+                                            <el-option label="2021" value="2021"></el-option>
+                                            <el-option label="2022" value="2022"></el-option>
+                                            <el-option label="2023" value="2023"></el-option>
+                                        </el-select>
+                                    </el-input>
                                 </div>
                                 <div class="els sub">
                                     <p style="font-size: 12px;">排序分</p>
@@ -349,6 +356,7 @@
                 schoolFeature:'',
                 trafficInfo:'',
                 enrollmentTel:'',
+                enrollmentYear:'2022',
                 estateOptions:[],
                 schoolImgs:[],
                 pickedIndex: 4,
@@ -580,6 +588,7 @@
                 model.cityID = this.cityID;
                 model.districtID = this.districtID;
                 model.awardsInfo = this.awardsInfo;
+                model.enrollmentYear = this.enrollmentYear;
                 model.enrollmentScore = this.enrollmentScore;
                 model.enrollmentTel = this.enrollmentTel;
                 model.featureLabel = '';
