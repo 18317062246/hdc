@@ -105,14 +105,19 @@
 
 
                                     <div class="layui-inline urbanRow">
-
+                                        <div style="display: flex;">
                                         <p id="lableTop">竣工年代：</p>
+                                        <p id="lableTop" class="required-fields" >（必填）</p>
+                                        </div>
                                         <input type="text" name="completeYear" id="completeYear" placeholder="" lay-verify="required"
                                                 class="layui-input  block-input"/>
                                     </div>
                                     <div class="layui-inline urbanRow">
-                                        <p id="lableTop">物业用途：</p>
-                                        <select lay-ignore multiple="multiple" placeholder="请选择" class="propertyUsage">
+                                        <div style="display: flex;">
+                                            <p id="lableTop">物业用途：</p>
+                                            <p id="lableTop" class="required-fields">（必填）</p>
+                                        </div>
+                                        <select lay-ignore cname="物业用途" multiple="multiple" placeholder="请选择" class="propertyUsage">
                                         </select>
                                     </div>
                                 </div>

@@ -114,8 +114,10 @@
 
                                     <div class="selectStyle-two inputMarginTop">
                                         <div class="layui-inline marginRight sumoPropertyUsageDiv">
-                                            <p class="lableTop">物业用途：</p>
-                                            <select lay-ignore multiple="multiple"   placeholder="请选择" class=" propertyUsage">
+                                            <div style="display: flex;">
+                                            <p class="lableTop">物业用途：</p><p class="lableTop required-fields">（必填）</p>
+                                            </div>
+                                            <select lay-ignore multiple="multiple" cname="物业用途"   placeholder="请选择" class=" propertyUsage">
                                             </select>
                                             <div style="display: flex;">
                                             <p class="lableTop">房号规则：</p><p class="lableTop required-fields">（必填）</p>

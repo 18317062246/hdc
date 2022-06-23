@@ -26,7 +26,9 @@ $(function () {
             data.field["isBigEstate"]=true;
             console.log(data.field);
 
-            checkMultipleSelectRequired(".propertyUsage");
+            if(!checkMultipleSelectRequired($(".propertyUsage"))){
+                return false;
+            }
 
             buttonConfirmAjax($("#manageEdit"), function (callback) {
                 ajaxDataResult($, "/bigestate/detail/edit", data.field, function (data) {
