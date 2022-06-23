@@ -256,9 +256,10 @@ public class HdcServiceUrls {
     public static final String URL_SCHOOL_SCHOOLIMAGEBYSCHOOLID = "/school/getSchoolImageBySchoolId";
     /** 根据学校id查找对应楼盘*/
     public static final String URL_SCHOOL_GETESTATEBYSCHOOLID = "/school/getEstateBySchoolId";
-
     /** 根据学校id查找对应楼盘*/
     public static final String URL_SCHOOL_ADDESTATESCHOOL = "/school/addEstateSchool";
+    /** 检查学校名字是否存在*/
+    public static final String URL_SCHOOL_CHECKSCHOOLNAME = "/school/checkSchoolName";
 
 
 

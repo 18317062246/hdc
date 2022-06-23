@@ -157,7 +157,7 @@ public class SchoolService {
      * 检查学校名字是否存在
      */
     public Boolean checkSchoolName(CheckSchoolNameRequest request) {
-        if (request.getSchoolName() == null || request.getSchoolId() == null || request.getDistrictId() == null) {
+        if (request.getSchoolName() == null || request.getDistrictId() == null) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
         return schoolDao.getBySchoolAndDistrict(request.getDistrictId(), request.getSchoolId(), request.getSchoolName()) > 0;
