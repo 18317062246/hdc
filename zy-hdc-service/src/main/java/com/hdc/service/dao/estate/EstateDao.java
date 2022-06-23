@@ -25,6 +25,7 @@ import com.hdc.service.mapper.EnumItemMapper;
 import com.hdc.service.mapper.EstateMapper;
 import com.hdc.service.mapper.HouseMapper;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -78,6 +79,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         return null;
     }
 
+
     @Override
     public Integer updateById(EstatePo t) {
         t.setUpdateTime(new Date());
@@ -116,8 +118,8 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     /**
      * 判断楼盘是否存在
      */
-    public Integer existsEstate(Integer cityId, Integer districtID, String estateName, Integer estateId, Boolean isBigEstate) {
-        return estateMapper.existsEstate(cityId, districtID, estateName, estateId, isBigEstate);
+    public Integer existsEstate(Integer cityId, Integer districtID, String estateName, Integer estateId) {
+        return estateMapper.existsEstate(cityId, districtID, estateName, estateId);
     }
 
     /**
@@ -698,4 +700,6 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     public String getEstateAdvantage(Integer estateID){
         return estateMapper.getEstateAdvantage(estateID);
     }
+
+
 }
