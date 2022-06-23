@@ -89,11 +89,6 @@ public class DistrictService {
      * 行政区搜索
      */
     public PageInfo<DistrictPo> searchDistrict(SearchDistrictRequest request) {
-        String ss=null;
-        if(ss.equals("a"))
-        {
-
-        }
         DistrictCriteria districtCriteria = new DistrictCriteria();
         BeanUtils.copyProperties(request,districtCriteria);
         if(districtCriteria.getCityID()==null || districtCriteria.getCityID()==0) {
