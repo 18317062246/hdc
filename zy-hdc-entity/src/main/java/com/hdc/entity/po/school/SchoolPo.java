@@ -196,9 +196,7 @@ public class SchoolPo {
     /**
      * 招生时间
      **/
-    @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    public Date enrollmentYear;
+    public Integer enrollmentYear;
     /**
      * 招生分数
      **/
