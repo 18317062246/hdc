@@ -15,7 +15,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
@@ -37,7 +36,6 @@ public class EnumItemService {
     /**
      * 批量添加枚举项
      */
-    @Transactional
     public Boolean batchAddEnumItem(BatchAddEnumItemRequest request) {
         if (request.getList() == null || request.getList().size() == 0) {
             throw new RuntimeException(ResultCode.EnumItemIdListEmpty.getCode().toString());
@@ -76,7 +74,6 @@ public class EnumItemService {
     /**
      * 批量修改、删除枚举项
      */
-    @Transactional
     public Boolean batchDeleteAndUpdateEnumItem(BatchDeleteAndUpdateEnumItemRequest request) {
         if (CollectionUtils.isEmpty(request.getEnumItemList()) && CollectionUtils.isEmpty(request.getItemIdList())) {
             throw new RuntimeException(ResultCode.EnumItemIdListEmpty.getCode().toString());
@@ -159,7 +156,6 @@ public class EnumItemService {
     /**
      * 枚举项关联关系修改
      */
-    @Transactional
     public Integer updateEnumItemRelationList(UpdateEnumItemRelationListRequest request) {
         if (request.getRelationIdList() == null || request.getRelationIdList().size() == 0) {
             throw new RuntimeException(ResultCode.EnumItemIdListEmpty.getCode().toString());

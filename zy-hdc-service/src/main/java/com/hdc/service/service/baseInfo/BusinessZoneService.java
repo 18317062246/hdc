@@ -14,7 +14,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -32,7 +31,6 @@ public class BusinessZoneService {
     /**
      * 添加地理片区
      */
-    @Transactional
     public Integer addBusinessZone(AddBusinessZoneRequest request) {
         if (request.getModel() == null || !StringUtils.isNotEmpty(request.getModel().getZoneName())) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
@@ -52,7 +50,6 @@ public class BusinessZoneService {
     /**
      * 更新地理片区
      */
-    @Transactional
     public Integer updateBusinessZone(UpdateBusinessZoneRequest request) {
         if (request.getModel() == null || !StringUtils.isNotEmpty(request.getModel().getZoneName())) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
@@ -114,7 +111,6 @@ public class BusinessZoneService {
     /**
      * 根据地理片区id删除地理片区信息
      */
-    @Transactional
     public Integer deleteBusinessZone(DeleteBusinessZoneRequest request) {
         BusinessZonePo businessZone = businessZoneDao.getById(request.getZoneId());
         if (businessZone == null) {

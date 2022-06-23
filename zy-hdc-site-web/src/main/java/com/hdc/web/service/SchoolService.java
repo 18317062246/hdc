@@ -1,30 +1,44 @@
 package com.hdc.web.service;
 
 import cn.hutool.core.bean.BeanUtil;
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONArray;
+import com.alibaba.fastjson.JSONObject;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.district.GetAllDistrictRequest;
+import com.hdc.entity.dto.request.enumItem.SearchEnumItemRequest;
+import com.hdc.entity.dto.request.estate.EditEstateSchoolRequest;
+import com.hdc.entity.dto.request.gscope.SearchGscopeRequest;
 import com.hdc.entity.dto.request.school.*;
+import com.hdc.entity.po.baseInfo.DistrictPo;
+import com.hdc.entity.po.baseInfo.GscopePo;
+import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.estate.EstateSchoolPo;
 import com.hdc.entity.po.school.SchoolAdmissionsPo;
 import com.hdc.entity.po.school.SchoolImagePo;
 import com.hdc.entity.po.school.SchoolPo;
+import com.hdc.web.config.AppConfig;
 import com.hdc.web.utils.RestTemplateUtils;
-import org.apache.poi.hssf.usermodel.HSSFWorkbook;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 学校服务接
@@ -33,8 +47,14 @@ import java.util.List;
 public class SchoolService {
     @Autowired
     private RestTemplateUtils restTemplateUtils;
+    @Autowired
+    private AppConfig appConfig;
     private int[] rows = {1,3,4,5,6,7,8,9,10,13,24};
-
+    private List<DistrictPo> districtList = null;
+    private List<EnumItemPo> schoolTypeList = null;
+    private List<EnumItemPo> schoolGradeList = null;
+    private List<EnumItemPo> schooPropertysList = null;
+    private List<GscopePo> gscopeList = null;
 
     /**
      * 搜索学校
@@ -112,6 +132,8 @@ public class SchoolService {
     }
 
     public DataResult<Boolean> importSchoolExcel(MultipartFile file) throws IOException {
+        //初始化字典数据,避免每次都查询
+        initData();
         DataResult<Boolean> result = new DataResult<Boolean>();
 
         List<int[]> rowsList = Arrays.asList(rows);
@@ -139,24 +161,128 @@ public class SchoolService {
             }
         }
 
-        //excel转PO
-        List<SchoolPo> excelToSchoolPO = new ArrayList<>();
+        //循环行插入
         for (int i = 1; i <= sheet.getLastRowNum(); i++) {
-            excelToSchoolPO.add(excelRowToSchool(sheet.getRow(i)));
+            excelRowToSchool(sheet.getRow(i));
         }
         inputStream.close();
-
         result = DataResult.Success(true,"导入成功");
         return result;
     }
 
 
-    public SchoolPo excelRowToSchool(Row row){
+    public void excelRowToSchool(Row row){
         SchoolPo schoolPo = new SchoolPo();
+        //将单元格属性更新为文本型
         for (int i = 0; i < row.getLastCellNum(); i++) {
             row.getCell(i).setCellType(1);
         }
+        //赋值学校对象
         schoolPo.setSchoolName(row.getCell(0).getStringCellValue());
-        return schoolPo;
+        schoolPo.setSchoolShortName(StringUtils.isEmpty(row.getCell(1).getStringCellValue()) ? null : row.getCell(1).getStringCellValue());
+        schoolPo.setSchoolAddress(row.getCell(2).getStringCellValue());
+        schoolPo.setSchoolGrade(this.schoolGradeList.stream().filter(obj -> obj.getItemName().equals(row.getCell(3).getStringCellValue())).findAny().orElse(null).getItemID());
+        schoolPo.setDistrictID(this.districtList.stream().filter(obj -> obj.getDistrictName().equals(row.getCell(4).getStringCellValue())).findAny().orElse(null).getDistrictID());
+        schoolPo.setGscopeID(this.gscopeList.stream().filter(obj -> obj.getGscopeName().equals(row.getCell(5).getStringCellValue())).findAny().orElse(null).getGscopeID());
+        schoolPo.setSchoolType(this.schoolTypeList.stream().filter(obj -> obj.getItemName().equals(row.getCell(6).getStringCellValue())).findAny().orElse(null).getItemID());
+        schoolPo.setLatitudes(Float.parseFloat(row.getCell(7).getStringCellValue()));
+        schoolPo.setLongitudes(Float.parseFloat(row.getCell(8).getStringCellValue()));
+        schoolPo.setSchoolProperty(this.schooPropertysList.stream().filter(obj -> obj.getItemName().equals(row.getCell(9).getStringCellValue())).findAny().orElse(null).getItemID());
+        schoolPo.setSequence(StringUtils.isEmpty(row.getCell(10).getStringCellValue()) ? null : Integer.parseInt(row.getCell(10).getStringCellValue()));
+        schoolPo.setRecommendLabel(StringUtils.isEmpty(row.getCell(11).getStringCellValue()) ? null : row.getCell(11).getStringCellValue());
+        schoolPo.setEnrollmentScore(StringUtils.isEmpty(row.getCell(13).getStringCellValue()) ? null : BigDecimal.valueOf(Long.parseLong(row.getCell(13).getStringCellValue())));
+        schoolPo.setFeatureLabel(row.getCell(14).getStringCellValue());
+        schoolPo.setSchoolInfo(row.getCell(15).getStringCellValue());
+        schoolPo.setHeadMasterInfo(row.getCell(16).getStringCellValue());
+        schoolPo.setTeachersInfo(row.getCell(17).getStringCellValue());
+        schoolPo.setFacilitiesInfo(row.getCell(18).getStringCellValue());
+        schoolPo.setAwardsInfo(row.getCell(19).getStringCellValue());
+        schoolPo.setSchoolFeature(row.getCell(20).getStringCellValue());
+        schoolPo.setTrafficInfo(row.getCell(21).getStringCellValue());
+        schoolPo.setEnrollmentTel(row.getCell(22).getStringCellValue());
+        schoolPo.setCityID(appConfig.getCityInfoId());
+        //封装学校请求参数添加
+        AddSchoolRequest addSchoolRequest = new AddSchoolRequest();
+        addSchoolRequest.setModel(schoolPo);
+        DataResult<Boolean> result = new DataResult<Boolean>();
+        restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_ADDSCHOOL,addSchoolRequest,result.getClass());
+
+        //获取主键schoolID
+        SearchSchoolRequest searchSchoolRequest = new SearchSchoolRequest();
+        searchSchoolRequest.setSchoolNameMatch(schoolPo.getSchoolName());
+        searchSchoolRequest.setPageIndex(1);
+        searchSchoolRequest.setPageSize(10);
+        DataResult<PageInfo<SchoolPo>>  resultSchoolPo = new DataResult<PageInfo<SchoolPo>>();
+        resultSchoolPo= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_SEARCHSCHOOL,searchSchoolRequest,resultSchoolPo.getClass());
+        List<SchoolPo> schoolPos = JSON.parseObject(JSON.toJSONString(resultSchoolPo)).getJSONObject("result").getJSONArray("list").toJavaList(SchoolPo.class);
+        //赋值招生简章
+        SchoolAdmissionsPo schoolAdmissionsPo = new SchoolAdmissionsPo();
+        schoolAdmissionsPo.setGuideYear(Integer.parseInt(row.getCell(12).getStringCellValue()));
+        schoolAdmissionsPo.setDescription(row.getCell(23).getStringCellValue());
+        schoolAdmissionsPo.setSchoolID(schoolPos.get(0).getSchoolID());
+        //封装招生简章请求参数
+        AddSchoolAdmissionsRequest admissionsRequest = new AddSchoolAdmissionsRequest();
+        admissionsRequest.setModel(schoolAdmissionsPo);
+        //添加招生简章
+        restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_ADDADMISSIONS,admissionsRequest,result.getClass());
+        //添加对应小区
+        String[] estateIds = row.getCell(24).getStringCellValue().split(",");
+
+//        for (int i = 0; i < estateIds.length; i++) {
+//            EditEstateSchoolRequest editEstateSchoolRequest = new EditEstateSchoolRequest();
+//            editEstateSchoolRequest.setEstateId(Integer.parseInt(estateIds[i]));
+//            editEstateSchoolRequest.setSchoolIds();
+//        }
+//
+//        result= restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_EDITESTATESCHOOLS,editEstateSchoolRequest,result.getClass());
+
     }
+
+    public void initData(){
+        if(this.districtList == null){
+            GetAllDistrictRequest request = new GetAllDistrictRequest();
+            request.setDistrictNameMatch("");
+            DataResult<List<DistrictPo>> result = new DataResult<List<DistrictPo>>();
+            result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_GETALLDISTRICT, request, result.getClass());
+            JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(result));
+            this.districtList = jsonObject.getJSONArray("result").toJavaList(DistrictPo.class);
+        }
+        if(this.schoolTypeList == null){
+            SearchEnumItemRequest request = new SearchEnumItemRequest();
+            request.setEnumId(6);
+            DataResult<List<EnumItemPo>> result = new DataResult<List<EnumItemPo>>();
+            result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
+            JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(result));
+            this.schoolTypeList = jsonObject.getJSONArray("result").toJavaList(EnumItemPo.class);
+        }
+
+        if(this.schoolGradeList == null){
+            SearchEnumItemRequest request = new SearchEnumItemRequest();
+            request.setEnumId(7);
+            DataResult<List<EnumItemPo>> result = new DataResult<List<EnumItemPo>>();
+            result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
+            JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(result));
+            this.schoolGradeList = jsonObject.getJSONArray("result").toJavaList(EnumItemPo.class);
+        }
+        if(this.schooPropertysList == null){
+            SearchEnumItemRequest request = new SearchEnumItemRequest();
+            request.setEnumId(8);
+            DataResult<List<EnumItemPo>> result = new DataResult<List<EnumItemPo>>();
+            result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
+            JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(result));
+            this.schooPropertysList = jsonObject.getJSONArray("result").toJavaList(EnumItemPo.class);
+        }
+        if (this.gscopeList == null) {
+            SearchGscopeRequest request = new SearchGscopeRequest();
+            request.setPageIndex(0);
+            request.setPageSize(999);
+            DataResult<PageInfo<Map<String,Object>>> result = new DataResult<PageInfo<Map<String,Object>>>();
+            result = restTemplateUtils.post(HdcServiceUrls.URL_GSCOPE_SEARCHGSCOPE, request, result.getClass());
+            JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(result));
+            this.gscopeList = jsonObject.getJSONObject("result").getJSONArray("list").toJavaList(GscopePo.class);
+        }
+
+    }
+
+
 }

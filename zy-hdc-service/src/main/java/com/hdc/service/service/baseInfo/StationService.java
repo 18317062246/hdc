@@ -59,7 +59,6 @@ public class StationService {
     /**
      * 根据ID更新地铁站信息
      */
-    @Transactional
     public Integer updateStation(UpdateStationRequest request) {
         CheckStationNameRequest checkStationNameRequest = new CheckStationNameRequest();
         checkStationNameRequest.setLineId(request.getModel().getLineID());
@@ -104,7 +103,6 @@ public class StationService {
     /**
      * 根据地铁站ID列表批量删除地铁站
      */
-    @Transactional
     public Integer batchDeleteStation(BatchDeleteStationRequest request) {
         Integer integer = stationDao.batchDeleteStation(request);
         operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Delete,"地铁点:" + request.getStationIdList().toString());

@@ -43,7 +43,7 @@ public interface EstateMapper {
     /**
      * 判断楼盘是否存在
      */
-    Integer existsEstate(@Param("cityId") Integer cityID, @Param("districtID") Integer districtID, @Param("estateName") String estateName, @Param("estateId") Integer estateId, @Param("isBigEstate") Boolean isBigEstate);
+    Integer existsEstate(@Param("cityId") Integer cityID, @Param("districtID") Integer districtID, @Param("estateName") String estateName, @Param("estateId") Integer estateId);
 
     /**
      * 根据学校id获取关联栋座的小区信息
@@ -54,6 +54,7 @@ public interface EstateMapper {
      * 根据楼盘id获取楼盘小区图片 栋座图片信息
      */
     List<EstateImgPo> getEstateImgByEstateId(Integer estateId);
+
     List<EstateImgPo> getEstateImgByAPlusID(String aPlusID);
 
     /**
@@ -184,4 +185,9 @@ public interface EstateMapper {
      * 获取楼盘优势
      */
     String getEstateAdvantage(Integer estateID);
+
+    /**
+     * 获取关联楼盘
+     */
+    List<SimpleEstatePo> getSubEstateByParentId(Integer parentEstateId);
 }

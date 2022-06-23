@@ -13,7 +13,6 @@ import com.hdc.service.dao.baseInfo.StoreDao;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 /**
  * 门店服务
@@ -49,7 +48,6 @@ public class StoreService {
     /**
      * 根据门店id删除门店信息
      */
-    @Transactional
     public Integer deleteStore(DeleteStoreRequest request) {
         Integer integer = storeDao.deleteStore(request);
         operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Store, OpertionTypeEnum.Delete, "添加门店ID:"+request.getStoreId());
@@ -60,7 +58,6 @@ public class StoreService {
     /**
      * 添加门店信息
      */
-    @Transactional
     public Integer addStore(AddStoreRequest request) {
         CheckStoreNameRequest checkStoreNameRequest = new CheckStoreNameRequest();
         checkStoreNameRequest.setStoreId(request.getModel().getStoreID());
@@ -79,7 +76,6 @@ public class StoreService {
     /**
      * 修改门店信息
      */
-    @Transactional
     public Integer updateStore(UpdateStoreRequest request) {
         CheckStoreNameRequest checkStoreNameRequest = new CheckStoreNameRequest();
         checkStoreNameRequest.setStoreId(request.getModel().getStoreID());
