@@ -29,8 +29,6 @@ import java.util.stream.Collectors;
 public class StoreDao implements IBaseDao<StorePo, Integer> {
     @Resource
     private StoreMapper storeMapper;
-    @Resource
-    private AuthUserUtils authUserUtils;
 
     /**
      * 添加门店信息

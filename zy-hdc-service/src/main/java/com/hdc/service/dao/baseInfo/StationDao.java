@@ -27,8 +27,6 @@ import java.util.List;
 public class StationDao implements IBaseDao<StationPo, Integer> {
     @Resource
     private StationMapper stationMapper;
-    @Resource
-    private AuthUserUtils authUserUtils;
 
     /**
      * 添加地铁点信息

@@ -1,0 +1,24 @@
+package com.hdc.service.dao.baseInfo;
+
+import com.baomidou.dynamic.datasource.annotation.DS;
+import com.hdc.entity.po.baseInfo.ErrorLogPo;
+import com.hdc.service.mapper.ErrorLogMapper;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Component;
+
+import javax.annotation.Resource;
+
+@Slf4j
+@Component
+@DS("hdc")
+public  class ErrorLogDao {
+    @Resource
+    private ErrorLogMapper errorLogMapper;
+
+    /**
+     * 添加错误日志
+     * */
+    public Integer addErrorLog(ErrorLogPo po){
+        return errorLogMapper.addErrorLog(po);
+    }
+}

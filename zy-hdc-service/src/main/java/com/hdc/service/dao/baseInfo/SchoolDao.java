@@ -27,8 +27,6 @@ import java.util.stream.Collectors;
 public class SchoolDao implements IBaseDao<SchoolPo, Integer> {
     @Resource
     private SchoolMapper schoolMapper;
-    @Resource
-    private AuthUserUtils authUserUtils;
 
     @Override
     public SchoolPo insert(SchoolPo t) {

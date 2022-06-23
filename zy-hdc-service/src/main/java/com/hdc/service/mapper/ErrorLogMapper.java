@@ -1,0 +1,15 @@
+package com.hdc.service.mapper;
+
+import com.hdc.entity.po.baseInfo.ErrorLogPo;
+import org.springframework.stereotype.Repository;
+
+/**
+ * 错误日志
+ * */
+@Repository
+public interface ErrorLogMapper {
+    /**
+     * 添加错误日志
+     * */
+    Integer addErrorLog(ErrorLogPo po);
+}

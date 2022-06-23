@@ -2,20 +2,44 @@ package com.hdc.service.handler;
 
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.ResultCode;
+import com.hdc.entity.po.baseInfo.ErrorLogPo;
+import com.hdc.service.service.baseInfo.ErrorLogService;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 
 @Slf4j
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
+    @Autowired
+    private ErrorLogService errorLogService;
+
     @ResponseBody
     @ExceptionHandler(Exception.class)
-    public DataResult<Object> globalException(HttpServletResponse response, Exception ex) {
+    public DataResult<Object> globalException(HttpServletResponse response, Exception ex, HttpServletRequest req) {
+        try {
+            ErrorLogPo po = new ErrorLogPo();
+            po.setException(ex.getMessage());
+            StringBuilder builder = new StringBuilder();
+            for (StackTraceElement info : ex.getStackTrace()) {
+                builder.append(info.toString()+"\r\n");
+            }
+            po.setStacktrace(builder.toString());
+            po.setRequest(json(req));
+            po.setOperationName(req.getRequestURI());
+            errorLogService.addErrorLog(po);
+        } catch (Exception ex1) {
+            log.info(ex1.getMessage());
+        }
         if (ex instanceof RuntimeException) {
             if (ex.getCause() == null) {
                 log.info("RuntimeException" + ex.getMessage());
@@ -28,6 +52,18 @@ public class GlobalExceptionHandler {
         }
         log.info("GlobalExceptionHandler" + ex.getMessage());
         log.info("错误代码：" + response.getStatus());
+
         return DataResult.Fail(ResultCode.GlobalException, "GlobalExceptionHandler:" + ex.getMessage());
+    }
+
+    public String json(HttpServletRequest request) throws IOException {
+        BufferedReader streamReader = new BufferedReader(new InputStreamReader(request.getInputStream(), "UTF-8"));
+        StringBuilder sb = new StringBuilder();
+        String inputStr;
+        while ((inputStr = streamReader.readLine()) != null) {
+            sb.append(inputStr);
+        }
+        streamReader.close();
+        return sb.toString();
     }
 }

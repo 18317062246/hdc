@@ -1,9 +1,11 @@
 package com.hdc.service;
 
 
+import com.hdc.service.handler.MyFilter;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
@@ -31,5 +33,13 @@ public class ServiceApplication {
 		requestFactory.setReadTimeout(10000 * 50);
 		RestTemplate restTemplate = new RestTemplate(requestFactory);
 		return restTemplate;
+	}
+	@Bean
+	public FilterRegistrationBean<MyFilter> Filters() {
+		FilterRegistrationBean<MyFilter> registrationBean = new FilterRegistrationBean<MyFilter>();
+		registrationBean.setFilter(new MyFilter());
+		registrationBean.addUrlPatterns("/*");
+		registrationBean.setName("MyFilter");
+		return registrationBean;
 	}
 }
