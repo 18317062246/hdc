@@ -687,4 +687,8 @@ public class EstatePo {
      * 官网名称
      **/
     public String estateWebName;
+    /**
+     * 操作来源  楼盘框架操作传下 EstateFrame
+     **/
+    public String OperationSource;
 }
