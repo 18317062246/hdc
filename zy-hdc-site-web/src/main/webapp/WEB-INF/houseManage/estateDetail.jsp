@@ -92,10 +92,10 @@
                                             <el-button type="danger" size="mini" @click="editEstate" v-else>编辑</el-button>
                                         </el-col>
                                     </el-row>
-                                    <el-form :model="estateFrom" :disabled="isEstateFromDisabled" ref="estateFromRef" label-width="auto">
+                                    <el-form :model="estateFrom" :rules="gkxxCheck" :disabled="isEstateFromDisabled" :ref="estateFrom" label-width="auto">
                                         <el-row :gutter="20">
                                             <el-col :span="5">
-                                                <el-form-item label="建筑类型:">
+                                                <el-form-item label="建筑类型:" prop="architectureType">
                                                     <el-select v-model="estateFrom.architectureType" clearable placeholder="请选择">
                                                         <el-option
                                                                 v-for="item in architectureTypes"
@@ -120,14 +120,14 @@
                                             </el-col>
                                             <el-col :span="5">
                                                 <el-form-item label="建筑面积:">
-                                                    <el-input v-model="estateFrom.buildingArea">
+                                                    <el-input type="number" min="0" v-model="estateFrom.buildingArea">
                                                         <template slot="append">平</template>
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
                                                 <el-form-item label="占地面积:">
-                                                    <el-input v-model="estateFrom.coverArea">
+                                                    <el-input type="number" min="0" v-model="estateFrom.coverArea">
                                                         <template slot="append">平</template>
                                                     </el-input>
                                                 </el-form-item>
@@ -145,18 +145,25 @@
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
-                                                <el-form-item label="产权年限:">
-                                                    <el-input v-model="estateFrom.propertyRightYears" placeholder="请输入内容"></el-input>
+                                                <el-form-item label="产权年限:" prop="propertyRightYears">
+                                                    <el-select v-model="estateFrom.propertyRightYears" clearable placeholder="请选择">
+                                                        <el-option label=10 value=10></el-option>
+                                                        <el-option label=15 value=15></el-option>
+                                                        <el-option label=20 value=20></el-option>
+                                                        <el-option label=40 value=40></el-option>
+                                                        <el-option label=50 value=50></el-option>
+                                                        <el-option label=70 value=70></el-option>
+                                                    </el-select>
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
                                                 <el-form-item label="车位数量:">
-                                                    <el-input v-model="estateFrom.parkingSpace" placeholder="请输入内容"></el-input>
+                                                    <el-input type="number" min="0" v-model="estateFrom.parkingSpace" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
                                                 <el-form-item label="停车费:">
-                                                    <el-input v-model="estateFrom.parkingFee">
+                                                    <el-input type="number" min="0" v-model="estateFrom.parkingFee">
                                                         <template slot="append">元/月</template>
                                                     </el-input>
                                                 </el-form-item>
@@ -169,33 +176,33 @@
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
-                                                <el-form-item label="绿化率:">
-                                                    <el-input v-model="estateFrom.greeningRate" placeholder="请输入内容">
+                                                <el-form-item label="绿化率:" prop="greeningRate">
+                                                    <el-input type="number" min="0" v-model="estateFrom.greeningRate" placeholder="请输入内容">
                                                         <template slot="append">%</template>
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
-                                                <el-form-item label="容积率:">
-                                                    <el-input v-model="estateFrom.floorRate" placeholder="请输入内容">
+                                                <el-form-item label="容积率:" prop="floorRate">
+                                                    <el-input type="number" min="0" v-model="estateFrom.floorRate" placeholder="请输入内容">
                                                         <template slot="append">%</template>
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
                                                 <el-form-item label="经度:">
-                                                    <el-input v-model="estateFrom.longitudes" placeholder="请输入内容"></el-input>
+                                                    <el-input type="number" min="0" v-model="estateFrom.longitudes" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
                                         <el-row :gutter="20">
                                             <el-col :span="5">
                                                 <el-form-item label="纬度:">
-                                                    <el-input v-model="estateFrom.latitudes" placeholder="请输入内容"></el-input>
+                                                    <el-input type="number" min="0" v-model="estateFrom.latitudes" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
-                                                <el-form-item label="物业公司:">
+                                                <el-form-item label="物业公司:" prop="propertyCompany">
                                                     <el-input v-model="estateFrom.propertyCompany" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
@@ -205,8 +212,8 @@
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
-                                                <el-form-item label="管理费:">
-                                                    <el-input v-model="estateFrom.propertyManagementFeeDesc" placeholder="请输入内容">
+                                                <el-form-item label="管理费:" prop="propertyManagementFeeDesc">
+                                                    <el-input type="number" min="0" v-model="estateFrom.propertyManagementFeeDesc" placeholder="请输入内容">
                                                         <template slot="append">元/m²/月</template>
                                                     </el-input>
                                                 </el-form-item>
@@ -226,7 +233,7 @@
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
-                                                <el-form-item label="用水类型:">
+                                                <el-form-item label="用水类型:" prop="waterType">
                                                     <el-select v-model="estateFrom.waterType" clearable placeholder="请选择">
                                                         <el-option label="民水" value="民水"></el-option>
                                                         <el-option label="商水" value="商水"></el-option>
@@ -234,7 +241,7 @@
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
-                                                <el-form-item label="用电类型:">
+                                                <el-form-item label="用电类型:" prop="electricityType">
                                                     <el-select v-model="estateFrom.electricityType" clearable placeholder="请选择">
                                                         <el-option label="民电" value="民电"></el-option>
                                                         <el-option label="商电" value="商电"></el-option>
@@ -349,14 +356,14 @@
                                             </el-col>
                                             <el-col :span="5">
                                                 <el-form-item label="商业总层:">
-                                                    <el-input v-model="estateFrom.uplinkInfo.businessFloorAll" placeholder="请输入内容">
+                                                    <el-input type="number" min="0" v-model="estateFrom.uplinkInfo.businessFloorAll" placeholder="请输入内容">
                                                         <template slot="append">层</template>
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
                                                 <el-form-item label="标准层高:">
-                                                    <el-input v-model="estateFrom.uplinkInfo.floorHight" placeholder="请输入内容">
+                                                    <el-input type="number" min="0" v-model="estateFrom.uplinkInfo.floorHight" placeholder="请输入内容">
                                                         <template slot="append">米</template>
                                                     </el-input>
                                                 </el-form-item>
@@ -365,7 +372,7 @@
                                         <el-row :gutter="20">
                                             <el-col :span="5">
                                                 <el-form-item label="标准层面积:">
-                                                    <el-input v-model="estateFrom.uplinkInfo.floorArea" placeholder="请输入内容">
+                                                    <el-input type="number" min="0" v-model="estateFrom.uplinkInfo.floorArea" placeholder="请输入内容">
                                                         <template slot="append">平</template>
                                                     </el-input>
                                                 </el-form-item>
@@ -1376,6 +1383,32 @@
                         { required: true, message: '户型名为必填项', trigger: 'blur' }
                     ]
                 },
+                gkxxCheck: {
+                    architectureType: [
+                        { required: true, message: '建筑类型为必填项', trigger: 'change' }
+                    ],
+                    propertyRightYears: [
+                        { required: true, message: '产权年限为必填项', trigger: 'change' }
+                    ],
+                    greeningRate: [
+                        { required: true, message: '绿化率为必填项', trigger: 'blur' }
+                    ],
+                    floorRate: [
+                        { required: true, message: '容积率为必填项', trigger: 'blur' }
+                    ],
+                    propertyCompany: [
+                        { required: true, message: '物业公司为必填项', trigger: 'blur' }
+                    ],
+                    propertyManagementFeeDesc: [
+                        { required: true, message: '管理费为必填项', trigger: 'blur' }
+                    ],
+                    waterType: [
+                        { required: true, message: '用水类型为必填项', trigger: 'change' }
+                    ],
+                    electricityType: [
+                        { required: true, message: '用电类型为必填项', trigger: 'change' }
+                    ]
+                }
             }
         },
 
@@ -1396,42 +1429,49 @@
                 this.isEstateFromDisabled = false;
             },
             saveEstate(model) {
-                this.isDisabled = true;
-                // being 处理地铁线路数据
-                model.estateStations.forEach((k,index) => {
-                    model.stationIds.push(k.stationID)
-                })
-                // end
-                let datas = {
-                    model
-                }
-                console.log(datas);
-                const url = '/estatemanage/editEstate';
-                axios.post(url, datas).then(
-                    response => {
-                        let data = response.data;
-                        if (data.resultNo == 0) {
-                            this.isDisabled = false;
-                            this.isEstateFromDisabled = true;
-                            this.$message({
-                                message: '保存成功',
-                                type: 'success',
-                                duration: 800,
-                                onClose:()=> {
-                                    this.getEstateById();
-                                }
-                            });
-                        } else {
-                            this.isDisabled = false;
-                            this.$message.error(data.message);
+                this.$refs[model].validate((valid) => {
+                    if (valid) {
+                        this.isDisabled = true;
+                        // being 处理地铁线路数据
+                        model.estateStations.forEach((k,index) => {
+                            model.stationIds.push(k.stationID)
+                        })
+                        // end
+                        let datas = {
+                            model
                         }
+                        console.log(datas);
+                        const url = '/estatemanage/editEstate';
+                        axios.post(url, datas).then(
+                            response => {
+                                let data = response.data;
+                                if (data.resultNo == 0) {
+                                    this.isDisabled = false;
+                                    this.isEstateFromDisabled = true;
+                                    this.$message({
+                                        message: '保存成功',
+                                        type: 'success',
+                                        duration: 800,
+                                        onClose:()=> {
+                                            this.getEstateById();
+                                        }
+                                    });
+                                } else {
+                                    this.isDisabled = false;
+                                    this.$message.error(data.message);
+                                }
+                            }
+                        ).catch(
+                            response => {
+                                this.isDisabled = false;
+                                this.$message.error('请求失败');
+                            },
+                        );
+                    } else {
+                        console.log('error submit!!');
+                        return false;
                     }
-                ).catch(
-                    response => {
-                        this.isDisabled = false;
-                        this.$message.error('请求失败');
-                    },
-                );
+                });
             },
 
             getEstateById() {
@@ -1469,7 +1509,6 @@
                             if (data.result.stationIds == null) {
                                 data.result.stationIds = []
                             };
-
                             // 查询地铁线路信息为空默认展示一条记录
                             if (data.result.estateStations.length == 0) {
                                 data.result.estateStations.push({
@@ -1482,6 +1521,7 @@
                                 })
                             }
                             this.estateFrom = data.result;
+                            this.estateFrom.heatingType = this.estateFrom.heatingType == 0 ? '' : this.estateFrom.heatingType;
                         } else {
                             this.$message.error(data.message);
                         }
