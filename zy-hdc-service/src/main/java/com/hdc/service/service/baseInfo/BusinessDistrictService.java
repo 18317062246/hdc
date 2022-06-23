@@ -43,7 +43,7 @@ public class BusinessDistrictService {
         BusinessDistrictPo result = null;
         try {
             result = businessDistrictDao.insert(request.getModel());
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District,
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.BusinessDistrict,
                     OpertionTypeEnum.Add, String.format("新增业务行政区%s。", request.getModel().getBusinessDistrictName()));
 
 
@@ -89,7 +89,7 @@ public class BusinessDistrictService {
             operationLogContent.append("业务行政区名称由" + businessDistrictInDb.getBusinessDistrictName() + "变更为" + businessDistrictPo.getBusinessDistrictName());
         }
         if (operationLogContent.toString().length() > 0) {
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District, OpertionTypeEnum.Change,
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.BusinessDistrict, OpertionTypeEnum.Change,
                     operationLogContent.toString());
         }
         return result>0;
@@ -144,7 +144,7 @@ public class BusinessDistrictService {
             throw new RuntimeException(ResultCode.BusinessDistrictNotDelete.getCode().toString(), throwable);
         }
         Integer result = businessDistrictDao.markForDelete(request.getBusinessDistrictId());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District,
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.BusinessDistrict,
                 OpertionTypeEnum.Delete, String.format("删除业务行政区%s。", businessDistrict.getBusinessDistrictName()));
 
         return result>0;

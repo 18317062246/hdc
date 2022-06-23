@@ -198,7 +198,10 @@ public class SchoolService {
         if (CollectionUtils.isEmpty(request.getSchoolImages())) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
-        return schoolDao.addOrUpdateSchoolImage(request.getSchoolImages());
+        boolean result = schoolDao.addOrUpdateSchoolImage(request.getSchoolImages());
+        operationLogService.insert(FunctionModuleEnum.SchoolManager, OperationItemEnum.SchoolInfo,
+                OpertionTypeEnum.Change, String.format("更新学校图片 %s。", request.getSchoolImages().get(0).getSchoolID()));
+        return result;
     }
 
     /**
