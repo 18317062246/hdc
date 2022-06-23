@@ -408,7 +408,7 @@ var bindPropertyUsage=function (obj) {
 
 
 
-var bindEstate=function(obj,isBigEstate,bigestateID,max){
+var bindEstate=function(obj,isBigEstate,bigestateIDs,max){
     ajaxPagingResult($,"/bigestate/info/list",{
         "pageIndex": 1,
         "pageSize": 10000,
@@ -422,11 +422,12 @@ var bindEstate=function(obj,isBigEstate,bigestateID,max){
             search:true,
             csvDispCount :  3
         });
-        if(bigestateID!=null){
-            console.log("aaa"+bigestateID)
-            $(obj)[0].sumo.selectItem(bigestateID.toString());
+        if(bigestateIDs!=null){
+            console.log("aaa"+bigestateIDs)
+            $(bigestateIDs).each(function (index,item) {
+                $(obj)[0].sumo.selectItem(item.toString());
+            })
         }
-
     })
 }
 

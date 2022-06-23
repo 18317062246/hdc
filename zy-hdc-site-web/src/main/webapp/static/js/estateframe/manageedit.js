@@ -15,7 +15,7 @@ $(function () {
     else {
         bindCity(false,null,$("select[name='cityID']")[0]);
         //bindCommunity(bigestateID);
-        bindEstate($(".estateSumo"),true,bigestateID);
+        bindEstate($(".estateSumo"),true,[bigestateID]);
         if(bigestateID!=null){
             queryCommunityDetail(bigestateID, function (data) {
                 renderCommunityDetail(data);
@@ -106,7 +106,7 @@ var render=function (data){
     if(data.result.parentEstateID!=null){
         bigestateID=data.result.parentEstateID;
     }
-    bindEstate($(".estateSumo"),true,bigestateID);
+    bindEstate($(".estateSumo"),true,[bigestateID]);
     //bindCommunity(bigestateID);
 
     $('#cbx1').prop("checked", data.result.cbx1);
