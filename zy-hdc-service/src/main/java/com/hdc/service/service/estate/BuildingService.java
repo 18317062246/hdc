@@ -95,7 +95,7 @@ public class BuildingService {
         }
 
         String logDetail = String.format("%s-%s新增%s。", estatePo.getEstateCode(), estatePo.getEstateName(), building.getBuildingName());
-        operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Add, logDetail);
+        operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Add, logDetail);
         return result.getBuildingID();
     }
     /**
@@ -165,7 +165,7 @@ public class BuildingService {
                 }
             }
             String logDetail = String.format("%s-%s栋座由%s变更为%s。", estate.getEstateCode(), estate.getEstateName(), oldBuilding.getBuildingName(), building.getBuildingName());
-            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logDetail);
+            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logDetail);
         }
         return result > -1;
     }
@@ -259,7 +259,7 @@ public class BuildingService {
                 String logDetail = String.format("%s-%s新增%s。", estate.getEstateCode(), estate.getEstateName(), x.getBuildingName());
                 logList.add(logDetail);
             });
-            operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Add, logList);
+            operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Add, logList);
             return true;
         } else {
             return false;
@@ -303,7 +303,7 @@ public class BuildingService {
                 String logDetail = String.format("%s-%s新增%s。", estate.getEstateCode(), estate.getEstateName(), x);
                 logList.add(logDetail);
             });
-            operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Add, logList);
+            operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Add, logList);
             return true;
         } else {
             return false;
@@ -340,7 +340,7 @@ public class BuildingService {
             logList.add(String.format("删除%s-%s-%s。", estate.getEstateCode(), estate.getEstateName(), x.getBuildingName()));
         });
         int result = buildingDao.deleteBuilding(request.getIds());
-        operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Delete, logList);
+        operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Delete, logList);
         return result > -1;
     }
 
@@ -379,7 +379,7 @@ public class BuildingService {
             logList.add(String.format("转移%s-%s-%s到%s-%s。", originEstate.getEstateCode(), originEstate.getEstateName(), x.getBuildingName(), targetEstate.getEstateCode(), targetEstate.getEstateName()));
         });
         Integer result = buildingDao.batchTransferBuilding(request.getBuildingIds(), originEstateId, request.getTargetEstateId());
-        operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Transfer, logList);
+        operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Transfer, logList);
         return result > -1;
     }
 
@@ -440,7 +440,7 @@ public class BuildingService {
             logList.add(logDetail);
         }
         Integer result = buildingDao.batchMergeBuilding(request.getOriginBuildingIds(), request.getTargetBuildingIds(), request.getOriginEstateId(), request.getTargetEstateId());
-        operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Merge, logList);
+        operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Merge, logList);
         return true;
     }
 
@@ -486,9 +486,9 @@ public class BuildingService {
 
         Integer result = buildingDao.batchSetLockBuilding(batchLockBuildingPo);
         if (isBan) {
-            operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Lock, logList);
+            operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Lock, logList);
         } else {
-            operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.BuildUnit, OpertionTypeEnum.Unlock, logList);
+            operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Unlock, logList);
         }
         return result > -1;
     }

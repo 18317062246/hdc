@@ -457,14 +457,9 @@ public class EstateService {
         }
 //        List<Integer> inUseHouseTypeImgs = estateDao.getInUseHouseTypeImgByEstateId(request.getEstateId());
 //        List<Integer> intersect = request.getHouseTypeImgs().stream().map((x) -> x.getHouseTypeImgID()).collect(Collectors.toList());
-//        if (inUseHouseTypeImgs == null || inUseHouseTypeImgs.size()==0 || intersect.size() != inUseHouseTypeImgs.size()) {
+//        if (intersect.size() != inUseHouseTypeImgs.size()) {
 //            throw new RuntimeException(ResultCode.EstateHouseTypeImgsInUse.getCode().toString());
 //        }
-        List<HouseTypeImgPo> imgPos = estateDao.getHouseTypeImgByEstateId(request.getEstateId());
-        List<String> houseTypeNames =  request.getHouseTypeImgs().stream().map(HouseTypeImgPo :: getHouseTypeName).collect(Collectors.toList());
-        if (imgPos.stream().anyMatch(h -> houseTypeNames.contains(h.getHouseTypeName()))) {
-            throw new RuntimeException(ResultCode.EstateExistsHouseTypeImgs.getCode().toString());
-        }
         Integer result = estateDao.batchInsertHouseTypeImg(request.getEstateId(), request.getHouseTypeImgs());
         return result > -1;
     }
@@ -477,9 +472,6 @@ public class EstateService {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         List<HouseTypeImgPo> imgPos = estateDao.getHouseTypeImgByEstateId(request.getHouseTypeImg().getEstateID());
-//        if (CollectionUtils.isEmpty(imgPos)) {
-//            throw new RuntimeException(ResultCode.EstateExistsHouseTypeImgs.getCode().toString());
-//        }
         if (imgPos.stream().anyMatch(h -> h.getHouseTypeName().equals(request.getHouseTypeImg().getHouseTypeName()))) {
             throw new RuntimeException(ResultCode.EstateExistsHouseTypeImgs.getCode().toString());
         }
@@ -766,7 +758,7 @@ public class EstateService {
             List<String> logDetail = estateDao.importEstate(request.getEstatePos());
             //写日志
             if (logDetail.size() > 0) {
-                operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.ImportEstateData, OpertionTypeEnum.Import, logDetail);
+                operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImportInfo, OpertionTypeEnum.Import, logDetail);
             }
         }
         result.setResult(true);

@@ -2,34 +2,22 @@ package com.hdc.entity.enums;
 
 public enum OpertionTypeEnum {
     /**
-     * 转移
-     */
-    Transfer("Transfer", "转移", 40),
-
-    /**
      * 新增
      */
     Add("Add", "新增", 10),
 
     /**
-     * 恢复
-     */
-    Recovery("Recovery", "恢复", 110),
-
-    /**
      * 变更
      */
     Change("Change", "变更", 20),
-
     /**
      * 删除
      */
     Delete("Delete", "删除", 30),
-
     /**
-     * 导出
+     * 转移
      */
-    Export("Export", "导出", 100),
+    Transfer("Transfer", "转移", 40),
 
     /**
      * 合并
@@ -55,20 +43,20 @@ public enum OpertionTypeEnum {
      * 导入
      */
     Import("Import", "导入", 90),
-
     /**
-     * 取消关联
+     * 导出
      */
-    CancelRelated("CancelRelated", "取消关联", 120),
-
+    Export("Export", "导出", 100),
     /**
-     * 关联户型图
+     * 恢复
      */
-    RelatedFamilyDiagram("RelatedFamilyDiagram", "关联户型图", 130),
+    Recovery("Recovery", "恢复", 110),
     /**
      * 编辑
      */
     Edit("Edit", "编辑", 140),
+
+
     ;
 
     private Integer value;

@@ -51,7 +51,14 @@
                                     <div>首字母缩写：{{ estateFrom.estateNameFirstPY }}</div>
                                     <div>总户数：{{ estateFrom.propertyNumber }}</div>
                                     <div>房号规则：{{ estateFrom.roomNoRule }}</div>
-                                    <div>行家对应：</div>
+                                    <div>行家对应：
+                                        <span style="margin-right: 15px"
+                                              v-for="(item,index) in estateFrom.estatePeerCompanyEstates"
+                                              :key="index"
+                                              v-if="item.enumDescription=='行家楼盘'">
+                                            {{item.itemName}}：  {{item.peerEstate}}
+                                        </span>
+                                    </div>
                                 </div>
                                 <div class="middle-two">
                                     <div>官网名称：{{ estateFrom.estateWebName }}</div>
@@ -70,8 +77,11 @@
                             <div class="middle-bottom">
                                 <div class="title-one">端口房源对应名称</div>
                                 <div class="title-two">
-                                    <span style="margin-right: 15px" v-for="(item,index) in estateFrom.estatePeerCompanyEstates" :key="index">
-                                        {{item.peerEstate}}
+                                    <span style="margin-right: 15px"
+                                          v-for="(item,index) in estateFrom.estatePeerCompanyEstates"
+                                          :key="index"
+                                          v-if="item.enumDescription=='端口配置'">
+                                        {{item.itemName}}：  {{item.peerEstate}}
                                     </span>
                                 </div>
                                 <div>
@@ -192,6 +202,7 @@
                                             <el-col :span="5">
                                                 <el-form-item label="经度:">
                                                     <el-input type="number" min="0" v-model="estateFrom.longitudes" placeholder="请输入内容"></el-input>
+                                                    <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
@@ -673,11 +684,11 @@
                             </el-tabs>
                         </div>
                         <el-dialog :title="buildingForm.buildingName" :visible.sync="buildingInfoVisible">
-                            <el-form :model="buildingForm" :ref="buildingForm">
-                                <el-form-item label="栋座产证名" :label-width="formLabelWidth">
+                            <el-form :model="buildingForm" :ref="buildingForm" :label-width="formLabelWidth">
+                                <el-form-item label="栋座产证名">
                                     <el-input v-model="buildingForm.certName"></el-input>
                                 </el-form-item>
-                                <el-form-item label="楼梯类型" :label-width="formLabelWidth">
+                                <el-form-item label="楼梯类型">
                                     <el-select v-model="buildingForm.stairType" placeholder="请选择">
                                         <el-option
                                                 v-for="item in stairTypes"
@@ -687,7 +698,7 @@
                                         </el-option>
                                     </el-select>
                                 </el-form-item>
-                                <el-form-item label="建筑类型" :label-width="formLabelWidth">
+                                <el-form-item label="建筑类型">
                                     <el-select v-model="buildingForm.architectureType" placeholder="请选择">
                                         <el-option
                                                 v-for="item in architectureTypes"
@@ -697,14 +708,14 @@
                                         </el-option>
                                     </el-select>
                                 </el-form-item>
-                                <el-form-item label="经度" :label-width="formLabelWidth">
+                                <el-form-item label="经度">
                                     <el-input v-model="buildingForm.longitudes"></el-input>
                                 </el-form-item>
-                                <el-form-item label="纬度" :label-width="formLabelWidth">
+                                <el-form-item label="纬度" >
                                     <el-input v-model="buildingForm.latitudes"></el-input>
                                     <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
                                 </el-form-item>
-                                <el-form-item label="对口学校" :label-width="formLabelWidth">
+                                <el-form-item label="对口学校">
                                     <el-select
                                             v-model="buildingForm.schoolIds"
                                             multiple
@@ -754,22 +765,33 @@
                             </el-table>
                         </el-dialog>
                         <el-dialog :title='buildingFloorForm.floorName + "层"' :visible.sync="buildingFloorInfoVisible">
-                            <el-form :model="buildingFloorForm" :ref="buildingFloorForm" label-position="top">
+                            <el-form :model="buildingFloorForm"
+                                     :ref="buildingFloorForm"
+                                     :label-width="formLabelWidth">
                                 <el-row type="flex">
                                     <el-col>
-                                        <el-form-item label="产权年限" label-width="formLabelWidth">
-                                            <el-input v-model="buildingFloorForm.propertyRightYears" style="width: 70%"></el-input>
+                                        <el-form-item label="产权年限">
+                                            <el-select v-model="buildingFloorForm.propertyRightYears" clearable placeholder="请选择">
+                                                <el-option label=10 value=10></el-option>
+                                                <el-option label=15 value=15></el-option>
+                                                <el-option label=20 value=20></el-option>
+                                                <el-option label=40 value=40></el-option>
+                                                <el-option label=50 value=50></el-option>
+                                                <el-option label=70 value=70></el-option>
+                                            </el-select>
                                         </el-form-item>
                                     </el-col>
                                     <el-col>
-                                        <el-form-item label="层高" label-width="formLabelWidth">
-                                            <el-input v-model="buildingFloorForm.floorHight" style="width: 70%"></el-input>
+                                        <el-form-item label="层高:">
+                                            <el-input type="number" min="0" v-model="buildingFloorForm.floorHight">
+                                                <template slot="append">米</template>
+                                            </el-input>
                                         </el-form-item>
                                     </el-col>
                                 </el-row>
                                 <el-row type="flex">
                                     <el-col>
-                                        <el-form-item label="用水类型" label-width="formLabelWidth">
+                                        <el-form-item label="用水类型">
                                             <el-select v-model="buildingFloorForm.waterType" placeholder="请选择">
                                                 <el-option label="民水" value="民水"></el-option>
                                                 <el-option label="商水" value="商水"></el-option>
@@ -777,7 +799,7 @@
                                         </el-form-item>
                                     </el-col>
                                     <el-col>
-                                        <el-form-item label="用电类型" label-width="formLabelWidth">
+                                        <el-form-item label="用电类型">
                                             <el-select v-model="buildingFloorForm.electricityType" placeholder="请选择">
                                                 <el-option label="民电" value="民电"></el-option>
                                                 <el-option label="商电" value="商电"></el-option>
@@ -787,16 +809,22 @@
                                 </el-row>
                                 <el-row type="flex">
                                     <el-col>
-                                        <el-form-item label="管理费" label-width="formLabelWidth">
-                                            <el-input v-model="buildingFloorForm.propertyManagementFeeDesc" style="width: 70%"></el-input>
+                                        <el-form-item label="管理费:">
+                                            <el-input type="number" min="0" v-model="buildingFloorForm.propertyManagementFeeDesc">
+                                                <template slot="append">元/m²/月</template>
+                                            </el-input>
                                         </el-form-item>
                                     </el-col>
                                     <el-col>
-                                        <el-form-item label="梯户数" label-width="formLabelWidth">
-                                            <el-input v-model="buildingFloorForm.elevatorNumber" style="width: 35%">
+                                        <el-form-item label="梯户数">
+                                            <el-input onkeyup="value=value.replace(/\D|^0/g,'')"
+                                                      v-model="buildingFloorForm.elevatorNumber"
+                                                      style="width: 110px;">
                                                 <template slot="append">梯</template>
                                             </el-input>
-                                            <el-input v-model="buildingFloorForm.elevatorRoomNumber" style="width: 35%">
+                                            <el-input onkeyup="value=value.replace(/\D|^0/g,'')"
+                                                      v-model="buildingFloorForm.elevatorRoomNumber"
+                                                      style="width: 110px;">
                                                 <template slot="append">户</template>
                                             </el-input>
                                         </el-form-item>
@@ -804,13 +832,13 @@
                                 </el-row>
                                 <el-row type="flex">
                                     <el-col>
-                                        <el-form-item label="空调开放时间" label-width="formLabelWidth">
-                                            <el-input v-model="buildingFloorForm.airConditioningOpenTime" style="width: 70%"></el-input>
+                                        <el-form-item label="空调开放时间">
+                                            <el-input v-model="buildingFloorForm.airConditioningOpenTime"></el-input>
                                         </el-form-item>
                                     </el-col>
                                     <el-col>
-                                        <el-form-item label="空调加班费" label-width="formLabelWidth">
-                                            <el-input v-model="buildingFloorForm.airFeeDesc" style="width: 70%"></el-input>
+                                        <el-form-item label="空调加班费">
+                                            <el-input v-model="buildingFloorForm.airFeeDesc"></el-input>
                                         </el-form-item>
                                     </el-col>
                                 </el-row>
@@ -821,8 +849,8 @@
                             </div>
                         </el-dialog>
                         <el-dialog title="绑定对口学校" :visible.sync="estateSchoolVisible">
-                            <el-form :model="schoolForm">
-                                <el-form-item label="学校信息" :label-width="formLabelWidth">
+                            <el-form :model="schoolForm" :label-width="formLabelWidth">
+                                <el-form-item label="学校信息">
                                     <el-select
                                             v-model="schoolForm.schoolID"
                                             multiple
@@ -2171,6 +2199,7 @@
                         const data = response.data;
                         if (data.resultNo == 0) {
                             this.buildingForm = data.result;
+                            this.buildingForm.stairType = this.buildingForm.stairType == 0 ? '' : this.buildingForm.stairType;
                             let buildingSchools = data.result.buildingSchools;
                             if (buildingSchools.length > 0) {
                                 this.estateSchools = buildingSchools;

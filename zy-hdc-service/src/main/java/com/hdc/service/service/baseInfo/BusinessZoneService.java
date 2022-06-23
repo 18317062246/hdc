@@ -125,7 +125,7 @@ public class BusinessZoneService {
             throw new RuntimeException(ResultCode.BusinessZoneNotDelete.getCode().toString(), throwable);
         }
         Integer result = businessZoneDao.markForDelete(request.getZoneId());
-        operationLogService.insert(FunctionModuleEnum.RecycleBin.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Delete, String.format("删除地理片区%s。", businessZone.getZoneName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Delete, String.format("删除地理片区%s。", businessZone.getZoneName()));
 
         return result;
     }
