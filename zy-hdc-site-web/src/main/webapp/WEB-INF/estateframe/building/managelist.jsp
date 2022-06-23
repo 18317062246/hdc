@@ -72,7 +72,7 @@
                                     <th>栋座名称</th>
                                     <th>物业用途</th>
                                     <th>栋座类型</th>
-                                    <th>划盘用途</th>
+<%--                                    <th>划盘用途</th>--%>
                                     <th>起始层</th>
                                     <th>总层数</th>
                                     <th>梯/户</th>
@@ -974,7 +974,7 @@
                         <td class="edit editFloor" buildingid="{{= buildingID}}">{{= buildingName}}</td>
                         <td>{{= propertyUsage}}</td>
                         <td>{{= buildingTypeName}}</td>
-                        <td>{{= estateBusinessType}}</td>
+<%--                        <td>{{= estateBusinessType}}</td>--%>
                         <td>{{= startFloor}}</td>
                         <td class="edit sumFloor" buildingid="{{= buildingID}}">{{= totalFloors}}</td>
                         <td>{{= elevatorNumber}}/{{= elevatorRoomNumber}}</td>

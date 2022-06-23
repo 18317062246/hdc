@@ -51,7 +51,7 @@
                             <el-button type="danger" size="mini" @click="addSchool" plain>新增学校</el-button>
                             <el-button type="danger" size="mini" @click="editSchool" plain>编辑</el-button>
                             <el-button type="danger" size="mini" @click="del" plain>删除</el-button>
-                            <el-button type="danger" size="mini" plain>下载模板</el-button>
+                            <el-button type="danger" size="mini" @click="downLoadTemplate" plain>下载模板</el-button>
                             <el-upload
                                     class="upload-demo"
                                     action=".xls"
@@ -63,7 +63,7 @@
                                     style="display: inline-block;">
                                 <el-button type="danger" size="mini" plain>导入</el-button>
                             </el-upload>
-                            <el-button type="danger" size="mini" plain>导出</el-button>
+                            <el-button type="danger" size="mini" @click="output" plain>导出</el-button>
                         </div>
                         <!-- 下方表格 -->
                         <div class="app-main-middle">
@@ -170,7 +170,25 @@
         },
 
         methods: {
-
+            output(){
+                let datas = {
+                    pageIndex: this.currentPage,
+                    pageSize: this.pageSize,
+                    schoolType:this.schoolType,
+                }
+                let url = "/school/outSchoolExcel?pageIndex="+ this.currentPage
+                    +"&pageSize=" + this.pageSize + "&schoolType=" + this.schoolType;
+                if(this.select == '1' ){
+                    url += "&schoolNameMatch=" + this.keyword;
+                }
+                if(this.select == '2' ){
+                    url += "&districtNameMatch=" + this.keyword;
+                }
+                window.location.href=url;
+            },
+            downLoadTemplate(){
+                window.location.href="/school/downLoadTemplate"
+            },
             beforeUpload(file) {
                 const fileSuffix = file.name.substring(file.name.lastIndexOf(".") + 1);
                 const whiteList = ["xls"];
@@ -249,7 +267,7 @@
                             this.logTableData = result.list;
                             this.logTotal = result.total;
                         }else{
-                            this.$message.error('接口请求失败');
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -346,7 +364,7 @@
                             const result = response.data.result;
                             this.zsjzData = result;
                         }else{
-                            this.$message.error('接口请求失败');
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
@@ -392,7 +410,7 @@
                     }
                 ).catch(
                     response => {
-                        this.$message.error('删除失败');
+                        this.$message.error(data.message);
                     },
                 );
                 this.deletes = false;
@@ -432,12 +450,12 @@
                                             const result = response.data.result;
                                             this.zsjzData = result;
                                         }else{
-                                            this.$message.error('接口请求失败');
+                                            this.$message.error(response.data.message);
                                         }
                                     }
                                 ).catch(
                                     response => {
-                                        this.$message.error('接口请求失败');
+                                        this.$message.error(response.data.message);
                                     },
                                 );
                             }
@@ -475,6 +493,7 @@
                                 message: '导入成功',
                                 type: 'success'
                             });
+                            this.searchOperateLogApi();
                         }else{
                             this.$message.error('接口请求失败');
                         }
