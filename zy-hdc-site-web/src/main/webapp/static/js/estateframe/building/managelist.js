@@ -552,7 +552,7 @@ $(function () {
                 $("#saveBtn").click(function (e) {
 
                     cbxButtonAjax(e.target, checked, function (item) {
-                        return parseInt(item.attr("carportCode"));
+                        return parseInt(item.attr("roomCode"));
                     }, function (ids, callback) {
                         var values = $('.buildingSumo').val();
                         ajaxDataResult($, "/estateframe/room/transfer", {
@@ -561,7 +561,7 @@ $(function () {
                             "targetBuildingId": parseInt(values)
                         }, function (data) {
                             callback();
-                            queryRoomInfoList(null, null, renderRoom);
+                            queryCarportInfoList(null, null, renderCarport);
                             layer.close(index);
                         })
                     })
