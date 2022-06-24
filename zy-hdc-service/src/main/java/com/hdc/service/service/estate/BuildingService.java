@@ -429,7 +429,7 @@ public class BuildingService {
         for (int i = 0; i < orderedOriginBuildings.size(); i++) {
             BuildingPo oBuliding = orderedOriginBuildings.get(i);
             BuildingPo tBuliding = orderedTargetBuildings.get(i);
-            if (oBuliding.getBuildingType() != tBuliding.getBuildingType()) {
+            if (!oBuliding.getBuildingType().equals(tBuliding.getBuildingType())) {
                 throw new RuntimeException(ResultCode.BuildingMergeEqualType.getCode().toString());
             }
             String logDetail = String.format("合并%s-%s-%s到%s-%s-%s。",
