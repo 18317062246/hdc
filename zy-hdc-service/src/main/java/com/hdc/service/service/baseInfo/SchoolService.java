@@ -308,4 +308,11 @@ public class SchoolService {
     public Boolean addEstateSchool(AddEstateSchoolRequest request) {
         return schoolDao.addEstateSchool(request.getSchoolID(), request.getEstateIds()) > 0;
     }
+
+    /**
+     * 导入学校 重置添加招生简章对应小区管理关系  按照学校清空>添加
+     */
+    public Boolean restAddEstateSchool(AddEstateSchoolRequest request) {
+        return schoolDao.restAddEstateSchool(request.getSchoolID(), request.getEstateIds()) > 0;
+    }
 }

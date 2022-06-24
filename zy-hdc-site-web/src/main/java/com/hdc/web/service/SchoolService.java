@@ -221,6 +221,7 @@ public class SchoolService {
         checkSchoolNameRequest.setDistrictId(schoolPo.getDistrictID());
         DataResult<Boolean> result1 = this.checkSchoolName(checkSchoolNameRequest);
         if (!result1.getResult()) {
+            //########添加########
             //封装学校请求参数添加
             AddSchoolRequest addSchoolRequest = new AddSchoolRequest();
             addSchoolRequest.setModel(schoolPo);
@@ -255,7 +256,7 @@ public class SchoolService {
                 restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_ADDESTATESCHOOL,addEstateSchoolRequest,result.getClass());
             }
         }else{
-            //修改
+            //########修改########
             //获取主键schoolID
             SearchSchoolRequest searchSchoolRequest = new SearchSchoolRequest();
             searchSchoolRequest.setSchoolNameMatch(schoolPo.getSchoolName());
@@ -271,6 +272,48 @@ public class SchoolService {
             updateSchoolRequest.setModel(schoolPo);
             DataResult<Boolean> result = new DataResult<Boolean>();
             restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_UPDATESCHOOL,updateSchoolRequest,result.getClass());
+
+
+            //招生简章年份+招生简章描述
+            SearchSchoolAdmissionsRequest searchSchoolAdmissionsRequest = new SearchSchoolAdmissionsRequest();
+            searchSchoolAdmissionsRequest.setSchoolID(schoolPo.getSchoolID());
+            DataResult<List<SchoolAdmissionsPo>> listDataResult = this.searchSchoolAdmissions(searchSchoolAdmissionsRequest);
+            List<SchoolAdmissionsPo> result2 = JSON.parseObject(JSON.toJSONString(listDataResult)).getJSONArray("result").toJavaList(SchoolAdmissionsPo.class);
+            if(result2 != null && result2.size() > 0){
+                if(row.getCell(23) != null && !StringUtils.isEmpty(row.getCell(23).toString())){
+                    UpdateSchoolAdmissionsRequest updateSchoolAdmissionsRequest = new UpdateSchoolAdmissionsRequest();
+                    SchoolAdmissionsPo schoolAdmissionsPo = new SchoolAdmissionsPo();
+                    schoolAdmissionsPo.setSchoolID(schoolPo.getSchoolID());
+                    schoolAdmissionsPo.setGuideYear(result2.get(0).getGuideYear());
+                    schoolAdmissionsPo.setDescription(row.getCell(23).getStringCellValue() );
+                    updateSchoolAdmissionsRequest.setModel(schoolAdmissionsPo);
+                    this.updateSchoolAdmissions(updateSchoolAdmissionsRequest);
+                }
+            }else{
+                if(row.getCell(23) != null && !StringUtils.isEmpty(row.getCell(23).toString())) {
+                    //封装招生简章请求参数
+                    AddSchoolAdmissionsRequest admissionsRequest = new AddSchoolAdmissionsRequest();
+                    SchoolAdmissionsPo schoolAdmissionsPo = new SchoolAdmissionsPo();
+                    schoolAdmissionsPo.setSchoolID(schoolPo.getSchoolID());
+                    Calendar instance = Calendar.getInstance();
+                    schoolAdmissionsPo.setGuideYear(instance.get(Calendar.YEAR));
+                    schoolAdmissionsPo.setDescription(row.getCell(23).getStringCellValue() );
+                    admissionsRequest.setModel(schoolAdmissionsPo);
+                    //添加招生简章
+                    restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_ADDADMISSIONS, admissionsRequest, result.getClass());
+                }
+            }
+
+            //对应小区
+            if(row.getCell(24) != null && !StringUtils.isEmpty(row.getCell(24).toString())){
+                String[] estateIds = row.getCell(24).getStringCellValue().split(",");
+                AddEstateSchoolRequest addEstateSchoolRequest = new AddEstateSchoolRequest();
+                addEstateSchoolRequest.setSchoolID(schoolPos.get(0).getSchoolID());
+                int[] estates = Arrays.asList(estateIds).stream().mapToInt(Integer::parseInt).toArray();
+                addEstateSchoolRequest.setEstateIds(estates);
+                restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_RESTADDESTATESCHOOL,addEstateSchoolRequest,result.getClass());
+
+            }
         }
     }
 
