@@ -15,9 +15,9 @@ $(function () {
     } else {
         bindCity(false,null,$("select[name='cityID']")[0]);
         bindEstate($(".estateSumo"),false,null,100);
-
+        bindEstate2($(".estateSumo2"),false,null,100);
     }
-    bindEstate2($(".estateSumo2"),false,[6119],100);
+
 
     layui.use('form', function () {
         var form = layui.form;
@@ -80,7 +80,7 @@ var renderCommunityDetail = function (data) {
     bindPropertyUsageValue($(".propertyUsage"),data);
 
     bindEstate($(".estateSumo"),false, data.result.subEstateIds,100);
-
+    bindEstate2($(".estateSumo2"),false,data.result.subEstateInfo,100);
 
 }
 

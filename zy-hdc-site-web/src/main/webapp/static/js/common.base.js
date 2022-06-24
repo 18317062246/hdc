@@ -409,7 +409,7 @@ var bindPropertyUsage=function (obj) {
     })
 }
 
-var bindEstate2=function(obj,isBigEstate,bigestateIDs,max) {
+var bindEstate2=function(obj,isBigEstate,estates,max) {
     var list = [];
     $(obj).select2({
         ajax: {
@@ -439,11 +439,13 @@ var bindEstate2=function(obj,isBigEstate,bigestateIDs,max) {
         }
     });
 
+    $(estates).each(function (index,item) {
+        // create the option and append to Select2
+        var option = new Option(item.estateName, item.estateID, true, true);
+        obj.append(option).trigger('change');
+    })
 
-    // create the option and append to Select2
-    var option = new Option('啊啊啊啊', 1, true, true);
-    obj.append(option).trigger('change');
-    console.log("efg",list)
+
 
 /*    // manually trigger the `select2:select` event
     studentSelect.trigger({
