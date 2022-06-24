@@ -260,7 +260,7 @@ var bindCity = function (isCheck,value,cityObj,isChange) {
     return isCheck;
 }
 
-var bindSelectDirection=function (name) {
+var bindSelectDirection=function (name,value) {
     var request={enumName: "Direction"};
     ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
         var selectDirection =$("select[name='"+name+"']")[0];
@@ -269,6 +269,9 @@ var bindSelectDirection=function (name) {
         $(data.data).each(function (i, e) {
             $(selectDirection).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
         });
+        if (value != null) {
+            $(selectDirection).val(value);
+        }
         layui.use('form', function () {
             var form = layui.form;
             form.render("select");
