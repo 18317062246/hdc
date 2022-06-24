@@ -385,7 +385,7 @@ public class ConvertUtils {
             view.setIsNewHouse(BoolToCheckBoxString(model.getIsNewHouse()));
             view.setIsSpecialRoomNo(BoolToCheckBoxString(model.getIsSpecialRoomNo()));
             view.setIsLock(BoolToCheckBoxString(model.getIsLock()));
-            view.setIsLock("true");
+            view.setDirection(model.getDirection());
             return view;
         };
         return DataResultObjectToPagingResult(dataResult, callbackFunction);

@@ -104,4 +104,10 @@ public interface SchoolMapper {
      * 导入添加招生简章对应小区管理关系
      */
     Integer addEstateSchool(@Param("schoolID")Integer schoolID, @Param("estateIds")int[] estateIds);
+
+    /**
+     * 导入学校 重置招生简章对应小区管理关系
+     */
+    Integer restAddEstateSchool(@Param("schoolID")Integer schoolID, @Param("estateIds")int[] estateIds);
+
 }

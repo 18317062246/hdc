@@ -319,9 +319,9 @@ $(function () {
                         var $ = layui.jquery;
                         form.render("select");
                         form.render("checkbox");
-                        form.on("submit(saveBtn)", function (e) {
-                            //$("#saveBtn").click(function (e) {
-                            cbxButtonAjax(e.elem.outerText, checked, function (item) {
+                        //form.on("submit(saveBtn)", function (e) {
+                            $("#saveBtn").click(function (e) {
+                            cbxButtonAjax(e, checked, function (item) {
                                 return parseInt(item.attr("roomCode"));
                             }, function (ids, callback) {
 
@@ -409,10 +409,9 @@ $(function () {
                         var form = layui.form;
                         form.render("select");
                         form.render("checkbox");
-                        form.on("submit(saveBtn)", function (e) {
-                            console.log(e)
-                        //$("#saveBtn").click(function (e) {
-                            cbxButtonAjax(e.elem.outerText, checked, function (item) {
+                        //form.on("submit(saveBtn)", function (e) {
+                        $("#saveBtn").click(function (e) {
+                            cbxButtonAjax(e, checked, function (item) {
                                 return parseInt(item.attr("roomCode"));
                             }, function (ids, callback) {
 
@@ -553,7 +552,7 @@ $(function () {
                 $("#saveBtn").click(function (e) {
 
                     cbxButtonAjax(e.target, checked, function (item) {
-                        return parseInt(item.attr("carportCode"));
+                        return parseInt(item.attr("roomCode"));
                     }, function (ids, callback) {
                         var values = $('.buildingSumo').val();
                         ajaxDataResult($, "/estateframe/room/transfer", {
@@ -562,7 +561,7 @@ $(function () {
                             "targetBuildingId": parseInt(values)
                         }, function (data) {
                             callback();
-                            queryRoomInfoList(null, null, renderRoom);
+                            queryCarportInfoList(null, null, renderCarport);
                             layer.close(index);
                         })
                     })
@@ -811,7 +810,7 @@ $(function () {
                     $('#isNewHouse').prop("checked", data.result.isNewHouse);
                     $('#isSpecialRoomNo').prop("checked", data.result.isSpecialRoomNo);
                     $('#isDuplexHouse').prop("checked", data.result.isDuplexHouse);
-
+                    bindSelectDirection("direction",data.result.direction);
                     layui.use('form', function () {
                         var form = layui.form;
                         form.render("checkbox");
@@ -827,6 +826,8 @@ $(function () {
                     area: ['600px', '385px'],
                     content: $(".addRoomHtml").html()
                 });
+
+
 
                 //取消添加地理片区
                 $(".roomCancel").click(function () {
@@ -1125,19 +1126,32 @@ $(function () {
         console.log(this)
         var estateID = getQueryString("estateID");
         var buildingID = $(this).attr("buildingID");
+        var buildingTypeName=$(this).attr("buildingTypeName");
 
+        var index
+        if(buildingTypeName!="车位"){
+            index = layer.open({
+                title: "编辑栋座",
+                type: 1,
+                skin: 'layui-layer-demo', //样式类名
+                anim: 2,
+                scrollbar: false,
+                area: ['470px', '490px'],
+                content: $(".batchEditHtml").html()
+            });
+        }
+        else {
+            index = layer.open({
+                title: "编辑栋座",
+                type: 1,
+                skin: 'layui-layer-demo', //样式类名
+                anim: 2,
+                scrollbar: false,
+                area: ['470px', '490px'],
+                content: $(".batchEditCarportBuildingHtml").html()
+            });
+        }
 
-
-
-        var index = layer.open({
-            title: "编辑栋座",
-            type: 1,
-            skin: 'layui-layer-demo', //样式类名
-            anim: 2,
-            scrollbar: false,
-            area: ['470px', '490px'],
-            content: $(".batchEditHtml").html()
-        });
         bindRoomNoRule("roomNoRule");
         bindDate("#completeYear");
         //取消添加地理片区
@@ -1152,7 +1166,6 @@ $(function () {
                 data.field["buildingID"] = buildingID;
                 data.field["estateID"] = estateID;
                 console.log(data.field)
-
 
 
                 buttonConfirmAjax($("#editEstateFrameBuildingDetail"), function (callback) {
@@ -1171,8 +1184,6 @@ $(function () {
                         })
                     });
                 })
-
-
                 return false;
             })
 

@@ -601,7 +601,7 @@ public class HouseService {
         if (targetEstate == null) {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
-        if (originBuilding.getBuildingType() != targetBuilding.getBuildingType()) {
+        if (!originBuilding.getBuildingType().equals(targetBuilding.getBuildingType())) {
             throw new RuntimeException(ResultCode.BuildingAndTargetNotType.getCode().toString());
         }
         BatchTransferHouseCriteria batchTransferHouseCriteria = new BatchTransferHouseCriteria();

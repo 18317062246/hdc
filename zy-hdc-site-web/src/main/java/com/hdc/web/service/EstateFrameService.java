@@ -276,6 +276,7 @@ public class EstateFrameService {
             housePo.setIsLock(ConvertUtils.StringToBool(view.getIsLock()));
             housePo.setIsSpecialRoomNo(ConvertUtils.StringToBool(view.getIsSpecialRoomNo()));
             housePo.setHouseID(view.getHouseId());
+            housePo.setDirection(view.getDirection());
 
             if(view.getHouseId()!=null&& view.getHouseId()>0){
                 AddHouseRequest addHouseRequest=new AddHouseRequest();
@@ -305,6 +306,7 @@ public class EstateFrameService {
             generateHousePo.setBuildingID(view.getBuildingID());
             generateHousePo.setIsNewHouse(ConvertUtils.StringToBool( view.getIsNewHouse()));
             generateHousePo.setIsLock(ConvertUtils.StringToBool(view.getIsLock()));
+            generateHousePo.setNamePrefix(view.getNamePrefix());
             batchGenerateHouseRequest.setModel(generateHousePo);
             result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_BATCHGENERATEHOUSE, batchGenerateHouseRequest, result.getClass());
         }

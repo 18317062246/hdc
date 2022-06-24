@@ -500,14 +500,19 @@
                                 <div class="inputBox">
                                     <div class="inputBox-one2 ">
                                         <div class="layui-inline inputWidth divBatch" style="display:none">
+                                            <p>前缀</p>
+                                            <span></span>
+                                            <input style="width:65px !important"  type="text" name="namePrefix" id="namePrefix" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify" />
+                                        </div>
+                                        <div class="layui-inline inputWidth divBatch" style="display:none">
                                             <p>起始车位号</p>
                                             <span>（必填）</span>
-                                            <input style="width:177px !important"  type="text" name="roomNoFrom" id="roomNoFrom" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify" />
+                                            <input style="width:135px !important"  type="text" name="roomNoFrom" id="roomNoFrom" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify" />
                                         </div>
                                         <div class="layui-inline inputWidth divBatch" style="display:none">
                                             <p>结束车位号</p>
                                             <span>（必填）</span>
-                                            <input style="width:177px !important"   type="text" name="roomNoTo" id="roomNoTo" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify" />
+                                            <input style="width:135px !important"   type="text" name="roomNoTo" id="roomNoTo" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify" />
                                         </div>
                                         <div class="layui-inline inputWidth divSingle " >
                                             <p>车位号</p>
@@ -640,7 +645,7 @@
 
                     </script>
 
-<!-- 编辑栋座 -->
+<!-- 编辑栋座非车位 -->
 <script type="text/x-jquery-tmpl" class="batchEditHtml">
                             <form class="layui-form layui-form-pane" action="" style="margin-top: 35px;    margin-left: 50px;">
                                 <div class="CheckBox">
@@ -707,7 +712,36 @@
 
 
                     </script>
+<%--编辑栋座车位--%>
+<script type="text/x-jquery-tmpl" class="batchEditCarportBuildingHtml">
+                            <form class="layui-form layui-form-pane" action="" style="margin-top: 35px;    margin-left: 50px;">
+                                <div class="CheckBox">
+                                    <div class="CheckBox-one">
+                                        <input type="checkbox" id="cbxDenyAdd" title="禁止新增" name="cbxDenyAdd"    lay-skin="primary" />
+                                    </div>
 
+                                    <div class="CheckBox-two">
+                                        <input type="checkbox" id="cbxDenyDelete" title="禁止删除" name="cbxDenyDelete"   lay-skin="primary" />
+                                    </div>
+                                </div>
+                                <div class="inputBox">
+                                    <div class="inputBox-one">
+                                        <div class="layui-inline">
+                                            <p>栋座名称</p>
+                                            <span>（必填）</span>
+                                            <input style="width:335px !important;" type="text" lay-verify="required"  name="buildingName" id="buildingName" placeholder=""   class="layui-input inputSize" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="TwoBtn-three">
+                                    <div id="cancel" class="cancelAdd">取消</div>
+                                    <div id="editEstateFrameBuildingDetail" name="editEstateFrameBuildingDetail" lay-submit lay-filter="editEstateFrameBuildingDetail">保存</div>
+                                </div>
+                            </form>
+
+
+
+                    </script>
 <!-- 楼层列表 -->
 <script type="text/x-jquery-tmpl" class="editFloorHtml">
                             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
@@ -748,7 +782,7 @@
                                 </div>
 
                                 <div class="popEditBtns">
-                                    <div class="cancelAdd" style="    margin: 0px auto;">取消</div>
+                                    <div class="editFloorCancelDiv cancelAdd" >取消</div>
                                     <%--<div class="popSave">保存</div>--%>
                                 </div>
                             </form>
@@ -979,12 +1013,12 @@
                                     </div>
 
                         </td>
-                        <td class="edit editFloor" buildingid="{{= buildingID}}">{{= buildingName}}</td>
+                        <td class="edit editFloor" buildingTypeName="{{= buildingTypeName}}" buildingid="{{= buildingID}}">{{= buildingName}}</td>
                         <td>{{= propertyUsage}}</td>
                         <td>{{= buildingTypeName}}</td>
 <%--                        <td>{{= estateBusinessType}}</td>--%>
                         <td>{{= startFloor}}</td>
-                        <td class="edit sumFloor" buildingid="{{= buildingID}}">{{= totalFloors}}</td>
+                        <td class="{{if buildingTypeName!="车位"}}edit sumFloor{{/if}}" buildingid="{{= buildingID}}">{{= totalFloors}}</td>
                         <td>{{= elevatorNumber}}/{{= elevatorRoomNumber}}</td>
                         <td>{{= completeYear}}</td>
                         <td>{{= stairTypeName}}</td>
