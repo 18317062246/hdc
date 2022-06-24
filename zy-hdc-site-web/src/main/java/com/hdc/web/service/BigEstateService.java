@@ -33,10 +33,10 @@ public class BigEstateService {
     private DictionaryService dictionaryService;
 
     public PagingResult<CommunityInfoView> queryCommunityInfos(SearchEstateRequest queryCommunityInfoListRequest){
-        queryCommunityInfoListRequest.setCityId(440300);//ConvertUtils.CheckIntNull(queryCommunityInfoListRequest.getCityId()));
+        queryCommunityInfoListRequest.setCityId(ConvertUtils.CheckIntNull(queryCommunityInfoListRequest.getCityId()));
         queryCommunityInfoListRequest.setZoneID(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getZoneID()));
         queryCommunityInfoListRequest.setDistrictID(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getDistrictID()));
-        queryCommunityInfoListRequest.setEstateName("测试");//(ConvertUtils.CheckString(queryCommunityInfoListRequest.getEstateName()));
+        queryCommunityInfoListRequest.setEstateName(ConvertUtils.CheckString(queryCommunityInfoListRequest.getEstateName()));
         queryCommunityInfoListRequest.setGscopeID(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getGscopeID()));
         queryCommunityInfoListRequest.setParentEstateID(ConvertUtils.CheckIntNull(queryCommunityInfoListRequest.getParentEstateID()));
         DataResult<PageInfo<EstatePo>> result =new DataResult<>();
