@@ -1,5 +1,7 @@
 package com.hdc.web.controller;
 
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONArray;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.building.EditBuildingRequest;
@@ -23,12 +25,28 @@ import com.hdc.entity.po.school.SchoolPo;
 import com.hdc.web.config.AppConfig;
 import com.hdc.web.service.DictionaryService;
 import com.hdc.web.service.EstateService;
+import com.hdc.web.utils.IOUtils;
+import com.hdc.web.utils.ZipUtils;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import javax.servlet.ServletOutputStream;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+import java.io.*;
+import java.net.URLEncoder;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.Iterator;
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
 
 /**
  * @author wbluokang
@@ -195,6 +213,40 @@ public class EstateController {
     @ResponseBody
     public DataResult<String> getEstateAdvantage(@RequestBody GetEstateAdvantageRequest request) {
         return estateService.getEstateAdvantage(request);
+    }
+
+    /**
+     * 下载
+     */
+    @RequestMapping(value = "/download", method = RequestMethod.GET)
+    public void download(HttpServletResponse response, HttpServletRequest request,
+                         @RequestParam("estateId") int estateId,
+                         @RequestParam("imageType") int imageType) throws IOException {
+        List<String> imgPaths = new ArrayList<>();
+        if (imageType == 1) {
+            GetHouseTypeImgReguest reguest = new GetHouseTypeImgReguest();
+            reguest.setEstateId(estateId);
+            DataResult<List<HouseTypeImgPo>> result = estateService.getHouseTypeImg(reguest);
+            String imagesStr = JSON.toJSONString(result.getResult());
+            List<HouseTypeImgPo> houseTypeImgPos = JSONArray.parseArray(imagesStr, HouseTypeImgPo.class);
+            imgPaths = houseTypeImgPos.stream().map(HouseTypeImgPo::getImgPath).collect(Collectors.toList());
+        } else {
+            GetEstateImgReguest reguest = new GetEstateImgReguest();
+            reguest.setEstateId(estateId);
+            DataResult<List<EstateImgPo>> houseTypeImgPos = estateService.getEstateImg(reguest);
+            String imagesStr = JSON.toJSONString(houseTypeImgPos.getResult());
+            List<EstateImgPo> estateImgPos = JSONArray.parseArray(imagesStr, EstateImgPo.class);
+            imgPaths = estateImgPos.stream().map(EstateImgPo::getImgPath).collect(Collectors.toList());
+        }
+        // 配置文件下载
+        response.setHeader("content-type", "application/octet-stream");
+        response.setContentType("application/octet-stream");
+        // 压缩包文件名
+        SimpleDateFormat fileZipName = new SimpleDateFormat("yyyyMMddhhmmss");
+        // 下载文件时候防止显示中文乱码 指定文件类型 .zip
+        response.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(fileZipName.format(new Date()) + ".zip", "UTF-8"));
+        ZipUtils.getZipFile(IOUtils.getByte(imgPaths), response.getOutputStream());
+
     }
 
 }
