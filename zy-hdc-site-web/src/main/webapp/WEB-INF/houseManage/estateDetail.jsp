@@ -530,6 +530,7 @@
                                                 </el-radio-group>
                                         </el-col>
                                         <el-col :span="4">
+                                            <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="downLoadZip">下载</el-button>
                                             <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="addUploadImage">新增</el-button>
                                             <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="editEstate(4)">编辑</el-button>
                                         </el-col>
@@ -1611,6 +1612,9 @@
                         this.$message.error('请求失败');
                     },
                 );
+            },
+            downLoadZip() {
+                window.open('/estatemanage/download?estateId='+this.estateId+'&&imageType='+this.uploadImageType);
             },
             getEstateById() {
                 let datas = {

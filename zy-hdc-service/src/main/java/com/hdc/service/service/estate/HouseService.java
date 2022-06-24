@@ -118,7 +118,7 @@ public class HouseService {
         List<String> nos = new ArrayList<>();
         List<Integer> cheWei = enumItems.stream().filter(x -> x.getItemName().equals("车位")).map(y -> y.getItemID()).collect(Collectors.toList());
         if (!CollectionUtils.isEmpty(cheWei)
-                && cheWei.get(0) == building.getBuildingType()) {
+                && cheWei.get(0).equals(building.getBuildingType())) {
             if ( request.getModel().getRoomNoFrom() == null || request.getModel().getRoomNoTo() == null) {
                 throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
             }
@@ -601,7 +601,7 @@ public class HouseService {
         if (targetEstate == null) {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
-        if (originBuilding.getBuildingType() != targetBuilding.getBuildingType()) {
+        if (!originBuilding.getBuildingType().equals(targetBuilding.getBuildingType())) {
             throw new RuntimeException(ResultCode.BuildingAndTargetNotType.getCode().toString());
         }
         BatchTransferHouseCriteria batchTransferHouseCriteria = new BatchTransferHouseCriteria();

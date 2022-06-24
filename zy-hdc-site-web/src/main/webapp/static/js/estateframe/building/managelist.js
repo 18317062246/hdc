@@ -274,8 +274,8 @@ $(function () {
             $(".tableList").off("click", ".mergeroom");
             $(".tableList").on("click", ".mergeroom", function () {
                 var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseRoom");
-                if(checked==null||checked.length<1){
-                    layer.msg("请选择数据(最少勾选一条数据)！")
+                if(checked==null||checked.length!=2){
+                    layer.msg("请选择数据(只能选择两条数据)！")
                     return;
                 }
                 var index = layer.open({
@@ -308,42 +308,44 @@ $(function () {
                         $(selectPropertyChiefNameObj).append("<option value='" + e.PropertyChiefKeyId+"/"+e.PropertyChiefDeptKeyId + "'>" + e.PropertyChiefName + "</option>");
                     });
 
-                    layui.use('form', function () {
-                        var form = layui.form;
-                        form.render("select");
-                        form.render("checkbox");
-                    });
 
                     $(".arrow").click(function (e) {
                         var temp = $('#mergeRoomInput2').val();
                         $('#mergeRoomInput2').val($('#mergeRoomInput1').val())
                         $('#mergeRoomInput1').val(temp)
                     })
+                    layui.use('form', function () {
+                        var form = layui.form;
+                        var $ = layui.jquery;
+                        form.render("select");
+                        form.render("checkbox");
+                        //form.on("submit(saveBtn)", function (e) {
+                            $("#saveBtn").click(function (e) {
+                            cbxButtonAjax(e, checked, function (item) {
+                                return parseInt(item.attr("roomCode"));
+                            }, function (ids, callback) {
 
-                    $("#saveBtn").click(function (e) {
-                        cbxButtonAjax(e.target, checked, function (item) {
-                            return parseInt(item.attr("roomCode"));
-                        }, function (ids, callback) {
-
-                            ajaxDataResult($, "/estateframe/room/merge", {
-                                "isMergeContact": $('#isMergeContact')[0].checked,
-                                "isMergeDeal": $('#isMergeDeal')[0].checked,
-                                "isMergeEntrust": $('#isMergeEntrust')[0].checked,
-                                "isMergeFollow": $('#isMergeFollow')[0].checked,
-                                "isMergeKey": $('#isMergeKey')[0].checked,
-                                "isMergeSurvey": $('#isMergeSurvey')[0].checked,
-                                "originBuildingId": buildingIDRoom,
-                                "originHouseId": $('#mergeRoomInput1').val().split('[')[0],
-                                "propertyChiefDeptKeyId": $('#selectPropertyChiefName').val().split('/')[1],
-                                "propertyChiefKeyId": $('#selectPropertyChiefName').val().split('/')[0],
-                                "targetHouseId":  $('#mergeRoomInput2').val().split('[')[0],
-                            }, function (data) {
-                                callback();
-                                queryRoomInfoList(null, null, renderRoom);
-                                layer.close(index);
+                                ajaxDataResult($, "/estateframe/room/merge", {
+                                    "isMergeContact": $('#isMergeContact')[0].checked,
+                                    "isMergeDeal": $('#isMergeDeal')[0].checked,
+                                    "isMergeEntrust": $('#isMergeEntrust')[0].checked,
+                                    "isMergeFollow": $('#isMergeFollow')[0].checked,
+                                    "isMergeKey": $('#isMergeKey')[0].checked,
+                                    "isMergeSurvey": $('#isMergeSurvey')[0].checked,
+                                    "originBuildingId": buildingIDRoom,
+                                    "originHouseId": $('#mergeRoomInput1').val().split('[')[0],
+                                    "propertyChiefDeptKeyId": $('#selectPropertyChiefName').val().split('/')[1],
+                                    "propertyChiefKeyId": $('#selectPropertyChiefName').val().split('/')[0],
+                                    "targetHouseId":  $('#mergeRoomInput2').val().split('[')[0],
+                                }, function (data) {
+                                    callback();
+                                    queryRoomInfoList(null, null, renderRoom);
+                                    layer.close(index);
+                                })
                             })
                         })
                     })
+
                 })
 
 
@@ -363,8 +365,8 @@ $(function () {
             $(".tableList").off("click", ".mergecarport");
             $(".tableList").on("click", ".mergecarport", function () {
                 var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseCarport");
-                if(checked==null||checked.length<1){
-                    layer.msg("请选择数据(最少勾选一条数据)！")
+                if(checked==null||checked.length!=2){
+                    layer.msg("请选择数据(只能选择两条数据)！")
                     return;
                 }
                 var index = layer.open({
@@ -397,42 +399,44 @@ $(function () {
                         $(selectPropertyChiefNameObj).append("<option value='" + e.PropertyChiefKeyId+"/"+e.PropertyChiefDeptKeyId + "'>" + e.PropertyChiefName + "</option>");
                     });
 
-                    layui.use('form', function () {
-                        var form = layui.form;
-                        form.render("select");
-                        form.render("checkbox");
-                    });
-
                     $(".arrow").click(function (e) {
                         var temp = $('#mergeRoomInput2').val();
                         $('#mergeRoomInput2').val($('#mergeRoomInput1').val())
                         $('#mergeRoomInput1').val(temp)
                     })
 
-                    $("#saveBtn").click(function (e) {
-                        cbxButtonAjax(e.target, checked, function (item) {
-                            return parseInt(item.attr("roomCode"));
-                        }, function (ids, callback) {
+                    layui.use('form', function () {
+                        var form = layui.form;
+                        form.render("select");
+                        form.render("checkbox");
+                        //form.on("submit(saveBtn)", function (e) {
+                        $("#saveBtn").click(function (e) {
+                            cbxButtonAjax(e, checked, function (item) {
+                                return parseInt(item.attr("roomCode"));
+                            }, function (ids, callback) {
 
-                            ajaxDataResult($, "/estateframe/room/merge", {
-                                "isMergeContact": $('#isMergeContact')[0].checked,
-                                "isMergeDeal": $('#isMergeDeal')[0].checked,
-                                "isMergeEntrust": $('#isMergeEntrust')[0].checked,
-                                "isMergeFollow": $('#isMergeFollow')[0].checked,
-                                "isMergeKey": $('#isMergeKey')[0].checked,
-                                "isMergeSurvey": $('#isMergeSurvey')[0].checked,
-                                "originBuildingId": buildingIDRoom,
-                                "originHouseId": $('#mergeRoomInput1').val().split('[')[0],
-                                "propertyChiefDeptKeyId": $('#selectPropertyChiefName').val().split('/')[1],
-                                "propertyChiefKeyId": $('#selectPropertyChiefName').val().split('/')[0],
-                                "targetHouseId":  $('#mergeRoomInput2').val().split('[')[0],
-                            }, function (data) {
-                                callback();
-                                queryRoomInfoList(null, null, renderRoom);
-                                layer.close(index);
+                                ajaxDataResult($, "/estateframe/room/merge", {
+                                    "isMergeContact": $('#isMergeContact')[0].checked,
+                                    "isMergeDeal": $('#isMergeDeal')[0].checked,
+                                    "isMergeEntrust": $('#isMergeEntrust')[0].checked,
+                                    "isMergeFollow": $('#isMergeFollow')[0].checked,
+                                    "isMergeKey": $('#isMergeKey')[0].checked,
+                                    "isMergeSurvey": $('#isMergeSurvey')[0].checked,
+                                    "originBuildingId": buildingIDRoom,
+                                    "originHouseId": $('#mergeRoomInput1').val().split('[')[0],
+                                    "propertyChiefDeptKeyId": $('#selectPropertyChiefName').val().split('/')[1],
+                                    "propertyChiefKeyId": $('#selectPropertyChiefName').val().split('/')[0],
+                                    "targetHouseId":  $('#mergeRoomInput2').val().split('[')[0],
+                                }, function (data) {
+                                    callback();
+                                    queryRoomInfoList(null, null, renderRoom);
+                                    layer.close(index);
+                                })
                             })
                         })
-                    })
+                    });
+
+
                 })
 
                 $("#closeBtn").click(function () {
@@ -486,7 +490,9 @@ $(function () {
                     form.render("select");
                 });
                 $("#saveBtn").click(function (e) {
-
+                    if(!checkMultipleSelectRequired('.buildingSumo')){
+                        return false;
+                    }
                     cbxButtonAjax(e.target, checked, function (item) {
                         return parseInt(item.attr("roomCode"));
                     }, function (ids, callback) {
@@ -546,7 +552,7 @@ $(function () {
                 $("#saveBtn").click(function (e) {
 
                     cbxButtonAjax(e.target, checked, function (item) {
-                        return parseInt(item.attr("carportCode"));
+                        return parseInt(item.attr("roomCode"));
                     }, function (ids, callback) {
                         var values = $('.buildingSumo').val();
                         ajaxDataResult($, "/estateframe/room/transfer", {
@@ -555,7 +561,7 @@ $(function () {
                             "targetBuildingId": parseInt(values)
                         }, function (data) {
                             callback();
-                            queryRoomInfoList(null, null, renderRoom);
+                            queryCarportInfoList(null, null, renderCarport);
                             layer.close(index);
                         })
                     })
@@ -804,7 +810,7 @@ $(function () {
                     $('#isNewHouse').prop("checked", data.result.isNewHouse);
                     $('#isSpecialRoomNo').prop("checked", data.result.isSpecialRoomNo);
                     $('#isDuplexHouse').prop("checked", data.result.isDuplexHouse);
-
+                    bindSelectDirection("direction",data.result.direction);
                     layui.use('form', function () {
                         var form = layui.form;
                         form.render("checkbox");
@@ -820,6 +826,8 @@ $(function () {
                     area: ['600px', '385px'],
                     content: $(".addRoomHtml").html()
                 });
+
+
 
                 //取消添加地理片区
                 $(".roomCancel").click(function () {
@@ -885,7 +893,7 @@ $(function () {
 
                     form.on("radio(radioCarport)", function (data) {
                         var val = data.value;
-                        if(val=="roomBatch"){
+/*                        if(val=="roomBatch"){
                             $(".divSingle").css("display","none")
                             $(".divBatch").css("display","block")
 
@@ -893,6 +901,18 @@ $(function () {
                         if(val=="roomSingle"){
                             $(".divSingle").css("display","block")
                             $(".divBatch").css("display","none")
+                        }*/
+                        if(val=="roomBatch"){
+                            displaynone('.divSingle');
+                            displayblock(".divBatch")
+                            addVerifyNumber('.inputBatchNumberVerify');
+                            addVerifyRequired('.inputBatchRequiredVerify');
+                        }
+                        if(val=="roomSingle"){
+                            displayblock('.divSingle');
+                            displaynone('.divBatch');
+                            addVerifyNumber('.inputSingleNumberVerify');
+                            addVerifyRequired('.inputSingleRequiredVerify');
                         }
                     });
 
@@ -1037,7 +1057,7 @@ $(function () {
         var index = layer.open({
             title: "新增栋座",
             type: 1,
-            skin: 'layui-layer-demo', //样式类名
+            skin: 'layui-layer-addBuildingHtml', //样式类名
             anim: 2,
             scrollbar: false,
             area: ['786px', '663px'],
@@ -1106,19 +1126,32 @@ $(function () {
         console.log(this)
         var estateID = getQueryString("estateID");
         var buildingID = $(this).attr("buildingID");
+        var buildingTypeName=$(this).attr("buildingTypeName");
 
+        var index
+        if(buildingTypeName!="车位"){
+            index = layer.open({
+                title: "编辑栋座",
+                type: 1,
+                skin: 'layui-layer-demo', //样式类名
+                anim: 2,
+                scrollbar: false,
+                area: ['470px', '490px'],
+                content: $(".batchEditHtml").html()
+            });
+        }
+        else {
+            index = layer.open({
+                title: "编辑栋座",
+                type: 1,
+                skin: 'layui-layer-demo', //样式类名
+                anim: 2,
+                scrollbar: false,
+                area: ['470px', '490px'],
+                content: $(".batchEditCarportBuildingHtml").html()
+            });
+        }
 
-
-
-        var index = layer.open({
-            title: "编辑栋座",
-            type: 1,
-            skin: 'layui-layer-demo', //样式类名
-            anim: 2,
-            scrollbar: false,
-            area: ['470px', '490px'],
-            content: $(".batchEditHtml").html()
-        });
         bindRoomNoRule("roomNoRule");
         bindDate("#completeYear");
         //取消添加地理片区
@@ -1133,7 +1166,6 @@ $(function () {
                 data.field["buildingID"] = buildingID;
                 data.field["estateID"] = estateID;
                 console.log(data.field)
-
 
 
                 buttonConfirmAjax($("#editEstateFrameBuildingDetail"), function (callback) {
@@ -1152,8 +1184,6 @@ $(function () {
                         })
                     });
                 })
-
-
                 return false;
             })
 
@@ -1555,27 +1585,37 @@ var mergebuilding=function (e) {
     });
 
     $("#saveBtn").click(function (e) {
+        var values = $('.estateSumo').val();
+        let rows = $("#tableBuildingRelationRight tr")
+        let tableBuildingRelationRight = []
+        for (let i=1, len = rows.length; i < len; i++) {
+            var a=$(rows[i]).children()[1];
+            console.log(a)
+            var toBuildingID=parseInt($(a).find('.buildingSumo').val());
+            let buildingID = $(rows[i]).children()[0].innerText
+            if(!!toBuildingID){
+                tableBuildingRelationRight.push({"fromBuildingID": buildingID,"toBuildingID":toBuildingID})
+            }
+
+        }
+        console.log(tableBuildingRelationRight)
+        var originBuildingIds=[];
+        var targetBuildingIds=[];
+        tableBuildingRelationRight.forEach(function (value,index){
+            originBuildingIds.push(value.fromBuildingID)
+            targetBuildingIds.push(value.toBuildingID)
+
+        })
+        if(targetBuildingIds.length<1){
+            layer.msg('不能为空',{icon: 5})
+            return false;
+        }
+
         cbxButtonAjax(e.target, checked, function (item) {
             return parseInt(item.attr("buildingID"));
         }, function (ids, callback) {
-            var values = $('.estateSumo').val();
-            let rows = $("#tableBuildingRelationRight tr")
-            let tableBuildingRelationRight = []
-            for (let i=1, len = rows.length; i < len; i++) {
-                var a=$(rows[i]).children()[1];
-                console.log(a)
-                var toBuildingID=parseInt($(a).find('.buildingSumo').val());
-                let buildingID = $(rows[i]).children()[0].innerText
-                tableBuildingRelationRight.push({"fromBuildingID": buildingID,"toBuildingID":toBuildingID})
-            }
-            console.log(tableBuildingRelationRight)
-            var originBuildingIds=[];
-            var targetBuildingIds=[];
-            tableBuildingRelationRight.forEach(function (value,index){
-                originBuildingIds.push(value.fromBuildingID)
-                targetBuildingIds.push(value.toBuildingID)
 
-            })
+
             var estateID = getQueryString("estateID");
             var request={
                 "originBuildingIds": originBuildingIds,
@@ -1623,6 +1663,10 @@ var transferbuilding=function (e) {
     });
     $("#saveBtn").click(function (e) {
         console.log(checked)
+        if(!checkMultipleSelectRequired($(".estateSumo"))){
+            return false;
+        }
+
         cbxButtonAjax(e.target, checked, function (item) {
             return parseInt(item.attr("buildingID"));
         }, function (ids, callback) {
@@ -1695,17 +1739,28 @@ var addBuildingHtmlPic = function () {
         form.on("radio(buildingType["+radioIndex+"])", function (data) {
             if(data.value=="车位"){
                 $(this).parent().parent().parent().css("height","140px")
-                $(this).parent().parent().next().css("display","block")
-                $(this).parent().parent().next().next().css("display","none")
+                console.log("ddd",$(this).parent().parent().next().html())
+                displayblock2($(this).parent().parent().next());
+
+                //$(this).parent().parent().next().css("display","block")
+                displaynone2($(this).parent().parent().next().next())
+                displaynone2($(this).parent().parent().next().next().next())
+                displaynone2($(this).parent().parent().next().next().next().next())
+                /*$(this).parent().parent().next().next().css("display","none")
                 $(this).parent().parent().next().next().next().css("display","none")
-                $(this).parent().parent().next().next().next().next().css("display","none")
+                $(this).parent().parent().next().next().next().next().css("display","none")*/
+                addVerifyRequired();
             }
             else{
                 $(this).parent().parent().parent().css("height","238px")
-                $(this).parent().parent().next().css("display","none")
-                $(this).parent().parent().next().next().css("display","block")
+                displaynone2($(this).parent().parent().next())
+                //$(this).parent().parent().next().css("display","none")
+                displayblock2($(this).parent().parent().next().next());
+                displayblock2($(this).parent().parent().next().next().next());
+                displayblock2($(this).parent().parent().next().next().next().next());
+                /*$(this).parent().parent().next().next().css("display","block")
                 $(this).parent().parent().next().next().next().css("display","block")
-                $(this).parent().parent().next().next().next().next().css("display","block")
+                $(this).parent().parent().next().next().next().next().css("display","block")*/
             }
 
         });

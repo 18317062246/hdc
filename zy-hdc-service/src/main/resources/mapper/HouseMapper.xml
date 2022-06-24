@@ -370,7 +370,10 @@
         @AreaNetRate = #{areaNetRate},
         </if>
         <if test="floorHeight!=null">
-        @FloorHeight = #{floorHeight},
+            @FloorHeight = #{floorHeight},
+        </if>
+        <if test="namePrefix!=null">
+            @NamePrefix = #{namePrefix},
         </if>
         @FloorID = #{floorID}
     </select>

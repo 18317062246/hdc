@@ -260,7 +260,7 @@ var bindCity = function (isCheck,value,cityObj,isChange) {
     return isCheck;
 }
 
-var bindSelectDirection=function (name) {
+var bindSelectDirection=function (name,value) {
     var request={enumName: "Direction"};
     ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
         var selectDirection =$("select[name='"+name+"']")[0];
@@ -269,6 +269,9 @@ var bindSelectDirection=function (name) {
         $(data.data).each(function (i, e) {
             $(selectDirection).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
         });
+        if (value != null) {
+            $(selectDirection).val(value);
+        }
         layui.use('form', function () {
             var form = layui.form;
             form.render("select");
@@ -479,6 +482,25 @@ var bindPropertyUsageValue=function (obj,data) {
     $(obj)[0].sumo.reload()
 }
 
+
+
+var displaynone2=function (obj) {
+    $(obj).css("display","none");
+    $(obj).find('input').each(function (index,item) {
+        console.log("bbb",$(item).attr("lay-verify"))
+        $(item).attr("lay-verify",$(item).attr("lay-verify")+"close");
+    })
+}
+
+var displayblock2=function (obj) {
+
+    $(obj).find('input').each(function (index,item) {
+        console.log("ccc",$(item).attr("lay-verify"))
+        $(item).attr("lay-verify",$(item).attr("lay-verify").replace("close", ""));
+    })
+    $(obj).css("display","block");
+}
+
 var displaynone=function (obj) {
     $(obj).css("display","none");
     $(obj +" :input").attr("lay-verify","");
@@ -498,12 +520,13 @@ var addVerifyRequired=function (obj) {
 }
 
 var bindDate=function (idf,callback,type){
+
     layui.use('laydate', function(){
         var laydate = layui.laydate;
         //执行一个laydate实例
         laydate.render({
             elem: idf, //指定元素
-            type:type
+            type:(!type==true)?"date":type
         });
         if(callback!=null){
             callback();
@@ -569,7 +592,7 @@ var cbxButtonAjax=function (target,checked,callbackArray,callbackAjax) {
     layui.use('form', function () {
         var $ = layui.jquery,
             form = layui.form;
-        layer.confirm('确定'+$(target).text()+'吗？', {
+        layer.confirm('确定吗？', {
             btn: ['确定', '取消'] //按钮
         }, function (index) {
             callbackAjax(ids,function () {

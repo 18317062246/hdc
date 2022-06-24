@@ -676,7 +676,7 @@ public class DictionaryService {
 
             for (LinkedHashMap linkedHashMap :linkedHashMaps){
                 EnumItemPo enumItemPo= objectMapper.convertValue(linkedHashMap,EnumItemPo.class);
-                String propertyUsage= propertyUsages.stream().filter(t-> Objects.equals(t, enumItemPo.getItemName())).findFirst().orElse(null);
+                String propertyUsage= propertyUsages.stream().filter(t-> Objects.equals(t, enumItemPo.getItemID().toString())).findFirst().orElse(null);
                 if(propertyUsage!=null){
                     enumItemPos.add(enumItemPo);
                 }

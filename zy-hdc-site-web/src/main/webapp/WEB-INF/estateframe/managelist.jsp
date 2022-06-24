@@ -185,7 +185,7 @@
     })
 </script>
 
-<script type="text/x-jquery-tmpl" id="tdEstateFrameInfoTmpl" length="11">
+<script type="text/x-jquery-tmpl" id="tdEstateFrameInfoTmpl" length="15">
             <tr>
                 <td><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">{{= estateName}}</a></td>
                 <td>{{= cityName}}</td>
@@ -216,12 +216,12 @@
                                     <div style="margin-top: 5px">选中的楼盘转移到</div>
                                     <div style="display: flex;margin-top: 5px">
                                         <div class="layui-inline selects-div-large" style="margin-right: 5px" >
-                                            <select class="selects" name="selectSingleGscope" id="selectSingleGscope" lay-verify="" lay-filter="selectSingleGscope">
+                                            <select class="selects" name="selectSingleGscope" id="selectSingleGscope" lay-verify="required" lay-filter="selectSingleGscope">
                                                 <option value="">板块</option>
                                             </select>
                                         </div>
                                         <div class="layui-inline selects-div-large" >
-                                            <select class="selects" name="selectSingleZone" id="selectSingleZone" lay-verify="" lay-filter="selectSingleZone">
+                                            <select class="selects" name="selectSingleZone" id="selectSingleZone" lay-verify="required" lay-filter="selectSingleZone">
                                                 <option value="">地理片区</option>
                                             </select>
                                         </div>

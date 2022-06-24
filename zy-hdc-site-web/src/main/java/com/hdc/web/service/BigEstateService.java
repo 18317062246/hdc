@@ -20,6 +20,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -32,16 +33,53 @@ public class BigEstateService {
     private DictionaryService dictionaryService;
 
     public PagingResult<CommunityInfoView> queryCommunityInfos(SearchEstateRequest queryCommunityInfoListRequest){
-        queryCommunityInfoListRequest.setCityId(ConvertUtils.CheckIntNull(queryCommunityInfoListRequest.getCityId()));
+        queryCommunityInfoListRequest.setCityId(440300);//ConvertUtils.CheckIntNull(queryCommunityInfoListRequest.getCityId()));
         queryCommunityInfoListRequest.setZoneID(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getZoneID()));
         queryCommunityInfoListRequest.setDistrictID(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getDistrictID()));
-        queryCommunityInfoListRequest.setEstateName(ConvertUtils.CheckString(queryCommunityInfoListRequest.getEstateName()));
+        queryCommunityInfoListRequest.setEstateName("测试");//(ConvertUtils.CheckString(queryCommunityInfoListRequest.getEstateName()));
         queryCommunityInfoListRequest.setGscopeID(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getGscopeID()));
         queryCommunityInfoListRequest.setParentEstateID(ConvertUtils.CheckIntNull(queryCommunityInfoListRequest.getParentEstateID()));
         DataResult<PageInfo<EstatePo>> result =new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_SEARCHESTATE, queryCommunityInfoListRequest, result.getClass());
 
         return ConvertUtils.EstatePosToCommunityInfoViews(result) ;
+    }
+
+    public PagingResult<CommunityInfoView>  queryCommunityAllInfos(SearchEstateRequest queryCommunityInfoListRequest){
+        Boolean flag=true;
+        queryCommunityInfoListRequest.setPageSize(100);
+        List<CommunityInfoView> communityInfoViews=new ArrayList<>();
+        PagingResult<CommunityInfoView> communityInfoViewPagingResult= queryCommunityInfos(queryCommunityInfoListRequest);
+        int i=0;
+        if(communityInfoViewPagingResult.getResultNo()==0){
+            communityInfoViews.addAll(communityInfoViewPagingResult.getData());
+            while (true){
+                i++;
+                if(i>100000){
+                    flag=false;
+                    break;
+                }
+                if(queryCommunityInfoListRequest.getPageIndex()*queryCommunityInfoListRequest.getPageSize()>=communityInfoViewPagingResult.getTotalCount()){
+                    break;
+                }
+                queryCommunityInfoListRequest.setPageIndex(queryCommunityInfoListRequest.getPageIndex()+1);
+                communityInfoViewPagingResult= queryCommunityInfos(queryCommunityInfoListRequest);
+                if(communityInfoViewPagingResult.getResultNo()!=0){
+                    flag=false;
+                    break;
+                }
+                else{
+                    communityInfoViews.addAll(communityInfoViewPagingResult.getData());
+                }
+            }
+        }
+        else{
+            flag=false;
+        }
+        if(!flag){
+            PagingResult.Fail("error");
+        }
+        return  PagingResult.Success(communityInfoViews);
     }
 
 

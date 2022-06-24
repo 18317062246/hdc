@@ -14,7 +14,7 @@ $(function () {
         });
     } else {
         bindCity(false,null,$("select[name='cityID']")[0]);
-        bindEstate($(".estateSumo"),true,null,100);
+        bindEstate($(".estateSumo"),false,null,100);
     }
 
 
@@ -22,7 +22,8 @@ $(function () {
         var form = layui.form;
         var $ = layui.jquery;
         form.on("submit(manageEdit)", function (data) {
-            data.field["propertyUsages"] = getSumoSelectValues($(".propertyUsage"));
+            //data.field["propertyUsages"] = getSumoSelectValues($(".propertyUsage"));
+            data.field["propertyUsages"] = $(".propertyUsage").val();
             data.field["estateID"] = estateID;
             data.field["isBigEstate"]=true;
             console.log(data.field);
@@ -75,7 +76,7 @@ var renderCommunityDetail = function (data) {
     bindGscope(false,data.result.districtID, data.result.gscopeID,$("select[name='gscopeID']")[0]);
     bindPropertyUsageValue($(".propertyUsage"),data);
 
-    bindEstate($(".estateSumo"),true, data.result.subEstateIds,100);
+    bindEstate($(".estateSumo"),false, data.result.subEstateIds,100);
 
 
 }

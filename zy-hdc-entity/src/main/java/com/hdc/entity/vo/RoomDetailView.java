@@ -106,4 +106,13 @@ public class RoomDetailView {
      **/
     public String isDuplexHouse;
 
+    /**
+     * 朝向
+     **/
+    public Integer direction;
+
+    /**
+     * 前缀
+     **/
+    public String namePrefix;
 }

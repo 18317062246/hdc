@@ -27,7 +27,8 @@ $(function () {
         var form = layui.form;
         var $ = layui.jquery;
         form.on("submit(manageEdit)", function (data) {
-            data.field["propertyUsages"] = getSumoSelectValues($(".propertyUsage"));
+            //data.field["propertyUsages"] = getSumoSelectValues($(".propertyUsage"));
+            data.field["propertyUsages"] = $(".propertyUsage").val();
             data.field["estateID"]=estateID;
             data.field["isBigEstate"]=false;
 

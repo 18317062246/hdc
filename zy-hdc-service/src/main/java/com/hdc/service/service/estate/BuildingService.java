@@ -384,7 +384,7 @@ public class BuildingService {
      * 批量合并楼盘
      */
     public Boolean batchMergeBuilding(BatchMergeBuildingRequest request) {
-        if (CollectionUtils.isEmpty(request.getOriginBuildingIds()) || request.getTargetEstateId() == 0 || CollectionUtils.isEmpty(request.getTargetBuildingIds()) || request.getOriginEstateId() == 0) {
+        if (CollectionUtils.isEmpty(request.getOriginBuildingIds()) || request.getTargetEstateId()==null || request.getTargetEstateId() == 0 || CollectionUtils.isEmpty(request.getTargetBuildingIds()) || request.getOriginEstateId() == 0) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
         }
 
@@ -429,7 +429,7 @@ public class BuildingService {
         for (int i = 0; i < orderedOriginBuildings.size(); i++) {
             BuildingPo oBuliding = orderedOriginBuildings.get(i);
             BuildingPo tBuliding = orderedTargetBuildings.get(i);
-            if (oBuliding.getBuildingType() != tBuliding.getBuildingType()) {
+            if (!oBuliding.getBuildingType().equals(tBuliding.getBuildingType())) {
                 throw new RuntimeException(ResultCode.BuildingMergeEqualType.getCode().toString());
             }
             String logDetail = String.format("合并%s-%s-%s到%s-%s-%s。",
