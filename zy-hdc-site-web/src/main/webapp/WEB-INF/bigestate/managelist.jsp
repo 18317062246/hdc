@@ -163,7 +163,7 @@
     })
 </script>
 
-<script type="text/x-jquery-tmpl" id="tdCommunityInfoTmpl" length="9">
+<script type="text/x-jquery-tmpl" id="tdCommunityInfoTmpl" length="14">
 
                 <tr>
                     <td>
