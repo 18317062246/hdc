@@ -185,7 +185,7 @@
     })
 </script>
 
-<script type="text/x-jquery-tmpl" id="tdEstateFrameInfoTmpl" length="11">
+<script type="text/x-jquery-tmpl" id="tdEstateFrameInfoTmpl" length="15">
             <tr>
                 <td><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">{{= estateName}}</a></td>
                 <td>{{= cityName}}</td>

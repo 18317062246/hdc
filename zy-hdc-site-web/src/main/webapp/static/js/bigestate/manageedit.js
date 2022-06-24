@@ -14,7 +14,7 @@ $(function () {
         });
     } else {
         bindCity(false,null,$("select[name='cityID']")[0]);
-        bindEstate($(".estateSumo"),true,null,100);
+        bindEstate($(".estateSumo"),false,null,100);
     }
 
 
@@ -75,7 +75,7 @@ var renderCommunityDetail = function (data) {
     bindGscope(false,data.result.districtID, data.result.gscopeID,$("select[name='gscopeID']")[0]);
     bindPropertyUsageValue($(".propertyUsage"),data);
 
-    bindEstate($(".estateSumo"),true, data.result.subEstateIds,100);
+    bindEstate($(".estateSumo"),false, data.result.subEstateIds,100);
 
 
 }
