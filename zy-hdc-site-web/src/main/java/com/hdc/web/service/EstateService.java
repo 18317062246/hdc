@@ -114,13 +114,13 @@ public class EstateService {
     }
 
     public DataResult<List<EstateImgPo>> getEstateImg(GetEstateImgReguest request) {
-        DataResult<List<EstateImgPo>>  result = new DataResult<>();
+        DataResult<List<EstateImgPo>> result = new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_GETESTATEIMG, request, result.getClass());
         return result;
     }
 
     public DataResult<List<HouseTypeImgPo>> getHouseTypeImg(GetHouseTypeImgReguest request) {
-        DataResult<List<HouseTypeImgPo>>  result = new DataResult<>();
+        DataResult<List<HouseTypeImgPo>> result = new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_GETHOUSETYPEIMG, request, result.getClass());
         return result;
     }

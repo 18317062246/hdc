@@ -25,14 +25,18 @@ public class MyFilter implements Filter {
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
-        ServletRequest requestWrapper = null;
-        if (request instanceof HttpServletRequest) {
-            requestWrapper = new BodyReaderHttpServletRequestWrapper((HttpServletRequest) request);
-        }
-        if (requestWrapper == null) {
+        if (request.getContentType() != null && request.getContentType().contains("multipart/form-data")) {
             chain.doFilter(request, response);
         } else {
-            chain.doFilter(requestWrapper, response);
+            ServletRequest requestWrapper = null;
+            if (request instanceof HttpServletRequest) {
+                requestWrapper = new BodyReaderHttpServletRequestWrapper((HttpServletRequest) request);
+            }
+            if (requestWrapper == null) {
+                chain.doFilter(request, response);
+            } else {
+                chain.doFilter(requestWrapper, response);
+            }
         }
     }
 

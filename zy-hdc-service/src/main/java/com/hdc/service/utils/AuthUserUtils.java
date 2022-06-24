@@ -61,7 +61,7 @@ public class AuthUserUtils {
         AuthorizedUserPo infoFromToken = null;
         try {
             if(!StringUtils.isEmpty(token)) {
-                infoFromToken = JwtUtils.getInfoFromToken(token, properties.getPublicKey());
+                infoFromToken = JwtUtils.getInfoFromToken(token, properties.getSecret());
             }
             if(!StringUtils.isEmpty(atoken)) {
                 LoginUserRpcDto loginUser=jwtAService.getUserFromToken(atoken.replace(properties.A_JWT_TOKEN_PREFIX,""));

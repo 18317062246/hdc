@@ -62,7 +62,7 @@ public class MyInterceptor implements HandlerInterceptor {
             }
             if(!StringUtils.isEmpty(token)) {
                 try {
-                    AuthorizedUserPo infoFromToken = JwtUtils.getInfoFromToken(token, properties.getPublicKey());
+                    AuthorizedUserPo infoFromToken = JwtUtils.getInfoFromToken(token, properties.getSecret());
                     if (infoFromToken == null) {
                         isFlag = false;
                     }
