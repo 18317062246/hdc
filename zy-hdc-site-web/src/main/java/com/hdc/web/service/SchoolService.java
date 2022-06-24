@@ -283,6 +283,7 @@ public class SchoolService {
                 if(row.getCell(23) != null && !StringUtils.isEmpty(row.getCell(23).toString())){
                     UpdateSchoolAdmissionsRequest updateSchoolAdmissionsRequest = new UpdateSchoolAdmissionsRequest();
                     SchoolAdmissionsPo schoolAdmissionsPo = new SchoolAdmissionsPo();
+                    schoolAdmissionsPo.setAdmissionsID(result2.get(0).getAdmissionsID());
                     schoolAdmissionsPo.setSchoolID(schoolPo.getSchoolID());
                     schoolAdmissionsPo.setGuideYear(result2.get(0).getGuideYear());
                     schoolAdmissionsPo.setDescription(row.getCell(23).getStringCellValue() );
