@@ -589,7 +589,7 @@ var cbxButtonAjax=function (target,checked,callbackArray,callbackAjax) {
     layui.use('form', function () {
         var $ = layui.jquery,
             form = layui.form;
-        layer.confirm('确定'+$(target).text()+'吗？', {
+        layer.confirm('确定吗？', {
             btn: ['确定', '取消'] //按钮
         }, function (index) {
             callbackAjax(ids,function () {

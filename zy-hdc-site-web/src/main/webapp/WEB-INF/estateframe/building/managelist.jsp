@@ -132,10 +132,11 @@
 
                                     </div>
                                     <div style="margin-top: 5px">归属人</div>
-                                                <select class="" name="selectPropertyChiefName" id="selectPropertyChiefName" lay-filter="selectPropertyChiefName"  >
+                                    <div style="margin-top: 5px">
+                                                <select class="" lay-verify="required"  name="selectPropertyChiefName" id="selectPropertyChiefName" lay-filter="selectPropertyChiefName"  >
                                                     <option value="">归属人</option>
                                                 </select>
-
+                                    </div>
                                 </div>
                                 <div  style="display: flex;margin: 20px auto; width: 192px;">
                                     <div id="closeBtn" class="closeBtnLarge">取消</div>
@@ -158,7 +159,7 @@
                                     <div style="margin-top: 5px">请选择栋座<span style="color:red">（必填）</span></div>
                                     <div style="display: flex;margin-top: 5px">
                                         <div class="layui-inline selects-div-superlarge">
-                                            <select lay-ignore multiple="multiple" placeholder="请选择" class="buildingSumo">
+                                            <select cname="栋座" lay-ignore multiple="multiple" placeholder="请选择" class="buildingSumo">
                                             </select>
                                         </div>
                                     </div>
@@ -177,7 +178,7 @@
                                     <div style="margin-top: 5px">选中的栋座转移到</div>
                                     <div style="display: flex;margin-top: 5px">
                                         <div class="layui-inline selects-div-superlarge">
-                                            <select lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
+                                            <select cname="栋座" lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
                                             </select>
                                         </div>
                                     </div>
@@ -240,7 +241,7 @@
                     <td>
 
                                         <div class="layui-inline" style="width:100% !important">
-                                            <select lay-ignore multiple="multiple" placeholder="请选择" class="buildingSumo">
+                                            <select lay-ignore cname="栋座" multiple="multiple" placeholder="请选择" class="buildingSumo">
                                             </select>
                                         </div>
                     </td>
