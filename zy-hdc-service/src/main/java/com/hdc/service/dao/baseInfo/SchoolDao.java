@@ -205,4 +205,11 @@ public class SchoolDao implements IBaseDao<SchoolPo, Integer> {
     public Integer addEstateSchool(Integer schoolID, int[] estateIds) {
         return schoolMapper.addEstateSchool(schoolID,estateIds);
     }
+
+    /**
+     * 导入学校 重置添加招生简章对应小区管理关系  按照学校清空>添加
+     */
+    public Integer restAddEstateSchool(Integer schoolID, int[] estateIds) {
+        return schoolMapper.restAddEstateSchool(schoolID,estateIds);
+    }
 }
