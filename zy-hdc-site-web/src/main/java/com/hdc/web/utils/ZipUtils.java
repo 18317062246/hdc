@@ -21,7 +21,7 @@ public class ZipUtils {
         Set<Map.Entry<String, byte[]>> dataEntrys = stringByte.entrySet();
         for (Map.Entry<String, byte[]> data : dataEntrys) {
             InputStream bufferIn = new BufferedInputStream(new ByteArrayInputStream(data.getValue()));
-            byte[] bs = new byte[1024];
+            byte[] bs = new byte[102400];
             Arrays.fill(bs, (byte) 0);
             //创建压缩文件内的文件
             zipOut.putNextEntry(new ZipEntry(data.getKey()));
@@ -34,6 +34,7 @@ public class ZipUtils {
         try {
             zipOut.close();
         } catch (IOException e) {
+            throw e;
         }
     }
 
