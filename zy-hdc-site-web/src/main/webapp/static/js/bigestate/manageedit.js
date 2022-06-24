@@ -15,8 +15,9 @@ $(function () {
     } else {
         bindCity(false,null,$("select[name='cityID']")[0]);
         bindEstate($(".estateSumo"),false,null,100);
-    }
 
+    }
+    bindEstate2($(".estateSumo2"),false,[6119],100);
 
     layui.use('form', function () {
         var form = layui.form;
@@ -35,6 +36,8 @@ $(function () {
             if($('.estateSumo').val()!=null){
                 data.field["subEstateIds"]= $('.estateSumo').val()
             }
+            data.field["subEstateIds2"]= $('.estateSumo2').val()
+            console.log("bbb",data.field)
 
             buttonConfirmAjax($("#manageEdit"), function (callback) {
                 ajaxDataResult($, "/bigestate/detail/edit", data.field, function (data) {
