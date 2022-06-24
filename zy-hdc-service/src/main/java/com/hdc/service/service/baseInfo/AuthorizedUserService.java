@@ -57,7 +57,7 @@ public class AuthorizedUserService {
         String token = null;
         // 生成token
         try {
-            token = JwtUtils.generateToken(data, properties.getPrivateKey(), properties.getExpire());
+            token = JwtUtils.generateToken(data, properties.getSecret(), properties.getExpire());
         } catch (Exception ex) {
             throw new RuntimeException(ResultCode.UserTokenCreateFail.getCode().toString());
         }

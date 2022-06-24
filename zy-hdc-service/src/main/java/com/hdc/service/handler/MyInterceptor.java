@@ -115,7 +115,7 @@ public   class MyInterceptor implements HandlerInterceptor {
             throw new RuntimeException(ResultCode.CityIsNull.getCode().toString());
         }
         try {
-            AuthorizedUserPo infoFromToken = JwtUtils.getInfoFromToken(token, properties.getPublicKey());
+            AuthorizedUserPo infoFromToken = JwtUtils.getInfoFromToken(token, properties.getSecret());
             if (infoFromToken == null) {
                 throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
             }
