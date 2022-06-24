@@ -12,18 +12,21 @@ public class IOUtils {
 
     public static Map<String, byte[]> getByte(List<String> urlPath) {
         Map<String, byte[]> stringMap = new HashMap<String, byte[]>();
-        byte[] data = new byte[1024];
+        byte[] data = new byte[102400];
         ByteArrayOutputStream outputStream = null;
         InputStream inputStream = null;
         try {
             for (String string : urlPath) {
                 //根据文件访问地址获取输入流
                 URL url = new URL(string);
+                //打开连接
                 URLConnection urlConnection = url.openConnection();
+                //输入流
                 inputStream = urlConnection.getInputStream();
                 outputStream = new ByteArrayOutputStream();
-                while (inputStream.read(data) != -1) {
-                    outputStream.write(data);
+                int index = 0;
+                while (-1 != (index = inputStream.read(data,0, data.length))) {
+                    outputStream.write(data, 0, index);
                 }
                 //当前时间字符创
                 SimpleDateFormat timeName = new SimpleDateFormat("yyyyMMddhhmmss");
