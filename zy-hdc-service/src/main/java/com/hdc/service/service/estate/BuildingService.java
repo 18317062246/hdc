@@ -384,7 +384,7 @@ public class BuildingService {
      * 批量合并楼盘
      */
     public Boolean batchMergeBuilding(BatchMergeBuildingRequest request) {
-        if (CollectionUtils.isEmpty(request.getOriginBuildingIds()) || request.getTargetEstateId() == 0 || CollectionUtils.isEmpty(request.getTargetBuildingIds()) || request.getOriginEstateId() == 0) {
+        if (CollectionUtils.isEmpty(request.getOriginBuildingIds()) || request.getTargetEstateId()==null || request.getTargetEstateId() == 0 || CollectionUtils.isEmpty(request.getTargetBuildingIds()) || request.getOriginEstateId() == 0) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
         }
 
