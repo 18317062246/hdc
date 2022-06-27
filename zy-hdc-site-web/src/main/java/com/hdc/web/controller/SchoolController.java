@@ -32,6 +32,7 @@ import javax.jws.WebParam;
 import javax.servlet.http.HttpServletResponse;
 import java.io.*;
 import java.net.URLEncoder;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 
@@ -294,13 +295,13 @@ public class SchoolController {
             }
             row.createCell(24).setCellValue(estateIds.equals("") ? "": estateIds.substring(0,estateIds.length() - 1));
         }
-
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddhhmmss");
         // 设置response的Header
         response.setCharacterEncoding("UTF-8");
         //Content-Disposition的作用：告知浏览器以何种方式显示响应返回的文件，用浏览器打开还是以附件的形式下载到本地保存
         //attachment表示以附件方式下载 inline表示在线打开 "Content-Disposition: inline; filename=文件名.mp3"
         // filename表示文件的默认名称，因为网络传输只支持URL编码的相关支付，因此需要将文件名URL编码后进行传输,前端收到后需要反编码才能获取到真正的名称
-        response.addHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(new Date().toString() + ".xls", "UTF-8"));
+        response.addHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(sdf.format(new Date()) + ".xls", "UTF-8"));
         // 告知浏览器文件的大小
         response.addHeader("Pargam", "no-cache");
         response.addHeader("Cache-Control", "no-cache");
@@ -346,7 +347,7 @@ public class SchoolController {
         // filename表示文件的默认名称，因为网络传输只支持URL编码的相关支付，因此需要将文件名URL编码后进行传输,前端收到后需要反编码才能获取到真正的名称
         response.addHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode("学校导入模板.xls", "UTF-8"));
         // 告知浏览器文件的大小
-//        response.addHeader("Content-Length", "" + file.length());
+        response.addHeader("Content-Length", "" + file.getFile().length());
         OutputStream outputStream = new BufferedOutputStream(response.getOutputStream());
         response.setContentType("application/octet-stream");
         outputStream.write(buffer);

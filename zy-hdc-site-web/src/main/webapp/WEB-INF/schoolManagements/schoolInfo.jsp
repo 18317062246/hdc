@@ -237,6 +237,16 @@
                                 </el-input>
                             </div>
                             <div style="width: 100%;">
+                                <p style="font-size: 12px;">硬件设施</p>
+                                <el-input
+                                        type="textarea"
+                                        :rows="2"
+                                        placeholder="请输入内容"
+                                        v-model="facilitiesInfo"
+                                        maxlength="200">
+                                </el-input>
+                            </div>
+                            <div style="width: 100%;">
                                 <p style="font-size: 12px;">所获奖项</p>
                                 <el-input
                                         type="textarea"
@@ -352,6 +362,7 @@
                 schoolInfo:'',
                 headMasterInfo:'',
                 teachersInfo:'',
+                facilitiesInfo: '',
                 awardsInfo:'',
                 schoolFeature:'',
                 trafficInfo:'',
@@ -615,6 +626,7 @@
                 model.schoolType = this.schoolType;
                 model.teachersInfo = this.teachersInfo;
                 model.trafficInfo = this.trafficInfo;
+                model.facilitiesInfo = this.facilitiesInfo;
                 data.model = model;
                 console.log(data)
                 // 发ajax请求，用以获取数据

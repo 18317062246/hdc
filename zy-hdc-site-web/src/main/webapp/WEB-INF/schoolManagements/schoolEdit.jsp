@@ -243,6 +243,16 @@
                                 </el-input>
                             </div>
                             <div style="width: 100%;">
+                                <p style="font-size: 12px;">硬件设施</p>
+                                <el-input
+                                        type="textarea"
+                                        :rows="2"
+                                        placeholder="请输入内容"
+                                        v-model="facilitiesInfo"
+                                        maxlength="200">
+                                </el-input>
+                            </div>
+                            <div style="width: 100%;">
                                 <p style="font-size: 12px;">所获奖项</p>
                                 <el-input
                                         type="textarea"
@@ -404,6 +414,7 @@
                 awardsInfo:'${data.awardsInfo}',
                 schoolFeature:'${data.schoolFeature}',
                 trafficInfo:'${data.trafficInfo}',
+                facilitiesInfo: '${data.facilitiesInfo}',
                 enrollmentTel:'${data.enrollmentTel}',
                 options:[{label:"a",value:"a"},{label:"b",value:"b"},{label:"c",value:"c"}],
                 schoolImgs:[],
@@ -719,7 +730,7 @@
                 model.schoolType = this.schoolType;
                 model.teachersInfo = this.teachersInfo;
                 model.trafficInfo = this.trafficInfo;
-
+                model.facilitiesInfo = this.facilitiesInfo;
                 model.updateTime = getDate();
                 data.model = model;
                 console.log(data)
