@@ -107,7 +107,13 @@
                                 <el-table-column prop="propertyUsagesStr" label="物业用途"></el-table-column>
                                 <el-table-column prop="buildingNum" label="栋座数"></el-table-column>
                                 <el-table-column prop="houseNum" label="总户数"></el-table-column>
-                                <el-table-column prop="imgNum" label="照片"></el-table-column>
+                                <el-table-column prop="imgNum" label="照片">
+                                    <template slot-scope="scope">
+                                        <el-button type="text" size="mini" @click="searchEstateImgApi(scope.row.estateID)">
+                                            {{scope.row.imgNum}}
+                                        </el-button>
+                                    </template>
+                                </el-table-column>
                                 <el-table-column prop="schoolCount" label="对口学校"></el-table-column>
                             </el-table>
                         </div>
@@ -126,6 +132,45 @@
                             :total="estateTotal">
                     </el-pagination>
                 </el-footer>
+
+                <el-dialog title="照片查看" :visible.sync="estateImageVisible">
+                    <el-row class="indexListBoxRow">
+                        <el-col class="indexList_box"
+                                v-for="(item,index) in estateImages"
+                                :key="item.estateImgID"
+                                :class="{ lastLine: (index + 1) % 5 == 0 }">
+                            <div>
+                                <img v-if="item.isDefault" style="width: 20%;" src="http://10.7.19.31:8013/Resource/img/cover.png">
+                                <el-image style="width: 100%; height: 180px"
+                                          :src="item.imgPath"
+                                          :preview-src-list="srcList">
+                                </el-image>
+                                <el-select v-if="item.imgType==25"
+                                           disabled="true"
+                                           style="width: 100%;margin-top: 5px"
+                                           v-model="item.imgSubType" clearable
+                                           placeholder="请选择小区图类型">
+                                    <el-option
+                                            v-for="item in estateImgTypeOptions"
+                                            :key="item.itemID"
+                                            :label="item.itemName"
+                                            :value="item.itemID">
+                                    </el-option>
+                                </el-select>
+                                <el-input
+                                        v-if="item.imgType==25"
+                                        disabled="true"
+                                        style="width: 100%;margin-top: 5px"
+                                        type="textarea"
+                                        placeholder="请输入图片描述"
+                                        v-model="item.imgDesc"
+                                        maxlength="50"
+                                        show-word-limit>
+                                </el-input>
+                            </div>
+                        </el-col>
+                    </el-row>
+                </el-dialog>
             </el-container>
         </el-container>
     </el-container>
@@ -137,6 +182,9 @@
         el: '#app',
         data() {
             return {
+                estateImages: [],
+                srcList: [],
+                estateImageVisible: false,
                 districtID: '',
                 gscopeID: '',
                 lineID: '',
@@ -159,6 +207,7 @@
                 schoolOptions: [],
                 districtOptions: [],
                 gScopeOptions: [],
+                estateImgTypeOptions: [],
             }
         },
 
@@ -203,6 +252,57 @@
                 ).catch(
                     response => {
                         alert('接口请求失败');
+                    },
+                );
+            },
+            // 根据楼盘id获取小区图 栋座图
+            searchEstateImgApi(estateId) {
+                this.estateImageVisible = true;
+                this.searchEstateImgType();
+                let datas = {
+                    estateId: estateId,
+                }
+                const url = '/estatemanage/getEstateImg';
+                axios.post(url, datas).then(
+                    response => {
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+                            this.estateImages = data.result;
+                            if(data.result.length > 0) {
+                                this.srcList = [];
+                                data.result.forEach((item,index) =>{
+                                    this.srcList.push(item.imgPath);
+                                })
+                            }
+                        } else {
+                            this.$message.error(data.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+            //小区图类型
+            searchEstateImgType() {
+                let datas = {
+                    enumId: 25,
+                    isShow: true
+                }
+                const url = '/dictionarymanage/enum/searchEnumItem';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.estateImgTypeOptions = data.result;
+                        } else {
+                            this.$message.error(data.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
                     },
                 );
             },
