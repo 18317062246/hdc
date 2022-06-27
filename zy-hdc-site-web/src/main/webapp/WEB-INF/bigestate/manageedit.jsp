@@ -6,8 +6,7 @@
     <jsp:include page="../include/common.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/css/bigestate/manageedit.css"/>
     <script type="text/javascript" src="/static/js/bigestate/manageedit.js"></script>
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
 </head>
 <body>
 <div id="bigEstateEdit">
@@ -95,13 +94,12 @@
                                     </div>
                                     <div class="layui-inline sumoEstateDiv">
                                         <p id="lableTop">关联楼盘：</p>
-                                        <select lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
+<%--                                        <select lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
+                                        </select>--%>
+                                        <select lay-ignore class="estateSumo2" name="states[]" multiple="multiple">
                                         </select>
                                     </div>
-                                    <select lay-ignore class="estateSumo2" name="states[]" multiple="multiple">
-<%--                                        <option value="AL">Alabama</option>
-                                        <option value="WY">Wyoming</option>--%>
-                                    </select>
+
 <%--                                    <div class="layui-inline">
                                         <p id="lableTop">宗地号：</p>
                                         <input type="text" name="landNumber" id="landNumber" placeholder=""

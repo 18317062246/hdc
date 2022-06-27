@@ -105,9 +105,10 @@
                                     </div>
                                     <div class="layui-inline sumoBigEstateDiv">
                                         <p class="lableTop">大盘：</p>
-<%--                                        <input id="landNumber" name="landNumber" type="text" placeholder=""
-                                               class="layui-input block-input"/>--%>
-                                        <select lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
+<%--                                        <select lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
+                                        </select>--%>
+                                        <select lay-ignore class="estateSumo2" id="estateSumo2" name="state" >
+                                            <option></option>
                                         </select>
                                     </div>
 

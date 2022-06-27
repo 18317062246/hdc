@@ -14,7 +14,7 @@ $(function () {
         });
     } else {
         bindCity(false,null,$("select[name='cityID']")[0]);
-        bindEstate($(".estateSumo"),false,null,100);
+        //bindEstate($(".estateSumo"),false,null,100);
         bindEstate2($(".estateSumo2"),false,null,100);
     }
 
@@ -33,10 +33,13 @@ $(function () {
                 return false;
             }
 
-            if($('.estateSumo').val()!=null){
+/*            if($('.estateSumo').val()!=null){
                 data.field["subEstateIds"]= $('.estateSumo').val()
+            }*/
+            if($('.estateSumo2').val()!=null){
+                data.field["subEstateIds"]= $('.estateSumo2').val()
             }
-            data.field["subEstateIds2"]= $('.estateSumo2').val()
+
             console.log("bbb",data.field)
 
             buttonConfirmAjax($("#manageEdit"), function (callback) {
@@ -79,7 +82,7 @@ var renderCommunityDetail = function (data) {
     bindGscope(false,data.result.districtID, data.result.gscopeID,$("select[name='gscopeID']")[0]);
     bindPropertyUsageValue($(".propertyUsage"),data);
 
-    bindEstate($(".estateSumo"),false, data.result.subEstateIds,100);
+    //bindEstate($(".estateSumo"),false, data.result.subEstateIds,100);
     bindEstate2($(".estateSumo2"),false,data.result.subEstateInfo,100);
 
 }

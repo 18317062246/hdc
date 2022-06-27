@@ -322,3 +322,7 @@ body ,tr ,div ,span, td ,th, a {
 input[type="text"] {
     padding-left: 10px;
 }
+
+.select2-selection{
+    border: 1px solid #E0E0E0 !important;
+}
