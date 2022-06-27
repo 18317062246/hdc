@@ -279,6 +279,7 @@ public class BuildingService {
         }
         //验证批量添加是否有重复栋座名称
         BuildingCriteria criteria = new BuildingCriteria();
+        criteria.setEstateID(estateId);
         List<BuildingPo> buildings = buildingDao.searchBuildingByEstateId(criteria);
 
         List<String> names = new ArrayList<>();
@@ -286,13 +287,22 @@ public class BuildingService {
         for (int i = request.getModel().getBuildingNoFrom(); i <= request.getModel().getBuildingNoTO(); i++) {
             String prefix = StringUtils.isEmpty(request.getModel().getBuildingNamePrefix()) ? "" : request.getModel().getBuildingNamePrefix();
             String suffix = StringUtils.isEmpty(request.getModel().getBuildingNamePostfix()) ? "" : request.getModel().getBuildingNamePostfix();
+
             names.add(String.format("%s%s%s", prefix, i, suffix));
         }
         buildings.forEach((x) -> {
             if (names.contains(x.getBuildingName())) {
+
                 throw new RuntimeException(ResultCode.BuildingExists.getCode().toString());
             }
         });
+
+        if( request.getModel().getRoomNoRule()==null || request.getModel().getRoomNoRule()==0) {
+            request.getModel().setRoomNoRule(estate.getRoomNoRule());
+        }
+        if( request.getModel().getEstateBusinessType()==null) {
+            request.getModel().setEstateBusinessType(estate.getEstateBusinessType());
+        }
         List<Long> result = buildingDao.batchGenerateBuilding(request.getModel());
         if (result.size() > 0) {
             List<String> logList = new ArrayList<>();

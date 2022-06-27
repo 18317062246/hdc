@@ -337,19 +337,10 @@
         <if test="denyUpdateFloor!=null">
         @DenyUpdateFloor = #{denyUpdateFloor},
         </if>
-        <if test="buildingNameFirstPY!=null">
-        @BuildingNameFirstPY = #{buildingNameFirstPY},
-        </if>
-        <if test="certNameFirstPY!=null">
-        @CertNameFirstPY=#{certNameFirstPY},
-        </if>
-        <if test="propertyManagementFeeDesc!=null">
-        @PropertyManagementFeeDesc= #{propertyManagementFeeDesc},
-        </if>
         <if test="estateBusinessType!=null">
         @EstateBusinessType= #{estateBusinessType},
         </if>
-        @SchoolIds = @schoolIds
+        @SchoolIds = @SchoolIds
     </select>
     <select id="existsBuilding" resultType="java.lang.Integer"  >
         SELECT COUNT(0) FROM [dbo].[V_HDC_EST_Building] AS B
