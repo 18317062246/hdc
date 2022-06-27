@@ -542,16 +542,19 @@
                                                     :key="item.estateImgID"
                                                     :class="{ lastLine: (index + 1) % 5 == 0 }">
                                                 <div>
-                                                    <%--                                                    <div style="position: absolute; top: 0px; left: 0px;"--%>
-                                                    <%--                                                         class="image_fmt">--%>
-                                                    <%--                                                        <img v-if="item.isDefault" style="width: 100%;" src="http://10.7.19.31:8013/Resource/img/cover.png">--%>
-                                                    <%--                                                    </div>--%>
+<%--                                                    <div style="position: absolute; top: 0px; left: 0px;"--%>
+<%--                                                         class="image_fmt">--%>
+<%--                                                        <img v-if="item.isDefault" style="width: 100%;" src="http://10.7.19.31:8013/Resource/img/cover.png">--%>
+<%--                                                    </div>--%>
+
                                                     <img v-if="item.isDefault" style="width: 20%;" src="http://10.7.19.31:8013/Resource/img/cover.png">
                                                     <el-image style="width: 100%; height: 180px"
                                                               :src="item.imgPath"
                                                               :preview-src-list="srcList">
                                                     </el-image>
-                                                    <el-select v-if="item.imgType==25" style="margin: 5px 0;" v-model="item.imgSubType" clearable
+                                                    <el-select v-if="item.imgType==25"
+                                                               style="width: 100%;margin-top: 5px"
+                                                               v-model="item.imgSubType" clearable
                                                                placeholder="请选择小区图类型">
                                                         <el-option
                                                                 v-for="item in estateImgTypeOptions"
@@ -560,16 +563,20 @@
                                                                 :value="item.itemID">
                                                         </el-option>
                                                     </el-select>
-                                                    <el-input v-if="item.imgType==25" style="margin: 5px 0;"
-                                                              type="textarea"
-                                                              placeholder="请输入图片描述"
-                                                              v-model="item.imgDesc"
-                                                              maxlength="50"
-                                                              show-word-limit>
+                                                    <el-input
+                                                            v-if="item.imgType==25"
+                                                            style="width: 100%;margin-top: 5px"
+                                                            type="textarea"
+                                                            placeholder="请输入图片描述"
+                                                            v-model="item.imgDesc"
+                                                            maxlength="50"
+                                                            show-word-limit>
                                                     </el-input>
-                                                    <el-form-item v-if="item.imgType!=25">
-                                                        <el-select v-model="item.roomNumber"
-                                                                   style="width: 103px;"
+
+                                                    <div style="display: flex;margin-top: 5px">
+                                                        <el-select v-if="item.imgType!=25"
+                                                                   style="width: 50%"
+                                                                   v-model="item.roomNumber"
                                                                    clearable placeholder="请选择室">
                                                             <el-option
                                                                     v-for="item in roomNumbers"
@@ -579,8 +586,9 @@
                                                             </el-option>
                                                         </el-select>
                                                         <el-select
+                                                                v-if="item.imgType!=25"
+                                                                style="width: 50%"
                                                                 v-model="item.hallNumber"
-                                                                style="width: 103px;"
                                                                 clearable placeholder="请选择厅">
                                                             <el-option
                                                                     v-for="item in hallNumbers"
@@ -589,8 +597,11 @@
                                                                     :value="item.value">
                                                             </el-option>
                                                         </el-select>
-                                                        <el-select v-model="item.toiletNumber"
-                                                                   style="width: 103px;"
+                                                    </div>
+                                                    <div style="display: flex;margin: 5px 0 5px 0">
+                                                        <el-select v-if="item.imgType!=25"
+                                                                   style="width: 50%"
+                                                                   v-model="item.toiletNumber"
                                                                    clearable placeholder="请选择卫">
                                                             <el-option
                                                                     v-for="item in toiletNumbers"
@@ -599,8 +610,9 @@
                                                                     :value="item.value">
                                                             </el-option>
                                                         </el-select>
-                                                        <el-select v-model="item.balconyNumber"
-                                                                   style="width: 103px;"
+                                                        <el-select v-if="item.imgType!=25"
+                                                                   style="width: 50%"
+                                                                   v-model="item.balconyNumber"
                                                                    clearable placeholder="请选择阳台">
                                                             <el-option
                                                                     v-for="item in balconyNumbers"
@@ -609,12 +621,13 @@
                                                                     :value="item.value">
                                                             </el-option>
                                                         </el-select>
-                                                    </el-form-item>
+                                                    </div>
                                                     <el-form-item v-if="item.imgType!=25" label="户型名称">
-                                                        <el-input v-model="item.houseTypeName" style="width: 154px"></el-input>
+                                                        <el-input style="width: 70%" v-model="item.houseTypeName"></el-input>
                                                     </el-form-item>
                                                     <el-form-item v-if="item.imgType!=25" label="分摊面积">
-                                                        <el-input-number style="width: 154px"
+                                                        <el-input-number
+                                                                style="width: 70%"
                                                                 :precision="2"
                                                                 :step="0.01"
                                                                 :min="0.00"
@@ -622,7 +635,8 @@
                                                         </el-input-number>
                                                     </el-form-item>
                                                     <el-form-item v-if="item.imgType!=25" label="建筑面积">
-                                                        <el-input-number style="width: 154px"
+                                                        <el-input-number
+                                                                style="width: 70%"
                                                                 :precision="2"
                                                                 :step="0.01"
                                                                 :min="0.00"
@@ -630,7 +644,8 @@
                                                         </el-input-number>
                                                     </el-form-item>
                                                     <el-form-item v-if="item.imgType!=25" label="实用面积">
-                                                        <el-input-number style="width: 154px"
+                                                        <el-input-number
+                                                                style="width: 70%"
                                                                 :precision="2"
                                                                 :step="0.01"
                                                                 :min="0.00"
@@ -753,7 +768,7 @@
                         <el-dialog :title="buildingForm.buildingName" :visible.sync="buildingDetailInfoVisible" width="70%">
                             <el-table :data="tableBuildingDetailData" stripe style="width: 100%" size="mini">
                                 <el-table-column prop="floorName" label="楼层"></el-table-column>
-                                <el-table-column prop="PropertyUsageStr" label="物业用途"></el-table-column>
+                                <el-table-column prop="propertyUsageStr" label="物业用途"></el-table-column>
                                 <el-table-column prop="floorDESC" label="描述"></el-table-column>
                                 <el-table-column label="梯/户">
                                     <template slot-scope="scope">

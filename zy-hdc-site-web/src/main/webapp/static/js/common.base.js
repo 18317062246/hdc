@@ -260,7 +260,7 @@ var bindCity = function (isCheck,value,cityObj,isChange) {
     return isCheck;
 }
 
-var bindSelectDirection=function (name) {
+var bindSelectDirection=function (name,value) {
     var request={enumName: "Direction"};
     ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
         var selectDirection =$("select[name='"+name+"']")[0];
@@ -269,6 +269,9 @@ var bindSelectDirection=function (name) {
         $(data.data).each(function (i, e) {
             $(selectDirection).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
         });
+        if (value != null) {
+            $(selectDirection).val(value);
+        }
         layui.use('form', function () {
             var form = layui.form;
             form.render("select");
@@ -401,12 +404,59 @@ var bindPropertyUsage=function (obj) {
             $(propertyUsage).append("<option value='" + e.enumItemID + "'>" + e.enumItemName + "</option>");
         });
         obj.SumoSelect({
-            csvDispCount :  3
+            csvDispCount :  5
         });
     })
 }
 
+var bindEstate2=function(obj,isBigEstate,estates,max) {
+    var list = [];
+    $(obj).select2({
+        ajax: {
+            async:true,
+            url: '/bigestate/info/list',
+            type: "POST",
+            contentType: "application/json",
+            data: function (params) {
+                var query = {
+                    "pageIndex": 1,
+                    "pageSize": 10000,
+                    "isBigEstate": isBigEstate == null ? false : isBigEstate,
+                    "estateName": params.term
+                }
+                return JSON.stringify(query);
+            },
+            processResults: function (data) {
+                $(data.data).each(function (i, e) {
+                    var name = e.businessDistrictName + " " + e.businessZoneName + " " + e.estateName;
+                    list.push({"id": e.estateID, "text": name, "selected": true})
+                });
+                console.log(list);
+                return {
+                    results: list
+                };
+            }
+        }
+    });
 
+    $(estates).each(function (index,item) {
+        // create the option and append to Select2
+        var option = new Option(item.estateName, item.estateID, true, true);
+        obj.append(option).trigger('change');
+    })
+
+
+
+/*    // manually trigger the `select2:select` event
+    studentSelect.trigger({
+        type: 'select2:select',
+        params: {
+            data: data
+        }
+    });*/
+
+
+}
 
 var bindEstate=function(obj,isBigEstate,bigestateIDs,max){
     ajaxPagingResult($,"/bigestate/info/list",{
@@ -420,7 +470,7 @@ var bindEstate=function(obj,isBigEstate,bigestateIDs,max){
         var sumo= obj.SumoSelect({
             max:max==null?1:max,
             search:true,
-            csvDispCount :  3
+            csvDispCount :  5
         });
         if(bigestateIDs!=null){
             console.log("aaa"+bigestateIDs)
@@ -437,7 +487,7 @@ var initBuildingSumo=function (obj) {
     obj.SumoSelect({
         max:1,
         search:true,
-        csvDispCount :  3
+        csvDispCount :  5
     });
 }
 var clearBuildingSumo=function (obj) {

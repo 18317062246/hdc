@@ -238,15 +238,18 @@ public class EstateController {
             List<EstateImgPo> estateImgPos = JSONArray.parseArray(imagesStr, EstateImgPo.class);
             imgPaths = estateImgPos.stream().map(EstateImgPo::getImgPath).collect(Collectors.toList());
         }
+        if (CollectionUtils.isEmpty(imgPaths)) {
+            return;
+        }
         // 配置文件下载
         response.setHeader("content-type", "application/octet-stream");
         response.setContentType("application/octet-stream");
         // 压缩包文件名
         SimpleDateFormat fileZipName = new SimpleDateFormat("yyyyMMddhhmmss");
         // 下载文件时候防止显示中文乱码 指定文件类型 .zip
-        response.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(fileZipName.format(new Date()) + ".zip", "UTF-8"));
+        String imageString = imageType == 1 ? "户型图" : "小区图";
+        response.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(fileZipName.format(new Date()).concat(imageString) + ".zip", "UTF-8"));
         ZipUtils.getZipFile(IOUtils.getByte(imgPaths), response.getOutputStream());
-
     }
 
 }

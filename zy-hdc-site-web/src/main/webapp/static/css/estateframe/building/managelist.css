@@ -1390,3 +1390,12 @@ body {
     margin-left: 20px;
     margin-top: 10px;
 }
+
+.layui-layer-editFloor .layui-layer-content {
+    overflow: auto !important;
+}
+
+.editFloorCancelDiv{
+    margin: 0px auto;
+    margin-bottom: 20px !important;
+}

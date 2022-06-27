@@ -232,8 +232,10 @@ public class SchoolController {
     @GetMapping("outSchoolExcel")
     @ResponseBody
     public void outSchoolExcel(HttpServletResponse response,SearchSchoolRequest request) throws IOException {
-        File file = ResourceUtils.getFile("classpath:template/schoolOutTemplate.xls");
-        InputStream inputStream = new FileInputStream(file);
+        ClassPathResource file = new ClassPathResource("template/schoolOutTemplate.xls");
+        InputStream inputStream = file.getInputStream();
+//        File file = ResourceUtils.getFile("classpath:template/schoolOutTemplate.xls");
+//        InputStream inputStream = new FileInputStream(file);
         //创建工作薄
         Workbook workbook = new XSSFWorkbook(inputStream);
 
@@ -326,8 +328,10 @@ public class SchoolController {
     @ApiOperation(value = "下载导入学校模板")
     @GetMapping("downLoadTemplate")
     public void downLoadTemplate(HttpServletResponse response) throws IOException {
-        File file = ResourceUtils.getFile("classpath:template/学校导入模板.xls");
-        InputStream inputStream = new FileInputStream(file);
+        ClassPathResource file = new ClassPathResource("template/学校导入模板.xls");
+        InputStream inputStream = file.getInputStream();
+//        File file = ResourceUtils.getFile("classpath:template/学校导入模板.xls");
+//        InputStream inputStream = new FileInputStream(file);
         InputStream fis = new BufferedInputStream(inputStream);
         byte[] buffer = new byte[fis.available()];
         fis.read(buffer);
@@ -342,7 +346,7 @@ public class SchoolController {
         // filename表示文件的默认名称，因为网络传输只支持URL编码的相关支付，因此需要将文件名URL编码后进行传输,前端收到后需要反编码才能获取到真正的名称
         response.addHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode("学校导入模板.xls", "UTF-8"));
         // 告知浏览器文件的大小
-        response.addHeader("Content-Length", "" + file.length());
+//        response.addHeader("Content-Length", "" + file.length());
         OutputStream outputStream = new BufferedOutputStream(response.getOutputStream());
         response.setContentType("application/octet-stream");
         outputStream.write(buffer);

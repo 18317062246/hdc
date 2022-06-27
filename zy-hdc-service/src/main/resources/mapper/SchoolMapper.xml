@@ -352,11 +352,19 @@
         ,S.EstateID,S.BuildingID,S.BuildingName
         FROM [dbo].[V_HDC_ORM_Building_School]   S WHERE S.BuildingID = #{value}
     </select>
+
     <insert id="addEstateSchool">
         <foreach collection="estateIds" item="id" index="index">
             if exists (select * from [dbo].[ORM_Building_School] where SchoolID=#{schoolID} and BuildingID= #{id})
             UPDATE [dbo].[ORM_Building_School] SET UpdateTime = getdate() where SchoolID=#{schoolID} and BuildingID= #{id};
             ELSE
+            INSERT INTO [dbo].[ORM_Building_School](SchoolID,BuildingID) values(#{schoolID},#{id});
+        </foreach>
+    </insert>
+
+    <insert id="restAddEstateSchool">
+        DELETE FROM [dbo].[ORM_Building_School] WHERE SchoolID = #{schoolID};
+        <foreach collection="estateIds" item="id" index="index">
             INSERT INTO [dbo].[ORM_Building_School](SchoolID,BuildingID) values(#{schoolID},#{id});
         </foreach>
     </insert>

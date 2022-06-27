@@ -223,4 +223,13 @@ public class SchoolController {
     public DataResult<Boolean> addEstateSchool(@RequestBody AddEstateSchoolRequest request) {
         return DataResult.Success(schoolService.addEstateSchool(request));
     }
+    /**
+     * 导入学校 重置添加招生简章对应小区管理关系  按照学校清空>添加
+     */
+    @ApiOperation(value = "导入添加招生简章对应小区管理关系")
+    @PostMapping("restAddEstateSchool")
+    @ResponseBody
+    public DataResult<Boolean> restAddEstateSchool(@RequestBody AddEstateSchoolRequest request) {
+        return DataResult.Success(schoolService.restAddEstateSchool(request));
+    }
 }
