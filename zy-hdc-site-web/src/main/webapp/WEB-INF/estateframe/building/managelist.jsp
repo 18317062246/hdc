@@ -517,7 +517,7 @@
                                         <div class="layui-inline inputWidth divBatch" style="display:none">
                                             <p>前缀</p>
                                             <span></span>
-                                            <input style="width:65px !important"  type="text" name="namePrefix" id="namePrefix" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify" />
+                                            <input style="width:65px !important"  type="text" name="namePrefix" id="namePrefix" placeholder="" class="layui-input inputWidth" />
                                         </div>
                                         <div class="layui-inline inputWidth divBatch" style="display:none">
                                             <p>起始车位号</p>

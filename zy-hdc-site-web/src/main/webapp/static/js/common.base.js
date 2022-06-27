@@ -422,7 +422,7 @@ var bindEstate2=function(obj,isBigEstate,estates,max) {
             data: function (params) {
                 var query = {
                     "pageIndex": 1,
-                    "pageSize": 10000,
+                    "pageSize": 20,
                     "isBigEstate": isBigEstate == null ? false : isBigEstate,
                     "estateName": params.term
                 }
@@ -544,9 +544,9 @@ var bindBuildingSumo2=function(obj,estateID,pageSize) {
             data: function (params) {
                 var query = {
                     "pageIndex": 1,
-                    "pageSize":pageSize==null? 10000:pageSize,
+                    "pageSize":pageSize==null? 20:pageSize,
                     "estateID":estateID,
-                    "estateName": params.term
+                    "buildingName": params.term
                 }
                 return JSON.stringify(query);
             },

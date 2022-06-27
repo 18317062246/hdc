@@ -1659,7 +1659,7 @@ var mergebuilding=function (e) {
             targetBuildingIds.push(value.toBuildingID)
 
         })
-        if(targetBuildingIds.length<1){
+        if(targetBuildingIds.length<(rows.length-1)){
             layer.msg('不能为空',{icon: 5})
             return false;
         }
