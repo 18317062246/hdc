@@ -653,6 +653,7 @@ body {
     margin-left: 10px;
 }
 .addSomeBuild {
+    cursor: pointer;
     width: 104px;
     height: 26px;
     background: #FFFFFF;
@@ -708,6 +709,7 @@ body {
     line-height: 26px;
     margin-left: 253px;
     margin-top: 6px;
+    cursor: pointer;
 }
 .borderNone {
     border: none !important;
