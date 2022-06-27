@@ -281,6 +281,7 @@ public class ConvertUtils {
             view.setAvgPrice(model.getAvgPrice());
             view.setEstateExpert(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"链家"));
             view.setSubEstateIds(model.getSubEstateInfo()==null?null:model.getSubEstateInfo().stream().map(t->t.estateID).collect(Collectors.toList()));
+            view.setSubEstateInfo(model.getSubEstateInfo());
             return view;
         };
         return DataResultObjectToPagingResult(dataResult, callbackFunction);

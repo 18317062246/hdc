@@ -31,10 +31,14 @@ public class GlobalExceptionHandler {
             po.setException(ex.getMessage());
             StringBuilder builder = new StringBuilder();
             for (StackTraceElement info : ex.getStackTrace()) {
-                builder.append(info.toString()+"\r\n");
+                builder.append(info.toString() + "\r\n");
             }
             po.setStacktrace(builder.toString());
-            po.setRequest(json(req));
+            try {
+                po.setRequest(json(req));
+            } catch (Exception eee) {
+                po.setRequest("不可识别" + req.getContentType());
+            }
             po.setOperationName(req.getRequestURI());
             errorLogService.addErrorLog(po);
         } catch (Exception ex1) {
