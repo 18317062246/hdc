@@ -31,15 +31,16 @@ public class MyBatisLogPrintingAutoConfiguration {
 
     @PostConstruct
     public void addPageInterceptor() {
-        if (dbPrintSqlProperties.getPrintSqlForceType() == PrintSqlForceType.OFF) {
-            return;
-        }
-        ZyBaseDbInterceptor.setDbPrintSqlProperties(dbPrintSqlProperties);
+        return;
+//        if (dbPrintSqlProperties.getPrintSqlForceType() == PrintSqlForceType.OFF) {
+//            return;
+//        }
+      /*  ZyBaseDbInterceptor.setDbPrintSqlProperties(dbPrintSqlProperties);
         var receivers = applicationContext.getBeansOfType(IMyBatisExecutingElapsedReceiver.class).values();
         ZyBaseDbInterceptor.setMyBatisExecutingElapsedReceivers(receivers);
         var interceptor = new ZyBaseDbInterceptor();
         for (SqlSessionFactory sqlSessionFactory : sqlSessionFactoryList) {
             sqlSessionFactory.getConfiguration().addInterceptor(interceptor);
-        }
+        }*/
     }
 }
