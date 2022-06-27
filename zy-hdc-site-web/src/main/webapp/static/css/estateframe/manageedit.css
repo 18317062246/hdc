@@ -16,6 +16,10 @@ body {
     width: 100%;
 }
 
+.sumoBigEstateDiv .select2{
+    width: 100% !important;
+}
+
 .square2{
     /* display: inline; */
     /* border-radius: 0 6px 6px 0; */

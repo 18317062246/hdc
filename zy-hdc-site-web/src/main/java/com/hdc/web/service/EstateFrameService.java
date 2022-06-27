@@ -49,7 +49,20 @@ public class EstateFrameService {
 
         DataResult<EstatePo> result = new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_GETESTATEBYID, request, result.getClass());
-        return ConvertUtils.EstatePoToCommunityDetailView(result) ;
+        DataResult<EstateFrameDetailView> viewDataResult= ConvertUtils.EstatePoToCommunityDetailView(result) ;
+        if(viewDataResult.getResultNo()==0&&viewDataResult.getResult().getParentEstateID()!=null&&viewDataResult.getResult().getParentEstateID()!=0){
+            request.setEstateId(viewDataResult.getResult().getParentEstateID());
+            DataResult<EstatePo> result2 = new DataResult<>();
+            result2 = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_GETESTATEBYID, request, result2.getClass());
+            DataResult<EstateFrameDetailView> viewDataResult2= ConvertUtils.EstatePoToCommunityDetailView(result2) ;
+            if(viewDataResult2.getResultNo()==0){
+                viewDataResult.getResult().setCommunityName(viewDataResult2.getResult().getEstateName());
+            }
+            else{
+                viewDataResult.getResult().setCommunityName("error");
+            }
+        }
+        return viewDataResult;
     }
 
     public DataResult<Boolean> transferEstate(TransferEstateRequest request){
@@ -74,6 +87,9 @@ public class EstateFrameService {
     }
 
     public PagingResult<EstateFrameBuildingInfoView> queryEstateFrameBuildingInfoList(SearchBuildingRequest request){
+        if(request!=null&&request.getPageSize()==0){
+            return PagingResult.Success(new ArrayList<>());
+        }
         DataResult<PageInfo<BuildingPo>> result = new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_SEARCHBUILDING, request, result.getClass());
         return ConvertUtils.BuildingPosToEstateFrameBuildingInfoViews(result) ;

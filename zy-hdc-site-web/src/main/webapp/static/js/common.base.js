@@ -410,8 +410,10 @@ var bindPropertyUsage=function (obj) {
 }
 
 var bindEstate2=function(obj,isBigEstate,estates,max) {
-    var list = [];
     $(obj).select2({
+        //laceholderOption: "first",
+        placeholder: '请选择',
+        allowClear: true,
         ajax: {
             async:true,
             url: '/bigestate/info/list',
@@ -427,9 +429,11 @@ var bindEstate2=function(obj,isBigEstate,estates,max) {
                 return JSON.stringify(query);
             },
             processResults: function (data) {
+                var list = [];
+                console.log(data);
                 $(data.data).each(function (i, e) {
                     var name = e.businessDistrictName + " " + e.businessZoneName + " " + e.estateName;
-                    list.push({"id": e.estateID, "text": name, "selected": true})
+                    list.push({"id": e.estateID, "text": name})
                 });
                 console.log(list);
                 return {
@@ -441,11 +445,15 @@ var bindEstate2=function(obj,isBigEstate,estates,max) {
 
     $(estates).each(function (index,item) {
         // create the option and append to Select2
-        var option = new Option(item.estateName, item.estateID, true, true);
-        obj.append(option).trigger('change');
+        if(item.estateID!=null){
+            var option = new Option(item.estateName, item.estateID, false, true);
+            obj.append(option).trigger('change');
+        }
+
+        //obj.select2('val',item.estateID)
+        //obj.val([item.estateID]).trigger('change');
+
     })
-
-
 
 /*    // manually trigger the `select2:select` event
     studentSelect.trigger({
@@ -520,6 +528,43 @@ var bindBuildingSumo=function(obj,estateID){
         buildingSumoObj.reload()*/
 
     })
+}
+
+
+var bindBuildingSumo2=function(obj,estateID,pageSize) {
+    $(obj).select2({
+        //laceholderOption: "first",
+        placeholder: '请选择',
+        allowClear: true,
+        ajax: {
+            async:true,
+            url: '/estateframe/building/info/list',
+            type: "POST",
+            contentType: "application/json",
+            data: function (params) {
+                var query = {
+                    "pageIndex": 1,
+                    "pageSize":pageSize==null? 10000:pageSize,
+                    "estateID":estateID,
+                    "estateName": params.term
+                }
+                return JSON.stringify(query);
+            },
+            processResults: function (data) {
+                var list = [];
+                console.log(data);
+                $(data.data).each(function (i, e) {
+                    list.push({"id": e.buildingID, "text": e.buildingName})
+                });
+                console.log(list);
+                return {
+                    results: list
+                };
+            }
+        }
+    });
+
+
 }
 
 var bindPropertyUsageValue=function (obj,data) {

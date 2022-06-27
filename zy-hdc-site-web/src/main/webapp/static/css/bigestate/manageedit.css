@@ -225,6 +225,10 @@ body {
     width: 100%;
 }
 
+.sumoEstateDiv .select2{
+    width: 100% !important;
+}
+
 .bigEstateTitle {
     display: inline-block;
     font-size: 14px;

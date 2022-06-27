@@ -1399,3 +1399,7 @@ body {
     margin: 0px auto;
     margin-bottom: 20px !important;
 }
+
+.select2-dropdown{
+    z-index: 2147483647 !important;
+}

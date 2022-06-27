@@ -472,10 +472,22 @@ $(function () {
                 $("#closeBtn").click(function () {
                     layer.close(index);
                 })
-                bindEstate($(".estateSumo"));
-                initBuildingSumo($(".buildingSumo"))
+                //bindEstate($(".estateSumo"));
+                bindEstate2($("#estateSumo2"),false,null);
+                //initBuildingSumo($(".buildingSumo"))
+                bindBuildingSumo2($('#buildingSumo2'),0, 0);
 
-                $('.estateSumo').on( 'sumo:closed' , function(sumo) {
+                $("#estateSumo2").on("change", function(e) {
+                    var values = $('.estateSumo2').val();
+                    if (!values) {
+                        bindBuildingSumo2($('#buildingSumo2'), parseInt(values), 0);
+
+                    } else {
+                        bindBuildingSumo2($('#buildingSumo2'), parseInt(values));
+
+                    }
+                });
+/*                $('.estateSumo').on( 'sumo:closed' , function(sumo) {
                     var values = $('.estateSumo').val();
                     if(values==null){
                         clearBuildingSumo($(".buildingSumo"));
@@ -483,20 +495,20 @@ $(function () {
                     else{
                         bindBuildingSumo($("select.buildingSumo"),parseInt(values));
                     }
-                });
+                });*/
 
                 layui.use('form', function () {
                     var form = layui.form;
                     form.render("select");
                 });
                 $("#saveBtn").click(function (e) {
-                    if(!checkMultipleSelectRequired('.buildingSumo')){
+                    if(!checkMultipleSelectRequired('.buildingSumo2')){
                         return false;
                     }
                     cbxButtonAjax(e.target, checked, function (item) {
                         return parseInt(item.attr("roomCode"));
                     }, function (ids, callback) {
-                        var values = $('.buildingSumo').val();
+                        var values = $('.buildingSumo2').val();
                         ajaxDataResult($, "/estateframe/room/transfer", {
                             "houseIds": ids,
                             "originBuildingId": parseInt(buildingIDRoom),
@@ -532,10 +544,22 @@ $(function () {
                 $("#closeBtn").click(function () {
                     layer.close(index);
                 })
-                bindEstate($(".estateSumo"));
-                initBuildingSumo($(".buildingSumo"))
+                //bindEstate($(".estateSumo"));
+                bindEstate2($("#estateSumo2"),false,null);
+                //initBuildingSumo($(".buildingSumo"))
+                bindBuildingSumo2($('#buildingSumo2'),0, 0);
 
-                $('.estateSumo').on( 'sumo:closed' , function(sumo) {
+                $("#estateSumo2").on("change", function(e) {
+                    var values = $('.estateSumo2').val();
+                    if (!values) {
+                        bindBuildingSumo2($('#buildingSumo2'), parseInt(values), 0);
+
+                    } else {
+                        bindBuildingSumo2($('#buildingSumo2'), parseInt(values));
+
+                    }
+                });
+/*                $('.estateSumo').on( 'sumo:closed' , function(sumo) {
                     var values = $('.estateSumo').val();
                     if(values==null){
                         clearBuildingSumo($(".buildingSumo"));
@@ -543,18 +567,20 @@ $(function () {
                     else{
                         bindBuildingSumo($("select.buildingSumo"),parseInt(values));
                     }
-                });
+                });*/
 
                 layui.use('form', function () {
                     var form = layui.form;
                     form.render("select");
                 });
                 $("#saveBtn").click(function (e) {
-
+                    if(!checkMultipleSelectRequired('.buildingSumo2')){
+                        return false;
+                    }
                     cbxButtonAjax(e.target, checked, function (item) {
                         return parseInt(item.attr("roomCode"));
                     }, function (ids, callback) {
-                        var values = $('.buildingSumo').val();
+                        var values = $('.buildingSumo2').val();
                         ajaxDataResult($, "/estateframe/room/transfer", {
                             "houseIds": ids,
                             "originBuildingId": parseInt(buildingIDRoom),
@@ -1555,7 +1581,8 @@ var mergebuilding=function (e) {
         shade: [0.8, '#393D49'],
     });
 
-    bindEstate($(".estateSumo"));
+    //bindEstate($(".estateSumo"));
+    bindEstate2($("#estateSumo2"),false,null);
 
     $("#closeBtn").click(function () {
         layer.close(index);
@@ -1571,30 +1598,56 @@ var mergebuilding=function (e) {
     $("#tdBuildingRelationRight").empty();
     $("#tdBuildingRelationRightTmpl").tmpl(data).appendTo("#tdBuildingRelationRight");
 
-    initBuildingSumo($('.buildingSumo'));
-    console.log(data)
+    $(data).each(function (index,item) {
+        console.log(111,item)
+        var temp="#buildingSumo"+item.fromBuildingID
+        bindBuildingSumo2($(temp),0,0);
+    })
 
-    $('.estateSumo').on( 'sumo:closed' , function(sumo) {
-        var values = $('.estateSumo').val();
-        if(values==null){
-            clearBuildingSumo($(".buildingSumo"));
+/*    initBuildingSumo($('.buildingSumo'));*/
+    console.log(data)
+    $("#estateSumo2").on("change", function(e) {
+        var values = $('.estateSumo2').val();
+        if(!values){
+            $(data).each(function (index,item) {
+                console.log(111,item)
+                var temp="#buildingSumo"+item.fromBuildingID
+                bindBuildingSumo2($(temp),parseInt(values),0);
+            })
         }
         else{
-            bindBuildingSumo($("select.buildingSumo"),parseInt(values));
+            $(data).each(function (index,item) {
+                console.log(111,item)
+                var temp="#buildingSumo"+item.fromBuildingID
+                bindBuildingSumo2($(temp),parseInt(values));
+            })
         }
     });
 
+    /*    $('.estateSumo').on( 'sumo:closed' , function(sumo) {
+            var values = $('.estateSumo').val();
+            if(values==null){
+                clearBuildingSumo($(".buildingSumo"));
+            }
+            else{
+                bindBuildingSumo($("select.buildingSumo"),parseInt(values));
+            }
+        });*/
+
     $("#saveBtn").click(function (e) {
-        var values = $('.estateSumo').val();
+        var values = $('.estateSumo2').val();
         let rows = $("#tableBuildingRelationRight tr")
         let tableBuildingRelationRight = []
         for (let i=1, len = rows.length; i < len; i++) {
             var a=$(rows[i]).children()[1];
             console.log(a)
-            var toBuildingID=parseInt($(a).find('.buildingSumo').val());
-            let buildingID = $(rows[i]).children()[0].innerText
+            let fromBuildingID = $(rows[i]).children()[0].innerText
+            var temp="#buildingSumo"+fromBuildingID
+            var toBuildingID=parseInt($(a).find(temp).val());
+
+            console.log(123,toBuildingID,fromBuildingID)
             if(!!toBuildingID){
-                tableBuildingRelationRight.push({"fromBuildingID": buildingID,"toBuildingID":toBuildingID})
+                tableBuildingRelationRight.push({"fromBuildingID": fromBuildingID,"toBuildingID":toBuildingID})
             }
 
         }
@@ -1654,8 +1707,8 @@ var transferbuilding=function (e) {
     $("#closeBtn").click(function () {
         layer.close(index);
     })
-    bindEstate($(".estateSumo"));
-
+    //bindEstate($(".estateSumo"));
+    bindEstate2($("#estateSumo2"),false,null);
 
     layui.use('form', function () {
         var form = layui.form;
@@ -1663,14 +1716,14 @@ var transferbuilding=function (e) {
     });
     $("#saveBtn").click(function (e) {
         console.log(checked)
-        if(!checkMultipleSelectRequired($(".estateSumo"))){
+        if(!checkMultipleSelectRequired($(".estateSumo2"))){
             return false;
         }
 
         cbxButtonAjax(e.target, checked, function (item) {
             return parseInt(item.attr("buildingID"));
         }, function (ids, callback) {
-            var values = $('.estateSumo').val();
+            var values = $('.estateSumo2').val();
             console.log(values);
             ajaxDataResult($,"/estateframe/building/transfer",{
                 "buildingIds": ids,
