@@ -1051,6 +1051,6 @@
   </select>
   <select id="getSubEstateByParentId" resultType="com.hdc.entity.po.estate.SimpleEstatePo"  parameterType="java.lang.Integer">
     <include refid="selectFromEstate"></include>
-    WHERE E.EstateID = #{value}
+    WHERE E.ParentEstateID = #{value}
   </select>
 </mapper>
