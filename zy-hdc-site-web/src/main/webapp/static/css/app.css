@@ -100,7 +100,7 @@ a {
 }
 
 .indexListBoxRow{
-	margin-top: 41px;
+	margin-top: 20px;
 	display: flex;
 	flex-wrap: wrap;
 }
