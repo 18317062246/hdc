@@ -1173,7 +1173,7 @@ $(function () {
                 skin: 'layui-layer-demo', //样式类名
                 anim: 2,
                 scrollbar: false,
-                area: ['470px', '490px'],
+                area: ['470px', '290px'],
                 content: $(".batchEditCarportBuildingHtml").html()
             });
         }
