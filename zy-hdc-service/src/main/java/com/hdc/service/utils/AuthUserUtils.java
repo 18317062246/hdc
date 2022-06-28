@@ -8,7 +8,9 @@ import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.service.dubbo.JwtAService;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.utils.JwtUtils;
+import com.sun.org.apache.bcel.internal.generic.IF_ACMPEQ;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.dubbo.rpc.RpcContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
@@ -31,32 +33,41 @@ public class AuthUserUtils {
      * 获取当前用户信息
      */
     public AuthorizedUserPo getCurrentUserInfo() {
+
+        String token = null;
+        String atoken = null;
         ServletRequestAttributes requestAttributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
-        HttpServletRequest request = requestAttributes.getRequest();
-        String token = request.getHeader(ConstantUtils.WEB_TOKEN);
-        String atoken = request.getHeader(ConstantUtils.A_TOKEN);
-        if (StringUtils.isEmpty(token) && StringUtils.isEmpty(atoken)) {
-            token = request.getParameter(ConstantUtils.WEB_TOKEN);
-        }
-        if (StringUtils.isEmpty(token)) {
-            Cookie[] cookies = request.getCookies();
-            if (cookies != null) {
-                for (Cookie cookie : cookies) {
-                    if (cookie.getName().equals(ConstantUtils.WEB_TOKEN)) {
-                        token = cookie.getValue();
-                    }
-                    if (cookie.getName().equals(ConstantUtils.A_TOKEN)) {
-                        atoken = cookie.getValue();
+        if(requestAttributes!=null) {
+            HttpServletRequest request = requestAttributes.getRequest();
+             token = request.getHeader(ConstantUtils.WEB_TOKEN);
+             atoken = request.getHeader(ConstantUtils.A_TOKEN);
+            if (StringUtils.isEmpty(token) && StringUtils.isEmpty(atoken)) {
+                token = request.getParameter(ConstantUtils.WEB_TOKEN);
+            }
+            if (StringUtils.isEmpty(token)) {
+                Cookie[] cookies = request.getCookies();
+                if (cookies != null) {
+                    for (Cookie cookie : cookies) {
+                        if (cookie.getName().equals(ConstantUtils.WEB_TOKEN)) {
+                            token = cookie.getValue();
+                        }
+                        if (cookie.getName().equals(ConstantUtils.A_TOKEN)) {
+                            atoken = cookie.getValue();
+                        }
                     }
                 }
             }
+            if (StringUtils.isEmpty(token)) {
+                token = request.getParameter(ConstantUtils.WEB_TOKEN);
+            }
+        }else {
+            token= RpcContext.getContext().getAttachment(ConstantUtils.WEB_TOKEN);
+            atoken=RpcContext.getContext().getAttachment(ConstantUtils.A_TOKEN);
         }
-        if (StringUtils.isEmpty(token)) {
-            token = request.getParameter(ConstantUtils.WEB_TOKEN);
-        }
-
         if (StringUtils.isEmpty(token) && StringUtils.isEmpty(atoken)) {
-            throw new RuntimeException(ResultCode.TokenIsNull.getCode().toString());
+            if (StringUtils.isEmpty(token) && StringUtils.isEmpty(atoken)) {
+                throw new RuntimeException(ResultCode.TokenIsNull.getCode().toString());
+            }
         }
         AuthorizedUserPo infoFromToken = null;
         try {

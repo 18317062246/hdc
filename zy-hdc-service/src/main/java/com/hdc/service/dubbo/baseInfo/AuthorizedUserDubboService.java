@@ -12,8 +12,10 @@ import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.service.baseInfo.AuthorizedUserService;
 import com.hdc.service.service.dubbo.APermissionService;
 import com.hdc.service.utils.AuthUserUtils;
+import com.hdc.utils.ConstantUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.dubbo.config.annotation.DubboService;
+import org.apache.dubbo.rpc.RpcContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -36,6 +38,9 @@ public class AuthorizedUserDubboService implements IAuthorizedUserDubboService {
 
     @Override
     public DataResult<String> login(AuthorizeUserLoginRequest request) {
+        String atoken=RpcContext.getContext().getAttachment(ConstantUtils.A_TOKEN);
+        String token1=RpcContext.getContext().getAttachment(ConstantUtils.WEB_TOKEN);
+        System.out.println(atoken+token1);
         String token = authorizedUserService.login(request);
         if (StringUtils.isNotEmpty(token)) {
             return DataResult.Success(token);

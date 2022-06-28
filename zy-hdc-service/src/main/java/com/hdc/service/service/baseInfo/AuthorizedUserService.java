@@ -10,6 +10,7 @@ import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.dao.baseInfo.AuthorizedUserDao;
 import com.hdc.utils.JwtUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.dubbo.rpc.RpcContext;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -43,8 +44,9 @@ public class AuthorizedUserService {
     * 用户登录
     * */
     public String login(AuthorizeUserLoginRequest request) {
-        if(StringUtils.isEmpty(request.getUserNo()))
-        {
+        String sr = RpcContext.getContext().getAttachment("token");
+        System.out.println(sr);
+        if (StringUtils.isEmpty(request.getUserNo())) {
             throw new RuntimeException(ResultCode.UserDoesNotExist.getCode().toString());
         }
         AuthorizedUserPo data = authorizedUserDao.getById(request.getUserNo());

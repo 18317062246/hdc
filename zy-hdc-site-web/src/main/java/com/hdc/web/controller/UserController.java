@@ -8,6 +8,7 @@ import com.hdc.web.config.AppConfig;
 import com.hdc.web.service.AuthorizedUserService;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.dubbo.config.annotation.DubboReference;
+import org.apache.dubbo.rpc.RpcContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
@@ -35,7 +36,6 @@ public class UserController {
     @ResponseBody
     public DataResult<String> UserLogin(@RequestBody AuthorizeUserLoginRequest request, HttpServletResponse response) {
         DataResult<String> result = authorizedUserDubboService.login(request);
-
         if (result.getResultNo() == 0 && StringUtils.isNotEmpty(result.getResult())) {
             Cookie cookie = new Cookie(ConstantUtils.WEB_TOKEN, result.getResult());
             cookie.setMaxAge(appConfig.getCookieMaxAge());
