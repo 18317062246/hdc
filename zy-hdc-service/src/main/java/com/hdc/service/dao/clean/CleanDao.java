@@ -7,23 +7,16 @@ import com.hdc.entity.dto.request.clean.ImportCleanDataRequest;
 import com.hdc.entity.dto.response.clean.ImportEstateResult;
 import com.hdc.entity.po.clean.CleanDataDifferentPo;
 import com.hdc.entity.po.clean.CleanPo;
-import com.hdc.entity.po.clean.ImportCleanDataPo.ImportCleanDataPo;
+import com.hdc.entity.po.clean.ImportCleanDataPo;
 import com.hdc.entity.po.criteria.CleanCriteria;
 import com.hdc.entity.po.criteria.CleanDataDifferentResultCriteria;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.CleanMapper;
-import org.apache.ibatis.session.SqlSession;
-import org.apache.ibatis.session.SqlSessionFactory;
-import org.apache.ibatis.session.SqlSessionFactoryBuilder;
-import org.apache.ibatis.session.defaults.DefaultSqlSessionFactory;
-import org.mybatis.spring.SqlSessionFactoryBean;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.*;
 import java.util.stream.Collectors;
-
-import static org.apache.ibatis.session.ExecutorType.BATCH;
 
 /**
  * @author wbfancy
