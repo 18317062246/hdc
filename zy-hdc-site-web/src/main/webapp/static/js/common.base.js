@@ -279,6 +279,25 @@ var bindSelectDirection=function (name,value) {
     })
 }
 
+var bindSelectBuildingNoSuffix=function (name,value) {
+    var request={enumName: "BuildingNoSuffix"};
+    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
+        var selectDirection =$("select[name='"+name+"']")[0];
+        console.log("select[name='"+name+"']")
+        $(selectDirection).html("<option value=''>后缀</opton>");
+        $(data.data).each(function (i, e) {
+            $(selectDirection).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
+        });
+        if (value != null) {
+            $(selectDirection).val(value);
+        }
+        layui.use('form', function () {
+            var form = layui.form;
+            form.render("select");
+        });
+    })
+}
+
 var bindSelectPropertyUsage=function (name) {
     var request={enumName: "PropertyUsage", isShow: true};
     ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
@@ -650,7 +669,7 @@ var buttonConfirmAjax=function(target,callbackAjax){
     layui.use('form', function () {
         var $ = layui.jquery,
             form = layui.form;
-        layer.confirm('确定'+$(target).text()+'吗？', {
+        layer.confirm('确定吗？', {
             btn: ['确定', '取消'] //按钮
         }, function (index) {
             callbackAjax(function () {

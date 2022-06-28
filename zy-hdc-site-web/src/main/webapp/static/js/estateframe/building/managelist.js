@@ -1105,6 +1105,49 @@ $(function () {
             $(this).parent().parent().remove();
         })
 
+        //批量新增栋座
+        $("body").on("click", ".addSomeBuild", function () {
+            var indexBatchAddBuildingHtml = layer.open({
+                title: "批量新增栋座",
+                type: 1,
+                skin: 'layui-layer-batchAddBuildingHtmlContent', //样式类名
+                anim: 2,
+                scrollbar: false,
+                area: ['786px', '463px'],
+                content: $(".batchAddBuildingHtmlContentTmpl").html(),
+                shade: [0.8, '#393D49']
+            });
+            $("#cancelBatchAddBuildingHtml").click(function () {
+                layer.close(indexBatchAddBuildingHtml);
+            })
+            bindSelectStairType("stairType");
+            bindSelectBuildingNoSuffix("buildingNamePostfix");
+            bindDate("#completeYear");
+            layui.use('form', function () {
+                var form = layui.form;
+                var $ = layui.jquery;
+                form.on("submit(saveBatchAddBuildingHtml)", function (data) {
+                    console.log(data.field)
+
+                    buttonConfirmAjax($("#saveBatchAddBuildingHtml"), function (callback) {
+                        data.field["estateID"]=estateID
+
+                        data.field["completeYear"]=data.field["completeYear"]+" 00:00:00"
+                        ajaxDataResult($, "/estateframe/building/batchGenerate", {
+                            "model": data.field
+                        }, function (data) {
+                            callback(data);
+                            queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                            layer.close(indexBatchAddBuildingHtml);
+                        })
+                    })
+                    return false;
+                })
+                form.render('select'); //刷新select选择框渲染
+                form.render('radio');
+            })
+        })
+
         layui.use('form', function () {
             var form = layui.form;
             var $ = layui.jquery;
@@ -1149,6 +1192,7 @@ $(function () {
 
     //编辑栋座
     $(".tableList").on("click", ".editFloor", function () {
+
         console.log(this)
         var estateID = getQueryString("estateID");
         var buildingID = $(this).attr("buildingID");
@@ -1177,6 +1221,7 @@ $(function () {
                 content: $(".batchEditCarportBuildingHtml").html()
             });
         }
+
 
         bindRoomNoRule("roomNoRule");
         bindDate("#completeYear");
@@ -1220,6 +1265,7 @@ $(function () {
         queryEstateFrameBuildingDetail(buildingID, function (data) {
             renderEstateFrameBuildingDetail(data);
         });
+
     })
 
 
@@ -1768,7 +1814,8 @@ var addBuildingHtmlPic = function () {
         var addBuildingHtmlContentTopTmpl = $($("#addBuildingHtmlContentTopTmpl").html());*/
 
     addBuildingHtmlContent.append($("#addBuildingHtmlContentTopTmpl").tmpl({"id": radioIndex}));
-    bindSelectStairType(radioIndex);
+
+    bindSelectStairType("selectStairType["+radioIndex+"]");
 
     bindSelectEstateBusinessType("estateBusinessType["+radioIndex+"]");
 
@@ -1826,10 +1873,9 @@ var addBuildingHtmlPic = function () {
     radioIndex = radioIndex + 1;
 }
 
-var bindSelectStairType=function (radioIndex) {
+var bindSelectStairType=function (sname) {
     var request={enumName: "StairType", isShow: true};
     ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
-        var sname='selectStairType['+radioIndex+']';
         var selectStairType =$("select[name='"+sname+"']")[0];
         console.log("select[name='"+sname+"']")
         $(selectStairType).html("<option value=''>楼梯类型</opton>");

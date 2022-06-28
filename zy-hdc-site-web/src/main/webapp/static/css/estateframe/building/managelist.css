@@ -885,6 +885,7 @@ body {
 
 .layui-layer-addBuildingHtml .layui-layer-content {
     overflow: auto !important;
+    overflow-x: hidden !important;
 }
 
 .inputBox-one2 {
@@ -1120,8 +1121,23 @@ body {
     cursor: pointer;
 }
 #cancel {
+    cursor: pointer;
     color: #EE6B6B;
     border: 1px solid #EE6B6B;
+}
+
+.saveAdd{
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    text-align: center;
+    line-height: 40px;
+    margin-right: 15px;
+    cursor: pointer;
+    color: #fff;
 }
 
 #saveAddBuildingHtml{
@@ -1385,6 +1401,10 @@ body {
 }
 
 .addBuildingHtmlContent .layui-form-select{
+    width: 165px !important;
+}
+
+.layui-layer-batchAddBuildingHtmlContent .layui-form-select{
     width: 165px !important;
 }
 

@@ -157,6 +157,8 @@ public class HdcServiceUrls {
     public static final String URL_BUILDING_EDITBUILDING = "/building/editBuilding";
     public static final String URL_BUILDING_BATCHTANSFERBUILDING= "/building/batchTransferBuilding";
 
+    public static final String URL_BUILDING_BATCHGENERATEBUILDING=       "/building/batchGenerateBuilding";
+
     public static final String URL_BUILDING_UPDATEBUILDINGCOMPLETEYEAR = "/building/updateBuildingCompleteYear";
 
     public static final String URL_BUILDINGFLOOR_GETBUILDINGFLOORBYBUILDINGID = "/buildingFloor/getBuildingFloorByBuildingId";

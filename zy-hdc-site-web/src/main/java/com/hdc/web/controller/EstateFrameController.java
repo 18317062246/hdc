@@ -3,6 +3,7 @@ package com.hdc.web.controller;
 import com.alibaba.fastjson.JSONObject;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
+import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.building.*;
 import com.hdc.entity.dto.request.buildingFloor.*;
 import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
@@ -81,6 +82,12 @@ public class EstateFrameController {
     public String buildingmanagelist(Model output) {
         output.addAttribute("Title","楼盘框架栋座列表");
         return "estateframe/building/managelist";
+    }
+
+    @PostMapping("/building/batchGenerate")
+    @ResponseBody
+    public DataResult<Boolean> batchGenerateBuilding(@RequestBody BatchGenerateBuildingRequest request) {
+        return estateFrameService.batchGenerateBuilding(request);
     }
 
     @PostMapping("/building/transfer")

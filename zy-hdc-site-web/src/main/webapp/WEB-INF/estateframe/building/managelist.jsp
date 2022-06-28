@@ -660,6 +660,84 @@
 
                     </script>
 
+<%--批量新增栋座--%>
+<script type="text/x-jquery-tmpl" class="batchAddBuildingHtmlContentTmpl">
+<form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
+    <div class="contentTop">
+        <div class="contentTop-one">
+            <div class="layui-form-item">
+                <label class="layui-form-label borderNone">栋座类型</label>
+                <input type="radio" name="buildingType" lay-filter="buildingType" value="214" title="住宅" checked>
+                <input type="radio" name="buildingType" lay-filter="buildingType" value="212" title="写字楼">
+                <input type="radio" name="buildingType" lay-filter="buildingType" value="261" title="商铺">
+            </div>
+        </div>
+
+        <div class="contentTop-two">
+            <div class="layui-inline">
+                <div style="display: flex;"><p>栋座序号</p><p class="required-fields">（必填）</p></div>
+                <input type="text" name="buildingNamePrefix" lay-verify="required"  class="layui-input inputWidth" />
+            </div>
+            <div class="layui-inline">
+                <p>&nbsp;</p>
+                <input type="text" name="buildingNoFrom" lay-verify="number"  class="layui-input inputWidth" />
+            </div>
+            <div class="layui-inline">
+                <p>&nbsp;</p>
+                至
+            </div>
+            <div class="layui-inline">
+                <p>&nbsp;</p>
+                <input type="text" name="buildingNoTO" lay-verify="number"  class="layui-input inputWidth" />
+            </div>
+            <div class="layui-inline">
+                <p>&nbsp;</p>
+                <select class="" name="buildingNamePostfix"   lay-verify="required"  id="buildingNamePostfix"   >
+                    <option value="">后缀</option>
+                </select>
+            </div>
+        </div>
+        <div class="contentTop-two">
+            <div class="layui-inline">
+                <div style="display: flex;"><p>起始层</p><p class="required-fields">（必填）</p></div>
+                <input type="text" name="startFloor" lay-verify="number"  class="layui-input inputWidth" />
+            </div>
+            <div class="layui-inline">
+                <div style="display: flex;"><p>总层数</p><p class="required-fields">（必填）</p></div>
+                <input type="text" name="totalFloors" lay-verify="number"   placeholder="" class="layui-input inputWidth" />
+            </div>
+        </div>
+
+        <div class="contentTop-three">
+            <div class="layui-inline">
+                <p>楼梯类型</p>
+                <select class="" name="stairType" id="stairType"   >
+                    <option value="">楼梯类型</option>
+                </select>
+            </div>
+            <div class="layui-inline">
+                <p>竣工年代</p>
+                <input type="text" placeholder="" name="completeYear" id="completeYear"  class="layui-input inputWidth" />
+            </div>
+            <div class="layui-inline">
+                <p>梯户数</p>
+                <input type="text" placeholder="" style="width: 125px !important;" name="elevatorNumber"   class="layui-input inputWidth" />
+                <p class="square2">梯</p>
+            </div>
+            <div class="layui-inline" style="    left: 42px;">
+                <p style="visibility:hidden">梯户数</p>
+                <input type="text" placeholder="" style="width: 125px !important;" name="elevatorRoomNumber"   class="layui-input inputWidth" />
+                <p class="square2">户</p>
+            </div>
+        </div>
+    </div>
+        <div class="twoBtn">
+            <div id="cancelBatchAddBuildingHtml" class="cancelAdd">取消</div>
+            <div name="saveBatchAddBuildingHtml" class="saveAdd" id="saveBatchAddBuildingHtml" lay-submit lay-filter="saveBatchAddBuildingHtml">保存</div>
+        </div>
+</form>
+</>
+
 <!-- 编辑栋座非车位 -->
 <script type="text/x-jquery-tmpl" class="batchEditHtml">
                             <form class="layui-form layui-form-pane" action="" style="margin-top: 35px;    margin-left: 50px;">
