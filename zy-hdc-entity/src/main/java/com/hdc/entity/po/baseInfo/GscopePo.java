@@ -5,13 +5,14 @@ import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.util.Date;
 
 /**
 *板块实体
 **/
 @Data
-public class GscopePo {
+public class GscopePo implements Serializable {
 
     /**
     *板块ID

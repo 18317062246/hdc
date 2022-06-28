@@ -2,13 +2,14 @@ package com.hdc.entity.dto.request.house;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
 *房间列表集合
 **/
 @Data
-public class SearchHouseListRequest {
+public class SearchHouseListRequest implements Serializable {
     /**
      * 栋座id
      **/

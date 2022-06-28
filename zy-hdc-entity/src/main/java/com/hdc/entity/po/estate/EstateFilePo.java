@@ -5,13 +5,14 @@ import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.util.Date;
 
 /**
  * 楼盘文书
  **/
 @Data
-public class EstateFilePo {
+public class EstateFilePo implements Serializable {
     /**
      * 楼盘文书id
      **/

@@ -2,11 +2,13 @@ package com.hdc.entity.dto.request.estate;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * 添加修改楼盘优势
  **/
 @Data
-public class AddOrUpdateEstateAdvantageRequest {
+public class AddOrUpdateEstateAdvantageRequest implements Serializable {
     /**
      * 楼盘ID
      **/

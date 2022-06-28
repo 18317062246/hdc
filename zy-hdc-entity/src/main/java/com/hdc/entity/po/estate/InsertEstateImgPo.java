@@ -2,13 +2,14 @@ package com.hdc.entity.po.estate;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
  *批量添加楼盘图片
  **/
 @Data
-public class InsertEstateImgPo {
+public class InsertEstateImgPo implements Serializable {
 
     /**
      *楼盘ID

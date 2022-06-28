@@ -2,11 +2,12 @@ package com.hdc.entity.dto.request.third;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.io.Serializable;
 import java.util.List;
 /**
 *A+根据房源keyid删除房间
 **/
-public class A_DeleteHouseRequest {
+public class A_DeleteHouseRequest implements Serializable {
     /**
      * 对应A+房间keyids
      **/

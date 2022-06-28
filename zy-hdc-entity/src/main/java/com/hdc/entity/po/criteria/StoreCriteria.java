@@ -2,12 +2,14 @@ package com.hdc.entity.po.criteria;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *门店搜索
 **/
 @Data
-public class StoreCriteria extends BaseCriteria{
-    /**
+public class StoreCriteria extends BaseCriteria implements Serializable{
+        /**
      * 门店名字模糊匹配
      **/
     public String storeNameMatch;

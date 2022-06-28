@@ -3,13 +3,14 @@ package com.hdc.entity.dto.request.house;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
 *批量转移房间 请求
 **/
 @Data
-public class BatchTransferHouseRequest {
+public class BatchTransferHouseRequest implements Serializable {
     /**
      * 房间id集合
      **/

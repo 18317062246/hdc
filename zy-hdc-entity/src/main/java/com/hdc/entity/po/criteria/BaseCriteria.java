@@ -2,11 +2,13 @@ package com.hdc.entity.po.criteria;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * 搜索基础类
  * */
 @Data
-public  abstract class BaseCriteria {
+public  abstract class BaseCriteria implements Serializable {
 
     /**
     *Gets or sets the page index.

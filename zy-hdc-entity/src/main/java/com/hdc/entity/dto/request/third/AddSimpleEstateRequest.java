@@ -3,10 +3,12 @@ package com.hdc.entity.dto.request.third;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.io.Serializable;
+
 /**
 * A+/CCAI回写建筑面积，锁定房间
 **/
-public class AddSimpleEstateRequest {
+public class AddSimpleEstateRequest implements Serializable {
     public Integer cityId;
     /**
      * 行政区id

@@ -5,6 +5,7 @@ import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -13,7 +14,7 @@ import java.util.List;
 *批量生成栋座楼层DTO
 **/
 @Data
-public class GenerateBuildingFloorPo {
+public class GenerateBuildingFloorPo implements Serializable {
     /**
      * 栋座id
      **/

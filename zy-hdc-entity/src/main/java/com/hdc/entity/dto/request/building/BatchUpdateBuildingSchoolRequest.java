@@ -3,13 +3,14 @@ package com.hdc.entity.dto.request.building;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
 *批量更新栋座学校
 **/
 @Data
-public class BatchUpdateBuildingSchoolRequest {
+public class BatchUpdateBuildingSchoolRequest implements Serializable {
     /**
      * 学校列表
      **/

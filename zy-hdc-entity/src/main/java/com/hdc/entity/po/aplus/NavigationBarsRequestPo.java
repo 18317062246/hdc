@@ -4,11 +4,13 @@ import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * A+头部导航栏 请求类
  * */
 @Data
-public class NavigationBarsRequestPo {
+public class NavigationBarsRequestPo implements Serializable {
     @JSONField(name = "UId")
     public String uid;
     @JSONField(name = "UName")

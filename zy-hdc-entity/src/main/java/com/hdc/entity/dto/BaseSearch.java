@@ -1,10 +1,12 @@
 package com.hdc.entity.dto;
 
 
+import java.io.Serializable;
+
 /**
  * 搜索基础类
  * */
-public  abstract class BaseSearch {
+public  abstract class BaseSearch implements Serializable {
 
     /**
      * Gets or sets the page index.

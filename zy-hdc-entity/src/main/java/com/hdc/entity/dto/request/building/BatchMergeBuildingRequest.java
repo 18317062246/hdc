@@ -2,13 +2,14 @@ package com.hdc.entity.dto.request.building;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
 *批量合并栋座请求
 **/
 @Data
-public class BatchMergeBuildingRequest {
+public class BatchMergeBuildingRequest implements Serializable {
     /**
      * 源栋座Id集合
      **/

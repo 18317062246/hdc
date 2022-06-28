@@ -4,13 +4,14 @@ import com.hdc.entity.po.estate.EstateImgPo;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
 *添加楼盘图片
 **/
 @Data
-public class AddEstateImgRequest {
+public class AddEstateImgRequest implements Serializable {
     /**
      * 楼盘ID
      **/

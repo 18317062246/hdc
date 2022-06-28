@@ -3,11 +3,13 @@ package com.hdc.entity.dto.request.clean;
 import com.hdc.entity.po.criteria.BaseCriteria;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *搜索清洗工具列表
 **/
 @Data
-public class SearchCleanRequest extends BaseCriteria {
+public class SearchCleanRequest extends BaseCriteria implements Serializable {
     /**
      * 楼盘名匹配
      **/

@@ -2,11 +2,13 @@ package com.hdc.entity.dto.request.line;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *地铁线搜索
 **/
 @Data
-public class SearchLineRequest {
+public class SearchLineRequest implements Serializable {
     /**
      * 城市id
      **/

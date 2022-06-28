@@ -3,11 +3,13 @@ package com.hdc.entity.dto.request.school;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *获取学校图片信息
 **/
 @Data
-public class GetSchoolImageBySchoolIdRequest {
+public class GetSchoolImageBySchoolIdRequest implements Serializable {
     /**
      * 学校ID
      **/

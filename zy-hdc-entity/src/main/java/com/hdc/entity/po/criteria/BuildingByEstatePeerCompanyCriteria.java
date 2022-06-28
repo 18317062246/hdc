@@ -2,11 +2,13 @@ package com.hdc.entity.po.criteria;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *楼盘和栋座端口值相同的栋座搜索
 **/
 @Data
-public class BuildingByEstatePeerCompanyCriteria extends BaseCriteria {
+public class BuildingByEstatePeerCompanyCriteria extends BaseCriteria implements Serializable {
     /**
      * 楼盘id
      **/

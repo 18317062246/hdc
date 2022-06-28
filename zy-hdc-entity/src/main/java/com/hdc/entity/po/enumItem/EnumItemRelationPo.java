@@ -2,11 +2,13 @@ package com.hdc.entity.po.enumItem;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * 枚举项关联枚举项
  * */
 @Data
-public class EnumItemRelationPo {
+public class EnumItemRelationPo implements Serializable {
     /**
      * 枚举项id
      * */

@@ -3,11 +3,12 @@ package com.hdc.entity.vo;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 
 @Data
 @NoArgsConstructor
-public class CarportInfoView {
+public class CarportInfoView implements Serializable {
     public CarportInfoView(String _carportCode){
         carportCode=_carportCode;
     }

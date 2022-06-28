@@ -2,13 +2,14 @@ package com.hdc.entity.po.building;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
  *栋座合并
  **/
 @Data
-public class MergeBuilding {
+public class MergeBuilding implements Serializable {
 
     /**
      * 目标楼盘

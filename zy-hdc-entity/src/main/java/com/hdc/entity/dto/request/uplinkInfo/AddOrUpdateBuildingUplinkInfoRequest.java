@@ -4,11 +4,13 @@ import com.hdc.entity.po.building.BuildingUplinkInfoPo;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *添加/修改 栋座表附加工商写字楼信息
 **/
 @Data
-public class AddOrUpdateBuildingUplinkInfoRequest {
+public class AddOrUpdateBuildingUplinkInfoRequest implements Serializable {
     /**
      * 栋座表附加工商写字楼信息
      **/

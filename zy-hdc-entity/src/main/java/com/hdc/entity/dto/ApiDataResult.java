@@ -3,8 +3,10 @@ package com.hdc.entity.dto;
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.io.Serializable;
 
-public  class ApiDataResult<T> {
+
+public  class ApiDataResult<T> implements Serializable {
 
     /**
      * 返回值 成功:<see cref="ResultCode.Success"/>

@@ -4,11 +4,14 @@ import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.estate.EstateUplinkInfoPo;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+
+import java.io.Serializable;
+
 /**
  *添加楼盘
  **/
 @Data
-public class AddEstateRequest {
+public class AddEstateRequest implements Serializable {
     /**
      * 楼盘信息
      **/

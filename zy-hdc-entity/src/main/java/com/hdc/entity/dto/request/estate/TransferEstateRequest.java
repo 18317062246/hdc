@@ -3,13 +3,14 @@ package com.hdc.entity.dto.request.estate;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
  *批量转移楼盘区域
  **/
 @Data
-public class TransferEstateRequest {
+public class TransferEstateRequest implements Serializable {
     /**
      * 楼盘信息
      **/

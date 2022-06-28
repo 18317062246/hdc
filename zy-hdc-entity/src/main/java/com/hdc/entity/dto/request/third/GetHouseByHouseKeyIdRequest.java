@@ -5,8 +5,10 @@ package com.hdc.entity.dto.request.third;
 **/
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.io.Serializable;
 
-public class GetHouseByHouseKeyIdRequest {
+
+public class GetHouseByHouseKeyIdRequest implements Serializable {
     /**
      * houseKeyId
      **/

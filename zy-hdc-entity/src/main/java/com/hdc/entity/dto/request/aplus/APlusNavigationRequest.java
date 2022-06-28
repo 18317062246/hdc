@@ -3,11 +3,13 @@ package com.hdc.entity.dto.request.aplus;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * A+导航栏获取
  * */
 @Data
-public class APlusNavigationRequest {
+public class APlusNavigationRequest implements Serializable {
     /**
      * A+用户id
      */

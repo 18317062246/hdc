@@ -1,6 +1,8 @@
 package com.hdc.entity.vo;
 
-public class NavigationBarsViewModel {
+import java.io.Serializable;
+
+public class NavigationBarsViewModel implements Serializable {
 
     /**
     *主导编码

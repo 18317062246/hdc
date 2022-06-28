@@ -5,10 +5,11 @@ import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.util.Date;
 
 @Data
-public class OperationLogCriteria extends BaseCriteria {
+public class OperationLogCriteria extends BaseCriteria implements Serializable {
     /**
      * 城市id
      */

@@ -3,11 +3,13 @@ package com.hdc.entity.dto.request.school;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *根据ID获取招生简章
 **/
 @Data
-public class GetSchoolAdmissionsByIdRequest {
+public class GetSchoolAdmissionsByIdRequest implements Serializable {
     /**
      * ID
      **/

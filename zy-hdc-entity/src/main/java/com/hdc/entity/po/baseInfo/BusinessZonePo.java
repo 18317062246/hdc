@@ -5,13 +5,14 @@ import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.util.Date;
 
 /**
  * 片区实体 Table GEO_BusinessZone
  * */
 @Data
-public class BusinessZonePo {
+public class BusinessZonePo implements Serializable {
     /**
      * 营业片区ID
      */

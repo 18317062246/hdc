@@ -2,13 +2,14 @@ package com.hdc.entity.po.criteria;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
  * 批量转移房间 条件
  * */
 @Data
-public class BatchTransferHouseCriteria {
+public class BatchTransferHouseCriteria implements Serializable {
 
     /**
      * 房源id集合

@@ -3,9 +3,10 @@ package com.hdc.entity.dto.request.estateFrame;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 @Data
-public class DelRoomRequest {
+public class DelRoomRequest implements Serializable {
     private List<String> roomCodes;
 }

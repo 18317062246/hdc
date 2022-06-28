@@ -1,6 +1,8 @@
 package com.hdc.entity.enums;
 
-public enum OperationItemEnum  {
+import java.io.Serializable;
+
+public enum OperationItemEnum  implements Serializable {
     /**
      * 楼盘
      * */

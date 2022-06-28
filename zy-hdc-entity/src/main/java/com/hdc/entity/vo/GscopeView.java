@@ -6,11 +6,12 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.util.Date;
 
 @Data
 @NoArgsConstructor
-public class GscopeView {
+public class GscopeView implements Serializable {
     public GscopeView(Integer _gscopeID, String _gscopeName) {
         gscopeID = _gscopeID;
         gscopeName = _gscopeName;

@@ -5,6 +5,7 @@ import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.util.Date;
 import java.util.UUID;
 
@@ -12,7 +13,7 @@ import java.util.UUID;
  *楼盘关联
  **/
 @Data
-public class EstateMappingPlusIDPo {
+public class EstateMappingPlusIDPo implements Serializable {
 
     /**
      * 楼盘ID

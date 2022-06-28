@@ -2,13 +2,14 @@ package com.hdc.entity.po.building;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
  *批量锁定 解锁
  **/
 @Data
-public class BatchLockBuildingPo {
+public class BatchLockBuildingPo implements Serializable {
     /**
      * 是否允许新增
      **/

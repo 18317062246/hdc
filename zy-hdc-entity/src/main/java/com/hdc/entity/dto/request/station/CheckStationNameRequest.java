@@ -3,11 +3,13 @@ package com.hdc.entity.dto.request.station;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *检查地铁站名字是否存在
 **/
 @Data
-public class CheckStationNameRequest {
+public class CheckStationNameRequest implements Serializable {
     /**
      * 地铁站名
      **/

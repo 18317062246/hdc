@@ -3,13 +3,14 @@ package com.hdc.entity.dto.request.enumItem;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
  * 根据枚举项id列表批量删除和更新枚举项
  * */
 @Data
-public class BatchDeleteAndUpdateEnumItemRequest {
+public class BatchDeleteAndUpdateEnumItemRequest implements Serializable {
     /**
     *枚举id
     **/

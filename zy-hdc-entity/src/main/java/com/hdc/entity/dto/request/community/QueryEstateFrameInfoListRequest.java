@@ -2,8 +2,10 @@ package com.hdc.entity.dto.request.community;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 @Data
-public class QueryEstateFrameInfoListRequest {
+public class QueryEstateFrameInfoListRequest implements Serializable {
     private Integer pageIndex;
     private Integer pageSize;
     private Integer districtID;

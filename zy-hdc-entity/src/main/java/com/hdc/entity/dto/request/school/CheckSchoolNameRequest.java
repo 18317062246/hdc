@@ -3,11 +3,13 @@ package com.hdc.entity.dto.request.school;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *检查学校名是否存在
 **/
 @Data
-public class CheckSchoolNameRequest {
+public class CheckSchoolNameRequest implements Serializable {
     /**
      * 学校名
      **/

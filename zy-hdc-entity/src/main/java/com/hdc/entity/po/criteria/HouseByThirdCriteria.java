@@ -2,11 +2,13 @@ package com.hdc.entity.po.criteria;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  *房源搜索条件
  **/
 @Data
-public class HouseByThirdCriteria extends  BaseCriteria {
+public class HouseByThirdCriteria extends  BaseCriteria implements Serializable {
 
     @Override
     public String orderBySQL() {

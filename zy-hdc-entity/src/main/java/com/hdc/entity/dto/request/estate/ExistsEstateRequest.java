@@ -1,11 +1,14 @@
 package com.hdc.entity.dto.request.estate;
 
 import lombok.Data;
+
+import java.io.Serializable;
+
 /**
  *判断楼盘是否存在 存在true  不存在false
  **/
 @Data
-public class ExistsEstateRequest {
+public class ExistsEstateRequest implements Serializable {
     /**
      * 城市ID
      **/

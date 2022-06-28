@@ -2,13 +2,14 @@ package com.hdc.entity.dto.response.clean;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 
 /**
 *导入楼盘数据错误数据Dto定义
 **/
 @Data
-public class ImportEstateErrorData {
+public class ImportEstateErrorData implements Serializable {
     /**
      * Excel对应行号
      **/

@@ -3,9 +3,11 @@ package com.hdc.entity.vo;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.io.Serializable;
+
 @Data
 @NoArgsConstructor
-public class CarportDetailView {
+public class CarportDetailView implements Serializable {
 
     public CarportDetailView(String _carportCode, Integer _buildingID){
         carportCode=_carportCode;

@@ -2,13 +2,14 @@ package com.hdc.entity.po.clean;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.Date;
 
 /**
 *清洗楼盘实体
 **/
 @Data
-public class CleanPo {
+public class CleanPo implements Serializable {
     /**
      * 楼盘id
      **/

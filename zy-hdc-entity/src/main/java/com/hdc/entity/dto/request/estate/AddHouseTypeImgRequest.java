@@ -5,13 +5,14 @@ import com.hdc.entity.po.house.HouseTypeImgPo;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
 *户型图集合(替换现有所有户型图)
 **/
 @Data
-public class AddHouseTypeImgRequest {
+public class AddHouseTypeImgRequest implements Serializable {
 
     /**
      * 楼盘ID

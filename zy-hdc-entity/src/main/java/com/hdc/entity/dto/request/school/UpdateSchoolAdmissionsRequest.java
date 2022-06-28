@@ -4,11 +4,13 @@ import com.hdc.entity.po.school.SchoolAdmissionsPo;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *更新学校招生简章
 **/
 @Data
-public class UpdateSchoolAdmissionsRequest {
+public class UpdateSchoolAdmissionsRequest implements Serializable {
     /**
      * 招生简章信息
      **/

@@ -2,11 +2,13 @@ package com.hdc.entity.po.baseInfo;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * 登录员工信息
  * */
 @Data
-public class AuthorizedUserPo {
+public class AuthorizedUserPo implements Serializable {
     /**
      * 工号
      */

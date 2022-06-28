@@ -2,13 +2,14 @@ package com.hdc.entity.dto.request.house;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.UUID;
 
 /**
 *合并房间
 **/
 @Data
-public class MergeHouseRequest {
+public class MergeHouseRequest implements Serializable {
 
     /**
      * 源栋座Id

@@ -2,6 +2,7 @@ package com.hdc.entity.dto.request.house;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -9,7 +10,7 @@ import java.util.List;
 *批量修改房间信息
 **/
 @Data
-public class BatchUpdateHouseRequest {
+public class BatchUpdateHouseRequest implements Serializable {
     /**
      * 建筑面积
      **/

@@ -2,11 +2,13 @@ package com.hdc.entity.dto.request.enumItem;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * 搜索枚举项
  * */
 @Data
-public class SearchEnumItemRequest {
+public class SearchEnumItemRequest implements Serializable {
     /**
      * 枚举id
      */

@@ -3,10 +3,11 @@ package com.hdc.entity.dto.request.building;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 @Data
-public class BatchTransferBuildingRequest {
+public class BatchTransferBuildingRequest implements Serializable {
     /**
      * ID集合
      **/

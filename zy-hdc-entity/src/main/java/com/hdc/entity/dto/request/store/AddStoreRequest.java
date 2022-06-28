@@ -4,11 +4,13 @@ import com.hdc.entity.po.baseInfo.StorePo;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *添加门店
 **/
 @Data
-public class AddStoreRequest {
+public class AddStoreRequest implements Serializable {
     /**
      * 门店信息
      **/

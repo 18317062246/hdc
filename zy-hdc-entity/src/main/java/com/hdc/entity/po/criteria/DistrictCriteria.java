@@ -3,11 +3,13 @@ package com.hdc.entity.po.criteria;
 import com.hdc.entity.dto.BaseSearch;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * 行政区搜索
  * */
 @Data
-public class DistrictCriteria extends BaseSearch {
+public class DistrictCriteria extends BaseSearch implements Serializable {
     /**
      * 行政区名字匹配
      */

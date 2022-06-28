@@ -6,6 +6,7 @@ import com.hdc.entity.po.enumItem.EnumItemPo;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -14,7 +15,7 @@ import java.util.List;
 *栋座实体
 **/
 @Data
-public class BuildingPo {
+public class BuildingPo implements Serializable {
 
     /**
      * 栋座id

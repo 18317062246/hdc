@@ -2,6 +2,7 @@ package com.hdc.entity.po.baseInfo;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.Date;
 import java.util.UUID;
 
@@ -9,7 +10,7 @@ import java.util.UUID;
 *回收站
 **/
 @Data
-public class RecycleBinPo {
+public class RecycleBinPo implements Serializable {
 
 
     /**

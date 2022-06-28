@@ -3,13 +3,14 @@ package com.hdc.entity.dto.request.recycleBin;
 import com.hdc.entity.dto.BaseSearch;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.UUID;
 
 /**
 *回收站搜索
 **/
 @Data
-public class SearchRecycleBinRequest extends BaseSearch {
+public class SearchRecycleBinRequest extends BaseSearch implements Serializable {
     /**
      * 行政区id
      **/

@@ -1,19 +1,16 @@
 package com.hdc.entity.dto.request.building;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
-import com.hdc.entity.constants.JwtConstants;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
-import org.springframework.format.annotation.DateTimeFormat;
 
-import java.util.Date;
+import java.io.Serializable;
 import java.util.List;
 
 /**
 *修改栋座竣工年份
 **/
 @Data
-public class UpdateBuildingCompleteYearRequest {
+public class UpdateBuildingCompleteYearRequest implements Serializable {
     /**
      * 栋座id
      **/

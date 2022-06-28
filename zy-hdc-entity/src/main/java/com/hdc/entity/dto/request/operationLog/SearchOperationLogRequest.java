@@ -7,13 +7,14 @@ import com.hdc.entity.po.criteria.OperationLogCriteria;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.util.Date;
 
 /**
  * 更新地理片区
  * */
 @Data
-public class SearchOperationLogRequest extends BaseSearch {
+public class SearchOperationLogRequest extends BaseSearch implements Serializable {
     /**
      * 城市id
      */

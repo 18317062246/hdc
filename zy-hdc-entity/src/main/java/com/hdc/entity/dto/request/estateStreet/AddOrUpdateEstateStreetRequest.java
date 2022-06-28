@@ -4,13 +4,14 @@ import com.hdc.entity.po.estate.EstateStreetPo;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
 *添加/修改/删除小区街道
 **/
 @Data
-public class AddOrUpdateEstateStreetRequest {
+public class AddOrUpdateEstateStreetRequest implements Serializable {
     /**
      * 小区ID
      **/

@@ -3,11 +3,13 @@ package com.hdc.entity.po.aplus;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * A+接口返回类
  * */
 @Data
-public class AplusApiResultPo<T> {
+public class AplusApiResultPo<T> implements Serializable {
 
     /**
      * 是否成功

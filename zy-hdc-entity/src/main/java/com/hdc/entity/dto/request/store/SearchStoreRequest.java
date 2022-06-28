@@ -3,11 +3,13 @@ package com.hdc.entity.dto.request.store;
 import com.hdc.entity.po.criteria.BaseCriteria;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *门店搜索
 **/
 @Data
-public class SearchStoreRequest extends BaseCriteria {
+public class SearchStoreRequest extends BaseCriteria implements Serializable {
     /**
      * 门店名字模糊匹配
      **/

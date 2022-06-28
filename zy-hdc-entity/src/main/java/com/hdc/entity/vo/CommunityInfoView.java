@@ -6,11 +6,12 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.util.Date;
 
 @Data
 @NoArgsConstructor
-public class CommunityInfoView {
+public class CommunityInfoView implements Serializable {
     public CommunityInfoView(Integer _estateID, String _estateName, Integer _estateSchoolNum){
         estateName=_estateName;
         estateSchoolNum=_estateSchoolNum;

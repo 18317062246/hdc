@@ -2,11 +2,13 @@ package com.hdc.entity.po.criteria;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *地铁线数据分页显示
 **/
 @Data
-public class LineCriteria extends BaseCriteria {
+public class LineCriteria extends BaseCriteria implements Serializable {
 
     /**
      * 城市id

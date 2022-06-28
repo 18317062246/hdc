@@ -5,13 +5,14 @@ import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.util.Date;
 
 /**
  * 枚举实体 CFG_EnumItem
  * */
 @Data
-public class EnumItemPo {
+public class EnumItemPo implements Serializable {
     /**
      * 枚举项ID
      * */

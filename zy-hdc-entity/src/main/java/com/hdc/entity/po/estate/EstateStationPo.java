@@ -6,6 +6,7 @@ import com.hdc.entity.po.baseInfo.StationPo;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 
@@ -13,7 +14,7 @@ import java.util.List;
  *楼盘对应地铁站实体
  **/
 @Data
-public class EstateStationPo {
+public class EstateStationPo implements Serializable {
 
     /**
      * 楼盘id

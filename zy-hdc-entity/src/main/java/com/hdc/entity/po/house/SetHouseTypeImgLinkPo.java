@@ -5,13 +5,14 @@ import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.util.Date;
 
 /**
  * 户型图关联
  * */
 @Data
-public class SetHouseTypeImgLinkPo {
+public class SetHouseTypeImgLinkPo implements Serializable {
 
     /**
      * 房间id

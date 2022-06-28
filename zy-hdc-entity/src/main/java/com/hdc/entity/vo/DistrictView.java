@@ -3,9 +3,11 @@ package com.hdc.entity.vo;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.io.Serializable;
+
 @Data
 @NoArgsConstructor
-public class DistrictView {
+public class DistrictView implements Serializable {
     public DistrictView(Integer _districtID,String _districtName){
         districtID=_districtID;
         districtName=_districtName;

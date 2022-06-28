@@ -4,11 +4,13 @@ import com.hdc.entity.po.house.HousePo;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *编辑房间
 **/
 @Data
-public class EditHouseRequest {
+public class EditHouseRequest implements Serializable {
     /**
      * 房间信息
      **/

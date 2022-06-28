@@ -2,13 +2,14 @@ package com.hdc.entity.po.house;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 
 /**
 *批量生成房间DTO
 **/
 @Data
-public class GenerateHousePo {
+public class GenerateHousePo implements Serializable {
     /**
      * 前缀
      **/

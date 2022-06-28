@@ -6,13 +6,14 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.hdc.entity.constants.JwtConstants;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
 
 /**
  * A+ 调用 兼容旧版本 不要修改大小写规范
  * */
-public class HouseApiPo{
+public class HouseApiPo implements Serializable {
 
     /**
      * 房源id

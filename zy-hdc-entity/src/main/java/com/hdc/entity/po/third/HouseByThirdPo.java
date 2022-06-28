@@ -2,13 +2,14 @@ package com.hdc.entity.po.third;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 
 /**
 *第三方的房源接口实体
 **/
 @Data
-public class HouseByThirdPo {
+public class HouseByThirdPo implements Serializable {
     /**
      * 房源id
      **/

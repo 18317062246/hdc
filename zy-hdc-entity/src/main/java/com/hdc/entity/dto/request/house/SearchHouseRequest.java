@@ -3,13 +3,14 @@ package com.hdc.entity.dto.request.house;
 import com.hdc.entity.dto.BaseSearch;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
 *房间列表分页查询
 **/
 @Data
-public class SearchHouseRequest  extends BaseSearch {
+public class SearchHouseRequest  extends BaseSearch implements Serializable {
 
 
     /**

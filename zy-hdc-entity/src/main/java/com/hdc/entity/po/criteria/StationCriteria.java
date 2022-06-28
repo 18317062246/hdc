@@ -2,6 +2,8 @@ package com.hdc.entity.po.criteria;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * @author wbfancy
  * @version 1.0
@@ -9,7 +11,7 @@ import lombok.Data;
  * @date 2022/3/8 11:34
  */
 @Data
-public class StationCriteria extends BaseCriteria {
+public class StationCriteria extends BaseCriteria implements Serializable {
     /**
      *地铁线ID
      **/

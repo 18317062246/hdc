@@ -2,6 +2,7 @@ package com.hdc.entity.po.criteria;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.UUID;
 
 /**
@@ -11,7 +12,7 @@ import java.util.UUID;
  * @date 2022/3/15 13:27
  */
 @Data
-public class RecycleBinCriteria extends BaseCriteria {
+public class RecycleBinCriteria extends BaseCriteria implements Serializable {
     /**
      * 行政区id
      **/

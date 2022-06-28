@@ -3,9 +3,11 @@ package com.hdc.entity.vo;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.io.Serializable;
+
 @Data
 @NoArgsConstructor
-public class HouseTypeImgView {
+public class HouseTypeImgView implements Serializable {
     public HouseTypeImgView(String _roomNumber, String _imageUrl){
         roomNumber=_roomNumber;
         imageUrl=_imageUrl;

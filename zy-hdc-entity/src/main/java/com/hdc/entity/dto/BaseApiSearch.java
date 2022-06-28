@@ -17,7 +17,8 @@ public  abstract class BaseApiSearch {
      * Gets or sets the page size.
      **/
     public Integer pageSize;
-@JsonProperty("PageIndex")
+
+    @JsonProperty("PageIndex")
     public Integer getPageIndex() {
         return pageIndex;
     }

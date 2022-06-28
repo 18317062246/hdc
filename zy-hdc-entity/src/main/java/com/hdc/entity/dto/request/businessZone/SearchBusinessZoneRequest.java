@@ -3,11 +3,13 @@ package com.hdc.entity.dto.request.businessZone;
 import com.hdc.entity.dto.BaseSearch;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * 搜索片区
  * */
 @Data
-public class SearchBusinessZoneRequest extends BaseSearch {
+public class SearchBusinessZoneRequest extends BaseSearch implements Serializable {
     /**
     *片区名字匹配
     **/

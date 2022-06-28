@@ -3,11 +3,13 @@ package com.hdc.entity.dto.request.store;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *根据门店id查找门店信息
 **/
 @Data
-public class GetStoreByIdRequest {
+public class GetStoreByIdRequest implements Serializable {
     /**
      * 门店id
      **/

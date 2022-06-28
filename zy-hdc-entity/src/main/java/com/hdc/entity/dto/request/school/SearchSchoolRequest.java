@@ -3,13 +3,14 @@ package com.hdc.entity.dto.request.school;
 import com.hdc.entity.dto.BaseSearch;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
 *学校搜索
 **/
 @Data
-public class SearchSchoolRequest extends BaseSearch {
+public class SearchSchoolRequest extends BaseSearch implements Serializable {
 
     /**
      * 学校名字匹配

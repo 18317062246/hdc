@@ -2,6 +2,7 @@ package com.hdc.entity.po.clean;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
@@ -11,7 +12,7 @@ import java.util.List;
  * @date 2022/4/21 18:03
  */
 @Data
-public class CleanDataDifferentResultPo {
+public class CleanDataDifferentResultPo implements Serializable {
     public List<CleanDataDifferentPo> roomNoDifferentList;
     public List<CleanDataDifferentPo> builidingDifferentList;
 }

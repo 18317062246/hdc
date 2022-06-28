@@ -2,11 +2,13 @@ package com.hdc.entity.po.clean;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *清洗工具对比结果
 **/
 @Data
-public class CleanDataDifferentPo {
+public class CleanDataDifferentPo implements Serializable {
     /**
      * 栋座名
      **/

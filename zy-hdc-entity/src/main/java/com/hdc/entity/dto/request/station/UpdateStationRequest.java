@@ -4,11 +4,13 @@ import com.hdc.entity.po.baseInfo.StationPo;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *根据地铁站id更新地铁站信息
 **/
 @Data
-public class UpdateStationRequest {
+public class UpdateStationRequest implements Serializable {
     /**
      * 地铁站信息
      **/

@@ -3,13 +3,14 @@ package com.hdc.entity.dto.request.estate;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
 *设置楼盘Public
 **/
 @Data
-public class SetEstatePublicStateRequest {
+public class SetEstatePublicStateRequest implements Serializable {
     /**
      * 楼盘id列表
      **/

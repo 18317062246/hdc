@@ -2,11 +2,13 @@ package com.hdc.entity.po.criteria;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *枚举搜索
 **/
 @Data
-public class EnumCriteria {
+public class EnumCriteria implements Serializable {
 
     /**
      * 是否在官网显示

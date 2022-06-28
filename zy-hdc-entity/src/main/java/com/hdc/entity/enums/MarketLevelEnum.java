@@ -1,8 +1,11 @@
 package com.hdc.entity.enums;
+
+import java.io.Serializable;
+
 /**
  * 市场级别
  * */
-public enum MarketLevelEnum {
+public enum MarketLevelEnum implements Serializable {
 
     XinFang(2),
     ErShoufang(3);

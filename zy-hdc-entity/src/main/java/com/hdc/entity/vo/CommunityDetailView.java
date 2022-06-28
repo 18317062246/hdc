@@ -6,12 +6,13 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 
 @Data
 @NoArgsConstructor
-public class CommunityDetailView {
+public class CommunityDetailView implements Serializable {
 
 
     private Integer estateID;

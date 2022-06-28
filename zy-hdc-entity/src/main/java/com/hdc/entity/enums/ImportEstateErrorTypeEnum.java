@@ -1,8 +1,11 @@
 package com.hdc.entity.enums;
+
+import java.io.Serializable;
+
 /**
  * 导入楼盘数据错误类型枚举值
  * */
-public class ImportEstateErrorTypeEnum {
+public class ImportEstateErrorTypeEnum implements Serializable {
 
     /**
      * 楼盘编号为空

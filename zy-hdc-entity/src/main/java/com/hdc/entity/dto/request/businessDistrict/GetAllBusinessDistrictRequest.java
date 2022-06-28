@@ -2,11 +2,13 @@ package com.hdc.entity.dto.request.businessDistrict;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * 业务行政区
  * */
 @Data
-public class GetAllBusinessDistrictRequest {
+public class GetAllBusinessDistrictRequest implements Serializable {
 
     /**
      * 业务行政区名字

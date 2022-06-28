@@ -3,11 +3,12 @@ package com.hdc.entity.vo;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 
 @Data
 @NoArgsConstructor
-public class RoomDetailView {
+public class RoomDetailView implements Serializable {
 
 
     /**

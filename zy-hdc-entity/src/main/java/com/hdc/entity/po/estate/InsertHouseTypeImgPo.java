@@ -3,13 +3,14 @@ package com.hdc.entity.po.estate;
 import com.hdc.entity.po.house.HouseTypeImgPo;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
  *替换现有户型图
  **/
 @Data
-public class InsertHouseTypeImgPo {
+public class InsertHouseTypeImgPo implements Serializable {
     /**
      *楼盘ID
      **/

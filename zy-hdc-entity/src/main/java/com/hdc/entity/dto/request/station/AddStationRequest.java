@@ -4,11 +4,13 @@ import com.hdc.entity.po.baseInfo.StationPo;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *添加地铁站
 **/
 @Data
-public class AddStationRequest {
+public class AddStationRequest implements Serializable {
     /**
      * 地铁站信息
      **/

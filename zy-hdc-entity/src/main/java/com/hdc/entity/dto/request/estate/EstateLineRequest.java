@@ -3,11 +3,13 @@ package com.hdc.entity.dto.request.estate;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *根据线路id和站点id获取楼盘id
 **/
 @Data
-public class EstateLineRequest {
+public class EstateLineRequest implements Serializable {
     /**
      * 线路id
      **/

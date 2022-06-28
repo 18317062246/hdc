@@ -3,11 +3,13 @@ package com.hdc.entity.dto.request.store;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *判断门店名是否重复
 **/
 @Data
-public class CheckStoreNameRequest {
+public class CheckStoreNameRequest implements Serializable {
     /**
      * 门店名
      **/

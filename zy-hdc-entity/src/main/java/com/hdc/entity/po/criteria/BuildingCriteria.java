@@ -2,13 +2,14 @@ package com.hdc.entity.po.criteria;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
 *栋座搜索条件
 **/
 @Data
-public class BuildingCriteria extends BaseCriteria {
+public class BuildingCriteria extends BaseCriteria implements Serializable {
 
 
     /**

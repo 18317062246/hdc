@@ -5,13 +5,14 @@ import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.sql.Date;
 
 /**
  * 城市实体
  * */
 @Data
-public class CityPo {
+public class CityPo implements Serializable {
     /**
      * ID
      * */

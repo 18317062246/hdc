@@ -1,11 +1,14 @@
 package com.hdc.entity.dto.response;
 
 import lombok.Data;
+
+import java.io.Serializable;
+
 /*
  * 登录员工信息
  *  */
 @Data
-public class AuthorizedUserResponse {
+public class AuthorizedUserResponse implements Serializable {
     /*
      * 工号
      *  */

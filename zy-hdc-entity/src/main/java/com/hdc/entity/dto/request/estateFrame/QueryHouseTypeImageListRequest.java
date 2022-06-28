@@ -2,8 +2,10 @@ package com.hdc.entity.dto.request.estateFrame;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 @Data
-public class QueryHouseTypeImageListRequest {
+public class QueryHouseTypeImageListRequest implements Serializable {
     public Integer estateId;
 
     private String houseTypeName;

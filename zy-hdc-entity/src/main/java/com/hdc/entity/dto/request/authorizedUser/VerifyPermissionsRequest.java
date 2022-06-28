@@ -2,6 +2,7 @@ package com.hdc.entity.dto.request.authorizedUser;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
@@ -9,7 +10,7 @@ import java.util.List;
  * 权限代码参见 https://docs.qq.com/sheet/DV1dBSm15Wm1Ubk1H?tab=pp1nhw
  * */
 @Data
-public class VerifyPermissionsRequest {
+public class VerifyPermissionsRequest  implements Serializable {
     /*
     * 一个界面会存在多个操作
     * */

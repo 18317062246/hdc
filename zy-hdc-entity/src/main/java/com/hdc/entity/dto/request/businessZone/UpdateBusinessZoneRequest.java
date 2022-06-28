@@ -3,10 +3,12 @@ package com.hdc.entity.dto.request.businessZone;
 import com.hdc.entity.po.baseInfo.BusinessZonePo;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * 更新地理片区
  * */
 @Data
-public class UpdateBusinessZoneRequest {
+public class UpdateBusinessZoneRequest implements Serializable {
     public BusinessZonePo model;
 }

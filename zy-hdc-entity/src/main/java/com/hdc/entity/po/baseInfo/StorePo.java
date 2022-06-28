@@ -6,6 +6,7 @@ import com.hdc.entity.po.estate.EstateStorePo;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 
@@ -13,7 +14,7 @@ import java.util.List;
 *门店实体
 **/
 @Data
-public class StorePo<StoreStatusEnum> {
+public class StorePo<StoreStatusEnum> implements Serializable {
     /**
      * 门店id
      **/

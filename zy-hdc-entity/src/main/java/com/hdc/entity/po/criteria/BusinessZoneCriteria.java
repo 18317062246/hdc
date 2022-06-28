@@ -2,11 +2,13 @@ package com.hdc.entity.po.criteria;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * DB 搜索实体
  * */
 @Data
-public class BusinessZoneCriteria  extends BaseCriteria {
+public class BusinessZoneCriteria  extends BaseCriteria implements Serializable {
     /**
      * 片区名字匹配
      */

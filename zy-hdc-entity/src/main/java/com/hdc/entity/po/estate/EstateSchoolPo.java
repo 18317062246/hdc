@@ -3,11 +3,13 @@ package com.hdc.entity.po.estate;
 import com.hdc.entity.po.school.SchoolPo;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *学校对应楼盘实体
 **/
 @Data
-public class EstateSchoolPo extends SchoolPo {
+public class EstateSchoolPo extends SchoolPo implements Serializable {
 
     /**
      * 楼盘ID

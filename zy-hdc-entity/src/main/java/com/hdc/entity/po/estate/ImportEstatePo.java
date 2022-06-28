@@ -2,13 +2,14 @@ package com.hdc.entity.po.estate;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 
 /**
  *导入楼盘清洗数据
  **/
 @Data
-public class ImportEstatePo {
+public class ImportEstatePo implements Serializable {
     /**
      *estateCode
      **/

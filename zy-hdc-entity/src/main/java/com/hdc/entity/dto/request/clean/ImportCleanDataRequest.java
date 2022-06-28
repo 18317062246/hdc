@@ -1,16 +1,17 @@
 package com.hdc.entity.dto.request.clean;
 
-import com.hdc.entity.po.clean.ImportCleanDataPo.ImportCleanDataPo;
+import com.hdc.entity.po.clean.ImportCleanDataPo;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
 *导入清洗数据
 **/
 @Data
-public class ImportCleanDataRequest {
+public class ImportCleanDataRequest implements Serializable {
     /**
      * excel文件数据集
      **/

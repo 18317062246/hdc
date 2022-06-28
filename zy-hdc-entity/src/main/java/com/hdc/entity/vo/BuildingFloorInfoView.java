@@ -3,9 +3,11 @@ package com.hdc.entity.vo;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.io.Serializable;
+
 @Data
 @NoArgsConstructor
-public class BuildingFloorInfoView {
+public class BuildingFloorInfoView implements Serializable {
     public BuildingFloorInfoView(Integer _floorID, String _floor,String _propertyUsage){
         floor=_floor;
         propertyUsage=_propertyUsage;

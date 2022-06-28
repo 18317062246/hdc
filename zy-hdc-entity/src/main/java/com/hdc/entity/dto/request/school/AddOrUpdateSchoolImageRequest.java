@@ -4,13 +4,14 @@ import com.hdc.entity.po.school.SchoolImagePo;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
 *添加或者更新学校图片信息
 **/
 @Data
-public class AddOrUpdateSchoolImageRequest {
+public class AddOrUpdateSchoolImageRequest implements Serializable {
     /**
      * 学校图片信息
      **/

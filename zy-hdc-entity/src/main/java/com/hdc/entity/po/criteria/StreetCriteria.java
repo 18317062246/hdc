@@ -2,8 +2,10 @@ package com.hdc.entity.po.criteria;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 @Data
-public class StreetCriteria extends BaseCriteria{
+public class StreetCriteria extends BaseCriteria implements Serializable {
     public Integer streetID;
     public Integer cityID;
     public Integer districtID;

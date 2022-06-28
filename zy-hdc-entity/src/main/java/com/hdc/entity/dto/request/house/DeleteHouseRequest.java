@@ -3,13 +3,14 @@ package com.hdc.entity.dto.request.house;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
 *删除房间请求
 **/
 @Data
-public class DeleteHouseRequest {
+public class DeleteHouseRequest implements Serializable {
     /**
      * ID集合
      **/

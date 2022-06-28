@@ -1,11 +1,14 @@
 package com.hdc.entity.po.criteria;
 
 import lombok.Data;
+
+import java.io.Serializable;
+
 /**
  * 枚举项关联搜索
  * */
 @Data
-public class EnumItemRelationCriteria extends BaseCriteria {
+public class EnumItemRelationCriteria extends BaseCriteria implements Serializable {
 
     /**
      * 枚举项id

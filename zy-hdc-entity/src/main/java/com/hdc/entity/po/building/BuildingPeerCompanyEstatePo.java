@@ -2,11 +2,13 @@ package com.hdc.entity.po.building;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  *栋座端口映射
  **/
 @Data
-public class BuildingPeerCompanyEstatePo {
+public class BuildingPeerCompanyEstatePo implements Serializable {
     /**
      * 栋座id
      **/

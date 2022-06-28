@@ -1,9 +1,11 @@
 package com.hdc.entity.dto;
 
+import java.io.Serializable;
+
 /**
 *Api返回状态码
 **/
-public enum ResultCode {
+public enum ResultCode  implements Serializable {
 
     /**
      * 全局异常

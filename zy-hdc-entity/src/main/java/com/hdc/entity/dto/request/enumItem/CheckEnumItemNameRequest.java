@@ -3,11 +3,13 @@ package com.hdc.entity.dto.request.enumItem;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * 检查枚举项名字是否存在
  * */
 @Data
-public class CheckEnumItemNameRequest {
+public class CheckEnumItemNameRequest implements Serializable {
     /**
      * 枚举项名
      */

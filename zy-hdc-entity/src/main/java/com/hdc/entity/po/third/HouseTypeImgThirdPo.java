@@ -6,6 +6,7 @@ import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -13,7 +14,7 @@ import java.util.Date;
  * A+返回数据
  * */
 @Data
-public class HouseTypeImgThirdPo {
+public class HouseTypeImgThirdPo implements Serializable {
     /**
      * 户型图id
      **/

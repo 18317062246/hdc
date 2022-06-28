@@ -2,11 +2,13 @@ package com.hdc.entity.dto.request.building;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *栋座继承修改
 **/
 @Data
-public class IsInheritUpdateBuildingRequest {
+public class IsInheritUpdateBuildingRequest implements Serializable {
     /**
      * 楼盘id
      **/

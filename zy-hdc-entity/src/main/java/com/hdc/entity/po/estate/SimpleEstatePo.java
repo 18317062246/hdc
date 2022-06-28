@@ -2,11 +2,13 @@ package com.hdc.entity.po.estate;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *楼盘实体
 **/
 @Data
-public class SimpleEstatePo {
+public class SimpleEstatePo implements Serializable {
     /**
      * 楼盘id
      **/

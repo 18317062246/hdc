@@ -3,11 +3,13 @@ package com.hdc.entity.po.criteria;
 import com.hdc.entity.dto.BaseSearch;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *清洗工具对比结果查询条件
 **/
 @Data
-public class CleanDataDifferentResultCriteria   extends BaseSearch {
+public class CleanDataDifferentResultCriteria   extends BaseSearch implements Serializable {
     /**
      * 房源编码
      **/

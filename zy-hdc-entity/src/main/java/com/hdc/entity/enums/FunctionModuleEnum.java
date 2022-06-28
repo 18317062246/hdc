@@ -1,7 +1,9 @@
 package com.hdc.entity.enums;
 
 
-public  enum FunctionModuleEnum {
+import java.io.Serializable;
+
+public  enum FunctionModuleEnum implements Serializable {
     /**
      * 楼盘管理
      */

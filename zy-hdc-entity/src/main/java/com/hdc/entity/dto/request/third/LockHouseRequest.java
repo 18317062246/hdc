@@ -2,12 +2,13 @@ package com.hdc.entity.dto.request.third;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 
 /**
 *房间信息操作
 **/
-public class LockHouseRequest {
+public class LockHouseRequest implements Serializable {
     /**
      * 对应A+房间keyid
      **/

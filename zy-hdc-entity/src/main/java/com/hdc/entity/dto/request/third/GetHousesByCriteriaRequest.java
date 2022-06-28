@@ -3,10 +3,12 @@ package com.hdc.entity.dto.request.third;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.hdc.entity.dto.BaseApiSearch;
 
+import java.io.Serializable;
+
 /**
 *根据条件搜索房源
 **/
-public class GetHousesByCriteriaRequest extends BaseApiSearch {
+public class GetHousesByCriteriaRequest extends BaseApiSearch implements Serializable {
     /**
      * 房源code
      **/

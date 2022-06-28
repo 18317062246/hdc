@@ -2,13 +2,14 @@ package com.hdc.entity.po.estate;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 
 /**
 *楼盘表附加工商写字楼信息 楼层表
 **/
 @Data
-public class EstateUplinkInfoPo {
+public class EstateUplinkInfoPo implements Serializable {
     public Integer estateID;
     /**
      * 总层

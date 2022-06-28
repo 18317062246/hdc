@@ -2,8 +2,10 @@ package com.hdc.entity.vo;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 @Data
-public class EstateFrameInfoView {
+public class EstateFrameInfoView implements Serializable {
     public EstateFrameInfoView(Integer _estateID,String _estateName){
         estateID=_estateID;
         estateName=_estateName;

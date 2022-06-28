@@ -5,6 +5,7 @@ import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.util.Date;
 import java.util.UUID;
 
@@ -12,7 +13,7 @@ import java.util.UUID;
  * 房间映射表
  **/
 @Data
-public class ORMHouseIDPo {
+public class ORMHouseIDPo implements Serializable {
 
     /**
      * 房间ID

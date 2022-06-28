@@ -5,13 +5,14 @@ import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.util.Date;
 
 /**
 *招生简章
 **/
 @Data
-public class SchoolAdmissionsPo {
+public class SchoolAdmissionsPo implements Serializable {
     /**
      * AdmissionsID
      **/

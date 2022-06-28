@@ -1,11 +1,13 @@
 package com.hdc.entity.dto.request.third;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+
+import java.io.Serializable;
 import java.math.BigDecimal;
 /**
 *A+/CCAI回写建筑面积，锁定房间
 **/
-public class A_LockHouseRequest {
+public class A_LockHouseRequest implements Serializable {
     /**
      * 对应A+房间keyid
      **/

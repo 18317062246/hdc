@@ -3,12 +3,13 @@ package com.hdc.entity.dto.request.third;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 
 /**
 *A+回写房间的建筑面积，实用面积
 **/
-public class A_UpdateHouseRequest {
+public class A_UpdateHouseRequest implements Serializable {
     /**
      * 对应A+房间keyid
      **/

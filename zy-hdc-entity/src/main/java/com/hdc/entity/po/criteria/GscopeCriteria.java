@@ -2,11 +2,13 @@ package com.hdc.entity.po.criteria;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *板块搜索
 **/
 @Data
-public class GscopeCriteria extends BaseCriteria {
+public class GscopeCriteria extends BaseCriteria implements Serializable {
     /**
      * 板块名字匹配
      **/

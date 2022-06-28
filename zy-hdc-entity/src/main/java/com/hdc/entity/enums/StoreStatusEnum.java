@@ -1,8 +1,11 @@
 package com.hdc.entity.enums;
+
+import java.io.Serializable;
+
 /**
  * 门店状态
  * */
-public enum StoreStatusEnum {
+public enum StoreStatusEnum implements Serializable {
     /**
      * 营运
      * */

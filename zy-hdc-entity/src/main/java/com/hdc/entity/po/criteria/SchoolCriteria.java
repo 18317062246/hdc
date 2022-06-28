@@ -3,13 +3,14 @@ package com.hdc.entity.po.criteria;
 import lombok.Data;
 import org.apache.commons.lang3.StringUtils;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
 *学校搜素
 **/
 @Data
-public class SchoolCriteria extends BaseCriteria {
+public class SchoolCriteria extends BaseCriteria implements Serializable {
 
     /**
      * 学校名字匹配

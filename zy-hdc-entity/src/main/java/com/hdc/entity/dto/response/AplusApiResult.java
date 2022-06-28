@@ -1,8 +1,11 @@
 package com.hdc.entity.dto.response;
+
+import java.io.Serializable;
+
 /**
  * A+接口返回类
  * */
-public class AplusApiResult<T> {
+public class AplusApiResult<T> implements Serializable {
     /**
      * 是否成功
      */

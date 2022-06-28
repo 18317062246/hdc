@@ -1,9 +1,11 @@
 package com.hdc.entity.constants;
 
+import java.io.Serializable;
+
 /**
  * 基本信息枚举
  * */
-public class HDCEnumConstants {
+public class HDCEnumConstants implements Serializable {
 
     /**
      * 户型

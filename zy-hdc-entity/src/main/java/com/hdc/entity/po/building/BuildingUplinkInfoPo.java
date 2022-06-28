@@ -2,13 +2,14 @@ package com.hdc.entity.po.building;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 
 /**
 *栋座表附加工商写字楼信息
 **/
 @Data
-public class BuildingUplinkInfoPo {
+public class BuildingUplinkInfoPo implements Serializable {
     public Long buildingID;
     /**
      * 最低楼层

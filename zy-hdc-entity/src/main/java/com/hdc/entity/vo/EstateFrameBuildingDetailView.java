@@ -5,11 +5,12 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.util.Date;
 
 @Data
 @NoArgsConstructor
-public class EstateFrameBuildingDetailView {
+public class EstateFrameBuildingDetailView implements Serializable {
 
     public EstateFrameBuildingDetailView(String _buildingName, String _floorNum, String _propertyUsage){
         buildingName=_buildingName;

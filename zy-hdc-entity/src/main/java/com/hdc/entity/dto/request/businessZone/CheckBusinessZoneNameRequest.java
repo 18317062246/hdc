@@ -3,11 +3,13 @@ package com.hdc.entity.dto.request.businessZone;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * 检查地理片区名字是否存在
  * */
 @Data
-public class CheckBusinessZoneNameRequest {
+public class CheckBusinessZoneNameRequest implements Serializable {
     /**
      * 城市ID
      */

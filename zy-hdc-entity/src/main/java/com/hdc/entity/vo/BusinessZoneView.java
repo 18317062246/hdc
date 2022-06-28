@@ -6,11 +6,12 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.util.Date;
 
 @Data
 @NoArgsConstructor
-public class BusinessZoneView {
+public class BusinessZoneView implements Serializable {
     public BusinessZoneView(Integer _zoneID,String _zoneName){
         zoneID=_zoneID;
         ZoneName=_zoneName;

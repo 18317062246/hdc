@@ -2,8 +2,10 @@ package com.hdc.entity.vo;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 @Data
-public class HeadView {
+public class HeadView implements Serializable {
     /**
      * 工号
      */

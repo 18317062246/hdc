@@ -3,10 +3,12 @@ package com.hdc.entity.dto.request.third;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.hdc.entity.po.third.HouseApiPo;
 
+import java.io.Serializable;
+
 /**
 * A+新增房源的时候新增楼盘字典房间
 **/
-public class A_AddHouseRequest {
+public class A_AddHouseRequest implements Serializable {
     /**
      * 栋座KeyId
      **/

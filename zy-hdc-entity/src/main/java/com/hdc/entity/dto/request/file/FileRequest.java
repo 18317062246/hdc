@@ -2,11 +2,13 @@ package com.hdc.entity.dto.request.file;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
 *上传文件
 **/
 @Data
-public class FileRequest {
+public class FileRequest implements Serializable {
     /**
      * 文件名
      * {path1}/{path2}/{filename}

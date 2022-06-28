@@ -2,13 +2,14 @@ package com.hdc.entity.po.criteria;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
  *学校搜素
  **/
 @Data
-public class UniqueHouseNoCriteria {
+public class UniqueHouseNoCriteria implements Serializable {
 
     /**
      * 栋座id

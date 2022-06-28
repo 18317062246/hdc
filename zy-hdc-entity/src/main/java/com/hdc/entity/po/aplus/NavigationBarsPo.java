@@ -2,11 +2,13 @@ package com.hdc.entity.po.aplus;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * A+头部导航栏
  * */
 @Data
-public class NavigationBarsPo {
+public class NavigationBarsPo implements Serializable {
 
     /**
      * 主导编码

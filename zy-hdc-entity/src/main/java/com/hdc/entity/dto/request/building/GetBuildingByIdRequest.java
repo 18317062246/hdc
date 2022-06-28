@@ -2,8 +2,10 @@ package com.hdc.entity.dto.request.building;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 @Data
-public class GetBuildingByIdRequest {
+public class GetBuildingByIdRequest implements Serializable {
     /**
      * 栋座ID
      **/

@@ -2,13 +2,14 @@ package com.hdc.entity.dto.request.building;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
 *批量锁定/解锁 栋座
 **/
 @Data
-public class BatchSetLockBuildingRequest {
+public class BatchSetLockBuildingRequest implements Serializable {
     /**
      * 是否允许新增
      **/

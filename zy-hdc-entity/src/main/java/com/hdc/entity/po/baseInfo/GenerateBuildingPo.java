@@ -2,6 +2,7 @@ package com.hdc.entity.po.baseInfo;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -9,7 +10,7 @@ import java.util.List;
 *批量生成栋座DTO
 **/
 @Data
-public class GenerateBuildingPo {
+public class GenerateBuildingPo implements Serializable {
     /**
      * 楼盘id
      **/

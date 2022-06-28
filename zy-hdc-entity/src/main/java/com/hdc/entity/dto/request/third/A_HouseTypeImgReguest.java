@@ -2,11 +2,13 @@ package com.hdc.entity.dto.request.third;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.io.Serializable;
+
 
 /**
 *根据楼盘keyid或房间keyid 获取户型图
 **/
-public class A_HouseTypeImgReguest {
+public class A_HouseTypeImgReguest implements Serializable {
     /**
      * 楼盘keyid
      **/

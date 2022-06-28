@@ -1,6 +1,8 @@
-package com.hdc.entity.po.clean.ImportCleanDataPo;
+package com.hdc.entity.po.clean;
 
 import lombok.Data;
+
+import java.io.Serializable;
 
 /**
  * @author wbfancy
@@ -9,7 +11,7 @@ import lombok.Data;
  * @date 2022/4/21 18:25
  */
 @Data
-public class ImportCleanDataPo {
+public class ImportCleanDataPo implements Serializable {
     public String estateCode;
     public String estateName;
     public String buildingName;
