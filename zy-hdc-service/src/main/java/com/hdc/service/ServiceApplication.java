@@ -3,6 +3,7 @@ package com.hdc.service;
 
 import com.ctrip.framework.apollo.spring.annotation.EnableApolloConfig;
 import com.hdc.service.handler.MyFilter;
+import org.apache.dubbo.config.spring.context.annotation.EnableDubbo;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -21,6 +22,7 @@ import com.alibaba.druid.spring.boot.autoconfigure.DruidDataSourceAutoConfigure;
 		exclude = {DruidDataSourceAutoConfigure.class})
 @EnableCaching //开启缓存 用于缓存字典数据
 @EnableApolloConfig
+@EnableDubbo
 public class ServiceApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(ServiceApplication.class, args);

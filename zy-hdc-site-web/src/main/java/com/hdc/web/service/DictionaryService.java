@@ -2,11 +2,15 @@ package com.hdc.web.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.pagehelper.PageInfo;
+import com.hdc.dubbo.impl.baseinfo.IAuthorizedUserDubboService;
+import com.hdc.dubbo.impl.baseinfo.ICityDubboService;
+import com.hdc.dubbo.impl.baseinfo.ILineDubboService;
 import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.dto.request.businessDistrict.*;
 import com.hdc.entity.dto.request.businessZone.*;
+import com.hdc.entity.dto.request.city.GetAllCityInfoRequest;
 import com.hdc.entity.dto.request.district.*;
 import com.hdc.entity.dto.request.enumItem.*;
 import com.hdc.entity.dto.request.estate.SearchEstateRequest;
@@ -19,8 +23,11 @@ import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.enumItem.EnumPo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.vo.*;
+import com.hdc.utils.ConstantUtils;
 import com.hdc.web.utils.ConvertUtils;
 import com.hdc.web.utils.RestTemplateUtils;
+import org.apache.dubbo.config.annotation.DubboReference;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -35,6 +42,10 @@ public class DictionaryService {
     @Autowired
     private RestTemplateUtils restTemplateUtils;
 
+    @DubboReference(interfaceClass = ICityDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private ICityDubboService cityDubboService;
+    @DubboReference(interfaceClass = ILineDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private ILineDubboService lineDubboService;
     /**
      * 行政区
      * @return
@@ -249,8 +260,7 @@ public class DictionaryService {
      * @return
      */
     public DataResult<List<LinePo>> searchLine(SearchLineRequest request) {
-        DataResult<List<LinePo>> result = new DataResult<List<LinePo>>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_LINE_SEARCHLINE, request, result.getClass());
+        DataResult<List<LinePo>> result = lineDubboService.searchLine(request);
         return result;
     }
 
@@ -260,8 +270,7 @@ public class DictionaryService {
      * @return
      */
     public DataResult<Integer> addLine(AddLineRequest request) {
-        DataResult<Integer> result = new DataResult<Integer>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_LINE_ADDLINE, request, result.getClass());
+        DataResult<Integer> result = lineDubboService.addLine(request);
         return result;
     }
 
@@ -271,8 +280,7 @@ public class DictionaryService {
      * @return
      */
     public DataResult<Integer> batchDeleteLine(BatchDeleteLineRequest request) {
-        DataResult<Integer> result = new DataResult<Integer>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_LINE_BATCHDELETELINE, request, result.getClass());
+        DataResult<Integer> result =lineDubboService.batchDeleteLine(request);
         return result;
     }
 
@@ -282,8 +290,7 @@ public class DictionaryService {
      * @return
      */
     public DataResult<Boolean> checkLineName(CheckLineNameRequest request) {
-        DataResult<Boolean> result = new DataResult<Boolean>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_LINE_CHECKLINENAME, request, result.getClass());
+        DataResult<Boolean> result = lineDubboService.checkLineName(request);
         return result;
     }
 
@@ -293,8 +300,7 @@ public class DictionaryService {
      * @return
      */
     public DataResult<LinePo> getLineById(GetLineByIdRequest request) {
-        DataResult<LinePo> result = new DataResult<LinePo>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_LINE_GETLINEBYID, request, result.getClass());
+        DataResult<LinePo> result = lineDubboService.getLineById(request);
         return result;
     }
 
@@ -304,8 +310,7 @@ public class DictionaryService {
      * @return
      */
     public DataResult<Integer> updateLine(UpdateLineRequest request) {
-        DataResult<Integer> result = new DataResult<Integer>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_LINE_UPDATELINE, request, result.getClass());
+        DataResult<Integer> result = lineDubboService.updateLine(request);
         return result;
     }
 
@@ -591,9 +596,19 @@ public class DictionaryService {
      * @return
      */
     public PagingResult<CityView> queryCities() {
-        DataResult<List<CityPo>> result = new DataResult<>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_GETALLCITYINFO, new Object(), result.getClass());
-        return ConvertUtils.CityPosToCityViews(result) ;
+        DataResult<List<CityPo>> result = cityDubboService.getAllCityInfo(new GetAllCityInfoRequest());
+        PagingResult<CityView> cityViewPagingResult=new PagingResult<>();
+        if(result.getResult()!=null)
+        {
+            List<CityView> cityViews=new ArrayList<>();
+            for (CityPo po:result.getResult() ) {
+                CityView view=new CityView();
+                BeanUtils.copyProperties(po,view);
+                cityViews.add(view);
+            }
+            cityViewPagingResult.setData(cityViews);
+        }
+        return cityViewPagingResult;
     }
 
     /**
