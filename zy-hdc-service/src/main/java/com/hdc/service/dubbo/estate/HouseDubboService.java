@@ -1,0 +1,166 @@
+package com.hdc.service.dubbo.estate;
+
+import com.github.pagehelper.PageInfo;
+import com.hdc.dubbo.impl.estate.IHouseDubboService;
+import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.house.*;
+import com.hdc.entity.po.estate.EstateHouseTypeImgPo;
+import com.hdc.entity.po.house.HousePo;
+import com.hdc.entity.po.house.HousePropertyChiefPo;
+import com.hdc.service.service.estate.HouseService;
+import io.swagger.annotations.ApiOperation;
+import org.apache.dubbo.config.annotation.DubboService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+import java.util.List;
+
+@Component
+@DubboService(interfaceClass = IHouseDubboService.class)
+public class HouseDubboService implements IHouseDubboService {
+    @Autowired
+    private HouseService houseService;
+
+    /**
+     * 房间列表分页查询
+     */
+    @Override
+    public DataResult<PageInfo<HousePo>> searchHouse(SearchHouseRequest request) {
+        return DataResult.Success(houseService.searchHouse(request));
+    }
+
+    /**
+     * 房间列表集合
+     */
+    @Override
+    public DataResult<List<HousePo>> searchHouseList(SearchHouseListRequest request) {
+
+        return DataResult.Success(houseService.searchHouseList(request));
+    }
+
+    /**
+     * 批量添加房间
+     */
+    @Override
+    public DataResult<Boolean> batchGenerateHouse(BatchGenerateHouseRequest request) {
+
+        return DataResult.Success(houseService.batchGenerateHouse(request));
+    }
+
+    /**
+     * 编辑房间
+     */
+    @Override
+    public DataResult<Boolean> editHouse(EditHouseRequest request) {
+        return DataResult.Success(houseService.editHouse(request));
+    }
+
+    /**
+     * 添加房间
+     */
+    @Override
+    public DataResult<Boolean> addHouse(AddHouseRequest request) {
+        return DataResult.Success(houseService.addHouse(request));
+    }
+
+    /**
+     * 根据房间id 获取房间信息
+     */
+    @Override
+    public DataResult<HousePo> getHouseById(GetHouseByIdRequest request) {
+        return DataResult.Success(houseService.getHouseById(request));
+    }
+
+    /**
+     * 删除房间
+     */
+    @Override
+    public DataResult<Boolean> deleteHouse(DeleteHouseRequest request) {
+        return DataResult.Success(houseService.deleteHouse(request));
+    }
+
+    /**
+     * 批量转移房间
+     */
+    @Override
+    public DataResult<Boolean> batchTransferHouse(BatchTransferHouseRequest request) {
+        return DataResult.Success(houseService.batchTransferHouse(request));
+    }
+
+    /**
+     * 合并房间
+     */
+    @Override
+    public DataResult<Boolean> mergeHouse(MergeHouseRequest request) {
+        return DataResult.Success(houseService.mergeHouse(request));
+    }
+
+    /**
+     * 获取房间对应房源归属人信息
+     */
+    @Override
+    public DataResult<List<HousePropertyChiefPo>> housePropertyChief(HousePropertyChiefRequest request) {
+        return DataResult.Success(houseService.housePropertyChief(request));
+    }
+
+
+    /**
+     * 根据房间id集合设置房间锁定/解锁
+     */
+    @Override
+    public DataResult<Boolean> batchSetLockHouse(BatchSetLockHouseRequest request) {
+        return DataResult.Success(houseService.batchSetLockHouse(request));
+    }
+
+    /**
+     * 根设置户型图关联
+     */
+    @Override
+    public DataResult<Boolean> setHouseTypeImgLink(SetHouseTypeImgLinkRequest request) {
+        return DataResult.Success(houseService.setHouseTypeImgLink(request));
+    }
+
+    /**
+     * 取消户型图关联
+     */
+    @Override
+    public DataResult<Boolean> cancelHouseTypeImgLink(CancelHouseTypeImgLinkRequest request) {
+        return DataResult.Success(houseService.cancelHouseTypeImgLink(request));
+    }
+
+
+    /**
+     * 根据房间id 获取关联户型图信息
+     */
+    @Override
+    public DataResult<List<EstateHouseTypeImgPo>> getHouseTypeImgById(GetHouseTypeImgByIdRequest request) {
+        return DataResult.Success(houseService.getHouseTypeImgById(request));
+    }
+
+    /**
+     * 批量修改房间信息
+     */
+    @Override
+    public DataResult<Boolean> batchUpdateHouse(BatchUpdateHouseRequest request) {
+        return DataResult.Success(houseService.batchUpdateHouse(request));
+    }
+
+    /**
+     * 批量设置一手房
+     */
+    @Override
+    public DataResult<Boolean> batchSetIsNewHouse(BatchSetIsNewHouseRequest request) {
+        return DataResult.Success(houseService.batchSetIsNewHouse(request));
+    }
+
+    /**
+     * 根据栋座id获取单元名
+     */
+    @Override
+    public DataResult<List<String>> getUnitNamesByBuildingId(GetUnitNamesByBuildingIdRequest request) {
+        return DataResult.Success(houseService.getUnitNamesByBuildingId(request));
+    }
+}

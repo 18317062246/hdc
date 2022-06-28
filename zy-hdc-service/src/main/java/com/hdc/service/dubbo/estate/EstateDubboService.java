@@ -1,0 +1,326 @@
+package com.hdc.service.dubbo.estate;
+
+import com.github.pagehelper.PageInfo;
+import com.hdc.dubbo.impl.estate.IEstateDubboService;
+import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.ResultCode;
+import com.hdc.entity.dto.request.estate.*;
+import com.hdc.entity.dto.request.file.ImportEstateReguest;
+import com.hdc.entity.dto.response.clean.ImportEstateResult;
+import com.hdc.entity.po.estate.*;
+import com.hdc.entity.po.house.HouseTypeImgPo;
+import com.hdc.service.service.dubbo.APermissionService;
+import com.hdc.service.service.estate.EstateService;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.dubbo.config.annotation.DubboService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import org.springframework.util.CollectionUtils;
+
+import java.util.List;
+
+@Component
+@DubboService(interfaceClass = IEstateDubboService.class)
+public class EstateDubboService implements IEstateDubboService {
+
+
+    @Autowired
+    private EstateService estateService;
+    @Autowired
+    private APermissionService aPermissionService;
+
+
+    /**
+     * 楼盘列表分页查询
+     */
+    @Override
+    public DataResult<PageInfo<EstatePo>> searchEstate(SearchEstateRequest request) {
+        if (request.getIsBigEstate() != null && request.getIsBigEstate()) {
+            if (aPermissionService.verifyPermissions("nav.hdc.estate-big.manager") == false) {
+                throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+            }
+        } else if (aPermissionService.verifyPermissions("nav.hdc.estate.manager") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
+        return DataResult.Success(estateService.searchEstate(request));
+    }
+
+    /**
+     * 添加楼盘
+     */
+    @Override
+    public DataResult<Boolean> addEstate(AddEstateRequest request) {
+        if (request.getModel().getIsBigEstate() != null && request.getModel().getIsBigEstate()) {
+            if (aPermissionService.verifyPermissions("hdc.estate-big.manager.add") == false) {
+                throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+            }
+        } else if (aPermissionService.verifyPermissions("hdc.estate.manager.information.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
+        return DataResult.Success(estateService.addEstate(request));
+    }
+
+    /**
+     * 修改楼盘信息
+     */
+    @Override
+    public DataResult<Boolean> editEstate(EditEstateRequest request) {
+        if (request.getModel().getIsBigEstate() != null && request.getModel().getIsBigEstate()) {
+            if (aPermissionService.verifyPermissions("hdc.estate-big.manager.edit") == false) {
+                throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+            }
+        } else if (aPermissionService.verifyPermissions("hdc.estate.manager.information.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
+        return DataResult.Success(estateService.editEstate(request));
+    }
+
+
+    /**
+     * 根据楼盘id 获取楼盘信息
+     */
+    @Override
+    public DataResult<EstatePo> getEstateById(GetEstateByIdRequest request) {
+        return DataResult.Success(estateService.getEstateById(request));
+    }
+
+    /**
+     * 批量转移楼盘区域
+     */
+    @Override
+    public DataResult<Boolean> transferEstate(TransferEstateRequest request) {
+        return DataResult.Success(estateService.transferEstate(request));
+    }
+
+    /**
+     * 判断楼盘是否存在 存在true  不存在false
+     */
+    @Override
+    public DataResult<Boolean> existsEstate(ExistsEstateRequest request) {
+        return DataResult.Success(estateService.existsEstate(request));
+    }
+
+    /**
+     * 根据线路id和站点id获取楼盘id
+     */
+    @Override
+    public DataResult<List<Integer>> estateLine(EstateLineRequest request) {
+        return DataResult.Success(estateService.estateLine(request));
+    }
+
+    /**
+     * 删除楼盘
+     */
+    @Override
+    public DataResult<Boolean> deleteEstate(DeleteEstateRequest request) {
+        if (!CollectionUtils.isEmpty(request.getIds())) {
+            GetEstateByIdRequest getEstateByIdRequest = new GetEstateByIdRequest();
+            getEstateByIdRequest.setEstateId(request.getIds().get(0));
+            EstatePo estatePo = estateService.getEstateById(getEstateByIdRequest);
+            if (estatePo != null && estatePo.getIsBigEstate() != null && estatePo.getIsBigEstate()) {
+                if (aPermissionService.verifyPermissions("hdc.estate-big.manager.delete") == false) {
+                    throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+                }
+            } else if (aPermissionService.verifyPermissions("hdc.estate.manager.information.edit") == false) {
+                throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+            }
+        }
+
+        return DataResult.Success(estateService.deleteEstate(request));
+    }
+
+    /**
+     * 批量添加小区 栋座图片
+     */
+    @Override
+    public DataResult<Boolean> addEstateImg(AddEstateImgRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.images.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
+        return DataResult.Success(estateService.addEstateImg(request));
+    }
+
+    /**
+     * 添加小区 图片
+     */
+    @Override
+    public DataResult<Boolean> addSingleEstateImg(AddSingleEstateImgRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.images.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
+        return DataResult.Success(estateService.addSingleEstateImg(request));
+    }
+
+    /**
+     * 替换现有户型图 图片
+     */
+    @Override
+    public DataResult<Boolean> addHouseTypeImg(AddHouseTypeImgRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.images.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
+        return DataResult.Success(estateService.addHouseTypeImg(request));
+    }
+
+    /**
+     * 添加户型图 图片
+     */
+    @Override
+    public DataResult<Boolean> addSingleHouseTypeImg(AddSingleHouseTypeImgRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.images.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
+        return DataResult.Success(estateService.addSingleHouseTypeImg(request));
+    }
+
+    /**
+     * 根据楼盘id获取小区图 栋座图
+     */
+    @Override
+    public DataResult<List<EstateImgPo>> getEstateImg(GetEstateImgReguest request) {
+        return DataResult.Success(estateService.getEstateImg(request));
+    }
+
+    /**
+     * 根据楼盘id获取户型图
+     */
+    @Override
+    public DataResult<List<HouseTypeImgPo>> getHouseTypeImg(GetHouseTypeImgReguest request) {
+        return DataResult.Success(estateService.getHouseTypeImg(request));
+    }
+
+    /**
+     * 根据EstaeKeyId 获取estateid
+     */
+    @Override
+    public DataResult<EstateMappingPlusIDPo> estateKeyId(EstateKeyIdRequest request) {
+        return DataResult.Success(estateService.estateKeyId(request));
+    }
+
+    /**
+     * 设置楼盘Public
+     */
+    @Override
+    public DataResult<Boolean> setEstatePublicState(SetEstatePublicStateRequest request) {
+        return DataResult.Success(estateService.setEstatePublicState(request));
+    }
+
+    /**
+     * 楼盘二级市场转三级市场
+     */
+    @Override
+    public DataResult<Boolean> setMarketLevelToThreeByEstateId(SetMarketLevelToThreeByEstateIdRequest request) {
+        return DataResult.Success(estateService.setMarketLevelToThreeByEstateId(request));
+    }
+
+    /**
+     * 检查导入楼盘
+     */
+    @Override
+    public DataResult<Boolean> checkImportEstate(CheckImportEstateReguest request) {
+        String message = estateService.checkImportEstate(request);
+        if (StringUtils.isEmpty(message)) {
+            return DataResult.Success(true);
+        }
+        return DataResult.Fail(ResultCode.Fail.getCode(), message, false);
+    }
+
+    /**
+     * 导入楼盘 ImportEstate
+     */
+    @Override
+    public DataResult<ImportEstateResult> importEstate(ImportEstateReguest request) {
+        return DataResult.Success(estateService.importEstate(request));
+    }
+
+    /**
+     * 根据小区ID获取学校列表
+     */
+    @Override
+    public DataResult<List<EstateSchoolPo>> getEstateSchoolByEstateId(GetEstateSchoolByEstateIdRequest request) {
+        return DataResult.Success(estateService.getEstateSchoolByEstateId(request));
+    }
+
+    /**
+     * 编辑楼盘学校列表
+     */
+    @Override
+    public DataResult<Boolean> editEstateSchools(EditEstateSchoolRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-school.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
+        return DataResult.Success(estateService.editEstateSchools(request));
+    }
+
+    /**
+     * 新增楼盘学校列表
+     */
+    @Override
+    public DataResult<Boolean> addEstateSchools(AddEstateSchoolRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-school.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
+        return DataResult.Success(estateService.addEstateSchools(request));
+    }
+
+    /**
+     * 删除楼盘学校列表
+     */
+    @Override
+    public DataResult<Boolean> deleteEstateSchools(DeleteEstateSchoolRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-school.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
+        return DataResult.Success(estateService.deleteEstateSchools(request));
+    }
+
+    /**
+     * 添加楼盘文书
+     */
+    @Override
+    public DataResult<Boolean> addEstateFile(AddEstateFileRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.brochure.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
+        return DataResult.Success(estateService.addEstateFile(request));
+    }
+
+    /**
+     * 删除楼盘文书
+     */
+    @Override
+    public DataResult<Boolean> deleteEstateFile(DeleteEstateFileRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.brochure.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
+        return DataResult.Success(estateService.deleteEstateFile(request));
+    }
+
+    /**
+     * 获取楼盘文书
+     */
+    @Override
+    public DataResult<List<EstateFilePo>> getEstateFileByEstateId(GetAllEstateFileRequest request) {
+        return DataResult.Success(estateService.getAllEstateFileByEstateId(request));
+    }
+
+
+    /**
+     * 添加/修改楼盘优势
+     */
+    @Override
+    public DataResult<Boolean> addOrUpdateEstateAdvantage(AddOrUpdateEstateAdvantageRequest request) {
+        if (aPermissionService.verifyPermissions("hdc.estate.manager.into-advantage.edit") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
+        return DataResult.Success(estateService.addOrUpdateEstateAdvantage(request));
+    }
+
+    /**
+     * 获取楼盘优势
+     */
+    @Override
+    public DataResult<String> getEstateAdvantage(GetEstateAdvantageRequest request) {
+        return DataResult.Success(estateService.getEstateAdvantage(request));
+    }
+}

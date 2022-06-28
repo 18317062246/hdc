@@ -98,5 +98,6 @@
         <module>zy-hdc-sqlserver</module>
         <module>zy-hdc-service</module>
         <module>zy-hdc-site-web</module>
+        <module>zy-hdc-dubboservice</module>
     </modules>
 </project>

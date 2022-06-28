@@ -1,0 +1,66 @@
+package com.hdc.service.dubbo.baseInfo;
+
+import com.hdc.dubbo.impl.baseinfo.IAuthorizedUserDubboService;
+import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.ResultCode;
+import com.hdc.entity.dto.request.authorizedUser.AuthorizeUserLoginRequest;
+import com.hdc.entity.dto.request.authorizedUser.GetAuthorizeUserByIdRequest;
+import com.hdc.entity.dto.request.authorizedUser.UpdateUserInfoByIdRequest;
+import com.hdc.entity.dto.request.authorizedUser.VerifyPermissionsRequest;
+import com.hdc.entity.dto.response.AuthorizedUserResponse;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
+import com.hdc.service.service.baseInfo.AuthorizedUserService;
+import com.hdc.service.service.dubbo.APermissionService;
+import com.hdc.service.utils.AuthUserUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.dubbo.config.annotation.DubboService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import java.util.HashMap;
+
+@Component
+@DubboService(interfaceClass = IAuthorizedUserDubboService.class)
+public class AuthorizedUserDubboService implements IAuthorizedUserDubboService {
+    @Autowired
+    private AuthorizedUserService authorizedUserService;
+    @Autowired
+    private APermissionService aPermissionService;
+    @Autowired
+    private AuthUserUtils authUserUtils;
+
+    @Override
+    public DataResult<AuthorizedUserResponse> getAuthorizeUserById(GetAuthorizeUserByIdRequest request) {
+        return DataResult.Success(authorizedUserService.getAuthorizeUserById(request));
+    }
+
+    @Override
+    public DataResult<String> login(AuthorizeUserLoginRequest request) {
+        String token = authorizedUserService.login(request);
+        if (StringUtils.isNotEmpty(token)) {
+            return DataResult.Success(token);
+        }
+        return DataResult.Fail(ResultCode.WrongUserMameAndPassword, ResultCode.WrongUserMameAndPassword.getMessage());
+    }
+
+    @Override
+    public DataResult<Boolean> updateUserInfoById(UpdateUserInfoByIdRequest request) {
+        return DataResult.Success(authorizedUserService.updateUserInfoById(request));
+    }
+
+    @Override
+    public DataResult<HashMap<String, Boolean>> verifyPermissions(VerifyPermissionsRequest request) {
+        return DataResult.Success(aPermissionService.verifyPermissionsList(request.getCodes()));
+    }
+
+    @Override
+    public DataResult<AuthorizedUserPo> getCurrentUser() {
+        AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo result = new AuthorizedUserPo();
+        if (userPo != null) {
+            result.setUserNo(userPo.getUserNo());
+            result.setUserName(userPo.getUserName());
+        }
+        return DataResult.Success(result);
+    }
+}

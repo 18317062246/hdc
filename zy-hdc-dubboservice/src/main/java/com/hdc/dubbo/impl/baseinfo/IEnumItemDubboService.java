@@ -1,0 +1,43 @@
+package com.hdc.dubbo.impl.baseinfo;
+
+import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.enumItem.*;
+import com.hdc.entity.po.enumItem.EnumItemPo;
+import com.hdc.entity.po.enumItem.EnumItemRelationPo;
+
+import java.util.List;
+
+/**
+ * 枚举项
+ * */
+public interface IEnumItemDubboService {
+    /**
+     * 批量添加枚举项
+     */
+    DataResult<Boolean> batchAddEnumItem(BatchAddEnumItemRequest request);
+
+    /**
+     * 批量修改、删除枚举项
+     */
+    DataResult<Boolean> batchDeleteAndUpdateEnumItem(BatchDeleteAndUpdateEnumItemRequest request);
+
+    /**
+     * 枚举项搜索
+     */
+    DataResult<List<EnumItemPo>> searchEnumItem(SearchEnumItemRequest request);
+
+    /**
+     * 检查枚举项名字是否存在
+     */
+    DataResult<Boolean> checkEnumItemName(CheckEnumItemNameRequest request);
+
+    /**
+     * 枚举项关联关系搜索
+     */
+    DataResult<List<EnumItemRelationPo>> searchEnumItemRelationByCriteria(SearchEnumItemRelationByCriteriaRequest request);
+
+    /**
+     * 枚举项关联关系修改
+     */
+    DataResult<Integer> updateEnumItemRelationList(UpdateEnumItemRelationListRequest request);
+}
