@@ -107,9 +107,11 @@
                                         <p class="lableTop">大盘：</p>
 <%--                                        <select lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
                                         </select>--%>
+                                        <div style="margin-top: 6px !important;">
                                         <select lay-ignore class="estateSumo2" id="estateSumo2" name="state" >
                                             <option></option>
                                         </select>
+                                        </div>
                                     </div>
 
 
