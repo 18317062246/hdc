@@ -720,6 +720,9 @@
                 <input type="text" placeholder="" name="completeYear" id="completeYear"  class="layui-input inputWidth" />
             </div>
             <div class="layui-inline">
+                <p>&nbsp;&nbsp;&nbsp;&nbsp;</p>
+            </div>
+            <div class="layui-inline">
                 <p>梯户数</p>
                 <input type="text" placeholder="" style="width: 125px !important;" name="elevatorNumber"   class="layui-input inputWidth" />
                 <p class="square2">梯</p>
@@ -736,7 +739,7 @@
             <div name="saveBatchAddBuildingHtml" class="saveAdd" id="saveBatchAddBuildingHtml" lay-submit lay-filter="saveBatchAddBuildingHtml">保存</div>
         </div>
 </form>
-</>
+</script>
 
 <!-- 编辑栋座非车位 -->
 <script type="text/x-jquery-tmpl" class="batchEditHtml">

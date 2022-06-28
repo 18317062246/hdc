@@ -1106,6 +1106,7 @@ $(function () {
         })
 
         //批量新增栋座
+        $("body").off("click", ".addSomeBuild");
         $("body").on("click", ".addSomeBuild", function () {
             var indexBatchAddBuildingHtml = layer.open({
                 title: "批量新增栋座",
@@ -1209,6 +1210,7 @@ $(function () {
                 area: ['470px', '490px'],
                 content: $(".batchEditHtml").html()
             });
+
         }
         else {
             index = layer.open({
@@ -1220,6 +1222,7 @@ $(function () {
                 area: ['470px', '290px'],
                 content: $(".batchEditCarportBuildingHtml").html()
             });
+
         }
 
 
