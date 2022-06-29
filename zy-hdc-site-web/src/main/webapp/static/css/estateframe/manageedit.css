@@ -460,6 +460,7 @@ body {
     cursor: pointer;
     margin-top: 10px !important;
     margin-right: 15px;
+    font-weight: bolder;
 }
 
 .block{
