@@ -49,7 +49,7 @@ public class CommonService {
     }
 
 
-    public RefreshTokenResponse getAnjkToken(){
+/*    public RefreshTokenResponse getAnjkToken(){
         Long timeSign=System.currentTimeMillis();
         String host = "hugopenapi.58.com";
         String signature =DigestUtils.sha1Hex(appConfig.getAnjkCilentSecret() + host + timeSign).toLowerCase();
@@ -62,15 +62,15 @@ public class CommonService {
             }
         }
         return null;
-    }
+    }*/
 
     public PagingResult<SearchCommunityResponse.Communities> SearchAnjkCommunity(SearchCommunityRequest searchCommunityRequest) {
-        RefreshTokenResponse refreshTokenResponse = getAnjkToken();
+/*        RefreshTokenResponse refreshTokenResponse = getAnjkToken();
         if (refreshTokenResponse == null || refreshTokenResponse.refresh_token == null || Objects.equals(refreshTokenResponse.refresh_token, "")) {
             return PagingResult.Fail("token error");
-        }
+        }*/
         Long timeSign = System.currentTimeMillis();
-        String str = appConfig.getAnjkClientID() + timeSign + refreshTokenResponse.refresh_token;
+        String str = appConfig.getAnjkClientID() + timeSign +"95b728c41579500e71a673a13e7c0b17";// refreshTokenResponse.refresh_token;
         String tokenSign = DigestUtils.md5Hex(str);
         String url = String.format("%s?clientId=%s&timeSign=%s&tokenSign=%s&name=%s&size=50",HdcServiceUrls.URL_ANJK_SEARCHCOMMUNITY, appConfig.getAnjkClientID(), timeSign, tokenSign, searchCommunityRequest.getName());
         SearchCommunityResponse searchCommunityResponse = new SearchCommunityResponse();
