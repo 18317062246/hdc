@@ -13,37 +13,17 @@ public class ServiceAppConfig {
     public String cityCname;
     @Value("${hdc.server.city.enname}")
     public String cityEnName;
-    @Value("${hdc.server.city.corporationKeyId}")
-    public String cityCorporationKeyId;
     /**
      * 是否校验权限
      * */
     @Value("${hdc.server.verifypermission}")
     public Boolean verifyPermission;
 
-
-
     /**
      * A+接口
      * */
     @Value("${hdc.server.api.aPlusApi}")
     public String URL_APlusApi;
-//    /**
-//     * A+权限接口
-//     * */
-//    @Value("${hdc.server.api.aPlusRoleApi}")
-//    public String URL_APlusRoleApi;
-
-    /**
-     * 第三方认证
-     * */
-    @Value("${hdc.third.auth.username}")
-    public String THIRD_AUTH_USERNAME;
-    /**
-     * 第三方认证
-     * */
-    @Value("${hdc.third.auth.password}")
-    public String THIRD_AUTH_PASSWORD;
 
     /**
      * 第三方认证 公钥

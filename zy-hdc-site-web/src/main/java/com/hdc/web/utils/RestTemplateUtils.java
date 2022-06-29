@@ -46,7 +46,7 @@ public class RestTemplateUtils {
      */
     public <T, K> T post(String url, K data, Class<T> classType) {
         try {
-            url = appConfig.getServerUrl() + url;
+            //url = appConfig.getServerUrl() + url;
             HttpHeaders headers = new HttpHeaders();
             HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
             Cookie[] cookies = request.getCookies();
@@ -95,7 +95,6 @@ public class RestTemplateUtils {
 
     public <T> T postFormData(String url, MultipartFile mulFile, Class<T> classType) {
         try {
-            url = appConfig.getServerUrl() + url;
             HttpHeaders headers = new HttpHeaders();
             HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
             Cookie[] cookies = request.getCookies();
@@ -144,7 +143,7 @@ public class RestTemplateUtils {
      */
     public <T> T get(String url, Class<T> classType) {
         try {
-            url = appConfig.getServerUrl() + url;
+           // url = appConfig.getServerUrl() + url;
             ResponseEntity<T> resp = restTemplate.getForEntity(url, classType);
             return resp.getBody();
         } catch (Exception ex) {
@@ -168,7 +167,7 @@ public class RestTemplateUtils {
      */
     public <T, K> T postHDC(String url, K data, Class<T> classType) {
         try {
-            url = appConfig.getServerUrl() + url;
+            //url = appConfig.getServerUrl() + url;
             HttpHeaders headers = new HttpHeaders();
             headers.add("Accept", "application/json");
             headers.add("Accpet-Encoding", "gzip");

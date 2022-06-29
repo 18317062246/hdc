@@ -135,7 +135,7 @@ public class APlusService {
             po.getKeyIds().add(itemPoRequest);
         });
         po.setEmployeeNo(request.getEmployeeNo());
-        po.setCorporationKeyId(serviceAppConfig.cityCorporationKeyId);
+        //po.setCorporationKeyId(serviceAppConfig.cityCorporationKeyId);
 
         String result = restTemplateUtils.postReturnString(serviceAppConfig.URL_APlusApi + "batch-recoverhouse", JSONObject.toJSONString(po));
         if (!StringUtils.isEmpty(result)) {

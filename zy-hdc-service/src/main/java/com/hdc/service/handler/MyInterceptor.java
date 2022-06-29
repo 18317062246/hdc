@@ -52,35 +52,35 @@ public   class MyInterceptor implements HandlerInterceptor {
             log.info("A+ token:" + atoken);
             return true;
         }
-        //第三方认证
-        String thirdToken = request.getHeader(ConstantUtils.HDC_TOKEN);
-        String thirdTime_Stamp = request.getHeader(ConstantUtils.HDC_TOKEN_TIME_STAMP);
-        String thirdToken_Key = request.getHeader(ConstantUtils.HDC_TOKEN_KEY);
-        if (!StringUtils.isEmpty(thirdToken) && !StringUtils.isEmpty(thirdTime_Stamp) && !StringUtils.isEmpty(thirdToken_Key)) {
-            Long startTime = Long.parseLong(thirdTime_Stamp);
-            Long endTime = System.currentTimeMillis();    //获取毫秒数
-            Long timeDifference = endTime - startTime;
-            Long second = timeDifference / 1000;  //计算秒
-            if (second > 60 * 3) {
-                //验证三分钟
+        if (request.getRequestURI().contains("/json/reply/") || request.getRequestURI().contains("APlus")) {
+            //第三方认证
+            String thirdToken = request.getHeader(ConstantUtils.HDC_TOKEN);
+            String thirdTime_Stamp = request.getHeader(ConstantUtils.HDC_TOKEN_TIME_STAMP);
+            String thirdToken_Key = request.getHeader(ConstantUtils.HDC_TOKEN_KEY);
+            if (!StringUtils.isEmpty(thirdToken) && !StringUtils.isEmpty(thirdTime_Stamp) && !StringUtils.isEmpty(thirdToken_Key)) {
+                Long startTime = Long.parseLong(thirdTime_Stamp);
+                Long endTime = System.currentTimeMillis();    //获取毫秒数
+                Long timeDifference = endTime - startTime;
+                Long second = timeDifference / 1000;  //计算秒
+                if (second > 60 * 3) {
+                    //验证三分钟
+                    throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+                }
+                if (thirdToken_Key.equals(serviceAppConfig.THIRD_AUTH_PUBLIC_KEY)) {
+                    String authStr = SHA256Utils.getSHA256(serviceAppConfig.THIRD_AUTH_PRIVATE_KEY + "_" + thirdTime_Stamp);
+                    if (!authStr.equals(thirdToken)) {
+                        throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+                    } else {
+                        return true;
+                    }
+                }
                 throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
             }
-            if (thirdToken_Key.equals(serviceAppConfig.THIRD_AUTH_PUBLIC_KEY)) {
-                String authStr = SHA256Utils.getSHA256(serviceAppConfig.THIRD_AUTH_PRIVATE_KEY + "_" + thirdTime_Stamp);
-                if (!authStr.equals(thirdToken)) {
-                    throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
-                }else {
-                    return true;
-                }
-            }
+            throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
         }
         //本项目验证
         String token = request.getHeader(ConstantUtils.WEB_TOKEN);
         String cityid = request.getHeader(ConstantUtils.CITYID);
-        if (StringUtils.isEmpty(token)) {
-            token = request.getParameter(ConstantUtils.WEB_TOKEN);
-            cityid = request.getParameter(ConstantUtils.CITYID);
-        }
         if (StringUtils.isEmpty(token)) {
             throw new RuntimeException(ResultCode.TokenIsNull.getCode().toString());
         }
@@ -91,12 +91,12 @@ public   class MyInterceptor implements HandlerInterceptor {
             AuthorizedUserPo infoFromToken = JwtUtils.getInfoFromToken(token, properties.getSecret());
             if (infoFromToken == null) {
                 throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+            }else {
+                return true;
             }
         } catch (Exception ex) {
             throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
         }
-        return true;
-
     }
 
     @Override

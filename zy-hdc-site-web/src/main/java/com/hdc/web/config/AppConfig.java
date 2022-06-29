@@ -7,8 +7,8 @@ import org.springframework.context.annotation.Configuration;
 @Data
 @Configuration
 public class AppConfig {
-    @Value("${hdc.serverurl}")
-    private String serverUrl;
+//    @Value("${hdc.serverurl}")
+//    private String serverUrl;
     @Value("${hdc.cookie.MaxAge}")
     private int cookieMaxAge;
     @Value("${hdc.cookie.Secure}")
@@ -21,5 +21,9 @@ public class AppConfig {
     private String enName;
     @Value("${hdc.cityInfo.cname}")
     private String cnName;
+    @Value("${hdc.third.auth.public.key}")
+    private String thirdAuthPublicKey;
+    @Value("${hdc.third.auth.private.key}")
+    private String thirdAuthPrivateKey;
 
 }
