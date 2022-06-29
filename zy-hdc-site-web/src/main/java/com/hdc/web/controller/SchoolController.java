@@ -19,16 +19,16 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
+import org.springframework.core.io.support.ResourcePatternResolver;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.util.ResourceUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.ModelAndView;
 
-import javax.jws.WebParam;
 import javax.servlet.http.HttpServletResponse;
 import java.io.*;
 import java.net.URLEncoder;
@@ -329,17 +329,16 @@ public class SchoolController {
     @ApiOperation(value = "下载导入学校模板")
     @GetMapping("downLoadTemplate")
     public void downLoadTemplate(HttpServletResponse response) throws IOException {
-        ClassPathResource file = new ClassPathResource("template/学校导入模板.xls");
-        InputStream inputStream = file.getInputStream();
-//        File file = ResourceUtils.getFile("classpath:template/学校导入模板.xls");
-//        InputStream inputStream = new FileInputStream(file);
+//        ClassPathResource file = new ClassPathResource("template/schoolTemplate.xls");
+//        InputStream inputStream = file.getInputStream();
+        ResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
+        Resource[] resources = resolver.getResources("template/schoolTemplate.xls");
+        InputStream inputStream = resources[0].getInputStream();
         InputStream fis = new BufferedInputStream(inputStream);
         byte[] buffer = new byte[fis.available()];
         fis.read(buffer);
         fis.close();
 
-        // 清空response
-        response.reset();
         // 设置response的Header
         response.setCharacterEncoding("UTF-8");
         //Content-Disposition的作用：告知浏览器以何种方式显示响应返回的文件，用浏览器打开还是以附件的形式下载到本地保存
@@ -347,9 +346,11 @@ public class SchoolController {
         // filename表示文件的默认名称，因为网络传输只支持URL编码的相关支付，因此需要将文件名URL编码后进行传输,前端收到后需要反编码才能获取到真正的名称
         response.addHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode("学校导入模板.xls", "UTF-8"));
         // 告知浏览器文件的大小
-        response.addHeader("Content-Length", "" + file.getFile().length());
+        response.addHeader("Content-Length", "" + resources[0].getFile().length());
         OutputStream outputStream = new BufferedOutputStream(response.getOutputStream());
         response.setContentType("application/octet-stream");
         outputStream.write(buffer);
+        outputStream.flush();
+        outputStream.close();
     }
 }

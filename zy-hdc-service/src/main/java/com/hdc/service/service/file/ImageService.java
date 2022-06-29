@@ -57,30 +57,30 @@ public class ImageService {
             }
 
             if (file.getBytes().length > uploadFileConfig.getImageMaxSize()) {
-                Throwable throwable = new Throwable("图片大小不能大于" + 102400000 / 1024 / 1024 + "M!");
+                Throwable throwable = new Throwable("图片大小不能大于" + uploadFileConfig.getImageMaxSize() / 1024 / 1024 + "M!");
                 throw new RuntimeException(throwable);
             }
             imageIO.getWidth();
             if (imageIO.getWidth() < uploadFileConfig.getImageMinWidth()) {
-                Throwable throwable = new Throwable("图片宽度不能小于" + imageIO.getWidth() + "px!");
+                Throwable throwable = new Throwable("图片宽度不能小于" + uploadFileConfig.getImageMinWidth() + "px!");
                 throw new RuntimeException(throwable);
             }
             if (imageIO.getHeight() < uploadFileConfig.getImageMinHeight()) {
-                Throwable throwable = new Throwable("图片高度不能小于" + imageIO.getWidth() + "px!");
+                Throwable throwable = new Throwable("图片高度不能小于" + uploadFileConfig.getImageMinHeight() + "px!");
                 throw new RuntimeException(throwable);
             }
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd-");
 
             String filePath = restTemplateUtils.uploadFile(uploadFileConfig.getUploadPath(), file);
             if (StringUtils.isEmpty(filePath)) {
-                Throwable throwable = new Throwable("错误数据，请尝试重试！");
+                Throwable throwable = new Throwable("上传异常");
                 throw new RuntimeException(throwable);
             }
             String fileUrl = uploadFileConfig.getImageUrl() + filePath;
             fileResponse.setFileUrl(fileUrl);
             return fileResponse;
         } else {
-            Throwable throwable = new Throwable("错误数据，请尝试重试！");
+            Throwable throwable = new Throwable("上传异常");
             throw new RuntimeException(throwable);
         }
     }
