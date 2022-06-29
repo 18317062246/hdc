@@ -11,7 +11,7 @@
     </properties>
     <artifactId>zy-hdc-base</artifactId>
     <groupId>com.hdc</groupId>
-    <version>0.0.2-SNAPSHOT</version>
+    <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
     <parent>
         <groupId>org.springframework.boot</groupId>
