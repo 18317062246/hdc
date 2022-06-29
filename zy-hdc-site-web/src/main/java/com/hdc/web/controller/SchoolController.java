@@ -3,7 +3,6 @@ package com.hdc.web.controller;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.github.pagehelper.PageInfo;
-import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.school.*;
 import com.hdc.entity.po.estate.EstateSchoolPo;
@@ -11,7 +10,6 @@ import com.hdc.entity.po.school.SchoolAdmissionsPo;
 import com.hdc.entity.po.school.SchoolImagePo;
 import com.hdc.entity.po.school.SchoolPo;
 import com.hdc.web.config.AppConfig;
-import com.hdc.web.service.RecycleBinService;
 import com.hdc.web.service.SchoolService;
 import io.swagger.annotations.ApiOperation;
 import org.apache.poi.ss.usermodel.Row;
@@ -20,15 +18,13 @@ import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ClassPathResource;
-import org.springframework.core.io.Resource;
-import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
-import org.springframework.core.io.support.ResourcePatternResolver;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.ModelAndView;
 
+import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.*;
 import java.net.URLEncoder;
@@ -324,33 +320,31 @@ public class SchoolController {
     }
 
     /**
-     * 下载模板
+     * 下载导入应用模板
+     *
+     * @return
      */
-    @ApiOperation(value = "下载导入学校模板")
-    @GetMapping("downLoadTemplate")
-    public void downLoadTemplate(HttpServletResponse response) throws IOException {
-//        ClassPathResource file = new ClassPathResource("template/schoolTemplate.xls");
-//        InputStream inputStream = file.getInputStream();
-        ResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
-        Resource[] resources = resolver.getResources("template/schoolTemplate.xls");
-        InputStream inputStream = resources[0].getInputStream();
-        InputStream fis = new BufferedInputStream(inputStream);
-        byte[] buffer = new byte[fis.available()];
-        fis.read(buffer);
-        fis.close();
-
-        // 设置response的Header
-        response.setCharacterEncoding("UTF-8");
-        //Content-Disposition的作用：告知浏览器以何种方式显示响应返回的文件，用浏览器打开还是以附件的形式下载到本地保存
-        //attachment表示以附件方式下载 inline表示在线打开 "Content-Disposition: inline; filename=文件名.mp3"
-        // filename表示文件的默认名称，因为网络传输只支持URL编码的相关支付，因此需要将文件名URL编码后进行传输,前端收到后需要反编码才能获取到真正的名称
-        response.addHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode("学校导入模板.xls", "UTF-8"));
-        // 告知浏览器文件的大小
-        response.addHeader("Content-Length", "" + resources[0].getFile().length());
-        OutputStream outputStream = new BufferedOutputStream(response.getOutputStream());
-        response.setContentType("application/octet-stream");
-        outputStream.write(buffer);
-        outputStream.flush();
-        outputStream.close();
+    @ResponseBody
+    @RequestMapping(value = "downLoadTemplate", method = RequestMethod.GET)
+    public void getApplicationTemplate(HttpServletRequest req, HttpServletResponse res) {
+        try {
+            //获取要下载的模板名称
+            String fileName = "schoolTemplate.xls";
+            //设置要下载的文件的名称
+            res.setHeader("Content-disposition", "attachment;fileName=" + fileName);
+            //通知客服文件的MIME类型
+            res.setContentType("application/vnd.ms-template;charset=UTF-8");
+            //获取文件的路径
+            ClassPathResource file = new ClassPathResource("/template/" + fileName);
+            InputStream inputStream = file.getInputStream();
+            //读取excel模板
+            XSSFWorkbook workbook = new XSSFWorkbook(inputStream);
+            OutputStream os = res.getOutputStream();
+            workbook.write(os);
+            os.flush();
+            os.close();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
     }
 }
