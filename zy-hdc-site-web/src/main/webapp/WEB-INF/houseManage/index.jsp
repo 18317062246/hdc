@@ -140,11 +140,12 @@
                                 :key="item.estateImgID"
                                 :class="{ lastLine: (index + 1) % 5 == 0 }">
                             <div>
-                                <img v-if="item.isDefault" style="width: 20%;" src="http://10.7.19.31:8013/Resource/img/cover.png">
+                                <img class="up_shadow" v-if="item.isDefault" src="/static/img/cover.png"/>
                                 <el-image style="width: 100%; height: 180px"
                                           :src="item.imgPath"
                                           :preview-src-list="srcList">
                                 </el-image>
+
                                 <el-select v-if="item.imgType==25"
                                            disabled="true"
                                            style="width: 100%;margin-top: 5px"

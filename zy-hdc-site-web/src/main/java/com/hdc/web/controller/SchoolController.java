@@ -329,7 +329,7 @@ public class SchoolController {
     @ApiOperation(value = "下载导入学校模板")
     @GetMapping("downLoadTemplate")
     public void downLoadTemplate(HttpServletResponse response) throws IOException {
-        ClassPathResource file = new ClassPathResource("template/学校导入模板.xls");
+        ClassPathResource file = new ClassPathResource("template/schoolTemplate.xls");
         InputStream inputStream = file.getInputStream();
 //        File file = ResourceUtils.getFile("classpath:template/学校导入模板.xls");
 //        InputStream inputStream = new FileInputStream(file);
