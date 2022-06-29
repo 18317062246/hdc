@@ -28,22 +28,12 @@ import java.util.Locale;
 public   class MyInterceptor implements HandlerInterceptor {
     @Autowired
     private JwtInitProperties properties;
-//    private static final String authKey = "Authorization";
-//    private static final String authReplaceKey = "Basic ";
     @Autowired
     private ServiceAppConfig serviceAppConfig;
     @Autowired
     private JwtAService jwtAService;
    //无需验证URL
    private static List<String> returnUrl = Arrays.asList("/authorizeduser/login");
-
-//    //无需验证URL
-//    private static List<String> returnUrl = Arrays.asList("/authorizeduser/login",
-//            "/json/reply/a_addhouserequest",
-//            "/json/reply/a_deletehouserequest",
-//            "/json/reply/a_lockhouserequest",
-//            "/json/reply/a_housetypeimgreguest");
-
 
     /**
      * 在请求处理之前进行调用（Controller方法调用之前
