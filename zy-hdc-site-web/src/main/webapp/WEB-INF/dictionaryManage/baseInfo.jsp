@@ -33,7 +33,7 @@
                         </el-form-item>
                     </el-col>
                     <el-col :span="4" :push="1">
-                        <el-button @click.prevent="removeBaseInfoFormItem(baseInfoForm)" type="danger" icon="el-icon-delete" circle></el-button>
+                        <el-button @click.prevent="removeBaseInfoFormItem(baseInfoForm)" size="mini" type="danger" icon="el-icon-delete" circle></el-button>
                     </el-col>
                 </el-row>
             </el-form>
@@ -56,8 +56,8 @@
                         </el-form-item>
                     </el-col>
                     <el-col :span="4" :push="1">
-                        <el-button v-if="index == 0" @click="addBaseInfoFormItem(baseInfoForm)" size="small" type="danger" icon="el-icon-plus" circle></el-button>
-                        <el-button v-if="index > 0" @click.prevent="removeBaseInfoFormItem(baseInfoForm)" size="small" type="danger" icon="el-icon-delete" circle></el-button>
+                        <el-button v-if="index == 0" @click="addBaseInfoFormItem(baseInfoForm)" size="mini" type="danger" icon="el-icon-plus" circle></el-button>
+                        <el-button v-if="index > 0" @click.prevent="removeBaseInfoFormItem(baseInfoForm)" size="mini" type="danger" icon="el-icon-delete" circle></el-button>
                     </el-col>
                 </el-row>
             </el-form>

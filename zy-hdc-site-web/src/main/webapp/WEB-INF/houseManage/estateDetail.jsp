@@ -545,8 +545,8 @@
                                                         </el-option>
                                                     </el-select>
                                                 </el-form-item>
-                                                <el-button v-if="index == 0" @click="addEstateStationItem()" size="small" type="danger" icon="el-icon-plus" circle></el-button>
-                                                <el-button v-if="index > 0" @click.prevent="removeEstateStationItem(item)" size="small" type="danger" icon="el-icon-delete" circle></el-button>
+                                                <el-button v-if="index == 0" @click="addEstateStationItem()" size="mini" type="danger" icon="el-icon-plus" circle></el-button>
+                                                <el-button v-if="index > 0" @click.prevent="removeEstateStationItem(item)" size="mini" type="danger" icon="el-icon-delete" circle></el-button>
                                             </el-col>
                                         </el-row>
                                     </el-form>
@@ -720,7 +720,7 @@
                                             </el-table-column>
                                             <el-table-column label="操作" width="100">
                                                 <template slot-scope="scope">
-                                                    <el-button @click="deleteEstateFile(scope.row.EstateFileID)" type="text" size="small">删除</el-button>
+                                                    <el-button @click="deleteEstateFile(scope.row.EstateFileID)" type="text" size="mini">删除</el-button>
                                                 </template>
                                             </el-table-column>
                                         </el-table>

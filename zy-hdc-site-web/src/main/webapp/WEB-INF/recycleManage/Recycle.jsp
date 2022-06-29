@@ -161,8 +161,8 @@
                                 <el-table-column prop="updateUserName" label="删除人	"></el-table-column>
                                 <el-table-column prop="createTime" label="操作">
                                     <template slot-scope="scope">
-                                        <el-button @click="handleClick(scope.row)" type="text" size="small">恢复</el-button>
-                                        <el-button @click="del(scope.row)" type="text" size="small">删除</el-button>
+                                        <el-button @click="handleClick(scope.row)" type="text" size="mini">恢复</el-button>
+                                        <el-button @click="del(scope.row)" type="text" size="mini">删除</el-button>
                                     </template>
                                 </el-table-column>
                                 <el-table-column prop="aplusId" label="aplusId" v-if="false"></el-table-column>

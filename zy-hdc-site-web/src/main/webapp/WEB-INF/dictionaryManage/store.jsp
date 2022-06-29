@@ -30,8 +30,8 @@
             <el-table-column prop="updateTime" label="更新时间"></el-table-column>
             <el-table-column fixed="right" label="操作" width="100">
                 <template slot-scope="scope">
-                    <el-button type="text" size="small" @click="editStore(scope.row.storeID)">编辑</el-button>
-                    <el-button @click="deleteStore(scope.row.storeID)" type="text" size="small">删除</el-button>
+                    <el-button type="text" size="mini" @click="editStore(scope.row.storeID)">编辑</el-button>
+                    <el-button @click="deleteStore(scope.row.storeID)" type="text" size="mini">删除</el-button>
                 </template>
             </el-table-column>
         </el-table>
