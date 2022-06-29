@@ -710,7 +710,7 @@
                 '                                         <button type="button" class="fmt" style="margin-top: 50%;margin-left: 36%;">设为封面</button>\n' +
                 '                                    </div>\n' +
                 '                                    <div style="position: absolute; top: 0px; left: 0px;" class="image_fmt">\n' +
-                '                                        <img style="width: 100%;" src="http://10.7.19.31:8013/Resource/img/cover.png">\n' +
+                '                                        <img style="width: 100%;" src="/static/img/cover.png">\n' +
                 '                                    </div>\n' +
                 '                                    <div style="position: absolute; bottom: 0px; right: 0px;" class="view_image" >\n' +
                 '                                        <img style="width: 100%;" src="http://10.7.19.31:8013/Resource/img/look.png" onclick="previewImg(this)">\n' +
@@ -736,7 +736,7 @@
         $(document).on("click",".fmt",function(){
             $(".image_fmt").remove();
             $(this).parent().parent().append('<div style="position: absolute; top: 0px; left: 0px;" class="image_fmt">\n' +
-                '<img style="width: 100%;" src="http://10.7.19.31:8013/Resource/img/cover.png">\n' +
+                '<img style="width: 100%;" src="/static/img/cover.png">\n' +
                 '</div>')
         });
 
@@ -747,7 +747,7 @@
     $(".fmt").click(function(){
         $(".image_fmt").remove();
         $(this).parent().parent().append('                                    <div style="position: absolute; top: 0px; left: 0px;" class="image_fmt">\n' +
-            '                                        <img style="width: 100%;" src="http://10.7.19.31:8013/Resource/img/cover.png">\n' +
+            '                                        <img style="width: 100%;" src="/static/img/cover.png">\n' +
             '                                    </div>')
     })
     function getImages(){
