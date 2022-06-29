@@ -5,11 +5,11 @@
     <parent>
         <artifactId>zy-hdc-base</artifactId>
         <groupId>com.hdc</groupId>
-        <version>0.0.1-SNAPSHOT</version>
+        <version>0.0.2-SNAPSHOT</version>
     </parent>
     <groupId>com.hdc</groupId>
     <artifactId>zy-hdc-site-web</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.2-SNAPSHOT</version>
     <name>zy-hdc-site-web</name>
     <packaging>jar</packaging>
     <description>hdc web project for Spring Boot</description>
@@ -27,7 +27,7 @@
         <dependency>
             <groupId>com.hdc</groupId>
             <artifactId>zy-hdc-common</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
+            <version>0.0.2-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
@@ -109,7 +109,7 @@
         <dependency>
             <groupId>com.hdc</groupId>
             <artifactId>zy-hdc-dubboservice</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
+            <version>0.0.2-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>
     </dependencies>
