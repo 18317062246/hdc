@@ -286,7 +286,7 @@ var bindSelectBuildingNoSuffix=function (name,value) {
         console.log("select[name='"+name+"']")
         $(selectDirection).html("<option value=''>后缀</opton>");
         $(data.data).each(function (i, e) {
-            $(selectDirection).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
+            $(selectDirection).append("<option value='" + e.enumItemName + "'>" +e.enumItemName + "</option>");
         });
         if (value != null) {
             $(selectDirection).val(value);
