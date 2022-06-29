@@ -56,22 +56,6 @@ public   class MyInterceptor implements HandlerInterceptor {
                 return true;
             }
         }
-        //第三方认证
-//        HandlerMethod handlerMethod = (HandlerMethod) o;
-//        BasicAuthorizationCheck permission = findBasicAuthorizationCheck(handlerMethod);
-//        if (permission != null && !StringUtils.isEmpty(permission.value())) {
-//            String authorization = request.getHeader(authKey);
-//            if (StringUtils.isEmpty(authorization)) {
-//                return false;
-//            }
-//
-//            String plainCreds = String.format("%s:%s", serviceAppConfig.THIRD_AUTH_USERNAME, serviceAppConfig.THIRD_AUTH_PASSWORD);
-//            byte[] plainCredsBytes = plainCreds.getBytes();
-//            byte[] base64CredsBytes = Base64.encodeBase64(plainCredsBytes);
-//            String base64Creds = new String(base64CredsBytes);
-//            return authorization.replace(authReplaceKey,"").equals(base64Creds);
-//        }
-
         //A+验证
         String atoken = request.getHeader(ConstantUtils.A_TOKEN);
         if(!StringUtils.isEmpty(atoken) && atoken.startsWith(properties.A_JWT_TOKEN_PREFIX)) {
@@ -83,7 +67,6 @@ public   class MyInterceptor implements HandlerInterceptor {
         String thirdTime_Stamp = request.getHeader(ConstantUtils.HDC_TOKEN_TIME_STAMP);
         String thirdToken_Key = request.getHeader(ConstantUtils.HDC_TOKEN_KEY);
         if (!StringUtils.isEmpty(thirdToken) && !StringUtils.isEmpty(thirdTime_Stamp) && !StringUtils.isEmpty(thirdToken_Key)) {
-
             Long startTime = Long.parseLong(thirdTime_Stamp);
             Long endTime = System.currentTimeMillis();    //获取毫秒数
             Long timeDifference = endTime - startTime;
@@ -131,10 +114,4 @@ public   class MyInterceptor implements HandlerInterceptor {
 
     }
 
-
-    private BasicAuthorizationCheck findBasicAuthorizationCheck(HandlerMethod handlerMethod) {
-        // 在方法上寻找注解
-        // 判断这个方法是否被注解注释了
-        return handlerMethod.getMethodAnnotation(BasicAuthorizationCheck.class);
-    }
 }

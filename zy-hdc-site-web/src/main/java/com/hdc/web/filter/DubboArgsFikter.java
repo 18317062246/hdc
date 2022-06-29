@@ -27,19 +27,25 @@ public class DubboArgsFikter implements Filter {
                 if (cookie.getName().equals(ConstantUtils.WEB_TOKEN)) {
                     token = cookie.getValue();
                 }
-                if(StringUtils.isEmpty(atoken)) {
+                if (StringUtils.isEmpty(atoken)) {
                     if (cookie.getName().equals(ConstantUtils.A_TOKEN)) {
                         atoken = cookie.getValue();
                     }
                 }
             }
         }
-        if(!StringUtils.isEmpty(atoken)) {
+        if (!StringUtils.isEmpty(atoken)) {
+            //A+ token
             RpcContext.getContext().setAttachment(ConstantUtils.A_TOKEN, atoken);
         }
-        if(!StringUtils.isEmpty(token)) {
+        if (!StringUtils.isEmpty(token)) {
+            //hdc token
             RpcContext.getContext().setAttachment(ConstantUtils.WEB_TOKEN, token);
         }
+        //api TOKEN
+        RpcContext.getContext().setAttachment(ConstantUtils.HDC_TOKEN, request.getHeader(ConstantUtils.HDC_TOKEN));
+        RpcContext.getContext().setAttachment(ConstantUtils.HDC_TOKEN_TIME_STAMP, request.getHeader(ConstantUtils.HDC_TOKEN_TIME_STAMP));
+        RpcContext.getContext().setAttachment(ConstantUtils.HDC_TOKEN_KEY, request.getHeader(ConstantUtils.HDC_TOKEN_KEY));
         return invoker.invoke(invocation);
     }
 }
