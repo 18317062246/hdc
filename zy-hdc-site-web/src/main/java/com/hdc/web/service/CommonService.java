@@ -65,12 +65,12 @@ public class CommonService {
     }
 
     public PagingResult<SearchCommunityResponse.Communities> SearchAnjkCommunity(SearchCommunityRequest searchCommunityRequest) {
-        RefreshTokenResponse refreshTokenResponse = getAnjkToken();
+/*        RefreshTokenResponse refreshTokenResponse = getAnjkToken();
         if (refreshTokenResponse == null || refreshTokenResponse.refresh_token == null || Objects.equals(refreshTokenResponse.refresh_token, "")) {
             return PagingResult.Fail("token error");
-        }
+        }*/
         Long timeSign = System.currentTimeMillis();
-        String str = appConfig.getAnjkClientID() + timeSign + refreshTokenResponse.refresh_token;
+        String str = appConfig.getAnjkClientID() + timeSign +"f0a3ea3f4f577cfbc7b7cf21afb356cc";// refreshTokenResponse.refresh_token;
         String tokenSign = DigestUtils.md5Hex(str);
         String url = String.format("%s?clientId=%s&timeSign=%s&tokenSign=%s&name=%s&size=50",HdcServiceUrls.URL_ANJK_SEARCHCOMMUNITY, appConfig.getAnjkClientID(), timeSign, tokenSign, searchCommunityRequest.getName());
         SearchCommunityResponse searchCommunityResponse = new SearchCommunityResponse();
