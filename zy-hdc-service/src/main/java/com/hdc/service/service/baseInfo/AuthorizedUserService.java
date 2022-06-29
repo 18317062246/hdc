@@ -7,6 +7,7 @@ import com.hdc.entity.dto.request.authorizedUser.GetAuthorizeUserByIdRequest;
 import com.hdc.entity.dto.request.authorizedUser.UpdateUserInfoByIdRequest;
 import com.hdc.entity.dto.response.AuthorizedUserResponse;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
+import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.dao.baseInfo.AuthorizedUserDao;
 import com.hdc.utils.JwtUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -26,6 +27,8 @@ public class AuthorizedUserService {
     private AuthorizedUserDao authorizedUserDao;
     @Autowired
     private JwtInitProperties properties;
+    @Autowired
+    private ServiceAppConfig serviceAppConfig;
 
     /**
     * 获取用户信息
@@ -44,8 +47,10 @@ public class AuthorizedUserService {
     * 用户登录
     * */
     public String login(AuthorizeUserLoginRequest request) {
-        String sr = RpcContext.getContext().getAttachment("token");
-        System.out.println(sr);
+        if(serviceAppConfig.verifyPermission)
+        {
+            throw new RuntimeException(ResultCode.LoginAddressError.getCode().toString());
+        }
         if (StringUtils.isEmpty(request.getUserNo())) {
             throw new RuntimeException(ResultCode.UserDoesNotExist.getCode().toString());
         }

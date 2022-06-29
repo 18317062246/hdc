@@ -57,6 +57,10 @@ public enum ResultCode  implements Serializable {
      * 创建认证失败
      **/
     UserTokenCreateFail(203, "创建认证失败"),
+    /**
+     * 创建认证失败
+     **/
+    LoginAddressError(204, "请从A+登录"),
 
 
     /**

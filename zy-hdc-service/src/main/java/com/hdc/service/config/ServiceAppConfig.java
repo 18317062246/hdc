@@ -15,6 +15,9 @@ public class ServiceAppConfig {
     public String cityEnName;
     @Value("${hdc.server.city.corporationKeyId}")
     public String cityCorporationKeyId;
+    /**
+     * 是否校验权限
+     * */
     @Value("${hdc.server.verifypermission}")
     public Boolean verifyPermission;
 
