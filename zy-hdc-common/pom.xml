@@ -23,7 +23,7 @@
         </plugins>
     </build>
     <groupId>com.hdc</groupId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>0.0.2-SNAPSHOT</version>
 	<name>zy-hdc-common</name>
 	<packaging>jar</packaging>
 	<dependencies>
@@ -35,7 +35,7 @@
 		<dependency>
 			<groupId>com.hdc</groupId>
 			<artifactId>zy-hdc-entity</artifactId>
-			<version>0.0.1-SNAPSHOT</version>
+			<version>0.0.2-SNAPSHOT</version>
 			<scope>compile</scope>
 		</dependency>
         <dependency>
