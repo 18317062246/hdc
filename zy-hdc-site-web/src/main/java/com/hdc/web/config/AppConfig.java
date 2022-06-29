@@ -22,4 +22,10 @@ public class AppConfig {
     @Value("${hdc.cityInfo.cname}")
     private String cnName;
 
+    @Value("${hdc.anjk.serverurl}")
+    private String anjkServerUrl;
+    @Value("${hdc.anjk.cilentSecret}")
+    private String anjkCilentSecret;
+    @Value("${hdc.anjk.clientID}")
+    private String anjkClientID;
 }

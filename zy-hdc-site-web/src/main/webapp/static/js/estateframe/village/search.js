@@ -4,10 +4,10 @@ var tempTotalCount = -1;
 
 $(function () {
 
-    searchCommunity(null, null, render);
+    searchAnjkCommunity(null, null, render);
     $("#btnSearch").click(function () {
         pageIndex = 1;
-        searchCommunity(null, null, render);
+        searchAnjkCommunity(null, null, render);
     })
 })
 
@@ -36,7 +36,7 @@ var render=function (data) {
 }
 
 
-var searchCommunity= function (data, first, callback) {
+var searchAnjkCommunity= function (data, first, callback) {
     if(first==true){
         callback(data);
     }
@@ -44,7 +44,7 @@ var searchCommunity= function (data, first, callback) {
         console.log("first " + first);
         var $ = layui.jquery;
         var name = $("#name").val();
-        ajaxPagingResult($, "/common/searchcommunity", {
+        ajaxPagingResult($, "/common/searchanjkcommunity", {
             "name": name==""?null:name
         }, function (data) {
             callback(data);
@@ -55,7 +55,7 @@ var searchCommunity= function (data, first, callback) {
 var jump=function (obj,first,data) {
     pageIndex = obj.curr;
     pageSize = obj.limit
-    searchCommunity(data,first, function (data) {
+    searchAnjkCommunity(data,first, function (data) {
         $("#tdVillage").empty();
         if (data.data.length > 0) {
             $("#tdVillageTmpl").tmpl(data.data).appendTo("#tdVillage");
@@ -74,7 +74,7 @@ var check=function (first,data) {
     } else {
         if (first != true) {
             console.log("数量有变化 " + tempTotalCount + " " + data.totalCount);
-            searchCommunity(null,null, render);
+            searchAnjkCommunity(null,null, render);
         } else {
             console.log("数量有变化但第一次 " + tempTotalCount + " " + data.totalCount);
         }

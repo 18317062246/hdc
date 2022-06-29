@@ -8,6 +8,7 @@ import com.hdc.entity.dto.response.anjk.SearchCommunityResponse;
 import com.hdc.entity.dto.response.file.FileResponse;
 import com.hdc.entity.dto.response.anjk.RefreshTokenResponse;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
+import com.hdc.web.config.AppConfig;
 import com.hdc.web.utils.RestTemplateUtils;
 
 import org.apache.commons.codec.digest.DigestUtils;
@@ -15,12 +16,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.annotation.Resource;
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Objects;
 
 @Service
 public class CommonService {
+    @Resource
+    private AppConfig appConfig;
 
     @Autowired
     private RestTemplateUtils restTemplateUtils;
@@ -43,15 +48,14 @@ public class CommonService {
         return result;
     }
 
-    private static final String anjkCilentSecret ="1a9a242f629f5865b4d05da76c88b89d";
-    private static final String anjkClientID ="12b247088e311d4efa3bc8cb91e77e20";
+
     public RefreshTokenResponse getAnjkToken(){
         Long timeSign=System.currentTimeMillis();
         String host = "hugopenapi.58.com";
-        String signature = SHA1(anjkCilentSecret + host + timeSign).toLowerCase();
-        String data = String.format("clientId=%s&timeSign=%s&signature=%s", anjkClientID, timeSign, signature);
+        String signature =DigestUtils.sha1Hex(appConfig.getAnjkCilentSecret() + host + timeSign).toLowerCase();
+        String data = String.format("clientId=%s&timeSign=%s&signature=%s", appConfig.getAnjkClientID(), timeSign, signature);
         RefreshTokenResponse refreshTokenResponse =new RefreshTokenResponse();
-        refreshTokenResponse = restTemplateUtils.post58("https://hugopenapi.58.com/gateway/token/refresh_token", data, refreshTokenResponse.getClass());
+        refreshTokenResponse = restTemplateUtils.post58(HdcServiceUrls.URL_ANJK_REFRESHTOKEN, data, refreshTokenResponse.getClass());
         if(refreshTokenResponse !=null){
             if(refreshTokenResponse.refresh_token!=null){
                 return refreshTokenResponse;
@@ -60,20 +64,15 @@ public class CommonService {
         return null;
     }
 
-    public static String encryptToMD5(String str) {
-        return DigestUtils.md5Hex(str);
-    }
-
-    public PagingResult<SearchCommunityResponse.Communities> SearchCommunity(SearchCommunityRequest searchCommunityRequest) {
+    public PagingResult<SearchCommunityResponse.Communities> SearchAnjkCommunity(SearchCommunityRequest searchCommunityRequest) {
         RefreshTokenResponse refreshTokenResponse = getAnjkToken();
         if (refreshTokenResponse == null || refreshTokenResponse.refresh_token == null || Objects.equals(refreshTokenResponse.refresh_token, "")) {
             return PagingResult.Fail("token error");
         }
         Long timeSign = System.currentTimeMillis();
-        String str = anjkClientID + timeSign + refreshTokenResponse.refresh_token;
-        String tokenSign = encryptToMD5(str);
-        String url = String.format("https://hugopenapi.58.com/gateway/unity/community/search?" +
-                "clientId=%s&timeSign=%s&tokenSign=%s&name=%s&size=50", anjkClientID, timeSign, tokenSign, searchCommunityRequest.getName());
+        String str = appConfig.getAnjkClientID() + timeSign + refreshTokenResponse.refresh_token;
+        String tokenSign = DigestUtils.md5Hex(str);
+        String url = String.format("%s?clientId=%s&timeSign=%s&tokenSign=%s&name=%s&size=50",HdcServiceUrls.URL_ANJK_SEARCHCOMMUNITY, appConfig.getAnjkClientID(), timeSign, tokenSign, searchCommunityRequest.getName());
         SearchCommunityResponse searchCommunityResponse = new SearchCommunityResponse();
         searchCommunityResponse = restTemplateUtils.post58(url, null, searchCommunityResponse.getClass());
         if (searchCommunityResponse != null && searchCommunityResponse.getCode() == 200) {
@@ -86,27 +85,6 @@ public class CommonService {
             return pagingResult;
         } else {
             return PagingResult.Fail(searchCommunityResponse==null?"error": searchCommunityResponse.getMessage());
-        }
-    }
-
-    public static String SHA1(String str) {
-        char[] CHARS = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
-        if (str == null) {
-            return null;
-        }
-        try {
-            MessageDigest messageDigest = MessageDigest.getInstance("SHA1");
-            messageDigest.update(str.getBytes());
-            byte[] digest = messageDigest.digest();
-            StringBuilder sb = new StringBuilder();
-            int len = digest.length;
-            for (int j = 0; j < len; j++) {
-                sb.append(CHARS[(digest[j] >> 4) & 15]);
-                sb.append(CHARS[digest[j] & 15]);
-            }
-            return sb.toString();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
         }
     }
 

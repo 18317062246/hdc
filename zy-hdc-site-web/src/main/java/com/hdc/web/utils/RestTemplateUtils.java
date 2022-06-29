@@ -95,7 +95,7 @@ public class RestTemplateUtils {
 
     public <T, K> T post58(String url, K data, Class<T> classType) {
         try {
-
+            url=appConfig.getAnjkServerUrl()+url;
             HttpHeaders headers = new HttpHeaders();
             headers.add("Content-Type", "application/x-www-form-urlencoded");
             HttpEntity formEntity = new HttpEntity(JSONObject.toJSON(data), headers);
