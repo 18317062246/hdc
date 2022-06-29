@@ -105,7 +105,7 @@ a {
 	flex-wrap: wrap;
 }
 .indexList_box{
-	border-radius: 8px;
+	border-radius: 2px;
 	margin-bottom: 16px;
 	margin-right: 40px;
 	background-color: #fff;
@@ -118,4 +118,18 @@ a {
 
 .hide{
 	display: none !important;
+}
+
+.up_shadow {
+	position: absolute;
+	z-index: 999;
+	height: 50px;
+	width: 50px;
+}
+
+.up_delete {
+	position: absolute;
+	z-index: 999;
+	top: -21px;
+	right: -13px;
 }

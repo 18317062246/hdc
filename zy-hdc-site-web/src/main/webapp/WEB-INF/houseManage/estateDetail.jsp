@@ -572,16 +572,17 @@
                                                     :key="item.estateImgID"
                                                     :class="{ lastLine: (index + 1) % 5 == 0 }">
                                                 <div>
-<%--                                                    <div style="position: absolute; top: 0px; left: 0px;"--%>
-<%--                                                         class="image_fmt">--%>
-<%--                                                        <img v-if="item.isDefault" style="width: 100%;" src="http://10.7.19.31:8013/Resource/img/cover.png">--%>
-<%--                                                    </div>--%>
-
-                                                    <img v-if="item.isDefault" style="width: 20%;" src="http://10.7.19.31:8013/Resource/img/cover.png">
-                                                    <el-image style="width: 100%; height: 180px"
-                                                              :src="item.imgPath"
-                                                              :preview-src-list="srcList">
-                                                    </el-image>
+                                                    <div style="position: relative">
+                                                        <img class="up_shadow" v-if="item.isDefault" src="/static/img/cover.png"/>
+                                                        <el-button type="text"
+                                                                   @click.prevent="removeEstateImageItem(item)"
+                                                                   class="up_delete"
+                                                                   icon="el-icon-circle-close"></el-button>
+                                                        <el-image style="width: 100%; height: 180px"
+                                                                  :src="item.imgPath"
+                                                                  :preview-src-list="srcList">
+                                                        </el-image>
+                                                    </div>
                                                     <el-select v-if="item.imgType==25"
                                                                style="width: 100%;margin-top: 5px"
                                                                v-model="item.imgSubType" clearable
@@ -683,21 +684,19 @@
                                                         </el-input-number>
                                                     </el-form-item>
                                                 </div>
-                                                <el-button @click.prevent="removeEstateImageItem(item)" type="danger" icon="el-icon-delete" circle></el-button>
                                                 <el-button v-if="item.imgType==25"
                                                            type="danger" round
                                                            @click.prevent="isDefaultEstateImage(item, estateImages)"
                                                            size="mini">设为封面</el-button>
-
                                             </el-col>
                                         </el-row>
                                     </el-form>
-                                    <div style="text-align: center">
+                                    <div style="text-align: center;margin-top: 50px">
+                                        <el-button @click="cancelEditEstate(4)" v-if="!isEstateFromLPTPDisabled">取消</el-button>
                                         <el-button type="danger"
                                                    v-if="!isEstateFromLPTPDisabled"
                                                    @click="updateEstateImages(estateImages)"
                                                    :disabled="isLPTPDisabled">保存</el-button>
-                                        <el-button @click="cancelEditEstate(4)" v-if="!isEstateFromLPTPDisabled">取消</el-button>
                                     </div>
                                 </el-tab-pane>
                                 <el-tab-pane label="楼书" name="ls">
