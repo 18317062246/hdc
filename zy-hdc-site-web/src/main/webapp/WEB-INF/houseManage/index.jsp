@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>楼盘字典列表</title>
+    <title>楼盘管理列表</title>
     <jsp:include page="../include/headNew.jsp"/>
 </head>
 <body>

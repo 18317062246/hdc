@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>楼盘字典概况</title>
+    <title>楼盘详情</title>
     <jsp:include page="../include/headNew.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/resource/layui/css/1-2 楼盘字段-概况.css" />
     <script type="text/javascript" charset="utf-8" src="/static/ueditor/ueditor.config.js"></script>
@@ -445,13 +445,19 @@
                                     <el-table :data="tableBuildingData" stripe style="width: 100%" size="mini">
                                         <el-table-column prop="buildingName" label="栋座名称">
                                             <template slot-scope="scope">
-                                                <el-button type="text" size="mini" @click="searchBuildingFloor(scope.row.buildingID,scope.row.buildingName)">
+                                                <el-button type="text" size="mini" @click="editBuildingInfo(scope.row.buildingID)">
                                                     {{scope.row.buildingName}}
                                                 </el-button>
                                             </template>
                                         </el-table-column>
                                         <el-table-column prop="propertyUsagesStr" label="物业用途"></el-table-column>
-                                        <el-table-column prop="totalFloors" label="总层数"></el-table-column>
+                                        <el-table-column prop="totalFloors" label="总层数">
+                                            <template slot-scope="scope">
+                                                <el-button type="text" size="mini" @click="searchBuildingFloor(scope.row.buildingID,scope.row.buildingName)">
+                                                    {{scope.row.totalFloors}}
+                                                </el-button>
+                                            </template>
+                                        </el-table-column>
                                         <el-table-column label="梯/户">
                                             <template slot-scope="scope">
                                                 {{scope.row.elevatorNumber}} 梯 {{scope.row.elevatorRoomNumber}} 户
@@ -462,13 +468,7 @@
                                         <el-table-column prop="airConditioningOpenTime" label="空调开放时间"></el-table-column>
                                         <el-table-column prop="airFeeDesc" label="空调加班费"></el-table-column>
                                         <el-table-column prop="roomNumber" label="房间"></el-table-column>
-                                        <el-table-column prop="schoolNameStr" label="对口学校">
-                                        </el-table-column>
-                                        <el-table-column fixed="right" label="操作" width="100">
-                                            <template slot-scope="scope">
-                                                <el-button type="text" size="mini" @click="editBuildingInfo(scope.row.buildingID)">编辑</el-button>
-                                            </template>
-                                        </el-table-column>
+                                        <el-table-column prop="schoolNameStr" label="对口学校"></el-table-column>
                                     </el-table>
                                     <el-footer style="text-align: center;margin-top: 10px">
                                         <!-- 分页 -->
