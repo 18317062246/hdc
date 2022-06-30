@@ -108,7 +108,7 @@ $(function () {
                 skin: 'layui-layer-layoutPicUploadHtml', //样式类名
                 anim: 2,
                 scrollbar: false,
-                area: ['620px', '600px'],
+                area: ['620px', '720px'],
                 content: $(".layoutPicUploadHtml").html()
             });
 
@@ -155,13 +155,15 @@ $(function () {
                             }, function (data) {
                                 queryHouseTypeImageList(null, null, renderHouseTypeImageList);
                                 layer.close(indexSelectUpload);
+                                CloseLoading();
                             })
                         }
                         else{
                             layer.msg("请求错误:" + res.message, { icon: 2 });
+                            CloseLoading();
                         }
                         console.log(res)
-                        CloseLoading();
+
 
                         //上传完毕回调
                     }
