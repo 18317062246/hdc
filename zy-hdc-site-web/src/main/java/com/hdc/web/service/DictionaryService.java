@@ -597,18 +597,7 @@ public class DictionaryService {
      */
     public PagingResult<CityView> queryCities() {
         DataResult<List<CityPo>> result = cityDubboService.getAllCityInfo(new GetAllCityInfoRequest());
-        PagingResult<CityView> cityViewPagingResult=new PagingResult<>();
-        if(result.getResult()!=null)
-        {
-            List<CityView> cityViews=new ArrayList<>();
-            for (CityPo po:result.getResult() ) {
-                CityView view=new CityView();
-                BeanUtils.copyProperties(po,view);
-                cityViews.add(view);
-            }
-            cityViewPagingResult.setData(cityViews);
-        }
-        return cityViewPagingResult;
+        return ConvertUtils.CityPosToCityViews(result) ;
     }
 
     /**
