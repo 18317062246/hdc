@@ -14,4 +14,7 @@
     <link rel="stylesheet" href="/static/css/app.css">
     <!-- 3. 引入组件库 -->
     <script src="/static/plugin/element-ui/index.js"></script>
+    <!-- 修改网页地址栏图标 -->
+    <link rel="icon" href="/static/img/logo.png" mce_href="/static/img/logo.png" type="image/x-icon">
+    <link rel=”shortcut” href="/static/img/logo.png" mce_href="/static/img/logo.png" type="image/x-icon">
 </head>
