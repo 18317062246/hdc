@@ -22,8 +22,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.servlet.ModelAndView;
-
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.*;
@@ -52,27 +50,26 @@ public class SchoolController {
     }
 
     @GetMapping("schooladmissionsEdit")
-    public ModelAndView schooladmissionsEdit(GetSchoolAdmissionsByIdRequest request,String type,String schoolID){
-        ModelAndView modelAndView = new ModelAndView("schoolManagements/schooladmissionsEdit");
-        modelAndView.addObject("type",type);
+    public String schooladmissionsEdit(Model output,GetSchoolAdmissionsByIdRequest request,String type,String schoolID){
+        
+        output.addAttribute("type",type);
         GetSchoolByIdRequest getSchoolByIdRequest = new GetSchoolByIdRequest();
         getSchoolByIdRequest.setSchoolId(Integer.valueOf(schoolID));
         DataResult<SchoolPo> schoolById = schoolService.getSchoolById(getSchoolByIdRequest);
-        modelAndView.addObject("school",schoolById);
+        output.addAttribute("school",schoolById);
         if("add".equals(type)){
-            return modelAndView;
+            return "schoolManagements/schooladmissionsEdit";
         }else{
             DataResult<SchoolAdmissionsPo> schoolAdmissionsById = schoolService.getSchoolAdmissionsById(request);
-            modelAndView.addObject("data",schoolAdmissionsById.getResult());
-            return modelAndView;
+            output.addAttribute("data",schoolAdmissionsById.getResult());
+            return "schoolManagements/schooladmissionsEdit";
         }
     }
 
     @GetMapping("addSchool")
-    public ModelAndView addSchool(){
-        ModelAndView modelAndView = new ModelAndView("schoolManagements/schoolInfo");
-        modelAndView.addObject("cityID",appConfig.getCityInfoId());
-        return modelAndView;
+    public String addSchool(Model output){
+        output.addAttribute("cityID",appConfig.getCityInfoId());
+        return "schoolManagements/schoolInfo";
     }
     @PostMapping("searchSchool")
     @ResponseBody
@@ -180,15 +177,13 @@ public class SchoolController {
      */
     @ApiOperation(value = "更新学校信息页面")
     @GetMapping("editSchool")
-    public ModelAndView editSchool(GetSchoolByIdRequest request) {
-        ModelAndView modelAndView = new ModelAndView("schoolManagements/schoolEdit");
-        modelAndView.addObject("data",schoolService.getSchoolById(request).getResult());
-
+    public String editSchool(Model output,GetSchoolByIdRequest request) {
+        output.addAttribute("data",schoolService.getSchoolById(request).getResult());
         GetSchoolImageBySchoolIdRequest getSchoolImageBySchoolIdRequest = new GetSchoolImageBySchoolIdRequest();
         getSchoolImageBySchoolIdRequest.setSchoolID(request.getSchoolId());
-        modelAndView.addObject("imgs",schoolService.getSchoolImageBySchoolId(getSchoolImageBySchoolIdRequest).getResult());
-        modelAndView.addObject("cityID",appConfig.getCityInfoId());
-        return modelAndView;
+        output.addAttribute("imgs",schoolService.getSchoolImageBySchoolId(getSchoolImageBySchoolIdRequest).getResult());
+        output.addAttribute("cityID",appConfig.getCityInfoId());
+        return "schoolManagements/schoolEdit";
     }
 
     /**
@@ -313,10 +308,9 @@ public class SchoolController {
      */
     @ApiOperation(value = "楼盘跳转招生简章")
     @GetMapping("estateJumpSchool")
-    public ModelAndView importSchoolExcel(Integer schoolID){
-        ModelAndView modelAndView = new ModelAndView("schoolManagements/estateJumpAdmissions");
-        modelAndView.addObject("schoolID",schoolID);
-        return modelAndView;
+    public String importSchoolExcel(Model output,Integer schoolID){
+        output.addAttribute("schoolID",schoolID);
+        return "schoolManagements/estateJumpAdmissions";
     }
 
     /**
