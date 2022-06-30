@@ -552,14 +552,14 @@
                                     </el-form>
                                 </el-tab-pane>
                                 <el-tab-pane label="楼盘图片" name="lptp">
-                                    <el-row type="flex">
-                                        <el-col :span="20">
+                                    <el-row type="flex" :gutter="20">
+                                        <el-col :span="16">
                                                 <el-radio-group v-model="radioEstateImage" size="mini" @change="radioEstateImageChange(radioEstateImage)">
                                                     <el-radio-button label="小区图"></el-radio-button>
                                                     <el-radio-button label="户型图"></el-radio-button>
                                                 </el-radio-group>
                                         </el-col>
-                                        <el-col :span="4">
+                                        <el-col :span="8">
                                             <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="downLoadZip">下载</el-button>
                                             <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="addUploadImage">新增</el-button>
                                             <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="editEstate(4)">编辑</el-button>
