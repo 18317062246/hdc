@@ -1,6 +1,7 @@
 package com.hdc.entity.vo;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -50,8 +51,8 @@ public class EstateFrameBuildingDetailView implements Serializable {
     /**
      * 竣工年份
      **/
-    @DateTimeFormat(pattern = "yyyy-MM-dd")
-    @JsonFormat(pattern = "yyyy-MM-dd")
+    @DateTimeFormat(pattern = JwtConstants.DATE_YMD_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_YMD_FORMAT)
     public Date completeYear;
 
     /**

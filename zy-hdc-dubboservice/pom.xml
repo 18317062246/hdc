@@ -6,16 +6,6 @@
 	<artifactId>zy-hdc-dubboservice</artifactId>
 	<dependencies>
 		<dependency>
-			<groupId>io.swagger</groupId>
-			<artifactId>swagger-annotations</artifactId>
-			<version>1.5.20</version>
-			<scope>compile</scope>
-		</dependency>
-		<dependency>
-			<groupId>com.fasterxml.jackson.core</groupId>
-			<artifactId>jackson-annotations</artifactId>
-		</dependency>
-		<dependency>
 			<groupId>com.hdc</groupId>
 			<artifactId>zy-hdc-entity</artifactId>
 			<version>0.0.2-SNAPSHOT</version>

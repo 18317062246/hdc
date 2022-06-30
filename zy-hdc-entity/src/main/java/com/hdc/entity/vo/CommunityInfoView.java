@@ -81,7 +81,7 @@ public class CommunityInfoView implements Serializable {
      * 竣工年代
      */
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd" , timezone = "GMT+8")
+    @JsonFormat(pattern = JwtConstants.DATE_YMD_FORMAT)
     private Date completeYear ;
 
     /**

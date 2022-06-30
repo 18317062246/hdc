@@ -67,7 +67,7 @@ public class BusinessZonePo implements Serializable {
      * 创建时间
      */
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT, timezone = "GMT+8")
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date createTime;
 
     /**
@@ -82,6 +82,6 @@ public class BusinessZonePo implements Serializable {
      * 更新时间
      */
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT, timezone = "GMT+8")
+    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date updateTime;
 }
