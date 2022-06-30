@@ -37,7 +37,7 @@ public class EstateFrameDetailView implements Serializable {
      * 竣工年代
      */
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd" , timezone = "GMT+8")
+    @JsonFormat(pattern = JwtConstants.DATE_YMD_FORMAT)
     public Date completeYear ;
 
     /**

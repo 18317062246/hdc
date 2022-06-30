@@ -43,8 +43,8 @@ public class EstateFrameBuildingInfoView implements Serializable {
     /**
      * 竣工年份
      **/
-    @DateTimeFormat(pattern = "yyyy-MM-dd")
-    @JsonFormat(pattern = "yyyy-MM-dd")
+    @DateTimeFormat(pattern = JwtConstants.DATE_YMD_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_YMD_FORMAT)
     public Date completeYear;
 
 
