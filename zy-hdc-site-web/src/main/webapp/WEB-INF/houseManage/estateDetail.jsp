@@ -5,7 +5,7 @@
 <head>
     <title>楼盘详情</title>
     <jsp:include page="../include/headNew.jsp"/>
-    <link rel="stylesheet" type="text/css" href="/static/resource/layui/css/1-2 楼盘字段-概况.css" />
+    <link rel="stylesheet" type="text/css" href="/static/css/estatemanage/estateDetail.css" />
     <script type="text/javascript" charset="utf-8" src="/static/ueditor/ueditor.config.js"></script>
     <script type="text/javascript" charset="utf-8" src="/static/ueditor/ueditor.all.js"></script>
     <script type="text/javascript" charset="utf-8" src="/static/ueditor/lang/zh-cn/zh-cn.js"></script>
