@@ -14,6 +14,7 @@ import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.house.HousePo;
 import com.hdc.entity.po.house.HouseTypeImgPo;
 import com.hdc.entity.vo.*;
+import org.apache.poi.ss.formula.functions.T;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -42,8 +43,11 @@ public class ConvertUtils {
                     if (ts != null) {
                         for (T t : ts) {
                             if (t != null) {
-                                K k = callbackFunction.nextFunction((J)t);
-                                ks.add(k);
+                                K k=Convert(t,callbackFunction);
+                                if(k!=null){
+                                    ks.add(k);
+                                }
+
                             }
                         }
                     }
@@ -54,6 +58,18 @@ public class ConvertUtils {
             return pagingResult;
         }
         return null;
+    }
+
+    private static <T,K,J> K  Convert(T t,Function<J, K> callbackFunction) {
+        K k;
+        if (t instanceof LinkedHashMap) {
+            k = callbackFunction.nextFunction((J) t);
+        } else {
+            ObjectMapper objectMapper = new ObjectMapper();
+            LinkedHashMap linkedHashMap = objectMapper.convertValue(t, LinkedHashMap.class);
+            k = callbackFunction.nextFunction((J) linkedHashMap);
+        }
+        return k;
     }
 
     private static <T, K,J> PagingResult<K> DataResultListToPagingResult(DataResult<List<T>> dataResult, Function<J, K> callbackFunction) {
@@ -69,7 +85,7 @@ public class ConvertUtils {
                 if (ts != null) {
                     for (T t : ts) {
                         if (t != null) {
-                            K k = callbackFunction.nextFunction((J) t);
+                            K k=Convert(t,callbackFunction);
                             if(k!=null){
                                 ks.add(k);
                             }
@@ -91,7 +107,7 @@ public class ConvertUtils {
 
             if(dataResult.getResult()!=null){
                 T t = dataResult.getResult();
-                K k = callbackFunction.nextFunction((J) t);
+                K k=Convert(t,callbackFunction);
                 dataResultReturn.setResult(k);
             }
 
@@ -111,8 +127,11 @@ public class ConvertUtils {
             if(ts!=null){
                 for (T t : ts) {
                     if (t != null) {
-                        K k = callbackFunction.nextFunction(t);
-                        ks.add(k);
+                        K k=Convert(t,callbackFunction);
+                        if(k!=null){
+                            ks.add(k);
+                        }
+
                     }
                 }
             }
