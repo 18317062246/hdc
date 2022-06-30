@@ -694,5 +694,5 @@ public class EstatePo {
     /**
      * 电梯数量
      **/
-    public String elevatorNumber;
+    public Integer elevatorNumber;
 }

@@ -524,7 +524,7 @@ ALTER TABLE [dbo].[EDU_School] ADD TrafficInfo    [nvarchar](500)	NULL
 ALTER TABLE [dbo].[EDU_School] ADD AwardsInfo    [nvarchar](500)	NULL 
 
 --硬件设施
-ALTER TABLE [dbo].[EDU_School] ADD FacilitiesInfo    [nvarchar](500)	NULL 	
+ALTER TABLE [dbo].[EDU_School] ADD FacilitiesInfo    [nvarchar](500)	NULL
 
 --校长介绍
 ALTER TABLE [dbo].[EDU_School] ADD HeadMasterInfo    [nvarchar](500)	NULL 	
@@ -631,3 +631,10 @@ EST_Estate_AdditionInfo
 UPDATE H SET  H.[EstateID] =B.EstateID
     FROM [EST_House] AS H
       INNER JOIN [EST_Building] B ON H.BuildingID = B.BuildingID where H.[EstateID]<>B.EstateID
+
+
+--楼盘 电梯数量
+ALTER TABLE [dbo].[EST_Estate] ADD ElevatorNumber [int]  NULL
+
+--楼盘 土地用途变更int
+ALTER TABLE  [dbo].[EST_Estate]  ALTER COLUMN LandUsage [int]
