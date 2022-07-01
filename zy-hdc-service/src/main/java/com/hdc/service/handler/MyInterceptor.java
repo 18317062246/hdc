@@ -4,6 +4,7 @@ import com.hdc.config.JwtInitProperties;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.config.ServiceAppConfig;
+import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.service.service.dubbo.JwtAService;
 import com.hdc.utils.JwtUtils;
@@ -32,6 +33,8 @@ public   class MyInterceptor implements HandlerInterceptor {
     private ServiceAppConfig serviceAppConfig;
     @Autowired
     private JwtAService jwtAService;
+    @Autowired
+    private AuthUserUtils authUserUtils;
    //无需验证URL
    private static List<String> returnUrl = Arrays.asList("/authorizeduser/login");
 
@@ -48,9 +51,9 @@ public   class MyInterceptor implements HandlerInterceptor {
         }
         //A+验证
         String atoken = request.getHeader(ConstantUtils.A_TOKEN);
-        if(!StringUtils.isEmpty(atoken) && atoken.startsWith(properties.A_JWT_TOKEN_PREFIX)) {
+        if (!StringUtils.isEmpty(atoken) && atoken.startsWith(properties.A_JWT_TOKEN_PREFIX)) {
             log.info("A+ token:" + atoken);
-            return true;
+            return authUserUtils.checkAplusUserInfo(atoken);
         }
         if (request.getRequestURI().contains("/json/reply/") || request.getRequestURI().contains("APlus")) {
             //第三方认证
@@ -87,16 +90,7 @@ public   class MyInterceptor implements HandlerInterceptor {
         if (StringUtils.isEmpty(cityid)) {
             throw new RuntimeException(ResultCode.CityIsNull.getCode().toString());
         }
-        try {
-            AuthorizedUserPo infoFromToken = JwtUtils.getInfoFromToken(token, properties.getSecret());
-            if (infoFromToken == null) {
-                throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
-            }else {
-                return true;
-            }
-        } catch (Exception ex) {
-            throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
-        }
+        return authUserUtils.checkUserInfo(token);
     }
 
     @Override

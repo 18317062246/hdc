@@ -34,6 +34,10 @@ public class AuthorizedUserService {
     * 获取用户信息
     * */
     public AuthorizedUserResponse getAuthorizeUserById(GetAuthorizeUserByIdRequest request) {
+        String ss=null;
+        if(ss.equals("a")){
+
+        }
         AuthorizedUserResponse response = new AuthorizedUserResponse();
         AuthorizedUserPo data = authorizedUserDao.getById(request.getUserNo());
         if (data == null) {
@@ -47,6 +51,10 @@ public class AuthorizedUserService {
     * 用户登录
     * */
     public String login(AuthorizeUserLoginRequest request) {
+        String s=null;
+        if(s.equals("s")){
+
+        }
         if(serviceAppConfig.verifyPermission)
         {
             throw new RuntimeException(ResultCode.LoginAddressError.getCode().toString());

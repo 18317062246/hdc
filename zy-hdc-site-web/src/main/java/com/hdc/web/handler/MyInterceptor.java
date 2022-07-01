@@ -59,6 +59,7 @@ public class MyInterceptor implements HandlerInterceptor {
             }
             throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
         }
+
         Cookie[] cookies = request.getCookies();
         if (request.getRequestURI().equals("/")) {
             httpServletResponse.sendRedirect("/login");
@@ -80,34 +81,30 @@ public class MyInterceptor implements HandlerInterceptor {
             }
         }
         log.info("atoken is :{}", StringUtils.isEmpty(atoken) ? "empty" : atoken);
-        boolean isFlag = true;
+
         //hdc web 和 A+ token为空
         if (StringUtils.isEmpty(token) && StringUtils.isEmpty(atoken)) {
             //未登录自动跳转界面
-            isFlag = false;
-        } else {
-            if (!StringUtils.isEmpty(atoken)) {
-                if (!atoken.startsWith(properties.A_JWT_TOKEN_PREFIX)) {
-                    isFlag = false;
-                }
-            }
-            if (!StringUtils.isEmpty(token)) {
-                try {
-                    AuthorizedUserPo infoFromToken = JwtUtils.getInfoFromToken(token, properties.getSecret());
-                    if (infoFromToken == null) {
-                        isFlag = false;
-                    }
-                } catch (Exception ex) {
-                    isFlag = false;
-                }
-            }
-        }
-        if (isFlag == false) {
-            //未登录自动跳转界面
-            httpServletResponse.sendRedirect("/login");
             return false;
         }
-        return true;
+        if (!StringUtils.isEmpty(atoken)) {
+            if (atoken.startsWith(properties.A_JWT_TOKEN_PREFIX)) {
+                return JwtUtils.checkAplusInfo(atoken, properties.A_JWT_TOKEN_PREFIX, properties.A_JWT_SECRET);
+            }
+        }
+        if (!StringUtils.isEmpty(token)) {
+            try {
+                AuthorizedUserPo infoFromToken = JwtUtils.getInfoFromToken(token, properties.getSecret());
+                if (infoFromToken != null) {
+                    return true;
+                }
+            } catch (Exception ex) {
+
+            }
+        }
+        //未登录自动跳转界面
+        httpServletResponse.sendRedirect("/login");
+        return false;
     }
 
     @Override

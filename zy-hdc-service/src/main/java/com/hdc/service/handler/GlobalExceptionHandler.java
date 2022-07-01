@@ -5,6 +5,7 @@ import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.po.baseInfo.ErrorLogPo;
 import com.hdc.service.service.baseInfo.ErrorLogService;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.dubbo.rpc.RpcException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -24,7 +25,7 @@ public class GlobalExceptionHandler {
     private ErrorLogService errorLogService;
 
     @ResponseBody
-    @ExceptionHandler(Exception.class)
+    @ExceptionHandler({Exception.class, RpcException.class})
     public DataResult<Object> globalException(HttpServletResponse response, Exception ex, HttpServletRequest req) {
         try {
             ErrorLogPo po = new ErrorLogPo();

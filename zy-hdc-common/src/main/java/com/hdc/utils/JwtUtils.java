@@ -16,7 +16,7 @@ public class JwtUtils {
      * 私钥加密token
      *
      * @param userInfo      载荷中的数据
-     * @param secret    私钥
+     * @param secret        私钥
      * @param expireMinutes 过期时间，单位秒
      * @return
      * @throws Exception
@@ -70,6 +70,16 @@ public class JwtUtils {
         return new AuthorizedUserPo(
                 ObjectUtils.toString(body.get(JwtConstants.JWT_KEY_USER_NAME)),
                 ObjectUtils.toString(body.get(JwtConstants.JWT_KEY_USER_NO)));
+    }
+
+    public static boolean checkAplusInfo(String token,String replace, String publicKey) {
+        try {
+            Jws<Claims> claimsJws = parserToken(token.replace(replace, ""), publicKey);
+            Claims body = claimsJws.getBody();
+            return ObjectUtils.toString(body.get(JwtConstants.CLAIM_KEY_USER_KEY)) != null;
+        } catch (Exception EX) {
+            return false;
+        }
     }
 
     /**
