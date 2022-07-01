@@ -4,14 +4,9 @@
     var timer;
     function ChangeWindow() {
         clearTimeout(timer);
-        //var width = document.body.clientWidth;
-        //var height = document.body.clientHeight;
-        //var menuwidth = $(".c-left").width();
-        //$(".c-left,.c-center").height(height - 40);
-        //$(".c-right").width(width - menuwidth ).height(height - 40);
         timer = setTimeout(function() {
             if ($(".layui-layer-tips").length > 0) {
-                layui.use(['layer'], function () { layer.closeAll("tips"); });                
+                layui.use(['layer'], function () { layer.closeAll("tips"); });
                 var verifyElem = $(".layui-layer-page").find("input[filters!=''],select[filters!=''],textarea[filters!='']");
                 verifyElem.each(function() {
                     var index = Filters($(this));
@@ -49,10 +44,6 @@
             })
         });
     })
-
-
-
-
     //输入后失去焦点时 单独验证输入框
     $("body").on("blur", ".layui-layer-page input[filters!=''],.layui-layer-page select[filters!=''],.layui-layer-page textarea[filters!='']", function() {
         var obj = $, tipsId;
@@ -97,46 +88,12 @@
             });
         });
     });
-
 })
-
-
-
 
 //弹出层字数统计
 function CountWord(that, allCount) {
     $("." + $(that).attr("tj")).html('还能输入<span style="color:#D50000">' + (allCount - $(that).val().length) + '</span>个字');
 }
-
-//$("body").on("blur", "textarea" ,function() {
-//layer.close($(this).attr("tipsId"))
-//})
-//
-//$("body").on("focus", "textarea" ,function() {
-//	if($(this).attr("maxlength")!=undefined){
-//		 CountWord(this, $(this).attr("maxlength")) 
-//	}
-//
-//})
-
-///*tips验证信息显示*/
-//function Validate(text,element){
-//	var index=	layer.tips(text, element, {
-//		tips: [1, '#C21A1A'],
-//		time: 0,
-//		anim: -1,
-//		isOutAnim: true,
-//		});
-//		$(element).attr("tipsId",index)
-//	
-//}
-//
-///*关闭tips提示信息*/
-//function PassValidate(element){
-//		var index=$(element).attr("tipsId")
-//		layer.close(index)
-//}
-
 //弹出验证框
 function BatchVd(txt, element) {
     var index, obj = $;
@@ -176,9 +133,6 @@ $("body").on("blur", "input[filters!='']", function() {
     }, 300)
 })
 
-
-
-
 var timers;
 $("body").on("scroll", ".layui-layer-content", function() {
     clearTimeout(timers);
@@ -190,8 +144,6 @@ $("body").on("scroll", ".layui-layer-content", function() {
 
 })
 
-
-
 //带过滤的input内容改变时，是否下拉选择状态改为否
 $("body").on("keyup", "input[isselect='true']", function() {
     $(this).attr("isselect", "false")
@@ -199,7 +151,6 @@ $("body").on("keyup", "input[isselect='true']", function() {
 
 //过滤规则，需要扩展直接在case添加规则
 function Filters(element) {
-
     var reg;
     var Text = element.val();
     var IsRequired = element.attr("IsRequired");
@@ -346,36 +297,7 @@ function Filters(element) {
             break;
         case "":  //房号
             break;
-        //case "number":
-        //    reg = /(^\d+$)|(^(\s+)$)/;
-        //    if ((!reg.test(Text) && IsRequired != undefined) || (!reg.test(Text) && Text != "")) {
-        //        BatchVd("此项必须输入数字！", element);
-        //    } else {
-        //        var max, min;
-        //        var range = element.attr("filters-range");
-        //        if (range != undefined && range != "") {
-        //            var strs = range.split("-");
-        //            min = strs[0] - 0;
-        //            max = strs[1] - 0;
-        //            var txt = Text - 0;
-        //            if (!isNaN(min) && !isNaN(txt)) {
-        //                if ((min > txt && IsRequired != undefined) || (min > txt && txt != "")) {
-        //                    BatchVd("输入的值不允许小于" + min, element);
-        //                }
-        //            }
-        //            if (!isNaN(max) && !isNaN(txt)) {
-        //                if ((max < txt && IsRequired != undefined) || (max < txt && txt != "")) {
-        //                    BatchVd("输入的值不允许大于" + max, element);
-        //                }
-
-        //            }
-
-        //        }
-        //    }
-        //    break;
         case "estate_subway":  //楼盘地铁验证专用
-
-
             break;
         default:
             break;
@@ -383,7 +305,7 @@ function Filters(element) {
     return errorTipsN;
 }
 //此方法暂提供数值范围使用，禁止外部直接调用
-filterRange = function(ele, val, range) {   // 例：0-9  分隔符前为最小值,分隔符后边为最大值  如果只需最大或最小  需保留分隔符不写最大最小值 
+filterRange = function(ele, val, range) {   // 例：0-9  分隔符前为最小值,分隔符后边为最大值  如果只需最大或最小  需保留分隔符不写最大最小值
     var rangeV = (range || "").split("-");
     var min = (parseFloat(rangeV[0]) || NaN),
         max = (parseFloat(rangeV[1]) || NaN),
@@ -496,14 +418,6 @@ var Sorting = function(Attribute) {
         $(Attribute).append("<option value=" + i + ">" + i + "</option>")
     }
 }
-//图片信息
-var defImgConfig = {
-    imageMaxSize: "6MB",//图片最大限制
-    imageMinWidth: "600",//图片最小宽度
-    imageMinHeight: "400"//图片最小高度
-};
-
-
 function MoveEnd() {
     if ($(".layui-layer-tips").length > 0) {
         layer.closeAll("tips")
@@ -557,3 +471,30 @@ function getNowFormatTime() {
 function completeDate(value) {
     return value < 10 ? "0"+value:value;
 }
+
+// 获取字典参数配置楼盘基本信息，通过enumName进行查询
+function searchEnumItemByEnumName(enumName) {
+    let datas = {
+        enumName: enumName,
+        isShow: true
+    }
+    const url = '/dictionarymanage/enum/searchEnumItem';
+    return new Promise((resolve, reject)=>{
+        axios.post(url, datas).then(
+            response => {
+                const data = response.data;
+                if (data.resultNo == 0) {
+                    resolve(data.result)
+                } else {
+                    reject(data.result)
+                    this.$message.error(data.message)
+                }
+            }
+        ).catch(
+            response => {
+                this.$message.error('请求失败');
+            },
+        );
+    })
+}
+
