@@ -1,5 +1,6 @@
 package com.hdc.service.controller.baseInfo;
 
+import com.centaline.aplus.securitycenter.user.dto.LoginUserRpcDto;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.authorizedUser.AuthorizeUserLoginRequest;
@@ -76,6 +77,15 @@ public class AuthorizedUserController {
         if (userPo != null) {
             result.setUserNo(userPo.getUserNo());
             result.setUserName(userPo.getUserName());
+            if (StringUtils.isNotEmpty(userPo.getUserKeyId())) {
+                LoginUserRpcDto userRpcDto = aPermissionService.queryLoginUserInfo(userPo.getUserKeyId());
+                if (userRpcDto != null) {
+                    result.setDepartmentName(userRpcDto.getDepartmentName());
+                    result.setDepartmentNo(userRpcDto.getDepartmentNo());
+                    result.setRoleName(userRpcDto.getRoleName());
+                    result.setEmployeeNo(userRpcDto.getEmployeeNo());
+                }
+            }
         }
         return DataResult.Success(result);
     }

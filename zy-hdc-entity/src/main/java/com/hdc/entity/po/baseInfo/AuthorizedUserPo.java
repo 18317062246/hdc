@@ -29,6 +29,12 @@ public class AuthorizedUserPo {
     private String departmentKeyId;
     private String corporationKeyId;
 
+    private String employeeNo;
+    private String employeeName;
+    private String roleName;
+    private String departmentName;
+    private String departmentNo;
+
     /**
      * 密码
      */
