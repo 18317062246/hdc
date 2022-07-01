@@ -2834,7 +2834,6 @@
                         'edittd', //单元格属性
                         'link', //超链接
                         'simpleupload', //图片上传
-                        'insertvideo',//视频上传
                         'anchor'
                     ]]
                 });
