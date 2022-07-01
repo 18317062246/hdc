@@ -764,6 +764,21 @@ var queryCommunityDetail = function (estateID, callback) {
     })
 }
 
+var verifypermissions=function (code) {
+    var result;
+    ajaxDataResult($, "/authorizeduser/verifypermissions", {"codes": [code]}, function (data) {
+        if(!!data.result[code]){
+            if(!data.result[code]){
+                layer.msg('没有权限', { icon: 2 });
+            }
+            result= data.result[code];
+        }
+
+    },false)
+    console.log("321",result)
+    return result;
+}
+
 var queryRoomHouseTypeImg = function (houseId, callback) {
     ajaxPagingResult($, "/estateframe/room/housetypeimg", {
         "houseId": houseId

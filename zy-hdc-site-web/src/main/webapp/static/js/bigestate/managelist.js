@@ -10,6 +10,9 @@ var tempWebDistrictID = "";
 
 var cityIDStr="selectCity",districtIDStr="selectDistrict",webDistrictIDStr="selectWebDistrict",zoneIDStr="selectZone",gscopeIDStr="selectGscope";
 $(function () {
+	if(!verifypermissions("hdc.estate-big.manager.add")){
+		return;
+	}
 	queryCommunityInfoList(null, null, render);
 	bindCity(false,440300,$("select[name='selectCity']")[0],true);
 	$("#btnSearch").click(function () {
