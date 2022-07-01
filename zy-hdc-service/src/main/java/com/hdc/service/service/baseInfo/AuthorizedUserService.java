@@ -51,10 +51,6 @@ public class AuthorizedUserService {
     * 用户登录
     * */
     public String login(AuthorizeUserLoginRequest request) {
-        String s=null;
-        if(s.equals("s")){
-
-        }
         if(serviceAppConfig.verifyPermission)
         {
             throw new RuntimeException(ResultCode.LoginAddressError.getCode().toString());
