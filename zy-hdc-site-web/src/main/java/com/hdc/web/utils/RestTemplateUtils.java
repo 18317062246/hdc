@@ -93,6 +93,28 @@ public class RestTemplateUtils {
     }
 
 
+    public <T, K> T post58(String url, K data, Class<T> classType) {
+        try {
+            url=appConfig.getAnjkServerUrl()+url;
+            HttpHeaders headers = new HttpHeaders();
+            headers.add("Content-Type", "application/x-www-form-urlencoded");
+            HttpEntity formEntity = new HttpEntity(JSONObject.toJSON(data), headers);
+            log.info(url);
+            if(data!=null){
+                log.info(JSONObject.toJSON(data).toString());
+            }
+            ResponseEntity<T> resp = restTemplate.postForEntity(url, formEntity, classType);
+            if(resp.getBody() != null){
+                log.info(JSONObject.toJSON(resp.getBody()).toString());
+            }
+            return resp.getBody();
+
+        } catch (Exception ex) {
+            log.error("请求url：" + url + ",参数" + JSONObject.toJSON(data) + "异常:" + ex.getMessage());
+            throw new RuntimeException(ResultCode.Fail.getCode().toString());
+        }
+    }
+
     public <T> T postFormData(String url, MultipartFile mulFile, Class<T> classType) {
         try {
             HttpHeaders headers = new HttpHeaders();

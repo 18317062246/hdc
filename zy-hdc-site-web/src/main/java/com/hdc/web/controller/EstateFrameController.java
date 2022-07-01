@@ -50,6 +50,12 @@ public class EstateFrameController {
         return "estateframe/manageedit";
     }
 
+    @RequestMapping("/village/search")
+    public String searchVillage(Model output) {
+        output.addAttribute("Title","查询磐石小区");
+        return "estateframe/village/search";
+    }
+
     /**
      * 楼盘详情
      * @param request
@@ -278,4 +284,8 @@ public class EstateFrameController {
     public DataResult<List<EstateHouseTypeImgPo>> getHouseTypeImgById(@RequestBody GetHouseTypeImgByIdRequest request) {
         return estateFrameService.getHouseTypeImgById(request);
     }
+
+
+
+
 }

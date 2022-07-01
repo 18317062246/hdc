@@ -1,14 +1,16 @@
 package com.hdc.web.controller;
 
 import com.hdc.entity.dto.DataResult;
-import com.hdc.entity.dto.ResultCode;
+import com.hdc.entity.dto.PagingResult;
+import com.hdc.entity.dto.request.anjk.SearchCommunityRequest;
+import com.hdc.entity.dto.response.anjk.SearchCommunityResponse;
 import com.hdc.entity.dto.response.file.FileResponse;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
-import com.hdc.entity.vo.HeadView;
 import com.hdc.web.service.CommonService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
@@ -46,4 +48,9 @@ public class CommonController {
         return commonService.uploadImg(file);
     }
 
+    @PostMapping("/common/searchanjkcommunity")
+    @ResponseBody
+    public PagingResult<SearchCommunityResponse.Communities> searchAnjkCommunity(@RequestBody SearchCommunityRequest searchCommunityRequest) {
+        return commonService.SearchAnjkCommunity(searchCommunityRequest);
+    }
 }

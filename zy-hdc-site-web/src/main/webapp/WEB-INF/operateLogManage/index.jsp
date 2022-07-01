@@ -35,7 +35,7 @@
                                            :key="obj1.itemID">
                                 </el-option>
                             </el-select>
-                            <el-select size ="mini" clearable placeholder="全部操作类型" v-model="OpertionType">
+                            <el-select size="mini" clearable placeholder="全部操作类型" v-model="OpertionType">
                                 <el-option v-for="obj1 in OpertionTypes"
                                            :value="obj1.itemID"
                                            :label="obj1.itemName"

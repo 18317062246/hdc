@@ -57,7 +57,7 @@ public class EstateUplinkInfoPo implements Serializable {
     public String elevatorBrand;
 
     /**
-     * 空调计费方式
+     * 空调系统
      **/
     public String airConditioning;
     /**

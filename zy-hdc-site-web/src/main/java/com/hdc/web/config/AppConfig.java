@@ -26,4 +26,10 @@ public class AppConfig {
     @Value("${hdc.third.auth.private.key}")
     private String thirdAuthPrivateKey;
 
+    @Value("${hdc.anjk.serverurl}")
+    private String anjkServerUrl;
+    @Value("${hdc.anjk.cilentSecret}")
+    private String anjkCilentSecret;
+    @Value("${hdc.anjk.clientID}")
+    private String anjkClientID;
 }

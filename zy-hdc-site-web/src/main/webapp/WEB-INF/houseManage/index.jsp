@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>楼盘字典列表</title>
+    <title>楼盘管理列表</title>
     <jsp:include page="../include/headNew.jsp"/>
 </head>
 <body>
@@ -259,7 +259,9 @@
             // 根据楼盘id获取小区图 栋座图
             searchEstateImgApi(estateId) {
                 this.estateImageVisible = true;
-                this.searchEstateImgType();
+                searchEnumItemByEnumName('EstateImgType').then(res=>{
+                    this.estateImgTypeOptions =res
+                });
                 let datas = {
                     estateId: estateId,
                 }
@@ -275,28 +277,6 @@
                                     this.srcList.push(item.imgPath);
                                 })
                             }
-                        } else {
-                            this.$message.error(data.message);
-                        }
-                    }
-                ).catch(
-                    response => {
-                        this.$message.error('请求失败');
-                    },
-                );
-            },
-            //小区图类型
-            searchEstateImgType() {
-                let datas = {
-                    enumId: 25,
-                    isShow: true
-                }
-                const url = '/dictionarymanage/enum/searchEnumItem';
-                axios.post(url, datas).then(
-                    response => {
-                        const data = response.data;
-                        if (data.resultNo == 0) {
-                            this.estateImgTypeOptions = data.result;
                         } else {
                             this.$message.error(data.message);
                         }

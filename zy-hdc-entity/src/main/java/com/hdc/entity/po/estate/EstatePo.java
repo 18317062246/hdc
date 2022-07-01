@@ -274,7 +274,7 @@ public class EstatePo implements Serializable {
     /**
      * 土地用途
      **/
-    public String landUsage;
+    public Integer landUsage;
 
     /**
      * 批地日期
@@ -692,4 +692,8 @@ public class EstatePo implements Serializable {
      * 操作来源  楼盘框架操作传下 EstateFrame
      **/
     public String OperationSource;
+    /**
+     * 电梯数量
+     **/
+    public String elevatorNumber;
 }
