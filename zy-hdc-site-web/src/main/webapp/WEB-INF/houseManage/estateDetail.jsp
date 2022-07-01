@@ -389,7 +389,7 @@
                                             </el-col>
                                             <el-col :span="5">
                                                 <el-form-item label="空调计费方式:">
-                                                    <el-select v-model="estateFrom.uplinkInfo.airConditioning" clearable placeholder="请选择">
+                                                    <el-select v-model="estateFrom.uplinkInfo.airFeeType" clearable placeholder="请选择">
                                                         <el-option
                                                                 v-for="item in airFeeTypeOptions"
                                                                 :key="item.itemID"
@@ -1368,6 +1368,7 @@
                         elevatorBrand: '',
                         network: '',
                         wallOut: '',
+                        airFeeType: '',
                         airConditioningType: '',
                         airFeeDesc: '',
                         airConditioning: '',
