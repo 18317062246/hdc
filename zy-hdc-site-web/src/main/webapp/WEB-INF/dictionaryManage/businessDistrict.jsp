@@ -15,8 +15,8 @@
             <el-table-column prop="updateTime" label="更新时间"></el-table-column>
             <el-table-column fixed="right" label="操作" width="100">
                 <template slot-scope="scope">
-                    <el-button type="text" size="small" @click="editBusinessDistrict(scope.row.businessDistrictID)">编辑</el-button>
-                    <el-button @click="deleteBusinessDistrict(scope.row.businessDistrictID)" type="text" size="small">删除</el-button>
+                    <el-button type="text" size="mini" @click="editBusinessDistrict(scope.row.businessDistrictID)">编辑</el-button>
+                    <el-button @click="deleteBusinessDistrict(scope.row.businessDistrictID)" type="text" size="mini">删除</el-button>
                 </template>
             </el-table-column>
         </el-table>

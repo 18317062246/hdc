@@ -133,3 +133,12 @@ a {
 	top: -21px;
 	right: -13px;
 }
+
+/* element-ui里的el-input type=number 隐藏上下箭头 */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+	-webkit-appearance: none !important;
+}
+input[type="number"]{
+	-moz-appearance: textfield;
+}

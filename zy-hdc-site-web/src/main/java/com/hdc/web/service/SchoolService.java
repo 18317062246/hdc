@@ -201,7 +201,7 @@ public class SchoolService {
         schoolPo.setLatitudes(Float.parseFloat(row.getCell(7).getStringCellValue()));
         schoolPo.setLongitudes(Float.parseFloat(row.getCell(8).getStringCellValue()));
         schoolPo.setSchoolProperty(this.schooPropertysList.stream().filter(obj -> obj.getItemName().equals(row.getCell(9).getStringCellValue())).findAny().orElse(null).getItemID());
-        schoolPo.setSequence(row.getCell(10) == null ? null :Integer.parseInt(row.getCell(10).getStringCellValue()));
+        schoolPo.setSequence(row.getCell(10) == null || "".equals(row.getCell(10).getStringCellValue())? null :Integer.parseInt(row.getCell(10).getStringCellValue()));
         schoolPo.setRecommendLabel(row.getCell(11) == null ? null : row.getCell(11).getStringCellValue());
         Double v = Double.parseDouble(row.getCell(12).getStringCellValue());
         schoolPo.setEnrollmentYear(v.intValue());

@@ -265,7 +265,9 @@ public class HdcServiceUrls {
     /** 重置添加学校对应小区*/
     public static final String URL_SCHOOL_RESTADDESTATESCHOOL = "/school/restAddEstateSchool";
 
+    public static final String URL_ANJK_REFRESHTOKEN="/gateway/token/refresh_token";
 
+    public static final String URL_ANJK_SEARCHCOMMUNITY="/gateway/unity/community/search";
 
 
 
