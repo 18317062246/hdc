@@ -638,3 +638,7 @@ ALTER TABLE [dbo].[EST_Estate] ADD ElevatorNumber [int]  NULL
 
 --楼盘 土地用途变更int
 ALTER TABLE  [dbo].[EST_Estate]  ALTER COLUMN LandUsage [int]
+
+--字典参数新增关联uplink的id
+ALTER TABLE [dbo].[ORM_EnumItemID] ADD Parameter_Id  INT  NULL  DEFAULT ((0))  
+																					
