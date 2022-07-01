@@ -475,8 +475,7 @@ function completeDate(value) {
 // 获取字典参数配置楼盘基本信息，通过enumName进行查询
 function searchEnumItemByEnumName(enumName) {
     let datas = {
-        enumName: enumName,
-        isShow: true
+        enumName: enumName
     }
     const url = '/dictionarymanage/enum/searchEnumItem';
     return new Promise((resolve, reject)=>{

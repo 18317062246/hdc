@@ -122,6 +122,7 @@
       ,E.[PropertyUsagesStr]
       ,E.[SchoolCount]
       ,E.[NoPublic]
+      ,E.[ElevatorNumber]
       ,E.[CreateUserNo]
       ,E.[CreateUserName]
       ,E.[UpdateUserNo]
@@ -435,9 +436,12 @@
         <if test="estateWebName!=null">
       @EstateWebName=#{estateWebName},
         </if>
-        <if test="noPublic!=null">
-            @NoPublic=#{noPublic},
-        </if>
+      <if test="noPublic!=null">
+        @NoPublic=#{noPublic},
+      </if>
+      <if test="elevatorNumber!=null">
+        @ElevatorNumber=#{elevatorNumber},
+      </if>
         @EstateName=#{estateName}
     </sql>
     <sql id="searchByCriteriaWhere">
