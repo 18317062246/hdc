@@ -6,6 +6,8 @@ package com.hdc.utils;
 public class ConstantUtils {
     public final static String WEB_TOKEN = "hdcwebtoken";
     public final static String A_TOKEN = "token";
+    //token传递不过去
+    public final static String ADUBBO_TOKEN = "dubbotoken";
     public final static String CITYID = "cityId";
     //时间差天数
     public final static long N_D = 1000 * 24 * 60 * 60;

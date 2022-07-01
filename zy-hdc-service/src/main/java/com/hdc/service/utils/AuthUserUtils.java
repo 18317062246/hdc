@@ -62,7 +62,7 @@ public class AuthUserUtils {
             }
         } else {
             token = RpcContext.getContext().getAttachment(ConstantUtils.WEB_TOKEN);
-            atoken = RpcContext.getContext().getAttachment(ConstantUtils.A_TOKEN);
+            atoken = RpcContext.getContext().getAttachment(ConstantUtils.ADUBBO_TOKEN);
         }
         if (StringUtils.isEmpty(token) && StringUtils.isEmpty(atoken)) {
             if (StringUtils.isEmpty(token) && StringUtils.isEmpty(atoken)) {

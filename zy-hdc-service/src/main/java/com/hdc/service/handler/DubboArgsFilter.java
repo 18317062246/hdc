@@ -36,7 +36,7 @@ public class DubboArgsFilter implements Filter {
         String serviceInterface = invoker.getUrl().getServiceInterface();
         String methodName = invocation.getMethodName();
         //A+
-        String atoken = RpcContext.getContext().getAttachment(ConstantUtils.A_TOKEN);
+        String atoken = RpcContext.getContext().getAttachment(ConstantUtils.ADUBBO_TOKEN);
         //hdc
         String token = RpcContext.getContext().getAttachment(ConstantUtils.WEB_TOKEN);
         //第三方

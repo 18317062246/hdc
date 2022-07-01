@@ -36,10 +36,10 @@ public class DubboArgsFikter implements Filter {
         }
         if (!StringUtils.isEmpty(atoken)) {
             //A+ token
-            RpcContext.getContext().setAttachment(ConstantUtils.A_TOKEN, atoken);
+            RpcContext.getContext().setAttachment(ConstantUtils.ADUBBO_TOKEN, atoken);
         }else
         {
-            RpcContext.getContext().setAttachment(ConstantUtils.A_TOKEN,  request.getHeader(ConstantUtils.A_TOKEN));
+            RpcContext.getContext().setAttachment(ConstantUtils.ADUBBO_TOKEN,  request.getHeader(ConstantUtils.A_TOKEN));
         }
         if (!StringUtils.isEmpty(token)) {
             //hdc token
