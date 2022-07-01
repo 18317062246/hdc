@@ -21,7 +21,7 @@ public class DubboArgsFikter implements Filter {
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
         Cookie[] cookies = request.getCookies();
         String token = null;
-        String atoken = request.getHeader(ConstantUtils.A_TOKEN);
+        String atoken = null;
         if (cookies != null) {
             for (Cookie cookie : cookies) {
                 if (cookie.getName().equals(ConstantUtils.WEB_TOKEN)) {
@@ -37,10 +37,16 @@ public class DubboArgsFikter implements Filter {
         if (!StringUtils.isEmpty(atoken)) {
             //A+ token
             RpcContext.getContext().setAttachment(ConstantUtils.A_TOKEN, atoken);
+        }else
+        {
+            RpcContext.getContext().setAttachment(ConstantUtils.A_TOKEN,  request.getHeader(ConstantUtils.A_TOKEN));
         }
         if (!StringUtils.isEmpty(token)) {
             //hdc token
             RpcContext.getContext().setAttachment(ConstantUtils.WEB_TOKEN, token);
+        }else
+        {
+            RpcContext.getContext().setAttachment(ConstantUtils.WEB_TOKEN,  request.getHeader(ConstantUtils.WEB_TOKEN));
         }
         //api TOKEN
         RpcContext.getContext().setAttachment(ConstantUtils.HDC_TOKEN, request.getHeader(ConstantUtils.HDC_TOKEN));
