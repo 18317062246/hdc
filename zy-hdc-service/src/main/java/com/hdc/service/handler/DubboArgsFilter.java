@@ -33,6 +33,7 @@ public class DubboArgsFilter implements Filter {
 
     @Override
     public Result invoke(Invoker<?> invoker, Invocation invocation) throws RpcException {
+
         String serviceInterface = invoker.getUrl().getServiceInterface();
         String methodName = invocation.getMethodName();
         //A+
@@ -43,6 +44,34 @@ public class DubboArgsFilter implements Filter {
         String thirdToken = RpcContext.getContext().getAttachment(ConstantUtils.HDC_TOKEN);
         String thirdTime_Stamp = RpcContext.getContext().getAttachment(ConstantUtils.HDC_TOKEN_TIME_STAMP);
         String thirdToken_Key = RpcContext.getContext().getAttachment(ConstantUtils.HDC_TOKEN_KEY);
+        JwtInitProperties jwtInitProperties = (JwtInitProperties) SpringUtil.getBean(JwtInitProperties.class);
+        ServiceAppConfig serviceAppConfig = (ServiceAppConfig) SpringUtil.getBean(ServiceAppConfig.class);
+        AuthUserUtils authUserUtils = (AuthUserUtils) SpringUtil.getBean(AuthUserUtils.class);
+
+        if (serviceInterface.contains("IAPlusDubboService") || serviceInterface.contains("IADubboService")
+                || serviceInterface.contains("IThirdDubboService")) {
+            //第三方认证
+            if (!StringUtils.isEmpty(thirdToken) && !StringUtils.isEmpty(thirdTime_Stamp) && !StringUtils.isEmpty(thirdToken_Key)) {
+                Long startTime = Long.parseLong(thirdTime_Stamp);
+                Long endTime = System.currentTimeMillis();    //获取毫秒数
+                Long timeDifference = endTime - startTime;
+                Long second = timeDifference / 1000;  //计算秒
+                if (second > 60 * 3) {
+                    //验证三分钟
+                    throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+                }
+                if (thirdToken_Key.equals(serviceAppConfig.THIRD_AUTH_PUBLIC_KEY)) {
+                    String authStr = SHA256Utils.getSHA256(serviceAppConfig.THIRD_AUTH_PRIVATE_KEY + "_" + thirdTime_Stamp);
+                    if (authStr.equals(thirdToken)) {
+                        return invokerHandler(invoker.invoke(invocation), invoker, invocation);
+                    } else {
+                        throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+                    }
+                }
+                throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+            }
+            throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+        }
         try {
             log.info("DubboArgsFikter atoken ： " + atoken);
             //无需验证URL
@@ -51,9 +80,6 @@ public class DubboArgsFilter implements Filter {
                     return invokerHandler(invoker.invoke(invocation), invoker, invocation);
                 }
             }
-            JwtInitProperties jwtInitProperties = (JwtInitProperties) SpringUtil.getBean(JwtInitProperties.class);
-            ServiceAppConfig serviceAppConfig = (ServiceAppConfig) SpringUtil.getBean(ServiceAppConfig.class);
-            AuthUserUtils authUserUtils = (AuthUserUtils) SpringUtil.getBean(AuthUserUtils.class);
             //A+验证
             if (!StringUtils.isEmpty(atoken) && atoken.startsWith(jwtInitProperties.A_JWT_TOKEN_PREFIX)) {
                 log.info("A+ token:" + atoken);
@@ -62,30 +88,7 @@ public class DubboArgsFilter implements Filter {
                 }
                 throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
             }
-            if (serviceInterface.contains("IAPlusDubboService") || serviceInterface.contains("IADubboService")
-                    || serviceInterface.contains("IThirdDubboService")) {
-                //第三方认证
-                if (!StringUtils.isEmpty(thirdToken) && !StringUtils.isEmpty(thirdTime_Stamp) && !StringUtils.isEmpty(thirdToken_Key)) {
-                    Long startTime = Long.parseLong(thirdTime_Stamp);
-                    Long endTime = System.currentTimeMillis();    //获取毫秒数
-                    Long timeDifference = endTime - startTime;
-                    Long second = timeDifference / 1000;  //计算秒
-                    if (second > 60 * 3) {
-                        //验证三分钟
-                        throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
-                    }
-                    if (thirdToken_Key.equals(serviceAppConfig.THIRD_AUTH_PUBLIC_KEY)) {
-                        String authStr = SHA256Utils.getSHA256(serviceAppConfig.THIRD_AUTH_PRIVATE_KEY + "_" + thirdTime_Stamp);
-                        if (authStr.equals(thirdToken)) {
-                            return invokerHandler(invoker.invoke(invocation), invoker, invocation);
-                        } else {
-                            throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
-                        }
-                    }
-                    throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
-                }
-                throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
-            }
+
             //本项目验证
             if (StringUtils.isEmpty(token)) {
                 throw new RuntimeException(ResultCode.TokenIsNull.getCode().toString());

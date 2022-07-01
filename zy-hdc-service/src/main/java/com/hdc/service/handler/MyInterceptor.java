@@ -49,12 +49,6 @@ public   class MyInterceptor implements HandlerInterceptor {
                 return true;
             }
         }
-        //A+验证
-        String atoken = request.getHeader(ConstantUtils.A_TOKEN);
-        if (!StringUtils.isEmpty(atoken) && atoken.startsWith(properties.A_JWT_TOKEN_PREFIX)) {
-            log.info("A+ token:" + atoken);
-            return authUserUtils.checkAplusUserInfo(atoken);
-        }
         if (request.getRequestURI().contains("/json/reply/") || request.getRequestURI().contains("APlus")) {
             //第三方认证
             String thirdToken = request.getHeader(ConstantUtils.HDC_TOKEN);
@@ -80,6 +74,13 @@ public   class MyInterceptor implements HandlerInterceptor {
                 throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
             }
             throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+        }
+
+        //A+验证
+        String atoken = request.getHeader(ConstantUtils.A_TOKEN);
+        if (!StringUtils.isEmpty(atoken) && atoken.startsWith(properties.A_JWT_TOKEN_PREFIX)) {
+            log.info("A+ token:" + atoken);
+            return authUserUtils.checkAplusUserInfo(atoken);
         }
         //本项目验证
         String token = request.getHeader(ConstantUtils.WEB_TOKEN);
