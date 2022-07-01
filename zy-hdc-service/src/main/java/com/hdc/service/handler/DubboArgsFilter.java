@@ -44,7 +44,7 @@ public class DubboArgsFilter implements Filter {
         String thirdTime_Stamp = RpcContext.getContext().getAttachment(ConstantUtils.HDC_TOKEN_TIME_STAMP);
         String thirdToken_Key = RpcContext.getContext().getAttachment(ConstantUtils.HDC_TOKEN_KEY);
         try {
-            log.info("DubboArgsFikter atoken" + atoken);
+            log.info("DubboArgsFikter atoken ： " + atoken);
             //无需验证URL
             for (String str : returnUrl) {
                 if (methodName.contains(str)) {
