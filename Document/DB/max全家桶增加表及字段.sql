@@ -634,7 +634,12 @@ UPDATE H SET  H.[EstateID] =B.EstateID
 
 
 --楼盘 电梯数量
-ALTER TABLE [dbo].[EST_Estate] ADD ElevatorNumber [int]  NULL
+ALTER TABLE [dbo].[EST_Estate] ADD ElevatorNumber NVARCHAR(50)  NULL
+
 
 --楼盘 土地用途变更int
 ALTER TABLE  [dbo].[EST_Estate]  ALTER COLUMN LandUsage [int]
+
+--字典参数新增关联uplink的id
+ALTER TABLE [dbo].[ORM_EnumItemID] ADD Parameter_Id  INT  NULL  DEFAULT ((0))  
+																					
