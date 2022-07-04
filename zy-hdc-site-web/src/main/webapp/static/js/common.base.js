@@ -464,7 +464,8 @@ var bindEstate2=function(obj,isBigEstate,estates,max) {
 
     $(estates).each(function (index,item) {
         // create the option and append to Select2
-        if(item.estateID!=null){
+        if(item.estateID!=null&&item.estateID!=0){
+            console.log("123",item.estateID)
             var option = new Option(item.estateName, item.estateID, false, true);
             obj.append(option).trigger('change');
         }
