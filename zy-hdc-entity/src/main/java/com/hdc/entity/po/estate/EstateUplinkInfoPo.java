@@ -93,7 +93,7 @@ public class EstateUplinkInfoPo implements Serializable {
     /**
      * 空调计费方式
      **/
-    public String airFeeType;
+    public Integer airFeeType;
     /**
      * 空调开放时间
      **/

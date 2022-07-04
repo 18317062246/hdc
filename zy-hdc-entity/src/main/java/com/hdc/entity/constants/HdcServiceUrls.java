@@ -6,7 +6,7 @@ public class HdcServiceUrls {
 
     public static final String URL_USER_GET = "/authorizedUser/getCurrentUser";
 
-
+    public static final String URL_AUTHORIZEDUSER_VERIFYPERMISSIONS="/authorizedUser/verifyPermissions";
 
 
 

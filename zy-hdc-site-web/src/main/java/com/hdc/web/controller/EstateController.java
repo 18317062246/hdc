@@ -26,27 +26,27 @@ import com.hdc.web.config.AppConfig;
 import com.hdc.web.service.DictionaryService;
 import com.hdc.web.service.EstateService;
 import com.hdc.web.utils.IOUtils;
+import com.hdc.web.utils.PdfUtil;
 import com.hdc.web.utils.ZipUtils;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
-import javax.servlet.ServletOutputStream;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
 import java.io.*;
 import java.net.URLEncoder;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.Iterator;
 import java.util.List;
 import java.util.stream.Collectors;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipOutputStream;
 
 /**
  * @author wbluokang
@@ -250,6 +250,29 @@ public class EstateController {
         String imageString = imageType == 1 ? "户型图" : "小区图";
         response.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(fileZipName.format(new Date()).concat(imageString) + ".zip", "UTF-8"));
         ZipUtils.getZipFile(IOUtils.getByte(imgPaths), response.getOutputStream());
+    }
+
+    /**
+     * 楼盘优势导出PDF
+     * */
+    @RequestMapping(value = "/downLoadPdf", method = RequestMethod.GET)
+    public ResponseEntity<byte[]> downLoadPdf(@RequestParam("estateId") int estateId) {
+        ResponseEntity<byte[]> responseEntity = null;
+        try {
+            HttpHeaders headers = new HttpHeaders();
+            String filename = new String("楼盘优势.pdf".getBytes("utf-8"), "iso-8859-1");
+            headers.setContentDispositionFormData("attachment", filename);
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+            GetEstateAdvantageRequest getEstateAdvantageRequest = new GetEstateAdvantageRequest();
+            getEstateAdvantageRequest.setEstateId(estateId);
+            String content = estateService.getEstateAdvantage(getEstateAdvantageRequest).getResult();
+            String htmlContent = "<html><head></head><body style=\"font-family: SimSun;\">" + content + "</body></html>";
+            byte[] bytes = PdfUtil.htmlToPdf(htmlContent);
+            responseEntity = new ResponseEntity<>(bytes, headers, HttpStatus.CREATED);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return responseEntity;
     }
 
 }

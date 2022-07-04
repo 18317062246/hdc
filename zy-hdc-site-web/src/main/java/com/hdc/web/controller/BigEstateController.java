@@ -47,12 +47,6 @@ public class BigEstateController {
         return pagingResult;
     }
 
-    @PostMapping("/info/list/all")
-    @ResponseBody
-    public PagingResult<CommunityInfoView> queryCommunityInfoAllList(@RequestBody SearchEstateRequest request) {
-        PagingResult<CommunityInfoView> pagingResult = communityService.queryCommunityAllInfos(request);
-        return pagingResult;
-    }
 
 
     @PostMapping("/detail/edit")

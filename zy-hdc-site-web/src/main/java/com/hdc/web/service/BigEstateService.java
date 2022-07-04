@@ -45,42 +45,6 @@ public class BigEstateService {
         return ConvertUtils.EstatePosToCommunityInfoViews(result) ;
     }
 
-    public PagingResult<CommunityInfoView>  queryCommunityAllInfos(SearchEstateRequest queryCommunityInfoListRequest){
-        Boolean flag=true;
-        queryCommunityInfoListRequest.setPageSize(100);
-        List<CommunityInfoView> communityInfoViews=new ArrayList<>();
-        PagingResult<CommunityInfoView> communityInfoViewPagingResult= queryCommunityInfos(queryCommunityInfoListRequest);
-        int i=0;
-        if(communityInfoViewPagingResult.getResultNo()==0){
-            communityInfoViews.addAll(communityInfoViewPagingResult.getData());
-            while (true){
-                i++;
-                if(i>100000){
-                    flag=false;
-                    break;
-                }
-                if(queryCommunityInfoListRequest.getPageIndex()*queryCommunityInfoListRequest.getPageSize()>=communityInfoViewPagingResult.getTotalCount()){
-                    break;
-                }
-                queryCommunityInfoListRequest.setPageIndex(queryCommunityInfoListRequest.getPageIndex()+1);
-                communityInfoViewPagingResult= queryCommunityInfos(queryCommunityInfoListRequest);
-                if(communityInfoViewPagingResult.getResultNo()!=0){
-                    flag=false;
-                    break;
-                }
-                else{
-                    communityInfoViews.addAll(communityInfoViewPagingResult.getData());
-                }
-            }
-        }
-        else{
-            flag=false;
-        }
-        if(!flag){
-            PagingResult.Fail("error");
-        }
-        return  PagingResult.Success(communityInfoViews);
-    }
 
 
 

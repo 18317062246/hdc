@@ -642,4 +642,13 @@ ALTER TABLE  [dbo].[EST_Estate]  ALTER COLUMN LandUsage [int]
 
 --字典参数新增关联uplink的id
 ALTER TABLE [dbo].[ORM_EnumItemID] ADD Parameter_Id  INT  NULL  DEFAULT ((0))  
+
+
+-- 创建安居客token表
+CREATE TABLE [dbo].[CFG_AnjukeToken](
+	[Token] [nvarchar](50) NOT NULL,
+	[UpdateTime] [datetime] NULL,
+) ON [PRIMARY]
+
+GO
 																					
