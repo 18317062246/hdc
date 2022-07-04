@@ -433,6 +433,8 @@ public class ConvertUtils {
             view.setCbxDenyDelete(BoolToCheckBoxString( model.getDenyDelete()));
             view.setStairType(model.getStairType());
             view.setBuildingType(model.getBuildingType()==null?null:model.getBuildingType().toString());
+            view.setElevatorNumber(model.getElevatorNumber());
+            view.setElevatorRoomNumber(model.getElevatorRoomNumber());
             return view;
         };
         return DataResultObjectToPagingResult(dataResult, callbackFunction);
