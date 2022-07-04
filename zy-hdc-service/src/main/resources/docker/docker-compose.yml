@@ -1,14 +1,18 @@
 version: '2.3'
 services:
-  hdcservicesync:
-    image: docker.centaline.com.cn/hdc-java-service:v1.1.4
+  hdcdubboservicesync:
+    image: harbor.centaline.com.cn/house730/hdc-java-service:vdubbo-sz
     ports:
-      - 8036:8036
+      - 8136:8136
+      - 21881:21881
     environment:
-      profile: uat-sz
+      APOLLO_META: http://uat-meta-apollo.centaline.com.cn
+      appId: hdc-max-sz-service
       JAVA_OPTS: -Xmx1g -Xmn512m -XX:+UseParallelGC
+      DUBBO_IP_TO_REGISTRY: ${HOST_IP}
+      DUBBO_PORT_TO_REGISTRY: 21881
+      DUBBO_PORT_TO_BIND: 21881
+      dubbo.protocol.port: 21881
     mem_limit: 2gb
     memswap_limit: 2gb
     cpus: 3
-    volumes:
-      - /opt/data/hdc/jwt:/opt/data/hdc/jwt
