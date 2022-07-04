@@ -195,7 +195,7 @@
                 <td>{{= businessZoneName}}</td>
                 <td>{{= detailAddress}}</td>
                 <td>{{= type}}</td>
-                <td><a  class='edit' href="/hdc/estateframe/building/manage/list?estateID={{= estateID}}">{{= buildingNum}}</a></td>
+                <td><a  class='edit' target=”_blank” href="/hdc/estateframe/building/manage/list?estateID={{= estateID}}">{{= buildingNum}}</a></td>
                 <td>{{= roomNum}}</td>
                 <td>{{= isLock}}</td>
                 <td>{{= houseTypeImgNum}}/{{= imgNum}}</td>

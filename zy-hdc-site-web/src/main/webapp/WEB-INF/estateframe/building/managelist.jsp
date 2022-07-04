@@ -633,12 +633,12 @@
                                         <div class="layui-inline">
                                             <p>梯户数</p>
                                             <input type="text" placeholder="" style="width: 125px !important;" name="elevatorNumber[{{= id}}]"   class="layui-input inputWidth" />
-                                            <p class="square2">梯</p>
+                                            <p class="square3">梯</p>
                                         </div>
                                         <div class="layui-inline" style="    left: 42px;">
                                             <p style="visibility:hidden">梯户数</p>
                                             <input type="text" placeholder="" style="width: 125px !important;" name="elevatorRoomNumber[{{= id}}]"   class="layui-input inputWidth" />
-                                            <p class="square2">户</p>
+                                            <p class="square3">户</p>
                                         </div>
                                     </div>
 
@@ -725,12 +725,12 @@
             <div class="layui-inline">
                 <p>梯户数</p>
                 <input type="text" placeholder="" style="width: 125px !important;" name="elevatorNumber"   class="layui-input inputWidth" />
-                <p class="square2">梯</p>
+                <p class="square3">梯</p>
             </div>
             <div class="layui-inline" style="    left: 42px;">
                 <p style="visibility:hidden">梯户数</p>
-                <input type="text" placeholder="" style="width: 125px !important;" name="elevatorRoomNumber"   class="layui-input inputWidth" />
-                <p class="square2">户</p>
+                <input type="text" placeholder="" style="width: 128px !important;margin-left: -4px;" name="elevatorRoomNumber"   class="layui-input inputWidth" />
+                <p class="square3">户</p>
             </div>
         </div>
     </div>
@@ -787,10 +787,33 @@
                                             <input style="width:160px !important;" lay-verify="number"   type="text" placeholder="" id="totalFloors" name="totalFloors" class="layui-input inputSize" />
                                         </div>
                                     </div>
+                                    <div class="inputBox-two">
+                                        <div class="layui-inline">
+                                            <p>梯户数</p>
+                                            <input type="text" placeholder="" style="width: 122px !important;" name="elevatorNumber" id="elevatorNumber"   class="layui-input inputWidth" />
+                                            <p style="margin-left:0px !important;" class="square2">梯</p>
+                                        </div>
+                                        <div class="layui-inline" style="    left: 42px;">
+                                            <p style="visibility:hidden">梯户数</p>
+                                            <input type="text" placeholder="" style="width: 122px !important;" name="elevatorRoomNumber" id="elevatorRoomNumber"  class="layui-input inputWidth" />
+                                            <p style="margin-left:0px !important;" class="square2">户</p>
+                                        </div>
+                                    </div>
+
                                     <div class="inputBox-three">
                                         <div class="layui-inline">
                                             <p>竣工年代</p>
                                             <input style="width:160px !important;"  type="text" placeholder="" id="completeYear" name="completeYear" class="layui-input inputSize" />
+                                        </div>
+                                        <div class="layui-inline bjdz">
+                                            <p>栋座类型</p>
+                                            <select class="" name="buildingType" lay-verify="required"   id="buildingType"
+                                                    lay-filter="buildingType">
+                                                <option value="">栋座类型</option>
+                                                <option value="214">住宅</option>
+                                                <option value="212">写字楼</option>
+                                                <option value="261">商铺</option>
+                                            </select>
                                         </div>
                                     </div>
 

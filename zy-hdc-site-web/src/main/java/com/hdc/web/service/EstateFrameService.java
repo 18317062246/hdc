@@ -125,6 +125,9 @@ public class EstateFrameService {
                 BuildingUplinkInfoPo buildingUplinkInfoPo = new BuildingUplinkInfoPo();
                 buildingUplinkInfoPo.setAddress(view.getAddress());
                 buildingPo.setUplinkInfo(buildingUplinkInfoPo);
+                buildingPo.setElevatorNumber(view.getElevatorNumber());
+                buildingPo.setElevatorRoomNumber(view.getElevatorRoomNumber());
+                buildingPo.setBuildingType(view.getBuildingType()==null?null:Integer.parseInt(view.getBuildingType()));
                 editBuildingRequest.setModel(buildingPo);
                 result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_EDITBUILDING, editBuildingRequest, result.getClass());
             } else {

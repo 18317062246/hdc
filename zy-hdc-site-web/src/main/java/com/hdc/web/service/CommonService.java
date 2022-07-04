@@ -64,13 +64,24 @@ public class CommonService {
         return null;
     }*/
 
+    public DataResult<String> getAnjkClientID(){
+        DataResult<String> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_THIRDBUSINESS_GETANJUKETOKEN, new Object(), result.getClass());
+        return result;
+    }
+
     public PagingResult<SearchCommunityResponse.Communities> SearchAnjkCommunity(SearchCommunityRequest searchCommunityRequest) {
 /*        RefreshTokenResponse refreshTokenResponse = getAnjkToken();
         if (refreshTokenResponse == null || refreshTokenResponse.refresh_token == null || Objects.equals(refreshTokenResponse.refresh_token, "")) {
             return PagingResult.Fail("token error");
         }*/
+        DataResult<String> result=getAnjkClientID();
+        if(result==null||result.getResultNo()!=0||result.getResult()==null){
+            return PagingResult.Fail("token error");
+        }
+
         Long timeSign = System.currentTimeMillis();
-        String str = appConfig.getAnjkClientID() + timeSign +"95b728c41579500e71a673a13e7c0b17";// refreshTokenResponse.refresh_token;
+        String str = appConfig.getAnjkClientID() + timeSign +result.getResult();//"95b728c41579500e71a673a13e7c0b17";// refreshTokenResponse.refresh_token;
         String tokenSign = DigestUtils.md5Hex(str);
         String url = String.format("%s?clientId=%s&timeSign=%s&tokenSign=%s&name=%s&size=50",HdcServiceUrls.URL_ANJK_SEARCHCOMMUNITY, appConfig.getAnjkClientID(), timeSign, tokenSign, searchCommunityRequest.getName());
         SearchCommunityResponse searchCommunityResponse = new SearchCommunityResponse();
