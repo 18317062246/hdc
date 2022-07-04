@@ -36,11 +36,6 @@ public class AuthorizedUserPo implements Serializable {
     private String departmentName;
     private String departmentNo;
 
-    private String employeeNo;
-    private String employeeName;
-    private String roleName;
-    private String departmentName;
-    private String departmentNo;
 
     /**
      * 密码
