@@ -10,11 +10,11 @@ public enum ResultCode  implements Serializable {
     /**
      * 全局异常
      **/
-    GlobalException(-2, "GlobalException"),
+    GlobalException(-2, "全局异常"),
     /**
      * 通用错误状态码
      **/
-    Fail(-1, "Server error"),
+    Fail(-1, "服务异常"),
 
     /**
      * 通用成功状态码
@@ -30,15 +30,15 @@ public enum ResultCode  implements Serializable {
     /**
      * 未授权
      **/
-    TokenIsNull(101, "token is null"),
+    TokenIsNull(101, "token不能为空"),
     /**
      * 未授权
      **/
-    CityIsNull(102, "cityid is null"),
+    CityIsNull(102, "cityid不能为空"),
     //服务异常
-    SERVICE_ERROR(110, "service error"),
+    SERVICE_ERROR(110, "服务异常"),
     //数据库处理异常
-    SERVICE_DB_ERROR(111, "db service error"),
+    SERVICE_DB_ERROR(111, "数据库异常"),
 
     /**
      * 用户不存在
