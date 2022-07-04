@@ -754,6 +754,7 @@
                                                    @click="addOrUpdateEstateAdvantage">保存</el-button>
                                         <el-button @click="cancelEditEstate(5)" v-if="isAddOrUpdateEstateAdvantage" size="mini">取消</el-button>
                                         <el-button type="danger" size="mini" @click="editEstate(5)" v-else>编辑</el-button>
+                                        <el-button type="danger" size="mini" @click="exportPDFEstateAdvantage">导出PDF</el-button>
                                     </div>
                                     <script id="editor" type="text/plain" style="width:1024px;height:500px;"></script>
                                 </el-tab-pane>
@@ -1663,7 +1664,7 @@
                 let datas = {
                     model
                 }
-                console.log(datas);
+                // console.log(datas);
                 const url = '/estatemanage/editEstate';
                 axios.post(url, datas).then(
                     response => {
@@ -2861,12 +2862,12 @@
                     }
                 ).catch(
                     response => {
-                        this.$message({
-                            message: '请求失败',
-                            type: 'error'
-                        });
+                        this.$message({message: '请求失败', type: 'error'});
                     },
                 );
+            },
+            exportPDFEstateAdvantage() {
+                window.open('/estatemanage/downLoadPdf?estateId='+this.estateId);
             },
             addOrUpdateEstateAdvantage() {
                 if(UE.getEditor('editor').getContent() == ''){
