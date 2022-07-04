@@ -9,7 +9,6 @@ import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.po.baseInfo.ErrorLogPo;
 import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.service.baseInfo.ErrorLogService;
-import com.hdc.service.service.dubbo.JwtAService;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.utils.SHA256Utils;
@@ -29,25 +28,38 @@ import java.util.List;
 @Activate(group = {Constants.CONSUMER, Constants.PROVIDER}, order = -30000)
 public class DubboArgsFilter implements Filter {
     //无需验证URL
-    private static List<String> returnUrl = Arrays.asList("login");
-
+    private static List<String> returnUrl = Arrays.asList("IAuthorizedUserDubboService.login");
+    private static volatile JwtInitProperties jwtInitProperties;
+    private static volatile ServiceAppConfig serviceAppConfig;
+    private static Object object=new Object();
     @Override
     public Result invoke(Invoker<?> invoker, Invocation invocation) throws RpcException {
-
+        if (jwtInitProperties == null) {
+            synchronized (object) {
+                if (jwtInitProperties == null) {
+                    jwtInitProperties = (JwtInitProperties) SpringUtil.getBean(JwtInitProperties.class);
+                }
+            }
+        }
+        if (serviceAppConfig == null) {
+            synchronized (object) {
+                if (serviceAppConfig == null) {
+                    serviceAppConfig = (ServiceAppConfig) SpringUtil.getBean(ServiceAppConfig.class);
+                }
+            }
+        }
         String serviceInterface = invoker.getUrl().getServiceInterface();
         String methodName = invocation.getMethodName();
+        RpcContext rpcContext = RpcContext.getContext();
         //A+
-        String atoken = RpcContext.getContext().getAttachment(ConstantUtils.ADUBBO_TOKEN);
+        String atoken = rpcContext.getAttachment(ConstantUtils.ADUBBO_TOKEN);
         //hdc
-        String token = RpcContext.getContext().getAttachment(ConstantUtils.WEB_TOKEN);
+        String token = rpcContext.getAttachment(ConstantUtils.WEB_TOKEN);
         //第三方
-        String thirdToken = RpcContext.getContext().getAttachment(ConstantUtils.HDC_TOKEN);
-        String thirdTime_Stamp = RpcContext.getContext().getAttachment(ConstantUtils.HDC_TOKEN_TIME_STAMP);
-        String thirdToken_Key = RpcContext.getContext().getAttachment(ConstantUtils.HDC_TOKEN_KEY);
-        JwtInitProperties jwtInitProperties = (JwtInitProperties) SpringUtil.getBean(JwtInitProperties.class);
-        ServiceAppConfig serviceAppConfig = (ServiceAppConfig) SpringUtil.getBean(ServiceAppConfig.class);
+        String thirdToken = rpcContext.getAttachment(ConstantUtils.HDC_TOKEN);
+        String thirdTime_Stamp = rpcContext.getAttachment(ConstantUtils.HDC_TOKEN_TIME_STAMP);
+        String thirdToken_Key = rpcContext.getAttachment(ConstantUtils.HDC_TOKEN_KEY);
         AuthUserUtils authUserUtils = (AuthUserUtils) SpringUtil.getBean(AuthUserUtils.class);
-
         if (serviceInterface.contains("IAPlusDubboService") || serviceInterface.contains("IADubboService")
                 || serviceInterface.contains("IThirdDubboService")) {
             //第三方认证
@@ -58,25 +70,25 @@ public class DubboArgsFilter implements Filter {
                 Long second = timeDifference / 1000;  //计算秒
                 if (second > 60 * 3) {
                     //验证三分钟
-                    throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+                    throw new RpcException(ResultCode.Unauthorized.getMessage());
                 }
                 if (thirdToken_Key.equals(serviceAppConfig.THIRD_AUTH_PUBLIC_KEY)) {
                     String authStr = SHA256Utils.getSHA256(serviceAppConfig.THIRD_AUTH_PRIVATE_KEY + "_" + thirdTime_Stamp);
                     if (authStr.equals(thirdToken)) {
                         return invokerHandler(invoker.invoke(invocation), invoker, invocation);
                     } else {
-                        throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+                        throw new RpcException(ResultCode.Unauthorized.getMessage());
                     }
                 }
-                throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+                throw new RpcException(ResultCode.Unauthorized.getMessage());
             }
-            throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+            throw new RpcException(ResultCode.TokenIsNull.getMessage());
         }
         try {
             log.info("DubboArgsFikter atoken ： " + atoken);
             //无需验证URL
             for (String str : returnUrl) {
-                if (methodName.contains(str)) {
+                if ((serviceInterface + "." + methodName).contains(str)) {
                     return invokerHandler(invoker.invoke(invocation), invoker, invocation);
                 }
             }
@@ -86,12 +98,12 @@ public class DubboArgsFilter implements Filter {
                 if (authUserUtils.checkAplusUserInfo(atoken)) {
                     return invokerHandler(invoker.invoke(invocation), invoker, invocation);
                 }
-                throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+                throw new RpcException(ResultCode.Unauthorized.getMessage());
             }
 
             //本项目验证
             if (StringUtils.isEmpty(token)) {
-                throw new RuntimeException(ResultCode.TokenIsNull.getCode().toString());
+                throw new RpcException(ResultCode.TokenIsNull.getMessage());
             }
             if (authUserUtils.checkUserInfo(token)) {
                 return invokerHandler(invoker.invoke(invocation), invoker, invocation);
@@ -100,7 +112,7 @@ public class DubboArgsFilter implements Filter {
         } catch (Exception ex) {
             throw ex;
         }
-        throw new RuntimeException(ResultCode.TokenIsNull.getCode().toString());
+        throw new RpcException(ResultCode.TokenIsNull.getMessage());
     }
 
     private Result invokerHandler(Result result, Invoker<?> invoker, Invocation invocation) {

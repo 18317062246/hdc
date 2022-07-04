@@ -25,7 +25,7 @@ public enum ResultCode  implements Serializable {
     /**
      * 未授权
      **/
-    Unauthorized(100, "Unauthorized"),
+    Unauthorized(100, "token身份验证失败"),
     APlusUnauthorized(104, "未配置权限"),
     /**
      * 未授权
