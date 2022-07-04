@@ -43,7 +43,7 @@ public class EstateFrameBuildingInfoView {
      * 竣工年份
      **/
     @DateTimeFormat(pattern = "yyyy-MM-dd")
-    @JsonFormat(pattern = "yyyy-MM-dd")
+    @JsonFormat(pattern = "yyyy")
     public Date completeYear;
 
 

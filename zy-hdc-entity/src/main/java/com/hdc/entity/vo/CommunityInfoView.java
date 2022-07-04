@@ -80,7 +80,7 @@ public class CommunityInfoView {
      * 竣工年代
      */
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd" , timezone = "GMT+8")
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy" , timezone = "GMT+8")
     private Date completeYear ;
 
     /**

@@ -1904,7 +1904,7 @@ var renderEstateFrameDetail = function (data) {
     $("#districtName").text(data.result.districtName);
     $("#zoneName").text(data.result.zoneName);
     $("#estateCode").text(data.result.estateCode);
-
+    $(document).attr("title",data.result.estateName+"楼盘框架栋座列表");
 }
 
 //楼盘框架详情
