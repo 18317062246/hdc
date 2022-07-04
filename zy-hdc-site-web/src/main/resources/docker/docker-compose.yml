@@ -1,14 +1,14 @@
 version: '2.3'
 services:
-  hdcwebsync:
-    image: docker.centaline.com.cn/zy-hdc-site-web:v1.1.1
+  hdcdubbowebsync:
+    image: harbor.centaline.com.cn/house730/zy-hdc-site-web:${IMAGE_VERSION}
     ports:
-      - 8038:8038
+      - ${HOST_PORT}:${HOST_PORT}
     environment:
-      profile: uat-sz
+      APOLLO_META: ${APOLLO_META}
+      appId: ${APP_ID}
+      appPort: ${HOST_PORT}
       JAVA_OPTS: -Xmx1g -Xmn512m -XX:+UseParallelGC
     mem_limit: 2gb
     memswap_limit: 2gb
     cpus: 3
-    volumes:
-      - /opt/data/hdc/jwt:/opt/data/hdc/jwt
