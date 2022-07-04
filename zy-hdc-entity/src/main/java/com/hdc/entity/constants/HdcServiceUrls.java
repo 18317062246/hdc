@@ -8,7 +8,7 @@ public class HdcServiceUrls {
 
     public static final String URL_AUTHORIZEDUSER_VERIFYPERMISSIONS="/authorizedUser/verifyPermissions";
 
-
+    public static final String URL_THIRDBUSINESS_GETANJUKETOKEN="/thirdbusiness/getAnjukeToken";
 
     /** 行政区搜索 */
     public static final String URL_DICTIONARY_SEARCH_DISTRICT = "/district/searchDistrict";
