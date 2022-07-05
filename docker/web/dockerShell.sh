@@ -1,7 +1,7 @@
 #!/bin/bash
-version=${1:-""}
 docker build -t zy-hdc-site-web:v$version .;
 docker tag zy-hdc-site-web:v$version harbor.centaline.com.cn/house730/zy-hdc-site-web:v$version;
+docker login --username $username --password $password https://harbor.centaline.com.cn
 docker push harbor.centaline.com.cn/house730/zy-hdc-site-web:v$version;
 current_time=$(date  +%Y%m%d-%H%M%S);
 echo '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~完成时间'${current_time}'~~~~版本号为'$version '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~'
