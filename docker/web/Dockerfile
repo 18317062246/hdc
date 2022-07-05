@@ -1,7 +1,7 @@
 FROM openjdk:8
 ENV TZ=Asia/Shanghai
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
-ADD zy-hdc-site-web/target/zy-hdc-site-web-${jar-version}-SNAPSHOT.jar zy-hdc-site-web.jar
+ADD zy-hdc-site-web/target/zy-hdc-site-web-0.0.2-SNAPSHOT.jar zy-hdc-site-web.jar
 ENV JAVA_OPTS ""
 ENV JMX_OPTS ""
 ENV APOLLO_META ""
