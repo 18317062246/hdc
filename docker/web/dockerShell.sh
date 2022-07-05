@@ -1,4 +1,5 @@
 #!/bin/bash
+version=${1:-""}
 docker build -t zy-hdc-site-web:v$version .;
 docker tag zy-hdc-site-web:v$version harbor.centaline.com.cn/house730/zy-hdc-site-web:v$version;
 docker push harbor.centaline.com.cn/house730/zy-hdc-site-web:v$version;

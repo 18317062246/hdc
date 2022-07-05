@@ -1,4 +1,5 @@
 #!/bin/bash
+version=${1:-""}
 docker build -t hdc-java-service:v$version .;
 docker tag hdc-java-service:v$version harbor.centaline.com.cn/house730/hdc-java-service:v$version;
 docker push harbor.centaline.com.cn/house730/hdc-java-service:v$version;
