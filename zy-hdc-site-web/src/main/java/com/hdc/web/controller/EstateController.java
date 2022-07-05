@@ -224,6 +224,7 @@ public class EstateController {
                          @RequestParam("imageType") int imageType) throws IOException {
         List<String> imgPaths = new ArrayList<>();
         if (imageType == 1) {
+            // 户型图
             GetHouseTypeImgReguest reguest = new GetHouseTypeImgReguest();
             reguest.setEstateId(estateId);
             DataResult<List<HouseTypeImgPo>> result = estateService.getHouseTypeImg(reguest);
@@ -231,9 +232,10 @@ public class EstateController {
             List<HouseTypeImgPo> houseTypeImgPos = JSONArray.parseArray(imagesStr, HouseTypeImgPo.class);
             imgPaths = houseTypeImgPos.stream().map(HouseTypeImgPo::getImgPath).collect(Collectors.toList());
         } else {
-            GetEstateImgReguest reguest = new GetEstateImgReguest();
-            reguest.setEstateId(estateId);
-            DataResult<List<EstateImgPo>> houseTypeImgPos = estateService.getEstateImg(reguest);
+            GetEstateImgReguest imgRequest = new GetEstateImgReguest();
+            imgRequest.setEstateId(estateId);
+            imgRequest.setImgType(imageType);
+            DataResult<List<EstateImgPo>> houseTypeImgPos = estateService.getEstateImg(imgRequest);
             String imagesStr = JSON.toJSONString(houseTypeImgPos.getResult());
             List<EstateImgPo> estateImgPos = JSONArray.parseArray(imagesStr, EstateImgPo.class);
             imgPaths = estateImgPos.stream().map(EstateImgPo::getImgPath).collect(Collectors.toList());
@@ -247,7 +249,7 @@ public class EstateController {
         // 压缩包文件名
         SimpleDateFormat fileZipName = new SimpleDateFormat("yyyyMMddhhmmss");
         // 下载文件时候防止显示中文乱码 指定文件类型 .zip
-        String imageString = imageType == 1 ? "户型图" : "小区图";
+        String imageString = imageType == 1 ? "户型图" : imageType == 25 ? "小区图" : "平面图";
         response.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(fileZipName.format(new Date()).concat(imageString) + ".zip", "UTF-8"));
         ZipUtils.getZipFile(IOUtils.getByte(imgPaths), response.getOutputStream());
     }
