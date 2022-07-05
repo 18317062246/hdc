@@ -28,4 +28,6 @@ public class AppConfig {
     private String anjkCilentSecret;
     @Value("${hdc.anjk.clientID}")
     private String anjkClientID;
+    @Value("${hdc.login.url}")
+    private String loginUrl;
 }

@@ -46,7 +46,8 @@ public class UserController {
 
     @PostMapping("/logout")
     @ResponseBody
-    public void logout(HttpServletRequest request, HttpServletResponse response) {
+    public DataResult<String> logout(HttpServletRequest request, HttpServletResponse response) {
+        DataResult<String> result = new DataResult<String>();
         request.getSession().invalidate();
         Cookie cookie = new Cookie(ConstantUtils.A_TOKEN,null);
         cookie.setMaxAge(0);
@@ -55,6 +56,8 @@ public class UserController {
         cookie1.setMaxAge(0);
         cookie1.setPath("/");
         response.addCookie(cookie1);
+        result.setResult(appConfig.getLoginUrl());
+        return result;
     }
 
 }
