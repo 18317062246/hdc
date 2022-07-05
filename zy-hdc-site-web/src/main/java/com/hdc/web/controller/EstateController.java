@@ -256,11 +256,11 @@ public class EstateController {
      * 楼盘优势导出PDF
      * */
     @RequestMapping(value = "/downLoadPdf", method = RequestMethod.GET)
-    public ResponseEntity<byte[]> downLoadPdf(@RequestParam("estateId") int estateId) {
+    public ResponseEntity<byte[]> downLoadPdf(@RequestParam("estateId") int estateId, @RequestParam("estateName") String estateName) {
         ResponseEntity<byte[]> responseEntity = null;
         try {
             HttpHeaders headers = new HttpHeaders();
-            String filename = new String("楼盘优势.pdf".getBytes("utf-8"), "iso-8859-1");
+            String filename = new String(estateName.concat("楼盘优势.pdf").getBytes("utf-8"), "iso-8859-1");
             headers.setContentDispositionFormData("attachment", filename);
             headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
             GetEstateAdvantageRequest getEstateAdvantageRequest = new GetEstateAdvantageRequest();

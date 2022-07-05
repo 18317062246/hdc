@@ -389,17 +389,19 @@
                                             </el-col>
                                             <el-col :span="5">
                                                 <el-form-item label="空调计费方式:">
-                                                    <el-select v-model="estateFrom.uplinkInfo.airFeeType" clearable placeholder="请选择">
-                                                        <el-option
-                                                                v-for="item in airFeeTypeOptions"
-                                                                :key="item.itemID"
-                                                                :label="item.itemName"
-                                                                :value="item.itemID">
-                                                        </el-option>
-                                                    </el-select>
-                                                    <el-input type="number" min="0" v-model="estateFrom.uplinkInfo.airFeeDesc">
-                                                        <template slot="append">元/度</template>
-                                                    </el-input>
+                                                    <div  style="display: flex">
+                                                        <el-select v-model="estateFrom.uplinkInfo.airFeeType" clearable placeholder="请选择" style="width: 40%;margin-right: 5px">
+                                                            <el-option
+                                                                    v-for="item in airFeeTypeOptions"
+                                                                    :key="item.itemID"
+                                                                    :label="item.itemName"
+                                                                    :value="item.itemID">
+                                                            </el-option>
+                                                        </el-select>
+                                                        <el-input type="number" min="0" v-model="estateFrom.uplinkInfo.airFeeDesc" style="width: 60%">
+                                                            <template slot="append">元/度</template>
+                                                        </el-input>
+                                                    </div>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
@@ -2867,7 +2869,7 @@
                 );
             },
             exportPDFEstateAdvantage() {
-                window.open('/estatemanage/downLoadPdf?estateId='+this.estateId);
+                window.open('/estatemanage/downLoadPdf?estateId='+this.estateId+'&&estateName='+this.estateFrom.estateName);
             },
             addOrUpdateEstateAdvantage() {
                 if(UE.getEditor('editor').getContent() == ''){

@@ -48,10 +48,13 @@ public class UserController {
     @ResponseBody
     public void logout(HttpServletRequest request, HttpServletResponse response) {
         request.getSession().invalidate();
-        Cookie cookie = new Cookie(ConstantUtils.WEB_TOKEN,null);
+        Cookie cookie = new Cookie(ConstantUtils.A_TOKEN,null);
         cookie.setMaxAge(0);
         cookie.setPath("/");
-        response.addCookie(cookie);
+        Cookie cookie1 = new Cookie(ConstantUtils.WEB_TOKEN,null);
+        cookie1.setMaxAge(0);
+        cookie1.setPath("/");
+        response.addCookie(cookie1);
     }
 
 }
