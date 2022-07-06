@@ -85,7 +85,7 @@ var renderCommunityDetail = function (data) {
 }
 
 var render=function (data){
-    $(document).attr("title",data.result.estateName+"楼盘框架编辑");
+    $(document).attr("title",data.result.estateName+$(document).attr("title"));
 
     $("#estateAlias").val(data.result.estateAlias);
     $("#webEstateName").val(data.result.webEstateName);

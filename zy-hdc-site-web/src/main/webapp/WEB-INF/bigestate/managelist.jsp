@@ -88,7 +88,7 @@
                                 <th>房间数</th>
                                 <th>登记时间</th>
                                 <th>更新时间</th>
-                                <th>维护人</th>
+                                <th>更新人</th>
 <%--                                <th>操作</th>--%>
                             </tr>
                             </thead>
@@ -179,7 +179,7 @@
                     <td>{{= businessDistrictName}}</td>
                     <td>{{= businessZoneName}}</td>
                     <td>{{= detailAddress}}</td>
-                    <td><a class='edit' href="/hdc/estateframe/manage/list?estateID={{= estateID}}">{{= estateNum}}</a></td>
+                    <td><a class='edit' target="_blank" href="/hdc/estateframe/manage/list?estateID={{= estateID}}">{{= estateNum}}</a></td>
                     <td>{{= buildingNum}}</td>
                     <td>{{= houseNum}}</td>
                     <td>{{= createTime}}</td>
