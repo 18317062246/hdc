@@ -61,9 +61,13 @@ public class MyInterceptor implements HandlerInterceptor {
         }
 
         Cookie[] cookies = request.getCookies();
-        if (request.getRequestURI().equals("/")) {
+        if (request.getRequestURI().equals("/") ) {
             httpServletResponse.sendRedirect("/login");
             return false;
+        }
+        if (request.getRequestURI().equals("/login"))
+        {
+            return true;
         }
         String token = null;
         //A+ token
