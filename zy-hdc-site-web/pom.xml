@@ -146,18 +146,13 @@
         <resources>
             <resource>
                 <directory>src/main/webapp</directory>
-                <targetPath>/META-INF/resources</targetPath>
+                <targetPath>META-INF/resources</targetPath>
                 <includes>
                     <include>**/**</include>
                 </includes>
-                <filtering>false</filtering>
             </resource>
             <resource>
                 <directory>src/main/resources</directory>
-                <includes>
-                    <include>**/**</include>
-                </includes>
-                <filtering>false</filtering>
             </resource>
             <!-- 关键配置 -->
             <resource>
@@ -166,7 +161,6 @@
                 <includes>
                     <include>**/**</include>
                 </includes>
-                <filtering>false</filtering>
             </resource>
         </resources>
         <plugins>
