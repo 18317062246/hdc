@@ -3,6 +3,7 @@ package com.hdc.service.dao.estate;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.hdc.entity.dto.request.estate.GetEstateImgReguest;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.constants.HDCEnumConstants;
 import com.hdc.entity.dto.ResultCode;
@@ -228,8 +229,8 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     /**
      * 根据楼盘id获取楼盘小区图片 栋座图片信息
      */
-    public List<EstateImgPo> getEstateImgByEstateId(Integer estateId) {
-        return estateMapper.getEstateImgByEstateId(estateId);
+    public List<EstateImgPo> getEstateImgByEstateId(GetEstateImgReguest estateImgRequest) {
+        return estateMapper.getEstateImgByEstateId(estateImgRequest);
     }
     /**
      * 根据楼盘id获取楼盘小区图片 栋座图片信息

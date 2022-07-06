@@ -131,7 +131,9 @@
                 this.pickedIndex = data;
                 console.log(data)
             },
-
+            userLogout() {
+                userLogout();
+            },
             jumpUrl(index) {
                 // 跳转
                 switch (index) {

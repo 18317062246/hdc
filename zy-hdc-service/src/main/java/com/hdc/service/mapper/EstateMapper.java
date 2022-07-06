@@ -1,5 +1,6 @@
 package com.hdc.service.mapper;
 
+import com.hdc.entity.dto.request.estate.GetEstateImgReguest;
 import com.hdc.entity.po.building.BatchBuildingFloorPo;
 import com.hdc.entity.po.criteria.EstateCriteria;
 import com.hdc.entity.po.enumItem.EnumItemPo;
@@ -53,7 +54,7 @@ public interface EstateMapper {
     /**
      * 根据楼盘id获取楼盘小区图片 栋座图片信息
      */
-    List<EstateImgPo> getEstateImgByEstateId(Integer estateId);
+    List<EstateImgPo> getEstateImgByEstateId(GetEstateImgReguest estateImgRequest);
 
     List<EstateImgPo> getEstateImgByAPlusID(String aPlusID);
 

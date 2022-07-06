@@ -12,4 +12,10 @@ public class GetEstateImgReguest {
      * 楼盘ID
      **/
     public Integer estateId;
+
+    /**
+     * 39	FloorImgType	平层图
+     * 25	EstateImgType	小区图
+     * */
+    public Integer imgType;
 }

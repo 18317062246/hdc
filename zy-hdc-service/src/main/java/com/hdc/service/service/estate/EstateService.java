@@ -511,7 +511,9 @@ public class EstateService {
         if (request.getEstateImg() == null || request.getEstateImg().getEstateID() == null) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
-        List<EstateImgPo> imgPos = estateDao.getEstateImgByEstateId(request.getEstateImg().getEstateID());
+        GetEstateImgReguest imgRequest = new GetEstateImgReguest();
+        imgRequest.setEstateId(request.getEstateImg().getEstateID());
+        List<EstateImgPo> imgPos = estateDao.getEstateImgByEstateId(imgRequest);
         imgPos.add(request.getEstateImg());
         Integer result = estateDao.batchInsertEstateImg(request.getEstateImg().getEstateID(), request.estateImg.getImgType(), imgPos);
         operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage, OpertionTypeEnum.Add,
@@ -524,7 +526,7 @@ public class EstateService {
      * 根据楼盘id获取小区图 栋座图
      */
     public List<EstateImgPo> getEstateImg(GetEstateImgReguest request) {
-        return estateDao.getEstateImgByEstateId(request.getEstateId());
+        return estateDao.getEstateImgByEstateId(request);
     }
 
     /**
