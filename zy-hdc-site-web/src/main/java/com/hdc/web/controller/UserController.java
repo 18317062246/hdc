@@ -14,6 +14,8 @@ import javax.annotation.Resource;
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import java.util.Arrays;
+import java.util.List;
 
 @Controller
 @RequestMapping("User")
@@ -48,15 +50,21 @@ public class UserController {
     @ResponseBody
     public DataResult<String> logout(HttpServletRequest request, HttpServletResponse response) {
         DataResult<String> result = new DataResult<String>();
-        request.getSession().invalidate();
-        Cookie cookie = new Cookie(ConstantUtils.A_TOKEN,null);
-        cookie.setMaxAge(0);
-        cookie.setPath("/");
-        Cookie cookie1 = new Cookie(ConstantUtils.WEB_TOKEN,null);
-        cookie1.setMaxAge(0);
-        cookie1.setPath("/");
-        response.addCookie(cookie1);
+        // 获取配置文件退出登录的URL
         result.setResult(appConfig.getLoginUrl());
+        // 获取配置文件需要删除的cookieNames
+        List<String> cookieNames = Arrays.asList(appConfig.getCookieName().split(","));
+        Cookie[] cookies = request.getCookies();
+        if (cookies != null) {
+            for (int i = 0; i < cookies.length; i++) {
+                if (cookieNames.contains(cookies[i].getName())) {
+                    cookies[i].setMaxAge(0);
+                    cookies[i].setPath("/");
+                    cookies[i].setDomain(appConfig.getCookieDomain());
+                    response.addCookie(cookies[i]);
+                }
+            }
+        }
         return result;
     }
 

@@ -583,7 +583,7 @@
                                                     <el-radio-button label="平层图"></el-radio-button>
                                                 </el-radio-group>
                                         </el-col>
-                                        <el-col :span="8">
+                                        <el-col :span="8" :push="3">
                                             <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="downLoadZip">下载</el-button>
                                             <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="addUploadImage">新增</el-button>
                                             <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="editEstate(4)">编辑</el-button>
