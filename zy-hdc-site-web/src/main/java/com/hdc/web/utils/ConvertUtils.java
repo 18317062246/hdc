@@ -273,6 +273,7 @@ public class ConvertUtils {
             view.setEstateName(model.getEstateName());
             view.setCertName(model.getCertName());
             view.setDistrictName(model.getDistrictName());
+            view.setBusinessDistrictName(model.getBusinessDistrictName());
             view.setZoneName(model.getZoneName());
             view.setEstateCode(model.getEstateCode());
             view.setEstateAlias(model.getEstateAlias());

@@ -36,7 +36,7 @@ public class EstateFrameDetailView {
      * 竣工年代
      */
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd" , timezone = "GMT+8")
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy" , timezone = "GMT+8")
     public Date completeYear ;
 
     /**
@@ -74,6 +74,8 @@ public class EstateFrameDetailView {
     private String certName ;
 
     private String districtName;
+
+    public String businessDistrictName;
 
     /**
      * 地理片区名称

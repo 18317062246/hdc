@@ -79,7 +79,14 @@ public class EstateFrameService {
         }
         return result ;
     }
-    public DataResult<Boolean> batchGenerateBuilding(@RequestBody BatchGenerateBuildingRequest request){
+
+    public DataResult<Boolean> batchSetLockBuilding(BatchSetLockBuildingRequest request){
+        DataResult<Boolean> result = new DataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_BATCHSETLOCKBUILDING, request, result.getClass());
+        return result;
+    }
+
+    public DataResult<Boolean> batchGenerateBuilding(BatchGenerateBuildingRequest request){
         DataResult<Boolean> result = new DataResult<>();
         result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_BATCHGENERATEBUILDING, request, result.getClass());
         return result;

@@ -29,6 +29,32 @@ $(function () {
 
     queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
 
+    //批量锁定栋座
+    $("body").on("click", "#batchLockBuilding", function (e) {
+        var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseEstateFrameBuilding");
+        cbxButtonAjax(e.target, checked, function (item) {
+            return parseInt(item.attr("buildingID"));
+        }, function (ids, callback) {
+            ajaxDataResult($, "/estateframe/building/batchlock", {"buildingIds": ids,"denyAdd": true,"denyDelete": true}, function (data) {
+                queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                callback();
+            })
+        })
+    })
+
+    $("body").on("click", "#batchUnLockBuilding", function (e) {
+        var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseEstateFrameBuilding");
+        cbxButtonAjax(e.target, checked, function (item) {
+            return parseInt(item.attr("buildingID"));
+        }, function (ids, callback) {
+            ajaxDataResult($, "/estateframe/building/batchlock", {"buildingIds": ids,"denyAdd": false,"denyDelete": false}, function (data) {
+                queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                callback();
+            })
+        })
+    })
+
+
     //批量编辑栋座
     $(".batchEditBuilding").click(function (e) {
         var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseEstateFrameBuilding");
@@ -1901,7 +1927,7 @@ var bindSelectStairType=function (sname) {
 var renderEstateFrameDetail = function (data) {
     $("#estateName").text(data.result.estateName);
     $("#estateFrameDetailCertName").text(data.result.certName);
-    $("#districtName").text(data.result.districtName);
+    $("#districtName").text(data.result.businessDistrictName);
     $("#zoneName").text(data.result.zoneName);
     $("#estateCode").text(data.result.estateCode);
     $(document).attr("title",data.result.estateName+"楼盘框架栋座列表");

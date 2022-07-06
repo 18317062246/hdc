@@ -638,7 +638,7 @@ var bindDate=function (idf,callback,type){
         //执行一个laydate实例
         laydate.render({
             elem: idf, //指定元素
-            type:(!type==true)?"date":type
+            type:(!type==true)?"year":type
         });
         if(callback!=null){
             callback();

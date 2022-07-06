@@ -33,7 +33,7 @@
 
                         <div class="title">
                             <div class="one-font">
-                                <span>城区：<span id="districtName"></span></span>
+                                <span>行政区：<span id="districtName"></span></span>
                                 <span class="loupanNo">地理片区：<span id="zoneName"></span></span>
                                 <span class="loupanNo">楼盘编号：<span id="estateCode"></span></span>
                             </div>
@@ -49,7 +49,8 @@
                             </form>
 
                             <div id="main-bottom-btns-edit" class="batchEditBuilding">批量编辑</div>
-
+                            <div id="batchLockBuilding" >批量锁定</div>
+                            <div id="batchUnLockBuilding" >批量解锁</div>
                             <div id="transferEstateBuilding" onclick="transferbuilding(this)">转移</div>
                             <div id="mergeEstateBuilding" onclick="mergebuilding(this)">合并</div>
                             <div id="delEstateBuilding">删除</div>

@@ -318,6 +318,9 @@ body {
     display: flex;
     margin-left: 13px;
     padding-top: 15px;
+
+}
+.main-bottom-btns div{
     cursor: pointer;
 }
 .arrow{
@@ -417,6 +420,36 @@ body {
 }
 
 #transferEstateBuilding{
+    width: 56px;
+    height: 26px;
+    margin-right: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+}
+
+#batchLockBuilding{
+    width: 56px;
+    height: 26px;
+    margin-right: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+}
+
+#batchUnLockBuilding{
     width: 56px;
     height: 26px;
     margin-right: 10px;
