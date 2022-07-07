@@ -70,6 +70,7 @@ $(function () {
 
 
 var renderCommunityDetail = function (data) {
+    $(document).attr("title",data.result.estateName+$(document).attr("title"));
     $("#estateName").val(data.result.estateName);
     $("#estateAlias").val(data.result.estateAlias);
     $("#completeYear").val(data.result.completeYear);

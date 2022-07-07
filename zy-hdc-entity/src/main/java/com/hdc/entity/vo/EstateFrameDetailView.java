@@ -8,14 +8,13 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
 @Data
 @NoArgsConstructor
-public class EstateFrameDetailView implements Serializable {
+public class EstateFrameDetailView {
 
 
     private Integer estateID;
@@ -37,7 +36,7 @@ public class EstateFrameDetailView implements Serializable {
      * 竣工年代
      */
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(pattern = JwtConstants.DATE_YMD_FORMAT)
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy" , timezone = "GMT+8")
     public Date completeYear ;
 
     /**
@@ -75,6 +74,8 @@ public class EstateFrameDetailView implements Serializable {
     private String certName ;
 
     private String districtName;
+
+    public String businessDistrictName;
 
     /**
      * 地理片区名称

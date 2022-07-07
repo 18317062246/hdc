@@ -638,7 +638,9 @@
 	</select>
 
   <!--根据楼盘id 获取楼盘 小区图 栋座图-->
-  <select id="getEstateImgByEstateId" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.estate.EstateImgPo" >
+  <select id="getEstateImgByEstateId"
+          parameterType="com.hdc.entity.dto.request.estate.GetEstateImgReguest"
+          resultType="com.hdc.entity.po.estate.EstateImgPo" >
     SELECT [EstateImgID]
             ,E.[EstateID]
             ,E.[BuildingID]
@@ -654,9 +656,12 @@
             ,E.[CreateTime]
             ,E.[UpdateTime]
     FROM  [EST_EstateImg] AS E
-      LEFT JOIN [EST_Building] AS B ON E.[BuildingID] = B.[BuildingID]
-    WHERE E.[IsDelete] = 0 AND  E.EstateID =#{value}
-    </select>
+    LEFT JOIN [EST_Building] AS B ON E.[BuildingID] = B.[BuildingID]
+    WHERE E.[IsDelete] = 0 AND E.EstateID = #{estateId}
+    <if test="imgType!=null and estateId!=0">
+      AND ImgType = #{imgType}
+    </if>
+  </select>
 
   <!--根据楼盘id 获取楼盘 小区图 栋座图-->
   <select id="getEstateImgByAPlusID" parameterType="java.lang.String" resultType="com.hdc.entity.po.estate.EstateImgPo" >

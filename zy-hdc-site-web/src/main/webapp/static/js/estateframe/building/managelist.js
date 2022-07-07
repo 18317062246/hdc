@@ -29,6 +29,32 @@ $(function () {
 
     queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
 
+    //批量锁定栋座
+    $("body").on("click", "#batchLockBuilding", function (e) {
+        var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseEstateFrameBuilding");
+        cbxButtonAjax(e.target, checked, function (item) {
+            return parseInt(item.attr("buildingID"));
+        }, function (ids, callback) {
+            ajaxDataResult($, "/estateframe/building/batchlock", {"buildingIds": ids,"denyAdd": true,"denyDelete": true}, function (data) {
+                queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                callback();
+            })
+        })
+    })
+
+    $("body").on("click", "#batchUnLockBuilding", function (e) {
+        var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseEstateFrameBuilding");
+        cbxButtonAjax(e.target, checked, function (item) {
+            return parseInt(item.attr("buildingID"));
+        }, function (ids, callback) {
+            ajaxDataResult($, "/estateframe/building/batchlock", {"buildingIds": ids,"denyAdd": false,"denyDelete": false}, function (data) {
+                queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                callback();
+            })
+        })
+    })
+
+
     //批量编辑栋座
     $(".batchEditBuilding").click(function (e) {
         var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseEstateFrameBuilding");
@@ -1207,7 +1233,7 @@ $(function () {
                 skin: 'layui-layer-demo', //样式类名
                 anim: 2,
                 scrollbar: false,
-                area: ['470px', '490px'],
+                area: ['470px', '540px'],
                 content: $(".batchEditHtml").html()
             });
 
@@ -1245,7 +1271,7 @@ $(function () {
                 buttonConfirmAjax($("#editEstateFrameBuildingDetail"), function (callback) {
                     queryEstateFrameBuildingDetail(buildingID, function (estateFrameBuildingDetail) {
                         console.log("aaaa"+estateFrameBuildingDetail.result.buildingType+"bbbb"+estateFrameBuildingDetail.result.stairType)
-                        data.field["buildingType"]=estateFrameBuildingDetail.result.buildingType;
+                        //data.field["buildingType"]=estateFrameBuildingDetail.result.buildingType;
                         data.field["stairType"]=estateFrameBuildingDetail.result.stairType;
 
                         var list = [];
@@ -1799,6 +1825,9 @@ var renderEstateFrameBuildingDetail = function (data) {
     $("#roomNoRule").val(data.result.roomNoRule);
     $('#cbxDenyAdd').prop("checked", data.result.cbxDenyAdd);
     $('#cbxDenyDelete').prop("checked", data.result.cbxDenyDelete);
+    $("#elevatorNumber").val(data.result.elevatorNumber);
+    $("#elevatorRoomNumber").val(data.result.elevatorRoomNumber);
+    $("#buildingType").val(data.result.buildingType);
 
     layui.use('form', function () {
         var form = layui.form;
@@ -1898,10 +1927,10 @@ var bindSelectStairType=function (sname) {
 var renderEstateFrameDetail = function (data) {
     $("#estateName").text(data.result.estateName);
     $("#estateFrameDetailCertName").text(data.result.certName);
-    $("#districtName").text(data.result.districtName);
+    $("#districtName").text(data.result.businessDistrictName);
     $("#zoneName").text(data.result.zoneName);
     $("#estateCode").text(data.result.estateCode);
-
+    $(document).attr("title",data.result.estateName+"楼盘框架栋座列表");
 }
 
 //楼盘框架详情

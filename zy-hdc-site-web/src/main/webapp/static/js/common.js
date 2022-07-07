@@ -497,3 +497,19 @@ function searchEnumItemByEnumName(enumName) {
     })
 }
 
+function userLogout() {
+    let datas = {
+    }
+    const url = '/User/logout';
+    axios.post(url, datas).then(
+        response => {
+            const data = response.data;
+            location.href = data.result;
+        }
+    ).catch(
+        response => {
+            this.$message.error('请求失败');
+        },
+    );
+}
+

@@ -318,6 +318,9 @@ body {
     display: flex;
     margin-left: 13px;
     padding-top: 15px;
+
+}
+.main-bottom-btns div{
     cursor: pointer;
 }
 .arrow{
@@ -417,6 +420,36 @@ body {
 }
 
 #transferEstateBuilding{
+    width: 56px;
+    height: 26px;
+    margin-right: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+}
+
+#batchLockBuilding{
+    width: 56px;
+    height: 26px;
+    margin-right: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+}
+
+#batchUnLockBuilding{
     width: 56px;
     height: 26px;
     margin-right: 10px;
@@ -1023,6 +1056,21 @@ body {
     left: 93%;
 }
 
+.square3{
+    border-radius: 0 6px 6px 0;
+    width: 40px;
+    height: 26px;
+    background: #F3F3F3;
+    border: 1px solid #E0E0E0;
+    text-align: center;
+    line-height: 26px;
+    font-size: 13px;
+    margin-top: 4px;
+    position: absolute;
+    top: 35%;
+    left: 97%;
+}
+
 .square2{
     /* display: inline; */
     border-radius: 0 6px 6px 0;
@@ -1035,8 +1083,8 @@ body {
     font-size: 13px;
     margin-top: 4px;
     position: absolute;
-    top: 36%;
-    left: 100%;
+    top: 37%;
+    left: 97%;
 }
 #inputStyleTwo {
     width: 338px !important;
@@ -1394,6 +1442,12 @@ body {
 
 .bjlc .layui-form-select{
     width: 300px !important;
+}
+
+.bjdz  .layui-form-select{
+    width: 160px !important;
+    margin-left: 21px;
+    margin-top: 3px;
 }
 
 .layui-form-select{

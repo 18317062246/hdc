@@ -90,6 +90,12 @@ public class EstateFrameController {
         return "estateframe/building/managelist";
     }
 
+    @PostMapping("/building/batchlock")
+    @ResponseBody
+    public DataResult<Boolean> batchSetLockBuilding(@RequestBody BatchSetLockBuildingRequest request) {
+        return estateFrameService.batchSetLockBuilding(request);
+    }
+
     @PostMapping("/building/batchGenerate")
     @ResponseBody
     public DataResult<Boolean> batchGenerateBuilding(@RequestBody BatchGenerateBuildingRequest request) {

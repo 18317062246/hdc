@@ -17,7 +17,7 @@
             <el-container>
                 <div class="layui-body" style="left: 0px">
 
-                    <div id="font-one">新增大盘</div>
+                    <div id="font-one">${Title}</div>
                     <form class="layui-form" action="">
                         <!-- 新增&编辑部分 -->
                         <div class="main-content">
@@ -158,19 +158,8 @@
                 this.pickedIndex = data;
                 console.log(data)
             },
-            userLogout(){
-                let datas = {
-                }
-                const url = '/User/logout';
-                axios.post(url, datas).then(
-                    response => {
-                        location.href = "/login";
-                    }
-                ).catch(
-                    response => {
-                        alert('请求失败');
-                    },
-                );
+            userLogout() {
+                userLogout();
             },
             jumpUrl(index) {
                 // 跳转

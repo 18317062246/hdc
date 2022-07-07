@@ -134,19 +134,8 @@
                 this.pickedIndex = data;
                 console.log(data)
             },
-            userLogout(){
-                let datas = {
-                }
-                const url = '/User/logout';
-                axios.post(url, datas).then(
-                    response => {
-                        location.href = "/login";
-                    }
-                ).catch(
-                    response => {
-                        alert('请求失败');
-                    },
-                );
+            userLogout() {
+                userLogout();
             },
             jumpUrl(index) {
                 // 跳转
@@ -195,7 +184,7 @@
                 <td>{{= businessZoneName}}</td>
                 <td>{{= detailAddress}}</td>
                 <td>{{= type}}</td>
-                <td><a  class='edit' href="/hdc/estateframe/building/manage/list?estateID={{= estateID}}">{{= buildingNum}}</a></td>
+                <td><a  class='edit' target=”_blank” href="/hdc/estateframe/building/manage/list?estateID={{= estateID}}">{{= buildingNum}}</a></td>
                 <td>{{= roomNum}}</td>
                 <td>{{= isLock}}</td>
                 <td>{{= houseTypeImgNum}}/{{= imgNum}}</td>

@@ -8,7 +8,7 @@ public class HdcServiceUrls {
 
     public static final String URL_AUTHORIZEDUSER_VERIFYPERMISSIONS="/authorizedUser/verifyPermissions";
 
-
+    public static final String URL_THIRDBUSINESS_GETANJUKETOKEN="/thirdbusiness/getAnjukeToken";
 
     /** 行政区搜索 */
     public static final String URL_DICTIONARY_SEARCH_DISTRICT = "/district/searchDistrict";
@@ -158,6 +158,8 @@ public class HdcServiceUrls {
     public static final String URL_BUILDING_BATCHTANSFERBUILDING= "/building/batchTransferBuilding";
 
     public static final String URL_BUILDING_BATCHGENERATEBUILDING=       "/building/batchGenerateBuilding";
+
+    public static final String URL_BUILDING_BATCHSETLOCKBUILDING="/building/batchSetLockBuilding";
 
     public static final String URL_BUILDING_UPDATEBUILDINGCOMPLETEYEAR = "/building/updateBuildingCompleteYear";
 

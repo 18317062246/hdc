@@ -6,12 +6,11 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import java.io.Serializable;
 import java.util.Date;
 
 @Data
 @NoArgsConstructor
-public class EstateFrameBuildingInfoView implements Serializable {
+public class EstateFrameBuildingInfoView {
 
 
     private Long buildingID;
@@ -43,8 +42,8 @@ public class EstateFrameBuildingInfoView implements Serializable {
     /**
      * 竣工年份
      **/
-    @DateTimeFormat(pattern = JwtConstants.DATE_YMD_FORMAT)
-    @JsonFormat(pattern = JwtConstants.DATE_YMD_FORMAT)
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    @JsonFormat(pattern = "yyyy")
     public Date completeYear;
 
 

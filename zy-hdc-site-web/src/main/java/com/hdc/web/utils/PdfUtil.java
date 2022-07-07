@@ -6,8 +6,9 @@ package com.hdc.web.utils;
  
 import java.io.ByteArrayOutputStream;
 import java.io.FileNotFoundException;
- 
+
 import com.itextpdf.text.pdf.BaseFont;
+import org.springframework.core.io.ClassPathResource;
 import org.xhtmlrenderer.pdf.ITextFontResolver;
 import org.xhtmlrenderer.pdf.ITextRenderer;
  
@@ -31,7 +32,8 @@ public class PdfUtil {
             ITextRenderer renderer = new ITextRenderer();
             //解决中文不显示问题
             ITextFontResolver fontResolver = renderer.getFontResolver();
-            fontResolver.addFont(PdfUtil.class.getClass().getResource("/fonts/simsun.ttf").getPath(), BaseFont.IDENTITY_H, BaseFont.NOT_EMBEDDED);
+            ClassPathResource resource = new ClassPathResource("/fonts/simsun.ttf");
+            fontResolver.addFont(resource.getURL().toString(), BaseFont.IDENTITY_H, BaseFont.NOT_EMBEDDED);
             renderer.setDocumentFromString(htmlContent);
             renderer.layout();
             ByteArrayOutputStream outputStream = new ByteArrayOutputStream();

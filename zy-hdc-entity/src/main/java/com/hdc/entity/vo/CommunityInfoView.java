@@ -6,12 +6,11 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import java.io.Serializable;
 import java.util.Date;
 
 @Data
 @NoArgsConstructor
-public class CommunityInfoView implements Serializable {
+public class CommunityInfoView {
     public CommunityInfoView(Integer _estateID, String _estateName, Integer _estateSchoolNum){
         estateName=_estateName;
         estateSchoolNum=_estateSchoolNum;
@@ -81,7 +80,7 @@ public class CommunityInfoView implements Serializable {
      * 竣工年代
      */
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(pattern = JwtConstants.DATE_YMD_FORMAT)
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy" , timezone = "GMT+8")
     private Date completeYear ;
 
     /**

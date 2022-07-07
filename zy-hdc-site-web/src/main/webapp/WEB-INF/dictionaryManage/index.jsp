@@ -1778,19 +1778,8 @@
                         break;
                 }
             },
-            userLogout(){
-                let datas = {
-                }
-                const url = '/User/logout';
-                axios.post(url, datas).then(
-                    response => {
-                        location.href = "/login";
-                    }
-                ).catch(
-                    response => {
-                        alert('请求失败');
-                    },
-                );
+            userLogout() {
+                userLogout();
             },
             regionsSearch() {
                 if (this.regionsSelectQ == 'dlPq') {
