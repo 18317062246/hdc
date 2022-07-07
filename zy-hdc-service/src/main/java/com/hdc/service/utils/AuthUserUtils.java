@@ -104,7 +104,24 @@ public class AuthUserUtils {
     }
 
     /**
-     * 获取A+ 用户信息
+     * 验证A+用户是否有效
+     */
+    public boolean checkAplusUserInfo(String atoken) {
+        try {
+            if (!StringUtils.isEmpty(atoken)) {
+                LoginUserRpcDto loginUser = jwtAService.getUserFromToken(atoken.replace(properties.A_JWT_TOKEN_PREFIX, ""));
+                if (loginUser != null && loginUser.getUserKeyId()!=null) {
+                    return true;
+                }
+                throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+            }
+        } catch (Exception ex) {
+            throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+        }
+        throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+    }
+    /**
+     * 验证A+用户是否有效
      */
     public LoginUserRpcDto getAplusUserInfo(String atoken) {
         try {
@@ -112,6 +129,24 @@ public class AuthUserUtils {
                 LoginUserRpcDto loginUser = jwtAService.getUserFromToken(atoken.replace(properties.A_JWT_TOKEN_PREFIX, ""));
                 if (loginUser != null && loginUser.getUserKeyId()!=null) {
                     return loginUser;
+                }
+                throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+            }
+        } catch (Exception ex) {
+            throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+        }
+        throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
+    }
+    /**
+     * 验证HDC用户是否有效
+     */
+    public boolean checkUserInfo(String token) {
+        try {
+            if (!StringUtils.isEmpty(token)) {
+                AuthorizedUserPo infoFromToken = JwtUtils.getInfoFromToken(token, properties.getSecret());
+                if( infoFromToken != null)
+                {
+                    return true;
                 }
                 throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
             }

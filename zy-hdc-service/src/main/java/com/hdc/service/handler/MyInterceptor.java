@@ -2,19 +2,15 @@ package com.hdc.service.handler;
 
 import com.hdc.config.JwtInitProperties;
 import com.hdc.entity.dto.ResultCode;
-import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.service.service.dubbo.JwtAService;
-import com.hdc.utils.JwtUtils;
-import com.hdc.utils.SHA256Utils;
 import lombok.ToString;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
 
 import javax.servlet.http.HttpServletRequest;
@@ -35,8 +31,8 @@ public   class MyInterceptor implements HandlerInterceptor {
     private JwtAService jwtAService;
     @Autowired
     private AuthUserUtils authUserUtils;
-   //无需验证URL
-   private static List<String> returnUrl = Arrays.asList("/authorizeduser/login");
+    //无需验证URL
+    private static List<String> returnUrl = Arrays.asList("/authorizeduser/login");
 
     /**
      * 在请求处理之前进行调用（Controller方法调用之前
@@ -49,33 +45,6 @@ public   class MyInterceptor implements HandlerInterceptor {
                 return true;
             }
         }
-        if (request.getRequestURI().contains("/json/reply/") || request.getRequestURI().contains("APlus")) {
-            //第三方认证
-            String thirdToken = request.getHeader(ConstantUtils.HDC_TOKEN);
-            String thirdTime_Stamp = request.getHeader(ConstantUtils.HDC_TOKEN_TIME_STAMP);
-            String thirdToken_Key = request.getHeader(ConstantUtils.HDC_TOKEN_KEY);
-            if (!StringUtils.isEmpty(thirdToken) && !StringUtils.isEmpty(thirdTime_Stamp) && !StringUtils.isEmpty(thirdToken_Key)) {
-                Long startTime = Long.parseLong(thirdTime_Stamp);
-                Long endTime = System.currentTimeMillis();    //获取毫秒数
-                Long timeDifference = endTime - startTime;
-                Long second = timeDifference / 1000;  //计算秒
-                if (second > 60 * 3) {
-                    //验证三分钟
-                    throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
-                }
-                if (thirdToken_Key.equals(serviceAppConfig.THIRD_AUTH_PUBLIC_KEY)) {
-                    String authStr = SHA256Utils.getSHA256(serviceAppConfig.THIRD_AUTH_PRIVATE_KEY + "_" + thirdTime_Stamp);
-                    if (!authStr.equals(thirdToken)) {
-                        throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
-                    } else {
-                        return true;
-                    }
-                }
-                throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
-            }
-            throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
-        }
-
         //A+验证
         String atoken = request.getHeader(ConstantUtils.A_TOKEN);
         if (!StringUtils.isEmpty(atoken) && atoken.startsWith(properties.A_JWT_TOKEN_PREFIX)) {
