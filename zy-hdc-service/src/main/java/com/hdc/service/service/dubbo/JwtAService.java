@@ -35,7 +35,6 @@ public class JwtAService {
         try {
             final Claims claims = getClaimsFromToken(token);
             if (claims != null) {
-                String userId = claims.getSubject();
                 String userKey=claims.get(CLAIM_KEY_USER_KEY).toString();
                 if(StringUtils.isEmpty(userKey))
                 {

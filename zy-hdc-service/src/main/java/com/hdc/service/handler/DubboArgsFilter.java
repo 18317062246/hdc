@@ -25,7 +25,7 @@ import java.util.List;
  * 获取用户登录token 给与dubbo服务
  * */
 @Slf4j
-@Activate(group = {Constants.CONSUMER, Constants.PROVIDER}, order = -30000)
+@Activate(group = {Constants.PROVIDER}, order = -30000)
 public class DubboArgsFilter implements Filter {
     //无需验证URL
     private static List<String> returnUrl = Arrays.asList("IAuthorizedUserDubboService.login");
@@ -55,7 +55,6 @@ public class DubboArgsFilter implements Filter {
         String atoken = rpcContext.getAttachment(ConstantUtils.ADUBBO_TOKEN);
         //hdc
         String token = rpcContext.getAttachment(ConstantUtils.WEB_TOKEN);
-
         //A+ dubbo 调用 无需验证
         if (serviceInterface.contains("IHdcDubboService")
                 || serviceInterface.contains("IHdcThirdDubboService")) {
@@ -70,7 +69,7 @@ public class DubboArgsFilter implements Filter {
                 }
             }
             //A+验证
-            if (!StringUtils.isEmpty(atoken) && atoken.startsWith(jwtInitProperties.A_JWT_TOKEN_PREFIX)) {
+            if (!StringUtils.isEmpty(atoken) && atoken.startsWith(jwtInitProperties.A_JWT_TOKEN_PREFIX_REPLACE)) {
                 log.info("A+ token:" + atoken);
                 return invokerHandler(invoker.invoke(invocation), invoker, invocation);
             }

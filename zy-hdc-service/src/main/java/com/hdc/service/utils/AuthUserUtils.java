@@ -30,10 +30,15 @@ public class AuthUserUtils {
 
     public  String getTokenForHeader() {
         ServletRequestAttributes requestAttributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
-        HttpServletRequest request = requestAttributes.getRequest();
-        String atoken = request.getHeader(ConstantUtils.A_TOKEN);
+        String atoken = null;
+        if (requestAttributes != null) {
+            HttpServletRequest request = requestAttributes.getRequest();
+            atoken = request.getHeader(ConstantUtils.A_TOKEN);
+        } else {
+            atoken = RpcContext.getContext().getAttachment(ConstantUtils.ADUBBO_TOKEN);
+        }
         if (!StringUtils.isEmpty(atoken)) {
-            return atoken.replace(properties.A_JWT_TOKEN_PREFIX, properties.A_JWT_TOKEN_PREFIX_REPLACE+" ");
+            return replaceAPlusToken(atoken);
         }
         //数据为空标识不是从A+登录
         return null;
@@ -42,7 +47,6 @@ public class AuthUserUtils {
      * 获取当前用户信息
      */
     public AuthorizedUserPo getCurrentUserInfo() {
-
         String token = null;
         String atoken = null;
         ServletRequestAttributes requestAttributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
@@ -81,8 +85,7 @@ public class AuthUserUtils {
         AuthorizedUserPo infoFromToken = null;
         try {
             if (!StringUtils.isEmpty(atoken)) {
-                LoginUserRpcDto loginUser = jwtAService.getUserFromToken(atoken.replace(properties.A_JWT_TOKEN_PREFIX, "")
-                        .replace(properties.A_JWT_TOKEN_PREFIX_REPLACE+" ",""));
+                LoginUserRpcDto loginUser = jwtAService.getUserFromToken(replaceAPlusToken(atoken));
                 if (loginUser != null) {
                     infoFromToken = new AuthorizedUserPo();
                     BeanUtils.copyProperties(loginUser,infoFromToken);
@@ -103,13 +106,21 @@ public class AuthUserUtils {
         return infoFromToken;
     }
 
+    private String replaceAPlusToken(String token)
+    {
+        if(StringUtils.isEmpty(token))
+        {
+            return  token;
+        }
+        return token.replace(properties.A_JWT_TOKEN_PREFIX, "").replace(properties.A_JWT_TOKEN_PREFIX_REPLACE+" ","");
+    }
     /**
      * 验证A+用户是否有效
      */
     public boolean checkAplusUserInfo(String atoken) {
         try {
             if (!StringUtils.isEmpty(atoken)) {
-                LoginUserRpcDto loginUser = jwtAService.getUserFromToken(atoken.replace(properties.A_JWT_TOKEN_PREFIX, ""));
+                LoginUserRpcDto loginUser = jwtAService.getUserFromToken(replaceAPlusToken(atoken));
                 if (loginUser != null && loginUser.getUserKeyId()!=null) {
                     return true;
                 }
@@ -126,7 +137,7 @@ public class AuthUserUtils {
     public LoginUserRpcDto getAplusUserInfo(String atoken) {
         try {
             if (!StringUtils.isEmpty(atoken)) {
-                LoginUserRpcDto loginUser = jwtAService.getUserFromToken(atoken.replace(properties.A_JWT_TOKEN_PREFIX, ""));
+                LoginUserRpcDto loginUser = jwtAService.getUserFromToken(replaceAPlusToken(atoken));
                 if (loginUser != null && loginUser.getUserKeyId()!=null) {
                     return loginUser;
                 }
