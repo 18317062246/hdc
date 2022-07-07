@@ -11,7 +11,6 @@ import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.dao.baseInfo.AuthorizedUserDao;
 import com.hdc.utils.JwtUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.dubbo.rpc.RpcContext;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
