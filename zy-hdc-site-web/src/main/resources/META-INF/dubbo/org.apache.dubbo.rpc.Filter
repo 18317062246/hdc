@@ -1,1 +1,1 @@
-demoCustomerFilter=com.hdc.web.filter.DubboArgsFikter
+demoCustomerFilter=com.hdc.web.filter.DubboArgsFilter

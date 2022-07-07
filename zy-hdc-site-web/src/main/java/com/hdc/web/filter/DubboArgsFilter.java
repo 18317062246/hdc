@@ -15,7 +15,7 @@ import javax.servlet.http.HttpServletRequest;
  * 获取用户登录token 给与dubbo服务
  * */
 @Activate(group = {Constants.CONSUMER, Constants.PROVIDER}, order = -30000)
-public class DubboArgsFikter implements Filter {
+public class DubboArgsFilter implements Filter {
     @Override
     public Result invoke(Invoker<?> invoker, Invocation invocation) throws RpcException {
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
