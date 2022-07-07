@@ -34,10 +34,6 @@ public class AuthorizedUserService {
     * 获取用户信息
     * */
     public AuthorizedUserResponse getAuthorizeUserById(GetAuthorizeUserByIdRequest request) {
-        String ss=null;
-        if(ss.equals("a")){
-
-        }
         AuthorizedUserResponse response = new AuthorizedUserResponse();
         AuthorizedUserPo data = authorizedUserDao.getById(request.getUserNo());
         if (data == null) {
