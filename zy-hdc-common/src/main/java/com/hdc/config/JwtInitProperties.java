@@ -33,6 +33,11 @@ public class JwtInitProperties {
      */
     @Value("${ajwt.token-prefix}")
     public String A_JWT_TOKEN_PREFIX;
+    /**
+     * A+ token 前缀
+     */
+    @Value("${ajwt.token-prefix-replace}")
+    public String A_JWT_TOKEN_PREFIX_REPLACE;
 
     public String getSecret() {
         return secret;

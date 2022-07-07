@@ -19,37 +19,37 @@ public class ServiceAppConfig {
     public Boolean verifyPermission;
 
 
-
     /**
      * A+接口
-     * */
+     */
     @Value("${hdc.server.api.aPlusApi}")
     public String URL_APlusApi;
-//    /**
-//     * A+权限接口
-//     * */
-//    @Value("${hdc.server.api.aPlusRoleApi}")
-//    public String URL_APlusRoleApi;
 
     /**
      * 第三方认证
-     * */
+     */
     @Value("${hdc.third.auth.username}")
     public String THIRD_AUTH_USERNAME;
     /**
      * 第三方认证
-     * */
+     */
     @Value("${hdc.third.auth.password}")
     public String THIRD_AUTH_PASSWORD;
 
     /**
      * 第三方认证 公钥
-     * */
+     */
     @Value("${hdc.third.auth.public.key}")
     public String THIRD_AUTH_PUBLIC_KEY;
     /**
      * 第三方认证 私钥
-     * */
+     */
     @Value("${hdc.third.auth.private.key}")
     public String THIRD_AUTH_PRIVATE_KEY;
+
+    /**
+     * A+ 地址
+     */
+    @Value("${aplus.domain}")
+    public String aplusDomain;
 }

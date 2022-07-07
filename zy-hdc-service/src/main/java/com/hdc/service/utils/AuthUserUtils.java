@@ -1,6 +1,5 @@
 package com.hdc.service.utils;
 
-import com.centaline.aplus.common.model.LoginUser;
 import com.centaline.aplus.securitycenter.user.dto.LoginUserRpcDto;
 import com.hdc.config.JwtInitProperties;
 import com.hdc.entity.dto.ResultCode;
@@ -14,7 +13,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
-import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 
 /*
@@ -27,6 +25,16 @@ public class AuthUserUtils {
     @Autowired
     private JwtAService jwtAService;
 
+    public  String getTokenForHeader() {
+        ServletRequestAttributes requestAttributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+        HttpServletRequest request = requestAttributes.getRequest();
+        String atoken = request.getHeader(ConstantUtils.A_TOKEN);
+        if (!StringUtils.isEmpty(atoken)) {
+            return atoken.replace(properties.A_JWT_TOKEN_PREFIX, properties.A_JWT_TOKEN_PREFIX_REPLACE+" ");
+        }
+        //数据为空标识不是从A+登录
+        return null;
+    }
     /**
      * 获取当前用户信息
      */
@@ -35,26 +43,6 @@ public class AuthUserUtils {
         HttpServletRequest request = requestAttributes.getRequest();
         String token = request.getHeader(ConstantUtils.WEB_TOKEN);
         String atoken = request.getHeader(ConstantUtils.A_TOKEN);
-        if (StringUtils.isEmpty(token) && StringUtils.isEmpty(atoken)) {
-            token = request.getParameter(ConstantUtils.WEB_TOKEN);
-        }
-        if (StringUtils.isEmpty(token)) {
-            Cookie[] cookies = request.getCookies();
-            if (cookies != null) {
-                for (Cookie cookie : cookies) {
-                    if (cookie.getName().equals(ConstantUtils.WEB_TOKEN)) {
-                        token = cookie.getValue();
-                    }
-                    if (cookie.getName().equals(ConstantUtils.A_TOKEN)) {
-                        atoken = cookie.getValue();
-                    }
-                }
-            }
-        }
-        if (StringUtils.isEmpty(token)) {
-            token = request.getParameter(ConstantUtils.WEB_TOKEN);
-        }
-
         if (StringUtils.isEmpty(token) && StringUtils.isEmpty(atoken)) {
             throw new RuntimeException(ResultCode.TokenIsNull.getCode().toString());
         }
