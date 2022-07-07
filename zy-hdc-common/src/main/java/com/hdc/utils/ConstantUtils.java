@@ -11,9 +11,6 @@ public class ConstantUtils {
     public final static String CITYID = "cityId";
     //时间差天数
     public final static long N_D = 1000 * 24 * 60 * 60;
-    public final static String HDC_TOKEN = "hdctoken";
-    public final static String HDC_TOKEN_TIME_STAMP= "hdctokentimestamp";
-    public final static String HDC_TOKEN_KEY = "hdctokenkey";
 
     //dubbo 服务分组
     public final static String DUBBO_HDC = "hdc";

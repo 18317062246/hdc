@@ -55,34 +55,11 @@ public class DubboArgsFilter implements Filter {
         String atoken = rpcContext.getAttachment(ConstantUtils.ADUBBO_TOKEN);
         //hdc
         String token = rpcContext.getAttachment(ConstantUtils.WEB_TOKEN);
-        //第三方
-        String thirdToken = rpcContext.getAttachment(ConstantUtils.HDC_TOKEN);
-        String thirdTime_Stamp = rpcContext.getAttachment(ConstantUtils.HDC_TOKEN_TIME_STAMP);
-        String thirdToken_Key = rpcContext.getAttachment(ConstantUtils.HDC_TOKEN_KEY);
-        AuthUserUtils authUserUtils = (AuthUserUtils) SpringUtil.getBean(AuthUserUtils.class);
-        if (serviceInterface.contains("IAPlusDubboService") || serviceInterface.contains("IADubboService")
-                || serviceInterface.contains("IThirdDubboService")) {
-            //第三方认证
-            if (!StringUtils.isEmpty(thirdToken) && !StringUtils.isEmpty(thirdTime_Stamp) && !StringUtils.isEmpty(thirdToken_Key)) {
-                Long startTime = Long.parseLong(thirdTime_Stamp);
-                Long endTime = System.currentTimeMillis();    //获取毫秒数
-                Long timeDifference = endTime - startTime;
-                Long second = timeDifference / 1000;  //计算秒
-                if (second > 60 * 3) {
-                    //验证三分钟
-                    throw new RpcException(ResultCode.Unauthorized.getMessage());
-                }
-                if (thirdToken_Key.equals(serviceAppConfig.THIRD_AUTH_PUBLIC_KEY)) {
-                    String authStr = SHA256Utils.getSHA256(serviceAppConfig.THIRD_AUTH_PRIVATE_KEY + "_" + thirdTime_Stamp);
-                    if (authStr.equals(thirdToken)) {
-                        return invokerHandler(invoker.invoke(invocation), invoker, invocation);
-                    } else {
-                        throw new RpcException(ResultCode.Unauthorized.getMessage());
-                    }
-                }
-                throw new RpcException(ResultCode.Unauthorized.getMessage());
-            }
-            throw new RpcException(ResultCode.TokenIsNull.getMessage());
+
+        //A+ dubbo 调用 无需验证
+        if (serviceInterface.contains("IHdcDubboService")
+                || serviceInterface.contains("IHdcThirdDubboService")) {
+            return invokerHandler(invoker.invoke(invocation), invoker, invocation);
         }
         try {
             log.info("DubboArgsFikter atoken ： " + atoken);
@@ -95,24 +72,17 @@ public class DubboArgsFilter implements Filter {
             //A+验证
             if (!StringUtils.isEmpty(atoken) && atoken.startsWith(jwtInitProperties.A_JWT_TOKEN_PREFIX)) {
                 log.info("A+ token:" + atoken);
-                if (authUserUtils.checkAplusUserInfo(atoken)) {
-                    return invokerHandler(invoker.invoke(invocation), invoker, invocation);
-                }
-                throw new RpcException(ResultCode.Unauthorized.getMessage());
+                return invokerHandler(invoker.invoke(invocation), invoker, invocation);
             }
 
             //本项目验证
             if (StringUtils.isEmpty(token)) {
                 throw new RpcException(ResultCode.TokenIsNull.getMessage());
             }
-            if (authUserUtils.checkUserInfo(token)) {
-                return invokerHandler(invoker.invoke(invocation), invoker, invocation);
-            }
-
+            return invokerHandler(invoker.invoke(invocation), invoker, invocation);
         } catch (Exception ex) {
             throw ex;
         }
-        throw new RpcException(ResultCode.TokenIsNull.getMessage());
     }
 
     private Result invokerHandler(Result result, Invoker<?> invoker, Invocation invocation) {
@@ -120,6 +90,7 @@ public class DubboArgsFilter implements Filter {
             String serviceInterface = invoker.getUrl().getServiceInterface();
             String methodName = invocation.getMethodName();
             if (result.hasException() && GenericService.class != invoker.getInterface()) {
+                //记录错误日志
                 Throwable exception = result.getException();
                 ErrorLogPo po = new ErrorLogPo();
                 po.setException(exception.getMessage());
