@@ -69,7 +69,7 @@ public class DubboArgsFilter implements Filter {
                 }
             }
             //A+验证
-            if (!StringUtils.isEmpty(atoken) && atoken.startsWith(jwtInitProperties.A_JWT_TOKEN_PREFIX_REPLACE)) {
+            if (!StringUtils.isEmpty(atoken) && atoken.startsWith(jwtInitProperties.A_JWT_TOKEN_PREFIX)) {
                 log.info("A+ token:" + atoken);
                 return invokerHandler(invoker.invoke(invocation), invoker, invocation);
             }
