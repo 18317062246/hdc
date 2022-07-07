@@ -57,6 +57,8 @@ public class AuthUserUtils {
                if(loginUser!=null) {
                    infoFromToken = new AuthorizedUserPo();
                    BeanUtils.copyProperties(loginUser,infoFromToken);
+                   infoFromToken.setUserNo(loginUser.getEmployeeNo());
+                   infoFromToken.setUserName(loginUser.getEmployeeName());
                    return infoFromToken;
                }
             }
