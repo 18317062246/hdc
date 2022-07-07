@@ -100,5 +100,6 @@
         <module>zy-hdc-dubboapiservice</module>
         <module>zy-hdc-service</module>
         <module>zy-hdc-site-web</module>
+        <module>zy-hdc-test</module>
     </modules>
 </project>

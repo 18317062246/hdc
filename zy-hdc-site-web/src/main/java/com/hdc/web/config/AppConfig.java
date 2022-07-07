@@ -19,10 +19,6 @@ public class AppConfig {
     private String enName;
     @Value("${hdc.cityInfo.cname}")
     private String cnName;
-    @Value("${hdc.third.auth.public.key}")
-    private String thirdAuthPublicKey;
-    @Value("${hdc.third.auth.private.key}")
-    private String thirdAuthPrivateKey;
 
     @Value("${hdc.anjk.serverurl}")
     private String anjkServerUrl;

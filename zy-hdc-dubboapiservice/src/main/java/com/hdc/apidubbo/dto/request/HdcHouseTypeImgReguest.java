@@ -19,8 +19,4 @@ public class HdcHouseTypeImgReguest implements Serializable {
      * 房间keyid
      **/
     public String houseKeyId;
-    /**
-     * A+ token
-     **/
-    public String aToken;
 }
