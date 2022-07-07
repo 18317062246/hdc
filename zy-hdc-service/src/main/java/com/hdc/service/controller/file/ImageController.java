@@ -5,6 +5,7 @@ import com.hdc.entity.dto.request.file.FileRequest;
 import com.hdc.entity.dto.request.file.ImgRequest;
 import com.hdc.entity.dto.response.file.FileResponse;
 import com.hdc.service.service.file.ImageService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +21,7 @@ import java.io.IOException;
 @Slf4j
 @Controller
 @RequestMapping("image")
+@Api(tags="文件")
 public class ImageController {
     @Autowired
     private ImageService imageService;

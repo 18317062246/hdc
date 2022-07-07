@@ -1,6 +1,6 @@
 package com.hdc.service.config;
 
-
+import com.github.xiaoymin.knife4j.spring.annotations.EnableKnife4j;
 import com.hdc.utils.ConstantUtils;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -18,13 +18,10 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2;
 import java.util.ArrayList;
 import java.util.List;
 
-
-/// <summary>
-/// 必填参数 请求头
-/// </summary>
 @Configuration
 @EnableSwagger2
-public class SwaggerConfig {
+@EnableKnife4j
+public class Knife4jConfiguration {
     @Bean
     public Docket createRestApi() {
         List<Parameter> parameters = new ArrayList<>();
@@ -56,18 +53,20 @@ public class SwaggerConfig {
         parameters.add(cityIdParameterBuilder.build());
 
         return new Docket(DocumentationType.SWAGGER_2)
+                .globalOperationParameters(parameters)
+                .useDefaultResponseMessages(false)
                 .apiInfo(apiInfo())
-                .select()
-                .apis(RequestHandlerSelectors.basePackage("com.hdc.service.controller"))
+                .select().apis(RequestHandlerSelectors.basePackage("com.hdc.service.controller"))
                 .paths(PathSelectors.any())
-                .build()
-                .globalOperationParameters(parameters);
+                .build();
+
     }
 
     private ApiInfo apiInfo() {
         return new ApiInfoBuilder()
-                .title("Hdc 接口文档")
-                .version("1.0")
+                .description("HDC 接口文档")
+                .version("v1.1.0")
+                .title("HDC 接口文档")
                 .build();
     }
 }

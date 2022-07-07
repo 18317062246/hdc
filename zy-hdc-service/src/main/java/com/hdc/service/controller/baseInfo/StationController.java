@@ -7,6 +7,7 @@ import com.hdc.entity.dto.request.station.*;
 import com.hdc.entity.po.baseInfo.StationPo;
 import com.hdc.service.service.baseInfo.StationService;
 import com.hdc.service.service.dubbo.APermissionService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +23,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @Slf4j
 @Controller
 @RequestMapping("station")
+@Api(tags="地铁站")
 public class StationController {
     @Autowired
     private StationService stationService;

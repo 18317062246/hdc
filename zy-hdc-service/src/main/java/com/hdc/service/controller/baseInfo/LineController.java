@@ -6,6 +6,7 @@ import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.po.baseInfo.LinePo;
 import com.hdc.service.service.baseInfo.LineService;
 import com.hdc.service.service.dubbo.APermissionService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +24,7 @@ import java.util.List;
 @Slf4j
 @Controller
 @RequestMapping("line")
+@Api(tags="地铁线")
 public class LineController {
 
     @Autowired

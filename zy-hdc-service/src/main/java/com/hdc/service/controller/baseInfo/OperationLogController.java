@@ -7,6 +7,7 @@ import com.hdc.entity.dto.request.operationLog.SearchOperationLogRequest;
 import com.hdc.entity.po.operationLog.OperationLogPo;
 import com.hdc.service.service.baseInfo.OperationLogService;
 import com.hdc.service.service.dubbo.APermissionService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +23,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @Slf4j
 @Controller
 @RequestMapping("operationLog")
+@Api(tags="操作日志")
 public class OperationLogController {
     @Autowired
     private OperationLogService operationLogService;

@@ -5,6 +5,7 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.street.*;
 import com.hdc.entity.po.baseInfo.StreetPo;
 import com.hdc.service.service.baseInfo.StreetService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,7 +15,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-import java.util.List;
 
 /**
  * 街道服务
@@ -22,6 +22,7 @@ import java.util.List;
 @Slf4j
 @Controller
 @RequestMapping("street")
+@Api(tags="街道")
 public class StreetController {
     @Autowired
     private StreetService streetService;

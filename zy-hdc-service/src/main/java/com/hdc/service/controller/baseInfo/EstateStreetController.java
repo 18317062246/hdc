@@ -5,6 +5,7 @@ import com.hdc.entity.dto.request.estateStreet.AddOrUpdateEstateStreetRequest;
 import com.hdc.entity.dto.request.estateStreet.GetEstateStreetByEstateIdRequest;
 import com.hdc.entity.po.estate.EstateStreetPo;
 import com.hdc.service.service.baseInfo.EstateStreetService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +23,7 @@ import java.util.List;
 @Slf4j
 @Controller
 @RequestMapping("estateStreet")
+@Api(tags="小区街道")
 public class EstateStreetController {
 
     @Autowired

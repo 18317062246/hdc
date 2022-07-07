@@ -1,6 +1,5 @@
 package com.hdc.service.controller.baseInfo;
 
-import com.centaline.aplus.securitycenter.user.dto.LoginUserRpcDto;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.authorizedUser.AuthorizeUserLoginRequest;
@@ -12,6 +11,7 @@ import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.service.dubbo.APermissionService;
 import com.hdc.service.service.baseInfo.AuthorizedUserService;
 import com.hdc.service.utils.AuthUserUtils;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -27,6 +27,7 @@ import java.util.HashMap;
 @Slf4j
 @Controller
 @RequestMapping("authorizedUser")
+@Api(tags = "用户")
 public class AuthorizedUserController {
 
     @Autowired

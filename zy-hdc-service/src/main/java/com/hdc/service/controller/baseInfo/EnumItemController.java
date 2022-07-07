@@ -7,6 +7,7 @@ import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.enumItem.EnumItemRelationPo;
 import com.hdc.service.service.baseInfo.EnumItemService;
 import com.hdc.service.service.dubbo.APermissionService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +25,7 @@ import java.util.List;
 @Slf4j
 @Controller
 @RequestMapping("enumItem")
+@Api(tags="枚举项")
 public class EnumItemController {
     @Autowired
     private EnumItemService enumItemService;

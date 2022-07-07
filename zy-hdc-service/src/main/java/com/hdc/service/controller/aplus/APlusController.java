@@ -3,6 +3,7 @@ package com.hdc.service.controller.aplus;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.aplus.BatchRecoverHouseRequest;
 import com.hdc.service.service.aplus.APlusService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @Slf4j
 @Controller
 @RequestMapping("APlus")
+@Api(tags  = "调用A+")
 public class APlusController {
     @Autowired
     private APlusService aPlusService;

@@ -10,6 +10,7 @@ import com.hdc.entity.po.estate.*;
 import com.hdc.entity.po.house.HouseTypeImgPo;
 import com.hdc.service.service.dubbo.APermissionService;
 import com.hdc.service.service.estate.EstateService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -29,6 +30,7 @@ import java.util.List;
 @Slf4j
 @Controller
 @RequestMapping("estate")
+@Api(tags="楼盘")
 public class EstateController {
 
     @Autowired

@@ -9,6 +9,7 @@ import com.hdc.entity.dto.request.recycleBin.SearchRecycleBinRequest;
 import com.hdc.entity.po.baseInfo.RecycleBinPo;
 import com.hdc.service.service.baseInfo.RecycleBinService;
 import com.hdc.service.service.dubbo.APermissionService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,6 +27,7 @@ import java.util.List;
 @Slf4j
 @Controller
 @RequestMapping("recycleBin")
+@Api(tags="回收站")
 public class RecycleBinController {
     @Autowired
     private RecycleBinService recycleBinService;

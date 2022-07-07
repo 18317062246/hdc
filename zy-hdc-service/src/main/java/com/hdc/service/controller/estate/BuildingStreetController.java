@@ -5,6 +5,7 @@ import com.hdc.entity.dto.request.buildingStreet.AddOrUpdateBuildingStreetReques
 import com.hdc.entity.dto.request.buildingStreet.GetBuildingStreetByBuildingIdRequest;
 import com.hdc.entity.po.building.BuildingStreetPo;
 import com.hdc.service.service.baseInfo.BuildingStreetService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +20,7 @@ import java.util.List;
 @Slf4j
 @Controller
 @RequestMapping("buildingStreet")
+@Api(tags="栋座街道")
 public class BuildingStreetController {
     @Autowired
     private BuildingStreetService buildingStreetService;

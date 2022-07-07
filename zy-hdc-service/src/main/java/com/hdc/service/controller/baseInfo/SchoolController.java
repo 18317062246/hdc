@@ -10,6 +10,7 @@ import com.hdc.entity.po.school.SchoolAdmissionsPo;
 import com.hdc.entity.po.school.SchoolImagePo;
 import com.hdc.service.service.baseInfo.SchoolService;
 import com.hdc.service.service.dubbo.APermissionService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,6 +28,7 @@ import java.util.List;
 @Slf4j
 @Controller
 @RequestMapping("school")
+@Api(tags="学校")
 public class SchoolController {
     @Autowired
     private SchoolService schoolService;

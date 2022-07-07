@@ -4,6 +4,7 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.enumItem.SearchEnumRequest;
 import com.hdc.entity.po.enumItem.EnumPo;
 import com.hdc.service.service.baseInfo.EnumService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +22,7 @@ import java.util.List;
 @Slf4j
 @Controller
 @RequestMapping("enum")
+@Api(tags="枚举")
 public class EnumConntroller {
     @Autowired
     private EnumService enumService;

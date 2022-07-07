@@ -7,6 +7,7 @@ import com.hdc.entity.dto.request.store.*;
 import com.hdc.entity.po.baseInfo.StorePo;
 import com.hdc.service.service.baseInfo.StoreService;
 import com.hdc.service.service.dubbo.APermissionService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +23,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @Slf4j
 @Controller
 @RequestMapping("store")
+@Api(tags="门店")
 public class StoreController {
 
     @Autowired

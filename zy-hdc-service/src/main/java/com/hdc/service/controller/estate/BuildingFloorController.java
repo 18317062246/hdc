@@ -4,6 +4,7 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.buildingFloor.*;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.service.service.estate.BuildingFloorService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +22,7 @@ import java.util.List;
 @Slf4j
 @Controller
 @RequestMapping("buildingFloor")
+@Api(tags="栋座楼层")
 public class BuildingFloorController {
     @Autowired
     private BuildingFloorService buildingFloorService;

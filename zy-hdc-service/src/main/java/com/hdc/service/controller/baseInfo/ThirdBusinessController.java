@@ -5,6 +5,7 @@ import com.hdc.entity.dto.response.aplus.AplusDataResult;
 import com.hdc.entity.dto.response.aplus.NavigationResponse;
 import com.hdc.service.service.baseInfo.ThirdBusinessService;
 import com.hdc.utils.ConstantUtils;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -18,11 +19,12 @@ import java.util.HashMap;
 import java.util.List;
 
 /**
- * 街道服务
+ * 第三方业务
  * */
 @Slf4j
 @Controller
 @RequestMapping("thirdbusiness")
+@Api(tags="第三方业务")
 public class ThirdBusinessController {
     @Autowired
     private ThirdBusinessService thirdBusinessService;

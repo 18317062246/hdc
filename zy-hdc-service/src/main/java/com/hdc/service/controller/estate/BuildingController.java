@@ -7,6 +7,7 @@ import com.hdc.entity.dto.request.building.*;
 import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.service.service.dubbo.APermissionService;
 import com.hdc.service.service.estate.BuildingService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +23,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @Slf4j
 @Controller
 @RequestMapping("building")
+@Api(tags="栋座")
 public class BuildingController {
     @Autowired
     private BuildingService buildingService;

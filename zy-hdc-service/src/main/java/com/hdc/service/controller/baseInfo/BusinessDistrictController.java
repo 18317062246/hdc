@@ -7,6 +7,7 @@ import com.hdc.entity.dto.request.businessDistrict.*;
 import com.hdc.entity.po.baseInfo.BusinessDistrictPo;
 import com.hdc.service.service.baseInfo.BusinessDistrictService;
 import com.hdc.service.service.dubbo.APermissionService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +25,7 @@ import java.util.List;
 @Slf4j
 @Controller
 @RequestMapping("businessDistrict")
+@Api(tags  = "业务行政区")
 public class BusinessDistrictController {
     @Autowired
     private BusinessDistrictService businessDistrictService;

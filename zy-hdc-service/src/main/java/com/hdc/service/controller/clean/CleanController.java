@@ -9,6 +9,7 @@ import com.hdc.entity.po.clean.CleanPo;
 import com.hdc.entity.po.clean.CleanDataDifferentPo;
 import com.hdc.entity.po.criteria.CleanDataDifferentResultCriteria;
 import com.hdc.service.service.clean.CleanService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
@@ -30,6 +31,7 @@ import java.util.Map;
 @Slf4j
 @Controller
 @RequestMapping("clean")
+@Api(tags="清洗工具")
 public class CleanController {
     @Autowired
     private CleanService cleanService;

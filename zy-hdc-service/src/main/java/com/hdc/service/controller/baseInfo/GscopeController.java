@@ -7,6 +7,7 @@ import com.hdc.entity.dto.request.gscope.*;
 import com.hdc.entity.po.baseInfo.GscopePo;
 import com.hdc.service.service.baseInfo.GscopeService;
 import com.hdc.service.service.dubbo.APermissionService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +25,7 @@ import java.util.List;
 @Slf4j
 @Controller
 @RequestMapping("gscope")
+@Api(tags="板块")
 public class GscopeController {
     @Autowired
     private GscopeService gscopeService;

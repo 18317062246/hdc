@@ -4,6 +4,7 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.city.GetAllCityInfoRequest;
 import com.hdc.entity.po.baseInfo.CityPo;
 import com.hdc.service.service.baseInfo.CityService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +22,7 @@ import java.util.List;
 @Slf4j
 @Controller
 @RequestMapping("city")
+@Api(tags  = "城市")
 public class CityConntroller {
     @Autowired
     private CityService cityService;

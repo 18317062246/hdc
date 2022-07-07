@@ -7,6 +7,7 @@ import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.po.baseInfo.BusinessZonePo;
 import com.hdc.service.service.baseInfo.BusinessZoneService;
 import com.hdc.service.service.dubbo.APermissionService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +23,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @Slf4j
 @Controller
 @RequestMapping("businessZone")
+@Api(tags  = "地理片区")
 public class BusinessZoneController {
     @Autowired
     private BusinessZoneService  businessZoneService;
