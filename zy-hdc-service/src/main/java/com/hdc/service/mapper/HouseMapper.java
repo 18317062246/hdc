@@ -1,5 +1,6 @@
 package com.hdc.service.mapper;
 
+import com.hdc.apidubbo.dto.response.HdcHouseByThirdResponse;
 import com.hdc.entity.po.criteria.BatchTransferHouseCriteria;
 import com.hdc.entity.po.criteria.HouseByThirdCriteria;
 import com.hdc.entity.po.criteria.HouseCriteria;
@@ -7,7 +8,6 @@ import com.hdc.entity.po.criteria.UniqueHouseNoCriteria;
 import com.hdc.entity.po.enumItem.ORMEnumItemIDPo;
 import com.hdc.entity.po.estate.EstateHouseTypeImgPo;
 import com.hdc.entity.po.house.*;
-import com.hdc.entity.po.third.HouseByThirdPo;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
 
@@ -144,7 +144,7 @@ public interface HouseMapper {
       */
      List<HouseTypeImgPo> getHouseTypeImgs(Long houseId);
 
-     List<HouseByThirdPo> getHousesByThird(HouseByThirdCriteria criteria);
+     List<HdcHouseByThirdResponse> getHousesByThird(HouseByThirdCriteria criteria);
 
 
      /**

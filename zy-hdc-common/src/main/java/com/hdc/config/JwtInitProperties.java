@@ -28,6 +28,8 @@ public class JwtInitProperties {
     //版本号
     private String version;
 
+    @Value("${ajwt.secret}")
+    public String A_JWT_SECRET;
     /**
      * A+ token 前缀
      */

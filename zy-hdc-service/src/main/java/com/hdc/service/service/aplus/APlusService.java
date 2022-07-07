@@ -1,12 +1,8 @@
 package com.hdc.service.service.aplus;
 
-import com.alibaba.druid.support.json.JSONUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.hdc.entity.dto.ResultCode;
-import com.hdc.entity.dto.request.aplus.APlusAuthorizedUserRequest;
-import com.hdc.entity.dto.request.aplus.APlusNavigationRequest;
-import com.hdc.entity.dto.request.aplus.APlusRefreshSysParamRequest;
 import com.hdc.entity.dto.request.aplus.BatchRecoverHouseRequest;
 import com.hdc.entity.po.aplus.*;
 import com.hdc.service.config.ServiceAppConfig;
@@ -17,7 +13,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
 import java.util.ArrayList;
-import java.util.List;
 
 /**
  * 调用A+服务接口

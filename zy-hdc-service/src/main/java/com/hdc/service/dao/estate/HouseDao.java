@@ -3,6 +3,7 @@ package com.hdc.service.dao.estate;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.hdc.apidubbo.dto.response.HdcHouseByThirdResponse;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.po.criteria.BatchTransferHouseCriteria;
 import com.hdc.entity.po.criteria.HouseByThirdCriteria;
@@ -11,7 +12,6 @@ import com.hdc.entity.po.criteria.UniqueHouseNoCriteria;
 import com.hdc.entity.po.enumItem.ORMEnumItemIDPo;
 import com.hdc.entity.po.estate.EstateHouseTypeImgPo;
 import com.hdc.entity.po.house.*;
-import com.hdc.entity.po.third.HouseByThirdPo;
 import com.hdc.service.impl.IBaseDao;
 import com.hdc.service.mapper.HouseMapper;
 import org.apache.commons.lang3.StringUtils;
@@ -231,10 +231,10 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
         return houseMapper.getHouseTypeImgs(houseId);
     }
 
-    public PageInfo<HouseByThirdPo> getHousesByThird(HouseByThirdCriteria criteria) {
+    public PageInfo<HdcHouseByThirdResponse> getHousesByThird(HouseByThirdCriteria criteria) {
         PageHelper.startPage(criteria.getPageIndex(), criteria.getPageSize());
-        List<HouseByThirdPo> resultList = houseMapper.getHousesByThird(criteria);
-        PageInfo<HouseByThirdPo> pageResult = new PageInfo<HouseByThirdPo>(resultList);
+        List<HdcHouseByThirdResponse> resultList = houseMapper.getHousesByThird(criteria);
+        PageInfo<HdcHouseByThirdResponse> pageResult = new PageInfo<HdcHouseByThirdResponse>(resultList);
         return pageResult;
     }
 

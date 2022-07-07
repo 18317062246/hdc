@@ -97,6 +97,7 @@
         <module>zy-hdc-entity</module>
         <module>zy-hdc-sqlserver</module>
         <module>zy-hdc-dubboservice</module>
+        <module>zy-hdc-dubboapiservice</module>
         <module>zy-hdc-service</module>
         <module>zy-hdc-site-web</module>
     </modules>

@@ -33,32 +33,6 @@ public class MyInterceptor implements HandlerInterceptor {
      */
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse httpServletResponse, Object o) throws Exception {
-        if (request.getRequestURI().contains("/json/reply/") || request.getRequestURI().contains("APlus")) {
-            //第三方认证
-            String thirdToken = request.getHeader(ConstantUtils.HDC_TOKEN);
-            String thirdTime_Stamp = request.getHeader(ConstantUtils.HDC_TOKEN_TIME_STAMP);
-            String thirdToken_Key = request.getHeader(ConstantUtils.HDC_TOKEN_KEY);
-            if (!StringUtils.isEmpty(thirdToken) && !StringUtils.isEmpty(thirdTime_Stamp) && !StringUtils.isEmpty(thirdToken_Key)) {
-                Long startTime = Long.parseLong(thirdTime_Stamp);
-                Long endTime = System.currentTimeMillis();    //获取毫秒数
-                Long timeDifference = endTime - startTime;
-                Long second = timeDifference / 1000;  //计算秒
-                if (second > 60 * 3) {
-                    //验证三分钟
-                    throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
-                }
-                if (thirdToken_Key.equals(appConfig.getThirdAuthPublicKey())) {
-                    String authStr = SHA256Utils.getSHA256(appConfig.getThirdAuthPrivateKey() + "_" + thirdTime_Stamp);
-                    if (!authStr.equals(thirdToken)) {
-                        throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
-                    } else {
-                        return true;
-                    }
-                }
-                throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
-            }
-            throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
-        }
 
         Cookie[] cookies = request.getCookies();
         if (request.getRequestURI().equals("/") ) {

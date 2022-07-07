@@ -248,7 +248,7 @@
     </select>
 
 
-    <select id="getHousesByThird"  parameterType="com.hdc.entity.po.criteria.HouseByThirdCriteria" resultType="com.hdc.entity.po.third.HouseByThirdPo">
+    <select id="getHousesByThird"  parameterType="com.hdc.entity.po.criteria.HouseByThirdCriteria" resultType="com.hdc.apidubbo.dto.response.HdcHouseByThirdResponse">
         SELECT TotalCount,
         H.HouseID,
         H.EstateName,

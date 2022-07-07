@@ -48,10 +48,6 @@ public class DubboArgsFikter implements Filter {
         {
             RpcContext.getContext().setAttachment(ConstantUtils.WEB_TOKEN,  request.getHeader(ConstantUtils.WEB_TOKEN));
         }
-        //api TOKEN
-        RpcContext.getContext().setAttachment(ConstantUtils.HDC_TOKEN, request.getHeader(ConstantUtils.HDC_TOKEN));
-        RpcContext.getContext().setAttachment(ConstantUtils.HDC_TOKEN_TIME_STAMP, request.getHeader(ConstantUtils.HDC_TOKEN_TIME_STAMP));
-        RpcContext.getContext().setAttachment(ConstantUtils.HDC_TOKEN_KEY, request.getHeader(ConstantUtils.HDC_TOKEN_KEY));
         return invoker.invoke(invocation);
     }
 }
