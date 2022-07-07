@@ -9,6 +9,7 @@ import com.hdc.utils.ConstantUtils;
 import com.hdc.utils.JwtUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.dubbo.rpc.RpcContext;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
@@ -86,12 +87,10 @@ public class AuthUserUtils {
                 LoginUserRpcDto loginUser = jwtAService.getUserFromToken(atoken.replace(properties.A_JWT_TOKEN_PREFIX, ""));
                 if (loginUser != null) {
                     infoFromToken = new AuthorizedUserPo();
+                    BeanUtils.copyProperties(loginUser,infoFromToken);
                     infoFromToken.setUserNo(loginUser.getEmployeeNo());
                     infoFromToken.setUserName(loginUser.getEmployeeName());
-                    infoFromToken.setUserKeyId(loginUser.getUserKeyId());
-                    infoFromToken.setRoleKeyId(loginUser.getRoleKeyId());
-                    infoFromToken.setCorporationKeyId(loginUser.getCorporationKeyId());
-                    infoFromToken.setDepartmentKeyId(loginUser.getDepartmentKeyId());
+                    return infoFromToken;
                 }
             }
             if (infoFromToken == null) {
