@@ -80,11 +80,9 @@ public class AuthUserUtils {
         }
         AuthorizedUserPo infoFromToken = null;
         try {
-            if (!StringUtils.isEmpty(token)) {
-                infoFromToken = JwtUtils.getInfoFromToken(token, properties.getSecret());
-            }
             if (!StringUtils.isEmpty(atoken)) {
-                LoginUserRpcDto loginUser = jwtAService.getUserFromToken(atoken.replace(properties.A_JWT_TOKEN_PREFIX, ""));
+                LoginUserRpcDto loginUser = jwtAService.getUserFromToken(atoken.replace(properties.A_JWT_TOKEN_PREFIX, "")
+                        .replace(properties.A_JWT_TOKEN_PREFIX_REPLACE+" ",""));
                 if (loginUser != null) {
                     infoFromToken = new AuthorizedUserPo();
                     BeanUtils.copyProperties(loginUser,infoFromToken);
@@ -92,6 +90,9 @@ public class AuthUserUtils {
                     infoFromToken.setUserName(loginUser.getEmployeeName());
                     return infoFromToken;
                 }
+            }
+            if (!StringUtils.isEmpty(token)) {
+                infoFromToken = JwtUtils.getInfoFromToken(token, properties.getSecret());
             }
             if (infoFromToken == null) {
                 throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
