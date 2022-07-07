@@ -7,8 +7,6 @@ import org.springframework.context.annotation.Configuration;
 @Data
 @Configuration
 public class AppConfig {
-//    @Value("${hdc.serverurl}")
-//    private String serverUrl;
     @Value("${hdc.cookie.MaxAge}")
     private int cookieMaxAge;
     @Value("${hdc.cookie.Secure}")
