@@ -5,23 +5,24 @@ import com.hdc.apidubbo.dto.response.HdcApiDataResult;
 import com.hdc.apidubbo.dto.response.HdcHouseTypeImgThirdResponse;
 import com.hdc.apidubbo.entity.Constants;
 import com.hdc.apidubbo.impl.IHdcDubboService;
-import com.hdc.test.TestApplication;
 import org.apache.dubbo.config.annotation.DubboReference;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
 
-@RunWith(SpringJUnit4ClassRunner.class)
-@SpringBootTest(classes = TestApplication.class)
-public class HdcService {
+/**
+ * 需要  传递token 所以改成Controller 参数在 DubboArgsFilter
+ * */
+@Controller
+@RequestMapping("/APlus")
+public class APlusController {
     @DubboReference(interfaceClass = IHdcDubboService.class, registry = Constants.DUBBO_HDC)
     private IHdcDubboService iHdcDubboService;
 
 
-    @Test
+    @RequestMapping("/houseTypeImg")
     public void houseTypeImg() {
         HdcHouseTypeImgReguest reguest = new HdcHouseTypeImgReguest();
         reguest.setEstateKeyId("F6D943A8-5150-C798-76E7-08D4C509EEA1");

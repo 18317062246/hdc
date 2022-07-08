@@ -1,0 +1,76 @@
+package com.hdc.test.junittest;
+
+import com.hdc.apidubbo.entity.Constants;
+import com.hdc.dubbo.impl.estate.IEstateDubboService;
+import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.estate.AddEstateRequest;
+import com.hdc.entity.po.enumItem.EnumItemPo;
+import com.hdc.entity.po.estate.EstatePo;
+import org.apache.dubbo.config.annotation.DubboReference;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+/**
+ * 需要  传递token 所以改成Controller 参数在 DubboArgsFilter
+ * */
+@Controller
+@RequestMapping("/Estate")
+public class EstateController {
+    @DubboReference(interfaceClass = IEstateDubboService.class, registry = Constants.DUBBO_HDC)
+    private IEstateDubboService iEstateDubboService;
+
+
+
+    @RequestMapping("/addEstate")
+    public void addEstate() {
+        String name="测试大盘00000011";
+        AddEstateRequest request=new AddEstateRequest();
+        EstatePo po=new EstatePo();
+        po.setOperationSource("EstateFrame");
+        po.setBusinessDistrictID(34);
+        po.setEstatePeerCompanyEstates(new ArrayList<>());
+        po.setIsRecycleBin(false);
+        po.setCityID(440300);
+        po.setSyncLianDong(false);
+        po.setIsDynamicEstate(false);
+        po.setLandNumber(name);
+        po.setEstateName(name);
+        po.setCompletedYear(new Date());
+        po.setSyncCCES(false);
+        po.setGscopeID(7557601);
+        po.setLongitudes(0f);
+        List<EnumItemPo> enumItemPos=new ArrayList<>();
+        EnumItemPo po1=new EnumItemPo();
+        po1.setEnumID(4);
+        po1.setIsDelete(false);
+        po1.setItemValue("3");
+        po1.setItemNo("10");
+        po1.setIsShow(true);
+        po1.setItemID(203);
+        po1.setItemName("住宅");
+        po1.setEnumDescription("物业用途");
+        po1.setEnumName("PropertyUsage");
+        enumItemPos.add(po1);
+        po.setPropertyUsages(enumItemPos);
+        po.setEstateBusinessType(0);
+        po.setDistrictID(75576);
+        po.setEstateAlias(name);
+       // po.setEstateID(22323);
+        po.setZoneID(212);
+        po.setIsNewEstate(false);
+        po.setIsBigEstate(true);
+        po.setIsPublic(false);
+        po.setSyncFangYouQuan(false);
+        po.setLockFlag(false);
+        po.setDetailAddress(name);
+        request.setModel(po);
+        DataResult<Boolean>  result=iEstateDubboService.addEstate(request);
+        DataResult<Boolean>  result1=iEstateDubboService.addEstate(request);
+        System.out.println("返回结果：" + result.getResultNo() + result.getResult());
+        System.out.println("返回结果：" + result1.getResultNo() + result1.getResult());
+    }
+}
