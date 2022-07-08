@@ -691,7 +691,7 @@ public class EstatePo implements Serializable {
     /**
      * 操作来源  楼盘框架操作传下 EstateFrame
      **/
-    public String OperationSource;
+    public String operationSource;
     /**
      * 电梯数量
      **/
