@@ -123,6 +123,14 @@
       ,E.[SchoolCount]
       ,E.[NoPublic]
       ,E.[ElevatorNumber]
+      ,E.[OfficeDistrictID]
+      ,E.[OfficeDistrictName]
+      ,E.[OfficeZoneID]
+      ,E.[OfficeZoneName]
+      ,E.[ShopDistrictID]
+      ,E.[ShopDistrictName]
+      ,E.[ShopZoneID]
+      ,E.[ShopZoneName]
       ,E.[CreateUserNo]
       ,E.[CreateUserName]
       ,E.[UpdateUserNo]
@@ -442,6 +450,18 @@
       <if test="elevatorNumber!=null">
         @ElevatorNumber=#{elevatorNumber},
       </if>
+      <if test="officeDistrictID!=null">
+        @OfficeDistrictID=#{officeDistrictID},
+      </if>
+      <if test="officeZoneID!=null">
+        @OfficeZoneID=#{officeZoneID},
+      </if>
+      <if test="shopDistrictID!=null">
+        @ShopDistrictID=#{shopDistrictID},
+      </if>
+      <if test="shopZoneID!=null">
+        @ShopZoneID=#{shopZoneID},
+      </if>
         @EstateName=#{estateName}
     </sql>
     <sql id="searchByCriteriaWhere">
@@ -466,6 +486,18 @@
         </if>
         <if test="gscopeID!=null and gscopeID>0 ">
             AND GscopeID =#{gscopeID}
+        </if>
+        <if test="officeDistrictID!=null and officeDistrictID>0 ">
+          AND OfficeDistrictID =#{officeDistrictID}
+        </if>
+        <if test="officeZoneID!=null and officeZoneID>0 ">
+          AND OfficeZoneID =#{officeZoneID}
+        </if>
+        <if test="shopDistrictID!=null and shopDistrictID>0 ">
+          AND ShopDistrictID =#{shopDistrictID}
+        </if>
+        <if test="shopZoneID!=null and shopZoneID>0 ">
+          AND ShopZoneID =#{shopZoneID}
         </if>
         <if test="isBigEstate!=null">
             AND IsBigEstate =#{isBigEstate}

@@ -28,7 +28,26 @@ public class SearchEstateRequest extends BaseSearch {
      * 板块ID
      **/
     public Integer gscopeID;
+    /**
+     * 写字楼战区
+     **/
+    public Integer officeDistrictID;
 
+    /**
+     * 写字楼片区
+     **/
+    public Integer officeZoneID;
+
+
+    /**
+     * 工商铺战区
+     **/
+    public Integer shopDistrictID;
+
+    /**
+     * 工商铺片区
+     **/
+    public Integer shopZoneID;
     /**
      * 线路id
      **/

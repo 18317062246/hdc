@@ -40,13 +40,14 @@ public class EstatePo implements Serializable {
      * 城市名称
      **/
     public String cityName;
+
     /**
-     * 行政区id
+     * 行政区
      **/
     public Integer districtID;
 
     /**
-     * 行政区名称
+     * 行政区
      **/
     public String districtName;
 
@@ -59,16 +60,64 @@ public class EstatePo implements Serializable {
      * 板块名称
      **/
     public String gscopeName;
+
     /**
-     * 地理片区id
+     * 住宅战区
+     **/
+    public Integer businessDistrictID;
+    /**
+     * 住宅战区  Name
+     **/
+    public String businessDistrictName;
+
+
+    /**
+     * 住宅片区
      **/
     public Integer zoneID;
 
     /**
-     * 地理片区名称
+     * 住宅片区
      **/
     public String zoneName;
 
+    /**
+     * 写字楼战区
+     **/
+    public Integer officeDistrictID;
+
+    /**
+     * 写字楼战区
+     **/
+    public String officeDistrictName;
+    /**
+     * 写字楼片区
+     **/
+    public Integer officeZoneID;
+
+    /**
+     * 写字楼片区
+     **/
+    public String officeZoneName;
+
+    /**
+     * 工商铺战区
+     **/
+    public Integer shopDistrictID;
+
+    /**
+     * 工商铺战区
+     **/
+    public String shopDistrictName;
+    /**
+     * 工商铺片区
+     **/
+    public Integer shopZoneID;
+
+    /**
+     * 工商铺片区
+     **/
+    public String shopZoneName;
 
     /**
      * 楼盘类型
@@ -572,14 +621,6 @@ public class EstatePo implements Serializable {
      * 燃气类型
      **/
     public String gasType;
-    /**
-     * 业务行政区ID
-     **/
-    public Integer businessDistrictID;
-    /**
-     * 业务行政区名称
-     **/
-    public String businessDistrictName;
     /**
      * 创建用户
      **/
