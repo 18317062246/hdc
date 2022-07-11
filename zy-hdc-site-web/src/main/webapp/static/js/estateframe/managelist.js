@@ -8,6 +8,7 @@ var tempWebDistrictID = "";
 
 var cityIDStr="selectCity",districtIDStr="selectDistrict",webDistrictIDStr="selectWebDistrict",zoneIDStr="selectZone",gscopeIDStr="selectGscope";
 $(function () {
+    verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
     var estateID = getQueryString("estateID");
     bindCity(false,440300,$("select[name='selectCity']")[0],true);
     bindSelectPropertyUsage();
@@ -29,8 +30,10 @@ $(function () {
     })
 
     $("#btnReset").click(function () {
+        $("#selectLock").val("");
+        $("#selectPropertyUsage").val("");
         clearSelect("reset");
-        $("#communityName").val("");
+
     })
 
     $("#export").click(function (e) {
@@ -227,7 +230,7 @@ var queryEstateFrameInfoList= function (data,first,callback) {
         var propertyUsageID = $("#selectPropertyUsage").val();
 
         var propertyUsages=[];
-        if(propertyUsageID!=null&&propertyUsageID!=""&&propertyUsageID!="-1"){
+        if(!!propertyUsageID){
             propertyUsages.push(propertyUsageID)
         }
 
@@ -245,7 +248,7 @@ var queryEstateFrameInfoList= function (data,first,callback) {
             "isBigEstate":false
         };
         var lockID = $("#selectLock").val();
-        if(lockID!='-1'){
+        if(!!lockID){
             request["isLock"]=lockID;
         }
 
@@ -292,7 +295,7 @@ var bindSelectPropertyUsage=function () {
     var request={enumName: "PropertyUsage", isShow: true};
     ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
         var selectPropertyUsage =$("select[name='selectPropertyUsage']")[0];
-        $(selectPropertyUsage).html("<option value='-1'>物业类型</opton>");
+        $(selectPropertyUsage).html("<option value=''>物业类型</opton>");
         $(data.data).each(function (i, e) {
             $(selectPropertyUsage).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
         });

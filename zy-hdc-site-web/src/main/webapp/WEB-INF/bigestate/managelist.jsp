@@ -63,9 +63,9 @@
                     <!-- 下方表格 -->
                     <div class="main-bottom">
                         <div class="main-bottom-btns">
-                            <a href="/hdc/bigestate/manage/edit" target="view_window"><div class="search-middle">新增</div> </a>
+                            <a class="hdcestate-bigmanageradd" href="/hdc/bigestate/manage/edit" target="view_window"><div class="search-middle">新增</div> </a>
                             <%--<div id="main-bottom-btns-export" class="search-middle">导出</div>--%>
-                            <div id="main-bottom-btns-del" class="search-middle">删除</div>
+                            <div id="main-bottom-btns-del" class="search-middle hdcestate-bigmanagerdelete">删除</div>
                         </div>
                         <table class="layui-table" lay-even lay-skin="nob">
                             <colgroup>
@@ -119,12 +119,14 @@
         data() {
             return {
                 pickedIndex: 0,
-                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '操作日志', '回收站'],
+                menus: [],
             }
         },
 
         mounted() {
-
+            getNavigationForAPlus().then(res=>{
+                this.menus =res
+            });
         },
         methods: {
             hoverEven(data) {
@@ -134,32 +136,9 @@
             userLogout() {
                 userLogout();
             },
-            jumpUrl(index) {
+            jumpUrl(menuUrl) {
                 // 跳转
-                switch (index) {
-                    case 0:
-                        window.location.href = '/hdc/bigestate/manage/list'
-                        break;
-                    case 1:
-                        window.location.href = '/hdc/estatemanage/index'
-                        break;
-                    case 2:
-                        window.location.href = '/hdc/estateframe/manage/list'
-                        break;
-                    case 3:
-                        window.location.href = '/hdc/dictionarymanage/index'
-                        break;
-                    case 4:
-                        window.location.href = '/hdc/school/index'
-                        break
-
-                    case 5:
-                        window.location.href = '/hdc/opeartelog/index'
-                        break;
-                    case 6:
-                        window.location.href = '/hdc/recyclebin/index'
-                        break;
-                }
+                window.location.href = menuUrl
             },
         },
     })
@@ -174,14 +153,14 @@
                             <i class="layui-icon layui-icon-ok"></i>
                         </div>
                     </td>
-                    <td><a target="_blank" class='edit' href="edit?estateID={{= estateID}}">{{= estateName}}</a></td>
+                    <td><a target="_blank" class='edit hdcestate-bigmanageredit' href="edit?estateID={{= estateID}}">{{= estateName}}</a></td>
                     <td>{{= cityName}}</td>
                     <td>{{= districtName}}</td>
                     <td>{{= gscopeName}}</td>
                     <td>{{= businessDistrictName}}</td>
                     <td>{{= businessZoneName}}</td>
                     <td>{{= detailAddress}}</td>
-                    <td><a class='edit' target="_blank" href="/hdc/estateframe/manage/list?estateID={{= estateID}}">{{= estateNum}}</a></td>
+                    <td><a class='edit navhdcestateframe' target="_blank" href="/hdc/estateframe/manage/list?estateID={{= estateID}}">{{= estateNum}}</a></td>
                     <td>{{= buildingNum}}</td>
                     <td>{{= houseNum}}</td>
                     <td>{{= createTime}}</td>

@@ -36,9 +36,9 @@
                                 <el-tab-pane label="地铁站点" name="station">
                                     <jsp:include page="../dictionaryManage/station.jsp"/>
                                 </el-tab-pane>
-                                <el-tab-pane label="门店" name="store">
-                                    <jsp:include page="../dictionaryManage/store.jsp"/>
-                                </el-tab-pane>
+<%--                                <el-tab-pane label="门店" name="store">--%>
+<%--                                    <jsp:include page="../dictionaryManage/store.jsp"/>--%>
+<%--                                </el-tab-pane>--%>
                                 <el-tab-pane label="楼盘基本信息" name="baseinfo">
                                     <jsp:include page="../dictionaryManage/baseInfo.jsp"/>
                                 </el-tab-pane>
@@ -56,9 +56,10 @@
         el: '#app',
         data() {
             return {
+                verifyPermissions: ${verifyPermissions},
                 loading: false,
                 pickedIndex: 3,
-                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '操作日志', '回收站'],
+                menus: [],
                 activeName: 'businessDistrict',
                 currentPage: 1,  // 当前页码
                 pageSize: 20,  // 每页显示的行数
@@ -296,6 +297,9 @@
             this.metroSort();
             this.getAllDistrict();
             this.getAllBusinessDistrict();
+            getNavigationForAPlus().then(res=>{
+                this.menus =res
+            });
         },
         methods: {
             storeSearch() {
@@ -1910,32 +1914,9 @@
                 });
             },
 
-            jumpUrl(index) {
+            jumpUrl(menuUrl) {
                 // 跳转
-                switch (index) {
-                    case 0:
-                        window.location.href = '/hdc/bigestate/manage/list'
-                        break;
-                    case 1:
-                        window.location.href = '/hdc/estatemanage/index'
-                        break;
-                    case 2:
-                        window.location.href = '/hdc/estateframe/manage/list'
-                        break;
-                    case 3:
-                        window.location.href = '/hdc/dictionarymanage/index'
-                        break;
-                    case 4:
-                        window.location.href = '/hdc/school/index'
-                        break
-
-                    case 5:
-                        window.location.href = '/hdc/opeartelog/index'
-                        break;
-                    case 6:
-                        window.location.href = '/hdc/recyclebin/index'
-                        break;
-                }
+                window.location.href = menuUrl
             },
         },
     })

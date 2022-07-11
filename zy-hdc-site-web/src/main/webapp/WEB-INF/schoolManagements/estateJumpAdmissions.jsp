@@ -76,12 +76,15 @@
                 pickedIndex: 4,
                 obj:[],
                 year:'',
-                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '操作日志', '回收站'],
+                menus: [],
             }
         },
         mounted() {
             this.initUeditor()
             this.getAdmissions();
+            getNavigationForAPlus().then(res=>{
+                this.menus =res
+            });
         },
 
         methods: {
@@ -204,37 +207,9 @@
             hoverEven(data) {
                 this.pickedIndex = data;
             },
-            jumpUrl(index) {
+            jumpUrl(menuUrl) {
                 // 跳转
-                switch (index) {
-                    case 0:
-                        window.location.href = '/bigestate/manage/list'
-                        break;
-                    case 1:
-                        window.location.href = '/estatemanage/index'
-                        break;
-                    case 2:
-                        window.location.href = '/estateframe/manage/list'
-                        break;
-                    case 3:
-                        window.location.href = '/dictionarymanage/index'
-                        break;
-                    case 4:
-                        window.location.href = ''
-                        break
-                    case 5:
-                        window.location.href = ''
-                        break
-                    case 6:
-                        window.location.href = ''
-                        break;
-                    case 7:
-                        window.location.href = '/opeartelog/index'
-                        break;
-                    case 8:
-                        window.location.href = '/recyclebin/index'
-                        break;
-                }
+                window.location.href = menuUrl
             },
             edit_zsjz_btn(){
                 window.location.href = "/school/index"

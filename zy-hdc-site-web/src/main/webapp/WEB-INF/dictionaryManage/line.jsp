@@ -4,9 +4,9 @@
 <div>
     <!-- 各种表单选择框 -->
     <div class="app-main-head">
-        <el-button type="danger" size="mini" @click="addLineFormVisible">新增</el-button>
-        <el-button type="danger" size="mini" @click="editLine">编辑</el-button>
-        <el-button type="danger" size="mini" @click="deleteLine">删除</el-button>
+        <el-button v-show="verifyPermissions['hdc.sys-dictionary.geographical-route.edit']" type="danger" size="mini" @click="addLineFormVisible">新增</el-button>
+        <el-button v-show="verifyPermissions['hdc.sys-dictionary.geographical-route.edit']" type="danger" size="mini" @click="editLine">编辑</el-button>
+        <el-button v-show="verifyPermissions['hdc.sys-dictionary.geographical-route.edit']" type="danger" size="mini" @click="deleteLine">删除</el-button>
     </div>
     <!-- 下方表格 -->
     <div class="app-main-middle">

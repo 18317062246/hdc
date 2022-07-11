@@ -5,8 +5,9 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.dto.request.anjk.SearchCommunityRequest;
 import com.hdc.entity.dto.response.anjk.SearchCommunityResponse;
+import com.hdc.entity.dto.response.aplus.AplusDataResult;
+import com.hdc.entity.dto.response.aplus.NavigationResponse;
 import com.hdc.entity.dto.response.file.FileResponse;
-import com.hdc.entity.dto.response.anjk.RefreshTokenResponse;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.web.config.AppConfig;
 import com.hdc.web.utils.RestTemplateUtils;
@@ -17,10 +18,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.util.ArrayList;
-import java.util.Objects;
+import java.util.List;
 
 @Service
 public class CommonService {
@@ -44,7 +43,7 @@ public class CommonService {
 
     public DataResult<AuthorizedUserPo> getCurrentUser() {
         DataResult<AuthorizedUserPo> result = new DataResult<>();
-        result = restTemplateUtils.postFormData(HdcServiceUrls.URL_USER_GET, null, result.getClass());
+        result = restTemplateUtils.post(HdcServiceUrls.URL_USER_GET, null, result.getClass());
         return result;
     }
 
@@ -97,6 +96,20 @@ public class CommonService {
         } else {
             return PagingResult.Fail(searchCommunityResponse==null?"error": searchCommunityResponse.getMessage());
         }
+    }
+
+    /** 获取A+ 菜单 */
+    public AplusDataResult<List<NavigationResponse>> getNavigationForAPlus() {
+        AplusDataResult<List<NavigationResponse>> result = new AplusDataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_THIRDBUSINESS_GETNAVIGATIONFORAPLUS, new Object(), result.getClass());
+        return result;
+    }
+
+    /** A+ 退出登录 */
+    public AplusDataResult<Boolean> loginForAPlus() {
+        AplusDataResult<Boolean> result = new AplusDataResult<>();
+        result = restTemplateUtils.post(HdcServiceUrls.URL_THIRDBUSINESS_LOGINFORAPLUS, new Object(), result.getClass());
+        return result;
     }
 
 }

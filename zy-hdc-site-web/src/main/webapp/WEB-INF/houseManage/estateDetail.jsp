@@ -103,7 +103,7 @@
                                                        @click="saveEstateGKXX(estateFrom)"
                                                        :disabled="isGKXXDisabled">保存</el-button>
                                             <el-button @click="cancelEditEstate(1)" v-if="!isEstateFromGKXXDisabled" size="mini">取消</el-button>
-                                            <el-button type="danger" size="mini" @click="editEstate(1)" v-else>编辑</el-button>
+                                            <el-button v-show="verifyPermissions['hdc.estate.manager.information.edit']" type="danger" size="mini" @click="editEstate(1)" v-else>编辑</el-button>
                                         </el-col>
                                     </el-row>
                                     <el-form :model="estateFrom"
@@ -324,7 +324,7 @@
                                                        @click="saveEstateJJSS(estateFrom)"
                                                        :disabled="isJJSSDisabled">保存</el-button>
                                             <el-button @click="cancelEditEstate(2)" v-if="!isEstateFromJCSSDisabled" size="mini">取消</el-button>
-                                            <el-button type="danger" size="mini" @click="editEstate(2)" v-else>编辑</el-button>
+                                            <el-button v-show="verifyPermissions['hdc.estate.manager.infrastructure.edit']" type="danger" size="mini" @click="editEstate(2)" v-else>编辑</el-button>
                                         </el-col>
                                     </el-row>
                                     <el-form :model="estateFrom" :disabled="isEstateFromJCSSDisabled" label-width="auto">
@@ -468,7 +468,10 @@
                                     <el-table :data="tableBuildingData" stripe style="width: 100%" size="mini">
                                         <el-table-column prop="buildingName" label="栋座名称">
                                             <template slot-scope="scope">
-                                                <el-button type="text" size="mini" @click="editBuildingInfo(scope.row.buildingID)">
+                                                <el-button :disabled=!verifyPermissions['hdc.estate.manager.info-building.edit']
+                                                           type="text"
+                                                           size="mini"
+                                                           @click="editBuildingInfo(scope.row.buildingID)">
                                                     {{scope.row.buildingName}}
                                                 </el-button>
                                             </template>
@@ -476,7 +479,10 @@
                                         <el-table-column prop="propertyUsagesStr" label="物业用途"></el-table-column>
                                         <el-table-column prop="totalFloors" label="总层数">
                                             <template slot-scope="scope">
-                                                <el-button type="text" size="mini" @click="searchBuildingFloor(scope.row.buildingID,scope.row.buildingName)">
+                                                <el-button :disabled=!verifyPermissions['hdc.estate.manager.info-building.edit']
+                                                           type="text"
+                                                           size="mini"
+                                                           @click="searchBuildingFloor(scope.row.buildingID,scope.row.buildingName)">
                                                     {{scope.row.totalFloors}}
                                                 </el-button>
                                             </template>
@@ -512,7 +518,10 @@
                                 </el-tab-pane>
                                 <el-tab-pane label="学校信息" name="school">
                                     <user-list v-if="activeName === 'school'" />
-                                    <el-button type="danger" size="mini" @click="estateSchoolVisible = true">新增对口学校</el-button>
+                                    <el-button v-show="verifyPermissions['hdc.estate.manager.info-school.edit']"
+                                               type="danger"
+                                               size="mini"
+                                               @click="estateSchoolVisible = true">新增对口学校</el-button>
                                     <el-descriptions v-for="school in schoolData" :key="school.schoolID" :title=school.schoolTypeName direction="vertical" :column="8" border size="mini" style="margin-top: 15px">
                                         <el-descriptions-item label="学校名称">{{ school.schoolName }}</el-descriptions-item>
                                         <el-descriptions-item label="学校等级">{{ school.schoolGradeName }}</el-descriptions-item>
@@ -524,7 +533,9 @@
                                         </el-descriptions-item>
                                         <el-descriptions-item label="学校地址">{{ school.schoolAddress }}</el-descriptions-item>
                                         <el-descriptions-item label="操作">
-                                            <el-button type="text" size="mini" @click="deleteEstateSchool(school.schoolID)">删除</el-button>
+                                            <el-button type="text" size="mini"
+                                                       :disabled=!verifyPermissions['hdc.estate.manager.info-school.edit']
+                                                       @click="deleteEstateSchool(school.schoolID)">删除</el-button>
                                         </el-descriptions-item>
                                     </el-descriptions>
                                 </el-tab-pane>
@@ -533,7 +544,7 @@
                                         <el-col :span="24" :push="20">
                                             <el-button type="danger" v-if="!isEstateFromDTXLDisabled" size="mini" @click="saveEstateDTXL(estateFrom)" :disabled="isDTXLDisabled">保存</el-button>
                                             <el-button @click="cancelEditEstate(3)" v-if="!isEstateFromDTXLDisabled" size="mini">取消</el-button>
-                                            <el-button type="danger" size="mini" @click="editEstate(3)" v-else>编辑</el-button>
+                                            <el-button v-show="verifyPermissions['hdc.estate.manager.info-school.edit']" type="danger" size="mini" @click="editEstate(3)" v-else>编辑</el-button>
                                         </el-col>
                                     </el-row>
                                     <el-form :model="item" :disabled="isEstateFromDTXLDisabled" :inline="true" v-for="(item,index) in estateFrom.estateStations" :key="index">
@@ -584,9 +595,9 @@
                                                 </el-radio-group>
                                         </el-col>
                                         <el-col :span="8" :push="3">
-                                            <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="downLoadZip">下载</el-button>
-                                            <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="addUploadImage">新增</el-button>
-                                            <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="editEstate(4)">编辑</el-button>
+                                            <el-button v-show="verifyPermissions['hdc.estate.manager.images.edit']" v-if="this.uploadImageType !='' " type="danger" size="mini" @click="downLoadZip">下载</el-button>
+                                            <el-button v-show="verifyPermissions['hdc.estate.manager.images.edit']" v-if="this.uploadImageType !='' " type="danger" size="mini" @click="addUploadImage">新增</el-button>
+                                            <el-button v-show="verifyPermissions['hdc.estate.manager.images.edit']" v-if="this.uploadImageType !='' " type="danger" size="mini" @click="editEstate(4)">编辑</el-button>
                                         </el-col>
                                     </el-row>
                                     <el-form :disabled="isEstateFromLPTPDisabled">
@@ -725,13 +736,14 @@
                                 </el-tab-pane>
                                 <el-tab-pane label="楼书" name="ls">
                                     <el-upload
+                                            v-show="verifyPermissions['hdc.estate.manager.brochure.edit']"
                                             action
                                             :http-request="httpRequest"
                                             :before-upload="beforeFileUpload"
                                             accept="application/pdf">
                                         <el-button type="primary" size="mini">上传文件<i class="el-icon-upload el-icon--right"></i></el-button>
+                                        <span style="font-size: 12px;color: #F56C6C">（说明：只能上传pdf文件，不超过6M）</span>
                                     </el-upload>
-                                    <span style="font-size: 12px;color: #F56C6C">（说明：只能上传pdf文件，不超过6M）</span>
                                     <div style="margin-top: 15px">
                                         <el-table fit :data="tableEstateFileData" style="width: 100%">
                                             <el-table-column prop="EstateFileID" label="楼盘文书编号" width="180"></el-table-column>
@@ -744,7 +756,10 @@
                                             </el-table-column>
                                             <el-table-column label="操作" width="100">
                                                 <template slot-scope="scope">
-                                                    <el-button @click="deleteEstateFile(scope.row.EstateFileID)" type="text" size="mini">删除</el-button>
+                                                    <el-button v-show="verifyPermissions['hdc.estate.manager.brochure.edit']"
+                                                               @click="deleteEstateFile(scope.row.EstateFileID)"
+                                                               type="text"
+                                                               size="mini">删除</el-button>
                                                 </template>
                                             </el-table-column>
                                         </el-table>
@@ -756,8 +771,8 @@
                                                    type="danger" size="mini"
                                                    @click="addOrUpdateEstateAdvantage">保存</el-button>
                                         <el-button @click="cancelEditEstate(5)" v-if="isAddOrUpdateEstateAdvantage" size="mini">取消</el-button>
-                                        <el-button type="danger" size="mini" @click="editEstate(5)" v-else>编辑</el-button>
-                                        <el-button type="danger" size="mini" @click="exportPDFEstateAdvantage">导出PDF</el-button>
+                                        <el-button v-show="verifyPermissions['hdc.estate.manager.into-advantage.edit']" type="danger" size="mini" @click="editEstate(5)" v-else>编辑</el-button>
+                                        <el-button v-show="verifyPermissions['hdc.estate.manager.into-advantage.edit']" type="danger" size="mini" @click="exportPDFEstateAdvantage">导出PDF</el-button>
                                     </div>
                                     <script id="editor" type="text/plain" style="width:1024px;height:500px;"></script>
                                 </el-tab-pane>
@@ -1097,6 +1112,7 @@
                 isLPTPDisabled: false,
                 loading: false,
                 estateId: ${estateId},
+                verifyPermissions: ${verifyPermissions},
                 formLabelWidth: '100px',
                 buildingInfoVisible: false,
                 buildingDetailInfoVisible: false,
@@ -1108,7 +1124,7 @@
                 activeName: 'gkxx',
                 hideUploadBtn: 0,
                 pickedIndex: 1,
-                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '操作日志', '回收站'],
+                menus: [],
                 estateImages: [],
                 architectureTypes: [], // 建筑类型
                 propertyLevels: [],
@@ -1542,6 +1558,12 @@
             // HeatingType	供暖类型
             searchEnumItemByEnumName('HeatingType').then(res=>{
                 this.heatingTypes =res
+            });
+            searchEnumItemByEnumName('ArchitectureType').then(res=>{
+                this.architectureTypes =res
+            });
+            getNavigationForAPlus().then(res=>{
+                this.menus =res
             });
             this.getEstateById()
         },
@@ -2722,32 +2744,9 @@
             userLogout() {
                 userLogout();
             },
-            jumpUrl(index) {
+            jumpUrl(menuUrl) {
                 // 跳转
-                switch (index) {
-                    case 0:
-                        window.location.href = '/hdc/bigestate/manage/list'
-                        break;
-                    case 1:
-                        window.location.href = '/hdc/estatemanage/index'
-                        break;
-                    case 2:
-                        window.location.href = '/hdc/estateframe/manage/list'
-                        break;
-                    case 3:
-                        window.location.href = '/hdc/dictionarymanage/index'
-                        break;
-                    case 4:
-                        window.location.href = '/hdc/school/index'
-                        break
-
-                    case 5:
-                        window.location.href = '/hdc/opeartelog/index'
-                        break;
-                    case 6:
-                        window.location.href = '/hdc/recyclebin/index'
-                        break;
-                }
+                window.location.href = menuUrl
             },
             openFilePath(filePath) {
                 window.open(filePath);

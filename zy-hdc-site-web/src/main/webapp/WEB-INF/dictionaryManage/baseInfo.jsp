@@ -12,8 +12,8 @@
                         {{ enumItem.itemName }}
                     </el-tag>
                     <div style="float: right">
-                        <el-button size="mini" type="danger" @click="addBaseInfoInfoVisible(item)">新增</el-button>
-                        <el-button size="mini" type="danger" @click="editBaseInfoInfo(item.enumID)">编辑</el-button>
+                        <el-button v-show="verifyPermissions['hdc.sys-dictionary.estate.edit']" size="mini" type="danger" @click="addBaseInfoInfoVisible(item)">新增</el-button>
+                        <el-button v-show="verifyPermissions['hdc.sys-dictionary.estate.edit']" size="mini" type="danger" @click="editBaseInfoInfo(item.enumID)">编辑</el-button>
                     </div>
                 </div>
             </el-descriptions-item>

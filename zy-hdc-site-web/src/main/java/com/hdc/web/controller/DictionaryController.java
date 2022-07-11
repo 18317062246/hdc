@@ -1,7 +1,9 @@
 package com.hdc.web.controller;
 
+import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.authorizedUser.VerifyPermissionsRequest;
 import com.hdc.entity.dto.request.businessDistrict.*;
 import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.dto.request.district.*;
@@ -15,6 +17,7 @@ import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.enumItem.EnumPo;
 import com.hdc.web.config.AppConfig;
 import com.hdc.web.config.WebPageConfig;
+import com.hdc.web.service.AuthorizedUserService;
 import com.hdc.web.service.DictionaryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -22,6 +25,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 
 @Controller
@@ -37,12 +42,27 @@ public class DictionaryController {
     @Resource
     private AppConfig appConfig;
 
+    @Resource
+    private AuthorizedUserService authorizedUserService;
+
     @GetMapping("index")
     public String index(Model model) {
+        VerifyPermissionsRequest verifyPermissionsRequest = new VerifyPermissionsRequest();
+        String codes = "hdc.sys-dictionary.district.edit," +
+                "hdc.sys-dictionary.district-type.edit," +
+                "hdc.sys-dictionary.region.edit," +
+                "hdc.sys-dictionary.centa-net-district.edit," +
+                "hdc.sys-dictionary.geographical-plate.edit," +
+                "hdc.sys-dictionary.geographical-route.edit," +
+                "hdc.sys-dictionary.subway-station.edit," +
+                "hdc.sys-dictionary.estate.edit";
+        verifyPermissionsRequest.setCodes(Arrays.asList(codes.split(",")));
+        DataResult<HashMap<String, Boolean>> dataResult = authorizedUserService.verifyPermissions(verifyPermissionsRequest);
         SearchLineRequest searchLineRequest = new SearchLineRequest();
         DataResult<List<LinePo>> linePos = dictionaryService.searchLine(searchLineRequest);
         model.addAttribute("linePos", linePos.getResult());
         model.addAttribute("keyBoxState", webPageConfig.keyBoxState);
+        model.addAttribute("verifyPermissions", JSON.toJSON(dataResult.getResult()));
         return "dictionaryManage/index";
     }
 

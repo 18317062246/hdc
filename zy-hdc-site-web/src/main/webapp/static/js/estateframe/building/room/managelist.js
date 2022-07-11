@@ -3,6 +3,7 @@ var pageSize=10000;
 var tempTotalCount = -1;
 
 $(function () {
+    verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
     layui.use(['laypage', 'layer'], function() {
         var laypage = layui.laypage,
             layer = layui.layer;

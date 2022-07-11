@@ -423,12 +423,12 @@ var bindPropertyUsage=function (obj) {
             $(propertyUsage).append("<option value='" + e.enumItemID + "'>" + e.enumItemName + "</option>");
         });
         obj.SumoSelect({
-            csvDispCount :  5
+            csvDispCount :  0
         });
     })
 }
 
-var bindEstate2=function(obj,isBigEstate,estates,max) {
+var bindEstate2=function(obj,isBigEstate,estates,max,type) {
     $(obj).select2({
         //laceholderOption: "first",
         placeholder: '请选择',
@@ -451,7 +451,13 @@ var bindEstate2=function(obj,isBigEstate,estates,max) {
                 var list = [];
                 console.log(data);
                 $(data.data).each(function (i, e) {
-                    var name = e.businessDistrictName + " " + e.businessZoneName + " " + e.estateName;
+                    var name = "";
+                    if(type==1){
+                        name =  e.estateName;
+                    }
+                    else{
+                        name = e.businessDistrictName + " " + e.businessZoneName + " " + e.estateName;
+                    }
                     list.push({"id": e.estateID, "text": name})
                 });
                 console.log(list);
@@ -765,18 +771,92 @@ var queryCommunityDetail = function (estateID, callback) {
     })
 }
 
-var verifypermissions=function (code) {
-    var result;
+
+var verifyLayerMsg=function (msg){
+    layer.msg(msg, { icon: 2 });
+    return false;
+}
+
+function winClose() {
+    window.history.back()
+    window.opener = null;
+    window.open('', '_self');
+    window.close();
+}
+
+var verifyAPermission=function (code, msg) {
+    var result=false;
     ajaxDataResult($, "/authorizeduser/verifypermissions", {"codes": [code]}, function (data) {
         if(!!data.result[code]){
+            //data.result[code]=false
             if(!data.result[code]){
-                layer.msg('没有权限', { icon: 2 });
+
             }
             result= data.result[code];
         }
-
     },false)
-    console.log("321",result)
+    console.log("result",result)
+
+    if(result==false){
+        var cstr="."+code.replace(/\./g,'');
+        console.log("cstr",cstr)
+        $(cstr).attr('onclick', 'return verifyLayerMsg("'+msg+'")');
+        $(cstr).attr('href', '/');
+    }
+    return result;
+}
+
+
+var verifyPagePermission=function (code, msg) {
+    var result=false;
+    ajaxDataResult($, "/authorizeduser/verifypermissions", {"codes": [code]}, function (data) {
+        if(!!data.result[code]){
+            //data.result[code]=false
+            if(!data.result[code]){
+                var loading = layer.msg(msg, { icon: 2, shade: 1, time: 5000 }, function(){
+                    winClose();
+                });
+            }
+            result= data.result[code];
+        }
+    },false)
+    console.log("result",result)
+
+}
+
+var verifySubmitPermission=function (code, msg) {
+    var result=false;
+    ajaxDataResult($, "/authorizeduser/verifypermissions", {"codes": [code]}, function (data) {
+        if(!!data.result[code]){
+            //data.result[code]=false
+            if(!data.result[code]){
+                layer.msg(msg, { icon: 2 });
+            }
+            result= data.result[code];
+        }
+    },false)
+    console.log("result",result)
+    return result;
+}
+
+var verifyButtonPermission=function (code) {
+    var result=false;
+    ajaxDataResult($, "/authorizeduser/verifypermissions", {"codes": [code]}, function (data) {
+        if(!!data.result[code]){
+            //data.result[code]=false
+            if(!data.result[code]){
+                //layer.msg('没有权限', { icon: 2 });
+            }
+            result= data.result[code];
+        }
+    },false)
+    console.log("result",result)
+
+    if(result==false){
+        var cstr="."+code.replace(/\./g,'');
+        console.log("cstr",cstr)
+        $(cstr).css("display","none")
+    }
     return result;
 }
 

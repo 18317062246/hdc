@@ -4,6 +4,7 @@ var tempWebDistrictID = "";
 var cityIDStr=null,districtIDStr=null,webDistrictIDStr=null,zoneIDStr=null,gscopeIDStr=null;
 
 $(function () {
+    verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限");
     bindPropertyUsage($(".propertyUsage"));
     bindDate("#completeYear");
 
@@ -15,7 +16,7 @@ $(function () {
     } else {
         bindCity(false,null,$("select[name='cityID']")[0]);
         //bindEstate($(".estateSumo"),false,null,100);
-        bindEstate2($(".estateSumo2"),false,null,100);
+        bindEstate2($(".estateSumo2"),false,null,100,1);
     }
 
 
@@ -23,6 +24,17 @@ $(function () {
         var form = layui.form;
         var $ = layui.jquery;
         form.on("submit(manageEdit)", function (data) {
+            if(!estateID){
+                if(!verifySubmitPermission("hdc.estate-big.manager.add","无添加权限")){
+                    return false;
+                }
+            }
+            else {
+                if(!verifySubmitPermission("hdc.estate-big.manager.edit","无编辑权限")){
+                    return false;
+                }
+            }
+
             //data.field["propertyUsages"] = getSumoSelectValues($(".propertyUsage"));
             data.field["propertyUsages"] = $(".propertyUsage").val();
             data.field["estateID"] = estateID;
@@ -84,7 +96,7 @@ var renderCommunityDetail = function (data) {
     bindPropertyUsageValue($(".propertyUsage"),data);
 
     //bindEstate($(".estateSumo"),false, data.result.subEstateIds,100);
-    bindEstate2($(".estateSumo2"),false,data.result.subEstateInfo,100);
+    bindEstate2($(".estateSumo2"),false,data.result.subEstateInfo,100,1);
 
 }
 

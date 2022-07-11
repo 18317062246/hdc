@@ -6,9 +6,9 @@
 <div>
     <!-- 各种表单选择框 -->
     <div class="app-main-head">
-        <el-button type="danger" size="mini" @click="addStationFormVisible">新增</el-button>
-        <el-button type="danger" size="mini" @click="editStation">编辑</el-button>
-        <el-button type="danger" size="mini" @click="deleteStation">删除</el-button>
+        <el-button v-show="verifyPermissions['hdc.sys-dictionary.subway-station.edit']" type="danger" size="mini" @click="addStationFormVisible">新增</el-button>
+        <el-button v-show="verifyPermissions['hdc.sys-dictionary.subway-station.edit']" type="danger" size="mini" @click="editStation">编辑</el-button>
+        <el-button v-show="verifyPermissions['hdc.sys-dictionary.subway-station.edit']" type="danger" size="mini" @click="deleteStation">删除</el-button>
     </div>
 
     <div class="app-main-middle">

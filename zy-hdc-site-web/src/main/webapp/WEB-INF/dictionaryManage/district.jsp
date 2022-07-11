@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<!-- 字典参数-行政区 -->
+<!-- 字典参数-官网行政区 -->
 <div>
     <!-- 各种表单选择框 -->
     <div class="app-main-head">
-        <el-button type="danger" size="mini" @click="addDistrictFormVisible">新增</el-button>
+        <el-button v-show="verifyPermissions['hdc.sys-dictionary.centa-net-district.edit']"
+                   type="danger"
+                   size="mini"
+                   @click="addDistrictFormVisible">新增</el-button>
     </div>
     <!-- 下方表格 -->
     <div class="app-main-middle">
@@ -16,8 +19,10 @@
             <el-table-column prop="updateTime" label="更新时间"></el-table-column>
             <el-table-column fixed="right" label="操作" width="100">
                 <template slot-scope="scope">
-                    <el-button type="text" size="mini" @click="editDistrict(scope.row.districtID)">编辑</el-button>
-                    <el-button @click="deleteDistrict(scope.row.districtID)" type="text" size="mini">删除</el-button>
+                    <el-button :disabled=!verifyPermissions['hdc.sys-dictionary.centa-net-district.edit']
+                               @click="editDistrict(scope.row.districtID)" type="text" size="mini">编辑</el-button>
+                    <el-button :disabled=!verifyPermissions['hdc.sys-dictionary.centa-net-district.edit']
+                               @click="deleteDistrict(scope.row.districtID)" type="text" size="mini">删除</el-button>
                 </template>
             </el-table-column>
         </el-table>

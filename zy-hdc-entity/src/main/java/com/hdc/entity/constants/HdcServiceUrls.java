@@ -10,6 +10,13 @@ public class HdcServiceUrls {
 
     public static final String URL_THIRDBUSINESS_GETANJUKETOKEN="/thirdbusiness/getAnjukeToken";
 
+    /** 获取A+ 菜单 */
+    public static final String URL_THIRDBUSINESS_GETNAVIGATIONFORAPLUS="/thirdbusiness/getNavigationForAplus";
+
+    /** A+ 退出登录 */
+    public static final String URL_THIRDBUSINESS_LOGINFORAPLUS = "/thirdbusiness/loginForAplus";
+
+
     /** 行政区搜索 */
     public static final String URL_DICTIONARY_SEARCH_DISTRICT = "/district/searchDistrict";
     /** 根据行政区ID查找行政区 */

@@ -24,26 +24,6 @@
         ChangeWindow();
     });
 
-    //刷新字典参数
-    $(".RefreshMenu").click(function() {
-        OpenSysParamLoading();
-        $(".RefreshMenu").css("color", "#C9C9C9");
-        layui.use(['layer'], function () {
-            $.ajax({
-                url: "/APlus/APlusRefreshSysParam",
-                type: "post",
-                success: function () {
-                    layer.alert("任务已提交,系统后台正在处理！", { icon: 1 });
-                    $(".RefreshMenu").css("color", "#C21A1A");
-                    CloseSysParamLoading();
-                },
-                error: function () {
-                    layer.alert("任务提交失败！", { icon: 2 });
-                    CloseSysParamLoading();
-                }
-            })
-        });
-    })
     //输入后失去焦点时 单独验证输入框
     $("body").on("blur", ".layui-layer-page input[filters!=''],.layui-layer-page select[filters!=''],.layui-layer-page textarea[filters!='']", function() {
         var obj = $, tipsId;
@@ -356,12 +336,6 @@ function OpenExportFileLoading() {
     $("body").append('<div class="spinner"><div class="bounce1"></div> <div class="bounce2"></div><div class="bounce3"></div><span class="uping"> 数据导出中..</span></div>');
 }
 
-//刷新参数数据
-function OpenSysParamLoading() {
-    $("body").append('<div class="ShadowBg"></div>')
-    $("body").append('<div class="spinner"><div class="bounce1"></div> <div class="bounce2"></div><div class="bounce3"></div><span class="uping"> 正在提交至后台处理..</span></div>');
-}
-
 /* start temp 临时 */
 
 //加载动画加载
@@ -500,11 +474,14 @@ function searchEnumItemByEnumName(enumName) {
 function userLogout() {
     let datas = {
     }
-    const url = '/User/logout';
+    const url = '/common/loginForAPlus';
     axios.post(url, datas).then(
         response => {
-            const data = response.data;
-            location.href = data.result;
+            const data = response.data
+            if (data.flag) {
+                // A+接口成功退出
+                console.log("退出成功")
+            }
         }
     ).catch(
         response => {
@@ -513,3 +490,20 @@ function userLogout() {
     );
 }
 
+function getNavigationForAPlus() {
+    const url = '/common/getNavigationForAPlus';
+    return new Promise((resolve, reject)=>{
+        axios.post(url).then(
+            response => {
+                const data = response.data;
+                if (data.flag) {
+                    resolve(data.data)
+                }
+            }
+        ).catch(
+            response => {
+                this.$message.error('请求失败');
+            },
+        );
+    })
+}

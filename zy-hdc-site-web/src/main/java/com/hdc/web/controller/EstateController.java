@@ -4,6 +4,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.authorizedUser.VerifyPermissionsRequest;
 import com.hdc.entity.dto.request.building.EditBuildingRequest;
 import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
 import com.hdc.entity.dto.request.building.SearchBuildingRequest;
@@ -23,6 +24,7 @@ import com.hdc.entity.po.estate.EstateSchoolPo;
 import com.hdc.entity.po.house.HouseTypeImgPo;
 import com.hdc.entity.po.school.SchoolPo;
 import com.hdc.web.config.AppConfig;
+import com.hdc.web.service.AuthorizedUserService;
 import com.hdc.web.service.DictionaryService;
 import com.hdc.web.service.EstateService;
 import com.hdc.web.utils.IOUtils;
@@ -43,9 +45,7 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.*;
 import java.net.URLEncoder;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -63,6 +63,9 @@ public class EstateController {
 
     @Resource
     private AppConfig appConfig;
+
+    @Resource
+    private AuthorizedUserService authorizedUserService;
 
     @GetMapping("index")
     public String index(Model model) {
@@ -85,7 +88,20 @@ public class EstateController {
 
     @GetMapping("estatedetail")
     public String getEstateById(@RequestParam("estateId") Integer estateId, Model model) {
+        VerifyPermissionsRequest verifyPermissionsRequest = new VerifyPermissionsRequest();
+        String codes = "hdc.estate.manager.information.edit," +
+                "hdc.estate.manager.infrastructure.edit," +
+                "hdc.estate.manager.info-building.edit," +
+                "hdc.estate.manager.info-school.edit," +
+                "hdc.estate.manager.images.edit," +
+                "hdc.estate.manager.brochure.edit," +
+                "hdc.estate.manager.into-advantage.edit";
+        verifyPermissionsRequest.setCodes(Arrays.asList(codes.split(",")));
+        DataResult<HashMap<String, Boolean>> dataResult = authorizedUserService.verifyPermissions(verifyPermissionsRequest);
         model.addAttribute("estateId", estateId);
+        if (dataResult.getResultNo() == 0) {
+            model.addAttribute("verifyPermissions", JSON.toJSON(dataResult.getResult()));
+        }
         return "houseManage/estateDetail";
     }
 
@@ -249,7 +265,7 @@ public class EstateController {
         // 压缩包文件名
         SimpleDateFormat fileZipName = new SimpleDateFormat("yyyyMMddhhmmss");
         // 下载文件时候防止显示中文乱码 指定文件类型 .zip
-        String imageString = imageType == 1 ? "户型图" : imageType == 25 ? "小区图" : "平面图";
+        String imageString = imageType == 1 ? "户型图" : imageType == 25 ? "小区图" : "平层图";
         response.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(fileZipName.format(new Date()).concat(imageString) + ".zip", "UTF-8"));
         ZipUtils.getZipFile(IOUtils.getByte(imgPaths), response.getOutputStream());
     }

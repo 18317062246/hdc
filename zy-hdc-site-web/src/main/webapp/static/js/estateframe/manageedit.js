@@ -3,6 +3,7 @@ var tempDistrictID = "";
 var tempWebDistrictID = "";
 var cityIDStr=null,districtIDStr=null,webDistrictIDStr=null,zoneIDStr=null,gscopeIDStr=null;
 $(function () {
+    verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
     bindPropertyUsage($(".propertyUsage"));
     var estateID = getQueryString("estateID");
     var bigestateID = getQueryString("bigestateID");

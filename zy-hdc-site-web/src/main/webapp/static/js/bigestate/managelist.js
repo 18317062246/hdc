@@ -10,15 +10,17 @@ var tempWebDistrictID = "";
 
 var cityIDStr="selectCity",districtIDStr="selectDistrict",webDistrictIDStr="selectWebDistrict",zoneIDStr="selectZone",gscopeIDStr="selectGscope";
 $(function () {
-	if(!verifypermissions("hdc.estate-big.manager.add")){
-		return;
-	}
+	verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限");
+	verifyButtonPermission("hdc.estate-big.manager.add");
+	verifyButtonPermission("hdc.estate-big.manager.delete");
+
 	queryCommunityInfoList(null, null, render);
 	bindCity(false,440300,$("select[name='selectCity']")[0],true);
 	$("#btnSearch").click(function () {
 		pageIndex = 1;
 		queryCommunityInfoList(null, null, render);
 	})
+
 
 	$("#btnReset").click(function () {
 		pageIndex = 1;
@@ -135,7 +137,7 @@ var queryCommunityInfoList= function (data,first,callback) {
 		var zoneID, gscopeID;
 		zoneID = $("#selectZone").val();
 		gscopeID = $("#selectGscope").val();
-
+		var businessDistrictID=$("#selectWebDistrict").val();
 
 		var communityName = $("#communityName").val();
 		ajaxPagingResult($, "/bigestate/info/list", {
@@ -146,6 +148,7 @@ var queryCommunityInfoList= function (data,first,callback) {
 			"gscopeID": gscopeID,
 			"estateName": communityName,
 			"cityId": cityID,
+			"businessDistrictID":businessDistrictID,
 			"isBigEstate":true
 		}, function (data) {
 			callback(data);
@@ -168,6 +171,8 @@ var jump=function (obj,first,data) {
 			var form = layui.form;
 			form.render("checkbox");
 		});
+		verifyAPermission("hdc.estate-big.manager.edit","无编辑权限");
+		verifyAPermission("nav.hdc.estate.frame","无楼盘框架权限");
 		check(first,data);
 	});
 }

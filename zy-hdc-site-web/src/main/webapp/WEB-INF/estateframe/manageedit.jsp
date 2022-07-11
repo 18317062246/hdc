@@ -212,12 +212,14 @@
         data() {
             return {
                 pickedIndex: 0,
-                listData: ['大盘管理', '楼盘管理', '楼盘框架', '字典参数', '学校管理', '操作日志', '回收站'],
+                menus: [],
             }
         },
 
         mounted() {
-
+            getNavigationForAPlus().then(res=>{
+                this.menus =res
+            });
         },
         methods: {
             hoverEven(data) {
@@ -227,32 +229,9 @@
             userLogout() {
                 userLogout();
             },
-            jumpUrl(index) {
+            jumpUrl(menuUrl) {
                 // 跳转
-                switch (index) {
-                    case 0:
-                        window.location.href = '/hdc/bigestate/manage/list'
-                        break;
-                    case 1:
-                        window.location.href = '/hdc/estatemanage/index'
-                        break;
-                    case 2:
-                        window.location.href = '/hdc/estateframe/manage/list'
-                        break;
-                    case 3:
-                        window.location.href = '/hdc/dictionarymanage/index'
-                        break;
-                    case 4:
-                        window.location.href = '/hdc/school/index'
-                        break
-
-                    case 5:
-                        window.location.href = '/hdc/opeartelog/index'
-                        break;
-                    case 6:
-                        window.location.href = '/hdc/recyclebin/index'
-                        break;
-                }
+                window.location.href = menuUrl
             },
         },
     })

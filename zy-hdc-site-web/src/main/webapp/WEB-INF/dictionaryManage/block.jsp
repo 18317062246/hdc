@@ -5,7 +5,7 @@
 <div>
     <!-- 各种表单选择框 -->
     <div class="app-main-head">
-        <el-button type="danger" size="mini" @click="addBlockFormVisible">新增板块</el-button>
+        <el-button v-show="verifyPermissions['hdc.sys-dictionary.geographical-plate.edit']" type="danger" size="mini" @click="addBlockFormVisible">新增板块</el-button>
         <div style="float: right;">
             <el-select v-model="blockSelectQ" size="mini" style="width: 120px">
                 <el-option label="版块" value="bk"></el-option>
@@ -30,8 +30,10 @@
             <el-table-column prop="updateTime" label="更新时间"></el-table-column>
             <el-table-column fixed="right" label="操作" width="100">
                 <template slot-scope="scope">
-                    <el-button type="text" size="mini" @click="editBlock(scope.row.gscopeID, 0)">编辑</el-button>
-                    <el-button @click="deleteBlock(scope.row.gscopeID)" type="text" size="mini">删除</el-button>
+                    <el-button :disabled=!verifyPermissions['hdc.sys-dictionary.geographical-plate.edit']
+                               type="text" size="mini" @click="editBlock(scope.row.gscopeID, 0)">编辑</el-button>
+                    <el-button :disabled=!verifyPermissions['hdc.sys-dictionary.geographical-plate.edit']
+                               @click="deleteBlock(scope.row.gscopeID)" type="text" size="mini">删除</el-button>
                 </template>
             </el-table-column>
         </el-table>
