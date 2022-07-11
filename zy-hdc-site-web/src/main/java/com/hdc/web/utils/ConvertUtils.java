@@ -33,9 +33,7 @@ public class ConvertUtils {
             List<K> ks = new ArrayList<>();
 
             if(dataResult.getResult()!=null){
-                Map<String,Object> temp=(Map<String,Object>)dataResult.getResult();
-                ObjectMapper objectMapper = new ObjectMapper();
-                PageInfo<T> pageInfo = objectMapper.convertValue(temp,PageInfo.class);
+                PageInfo<T> pageInfo = Convert(dataResult.getResult());
 
                 if (pageInfo != null) {
                     pagingResult.setTotalCount(Math.toIntExact(pageInfo.getTotal()));
@@ -58,6 +56,18 @@ public class ConvertUtils {
             return pagingResult;
         }
         return null;
+    }
+
+    private static <T> PageInfo<T>  Convert(PageInfo<T> t) {
+        PageInfo<T> pageInfo;
+        if (t instanceof Map) {
+            Map<String, Object> temp = (Map<String, Object>) t;
+            ObjectMapper objectMapper = new ObjectMapper();
+            pageInfo = objectMapper.convertValue(temp, PageInfo.class);
+        } else {
+            pageInfo = t;
+        }
+        return pageInfo;
     }
 
     private static <T,K,J> K  Convert(T t,Function<J, K> callbackFunction) {

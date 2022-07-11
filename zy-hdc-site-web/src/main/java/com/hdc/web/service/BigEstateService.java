@@ -2,6 +2,9 @@ package com.hdc.web.service;
 
 
 import com.github.pagehelper.PageInfo;
+
+import com.hdc.dubbo.impl.baseinfo.ICityDubboService;
+import com.hdc.dubbo.impl.estate.IEstateDubboService;
 import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
@@ -14,8 +17,10 @@ import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.vo.CommunityInfoView;
 import com.hdc.entity.vo.EstateFrameDetailView;
+import com.hdc.utils.ConstantUtils;
 import com.hdc.web.utils.ConvertUtils;
 import com.hdc.web.utils.RestTemplateUtils;
+import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -32,6 +37,9 @@ public class BigEstateService {
     @Autowired
     private DictionaryService dictionaryService;
 
+    @DubboReference(interfaceClass = IEstateDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IEstateDubboService estateDubboService;
+
     public PagingResult<CommunityInfoView> queryCommunityInfos(SearchEstateRequest queryCommunityInfoListRequest){
         queryCommunityInfoListRequest.setCityId(ConvertUtils.CheckIntNull(queryCommunityInfoListRequest.getCityId()));
         queryCommunityInfoListRequest.setZoneID(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getZoneID()));
@@ -40,8 +48,8 @@ public class BigEstateService {
         queryCommunityInfoListRequest.setGscopeID(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getGscopeID()));
         queryCommunityInfoListRequest.setParentEstateID(ConvertUtils.CheckIntNull(queryCommunityInfoListRequest.getParentEstateID()));
         DataResult<PageInfo<EstatePo>> result =new DataResult<>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_SEARCHESTATE, queryCommunityInfoListRequest, result.getClass());
-
+        //result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_SEARCHESTATE, queryCommunityInfoListRequest, result.getClass());
+        result = estateDubboService.searchEstate(queryCommunityInfoListRequest);
         return ConvertUtils.EstatePosToCommunityInfoViews(result) ;
     }
 
@@ -101,14 +109,16 @@ public class BigEstateService {
             estatePo.setSubEstateIds(view.getSubEstateIds());
             estatePo.setOperationSource("EstateFrame");
             if(view.getEstateID()!=null&& view.getEstateID()>0){
-                AddEstateRequest request =new AddEstateRequest();
-                request.setModel(estatePo);
-                result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_EDITESTATE, request, result.getClass());
-            }
-            else {
                 EditEstateRequest request =new EditEstateRequest();
                 request.setModel(estatePo);
-                result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_ADDESTATE, request, result.getClass());
+                result= estateDubboService.editEstate(request);
+                //result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_EDITESTATE, request, result.getClass());
+            }
+            else {
+                AddEstateRequest request =new AddEstateRequest();
+                request.setModel(estatePo);
+                result=estateDubboService.addEstate(request);
+                //result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_ADDESTATE, request, result.getClass());
 
             }
         }
@@ -123,7 +133,8 @@ public class BigEstateService {
 
         DataResult<Boolean> result = new DataResult<Boolean>();
         request.setOperationSource("EstateFrame");
-        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_DELETEESTATE, request, result.getClass());
+        result=estateDubboService.deleteEstate(request);
+        //result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_DELETEESTATE, request, result.getClass());
         return result;
     }
 }

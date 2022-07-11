@@ -2,9 +2,7 @@ package com.hdc.web.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.pagehelper.PageInfo;
-import com.hdc.dubbo.impl.baseinfo.IAuthorizedUserDubboService;
-import com.hdc.dubbo.impl.baseinfo.ICityDubboService;
-import com.hdc.dubbo.impl.baseinfo.ILineDubboService;
+import com.hdc.dubbo.impl.baseinfo.*;
 import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
@@ -46,6 +44,21 @@ public class DictionaryService {
     private ICityDubboService cityDubboService;
     @DubboReference(interfaceClass = ILineDubboService.class, registry = ConstantUtils.DUBBO_HDC)
     private ILineDubboService lineDubboService;
+
+    @DubboReference(interfaceClass = IDistrictDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IDistrictDubboService districtDubboService;
+
+    @DubboReference(interfaceClass = IBusinessDistrictDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IBusinessDistrictDubboService businessDistrictDubboService;
+
+    @DubboReference(interfaceClass = IBusinessZoneDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IBusinessZoneDubboService businessZoneDubboService;
+
+    @DubboReference(interfaceClass = IGscopeDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IGscopeDubboService gscopeDubboService;
+
+    @DubboReference(interfaceClass = IEnumItemDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IEnumItemDubboService enumItemDubboService;
     /**
      * 行政区
      * @return
@@ -607,7 +620,8 @@ public class DictionaryService {
      */
     public PagingResult<DistrictView> queryDistricts(SearchDistrictRequest request) {
         DataResult<PageInfo<DistrictPo>> result = new DataResult<PageInfo<DistrictPo>>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_SEARCH_DISTRICT, request, result.getClass());
+        result=districtDubboService.searchDistrict(request);
+        //result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_SEARCH_DISTRICT, request, result.getClass());
         return ConvertUtils.DistrictPosToDistrictViews(result) ;
 
     }
@@ -620,7 +634,8 @@ public class DictionaryService {
     public PagingResult<DistrictView> queryWebDistricts(SearchBusinessDistrictRequest request) {
 
         DataResult<PageInfo<BusinessDistrictPo>> result = new DataResult<>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSDISTRICT_SEARCHBUSINESSDISTRICT, request, result.getClass());
+        result=businessDistrictDubboService.searchBusinessDistrict(request);
+        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSDISTRICT_SEARCHBUSINESSDISTRICT, request, result.getClass());
         return ConvertUtils.BusinessDistrictPosToDistrictViews(result) ;
     }
 
@@ -631,7 +646,8 @@ public class DictionaryService {
      */
     public PagingResult<BusinessZoneView> queryBusinessZones(SearchBusinessZoneRequest request) {
         DataResult<PageInfo<BusinessZonePo>> result = new DataResult<>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_SEARCHBUSINESSZONE, request, result.getClass());
+        result = businessZoneDubboService.searchBusinessZone(request);
+        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUSINESSZONE_SEARCHBUSINESSZONE, request, result.getClass());
         return ConvertUtils.BusinessZonePosToBusinessZoneViews(result) ;
     }
 
@@ -642,7 +658,8 @@ public class DictionaryService {
      */
     public PagingResult<GscopeView> queryGscopes(SearchGscopeRequest request) {
         DataResult<PageInfo<GscopePo>>  result = new DataResult<>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_GSCOPE_SEARCHGSCOPE, request, result.getClass());
+        //result = restTemplateUtils.post(HdcServiceUrls.URL_GSCOPE_SEARCHGSCOPE, request, result.getClass());
+        result=gscopeDubboService.searchGscope(request);
         return ConvertUtils.GscopePosToGscopeViews(result) ;
     }
 
@@ -652,19 +669,22 @@ public class DictionaryService {
      */
     public PagingResult<EnumItemView> queryEnumItems(SearchEnumItemRequest request) {
         DataResult<List<EnumItemPo>> result = new DataResult<>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
+        //result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
+        result=enumItemDubboService.searchEnumItem(request);
         return ConvertUtils.EnumItemPosToPropertyUsageViews(result) ;
     }
 
     public DataResult<List<EnumItemPo>> queryEnumItemPos(SearchEnumItemRequest request) {
         DataResult<List<EnumItemPo>> result = new DataResult<>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
+        result=enumItemDubboService.searchEnumItem(request);
+        //result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
         return result;
     }
 
     public PagingResult<EnumItemPo> queryEnumItemPosNew(SearchEnumItemRequest request) {
         DataResult<List<EnumItemPo>> result = new DataResult<>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
+        result=enumItemDubboService.searchEnumItem(request);
+        //result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
         return  ConvertUtils.EnumItemPosToEnumItemPos(result);
     }
 

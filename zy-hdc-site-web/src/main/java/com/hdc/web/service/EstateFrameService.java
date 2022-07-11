@@ -1,6 +1,7 @@
 package com.hdc.web.service;
 
 import com.github.pagehelper.PageInfo;
+import com.hdc.dubbo.impl.estate.IEstateDubboService;
 import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
@@ -23,8 +24,10 @@ import com.hdc.entity.po.estate.EstateHouseTypeImgPo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.house.*;
 import com.hdc.entity.vo.*;
+import com.hdc.utils.ConstantUtils;
 import com.hdc.web.utils.ConvertUtils;
 import com.hdc.web.utils.RestTemplateUtils;
+import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -45,15 +48,21 @@ public class EstateFrameService {
     @Autowired
     private DictionaryService dictionaryService;
 
+    @DubboReference(interfaceClass = IEstateDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IEstateDubboService estateDubboService;
+
     public DataResult<EstateFrameDetailView> queryEstateFrameDetail(GetEstateByIdRequest request){
 
         DataResult<EstatePo> result = new DataResult<>();
-        result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_GETESTATEBYID, request, result.getClass());
+
+        result=estateDubboService.getEstateById(request);
+        //result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_GETESTATEBYID, request, result.getClass());
         DataResult<EstateFrameDetailView> viewDataResult= ConvertUtils.EstatePoToCommunityDetailView(result) ;
         if(viewDataResult.getResultNo()==0&&viewDataResult.getResult().getParentEstateID()!=null&&viewDataResult.getResult().getParentEstateID()!=0){
             request.setEstateId(viewDataResult.getResult().getParentEstateID());
             DataResult<EstatePo> result2 = new DataResult<>();
-            result2 = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_GETESTATEBYID, request, result2.getClass());
+            result2=estateDubboService.getEstateById(request);
+            //result2 = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_GETESTATEBYID, request, result2.getClass());
             DataResult<EstateFrameDetailView> viewDataResult2= ConvertUtils.EstatePoToCommunityDetailView(result2) ;
             if(viewDataResult2.getResultNo()==0){
                 viewDataResult.getResult().setCommunityName(viewDataResult2.getResult().getEstateName());
