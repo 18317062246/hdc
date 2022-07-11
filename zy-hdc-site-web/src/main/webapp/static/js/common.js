@@ -498,6 +498,9 @@ function getNavigationForAPlus() {
                 const data = response.data;
                 if (data.flag) {
                     resolve(data.data)
+                } else {
+                    // 为空写死给默认数据供本地菜单进行开发调试
+                    resolve([{"domainName":"http://hdc.centaline.com.cn","navigationName":"楼盘字典","navigationUrl":null,"iconDefaultUrl":null,"iconClickUrl":null,"menus":[{"menuName":"大盘管理","menuUrl":"/hdc/bigestate/manage/list"},{"menuName":"楼盘管理","menuUrl":"/hdc/estatemanage/index"},{"menuName":"楼盘框架","menuUrl":"/hdc/estateframe/manage/list"},{"menuName":"字典参数","menuUrl":"/hdc/dictionarymanage/index"},{"menuName":"学校管理","menuUrl":"/hdc/school/index"},{"menuName":"操作日志","menuUrl":"/hdc/opeartelog/index"},{"menuName":"回收站","menuUrl":"/hdc/recyclebin/index"}]}])
                 }
             }
         ).catch(

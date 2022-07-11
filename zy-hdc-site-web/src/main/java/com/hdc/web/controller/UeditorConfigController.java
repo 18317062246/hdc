@@ -2,12 +2,11 @@ package com.hdc.web.controller;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.hdc.dubbo.impl.file.IImageDubboService;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.response.file.FileResponse;
-import com.hdc.web.service.CommonService;
-import lombok.extern.log4j.Log4j;
-import lombok.extern.log4j.Log4j2;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.hdc.utils.ConstantUtils;
+import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -30,12 +29,14 @@ import java.util.Map;
 @Controller
 @RequestMapping("config")
 public class UeditorConfigController {
-    @Autowired
-    private CommonService commonService;
+
+    @DubboReference(interfaceClass = IImageDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IImageDubboService imageDubboService;
+
     @RequestMapping("/ueconfig")
     public void getUEConfig(HttpServletRequest request, HttpServletResponse response, MultipartFile file, String action) throws IOException {
         if("uploadimage".equals(action)){
-            DataResult<FileResponse> resultData = commonService.uploadImg(file);
+            DataResult<FileResponse> resultData = imageDubboService.uploadImg(file);
             FileResponse result = resultData.getResult();
             Map<String, Object> map = new HashMap<String, Object>();
             map.put("state", "SUCCESS");

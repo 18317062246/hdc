@@ -1,10 +1,10 @@
 package com.hdc.web.controller;
 
+import com.hdc.dubbo.impl.baseinfo.IAuthorizedUserDubboService;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.authorizedUser.VerifyPermissionsRequest;
-import com.hdc.web.service.AuthorizedUserService;
-import io.swagger.annotations.ApiOperation;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.hdc.utils.ConstantUtils;
+import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -17,12 +17,12 @@ import java.util.HashMap;
 @RequestMapping("/authorizeduser")
 public class AuthorizedUserController {
 
-    @Autowired
-    private AuthorizedUserService authorizedUserService;
+    @DubboReference(interfaceClass = IAuthorizedUserDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IAuthorizedUserDubboService authorizedUserDubboService;
 
     @PostMapping("/verifypermissions")
     @ResponseBody
     public DataResult<HashMap<String, Boolean>> verifyPermissions(@RequestBody VerifyPermissionsRequest request) {
-        return authorizedUserService.verifyPermissions(request);
+        return authorizedUserDubboService.verifyPermissions(request);
     }
 }

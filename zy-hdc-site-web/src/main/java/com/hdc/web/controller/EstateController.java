@@ -3,6 +3,13 @@ package com.hdc.web.controller;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.github.pagehelper.PageInfo;
+import com.hdc.dubbo.impl.baseinfo.IAuthorizedUserDubboService;
+import com.hdc.dubbo.impl.baseinfo.IDistrictDubboService;
+import com.hdc.dubbo.impl.baseinfo.ILineDubboService;
+import com.hdc.dubbo.impl.baseinfo.ISchoolDubboService;
+import com.hdc.dubbo.impl.estate.IBuildingDubboService;
+import com.hdc.dubbo.impl.estate.IBuildingFloorDubboService;
+import com.hdc.dubbo.impl.estate.IEstateDubboService;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.authorizedUser.VerifyPermissionsRequest;
 import com.hdc.entity.dto.request.building.EditBuildingRequest;
@@ -23,13 +30,12 @@ import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.estate.EstateSchoolPo;
 import com.hdc.entity.po.house.HouseTypeImgPo;
 import com.hdc.entity.po.school.SchoolPo;
+import com.hdc.utils.ConstantUtils;
 import com.hdc.web.config.AppConfig;
-import com.hdc.web.service.AuthorizedUserService;
-import com.hdc.web.service.DictionaryService;
-import com.hdc.web.service.EstateService;
 import com.hdc.web.utils.IOUtils;
 import com.hdc.web.utils.PdfUtil;
 import com.hdc.web.utils.ZipUtils;
+import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -56,25 +62,37 @@ import java.util.stream.Collectors;
 public class EstateController {
 
     @Resource
-    private EstateService estateService;
-
-    @Resource
-    private DictionaryService dictionaryService;
-
-    @Resource
     private AppConfig appConfig;
 
-    @Resource
-    private AuthorizedUserService authorizedUserService;
+    @DubboReference(interfaceClass = IAuthorizedUserDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IAuthorizedUserDubboService authorizedUserDubboService;
+
+    @DubboReference(interfaceClass = IDistrictDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IDistrictDubboService districtDubboService;
+
+    @DubboReference(interfaceClass = ILineDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private ILineDubboService lineDubboService;
+
+    @DubboReference(interfaceClass = IEstateDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IEstateDubboService estateDubboService;
+
+    @DubboReference(interfaceClass = ISchoolDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private ISchoolDubboService schoolDubboService;
+
+    @DubboReference(interfaceClass = IBuildingDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IBuildingDubboService buildingDubboService;
+
+    @DubboReference(interfaceClass = IBuildingFloorDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IBuildingFloorDubboService buildingFloorDubboService ;
 
     @GetMapping("index")
     public String index(Model model) {
         GetAllDistrictRequest request = new GetAllDistrictRequest();
         request.setDistrictNameMatch("");
-        DataResult<List<DistrictPo>> dataResult = dictionaryService.getAllDistrict(request);
+        DataResult<List<DistrictPo>> dataResult = districtDubboService.getAllDistrict(request);
         model.addAttribute("districtViewModel", dataResult.getResult());
         SearchLineRequest searchLineRequest = new SearchLineRequest();
-        DataResult<List<LinePo>> linePos = dictionaryService.searchLine(searchLineRequest);
+        DataResult<List<LinePo>> linePos = lineDubboService.searchLine(searchLineRequest);
         model.addAttribute("linePos", linePos.getResult());
         model.addAttribute("cityValue", appConfig.getCityInfoId());
         return "houseManage/index";
@@ -83,7 +101,7 @@ public class EstateController {
     @PostMapping("searchEstate")
     @ResponseBody
     public DataResult<PageInfo<EstatePo>> searchEstate(@RequestBody SearchEstateRequest request) {
-        return estateService.searchEstate(request);
+        return estateDubboService.searchEstate(request);
     }
 
     @GetMapping("estatedetail")
@@ -97,7 +115,7 @@ public class EstateController {
                 "hdc.estate.manager.brochure.edit," +
                 "hdc.estate.manager.into-advantage.edit";
         verifyPermissionsRequest.setCodes(Arrays.asList(codes.split(",")));
-        DataResult<HashMap<String, Boolean>> dataResult = authorizedUserService.verifyPermissions(verifyPermissionsRequest);
+        DataResult<HashMap<String, Boolean>> dataResult = authorizedUserDubboService.verifyPermissions(verifyPermissionsRequest);
         model.addAttribute("estateId", estateId);
         if (dataResult.getResultNo() == 0) {
             model.addAttribute("verifyPermissions", JSON.toJSON(dataResult.getResult()));
@@ -108,127 +126,127 @@ public class EstateController {
     @PostMapping("getEstateById")
     @ResponseBody
     public DataResult<EstatePo> getEstateById(@RequestBody GetEstateByIdRequest request) {
-        return estateService.queryEstateDetail(request);
+        return estateDubboService.getEstateById(request);
     }
 
     @PostMapping("searchBuilding")
     @ResponseBody
     public DataResult<PageInfo<BuildingPo>> searchBuilding(@RequestBody SearchBuildingRequest request) {
-        return estateService.searchBuilding(request);
+        return buildingDubboService.searchBuilding(request);
     }
 
     @PostMapping("getBuildingById")
     @ResponseBody
     public DataResult<BuildingPo> getBuildingById(@RequestBody GetBuildingByIdRequest request) {
-        return estateService.getBuildingById(request);
+        return buildingDubboService.getBuildingById(request);
     }
 
     @PostMapping("getBuildingFloorByBuildingId")
     @ResponseBody
     public DataResult<List<BuildingFloorPo>> getBuildingFloorByBuildingId(@RequestBody GetBuildingFloorByBuildingIdRequest request) {
-        return estateService.getBuildingFloorByBuildingId(request);
+        return buildingFloorDubboService.getBuildingFloorByBuildingId(request);
     }
 
     @PostMapping("editBuilding")
     @ResponseBody
     public DataResult<Boolean> editBuilding(@RequestBody EditBuildingRequest request) {
-        return estateService.editBuilding(request);
+        return buildingDubboService.editBuilding(request);
     }
 
     @PostMapping("getEstateSchoolByEstateId")
     @ResponseBody
     public DataResult<List<EstateSchoolPo>> getEstateSchoolByEstateId(@RequestBody GetEstateSchoolByEstateIdRequest request) {
-        return estateService.getEstateSchoolByEstateId(request);
+        return estateDubboService.getEstateSchoolByEstateId(request);
     }
 
     @PostMapping("deleteEstateSchool")
     @ResponseBody
     public DataResult<Boolean> deleteEstateSchool(@RequestBody DeleteEstateSchoolRequest request) {
-        return estateService.deleteEstateSchool(request);
+        return estateDubboService.deleteEstateSchools(request);
     }
 
     @PostMapping("addEstateSchool")
     @ResponseBody
     public DataResult<Boolean> addEstateSchool(@RequestBody AddEstateSchoolRequest request) {
-        return estateService.addEstateSchool(request);
+        return estateDubboService.addEstateSchools(request);
     }
 
     @PostMapping("searchSchool")
     @ResponseBody
     public DataResult<PageInfo<SchoolPo>> searchSchool(@RequestBody SearchSchoolRequest request) {
-        return estateService.searchSchool(request);
+        return schoolDubboService.searchSchool(request);
     }
 
     @PostMapping("getEstateFileByEstateId")
     @ResponseBody
     public DataResult<List<EstateFilePo>> getEstateFileByEstateId(@RequestBody GetAllEstateFileRequest request) {
-        return estateService.getEstateFileByEstateId(request);
+        return estateDubboService.getEstateFileByEstateId(request);
     }
 
     @PostMapping("addEstateFile")
     @ResponseBody
     public DataResult<Boolean> addEstateFile(@RequestBody AddEstateFileRequest request) {
-        return estateService.addEstateFile(request);
+        return estateDubboService.addEstateFile(request);
     }
 
     @PostMapping("deleteEstateFile")
     @ResponseBody
     public DataResult<Boolean> deleteEstateFile(@RequestBody DeleteEstateFileRequest request) {
-        return estateService.deleteEstateFile(request);
+        return estateDubboService.deleteEstateFile(request);
     }
 
     @PostMapping("getEstateImg")
     @ResponseBody
     public DataResult<List<EstateImgPo>> getEstateImg(@RequestBody GetEstateImgReguest request) {
-        return estateService.getEstateImg(request);
+        return estateDubboService.getEstateImg(request);
     }
 
     @PostMapping("getHouseTypeImg")
     @ResponseBody
     public DataResult<List<HouseTypeImgPo>> getHouseTypeImg(@RequestBody GetHouseTypeImgReguest request) {
-        return estateService.getHouseTypeImg(request);
+        return estateDubboService.getHouseTypeImg(request);
     }
 
     @PostMapping("addSingleHouseTypeImg")
     @ResponseBody
     public DataResult<Boolean> addSingleHouseTypeImg(@RequestBody AddSingleHouseTypeImgRequest request) {
-        return estateService.addSingleHouseTypeImg(request);
+        return estateDubboService.addSingleHouseTypeImg(request);
     }
 
     @PostMapping("addSingleEstateImg")
     @ResponseBody
     public DataResult<Boolean> addSingleEstateImg(@RequestBody AddSingleEstateImgRequest request) {
-        return estateService.addSingleEstateImg(request);
+        return estateDubboService.addSingleEstateImg(request);
     }
 
     @PostMapping("addHouseTypeImg")
     @ResponseBody
     public DataResult<Boolean> addHouseTypeImg(@RequestBody AddHouseTypeImgRequest request) {
-        return estateService.addHouseTypeImg(request);
+        return estateDubboService.addHouseTypeImg(request);
     }
 
     @PostMapping("addEstateImg")
     @ResponseBody
     public DataResult<Boolean> addEstateImg(@RequestBody AddEstateImgRequest request) {
-        return estateService.addEstateImg(request);
+        return estateDubboService.addEstateImg(request);
     }
 
     @PostMapping("editEstate")
     @ResponseBody
     public DataResult<Boolean> editEstate(@RequestBody EditEstateRequest request) {
-        return estateService.editEstate(request);
+        return estateDubboService.editEstate(request);
     }
 
     @PostMapping("addOrUpdateEstateAdvantage")
     @ResponseBody
     public DataResult<Boolean> addOrUpdateEstateAdvantage(@RequestBody AddOrUpdateEstateAdvantageRequest request) {
-        return estateService.addOrUpdateEstateAdvantage(request);
+        return estateDubboService.addOrUpdateEstateAdvantage(request);
     }
 
     @PostMapping("getEstateAdvantage")
     @ResponseBody
     public DataResult<String> getEstateAdvantage(@RequestBody GetEstateAdvantageRequest request) {
-        return estateService.getEstateAdvantage(request);
+        return estateDubboService.getEstateAdvantage(request);
     }
 
     /**
@@ -243,7 +261,7 @@ public class EstateController {
             // 户型图
             GetHouseTypeImgReguest reguest = new GetHouseTypeImgReguest();
             reguest.setEstateId(estateId);
-            DataResult<List<HouseTypeImgPo>> result = estateService.getHouseTypeImg(reguest);
+            DataResult<List<HouseTypeImgPo>> result = estateDubboService.getHouseTypeImg(reguest);
             String imagesStr = JSON.toJSONString(result.getResult());
             List<HouseTypeImgPo> houseTypeImgPos = JSONArray.parseArray(imagesStr, HouseTypeImgPo.class);
             imgPaths = houseTypeImgPos.stream().map(HouseTypeImgPo::getImgPath).collect(Collectors.toList());
@@ -251,7 +269,7 @@ public class EstateController {
             GetEstateImgReguest imgRequest = new GetEstateImgReguest();
             imgRequest.setEstateId(estateId);
             imgRequest.setImgType(imageType);
-            DataResult<List<EstateImgPo>> houseTypeImgPos = estateService.getEstateImg(imgRequest);
+            DataResult<List<EstateImgPo>> houseTypeImgPos = estateDubboService.getEstateImg(imgRequest);
             String imagesStr = JSON.toJSONString(houseTypeImgPos.getResult());
             List<EstateImgPo> estateImgPos = JSONArray.parseArray(imagesStr, EstateImgPo.class);
             imgPaths = estateImgPos.stream().map(EstateImgPo::getImgPath).collect(Collectors.toList());
@@ -283,7 +301,7 @@ public class EstateController {
             headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
             GetEstateAdvantageRequest getEstateAdvantageRequest = new GetEstateAdvantageRequest();
             getEstateAdvantageRequest.setEstateId(estateId);
-            String content = estateService.getEstateAdvantage(getEstateAdvantageRequest).getResult();
+            String content = estateDubboService.getEstateAdvantage(getEstateAdvantageRequest).getResult();
             String htmlContent = "<html><head></head><body style=\"font-family: SimSun;\">" + content + "</body></html>";
             byte[] bytes = PdfUtil.htmlToPdf(htmlContent);
             responseEntity = new ResponseEntity<>(bytes, headers, HttpStatus.CREATED);

@@ -1,12 +1,17 @@
 package com.hdc.web.controller;
 
 import com.github.pagehelper.PageInfo;
+import com.hdc.dubbo.impl.baseinfo.IEnumItemDubboService;
+import com.hdc.dubbo.impl.baseinfo.IOperationLogDubboService;
+import com.hdc.dubbo.impl.baseinfo.IRecycleBinDubboService;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.enumItem.SearchEnumItemRequest;
 import com.hdc.entity.dto.request.operationLog.SearchOperationLogRequest;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.operationLog.OperationLogPo;
+import com.hdc.utils.ConstantUtils;
 import com.hdc.web.service.OpeartionLogService;
+import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -17,8 +22,12 @@ import java.util.List;
 @Controller
 @RequestMapping("opeartelog")
 public class OpearteLogController {
-    @Autowired
-    OpeartionLogService opeartionLogService;
+
+    @DubboReference(interfaceClass = IOperationLogDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IOperationLogDubboService operationLogDubboService;
+
+    @DubboReference(interfaceClass = IEnumItemDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IEnumItemDubboService enumItemDubboService;
 
     @GetMapping("index")
     public String operateLog(Model model){
@@ -29,14 +38,14 @@ public class OpearteLogController {
     @PostMapping("searchOperateLog")
     @ResponseBody
     public DataResult<PageInfo<OperationLogPo>> searchOperateLog (@RequestBody SearchOperationLogRequest request){
-        return opeartionLogService.searchOperateLog(request);
+        return operationLogDubboService.searchOperationLog(request);
     }
 
 
     @PostMapping("enumItemList")
     @ResponseBody
     public DataResult<List<EnumItemPo>> queryPropertyUsageList(@RequestBody SearchEnumItemRequest request){
-        DataResult<List<EnumItemPo>> results= opeartionLogService.searchEnumItem(request);
+        DataResult<List<EnumItemPo>> results= enumItemDubboService.searchEnumItem(request);
         return results;
     }
 }

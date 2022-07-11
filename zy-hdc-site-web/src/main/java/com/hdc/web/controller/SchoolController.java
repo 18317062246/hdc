@@ -3,25 +3,29 @@ package com.hdc.web.controller;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.github.pagehelper.PageInfo;
+import com.hdc.dubbo.impl.baseinfo.ISchoolDubboService;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.school.*;
 import com.hdc.entity.po.estate.EstateSchoolPo;
 import com.hdc.entity.po.school.SchoolAdmissionsPo;
 import com.hdc.entity.po.school.SchoolImagePo;
 import com.hdc.entity.po.school.SchoolPo;
+import com.hdc.utils.ConstantUtils;
 import com.hdc.web.config.AppConfig;
 import com.hdc.web.service.SchoolService;
 import io.swagger.annotations.ApiOperation;
+import org.apache.dubbo.config.annotation.DubboReference;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+
+import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.*;
@@ -39,10 +43,16 @@ import java.util.List;
 @Controller
 @RequestMapping("school")
 public class SchoolController {
-    @Autowired
-    private SchoolService schoolService;
-    @Autowired
+
+    @DubboReference(interfaceClass = ISchoolDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private ISchoolDubboService schoolDubboService;
+
+    @Resource
     private AppConfig appConfig;
+
+    @Resource
+    private SchoolService schoolService;
+
     @GetMapping("index")
     public String recycleBin(Model model){
         return "schoolManagements/index";
@@ -55,12 +65,12 @@ public class SchoolController {
         output.addAttribute("type",type);
         GetSchoolByIdRequest getSchoolByIdRequest = new GetSchoolByIdRequest();
         getSchoolByIdRequest.setSchoolId(Integer.valueOf(schoolID));
-        DataResult<SchoolPo> schoolById = schoolService.getSchoolById(getSchoolByIdRequest);
+        DataResult<SchoolPo> schoolById = schoolDubboService.getSchoolById(getSchoolByIdRequest);
         output.addAttribute("school",schoolById);
         if("add".equals(type)){
             return "schoolManagements/schooladmissionsEdit";
         }else{
-            DataResult<SchoolAdmissionsPo> schoolAdmissionsById = schoolService.getSchoolAdmissionsById(request);
+            DataResult<SchoolAdmissionsPo> schoolAdmissionsById = schoolDubboService.getSchoolAdmissionsById(request);
             output.addAttribute("data",schoolAdmissionsById.getResult());
             return "schoolManagements/schooladmissionsEdit";
         }
@@ -74,7 +84,7 @@ public class SchoolController {
     @PostMapping("searchSchool")
     @ResponseBody
     public DataResult<PageInfo<SchoolPo>> searchSchool(@RequestBody SearchSchoolRequest request) {
-        return schoolService.searchSchool(request);
+        return schoolDubboService.searchSchool(request);
     }
 
 
@@ -85,7 +95,7 @@ public class SchoolController {
     @PostMapping("batchDeleteSchool")
     @ResponseBody
     public DataResult<Boolean> batchDeleteSchool(@RequestBody BatchDeleteSchoolRequest request) {
-        return schoolService.batchDeleteSchool(request);
+        return schoolDubboService.batchDeleteSchool(request);
     }
 
 
@@ -96,7 +106,7 @@ public class SchoolController {
     @PostMapping("searchSchoolAdmissions")
     @ResponseBody
     public DataResult<List<SchoolAdmissionsPo>> searchSchoolAdmissions(@RequestBody SearchSchoolAdmissionsRequest request) {
-        return schoolService.searchSchoolAdmissions(request);
+        return schoolDubboService.searchSchoolAdmissions(request);
     }
 
 
@@ -107,7 +117,7 @@ public class SchoolController {
     @PostMapping("deleteSchoolAdmissions")
     @ResponseBody
     public DataResult<Boolean> deleteSchoolAdmissions(@RequestBody DeleteSchoolAdmissionsRequest request) {
-        return schoolService.deleteSchoolAdmissions(request);
+        return schoolDubboService.deleteSchoolAdmissions(request);
     }
 
     /**
@@ -117,7 +127,7 @@ public class SchoolController {
     @PostMapping("addSchoolAdmissions")
     @ResponseBody
     public DataResult<Boolean> addSchoolAdmissions(@RequestBody AddSchoolAdmissionsRequest request) {
-        return schoolService.addSchoolAdmissions(request);
+        return schoolDubboService.addSchoolAdmissions(request);
     }
 
     /**
@@ -127,7 +137,7 @@ public class SchoolController {
     @PostMapping("getSchoolAdmissionsById")
     @ResponseBody
     public DataResult<SchoolAdmissionsPo> getSchoolAdmissionsById(@RequestBody GetSchoolAdmissionsByIdRequest request) {
-        return schoolService.getSchoolAdmissionsById(request);
+        return schoolDubboService.getSchoolAdmissionsById(request);
     }
 
     /**
@@ -138,7 +148,7 @@ public class SchoolController {
     @ResponseBody
     public DataResult<Boolean> updateSchoolAdmissions(@RequestBody UpdateSchoolAdmissionsRequest request)
     {
-        return schoolService.updateSchoolAdmissions(request);
+        return schoolDubboService.updateSchoolAdmissions(request);
     }
 
 
@@ -150,7 +160,7 @@ public class SchoolController {
     @ResponseBody
     public DataResult<SchoolPo> getSchoolById(@RequestBody GetSchoolByIdRequest request)
     {
-        return schoolService.getSchoolById(request);
+        return schoolDubboService.getSchoolById(request);
     }
 
     /**
@@ -160,7 +170,7 @@ public class SchoolController {
     @PostMapping("addSchool")
     @ResponseBody
     public DataResult<Boolean> addSchool(@RequestBody AddSchoolRequest request) {
-        return schoolService.addSchool(request);
+        return schoolDubboService.addSchool(request);
     }
 
     /**
@@ -170,7 +180,7 @@ public class SchoolController {
     @PostMapping("updateSchool")
     @ResponseBody
     public DataResult<Boolean> updateSchool(@RequestBody UpdateSchoolRequest request) {
-        return schoolService.updateSchool(request);
+        return schoolDubboService.updateSchool(request);
     }
     /**
      * 更新学校信息页面
@@ -178,10 +188,10 @@ public class SchoolController {
     @ApiOperation(value = "更新学校信息页面")
     @GetMapping("editSchool")
     public String editSchool(Model output,GetSchoolByIdRequest request) {
-        output.addAttribute("data",schoolService.getSchoolById(request).getResult());
+        output.addAttribute("data",schoolDubboService.getSchoolById(request).getResult());
         GetSchoolImageBySchoolIdRequest getSchoolImageBySchoolIdRequest = new GetSchoolImageBySchoolIdRequest();
         getSchoolImageBySchoolIdRequest.setSchoolID(request.getSchoolId());
-        output.addAttribute("imgs",schoolService.getSchoolImageBySchoolId(getSchoolImageBySchoolIdRequest).getResult());
+        output.addAttribute("imgs",schoolDubboService.getSchoolImageBySchoolId(getSchoolImageBySchoolIdRequest).getResult());
         output.addAttribute("cityID",appConfig.getCityInfoId());
         return "schoolManagements/schoolEdit";
     }
@@ -193,7 +203,7 @@ public class SchoolController {
     @PostMapping("getSchoolImageBySchoolId")
     @ResponseBody
     public DataResult<List<SchoolImagePo>> getSchoolImageBySchoolId(@RequestBody GetSchoolImageBySchoolIdRequest request) {
-        return schoolService.getSchoolImageBySchoolId(request);
+        return schoolDubboService.getSchoolImageBySchoolId(request);
     }
 
     /**
@@ -203,7 +213,7 @@ public class SchoolController {
     @PostMapping("getEstateBySchoolId")
     @ResponseBody
     public DataResult<List<EstateSchoolPo>> getEstateBySchoolId(@RequestBody GetEstateBySchoolIdRequest request) {
-        return schoolService.getEstateBySchoolId(request);
+        return schoolDubboService.getEstateBySchoolId(request);
     }
 
     /**
@@ -226,15 +236,13 @@ public class SchoolController {
     public void outSchoolExcel(HttpServletResponse response,SearchSchoolRequest request) throws IOException {
         ClassPathResource file = new ClassPathResource("template/schoolOutTemplate.xls");
         InputStream inputStream = file.getInputStream();
-//        File file = ResourceUtils.getFile("classpath:template/schoolOutTemplate.xls");
-//        InputStream inputStream = new FileInputStream(file);
         //创建工作薄
         Workbook workbook = new XSSFWorkbook(inputStream);
 
         //获得工作表
         Sheet sheet = workbook.getSheetAt(1);
 
-        DataResult<PageInfo<SchoolPo>> pageInfoDataResult = schoolService.searchSchool(request);
+        DataResult<PageInfo<SchoolPo>> pageInfoDataResult = schoolDubboService.searchSchool(request);
         JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(pageInfoDataResult));
         List<SchoolPo> schoolPos = jsonObject.getJSONObject("result").getJSONArray("list").toJavaList(SchoolPo.class);
 
@@ -270,7 +278,7 @@ public class SchoolController {
             //招生简章年份+招生简章描述
             SearchSchoolAdmissionsRequest searchSchoolAdmissionsRequest = new SearchSchoolAdmissionsRequest();
             searchSchoolAdmissionsRequest.setSchoolID(schoolPos.get(i).getSchoolID());
-            DataResult<List<SchoolAdmissionsPo>> listDataResult = schoolService.searchSchoolAdmissions(searchSchoolAdmissionsRequest);
+            DataResult<List<SchoolAdmissionsPo>> listDataResult = schoolDubboService.searchSchoolAdmissions(searchSchoolAdmissionsRequest);
             List<SchoolAdmissionsPo> result1 = JSON.parseObject(JSON.toJSONString(listDataResult)).getJSONArray("result").toJavaList(SchoolAdmissionsPo.class);
             if(result1 != null && result1.size() > 0){
                 row.createCell(23).setCellValue(result1.get(0).getDescription());
@@ -278,7 +286,7 @@ public class SchoolController {
             //获取对应小区IDS
             GetEstateBySchoolIdRequest getEstateBySchoolIdRequest = new GetEstateBySchoolIdRequest();
             getEstateBySchoolIdRequest.setSchoolId(schoolPos.get(i).getSchoolID());
-            DataResult<List<EstateSchoolPo>> estateBySchoolId = schoolService.getEstateBySchoolId(getEstateBySchoolIdRequest);
+            DataResult<List<EstateSchoolPo>> estateBySchoolId = schoolDubboService.getEstateBySchoolId(getEstateBySchoolIdRequest);
             List<EstateSchoolPo> result = JSON.parseObject(JSON.toJSONString(estateBySchoolId)).getJSONArray("result").toJavaList(EstateSchoolPo.class);
             String estateIds = "";
             for (int j = 0; j < result.size(); j++) {

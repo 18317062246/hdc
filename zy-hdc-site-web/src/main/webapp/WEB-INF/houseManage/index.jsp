@@ -7,7 +7,7 @@
     <jsp:include page="../include/headNew.jsp"/>
 </head>
 <body>
-<div id="app">
+<div id="estateManage">
     <el-container>
         <jsp:include page="../include/header.jsp"/>
         <el-container class="el-container">
@@ -180,7 +180,7 @@
 
 <script>
     new Vue({
-        el: '#app',
+        el: '#estateManage',
         data() {
             return {
                 estateImages: [],
