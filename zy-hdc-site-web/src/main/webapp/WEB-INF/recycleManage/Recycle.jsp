@@ -35,7 +35,7 @@
                                             filterable
                                             remote
                                             reserve-keyword
-                                            placeholder="地理片区"
+                                            placeholder="住宅片区"
                                             :remote-method="remoteZoneMethod"
                                             :loading="loading" >
                                         <el-option
@@ -148,7 +148,7 @@
                             >
                                 <el-table-column type="selection" width="55" align="center"> </el-table-column>
                                 <el-table-column prop="districtName" label="行政区"></el-table-column>
-                                <el-table-column prop="zoneName" label="地理片区"></el-table-column>
+                                <el-table-column prop="zoneName" label="住宅片区"></el-table-column>
                                 <el-table-column prop="houseCode" label="房源编号">
                                     <template slot-scope="scope">
                                         <el-button type="text" @click="newPage(scope.row.aplusId)">{{scope.row.houseCode}}</el-button>
@@ -257,7 +257,7 @@
         },
 
         methods: {
-            //地理片区下拉使用，只显示20条
+            //住宅片区下拉使用，只显示20条
             remoteZoneMethod(query) {
                 if (query !== '') {
                     this.loading = true;

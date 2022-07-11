@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<!-- 字典参数-官网行政区 -->
+<!-- 字典参数-行政区 -->
 <div>
     <!-- 各种表单选择框 -->
     <div class="app-main-head">
@@ -40,15 +40,15 @@
             </el-pagination>
         </el-footer>
     </div>
-    <el-dialog :title="districtForm.districtID?'编辑官网行政区':'新增官网行政区'" :visible.sync="districtFormVisible">
+    <el-dialog :title="districtForm.districtID?'编辑行政区':'新增行政区'" :visible.sync="districtFormVisible">
         <el-form :model="districtForm" :rules="districtCheck" :ref="districtForm">
-            <el-form-item label="官网行政区名称" label-width="110px" prop="districtName">
+            <el-form-item label="行政区名称" label-width="110px" prop="districtName">
                 <el-input v-model="districtForm.districtName"></el-input>
             </el-form-item>
-            <el-form-item label="官网行政区经度" label-width="110px" prop="longitudes">
+            <el-form-item label="行政区经度" label-width="110px" prop="longitudes">
                 <el-input v-model="districtForm.longitudes"></el-input>
             </el-form-item>
-            <el-form-item label="官网行政区纬度" label-width="110px" prop="latitudes">
+            <el-form-item label="行政区纬度" label-width="110px" prop="latitudes">
                 <el-input v-model="districtForm.latitudes"></el-input>
                 <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
             </el-form-item>

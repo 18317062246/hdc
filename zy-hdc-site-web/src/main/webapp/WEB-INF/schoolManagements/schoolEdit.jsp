@@ -93,7 +93,7 @@
 
                             <div style="width: 100%;">
                                 <div class="els sub">
-                                    <p style="font-size: 12px;">官网行政区<span style="color: red;">(必填)</span></p>
+                                    <p style="font-size: 12px;">行政区<span style="color: red;">(必填)</span></p>
                                     <el-select v-model="districtID" @change="initSelect2(districtID)" placeholder="请选择" size="mini">
                                         <el-option
                                                 v-for="item in districts"
