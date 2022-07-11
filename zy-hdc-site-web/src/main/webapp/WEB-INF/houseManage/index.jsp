@@ -30,7 +30,7 @@
                                     </el-select>
                                 </el-col>
                                 <el-col :span="4">
-                                    <el-select size="mini" clearable placeholder="官网行政区" v-model="districtID" @change="getGScopeByDistrictId(districtID)">
+                                    <el-select size="mini" clearable placeholder="行政区" v-model="districtID" @change="getGScopeByDistrictId(districtID)">
                                         <el-option v-for="item in districtOptions" :key="item.districtID" :label="item.districtName" :value="item.districtID"></el-option>
                                     </el-select>
                                 </el-col>
@@ -101,7 +101,7 @@
                                         </el-button>
                                     </template>
                                 </el-table-column>
-                                <el-table-column prop="districtName" label="官网行政区"></el-table-column>
+                                <el-table-column prop="districtName" label="行政区"></el-table-column>
                                 <el-table-column prop="gscopeName" label="版块"></el-table-column>
                                 <el-table-column prop="detailAddress" label="地址"></el-table-column>
                                 <el-table-column prop="propertyUsagesStr" label="物业用途"></el-table-column>

@@ -73,7 +73,7 @@
                                 <el-table-column type="selection" width="55" align="center"> </el-table-column>
                                 <el-table-column prop="schoolID" label="schoolID" v-if="false"></el-table-column>
                                 <el-table-column prop="schoolName" label="学校"></el-table-column>
-                                <el-table-column prop="districtName" label="官网行政区"></el-table-column>
+                                <el-table-column prop="districtName" label="行政区"></el-table-column>
                                 <el-table-column prop="gscopeName" label="板块"></el-table-column>
                                 <el-table-column prop="schoolGradeName" label="学校等级"></el-table-column>
                                 <el-table-column prop="schoolTypeName" label="学校类型"></el-table-column>

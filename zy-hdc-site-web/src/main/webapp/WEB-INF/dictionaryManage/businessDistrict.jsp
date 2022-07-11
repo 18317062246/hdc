@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<!-- 字典参数-行政区 -->
+<!-- 字典参数-住宅战区 -->
 <div>
     <!-- 各种表单选择框 -->
     <div class="app-main-head">
@@ -10,7 +10,7 @@
     <div class="app-main-middle">
         <el-table :data="tableBusinessDistrictData" stripe style="width: 100%" size="mini">
             <el-table-column prop="businessDistrictID" label="编号"></el-table-column>
-            <el-table-column prop="businessDistrictName" label="行政区"></el-table-column>
+            <el-table-column prop="businessDistrictName" label="住宅战区"></el-table-column>
             <el-table-column prop="sequence" label="显示顺序"></el-table-column>
             <el-table-column prop="updateTime" label="更新时间"></el-table-column>
             <el-table-column fixed="right" label="操作" width="100">
@@ -36,9 +36,9 @@
             </el-pagination>
         </el-footer>
     </div>
-    <el-dialog :title="businessDistrictForm.businessDistrictID?'编辑行政区':'新增行政区'" :visible.sync="businessDistrictFormVisible">
+    <el-dialog :title="businessDistrictForm.businessDistrictID?'编辑住宅战区':'新增住宅战区'" :visible.sync="businessDistrictFormVisible">
         <el-form :model="businessDistrictForm" :ref="businessDistrictForm" :rules="businessDistrictCheck">
-            <el-form-item label="行政区名称" :label-width="formLabelWidth" prop="businessDistrictName">
+            <el-form-item label="住宅战区名称" :label-width="formLabelWidth" prop="businessDistrictName">
                 <el-input v-model="businessDistrictForm.businessDistrictName" autocomplete="off"></el-input>
             </el-form-item>
             <el-form-item label="显示排序" :label-width="formLabelWidth">

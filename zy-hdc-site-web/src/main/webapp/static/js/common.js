@@ -481,6 +481,9 @@ function userLogout() {
             if (data.flag) {
                 // A+接口成功退出
                 console.log("退出成功")
+            } else {
+                // 本地启动开发使用
+                location.href = "/login"
             }
         }
     ).catch(
