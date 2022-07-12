@@ -40,28 +40,27 @@ public   class MyInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse httpServletResponse, Object o) throws Exception {
         //无需验证URL
-//        for (String str : returnUrl) {
-//            if (request.getRequestURI().toLowerCase(Locale.ROOT).contains(str)) {
-//                return true;
-//            }
-//        }
-//        //A+验证
-//        String atoken = request.getHeader(ConstantUtils.A_TOKEN);
-//        if (!StringUtils.isEmpty(atoken) && atoken.startsWith(properties.A_JWT_TOKEN_PREFIX)) {
-//            log.info("A+ token:" + atoken);
-//            return authUserUtils.checkAplusUserInfo(atoken);
-//        }
-//        //本项目验证
-//        String token = request.getHeader(ConstantUtils.WEB_TOKEN);
-//        String cityid = request.getHeader(ConstantUtils.CITYID);
-//        if (StringUtils.isEmpty(token)) {
-//            throw new RuntimeException(ResultCode.TokenIsNull.getCode().toString());
-//        }
-//        if (StringUtils.isEmpty(cityid)) {
-//            throw new RuntimeException(ResultCode.CityIsNull.getCode().toString());
-//        }
-//        return authUserUtils.checkUserInfo(token);
-        return true;
+      for (String str : returnUrl) {
+          if (request.getRequestURI().toLowerCase(Locale.ROOT).contains(str)) {
+              return true;
+          }
+      }
+      //A+验证
+      String atoken = request.getHeader(ConstantUtils.A_TOKEN);
+      if (!StringUtils.isEmpty(atoken) && atoken.startsWith(properties.A_JWT_TOKEN_PREFIX)) {
+          log.info("A+ token:" + atoken);
+          return authUserUtils.checkAplusUserInfo(atoken);
+      }
+      //本项目验证
+      String token = request.getHeader(ConstantUtils.WEB_TOKEN);
+      String cityid = request.getHeader(ConstantUtils.CITYID);
+      if (StringUtils.isEmpty(token)) {
+          throw new RuntimeException(ResultCode.TokenIsNull.getCode().toString());
+      }
+      if (StringUtils.isEmpty(cityid)) {
+          throw new RuntimeException(ResultCode.CityIsNull.getCode().toString());
+      }
+      return authUserUtils.checkUserInfo(token);
     }
 
     @Override

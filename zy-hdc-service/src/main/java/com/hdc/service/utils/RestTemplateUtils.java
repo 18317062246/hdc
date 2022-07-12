@@ -137,28 +137,4 @@ public class RestTemplateUtils {
             throw new RuntimeException(ResultCode.Fail.getCode().toString());
         }
     }
-
-    public String uploadFile(String url, MultipartFile mulFile) throws IOException {
-        File file = new File(mulFile.getOriginalFilename());
-        FileUtils.copyInputStreamToFile(mulFile.getInputStream(), file);
-        FileSystemResource resource = new FileSystemResource(file.getPath());
-        MultiValueMap<String, Object> form = new LinkedMultiValueMap<>();
-        form.add("file", resource); //这里file是取决于 接收端取文件的字段定义是什么。
-
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.MULTIPART_FORM_DATA);
-
-        HttpEntity<MultiValueMap<String, Object>> files = new HttpEntity<>(form, headers);
-
-        String filePath = null;
-        try {
-            filePath = restTemplate.postForObject(url, files, String.class); //这里根据实际返回的结果来设置返回类型。
-        } catch (Exception e) {
-            throw e;
-        }
-        if (file.exists()) {
-            file.delete();
-        }
-        return filePath;
-    }
 }
