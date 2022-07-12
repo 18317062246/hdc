@@ -1,4 +1,4 @@
-package com.hdc.test.junittest;
+package com.hdc.test.controller;
 
 import com.hdc.apidubbo.entity.Constants;
 import com.hdc.dubbo.impl.estate.IEstateDubboService;

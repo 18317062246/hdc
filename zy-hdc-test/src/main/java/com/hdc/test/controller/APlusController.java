@@ -1,4 +1,4 @@
-package com.hdc.test.junittest;
+package com.hdc.test.controller;
 
 import com.hdc.apidubbo.dto.request.HdcHouseTypeImgReguest;
 import com.hdc.apidubbo.dto.response.HdcApiDataResult;
@@ -6,7 +6,6 @@ import com.hdc.apidubbo.dto.response.HdcHouseTypeImgThirdResponse;
 import com.hdc.apidubbo.entity.Constants;
 import com.hdc.apidubbo.impl.IHdcDubboService;
 import org.apache.dubbo.config.annotation.DubboReference;
-import org.junit.Test;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
