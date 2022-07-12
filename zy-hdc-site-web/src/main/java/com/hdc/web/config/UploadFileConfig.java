@@ -1,4 +1,4 @@
-package com.hdc.service.config;
+package com.hdc.web.config;
 
 import lombok.Data;
 import org.springframework.beans.factory.annotation.Value;

@@ -9,16 +9,12 @@ import com.hdc.entity.po.clean.CleanDataDifferentResultPo;
 import com.hdc.entity.po.clean.CleanPo;
 import com.hdc.entity.po.criteria.CleanCriteria;
 import com.hdc.entity.po.criteria.CleanDataDifferentResultCriteria;
-import com.hdc.service.config.UploadFileConfig;
 import com.hdc.service.dao.clean.CleanDao;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.util.CollectionUtils;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * 清洗工具服务
@@ -26,9 +22,7 @@ import java.util.Map;
 @Service
 public class CleanService {
     @Autowired
-    CleanDao cleanDao;
-    @Autowired
-    UploadFileConfig uploadFileConfig;
+   private CleanDao cleanDao;
     /**
      * 搜索清洗工具列表
      */

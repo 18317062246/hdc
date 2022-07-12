@@ -13,6 +13,7 @@ import com.hdc.entity.dto.response.file.FileResponse;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.web.service.CommonService;
+import com.hdc.web.service.ImageService;
 import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -31,11 +32,11 @@ public class CommonController {
     @Resource
     private CommonService commonService;
 
+    @Resource
+    private ImageService imageService;
+
     @DubboReference(interfaceClass = IThirdBusinessDubboService.class, registry = ConstantUtils.DUBBO_HDC)
     private IThirdBusinessDubboService thirdBusinessDubboService;
-
-    @DubboReference(interfaceClass = IImageDubboService.class, registry = ConstantUtils.DUBBO_HDC)
-    private IImageDubboService imageDubboService;
 
     @DubboReference(interfaceClass = IAuthorizedUserDubboService.class, registry = ConstantUtils.DUBBO_HDC)
     private IAuthorizedUserDubboService authorizedUserDubboService;
@@ -53,7 +54,7 @@ public class CommonController {
     @PostMapping("/common/uploadFile")
     @ResponseBody
     public DataResult<FileResponse> uploadFile(MultipartFile file) throws IOException {
-        return imageDubboService.uploadFile(file);
+        return DataResult.Success(imageService.uploadFile(file));
     }
 
     /**
@@ -62,7 +63,7 @@ public class CommonController {
     @PostMapping("/common/uploadImg")
     @ResponseBody
     public DataResult<FileResponse> uploadImg(MultipartFile file) throws IOException {
-        return imageDubboService.uploadImg(file);
+        return DataResult.Success(imageService.uploadImg(file));
     }
 
     @PostMapping("/common/searchanjkcommunity")

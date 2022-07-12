@@ -1,8 +1,8 @@
-package com.hdc.service.service.file;
+package com.hdc.web.service;
 
 import com.hdc.entity.dto.response.file.FileResponse;
-import com.hdc.service.config.UploadFileConfig;
-import com.hdc.service.utils.RestTemplateUtils;
+import com.hdc.web.config.UploadFileConfig;
+import com.hdc.web.utils.RestTemplateUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,8 +13,6 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.UUID;
 
 /**
  * 上传文件服务接
