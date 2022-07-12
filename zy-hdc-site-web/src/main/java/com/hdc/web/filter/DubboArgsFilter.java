@@ -1,11 +1,14 @@
 package com.hdc.web.filter;
 
 
+import com.alibaba.fastjson.JSONObject;
 import com.hdc.utils.ConstantUtils;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import com.alibaba.dubbo.common.Constants;
 import org.apache.dubbo.common.extension.Activate;
 import org.apache.dubbo.rpc.*;
+import org.apache.dubbo.rpc.protocol.dubbo.DecodeableRpcResult;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
@@ -14,10 +17,16 @@ import javax.servlet.http.HttpServletRequest;
 /**
  * 获取用户登录token 给与dubbo服务
  * */
+@Slf4j
 @Activate(group = {Constants.CONSUMER, Constants.PROVIDER}, order = -30000)
 public class DubboArgsFilter implements Filter {
     @Override
     public Result invoke(Invoker<?> invoker, Invocation invocation) throws RpcException {
+        Object[] objects = invocation.getArguments();
+        if(objects!=null){
+            log.info(invoker.getInterface() + "." + invocation.getMethodName()+"\r\n"+JSONObject.toJSON(objects).toString());
+        }
+
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
         Cookie[] cookies = request.getCookies();
         String token = null;
