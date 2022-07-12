@@ -808,6 +808,7 @@
                                         </div>
                                         <div class="layui-inline bjdz">
                                             <p>栋座类型</p>
+                                            <span>（必填）</span>
                                             <select class="" name="buildingType" lay-verify="required"   id="buildingType"
                                                     lay-filter="buildingType">
                                                 <option value="">栋座类型</option>

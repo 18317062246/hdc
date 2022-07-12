@@ -923,6 +923,14 @@ var checkMultipleSelectRequired=function (obj) {
     }
     return true;
 }
+
+var checkDataFiled=function (data) {
+    for(var p in data.field){
+        if(data.field[p]==""){
+            data.field[p]=null
+        }
+    }
+}
 /*$(document).ready(function() {
     //窗口被放大和缩小时自动适配
     ChangeWindow();

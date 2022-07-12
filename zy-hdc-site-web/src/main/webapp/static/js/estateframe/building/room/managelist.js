@@ -169,7 +169,7 @@ $(function () {
                         //上传完毕回调
                     }
                     ,error: function(index, upload){
-                        layer.msg("请求错误" + data.message, { icon: 2 });
+                        layer.msg("请求错误", { icon: 2 });
                         CloseLoading();
                     }
                 });

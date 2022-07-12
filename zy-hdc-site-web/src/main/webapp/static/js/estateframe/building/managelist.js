@@ -1155,11 +1155,15 @@ $(function () {
                 var $ = layui.jquery;
                 form.on("submit(saveBatchAddBuildingHtml)", function (data) {
                     console.log(data.field)
+                    checkDataFiled(data);
+
 
                     buttonConfirmAjax($("#saveBatchAddBuildingHtml"), function (callback) {
                         data.field["estateID"]=estateID
 
-                        data.field["completeYear"]=data.field["completeYear"]+" 00:00:00"
+                        if(!!data.field["completeYear"]){
+                            data.field["completeYear"]=data.field["completeYear"]+" 00:00:00"
+                        }
                         ajaxDataResult($, "/estateframe/building/batchGenerate", {
                             "model": data.field
                         }, function (data) {
