@@ -63,7 +63,7 @@
                                     </el-select>
                                 </el-col>
                             </el-row>
-                            <el-row type="flex" style="padding: 10px 0;">
+                            <el-row type="flex" style="padding: 10px 0;" :gutter="20">
                                 <el-col :span="6">
                                     <el-select
                                             v-model="schoolID"
@@ -82,10 +82,8 @@
                                         </el-option>
                                     </el-select>
                                 </el-col>
-                                <el-col :span="6">
+                                <el-col :span="18">
                                     <el-input size="mini" clearable placeholder="楼盘名称" v-model="estateName" style="width: 300px"></el-input>
-                                </el-col>
-                                <el-col :span="6">
                                     <el-button type="danger" size="mini" @click="searchEstateApi">搜索</el-button>
                                     <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
                                 </el-col>
