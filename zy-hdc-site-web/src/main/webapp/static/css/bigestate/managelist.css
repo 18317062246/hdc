@@ -185,16 +185,7 @@ th{
     margin-left: 15px;
     margin-top: 15px;
 }
-.main-top {
-    width: calc(105% - 81px);
-    height: 60px;
-    line-height: 55px;
-    background-color: #fff;
-    border-radius: 6px;
-    margin-left: 10px;
-    padding-left: 10px;
-    margin-top: 10px;
-}
+
 .layui-tab {
     background-color: #fff;
 }

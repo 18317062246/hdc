@@ -44,7 +44,7 @@
                                 <table class="layui-table" lay-even lay-skin="nob">
                                     <colgroup>
                                         <col width="10">
-                                        <col width="130">
+                                        <col width="55">
                                         <col>
                                     </colgroup>
                                     <thead id="theadRoomList">

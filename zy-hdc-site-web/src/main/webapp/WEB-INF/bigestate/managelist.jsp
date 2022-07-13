@@ -23,27 +23,27 @@
                     <!-- 各种表单选择框 -->
                     <div class="main-top">
                         <div class="layui-inline selects-div-middle" >
-                            <select class="selects" placeholder="城市"  name="selectCity" id="selectCity" lay-verify="" lay-filter="selectCity">
+                            <select  placeholder="城市"  name="selectCity" id="selectCity" lay-verify="" lay-filter="selectCity">
                                 <option value="">城市</option>
                             </select>
                         </div>
                         <div class="layui-inline selects-div-middle" >
-                            <select class="selects" name="selectDistrict" id="selectDistrict" lay-verify="" lay-filter="selectDistrict">
+                            <select  name="selectDistrict" id="selectDistrict" lay-verify="" lay-filter="selectDistrict">
                                 <option value="">官网行政区</option>
                             </select>
                         </div>
                         <div class="layui-inline selects-div-middle" >
-                            <select class="selects" name="selectGscope" id="selectGscope" lay-verify="" lay-filter="selectGscope">
+                            <select  name="selectGscope" id="selectGscope" lay-verify="" lay-filter="selectGscope">
                                 <option value="">板块</option>
                             </select>
                         </div>
                         <div class="layui-inline selects-div-large" >
-                            <select class="selects" name="selectWebDistrict" id="selectWebDistrict" lay-verify="" lay-filter="selectWebDistrict">
+                            <select  name="selectWebDistrict" id="selectWebDistrict" lay-verify="" lay-filter="selectWebDistrict">
                                 <option value="">行政区</option>
                             </select>
                         </div>
                         <div class="layui-inline selects-div-large" >
-                            <select class="selects" name="selectZone" id="selectZone" lay-verify="" lay-filter="selectZone">
+                            <select  name="selectZone" id="selectZone" lay-verify="" lay-filter="selectZone">
                                 <option value="">地理片区</option>
                             </select>
                         </div>

@@ -155,7 +155,7 @@ body{
 .main-top {
     width: auto !important;
     margin-right: 10px !important;
-    height: 60px !important;
+    /*height: 60px !important;*/
     line-height: 55px !important;
     background-color: #fff !important;
     border-radius: 6px !important;
