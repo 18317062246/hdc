@@ -75,6 +75,10 @@ public class BuildingFloorDao implements IBaseDao<BuildingFloorPo, Integer> {
     public Integer checkFloorName(Long buildingID, String floorName) {
         return buildingFloorMapper.checkFloorName(buildingID, floorName);
     }
+
+    public BuildingFloorPo getBuildingFloorByFloorName(Long buildingID, String floorName) {
+        return buildingFloorMapper.getBuildingFloorByFloorName(buildingID, floorName);
+    }
     public Integer updateBatchById(BuildingFloorPo t) {
         AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
         t.setUpdateUserNo(authorizedUserPo.getUserNo());

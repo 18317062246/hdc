@@ -3,6 +3,8 @@ package com.hdc.service.service.estate;
 import com.alibaba.druid.support.json.JSONUtils;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
+import com.hdc.entity.po.building.BuildingFloorPo;
+import com.hdc.service.dao.estate.BuildingFloorDao;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.constants.HDCEnumConstants;
 import com.hdc.entity.dto.ResultCode;
@@ -58,6 +60,8 @@ public class HouseService {
     private EnumItemDao enumItemDao;
     @Autowired
     private ServiceAppConfig serviceAppConfig;
+    @Autowired
+    private BuildingFloorDao buildingFloorDao;
 
 
     @Autowired
@@ -298,14 +302,21 @@ public class HouseService {
             EnumItemCriteria roomNoRuleCriteria = new EnumItemCriteria();
             roomNoRuleCriteria.setEnumName(HDCEnumConstants.ROOMNO_RULE);
             List<EnumItemPo> roomNoRuleListEnumItem = enumItemDao.searchByCriteria(roomNoRuleCriteria);
-            List<EnumItemPo> roomNoRuleItems = roomNoRuleListEnumItem.stream().filter(x -> x.getItemID().equals(estate.getRoomNoRule())).collect(Collectors.toList());
+            Integer roomNoRule=building.getRoomNoRule();
+            if(!StringUtils.isEmpty(dto.getFloorName())) {
+                BuildingFloorPo buildingFloorPo = buildingFloorDao.getBuildingFloorByFloorName(building.getBuildingID(), dto.getFloorName());
+                if (buildingFloorPo != null && buildingFloorPo.getRoomNoRule() != null && buildingFloorPo.getRoomNoRule() > 0) {
+                    roomNoRule = buildingFloorPo.getRoomNoRule();
+                }
+            }
+            Integer finalRoomNoRule = roomNoRule;
+            List<EnumItemPo> roomNoRuleItems = roomNoRuleListEnumItem.stream().filter(x -> x.getItemID().equals(finalRoomNoRule)).collect(Collectors.toList());
             EnumItemPo roomNoRuleItem = null;
             if (CollectionUtils.isEmpty(roomNoRuleItems)) {
                 throw new RuntimeException(ResultCode.EstateRoomNoRuleNotExists.getCode().toString());
             }
             roomNoRuleItem = roomNoRuleItems.get(0);
             if ((dto.getIsSpecialRoomNo() == null || dto.getIsSpecialRoomNo() == false)
-                    && estate.getRoomNoRule() != 0
                     && !StringUtils.isEmpty(roomNoRuleItem.getItemValue())
                     && !DataValidationUtils.isMatch(dto.getRoomNo(), roomNoRuleItem.getItemValue())) {
                 throw new RuntimeException(ResultCode.HouseNoError.getCode().toString());
@@ -406,20 +417,31 @@ public class HouseService {
         List<EnumItemPo> filterEnum = listEnumItem.stream().filter(x -> x.getItemName().equals("住宅")).collect(Collectors.toList())
                 .stream().filter(y -> y.getItemID().equals(building.getBuildingType())).collect(Collectors.toList());
 
+
         if (!CollectionUtils.isEmpty(filterEnum)) {
             {
+                Integer roomNoRule=building.getRoomNoRule();
+                if(!StringUtils.isEmpty(dto.getFloorName())) {
+                    BuildingFloorPo buildingFloorPo = buildingFloorDao.getBuildingFloorByFloorName(building.getBuildingID(), dto.getFloorName());
+                    if (buildingFloorPo != null && buildingFloorPo.getRoomNoRule() != null && buildingFloorPo.getRoomNoRule() > 0) {
+                        roomNoRule = buildingFloorPo.getRoomNoRule();
+                    }
+                }
+
                 //获取房号规则系统参数
                 EnumItemCriteria roomNoRuleCriteria = new EnumItemCriteria();
                 roomNoRuleCriteria.setEnumName(HDCEnumConstants.ROOMNO_RULE);
                 List<EnumItemPo> roomNoRuleListEnumItem = enumItemDao.searchByCriteria(roomNoRuleCriteria);
-                List<EnumItemPo> roomNoRuleItems = roomNoRuleListEnumItem.stream().filter(x -> x.getItemID().equals(estate.getRoomNoRule())).collect(Collectors.toList());
+                Integer finalRoomNoRule = roomNoRule;
+                List<EnumItemPo> roomNoRuleItems = roomNoRuleListEnumItem.stream().filter(x -> x.getItemID()
+                        .equals(finalRoomNoRule)).collect(Collectors.toList());
+
                 EnumItemPo roomNoRuleItem = null;
                 if (CollectionUtils.isEmpty(roomNoRuleItems)) {
                     throw new RuntimeException(ResultCode.EstateRoomNoRuleNotExists.getCode().toString());
                 }
                 roomNoRuleItem = roomNoRuleItems.get(0);
                 if ((dto.getIsSpecialRoomNo() == null || dto.getIsSpecialRoomNo() == false)
-                        && estate.getRoomNoRule() != 0
                         && !StringUtils.isEmpty(roomNoRuleItem.getItemValue())
                         && !DataValidationUtils.isMatch(dto.getRoomNo(), roomNoRuleItem.getItemValue())) {
                     throw new RuntimeException(ResultCode.HouseNoError.getCode().toString());

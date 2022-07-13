@@ -151,6 +151,12 @@
         <include refid="selectFromFloor"/>
         WHERE G.BuildingID = #{value} AND G.IsDelete = 0
     </select>
+    <select id="getBuildingFloorByFloorName"  resultType="com.hdc.entity.po.building.BuildingFloorPo">
+        SELECT TOP 1
+        <include refid="floorColumnG"></include>
+        FROM [dbo].[V_HDC_EDU_BuildingFloor] G
+        WHERE G.FloorName=#{floorName} AND G.IsDelete=0 AND G.BuildingID=#{buildingID}
+    </select>
     <select id="getById" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.building.BuildingFloorPo">
         <include refid="selectFromFloor"/>
         WHERE G.FloorID = #{value} AND G.IsDelete = 0
