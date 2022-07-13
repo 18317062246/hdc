@@ -4,6 +4,7 @@ import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.hdc.apidubbo.dto.response.HdcHouseByThirdResponse;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.po.criteria.BatchTransferHouseCriteria;
 import com.hdc.entity.po.criteria.HouseByThirdCriteria;
@@ -37,9 +38,10 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     public HousePo insert(HousePo t) {
         t.setUpdateTime(new Date());
         if(StringUtils.isEmpty(t.getUpdateUserName())) {
+            AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
             //DB走下面的字段
-            t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
-            t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+            t.setUpdateUserName(authorizedUserPo.getUserName());
+            t.setUpdateUserNo(authorizedUserPo.getUserNo());
         }
         if (StringUtils.isEmpty(t.getHouseRightName())) {
             t.setHouseRightName(t.getRoomNo());
@@ -58,8 +60,9 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     public Integer updateById(HousePo t) {
         t.setUpdateTime(new Date());
         //DB走下面的字段
-        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
-        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUpdateUserName(authorizedUserPo.getUserName());
+        t.setUpdateUserNo(authorizedUserPo.getUserNo());
 
         if (StringUtils.isEmpty(t.getHouseRightName())) {
             t.setHouseRightName(t.getRoomNo());
@@ -104,8 +107,9 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
      * 批量生成房间
      */
     public List<Integer> batchGenerateHouse(GenerateHousePo house) {
-        house.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
-        house.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        house.setUserName(authorizedUserPo.getUserName());
+        house.setUserNo(authorizedUserPo.getUserNo());
         return houseMapper.batchGenerateHouse(house);
     }
 
@@ -113,7 +117,8 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
      * 删除房间
      */
     public Integer deleteHouse(List<Long> list) {
-        return houseMapper.deleteHouse(list, authUserUtils.getCurrentUserInfo().getUserName(), authUserUtils.getCurrentUserInfo().getUserNo());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        return houseMapper.deleteHouse(list, authorizedUserPo.getUserName(), authorizedUserPo.getUserNo());
     }
     public Integer deleteHouse(List<Long> list,String userName,String userNo) {
         return houseMapper.deleteHouse(list, userName, userNo);

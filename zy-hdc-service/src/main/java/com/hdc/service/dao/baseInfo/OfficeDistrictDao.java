@@ -3,6 +3,7 @@ package com.hdc.service.dao.baseInfo;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.entity.po.baseInfo.OfficeDistrictPo;
 import com.hdc.entity.po.criteria.OfficeDistrictCriteria;
 import com.hdc.service.impl.IBaseDao;
@@ -25,8 +26,9 @@ public class OfficeDistrictDao implements IBaseDao<OfficeDistrictPo, Integer> {
     @Override
     public OfficeDistrictPo insert(OfficeDistrictPo t) {
         t.setCreateTime(new Date());
-        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUpdateUserNo(authorizedUserPo.getUserNo());
+        t.setUpdateUserName(authorizedUserPo.getUserName());
         t.setUpdateTime(new Date());
         Integer id = officeDistrictMapper.insert(t);
         t.setOfficeDistrictID(id);
@@ -35,14 +37,16 @@ public class OfficeDistrictDao implements IBaseDao<OfficeDistrictPo, Integer> {
 
     @Override
     public Integer markForDelete(Integer integer) {
-        return officeDistrictMapper.markForDelete(integer, authUserUtils.getCurrentUserInfo().getUserNo(), authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        return officeDistrictMapper.markForDelete(integer, authorizedUserPo.getUserNo(), authorizedUserPo.getUserName());
     }
 
     @Override
     public Integer updateById(OfficeDistrictPo t) {
         t.setCreateTime(new Date());
-        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUpdateUserNo(authorizedUserPo.getUserNo());
+        t.setUpdateUserName(authorizedUserPo.getUserName());
         t.setUpdateTime(new Date());
         return officeDistrictMapper.updateById(t);
     }

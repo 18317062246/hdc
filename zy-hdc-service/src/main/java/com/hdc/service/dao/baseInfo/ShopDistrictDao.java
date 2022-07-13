@@ -3,6 +3,7 @@ package com.hdc.service.dao.baseInfo;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.entity.po.baseInfo.ShopDistrictPo;
 import com.hdc.entity.po.criteria.ShopDistrictCriteria;
 import com.hdc.service.impl.IBaseDao;
@@ -25,8 +26,9 @@ public class ShopDistrictDao implements IBaseDao<ShopDistrictPo, Integer> {
     @Override
     public ShopDistrictPo insert(ShopDistrictPo t) {
         t.setCreateTime(new Date());
-        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUpdateUserNo(authorizedUserPo.getUserNo());
+        t.setUpdateUserName(authorizedUserPo.getUserName());
         t.setUpdateTime(new Date());
         Integer id = shopDistrictMapper.insert(t);
         t.setShopDistrictID(id);
@@ -35,14 +37,16 @@ public class ShopDistrictDao implements IBaseDao<ShopDistrictPo, Integer> {
 
     @Override
     public Integer markForDelete(Integer integer) {
-        return shopDistrictMapper.markForDelete(integer, authUserUtils.getCurrentUserInfo().getUserNo(), authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        return shopDistrictMapper.markForDelete(integer, authorizedUserPo.getUserNo(), authorizedUserPo.getUserName());
     }
 
     @Override
     public Integer updateById(ShopDistrictPo t) {
         t.setCreateTime(new Date());
-        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUpdateUserNo(authorizedUserPo.getUserNo());
+        t.setUpdateUserName(authorizedUserPo.getUserName());
         t.setUpdateTime(new Date());
         return shopDistrictMapper.updateById(t);
     }

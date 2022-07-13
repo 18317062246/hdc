@@ -3,6 +3,7 @@ package com.hdc.service.dao.baseInfo;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.po.baseInfo.BusinessDistrictPo;
 import com.hdc.entity.po.criteria.BusinessDistrictCriteria;
@@ -25,8 +26,10 @@ public class BusinessDistrictDao implements IBaseDao<BusinessDistrictPo, Integer
     @Override
     public BusinessDistrictPo insert(BusinessDistrictPo t) {
         t.setCreateTime(new Date());
-        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUpdateUserNo(authorizedUserPo.getUserNo());
+        t.setUpdateUserName(authorizedUserPo.getUserName());
         t.setUpdateTime(new Date());
         Integer id = businessDistrictMapper.insert(t);
         t.setBusinessDistrictID(id);
@@ -35,14 +38,18 @@ public class BusinessDistrictDao implements IBaseDao<BusinessDistrictPo, Integer
 
     @Override
     public Integer markForDelete(Integer integer) {
-        return businessDistrictMapper.markForDelete(integer, authUserUtils.getCurrentUserInfo().getUserNo(), authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+
+        return businessDistrictMapper.markForDelete(integer,authorizedUserPo.getUserNo(), authorizedUserPo.getUserName());
     }
 
     @Override
     public Integer updateById(BusinessDistrictPo t) {
         t.setCreateTime(new Date());
-        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUpdateUserNo(authorizedUserPo.getUserNo());
+        t.setUpdateUserName(authorizedUserPo.getUserName());
         t.setUpdateTime(new Date());
         return businessDistrictMapper.updateById(t);
     }

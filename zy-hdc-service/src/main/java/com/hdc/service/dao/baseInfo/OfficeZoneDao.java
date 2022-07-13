@@ -39,13 +39,15 @@ public class OfficeZoneDao implements IBaseDao<OfficeZonePo, Integer> {
 
     @Override
     public Integer markForDelete(Integer id) {
-        return officeZoneMapper.markForDelete(id, authUserUtils.getCurrentUserInfo().getUserNo(), authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        return officeZoneMapper.markForDelete(id, authorizedUserPo.getUserNo(), authorizedUserPo.getUserName());
     }
 
     @Override
     public Integer updateById(OfficeZonePo t) {
-        t.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUserNo(authorizedUserPo.getUserNo());
+        t.setUserName(authorizedUserPo.getUserName());
         t.setUpdateTime(new Date());
         return officeZoneMapper.updateById(t);
     }

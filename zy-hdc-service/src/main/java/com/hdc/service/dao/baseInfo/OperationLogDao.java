@@ -3,6 +3,7 @@ package com.hdc.service.dao.baseInfo;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.po.criteria.OperationLogCriteria;
 import com.hdc.entity.po.operationLog.OperationLogPo;
@@ -32,11 +33,12 @@ public class OperationLogDao implements IBaseDao<OperationLogPo, Integer> {
         if (CollectionUtils.isEmpty(operationContentList)) {
             return 0;
         }
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
         List<OperationLogPo> operationLogs = new ArrayList<OperationLogPo>();
         for (String str : operationContentList) {
             OperationLogPo temp = new OperationLogPo();
             temp.setCreateTime(new Date());
-            temp.setCreateUser(authUserUtils.getCurrentUserInfo().getUserName());
+            temp.setCreateUser(authorizedUserPo.getUserName());
             temp.setOperationContent(str);
             temp.setOperationItem(operationItem);
             temp.setOperationType(operationType);
@@ -79,8 +81,9 @@ public class OperationLogDao implements IBaseDao<OperationLogPo, Integer> {
      */
     public OperationLogPo insert(OperationLogPo info) {
         info.setCreateTime(new Date());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
         if(StringUtils.isEmpty(info.getCreateUser())) {
-            info.setCreateUser(authUserUtils.getCurrentUserInfo().getUserName());
+            info.setCreateUser(authorizedUserPo.getUserName());
         }
         Integer result = operationLogMapper.insert(info);
         return result > 0 ? info : null;
