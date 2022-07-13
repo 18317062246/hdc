@@ -73,9 +73,14 @@ public class DictionaryController {
     @GetMapping("index")
     public String index(Model model) {
         VerifyPermissionsRequest verifyPermissionsRequest = new VerifyPermissionsRequest();
-        String codes = "hdc.sys-dictionary.district.edit," +
+        String codes = "hdc.store.manager.edit," +
+                "hdc.sys-dictionary.district.edit," +
                 "hdc.sys-dictionary.district-type.edit," +
                 "hdc.sys-dictionary.region.edit," +
+                "hdc.sys-dictionary.shop-district.edit," +
+                "hdc.sys-dictionary.shop-region.edit," +
+                "hdc.sys-dictionary.office-district.edit," +
+                "hdc.sys-dictionary.office-region.edit," +
                 "hdc.sys-dictionary.centa-net-district.edit," +
                 "hdc.sys-dictionary.geographical-plate.edit," +
                 "hdc.sys-dictionary.geographical-route.edit," +

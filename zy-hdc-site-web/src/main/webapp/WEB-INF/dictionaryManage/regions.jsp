@@ -5,7 +5,7 @@
 <div>
     <!-- 各种表单选择框 -->
     <div class="app-main-head">
-        <el-button v-show="verifyPermissions['hdc.sys-dictionary.region.edit']" type="danger" size="mini" @click="addRegionsFormVisible">新增住宅片区</el-button>
+        <el-button v-show="verifyPermissions['hdc.sys-dictionary.region.edit']" type="danger" size="mini" @click="addRegionsFormVisible">新增</el-button>
         <div style="float: right;">
             <el-select v-model="regionsSelectQ" size="mini" style="width: 120px">
                 <el-option label="住宅片区" value="dlPq"></el-option>

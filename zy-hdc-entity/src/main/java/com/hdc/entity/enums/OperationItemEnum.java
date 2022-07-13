@@ -112,6 +112,23 @@ public enum OperationItemEnum  implements Serializable {
      * */
     EstateFile("EstateFile","楼书", 260),
     EstateAdvantage("EstateFile","楼盘优势", 270),
+
+    /**
+     * 写字楼战区
+     * */
+    OfficeDistrict("OfficeDistrict","写字楼战区", 280),
+    /**
+     * 写字楼片区
+     * */
+    OfficeZone("OfficeZone","写字楼片区", 290),
+    /**
+     * 工商铺战区
+     * */
+    ShopDistrict("ShopDistrict","工商铺战区", 300),
+    /**
+     * 工商铺片区
+     * */
+    ShopZone("ShopZone","工商铺片区", 310),
     ;
 
     private Integer value;

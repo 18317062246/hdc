@@ -544,7 +544,7 @@
                                         <el-col :span="24" :push="20">
                                             <el-button type="danger" v-if="!isEstateFromDTXLDisabled" size="mini" @click="saveEstateDTXL(estateFrom)" :disabled="isDTXLDisabled">保存</el-button>
                                             <el-button @click="cancelEditEstate(3)" v-if="!isEstateFromDTXLDisabled" size="mini">取消</el-button>
-                                            <el-button v-show="verifyPermissions['hdc.estate.manager.info-school.edit']" type="danger" size="mini" @click="editEstate(3)" v-else>编辑</el-button>
+                                            <el-button v-show="verifyPermissions['hdc.estate.manager.info-subway.edit']" type="danger" size="mini" @click="editEstate(3)" v-else>编辑</el-button>
                                         </el-col>
                                     </el-row>
                                     <el-form :model="item" :disabled="isEstateFromDTXLDisabled" :inline="true" v-for="(item,index) in estateFrom.estateStations" :key="index">

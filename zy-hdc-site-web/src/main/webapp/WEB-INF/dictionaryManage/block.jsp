@@ -5,7 +5,7 @@
 <div>
     <!-- 各种表单选择框 -->
     <div class="app-main-head">
-        <el-button v-show="verifyPermissions['hdc.sys-dictionary.geographical-plate.edit']" type="danger" size="mini" @click="addBlockFormVisible">新增板块</el-button>
+        <el-button v-show="verifyPermissions['hdc.sys-dictionary.geographical-plate.edit']" type="danger" size="mini" @click="addBlockFormVisible">新增</el-button>
         <div style="float: right;">
             <el-select v-model="blockSelectQ" size="mini" style="width: 120px">
                 <el-option label="版块" value="bk"></el-option>
