@@ -73,9 +73,9 @@
         <include refid="searchByCriteriaWhere"></include>
         ORDER BY ${orderBySQL}
     </select>
-    
-      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+
     <update id="updateById"  parameterType="com.hdc.entity.po.baseInfo.OfficeZonePo">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
     INSERT INTO @IDs VALUES(#{officeZoneID})
       EXEC [dbo].[SP_HDC_EDIT_GEO_OfficeZone]
 		      @OperationType = 'UPDATE',

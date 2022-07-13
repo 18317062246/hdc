@@ -85,7 +85,7 @@
     </select>
     <update id="updateById"  parameterType="com.hdc.entity.po.baseInfo.OfficeDistrictPo">
         DECLARE @IDs [dbo].[TYPE_TABLE_intID]
-        INSERT INTO @IDs VALUES(#{businessDistrictID})
+        INSERT INTO @IDs VALUES(#{officeDistrictID})
         EXEC [dbo].[SP_HDC_EDIT_GEO_OfficeDistrict]
         @OperationType = 'UPDATE',
         @OfficeDistrictIDs = @IDs,
@@ -99,9 +99,9 @@
         <include refid="spParams" />
     </select>
     <select id="checkDelete"  parameterType="java.lang.Integer" resultType="java.lang.Integer">
-       SELECT COUNT(1) resultcount FROM [dbo].[V_HDC_EST_Estate] WHERE IsDelete = 0 AND OfficeDistrictID = #{value}
+       SELECT COUNT(1)  FROM [dbo].[V_HDC_EST_Estate] WHERE IsDelete = 0 AND OfficeDistrictID = #{value}
     </select>
-    <select id="checkName"   parameterType="java.lang.String" resultType="java.lang.Integer">
+    <select id="checkName"   resultType="java.lang.Integer">
         SELECT COUNT(1) FROM  [dbo].[GEO_OfficeDistrict] B WHERE B.OfficeDistrictName = #{name} AND B.IsDelete = 0
         <if test="id!=null and id>0 ">
             AND B.OfficeDistrictID != #{id}

@@ -3,6 +3,7 @@ package com.hdc.service.dao.baseInfo;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.entity.po.baseInfo.OfficeZonePo;
 import com.hdc.entity.po.criteria.OfficeZoneCriteria;
 import com.hdc.service.impl.IBaseDao;
@@ -27,8 +28,9 @@ public class OfficeZoneDao implements IBaseDao<OfficeZonePo, Integer> {
     @Override
     public OfficeZonePo insert(OfficeZonePo t) {
         t.setCreateTime(new Date());
-        t.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUserNo(authorizedUserPo.getUserNo());
+        t.setUserName(authorizedUserPo.getUserName());
         t.setUpdateTime(new Date());
         Integer id = officeZoneMapper.insert(t);
         t.officeZoneID = id;

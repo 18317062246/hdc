@@ -18,7 +18,7 @@ import java.util.List;
 @DS("hdc")
 public class OfficeDistrictDao implements IBaseDao<OfficeDistrictPo, Integer> {
     @Resource
-    private OfficeDistrictMapper businessDistrictMapper;
+    private OfficeDistrictMapper officeDistrictMapper;
     @Resource
     private AuthUserUtils authUserUtils;
 
@@ -28,14 +28,14 @@ public class OfficeDistrictDao implements IBaseDao<OfficeDistrictPo, Integer> {
         t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
         t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
         t.setUpdateTime(new Date());
-        Integer id = businessDistrictMapper.insert(t);
+        Integer id = officeDistrictMapper.insert(t);
         t.setOfficeDistrictID(id);
         return t;
     }
 
     @Override
     public Integer markForDelete(Integer integer) {
-        return businessDistrictMapper.markForDelete(integer, authUserUtils.getCurrentUserInfo().getUserNo(), authUserUtils.getCurrentUserInfo().getUserName());
+        return officeDistrictMapper.markForDelete(integer, authUserUtils.getCurrentUserInfo().getUserNo(), authUserUtils.getCurrentUserInfo().getUserName());
     }
 
     @Override
@@ -44,26 +44,26 @@ public class OfficeDistrictDao implements IBaseDao<OfficeDistrictPo, Integer> {
         t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
         t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
         t.setUpdateTime(new Date());
-        return businessDistrictMapper.updateById(t);
+        return officeDistrictMapper.updateById(t);
     }
 
     @Override
     public OfficeDistrictPo getById(Integer integer) {
-        return businessDistrictMapper.getById(integer);
+        return officeDistrictMapper.getById(integer);
     }
 
     /**
      * 搜索片区
      */
     public List<OfficeDistrictPo> searchByCriteria(OfficeDistrictCriteria search) {
-        return businessDistrictMapper.searchByCriteria(search);
+        return officeDistrictMapper.searchByCriteria(search);
     }
     /**
      * 搜索片区
      */
     public PageInfo<OfficeDistrictPo> searchByCriteriaForPage(OfficeDistrictCriteria search) {
         PageHelper.startPage(search.getPageIndex(), search.getPageSize());
-        List<OfficeDistrictPo> resultList = businessDistrictMapper.searchByCriteria(search);
+        List<OfficeDistrictPo> resultList = officeDistrictMapper.searchByCriteria(search);
         PageInfo<OfficeDistrictPo> pageResult = new PageInfo<OfficeDistrictPo>(resultList);
         return pageResult;
     }
@@ -74,13 +74,13 @@ public class OfficeDistrictDao implements IBaseDao<OfficeDistrictPo, Integer> {
      * 检查能否删除
      */
     public Integer checkDelete(Integer id) {
-        return businessDistrictMapper.checkDelete(id);
+        return officeDistrictMapper.checkDelete(id);
     }
 
     /**
      * 检查能否添加
      */
     public Integer checkName(String name, Integer id) {
-        return businessDistrictMapper.checkName(name, id);
+        return officeDistrictMapper.checkName(name, id);
     }
 }
