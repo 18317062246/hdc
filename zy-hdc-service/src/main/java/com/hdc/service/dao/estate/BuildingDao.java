@@ -3,6 +3,7 @@ package com.hdc.service.dao.estate;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.po.building.*;
 import com.hdc.entity.po.criteria.BuildingByEstatePeerCompanyCriteria;
@@ -34,10 +35,11 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
     @Override
     public BuildingPo insert(BuildingPo t) {
         t.setCreateTime(new Date());
-        t.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
-        t.setCreateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
-        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setCreateUserName(authorizedUserPo.getUserName());
+        t.setCreateUserNo(authorizedUserPo.getUserNo());
+        t.setUpdateUserName(authorizedUserPo.getUserName());
+        t.setUpdateUserNo(authorizedUserPo.getUserNo());
         Long id = buildingMapper.insert(t);
         t.setBuildingID(id);
         buildingFloorMapper.batchAddByBuildingId(id);
@@ -51,8 +53,9 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
 
     @Override
     public Integer updateById(BuildingPo t) {
-        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
-        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUpdateUserName(authorizedUserPo.getUserName());
+        t.setUpdateUserNo(authorizedUserPo.getUserNo());
         t.setUpdateTime(new Date());
         return buildingMapper.updateById(t);
     }
@@ -106,7 +109,8 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
      * 删除栋座
      */
     public Integer deleteBuilding(List<Long> list) {
-        return buildingMapper.deleteBuilding(list, authUserUtils.getCurrentUserInfo().getUserName(), authUserUtils.getCurrentUserInfo().getUserNo());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        return buildingMapper.deleteBuilding(list, authorizedUserPo.getUserName(), authorizedUserPo.getUserNo());
     }
 
     /**

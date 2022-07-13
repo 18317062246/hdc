@@ -3,6 +3,7 @@ package com.hdc.service.dao.baseInfo;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.dto.request.district.CheckDistrictNameRequest;
 import com.hdc.entity.dto.request.district.DeleteDistrictByIdRequest;
@@ -31,8 +32,9 @@ public class DistrictDao implements IBaseDao<DistrictPo, Integer> {
     public DistrictPo insert(DistrictPo t) {
         t.setCreateTime(new Date());
         t.setUpdateTime(new Date());
-        t.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUserNo(authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUserNo(authorizedUserPo.getUserNo());
+        t.setUserNo(authorizedUserPo.getUserName());
         Integer insert = districtMapper.insert(t);
         t.setDistrictID(insert);
         return insert > 0 ? t : null;
@@ -49,8 +51,9 @@ public class DistrictDao implements IBaseDao<DistrictPo, Integer> {
     @Override
     public Integer updateById(DistrictPo t) {
         t.setUpdateTime(new Date());
-        t.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUserNo(authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUserNo(authorizedUserPo.getUserNo());
+        t.setUserNo(authorizedUserPo.getUserName());
         return districtMapper.updateById(t);
     }
 
@@ -81,7 +84,8 @@ public class DistrictDao implements IBaseDao<DistrictPo, Integer> {
      * 根据行政区id列表批量删除行政区
      */
     public Integer deleteDistrict(DeleteDistrictByIdRequest request){
-        return districtMapper.deleteStation(request.getDistrictId(),authUserUtils.getCurrentUserInfo().getUserNo(),authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        return districtMapper.deleteStation(request.getDistrictId(),authorizedUserPo.getUserNo(),authorizedUserPo.getUserName());
     }
 
 

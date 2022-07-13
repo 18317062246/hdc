@@ -147,6 +147,7 @@ public enum ResultCode  implements Serializable {
     BusinessDistrictExists(0x00000407, "业务行政区已存在"),
     BusinessDistrictNotDelete(0x00000408, "业务行政区不能删除"),
 
+
     /**
      * 业务行政区已过期
      **/
@@ -566,6 +567,39 @@ public enum ResultCode  implements Serializable {
 
     BuildingStreetEmpty(0x00030002, "栋座街道关联为空"),
 
+    /**
+     * 写字楼战区相关
+     **/
+    OfficeDistrictNotFound(0x00001406, "写字楼战区未找到"),
+    OfficeDistrictExists(0x00001407, "写字楼战区已存在"),
+    OfficeDistrictNotDelete(0x00001408, "写字楼战区不能删除"),
+    OfficeDistrictOutOfDate(0x00001503, "写字楼战区已过期"),
+
+    /**
+     * 工商铺战区相关
+     **/
+    ShopDistrictNotFound(0x00002406, "工商铺战区未找到"),
+    ShopDistrictExists(0x00002407, "工商铺战区已存在"),
+    ShopDistrictNotDelete(0x00002408, "工商铺战区不能删除"),
+    ShopDistrictOutOfDate(0x00002503, "工商铺战区已过期"),
+
+    /**
+     * 写字楼片区相关
+     **/
+    OfficeZoneNotFound(0x00003601, "地理片区未找到"),
+    OfficeZoneExists(0x00003602, "地理片区名已存在"),
+    OfficeZoneOutOfDate(0x00003603, "地理片区已过期"),
+    OfficeZoneIdListEmpty(0x00003604, "地理片区列表为空"),
+    OfficeZoneNotDelete(0x00003605, "要删除的地理片区中还有对应{0}，无法删除"),
+
+    /**
+     * 工商铺片区相关
+     **/
+    ShopZoneNotFound(0x00000601, "地理片区未找到"),
+    ShopZoneExists(0x00000602, "地理片区名已存在"),
+    ShopZoneOutOfDate(0x00000603, "地理片区已过期"),
+    ShopZoneIdListEmpty(0x00000604, "地理片区列表为空"),
+    ShopZoneNotDelete(0x00000605, "要删除的地理片区中还有对应{0}，无法删除"),
     ;
 
 

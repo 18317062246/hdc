@@ -1,6 +1,7 @@
 package com.hdc.service.dao.estate;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.GenerateBuildingFloorPo;
@@ -21,16 +22,18 @@ public class BuildingFloorDao implements IBaseDao<BuildingFloorPo, Integer> {
 
     @Override
     public BuildingFloorPo insert(BuildingFloorPo t) {
-        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUpdateUserNo(authorizedUserPo.getUserNo());
+        t.setUpdateUserName(authorizedUserPo.getUserName());
         Integer id = buildingFloorMapper.insert(t);
         t.setFloorID(id);
         return t;
     }
 
     public List<Integer> batchAdd(GenerateBuildingFloorPo t) {
-        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUpdateUserNo(authorizedUserPo.getUserNo());
+        t.setUpdateUserName(authorizedUserPo.getUserName());
         return buildingFloorMapper.batchAdd(t);
     }
     @Override
@@ -39,25 +42,29 @@ public class BuildingFloorDao implements IBaseDao<BuildingFloorPo, Integer> {
     }
 
     public Integer deleteForIds(List<Integer> integer) {
-        return buildingFloorMapper.deleteForIds(integer, authUserUtils.getCurrentUserInfo().getUserNo(), authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        return buildingFloorMapper.deleteForIds(integer, authorizedUserPo.getUserNo(), authorizedUserPo.getUserName());
     }
 
     public Integer deleteForBuildingId(Long integer) {
-        return buildingFloorMapper.deleteForBuildingId(integer, authUserUtils.getCurrentUserInfo().getUserNo(), authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        return buildingFloorMapper.deleteForBuildingId(integer, authorizedUserPo.getUserNo(), authorizedUserPo.getUserName());
     }
 
     @Override
     public Integer updateById(BuildingFloorPo t) {
-        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUpdateUserNo(authorizedUserPo.getUserNo());
+        t.setUpdateUserName(authorizedUserPo.getUserName());
         return buildingFloorMapper.updateById(t);
     }
 
     @Override
     public BuildingFloorPo getById(Integer integer) {
 
-        String name=authUserUtils.getCurrentUserInfo().getUserNo();
-        String names=authUserUtils.getCurrentUserInfo().getUserName();
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        String name=authorizedUserPo.getUserNo();
+        String names=authorizedUserPo.getUserName();
         return buildingFloorMapper.getById(integer);
     }
 
@@ -69,8 +76,9 @@ public class BuildingFloorDao implements IBaseDao<BuildingFloorPo, Integer> {
         return buildingFloorMapper.checkFloorName(buildingID, floorName);
     }
     public Integer updateBatchById(BuildingFloorPo t) {
-        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUpdateUserNo(authorizedUserPo.getUserNo());
+        t.setUpdateUserName(authorizedUserPo.getUserName());
         return buildingFloorMapper.updateBatchById(t);
     }
 }

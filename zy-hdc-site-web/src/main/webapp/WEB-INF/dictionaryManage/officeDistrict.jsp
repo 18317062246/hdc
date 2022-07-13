@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!-- 字典参数-写字楼战区 -->
+<div>
+    <!-- 各种表单选择框 -->
+    <div class="app-main-head">
+        <el-button v-show="verifyPermissions['hdc.sys-dictionary.office-district.edit']"
+                   type="danger"
+                   size="mini"
+                   @click="addOfficeDistrictFormVisible">新增</el-button>
+    </div>
+    <!-- 下方表格 -->
+    <div class="app-main-middle">
+        <el-table :data="tableOfficeDistrictData" stripe style="width: 100%" size="mini">
+            <el-table-column prop="officeDistrictID" label="编号"></el-table-column>
+            <el-table-column prop="officeDistrictName" label="写字楼战区"></el-table-column>
+            <el-table-column prop="sequence" label="显示顺序"></el-table-column>
+            <el-table-column prop="updateTime" label="更新时间"></el-table-column>
+            <el-table-column fixed="right" label="操作" width="100">
+                <template slot-scope="scope">
+                    <el-button :disabled=!verifyPermissions['hdc.sys-dictionary.office-district.edit']
+                               @click="editOfficeDistrict(scope.row.officeDistrictID)" type="text" size="mini">编辑</el-button>
+                    <el-button :disabled=!verifyPermissions['hdc.sys-dictionary.office-district.edit']
+                               @click="deleteOfficeDistrict(scope.row.officeDistrictID)" type="text" size="mini">删除</el-button>
+                </template>
+            </el-table-column>
+        </el-table>
+        <el-footer style="text-align: center;margin-top: 10px">
+            <!-- 分页 -->
+            <el-pagination
+                    background
+                    @size-change="handleSizeChange"
+                    @current-change="handleCurrentChange"
+                    :current-page="currentPage"
+                    :page-sizes="[20, 30, 40, 50]"
+                    :page-size="pageSize"
+                    layout="total, sizes, prev, pager, next, jumper"
+                    :total="officeDistrictTotal">
+            </el-pagination>
+        </el-footer>
+    </div>
+    <el-dialog :title="officeDistrictForm.districtID?'编辑写字楼战区':'新增写字楼战区'" :visible.sync="officeDistrictFormVisible">
+        <el-form :model="officeDistrictForm" :rules="officeDistrictFormCheck" :ref="officeDistrictForm">
+            <el-form-item label="写字楼战区名称" label-width="110px" prop="officeDistrictName">
+                <el-input v-model="officeDistrictForm.officeDistrictName"></el-input>
+            </el-form-item>
+            <el-form-item label="写字楼战区经度" label-width="110px" prop="longitudes">
+                <el-input v-model="officeDistrictForm.longitudes"></el-input>
+            </el-form-item>
+            <el-form-item label="写字楼战区纬度" label-width="110px" prop="latitudes">
+                <el-input v-model="officeDistrictForm.latitudes"></el-input>
+                <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
+            </el-form-item>
+            <el-form-item label="显示排序" label-width="110px">
+                <el-select clearable placeholder="请选择" v-model="officeDistrictForm.sequence">
+                    <el-option
+                            v-for="item in sequenceOptions"
+                            :key="item.value"
+                            :label="item.label"
+                            :value="item.value">
+                    </el-option>
+                </el-select>
+            </el-form-item>
+        </el-form>
+        <div slot="footer" style="text-align: center">
+            <el-button @click="officeDistrictFormVisible = false">取消</el-button>
+            <el-button type="danger" @click="saveOrUpdateOfficeDistrictApi(officeDistrictForm)">确定</el-button>
+        </div>
+    </el-dialog>
+</div>

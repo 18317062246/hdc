@@ -2,6 +2,7 @@ package com.hdc.service.service.estate;
 
 import com.alibaba.druid.support.json.JSONUtils;
 import com.github.pagehelper.PageInfo;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.constants.HDCEnumConstants;
 import com.hdc.entity.dto.ResultCode;
@@ -565,7 +566,7 @@ public class HouseService {
 //        sbParameters.append(JSONUtils.toJSONString(houseKeyIds));
 //        sbParameters.append(",");
 //        sbParameters.append("'EmployeeNo':");
-//        sbParameters.append(authUserUtils.getCurrentUserInfo().getUserNo());
+//        sbParameters.append(authorizedUserPo.getUserNo());
 //        sbParameters.append("}");
 //        String parameters = sbParameters.toString();
 //
@@ -668,6 +669,7 @@ public class HouseService {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
 
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
         Integer result = houseDao.mergeHouse(request.getOriginHouseId(), originBuilding.getBuildingID(), originBuilding.getEstateID());
         String url = serviceAppConfig.URL_APlusApi + "house-merge";
         ORMBuildingID ob = buildingDao.getOrmBuildingIdById(originBuilding.getBuildingID());
@@ -683,7 +685,7 @@ public class HouseService {
         sbParameters.append(String.format("IsMergeLog: '%s',", request.getIsMergeLog() == null ? false : request.getIsMergeLog()));
         sbParameters.append(String.format("PropertyChiefKeyId: '%s',", request.getPropertyChiefKeyId()));
         sbParameters.append(String.format("PropertyChiefDeptKeyId: '%s',", request.getPropertyChiefDeptKeyId()));
-        sbParameters.append(String.format("EmployeeNo: '%s'", authUserUtils.getCurrentUserInfo().getUserNo()));
+        sbParameters.append(String.format("EmployeeNo: '%s'", authorizedUserPo.getUserNo()));
         sbParameters.append("}");
         String parameters = sbParameters.toString();
         String d = restTemplateUtils.postReturnString(url, parameters);
@@ -710,13 +712,14 @@ public class HouseService {
         }
         List<String> houseKeyIds = list.stream().map(x -> x.getAPlusID()).collect(Collectors.toList());
 
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
         String url = serviceAppConfig.URL_APlusApi + "property-chiefs";
         StringBuilder sbParameters = new StringBuilder();
         sbParameters.append("{ 'HouseKeyIds': ");
         sbParameters.append(JSONUtils.toJSONString(houseKeyIds));
         sbParameters.append(",");
         sbParameters.append("'EmployeeNo':");
-        sbParameters.append("'" + authUserUtils.getCurrentUserInfo().getUserNo() + "'");
+        sbParameters.append("'" + authorizedUserPo.getUserNo() + "'");
         sbParameters.append("}");
         String parameters = sbParameters.toString();
         HousePropertyChiefResultPo listHousePropertyChief = restTemplateUtils.postReturnStringEntity(url, parameters, HousePropertyChiefResultPo.class);

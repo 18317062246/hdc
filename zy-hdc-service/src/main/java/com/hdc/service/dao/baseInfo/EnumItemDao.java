@@ -1,6 +1,7 @@
 package com.hdc.service.dao.baseInfo;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.constants.HDCEnumConstants;
 import com.hdc.entity.dto.ResultCode;
@@ -58,8 +59,9 @@ public class EnumItemDao implements IBaseDao<EnumItemPo, Integer> {
     @Override
     public EnumItemPo insert(EnumItemPo t) {
         t.setUpdateTime(new Date());
-        t.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUserNo(authorizedUserPo.getUserNo());
+        t.setUserName(authorizedUserPo.getUserName());
         t.setCreateTime(new Date());
         Integer result = enumItemMapper.insert(t);
         return result > 0 ? t : null;
@@ -73,8 +75,9 @@ public class EnumItemDao implements IBaseDao<EnumItemPo, Integer> {
     @Override
     public Integer updateById(EnumItemPo t) {
         t.setUpdateTime(new Date());
-        t.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUserNo(authorizedUserPo.getUserNo());
+        t.setUserName(authorizedUserPo.getUserName());
         return enumItemMapper.updateById(t);
     }
 
@@ -90,9 +93,10 @@ public class EnumItemDao implements IBaseDao<EnumItemPo, Integer> {
         if (CollectionUtils.isEmpty(enumItemList)) {
             return false;
         }
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
         for (EnumItemPo item : enumItemList) {
-            item.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
-            item.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+            item.setUserName(authorizedUserPo.getUserName());
+            item.setUserNo(authorizedUserPo.getUserNo());
             item.setUpdateTime(new Date());
             enumItemMapper.insert(item);
         }
@@ -116,11 +120,12 @@ public class EnumItemDao implements IBaseDao<EnumItemPo, Integer> {
             if (!CollectionUtils.isEmpty(deleteIds)) {
                 enumItemMapper.batchDelete(deleteIds);
             }
+            AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
             if (!CollectionUtils.isEmpty(updateEnumItemList)) {
                 for (EnumItemPo item : updateEnumItemList) {
                     item.setUpdateTime(new Date());
-                    item.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-                    item.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
+                    item.setUserNo(authorizedUserPo.getUserNo());
+                    item.setUserName(authorizedUserPo.getUserName());
                     enumItemMapper.updateById(item);
                 }
             }

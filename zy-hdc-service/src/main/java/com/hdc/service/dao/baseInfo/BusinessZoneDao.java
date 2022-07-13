@@ -3,6 +3,7 @@ package com.hdc.service.dao.baseInfo;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.po.baseInfo.BusinessZonePo;
 import com.hdc.entity.po.criteria.BusinessZoneCriteria;
@@ -26,8 +27,10 @@ public class BusinessZoneDao implements IBaseDao<BusinessZonePo, Integer> {
     @Override
     public BusinessZonePo insert(BusinessZonePo t) {
         t.setCreateTime(new Date());
-        t.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+
+        t.setUserNo(authorizedUserPo.getUserNo());
+        t.setUserName(authorizedUserPo.getUserName());
         t.setUpdateTime(new Date());
         Integer id = businessZoneMapper.insert(t);
         t.zoneID = id;
@@ -36,13 +39,17 @@ public class BusinessZoneDao implements IBaseDao<BusinessZonePo, Integer> {
 
     @Override
     public Integer markForDelete(Integer id) {
-        return businessZoneMapper.markForDelete(id, authUserUtils.getCurrentUserInfo().getUserNo(), authUserUtils.getCurrentUserInfo().getUserName());
+
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        return businessZoneMapper.markForDelete(id, authorizedUserPo.getUserNo(), authorizedUserPo.getUserName());
     }
 
     @Override
     public Integer updateById(BusinessZonePo t) {
-        t.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
+
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUserNo(authorizedUserPo.getUserNo());
+        t.setUserName(authorizedUserPo.getUserName());
         t.setUpdateTime(new Date());
         return businessZoneMapper.updateById(t);
     }

@@ -4,6 +4,7 @@ import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.request.estate.GetEstateImgReguest;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.constants.HDCEnumConstants;
 import com.hdc.entity.dto.ResultCode;
@@ -64,11 +65,12 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         t.setCreateTime(new Date());
         t.setUpdateTime(new Date());
         t.setCityID(t.getCityID());
-        t.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
-        t.setCreateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setCreateUserName(authorizedUserPo.getUserName());
+        t.setCreateUserNo(authorizedUserPo.getUserNo());
         //DB走下面的字段
-        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
-        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+        t.setUpdateUserName(authorizedUserPo.getUserName());
+        t.setUpdateUserNo(authorizedUserPo.getUserNo());
 
         Integer result = estateMapper.addEstate(t);
         t.setEstateID(result);
@@ -84,8 +86,9 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     @Override
     public Integer updateById(EstatePo t) {
         t.setUpdateTime(new Date());
-        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
-        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUpdateUserName(authorizedUserPo.getUserName());
+        t.setUpdateUserNo(authorizedUserPo.getUserNo());
         return estateMapper.updateById(t);
     }
 
@@ -99,14 +102,16 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
      * 删除楼盘到回收站
      */
     public Integer trashEstate(List<Integer> list) {
-        return estateMapper.trashEstate(list, authUserUtils.getCurrentUserInfo().getUserName(), authUserUtils.getCurrentUserInfo().getUserNo());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        return estateMapper.trashEstate(list, authorizedUserPo.getUserName(), authorizedUserPo.getUserNo());
     }
 
     /**
      * 删除楼盘
      */
     public Integer deleteEstate(List<Integer> list) {
-        return estateMapper.deleteEstate(list, authUserUtils.getCurrentUserInfo().getUserName(), authUserUtils.getCurrentUserInfo().getUserNo());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        return estateMapper.deleteEstate(list, authorizedUserPo.getUserName(), authorizedUserPo.getUserNo());
     }
 
     /**
@@ -186,14 +191,15 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         pos.setEstateID(estateId);
         pos.setEstateImgs(list);
         pos.setImageType(imageType);
-        pos.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
-        pos.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        pos.setUserName(authorizedUserPo.getUserName());
+        pos.setUserNo(authorizedUserPo.getUserNo());
         if (CollectionUtils.isEmpty(list)) {
             return 0;
         }
         for (EstateImgPo po : pos.getEstateImgs()) {
-            po.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
-            po.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+            po.setUserName(authorizedUserPo.getUserName());
+            po.setUserNo(authorizedUserPo.getUserNo());
             po.setCreateTime(new Date());
         }
         List<Integer> result = estateMapper.batchInsertEstateImg(pos);
@@ -209,13 +215,14 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         if (!CollectionUtils.isEmpty(list)) {
             houseTypeImgs = list.stream().map(x -> x.getHouseTypeImgID()).collect(Collectors.toList());
         }
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
         List<Integer> result = null;
-        estateMapper.deleteHouseTypeImg(estateId, houseTypeImgs, authUserUtils.getCurrentUserInfo().getUserName(), authUserUtils.getCurrentUserInfo().getUserNo());
+        estateMapper.deleteHouseTypeImg(estateId, houseTypeImgs, authorizedUserPo.getUserName(), authorizedUserPo.getUserNo());
         if (!CollectionUtils.isEmpty(list)) {
             InsertHouseTypeImgPo po = new InsertHouseTypeImgPo();
             po.setEstateID(estateId);
-            po.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
-            po.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+            po.setUserName(authorizedUserPo.getUserName());
+            po.setUserNo(authorizedUserPo.getUserNo());
             po.setHouseTypeImgs(list);
             result = estateMapper.batchInsertHouseTypeImg(po);
 //            if (houseTypeImgs.size() != result.size()) {
@@ -434,8 +441,9 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
                 building.setIsInheritUpdate(false);
                 building.setIsRecycleBin(false);
                 building.setIsDelete(false);
-                building.setCreateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-                building.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+                AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+                building.setCreateUserNo(authorizedUserPo.getUserNo());
+                building.setCreateUserName(authorizedUserPo.getUserName());
                 building.setUpdateUserNo(building.getCreateUserNo());
                 building.setUpdateUserName(building.getCreateUserName());
                 building.setCreateTime(new Date());
@@ -496,7 +504,8 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
                 housePo.setIsRecycleBin(false);
                 housePo.setIsDelete(false);
                 housePo.setIsHouseTypeImgLinked(false);
-                housePo.setCreateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
+                AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+                housePo.setCreateUserNo(authorizedUserPo.getUserNo());
                 housePo.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
                 housePo.setUpdateUserNo(housePo.getCreateUserNo());
                 housePo.setUpdateUserName(housePo.getCreateUserName());

@@ -1,0 +1,43 @@
+package com.hdc.dubbo.impl.baseinfo;
+
+import com.github.pagehelper.PageInfo;
+import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.shopZone.*;
+import com.hdc.entity.po.baseInfo.ShopZonePo;
+
+/**
+ * 工商铺片区
+ * @author wbluokang
+ */
+public interface IShopZoneDubboService {
+
+    /**
+     * 添加工商铺片区
+     */
+    DataResult<Integer> addShopZone(AddOrUpdateShopZoneRequest request);
+
+    /**
+     * 更新工商铺片区
+     */
+    DataResult<Integer> updateShopZone(AddOrUpdateShopZoneRequest request);
+
+    /**
+     * 根据工商铺片区id删除工商铺片区信息
+     */
+    DataResult<Integer> deleteShopZone(DeleteShopZoneRequest request);
+
+    /**
+     * 检查工商铺片区名字是否存在
+     */
+    DataResult<Boolean> checkShopZoneName(CheckShopZoneNameRequest request);
+
+    /**
+     * 搜索工商铺片区
+     */
+    DataResult<PageInfo<ShopZonePo>> searchShopZone(SearchShopZoneRequest request);
+
+    /**
+     * 查询工商铺片区信息
+     */
+    DataResult<ShopZonePo> getShopZoneById(GetShopZoneByIdRequest request);
+}

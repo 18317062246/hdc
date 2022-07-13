@@ -3,6 +3,7 @@ package com.hdc.service.dao.baseInfo;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.dto.request.store.CheckStreetNameRequest;
 import com.hdc.entity.dto.request.street.DeleteStreetByIdRequest;
@@ -36,10 +37,12 @@ public class StreetDao implements IBaseDao<StreetPo, Integer> {
     @Override
     public StreetPo insert(StreetPo t) {
         t.setCreateTime(new Date());
-        t.setCreateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
-        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setCreateUserNo(authorizedUserPo.getUserNo());
+        t.setCreateUserName(authorizedUserPo.getUserName());
+        t.setUpdateUserNo(authorizedUserPo.getUserNo());
+        t.setUpdateUserName(authorizedUserPo.getUserName());
         Integer insert = streetMapper.insert(t);
         t.setStreetID(insert);
         return insert > 0 ? t : null;
@@ -57,8 +60,10 @@ public class StreetDao implements IBaseDao<StreetPo, Integer> {
     @Override
     public Integer updateById(StreetPo t) {
         t.setUpdateTime(new Date());
-        t.setUpdateUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUpdateUserName(authUserUtils.getCurrentUserInfo().getUserName());
+
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUpdateUserNo(authorizedUserPo.getUserNo());
+        t.setUpdateUserName(authorizedUserPo.getUserName());
         return streetMapper.updateById(t);
     }
 

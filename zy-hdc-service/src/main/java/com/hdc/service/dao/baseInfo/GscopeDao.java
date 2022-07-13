@@ -3,6 +3,7 @@ package com.hdc.service.dao.baseInfo;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.dto.request.gscope.CheckGscopeNameRequest;
 import com.hdc.entity.po.baseInfo.GscopePo;
@@ -30,8 +31,9 @@ public class GscopeDao implements IBaseDao<GscopePo, Integer> {
     public GscopePo insert(GscopePo t) {
         t.setCreateTime(new Date());
         t.setUpdateTime(new Date());
-        t.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUserNo(authorizedUserPo.getUserNo());
+        t.setUserName(authorizedUserPo.getUserName());
         int id = gscopeMapper.insert(t);
         t.setGscopeID(id);
         return t;
@@ -42,7 +44,8 @@ public class GscopeDao implements IBaseDao<GscopePo, Integer> {
      */
     @Override
     public Integer markForDelete(Integer integer) {
-        return gscopeMapper.deleteGscope(integer,authUserUtils.getCurrentUserInfo().getUserNo(),authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        return gscopeMapper.deleteGscope(integer,authorizedUserPo.getUserNo(),authorizedUserPo.getUserName());
     }
 
     /**
@@ -51,8 +54,9 @@ public class GscopeDao implements IBaseDao<GscopePo, Integer> {
     @Override
     public Integer updateById(GscopePo t)  {
         t.setUpdateTime(new Date());
-        t.setUserNo(authUserUtils.getCurrentUserInfo().getUserNo());
-        t.setUserName(authUserUtils.getCurrentUserInfo().getUserName());
+        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        t.setUserNo(authorizedUserPo.getUserNo());
+        t.setUserName(authorizedUserPo.getUserName());
         return gscopeMapper.updateById(t);
     }
 
