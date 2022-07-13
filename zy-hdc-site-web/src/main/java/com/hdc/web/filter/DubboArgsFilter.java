@@ -19,12 +19,12 @@ import javax.servlet.http.HttpServletRequest;
  * */
 @Slf4j
 @Activate(group = {Constants.CONSUMER, Constants.PROVIDER}, order = -30000)
-public class DubboArgsFilter implements Filter {
+public class DubboArgsFilter implements Filter, Filter.Listener {
     @Override
     public Result invoke(Invoker<?> invoker, Invocation invocation) throws RpcException {
         Object[] objects = invocation.getArguments();
         if(objects!=null){
-            log.info(invoker.getInterface() + "." + invocation.getMethodName()+"\r\n"+JSONObject.toJSON(objects).toString());
+            log.info("request: " +invoker.getInterface() + "." + invocation.getMethodName()+"\r\n"+JSONObject.toJSON(objects).toString());
         }
 
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
@@ -58,5 +58,18 @@ public class DubboArgsFilter implements Filter {
             RpcContext.getContext().setAttachment(ConstantUtils.WEB_TOKEN,  request.getHeader(ConstantUtils.WEB_TOKEN));
         }
         return invoker.invoke(invocation);
+    }
+
+    @Override
+    public void onResponse(Result appResponse, Invoker<?> invoker, Invocation invocation) {
+        Object object = appResponse.getValue();
+        if (object != null) {
+            log.info("response: " +invoker.getInterface() + "." + invocation.getMethodName() + "\r\n" + JSONObject.toJSON(object).toString());
+        }
+    }
+
+    @Override
+    public void onError(Throwable t, Invoker<?> invoker, Invocation invocation) {
+
     }
 }
