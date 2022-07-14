@@ -29,8 +29,8 @@
             <!-- 分页 -->
             <el-pagination
                     background
-                    @size-change="handleSizeChange"
-                    @current-change="handleCurrentChange"
+                    @size-change="officeDistrictSizeChange"
+                    @current-change="officeDistrictCurrentChange"
                     :current-page="currentPage"
                     :page-sizes="[20, 30, 40, 50]"
                     :page-size="pageSize"

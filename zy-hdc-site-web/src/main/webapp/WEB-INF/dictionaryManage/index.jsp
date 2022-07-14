@@ -76,6 +76,7 @@
                 pageSize: 20,  // 每页显示的行数
                 districtTotal: 0,
                 officeDistrictTotal: 0,
+                shopDistrictTotal: 0,
                 businessDistrictTotal: 0,
                 blockTotal: 0,
                 stationTotal: 0,
@@ -95,6 +96,9 @@
                 tableStoreData: [],
                 baseInfoData: [],
                 tableOfficeDistrictData: [],
+                tableShopDistrictData: [],
+                tableOfficeZoneData: [],
+                tableShopZoneData: [],
                 itemIdList: [] , //需要删除的枚举项id列表
                 // 住宅片区相关
                 regionsSelectQ: 'dlPq',
@@ -125,6 +129,22 @@
                     cityID: '',
                     officeDistrictID: '',
                     officeDistrictName: '',
+                    sequence: []
+                },
+                shopZoneForm: {
+                    shopZoneID: '',
+                    shopZoneName: '',
+                    cityID: '',
+                    shopDistrictID: '',
+                    shopDistrictName: '',
+                    sequence: []
+                },
+                shopDistrictForm: {
+                    shopDistrictID: '',
+                    cityID: '',
+                    shopDistrictName: '',
+                    longitudes: '',
+                    latitudes: '',
                     sequence: []
                 },
                 districtForm: {
@@ -226,9 +246,15 @@
                 addBaseInfoFormVisible: false,
                 officeDistrictFormVisible: false,
                 addFormOfficeZone: false,
+                shopDistrictFormVisible: false,
+                shopZoneFormVisible: false,
                 formLabelWidth: '100px',
                 sequenceOptions: [],
                 districtOptions: [],
+                officeZoneOptions: [],
+                officeDistrictOptions: [],
+                shopZoneOptions: [],
+                shopDistrictOptions: [],
                 districtDistrictOptions: [],
                 gScopeOptions: [],
                 storeStatus: [{label: '营运',value: 0},{label: '休眠', value: 1},{label: '撤铺', value: 2}],
@@ -264,12 +290,31 @@
                         { required: true, message: '请输入写字楼战区纬度', trigger: 'blur' }
                     ]
                 },
+                shopDistrictCheck: {
+                    shopDistrictName: [
+                        { required: true, message: '请输入工商铺战区', trigger: 'blur' }
+                    ],
+                    longitudes: [
+                        { required: true, message: '请输入工商铺战区经度', trigger: 'blur' }
+                    ],
+                    latitudes: [
+                        { required: true, message: '请输入工商铺战区纬度', trigger: 'blur' }
+                    ]
+                },
                 officeZoneCheck: {
                     officeZoneName: [
                         { required: true, message: '请输入写字楼片区名称', trigger: 'blur' }
                     ],
                     officeDistrictID: [
                         { required: true, message: '请输入写字楼战区名称', trigger: 'change' }
+                    ]
+                },
+                shopZoneCheck: {
+                    shopZoneName: [
+                        { required: true, message: '请输入工商铺片区名称', trigger: 'blur' }
+                    ],
+                    shopDistrictID: [
+                        { required: true, message: '请输入工商铺战区名称', trigger: 'change' }
                     ]
                 },
                 businessDistrictCheck: {
@@ -624,7 +669,7 @@
                     officeDistrictNameMatch: ""
                 }
                 // 发ajax请求，用以获取数据
-                const url = 'office/searchOfficeDistrict';
+                const url = 'officeDistrict/searchOfficeDistrict';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
@@ -641,6 +686,32 @@
                     },
                 );
             },
+
+            searchShopDistrictApi() {
+                let datas = {
+                    pageIndex: this.currentPage,
+                    pageSize: this.pageSize,
+                    shopDistrictNameMatch: ""
+                }
+                // 发ajax请求，用以获取数据
+                const url = 'shopDistrict/searchShopDistrict';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0 ) {
+                            this.tableShopDistrictData = data.result.list;
+                            this.shopDistrictTotal = data.result.total;
+                        } else {
+                            this.$message.error(data.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
+
             searchOfficeZoneApi() {
                 let datas = {
                     pageIndex: this.currentPage,
@@ -649,12 +720,37 @@
                     officeDistrictNameMatch: this.officeDistrictNameMatch.trim()
                 }
                 // 发ajax请求，用以获取数据
-                const url = 'office/searchOfficeZone';
+                const url = 'officeZone/searchOfficeZone';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
                         if (data.resultNo == 0 ) {
                             this.tableOfficeZoneData = data.result.list;
+
+                        } else {
+                            this.$message.error(data.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('请求失败');
+                    },
+                );
+            },
+            searchShopZoneApi() {
+                let datas = {
+                    pageIndex: this.currentPage,
+                    pageSize: this.pageSize,
+                    shopZoneNameMatch: this.shopZoneNameMatch.trim(),
+                    shopDistrictNameMatch: this.shopDistrictNameMatch.trim()
+                }
+                // 发ajax请求，用以获取数据
+                const url = 'shopZone/searchShopZone';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0 ) {
+                            this.tableShopZoneData = data.result.list;
                         } else {
                             this.$message.error(data.message);
                         }
@@ -669,53 +765,59 @@
             // size-change	pageSize 改变时会触发	每页条数size
             handleSizeChange: function (size) {
                 this.pageSize = size
-                console.log(this.pageSize) // 每页下拉显示数据
                 this.searchDistrictApi();
             },
             // current-change	currentPage 改变时会触发	当前页currentPage
             handleCurrentChange: function (currentPage) {
                 this.currentPage = currentPage
-                console.log(this.currentPage) // 点击第几页
                 this.searchDistrictApi();
             },
             businessDistrictSizeChange: function (size) {
                 this.pageSize = size
-                console.log(this.pageSize) // 每页下拉显示数据
                 this.searchBusinessDistrictApi();
             },
             businessDistrictCurrentChange: function (currentPage) {
                 this.currentPage = currentPage
-                console.log(this.currentPage) // 点击第几页
                 this.searchBusinessDistrictApi();
+            },
+            officeDistrictSizeChange: function (size) {
+                this.pageSize = size
+                this.searchOfficeDistrictApi();
+            },
+            officeDistrictCurrentChange: function (currentPage) {
+                this.currentPage = currentPage
+                this.searchOfficeDistrictApi();
+            },
+            shopDistrictSizeChange: function (size) {
+                this.pageSize = size
+                this.searchShopDistrictApi();
+            },
+            shopDistrictCurrentChange: function (currentPage) {
+                this.currentPage = currentPage
+                this.searchShopDistrictApi();
             },
             blockSizeChange: function (size) {
                 this.pageSize = size
-                console.log(this.pageSize) // 每页下拉显示数据
                 this.searchBlockApi();
             },
             blockCurrentChange: function (currentPage) {
                 this.currentPage = currentPage
-                console.log(this.currentPage) // 点击第几页
                 this.searchBlockApi();
             },
             stationSizeChange: function (size) {
                 this.pageSize = size
-                console.log(this.pageSize) // 每页下拉显示数据
                 this.searchStationApi();
             },
             stationCurrentChange: function (currentPage) {
                 this.currentPage = currentPage
-                console.log(this.currentPage) // 点击第几页
                 this.searchStationApi();
             },
             storeSizeChange: function (size) {
                 this.pageSize = size
-                console.log(this.pageSize) // 每页下拉显示数据
                 this.searchStoreApi();
             },
             storeCurrentChange: function (currentPage) {
                 this.currentPage = currentPage
-                console.log(this.currentPage) // 点击第几页
                 this.searchStoreApi();
             },
             // 官网显示格式化显示
@@ -732,6 +834,46 @@
                     sequences.push({'value': i, 'label': i})
                 }
                 this.sequenceOptions = sequences;
+            },
+            getAllOfficeDistrict() {
+                let datas = {
+                    officeDistrictNameMatch: ''
+                }
+                const url = 'officeDistrict/getAllOfficeDistrict';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.officeDistrictOptions = data.result
+                        } else {
+                            this.$message.error(data.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                );
+            },
+            getAllShopDistrict() {
+                let datas = {
+                    shopDistrictNameMatch: ''
+                }
+                const url = 'shopDistrict/getAllShopDistrict';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.shopDistrictOptions = data.result
+                        } else {
+                            this.$message.error(data.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                );
             },
             getAllDistrict() {
                 let datas = {
@@ -812,6 +954,25 @@
                     sequence: '1'
                 };
                 this.addFormOfficeZone = true;
+            },
+            addShopZoneFormVisible:function () {
+                this.shopZoneForm = {
+                    shopZoneID: '',
+                    shopZoneName: '',
+                    shopDistrictID: '',
+                    sequence: '1'
+                };
+                this.shopZoneFormVisible = true;
+            },
+            addShopDistrictFormVisible:function () {
+                this.shopDistrictForm = {
+                    shopDistrictID: '',
+                    shopDistrictName: '',
+                    longitudes: '',
+                    latitudes: '',
+                    sequence: '1'
+                };
+                this.shopDistrictFormVisible = true;
             },
             addDistrictFormVisible:function () {
                 this.districtForm = {
@@ -1262,10 +1423,10 @@
                     type: 'warning'
                 }).then(() => {
                     let datas = {
-                        businessDistrictId: businessDistrictId
+                        officeDistrictId: officeDistrictId
                     }
                     // 发ajax请求，用以获取数据
-                    const url = 'businessDistrict/deleteBusinessDistrict';
+                    const url = 'officeDistrict/deleteOfficeDistrict';
                     axios.post(url, datas).then(
                         response => {
                             const result = response.data.result;
@@ -1275,7 +1436,7 @@
                                     message: '删除成功!',
                                     duration: 800,
                                     onClose:()=>{
-                                        this.searchBusinessDistrictApi();
+                                        this.searchOfficeDistrictApi();
                                     }
                                 });
                             } else {
@@ -1291,6 +1452,48 @@
                         },
                     );
 
+                }).catch(() => {
+                    this.$message({
+                        type: 'info',
+                        message: '已取消删除'
+                    });
+                });
+            },
+            deleteShopDistrict(shopDistrictId) {
+                this.$confirm('此操作将删除该数据, 是否继续?', '提示', {
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
+                }).then(() => {
+                    let datas = {
+                        shopDistrictId: shopDistrictId
+                    }
+                    // 发ajax请求，用以获取数据
+                    const url = 'shopDistrict/deleteShopDistrict';
+                    axios.post(url, datas).then(
+                        response => {
+                            const result = response.data.result;
+                            if (result == "1") {
+                                this.$message({
+                                    type: 'success',
+                                    message: '删除成功!',
+                                    duration: 800,
+                                    onClose:()=>{
+                                        this.searchShopDistrictApi();
+                                    }
+                                });
+                            } else {
+                                this.$message({
+                                    type: 'error',
+                                    message: response.data.message
+                                });
+                            }
+                        }
+                    ).catch(
+                        response => {
+                            alert('接口请求失败');
+                        },
+                    );
                 }).catch(() => {
                     this.$message({
                         type: 'info',
@@ -1305,9 +1508,9 @@
                     type: 'warning'
                 }).then(() => {
                     let datas = {
-                        zoneId: zoneId
+                        officeZoneId: officeZoneId
                     }
-                    const url = 'regions/deleteBusinessZone';
+                    const url = 'officeZone/deleteOfficeZone';
                     axios.post(url, datas).then(
                         response => {
                             const result = response.data.result;
@@ -1317,7 +1520,7 @@
                                     message: '删除成功!',
                                     duration: 800,
                                     onClose:()=>{
-                                        this.searchRegionsApi();
+                                        this.searchOfficeZoneApi();
                                     }
                                 });
                             } else {
@@ -1340,21 +1543,62 @@
                     });
                 });
             },
+            deleteShopZone(shopZoneId) {
+                this.$confirm('此操作将删除该数据, 是否继续?', '提示', {
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
+                }).then(() => {
+                    let datas = {
+                        shopZoneId: shopZoneId
+                    }
+                    const url = 'shopZone/deleteShopZone';
+                    axios.post(url, datas).then(
+                        response => {
+                            const result = response.data.result;
+                            if (result == "1") {
+                                this.$message({
+                                    type: 'success',
+                                    message: '删除成功!',
+                                    duration: 800,
+                                    onClose:()=>{
+                                        this.searchShopZoneApi();
+                                    }
+                                });
+                            } else {
+                                this.$message({
+                                    type: 'error',
+                                    message: response.data.message
+                                });
+                            }
+                        }
+                    ).catch(
+                        response => {
+                            alert('接口请求失败');
+                        },
+                    );
+                }).catch(() => {
+                    this.$message({
+                        type: 'info',
+                        message: '已取消删除'
+                    });
+                });
+            },
             // 编辑查询方法
             editOfficeDistrict: function (officeDistrictId) {
-                if (businessDistrictId == '') {
+                if (officeDistrictId == '') {
                     return this.$message({type: 'warning',message: '编号ID为空，请检查数据！'});
                 }
-                this.businessDistrictFormVisible = true;
+                this.officeDistrictFormVisible = true;
                 let datas = {
-                    businessDistrictId: businessDistrictId
+                    officeDistrictId: officeDistrictId
                 }
-                const url = 'businessDistrict/getBusinessDistrictById';
+                const url = 'officeDistrict/getOfficeDistrictById';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
                         if (data.resultNo == 0) {
-                            this.businessDistrictForm = data.result
+                            this.officeDistrictForm = data.result
                         } else {
                             this.$message.error(data.message);
                         }
@@ -1365,20 +1609,69 @@
                     },
                 );
             },
-            editOfficeZone: function (officeZoneId) {
-                if (zoneId == '') {
+            editShopDistrict: function (shopDistrictId) {
+                if (shopDistrictId == '') {
                     return this.$message({type: 'warning',message: '编号ID为空，请检查数据！'});
                 }
-                this.addFormRegions = true;
+                this.shopDistrictFormVisible = true;
                 let datas = {
-                    zoneId: zoneId
+                    shopDistrictId: shopDistrictId
                 }
-                const url = 'regions/getBusinessZoneById';
+                const url = 'shopDistrict/getShopDistrictById';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
                         if (data.resultNo == 0) {
-                            this.regionsForm = data.result
+                            this.shopDistrictForm = data.result
+                        } else {
+                            this.$message.error(data.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                );
+            },
+
+            editOfficeZone: function (officeZoneId) {
+                if (officeZoneId == '') {
+                    return this.$message({type: 'warning',message: '编号ID为空，请检查数据！'});
+                }
+                this.addFormOfficeZone = true;
+                let datas = {
+                    officeZoneId: officeZoneId
+                }
+                const url = 'officeZone/getOfficeZoneById';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.officeZoneForm = data.result
+                        } else {
+                            this.$message.error(data.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                );
+            },
+            editShopZone: function (shopZoneId) {
+                if (shopZoneId == '') {
+                    return this.$message({type: 'warning',message: '编号ID为空，请检查数据！'});
+                }
+                this.shopZoneFormVisible = true;
+                let datas = {
+                    shopZoneId: shopZoneId
+                }
+                const url = 'shopZone/getShopZoneById';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.shopZoneForm = data.result
                         } else {
                             this.$message.error(data.message);
                         }
@@ -2101,7 +2394,7 @@
                                 updateTime: updateTime
                             }
                         }
-                        const url = datas.model.officeZoneID != '' ? 'office/updateOfficeZone' : 'office/addOfficeZone';
+                        const url = datas.model.officeZoneID != '' ? 'officeZone/updateOfficeZone' : 'officeZone/addOfficeZone';
                         axios.post(url, datas).then(
                             response => {
                                 const data = response.data;
@@ -2144,44 +2437,42 @@
 
                 });
             },
-            saveOrUpdateOfficeDistrictApi(formName) {
+            saveOrUpdateShopZoneApi(formName) {
                 this.$refs[formName].validate((valid) => {
                     if (valid) {
                         let updateTime = getNowFormatTime();
                         let datas = {
                             model: {
-                                districtID: formName.districtID,
-                                districtName: formName.districtName,
-                                latitudes: formName.latitudes,
-                                longitudes: formName.longitudes,
+                                shopZoneID: formName.shopZoneID,
+                                shopDistrictID: formName.shopDistrictID,
                                 sequence: formName.sequence,
+                                shopZoneName: formName.shopZoneName,
                                 cityID: formName.cityID,
-                                showInWeb: formName.showInWeb,
                                 updateTime: updateTime
                             }
                         }
-                        const url = datas.model.districtID != '' ? 'district/updateDistrict' : 'district/addDistrict';
+                        const url = datas.model.shopZoneID != '' ? 'shopZone/updateShopZone' : 'shopZone/addShopZone';
                         axios.post(url, datas).then(
                             response => {
                                 const data = response.data;
-                                if (datas.model.districtID != '' && data.result == 1) {
-                                    this.districtFormVisible = false;
+                                if (datas.model.shopZoneID != '' && data.result == 1) {
                                     this.$message({
                                         type: 'success',
                                         message: '修改成功!',
                                         duration: 800,
                                         onClose:()=>{
-                                            this.searchDistrictApi();
+                                            this.shopZoneFormVisible = false;
+                                            this.searchShopZoneApi();
                                         }
                                     });
-                                } else if (datas.model.districtID == '' && data.resultNo == 0) {
-                                    this.districtFormVisible = false;
+                                } else if (datas.model.shopZoneID == '' && data.resultNo == 0) {
                                     this.$message({
                                         type: 'success',
                                         message: '保存成功!',
                                         duration: 800,
                                         onClose:()=>{
-                                            this.searchDistrictApi();
+                                            this.shopZoneFormVisible = false;
+                                            this.searchShopZoneApi();
                                         }
                                     });
                                 } else {
@@ -2203,7 +2494,120 @@
 
                 });
             },
-
+            saveOrUpdateOfficeDistrictApi(formName) {
+                this.$refs[formName].validate((valid) => {
+                    if (valid) {
+                        let updateTime = getNowFormatTime();
+                        let datas = {
+                            model: {
+                                officeDistrictID: formName.officeDistrictID,
+                                officeDistrictName: formName.officeDistrictName,
+                                latitudes: formName.latitudes,
+                                longitudes: formName.longitudes,
+                                sequence: formName.sequence,
+                                cityID: formName.cityID,
+                                updateTime: updateTime
+                            }
+                        }
+                        const url = datas.model.officeDistrictID != '' ? 'officeDistrict/updateOfficeDistrict' : 'officeDistrict/addOfficeDistrict';
+                        axios.post(url, datas).then(
+                            response => {
+                                const data = response.data;
+                                if (datas.model.officeDistrictID != '' && data.result == 1) {
+                                    this.officeDistrictFormVisible = false;
+                                    this.$message({
+                                        type: 'success',
+                                        message: '修改成功!',
+                                        duration: 800,
+                                        onClose:()=>{
+                                            this.searchOfficeDistrictApi();
+                                        }
+                                    });
+                                } else if (datas.model.officeDistrictID == '' && data.resultNo == 0) {
+                                    this.officeDistrictFormVisible = false;
+                                    this.$message({
+                                        type: 'success',
+                                        message: '保存成功!',
+                                        duration: 800,
+                                        onClose:()=>{
+                                            this.searchOfficeDistrictApi();
+                                        }
+                                    });
+                                } else {
+                                    this.$message({
+                                        type: 'error',
+                                        message: data.message
+                                    });
+                                }
+                            }
+                        ).catch(
+                            response => {
+                                alert('请求失败');
+                            },
+                        );
+                    } else {
+                        console.log('error submit!!');
+                        return false;
+                    }
+                });
+            },
+            saveOrUpdateShopDistrictApi(formName) {
+                this.$refs[formName].validate((valid) => {
+                    if (valid) {
+                        let updateTime = getNowFormatTime();
+                        let datas = {
+                            model: {
+                                shopDistrictID: formName.shopDistrictID,
+                                shopDistrictName: formName.shopDistrictName,
+                                latitudes: formName.latitudes,
+                                longitudes: formName.longitudes,
+                                sequence: formName.sequence,
+                                cityID: formName.cityID,
+                                updateTime: updateTime
+                            }
+                        }
+                        const url = datas.model.shopDistrictID != '' ? 'shopDistrict/updateShopDistrict' : 'shopDistrict/addShopDistrict';
+                        axios.post(url, datas).then(
+                            response => {
+                                const data = response.data;
+                                if (datas.model.shopDistrictID != '' && data.result == 1) {
+                                    this.shopDistrictFormVisible = false;
+                                    this.$message({
+                                        type: 'success',
+                                        message: '修改成功!',
+                                        duration: 800,
+                                        onClose:()=>{
+                                            this.searchShopDistrictApi();
+                                        }
+                                    });
+                                } else if (datas.model.shopDistrictID == '' && data.resultNo == 0) {
+                                    this.shopDistrictFormVisible = false;
+                                    this.$message({
+                                        type: 'success',
+                                        message: '保存成功!',
+                                        duration: 800,
+                                        onClose:()=>{
+                                            this.searchShopDistrictApi();
+                                        }
+                                    });
+                                } else {
+                                    this.$message({
+                                        type: 'error',
+                                        message: data.message
+                                    });
+                                }
+                            }
+                        ).catch(
+                            response => {
+                                alert('请求失败');
+                            },
+                        );
+                    } else {
+                        console.log('error submit!!');
+                        return false;
+                    }
+                });
+            },
             handleClick(tab, event) {
                 this.activeName = tab.name;
                 switch (this.activeName) {
@@ -2217,7 +2621,15 @@
                         this.searchOfficeDistrictApi();
                         break;
                     case 'officeZone':
+                        this.getAllOfficeDistrict();
                         this.searchOfficeZoneApi();
+                        break;
+                    case 'shopDistrict':
+                        this.searchShopDistrictApi();
+                        break;
+                    case 'shopZone':
+                        this.getAllShopDistrict();
+                        this.searchShopZoneApi();
                         break;
                     case 'district':
                         this.searchDistrictApi();

@@ -11,6 +11,10 @@ import com.hdc.entity.dto.request.district.*;
 import com.hdc.entity.dto.request.enumItem.*;
 import com.hdc.entity.dto.request.gscope.*;
 import com.hdc.entity.dto.request.line.*;
+import com.hdc.entity.dto.request.officeDistrict.*;
+import com.hdc.entity.dto.request.officeZone.*;
+import com.hdc.entity.dto.request.shopDistrict.*;
+import com.hdc.entity.dto.request.shopZone.*;
 import com.hdc.entity.dto.request.station.*;
 import com.hdc.entity.dto.request.store.*;
 import com.hdc.entity.po.baseInfo.*;
@@ -19,7 +23,6 @@ import com.hdc.entity.po.enumItem.EnumPo;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.web.config.AppConfig;
 import com.hdc.web.config.WebPageConfig;
-import com.hdc.web.service.AuthorizedUserService;
 import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -63,6 +66,18 @@ public class DictionaryController {
 
     @DubboReference(interfaceClass = IAuthorizedUserDubboService.class, registry = ConstantUtils.DUBBO_HDC)
     private IAuthorizedUserDubboService authorizedUserDubboService;
+
+    @DubboReference(interfaceClass = IOfficeDistrictDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IOfficeDistrictDubboService officeDistrictDubboService;
+
+    @DubboReference(interfaceClass = IShopDistrictDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IShopDistrictDubboService shopDistrictDubboService;
+
+    @DubboReference(interfaceClass = IShopZoneDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IShopZoneDubboService shopZoneDubboService;
+
+    @DubboReference(interfaceClass = IOfficeZoneDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IOfficeZoneDubboService officeZoneDubboService;
 
     @Resource
     private WebPageConfig webPageConfig;
@@ -144,7 +159,6 @@ public class DictionaryController {
     public DataResult<Integer> updateDistrict(@RequestBody UpdateDistrictRequest request) {
         return districtDubboService.updateDistrict(request);
     }
-
 
     @PostMapping("regions/searchBusinessZone")
     @ResponseBody
@@ -400,6 +414,167 @@ public class DictionaryController {
     @ResponseBody
     public DataResult<Boolean> checkEnumItemName(@RequestBody CheckEnumItemNameRequest request) {
         return enumItemDubboService.checkEnumItemName(request);
+    }
+
+
+    @PostMapping("officeDistrict/searchOfficeDistrict")
+    @ResponseBody
+    public DataResult<PageInfo<OfficeDistrictPo>> searchByCriteriaForPage(@RequestBody SearchOfficeDistrictRequest request) {
+        return officeDistrictDubboService.searchByCriteriaForPage(request);
+    }
+
+    @PostMapping("officeDistrict/getAllOfficeDistrict")
+    @ResponseBody
+    public DataResult<List<OfficeDistrictPo>> getAllOfficeDistrict(@RequestBody GetAllOfficeDistrictRequest request) {
+        return officeDistrictDubboService.getAllOfficeDistrict(request);
+    }
+
+
+    @PostMapping("officeDistrict/getOfficeDistrictById")
+    @ResponseBody
+    public DataResult<OfficeDistrictPo> getOfficeDistrictById(@RequestBody GetOfficeDistrictByIdRequest request) {
+        return officeDistrictDubboService.getOfficeDistrictById(request);
+    }
+
+    @PostMapping("officeDistrict/checkOfficeDistrictName")
+    @ResponseBody
+    public DataResult<Boolean> checkOfficeDistrictName(@RequestBody CheckOfficeDistrictNameRequest request) {
+        return officeDistrictDubboService.checkOfficeDistrictName(request);
+    }
+
+    @PostMapping("officeDistrict/deleteOfficeDistrict")
+    @ResponseBody
+    public DataResult<Boolean> deleteOfficeDistrict(@RequestBody DeleteOfficeDistrictRequest request) {
+        return officeDistrictDubboService.deleteOfficeDistrict(request);
+    }
+
+    @PostMapping("officeDistrict/addOfficeDistrict")
+    @ResponseBody
+    public DataResult<Boolean> addOfficeDistrict(@RequestBody AddOrUpdateOfficeDistrictRequest request) {
+        request.getModel().setCityID(appConfig.getCityInfoId());
+        return officeDistrictDubboService.addOfficeDistrict(request);
+    }
+
+    @PostMapping("officeDistrict/updateOfficeDistrict")
+    @ResponseBody
+    public DataResult<Boolean> updateOfficeDistrict(@RequestBody AddOrUpdateOfficeDistrictRequest request) {
+        return officeDistrictDubboService.updateOfficeDistrict(request);
+    }
+    @PostMapping("shopDistrict/searchShopDistrict")
+    @ResponseBody
+    public DataResult<PageInfo<ShopDistrictPo>> searchByCriteriaForPage(@RequestBody SearchShopDistrictRequest request) {
+        return shopDistrictDubboService.searchByCriteriaForPage(request);
+    }
+
+    @PostMapping("shopDistrict/getShopDistrictById")
+    @ResponseBody
+    public DataResult<ShopDistrictPo> getShopDistrictById(@RequestBody GetShopDistrictByIdRequest request) {
+        return shopDistrictDubboService.getShopDistrictById(request);
+    }
+
+    @PostMapping("shopDistrict/checkShopDistrictName")
+    @ResponseBody
+    public DataResult<Boolean> checkShopDistrictName(@RequestBody CheckShopDistrictNameRequest request) {
+        return shopDistrictDubboService.checkShopDistrictName(request);
+    }
+
+    @PostMapping("shopDistrict/deleteShopDistrict")
+    @ResponseBody
+    public DataResult<Boolean> deleteShopDistrict(@RequestBody DeleteShopDistrictRequest request) {
+        return shopDistrictDubboService.deleteShopDistrict(request);
+    }
+
+    @PostMapping("shopDistrict/addShopDistrict")
+    @ResponseBody
+    public DataResult<Boolean> addShopDistrict(@RequestBody AddOrUpdateShopDistrictRequest request) {
+        request.getModel().setCityID(appConfig.getCityInfoId());
+        return shopDistrictDubboService.addShopDistrict(request);
+    }
+
+    @PostMapping("shopDistrict/updateShopDistrict")
+    @ResponseBody
+    public DataResult<Boolean> updateShopDistrict(@RequestBody AddOrUpdateShopDistrictRequest request) {
+        return shopDistrictDubboService.updateShopDistrict(request);
+    }
+
+    @PostMapping("shopDistrict/getAllShopDistrict")
+    @ResponseBody
+    public DataResult<List<ShopDistrictPo>> getAllShopDistrict(@RequestBody GetAllShopDistrictRequest request) {
+        return shopDistrictDubboService.getAllShopDistrict(request);
+    }
+
+    @PostMapping("officeZone/searchOfficeZone")
+    @ResponseBody
+    public DataResult<PageInfo<OfficeZonePo>> searchOfficeZone(@RequestBody SearchOfficeZoneRequest request) {
+        return officeZoneDubboService.searchOfficeZone(request);
+    }
+
+    @PostMapping("officeZone/checkOfficeZoneName")
+    @ResponseBody
+    public DataResult<Boolean> checkOfficeZoneName(@RequestBody CheckOfficeZoneNameRequest request) {
+        return officeZoneDubboService.checkOfficeZoneName(request);
+    }
+
+    @PostMapping("officeZone/addOfficeZone")
+    @ResponseBody
+    public DataResult<Integer> addOfficeZone(@RequestBody AddOrUpdateOfficeZoneRequest request) {
+        request.getModel().setCityID(appConfig.getCityInfoId());
+        return officeZoneDubboService.addOfficeZone(request);
+    }
+
+    @PostMapping("officeZone/deleteOfficeZone")
+    @ResponseBody
+    public DataResult<Integer> deleteOfficeZone(@RequestBody DeleteOfficeZoneRequest request) {
+        return officeZoneDubboService.deleteOfficeZone(request);
+    }
+
+    @PostMapping("officeZone/getOfficeZoneById")
+    @ResponseBody
+    public DataResult<OfficeZonePo> getOfficeZoneById(@RequestBody GetOfficeZoneByIdRequest request) {
+        return officeZoneDubboService.getOfficeZoneById(request);
+    }
+
+    @PostMapping("officeZone/updateOfficeZone")
+    @ResponseBody
+    public DataResult<Integer> updateOfficeZone(@RequestBody AddOrUpdateOfficeZoneRequest request) {
+        return officeZoneDubboService.updateOfficeZone(request);
+    }
+
+    @PostMapping("shopZone/searchShopZone")
+    @ResponseBody
+    public DataResult<PageInfo<ShopZonePo>> searchShopZone(@RequestBody SearchShopZoneRequest request) {
+        return shopZoneDubboService.searchShopZone(request);
+    }
+
+    @PostMapping("shopZone/checkShopZoneName")
+    @ResponseBody
+    public DataResult<Boolean> checkShopZoneName(@RequestBody CheckShopZoneNameRequest request) {
+        return shopZoneDubboService.checkShopZoneName(request);
+    }
+
+    @PostMapping("shopZone/addShopZone")
+    @ResponseBody
+    public DataResult<Integer> addShopZone(@RequestBody AddOrUpdateShopZoneRequest request) {
+        request.getModel().setCityID(appConfig.getCityInfoId());
+        return shopZoneDubboService.addShopZone(request);
+    }
+
+    @PostMapping("shopZone/deleteShopZone")
+    @ResponseBody
+    public DataResult<Integer> deleteShopZone(@RequestBody DeleteShopZoneRequest request) {
+        return shopZoneDubboService.deleteShopZone(request);
+    }
+
+    @PostMapping("shopZone/getShopZoneById")
+    @ResponseBody
+    public DataResult<ShopZonePo> getShopZoneById(@RequestBody GetShopZoneByIdRequest request) {
+        return shopZoneDubboService.getShopZoneById(request);
+    }
+
+    @PostMapping("shopZone/updateShopZone")
+    @ResponseBody
+    public DataResult<Integer> updateShopZone(@RequestBody AddOrUpdateShopZoneRequest request) {
+        return shopZoneDubboService.updateShopZone(request);
     }
 
 }

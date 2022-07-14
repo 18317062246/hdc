@@ -4,24 +4,24 @@
 <div>
     <!-- 各种表单选择框 -->
     <div class="app-main-head">
-        <el-button v-show="verifyPermissions['hdc.sys-dictionary.centa-net-district.edit']"
+        <el-button v-show="verifyPermissions['hdc.sys-dictionary.shop-district.edit']"
                    type="danger"
                    size="mini"
-                   @click="addDistrictFormVisible">新增</el-button>
+                   @click="addShopDistrictFormVisible">新增</el-button>
     </div>
     <!-- 下方表格 -->
     <div class="app-main-middle">
-        <el-table :data="tableData" stripe style="width: 100%" size="mini">
-            <el-table-column prop="districtID" label="编号"></el-table-column>
-            <el-table-column prop="districtName" label="工商铺战区"></el-table-column>
+        <el-table :data="tableShopDistrictData" stripe style="width: 100%" size="mini">
+            <el-table-column prop="shopDistrictID" label="编号"></el-table-column>
+            <el-table-column prop="shopDistrictName" label="工商铺战区"></el-table-column>
             <el-table-column prop="sequence" label="显示顺序"></el-table-column>
             <el-table-column prop="updateTime" label="更新时间"></el-table-column>
             <el-table-column fixed="right" label="操作" width="100">
                 <template slot-scope="scope">
-                    <el-button :disabled=!verifyPermissions['hdc.sys-dictionary.centa-net-district.edit']
-                               @click="editDistrict(scope.row.districtID)" type="text" size="mini">编辑</el-button>
-                    <el-button :disabled=!verifyPermissions['hdc.sys-dictionary.centa-net-district.edit']
-                               @click="deleteDistrict(scope.row.districtID)" type="text" size="mini">删除</el-button>
+                    <el-button :disabled=!verifyPermissions['hdc.sys-dictionary.shop-district.edit']
+                               @click="editShopDistrict(scope.row.shopDistrictID)" type="text" size="mini">编辑</el-button>
+                    <el-button :disabled=!verifyPermissions['hdc.sys-dictionary.shop-district.edit']
+                               @click="deleteShopDistrict(scope.row.shopDistrictID)" type="text" size="mini">删除</el-button>
                 </template>
             </el-table-column>
         </el-table>
@@ -29,30 +29,30 @@
             <!-- 分页 -->
             <el-pagination
                     background
-                    @size-change="handleSizeChange"
-                    @current-change="handleCurrentChange"
+                    @size-change="shopDistrictSizeChange"
+                    @current-change="shopDistrictCurrentChange"
                     :current-page="currentPage"
                     :page-sizes="[20, 30, 40, 50]"
                     :page-size="pageSize"
                     layout="total, sizes, prev, pager, next, jumper"
-                    :total="districtTotal">
+                    :total="shopDistrictTotal">
             </el-pagination>
         </el-footer>
     </div>
-    <el-dialog :title="districtForm.districtID?'编辑工商铺战区':'新增工商铺战区'" :visible.sync="districtFormVisible">
-        <el-form :model="districtForm" :rules="districtCheck" :ref="districtForm">
-            <el-form-item label="工商铺战区名称" label-width="110px" prop="districtName">
-                <el-input v-model="districtForm.districtName"></el-input>
+    <el-dialog :title="shopDistrictForm.shopDistrictID?'编辑工商铺战区':'新增工商铺战区'" :visible.sync="shopDistrictFormVisible">
+        <el-form :model="shopDistrictForm" :rules="shopDistrictCheck" :ref="shopDistrictForm">
+            <el-form-item label="工商铺战区名称" label-width="110px" prop="shopDistrictName">
+                <el-input v-model="shopDistrictForm.shopDistrictName"></el-input>
             </el-form-item>
             <el-form-item label="工商铺战区经度" label-width="110px" prop="longitudes">
-                <el-input v-model="districtForm.longitudes"></el-input>
+                <el-input v-model="shopDistrictForm.longitudes"></el-input>
             </el-form-item>
             <el-form-item label="工商铺战区纬度" label-width="110px" prop="latitudes">
-                <el-input v-model="districtForm.latitudes"></el-input>
+                <el-input v-model="shopDistrictForm.latitudes"></el-input>
                 <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
             </el-form-item>
             <el-form-item label="显示排序" label-width="110px">
-                <el-select clearable placeholder="请选择" v-model="districtForm.sequence">
+                <el-select clearable placeholder="请选择" v-model="shopDistrictForm.sequence">
                     <el-option
                             v-for="item in sequenceOptions"
                             :key="item.value"
@@ -63,8 +63,8 @@
             </el-form-item>
         </el-form>
         <div slot="footer" style="text-align: center">
-            <el-button @click="districtFormVisible = false">取消</el-button>
-            <el-button type="danger" @click="saveOrUpdateDistrictApi(districtForm)">确定</el-button>
+            <el-button @click="shopDistrictFormVisible = false">取消</el-button>
+            <el-button type="danger" @click="saveOrUpdateShopDistrictApi(shopDistrictForm)">确定</el-button>
         </div>
     </el-dialog>
 </div>

@@ -1,5 +1,7 @@
 package com.hdc.service.service.baseInfo;
 
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.officeDistrict.*;
 import com.hdc.entity.dto.request.officeDistrict.AddOrUpdateOfficeDistrictRequest;
@@ -39,7 +41,7 @@ public class OfficeDistrictService {
         }
         Integer checkName = officeDistrictDao.checkName(request.getModel().getOfficeDistrictName(), null);
         if (checkName!=null && checkName > 0) {
-            throw new RuntimeException(ResultCode.BusinessDistrictExists.getCode().toString());
+            throw new RuntimeException(ResultCode.OfficeDistrictExists.getCode().toString());
         }
         OfficeDistrictPo result = null;
         try {
@@ -107,7 +109,20 @@ public class OfficeDistrictService {
         return officeDistrictDao.searchByCriteria(criteria);
     }
 
-
+    /**
+     * 搜索片区
+     */
+    public PageInfo<OfficeDistrictPo> searchByCriteriaForPage(SearchOfficeDistrictRequest request) {
+        OfficeDistrictCriteria criteria = new OfficeDistrictCriteria();
+        BeanUtils.copyProperties(request, criteria);
+        if(criteria.getCityID()==null || criteria.getCityID()==0) {
+            criteria.setCityID(serviceAppConfig.cityId);
+        }
+        PageHelper.startPage(criteria.getPageIndex(), criteria.getPageSize());
+        List<OfficeDistrictPo> resultList = officeDistrictDao.searchByCriteria(criteria);
+        PageInfo<OfficeDistrictPo> pageResult = new PageInfo<OfficeDistrictPo>(resultList);
+        return pageResult;
+    }
     /**
      * 获取写字楼战区
      */
