@@ -32,6 +32,9 @@ public class WebSecurityConfig implements WebMvcConfigurer {
                 //登录页面
                 .excludePathPatterns("/AuthorizedUser/Login")
                 .excludePathPatterns("/doc.html")
+                .excludePathPatterns("/webjars/**")
+                .excludePathPatterns("/swagger-resources/**")
+                .excludePathPatterns("/v2/api-docs/**")
                 .excludePathPatterns("/**/favicon.ico");
     }
     @Override
