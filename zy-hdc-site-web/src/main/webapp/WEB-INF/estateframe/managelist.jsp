@@ -160,7 +160,7 @@
                 <td><a  class='edit' target=”_blank” href="/hdc/estateframe/building/manage/list?estateID={{= estateID}}">{{= buildingNum}}</a></td>
                 <td>{{= roomNum}}</td>
                 <td>{{= isLock}}</td>
-                <td>{{= houseTypeImgNum}}/{{= imgNum}}</td>
+                <td>{{= imgNum}}/{{= houseTypeImgNum}}</td>
                 <td>{{= completeYear}}</td>
                 <td>{{= createTime}}</td>
                 <td  class="nowarp">

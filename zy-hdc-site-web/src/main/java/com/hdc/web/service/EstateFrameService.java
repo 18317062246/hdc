@@ -402,6 +402,7 @@ public class EstateFrameService {
             generateHousePo.setIsNewHouse(ConvertUtils.StringToBool( view.getIsNewHouse()));
             generateHousePo.setIsLock(ConvertUtils.StringToBool(view.getIsLock()));
             generateHousePo.setNamePrefix(view.getNamePrefix());
+            generateHousePo.setDirection(view.getDirection());
             batchGenerateHouseRequest.setModel(generateHousePo);
 
 
