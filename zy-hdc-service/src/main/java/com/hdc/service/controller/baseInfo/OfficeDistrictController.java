@@ -1,5 +1,6 @@
 package com.hdc.service.controller.baseInfo;
 
+import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.officeDistrict.*;
@@ -77,12 +78,12 @@ public class OfficeDistrictController {
         return DataResult.Success(officeDistrictService.searchOfficeDistrict(request));
     }
 
-//    @ApiOperation(value = "搜索所有写字楼战区")
-//    @PostMapping("searchOfficeDistrict")
-//    @ResponseBody
-//    public DataResult<PageInfo<OfficeDistrictPo>> searchOfficeDistrict(@RequestBody SearchOfficeDistrictRequest request) {
-//        return DataResult.Success(officeDistrictService.searchOfficeDistrict(request));
-//    }
+    @ApiOperation(value = "搜索所有写字楼战区")
+    @PostMapping("searchOfficeDistrict")
+    @ResponseBody
+    public DataResult<PageInfo<OfficeDistrictPo>> searchOfficeDistrict(@RequestBody SearchOfficeDistrictRequest request) {
+        return DataResult.Success(officeDistrictService.searchByCriteriaForPage(request));
+    }
 
     @ApiOperation(value = "根据id查询写字楼战区")
     @PostMapping("getOfficeDistrictById")

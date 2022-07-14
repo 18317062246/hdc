@@ -9,6 +9,7 @@ import java.io.Serializable;
  * */
 @Data
 public class SearchDistrictRequest extends BaseSearch implements Serializable {
+
     public String districtNameMatch;
 
     /**

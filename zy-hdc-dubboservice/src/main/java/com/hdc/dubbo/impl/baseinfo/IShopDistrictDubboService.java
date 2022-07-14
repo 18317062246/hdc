@@ -1,5 +1,6 @@
 package com.hdc.dubbo.impl.baseinfo;
 
+import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.shopDistrict.*;
 import com.hdc.entity.po.baseInfo.ShopDistrictPo;
@@ -41,4 +42,9 @@ public interface IShopDistrictDubboService {
      * 根据id查询工商铺战区
      */
     DataResult<ShopDistrictPo> getShopDistrictById(GetShopDistrictByIdRequest request);
+
+    /**
+     * 搜索所有工商铺战区
+     */
+    DataResult<PageInfo<ShopDistrictPo>> searchByCriteriaForPage(SearchShopDistrictRequest request);
 }

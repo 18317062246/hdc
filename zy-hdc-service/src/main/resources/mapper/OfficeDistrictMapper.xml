@@ -20,8 +20,8 @@
     </sql>
     <sql id="spParams">
         @CityID=#{cityID},
-        <if test="OfficeDistrictName!=null">
-        @OfficeDistrictName=#{OfficeDistrictName},
+        <if test="officeDistrictName!=null">
+        @OfficeDistrictName=#{officeDistrictName},
         </if>
         <if test="fullPY!=null">
         @FullPY=#{fullPY},
@@ -56,11 +56,11 @@
         <if test="cityID != null and cityID >0">
             AND CityID = #{cityID}
         </if>
-        <if test="OfficeDistrictName!=null and OfficeDistrictName!=''">
-            AND (OfficeDistrictName LIKE '%' + #{OfficeDistrictName} + '%' OR FullPY LIKE '%' + #{OfficeDistrictName} + '%' OR FirstPY LIKE '%' + #{OfficeDistrictName} + '%')
+        <if test="officeDistrictName!=null and officeDistrictName!=''">
+            AND (OfficeDistrictName LIKE '%' + #{officeDistrictName} + '%' OR FullPY LIKE '%' + #{officeDistrictName} + '%' OR FirstPY LIKE '%' + #{officeDistrictName} + '%')
         </if>
-        <if test="businessDistrictID!=null and businessDistrictID>0">
-            AND OfficeDistrictID = #{businessDistrictID}
+        <if test="officeDistrictID!=null and officeDistrictID>0">
+            AND OfficeDistrictID = #{officeDistrictID}
         </if>
     </sql>
     <!--查找单个板块-->
