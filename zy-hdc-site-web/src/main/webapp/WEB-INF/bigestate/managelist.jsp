@@ -29,7 +29,7 @@
                         </div>
                         <div class="layui-inline selects-div-middle" >
                             <select  name="selectDistrict" id="selectDistrict" lay-verify="" lay-filter="selectDistrict">
-                                <option value="">官网行政区</option>
+                                <option value="">行政区</option>
                             </select>
                         </div>
                         <div class="layui-inline selects-div-middle" >
@@ -39,12 +39,32 @@
                         </div>
                         <div class="layui-inline selects-div-large" >
                             <select  name="selectWebDistrict" id="selectWebDistrict" lay-verify="" lay-filter="selectWebDistrict">
-                                <option value="">行政区</option>
+                                <option value="">住宅战区</option>
                             </select>
                         </div>
                         <div class="layui-inline selects-div-large" >
                             <select  name="selectZone" id="selectZone" lay-verify="" lay-filter="selectZone">
-                                <option value="">地理片区</option>
+                                <option value="">住宅片区</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div-large" >
+                            <select  name="selectShopDistrict" id="selectShopDistrict" lay-verify="" lay-filter="selectShopDistrict">
+                                <option value="">工商铺战区</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div-large" >
+                            <select  name="selectShopZone" id="selectShopZone" lay-verify="" lay-filter="selectShopZone">
+                                <option value="">工商铺片区</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div-large" >
+                            <select  name="selectOfficeDistrict" id="selectOfficeDistrict" lay-verify="" lay-filter="selectOfficeDistrict">
+                                <option value="">写字楼战区</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div-large" >
+                            <select  name="selectOfficeZone" id="selectOfficeZone" lay-verify="" lay-filter="selectOfficeZone">
+                                <option value="">写字楼片区</option>
                             </select>
                         </div>
                         <div class="layui-inline selects-div">
@@ -78,10 +98,14 @@
                                 <th class="checkTh"><input type="checkbox" name="" class="cbxChooseAll" lay-skin="primary" lay-filter="cbxChooseAll"></th>
                                 <th>大盘名称</th>
                                 <th>城市</th>
-                                <th>官网行政区</th>
-                                <th>板块</th>
                                 <th>行政区</th>
-                                <th>地理片区</th>
+                                <th>板块</th>
+                                <th>住宅战区</th>
+                                <th>住宅片区</th>
+                                <th>工商铺战区</th>
+                                <th>工商铺片区</th>
+                                <th>写字楼战区</th>
+                                <th>写字楼片区</th>
                                 <th>大盘地址</th>
                                 <th>楼盘数</th>
                                 <th>栋座数</th>
@@ -159,6 +183,12 @@
                     <td>{{= gscopeName}}</td>
                     <td>{{= businessDistrictName}}</td>
                     <td>{{= businessZoneName}}</td>
+
+                    <td>{{= shopDistrictName}}</td>
+                    <td>{{= shopZoneName}}</td>
+                    <td>{{= officeDistrictName}}</td>
+                    <td>{{= officeZoneName}}</td>
+
                     <td>{{= detailAddress}}</td>
                     <td><a class='edit navhdcestateframe' target="_blank" href="/hdc/estateframe/manage/list?estateID={{= estateID}}">{{= estateNum}}</a></td>
                     <td>{{= buildingNum}}</td>

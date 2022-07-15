@@ -17,6 +17,22 @@ document.write(
     '<link rel="stylesheet" type="text/css" href="https://unpkg.com/layui@2.6.8/dist/css/layui.css" />' +
     '<script type="text/javascript" src="https://unpkg.com/layui@2.6.8/dist/layui.js"></script>');*/
 
+var cityIDStr="cityID",districtIDStr="districtID",webDistrictIDStr="webDistrictID",zoneIDStr="zoneID",gscopeIDStr="gscopeID";
+var shopDistrictIDStr="shopDistrictID" ,shopZoneIDStr="shopZoneID";
+var officeDistrictIDStr="officeDistrictID" ,officeZoneIDStr="officeZoneID";
+
+var listPageInit=function () {
+    cityIDStr="selectCity"
+    districtIDStr="selectDistrict"
+    webDistrictIDStr="selectWebDistrict"
+    zoneIDStr="selectZone"
+    gscopeIDStr="selectGscope";
+    shopDistrictIDStr="selectShopDistrict"
+    shopZoneIDStr="selectShopZone";
+    officeDistrictIDStr="selectOfficeDistrict"
+    officeZoneIDStr="selectOfficeZone";
+}
+
 var jumpcheck = function (first, data,querycallback,rendercallback) {
     console.log("数量对比 " + (tempTotalCount - data.totalCount));
     if ((tempTotalCount - data.totalCount) == 0) {
@@ -142,7 +158,7 @@ var bindBusinessZone = function (isCheck, webDistrictID, value,zoneObj) {
     }
     var request = {"pageIndex": 1, "pageSize": 100, "businessDistrictID": webDistrictID};
     ajaxPagingResult($, "/dictionary/businessZone/list", request, function (data) {
-        $(zoneObj).html("<option value=''>地理片区</opton>");
+        $(zoneObj).html("<option value=''>住宅片区</opton>");
         $(data.data).each(function (i, e) {
             $(zoneObj).append("<option value='" + e.zoneID + "'>" + e.zoneName + "</option>");
         });
@@ -179,13 +195,164 @@ var bindDistrict = function (isCheck, cityID, value,districtObj) {
     }
     var request = {"pageIndex": 1, "pageSize": 100, "cityID": cityID};
     ajaxPagingResult($, "/dictionary/district/list", request, function (data) {
-        $(districtObj).html("<option value=''>官网行政区</opton>");
+        $(districtObj).html("<option value=''>行政区</opton>");
         $(data.data).each(function (i, e) {
             $(districtObj).append("<option value='" + e.districtID + "'>" + e.districtName + "</option>");
         });
         if (value != null) {
             $(districtObj).val(value);
             tempDistrictID = value;
+        }
+        layui.use('form', function () {
+            var form = layui.form;
+            form.render("select");
+        });
+    })
+    return returnIsCheck;
+}
+
+
+
+var bindShopDistrict = function (isCheck, cityID, value,shopDistrictObj) {
+    console.log(1)
+    var returnIsCheck=isCheck;
+    if(isCheck){
+        if (tempCityID == cityID) {
+            returnIsCheck=true;
+            return returnIsCheck;
+        } else {
+            returnIsCheck=false;
+            tempCityID = cityID;
+        }
+        if (cityID == "") {
+            clearSelect("cityID");
+            returnIsCheck=true;
+            return returnIsCheck;
+        }
+    }
+    if (cityID==null|| cityID == "") {
+        return returnIsCheck;
+    }
+    var request = {"pageIndex": 1, "pageSize": 100, "cityID": parseInt(cityID)};
+    ajaxPagingResult($, "/dictionarymanage/shopDistrict/searchShopDistrict", request, function (data) {
+        $(shopDistrictObj).html("<option value=''>工商铺战区</opton>");
+        $(data.result.list).each(function (i, e) {
+            $(shopDistrictObj).append("<option value='" + e.shopDistrictID + "'>" + e.shopDistrictName + "</option>");
+        });
+        if (value != null) {
+            $(shopDistrictObj).val(value);
+            tempShopDistrictID = value;
+        }
+        layui.use('form', function () {
+            var form = layui.form;
+            form.render("select");
+        });
+    })
+    return returnIsCheck;
+}
+
+var bindOfficeDistrict = function (isCheck, cityID, value,officeDistrictObj) {
+    console.log(1)
+    var returnIsCheck=isCheck;
+    if(isCheck){
+        if (tempCityID == cityID) {
+            returnIsCheck=true;
+            return returnIsCheck;
+        } else {
+            returnIsCheck=false;
+            tempCityID = cityID;
+        }
+        if (cityID == "") {
+            clearSelect("cityID");
+            returnIsCheck=true;
+            return returnIsCheck;
+        }
+    }
+    if (cityID==null|| cityID == "") {
+        return returnIsCheck;
+    }
+    var request = {"cityID":parseInt(cityID)};
+    ajaxPagingResult($, "/dictionarymanage/officeDistrict/getAllOfficeDistrict", request, function (data) {
+        $(officeDistrictObj).html("<option value=''>写字楼战区</opton>");
+        $(data.result).each(function (i, e) {
+            $(officeDistrictObj).append("<option value='" + e.officeDistrictID + "'>" + e.officeDistrictName + "</option>");
+        });
+        if (value != null) {
+            $(officeDistrictObj).val(value);
+            tempShopDistrictID = value;
+        }
+        layui.use('form', function () {
+            var form = layui.form;
+            form.render("select");
+        });
+    })
+    return returnIsCheck;
+}
+
+
+var bindShopZone = function (isCheck, shopDistrictID, value,shopZoneObj) {
+    var returnIsCheck=isCheck;
+    if(isCheck){
+        if (tempShopDistrictID == shopDistrictID) {
+            returnIsCheck=true;
+            return returnIsCheck;
+        } else {
+            returnIsCheck=false;
+            tempShopDistrictID = shopDistrictID;
+        }
+        if (shopDistrictID == "") {
+            clearSelect("shopDistrictID");
+            returnIsCheck=true;
+            return returnIsCheck;
+        }
+    }
+    if (shopDistrictID==null|| shopDistrictID == "") {
+        return returnIsCheck;
+    }
+    var request = {"shopDistrictID":parseInt(shopDistrictID) };
+    ajaxPagingResult($, "/dictionarymanage/shopZone/searchShopZone", request, function (data) {
+        $(shopZoneObj).html("<option value=''>工商铺片区</opton>");
+        $(data.result).each(function (i, e) {
+            $(shopZoneObj).append("<option value='" + e.shopZoneID + "'>" + e.shopZoneName + "</option>");
+        });
+        if (value != null) {
+            $(shopZoneObj).val(value);
+        }
+        layui.use('form', function () {
+            var form = layui.form;
+            form.render("select");
+        });
+    })
+    return returnIsCheck;
+}
+
+var bindOfficeZone = function (isCheck, officeDistrictID, value,officeZoneObj) {
+    var returnIsCheck=isCheck;
+    if(isCheck){
+        if (tempOfficeDistrictID == officeDistrictID) {
+            returnIsCheck=true;
+            return returnIsCheck;
+        } else {
+            returnIsCheck=false;
+            tempOfficeDistrictID = officeDistrictID;
+        }
+        if (officeDistrictID == "") {
+            clearSelect("officeDistrictID");
+            returnIsCheck=true;
+            return returnIsCheck;
+        }
+    }
+    if (officeDistrictID==null|| officeDistrictID == "") {
+        return returnIsCheck;
+    }
+    var request = {"officeDistrictID":parseInt(officeDistrictID) };
+    ajaxPagingResult($, "/dictionarymanage/officeZone/searchOfficeZone", request, function (data) {
+        $(officeZoneObj).html("<option value=''>写字楼片区</opton>");
+        $(data.result).each(function (i, e) {
+            $(officeZoneObj).append("<option value='" + e.officeZoneID + "'>" + e.officeZoneName + "</option>");
+        });
+        if (value != null) {
+            $(officeZoneObj).val(value);
         }
         layui.use('form', function () {
             var form = layui.form;
@@ -216,7 +383,7 @@ var bindWebDistrict = function (isCheck,cityID, value,webDistrictObj) {
         return returnIsCheck;
     }
     ajaxPagingResult($, "/dictionary/webDistrict/list", {"pageIndex": 1, "pageSize": 100,"cityID": cityID}, function (data) {
-        $(webDistrictObj).html("<option value=''>行政区</opton>");
+        $(webDistrictObj).html("<option value=''>住宅战区</opton>");
         $(data.data).each(function (i, e) {
             $(webDistrictObj).append("<option value='" + e.districtID + "'>" + e.districtName + "</option>");
         });
@@ -347,33 +514,39 @@ var bindRoomNoRule=function (roomNoRuleName) {
 }
 
 var clearSelect = function (obj) {
-    cityIDStr=cityIDStr!=null?cityIDStr: "cityID"
-
-    districtIDStr=districtIDStr!=null?districtIDStr:"districtID"
-    webDistrictIDStr=webDistrictIDStr!=null?webDistrictIDStr:"webDistrictID"
-    zoneIDStr=zoneIDStr!=null?zoneIDStr:"zoneID"
-    gscopeIDStr=gscopeIDStr!=null?gscopeIDStr:"gscopeID"
-
     var cityID = $("select[name='"+cityIDStr+"']")[0];
     var districtID = $("select[name='"+districtIDStr+"']")[0];
     var webDistrictID = $("select[name='"+webDistrictIDStr+"']")[0];
     var zoneID = $("select[name='"+zoneIDStr+"']")[0];
     var gscopeID = $("select[name='"+gscopeIDStr+"']")[0];
+    var shopDistrictID=$("select[name='"+shopDistrictIDStr+"']")[0];
+    var shopZoneID=$("select[name='"+shopZoneIDStr+"']")[0];
+    var officeDistrictID=$("select[name='"+officeDistrictIDStr+"']")[0];
+    var officeZoneID=$("select[name='"+officeZoneIDStr+"']")[0];
 
-
-    if (obj == "cityID") {
+    if (obj == "cityID"||obj=="reset") {
         cityID.value="";
         districtID.value = "";
         webDistrictID.value = "";
         zoneID.value = "";
         gscopeID.value = "";
+        shopDistrictID.value="";
+        officeDistrictID.value="";
+        shopZoneID.value = "";
+        officeZoneID.value="";
         $("#"+districtIDStr+" option:gt(0)").remove();
         $("#"+webDistrictIDStr+" option:gt(0)").remove();
         $("#"+zoneIDStr+" option:gt(0)").remove();
         $("#"+gscopeIDStr+" option:gt(0)").remove();
+        $("#"+shopDistrictIDStr+" option:gt(0)").remove();
+        $("#"+shopZoneIDStr+" option:gt(0)").remove();
+        $("#"+officeDistrictIDStr+" option:gt(0)").remove();
+        $("#"+officeZoneIDStr+" option:gt(0)").remove();
         tempCityID = "";
         tempDistrictID = "";
         tempWebDistrictID="";
+        tempShopDistrictID="";
+        tempOfficeDistrictID="";
     }
     if (obj == "districtID") {
         gscopeID.value = "";
@@ -385,9 +558,21 @@ var clearSelect = function (obj) {
         $("#"+zoneIDStr+" option:gt(0)").remove();
         tempWebDistrictID = "";
     }
-    if(obj=="reset"){
+    if(obj=="shopDistrictID"){
+        shopZoneID.value = "";
+        $("#"+shopZoneIDStr+" option:gt(0)").remove();
+        tempShopDistrictID = "";
+    }
+    if(obj="officeDistrictID"){
+        officeZoneID.value = "";
+        $("#"+officeZoneIDStr+" option:gt(0)").remove();
+        tempOfficeDistrictID = "";
+    }
+
+/*    if(obj=="reset"){
         cityID.value="";
         districtID.value = "";
+        shopDistrictID.value="";
         webDistrictID.value = "";
         zoneID.value = "";
         gscopeID.value = "";
@@ -398,7 +583,7 @@ var clearSelect = function (obj) {
         tempCityID = "";
         tempDistrictID = "";
         tempWebDistrictID="";
-    }
+    }*/
 
     layui.use('form', function () {
         var form = layui.form;

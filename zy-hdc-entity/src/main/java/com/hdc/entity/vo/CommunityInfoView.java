@@ -126,4 +126,38 @@ public class CommunityInfoView {
     public String gscopeName;
 
     public String cityName;
+
+
+    /**
+     * 写字楼战区
+     **/
+    public String officeDistrictName;
+    /**
+     * 写字楼片区
+     **/
+    public Integer officeZoneID;
+
+    /**
+     * 写字楼片区
+     **/
+    public String officeZoneName;
+
+    /**
+     * 工商铺战区
+     **/
+    public Integer shopDistrictID;
+
+    /**
+     * 工商铺战区
+     **/
+    public String shopDistrictName;
+    /**
+     * 工商铺片区
+     **/
+    public Integer shopZoneID;
+
+    /**
+     * 工商铺片区
+     **/
+    public String shopZoneName;
 }
