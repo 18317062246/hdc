@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import java.util.List;
+
 /**
  * 工商铺片区
  * */
@@ -75,7 +77,7 @@ public class ShopZoneController {
     @ApiOperation(value = "搜索工商铺片区")
     @PostMapping("searchShopZone")
     @ResponseBody
-    public DataResult<PageInfo<ShopZonePo>> searchShopZone(@RequestBody SearchShopZoneRequest request)
+    public DataResult<List<ShopZonePo>> searchShopZone(@RequestBody SearchShopZoneRequest request)
     {
         return DataResult.Success(shopZoneService.searchShopZone(request));
     }

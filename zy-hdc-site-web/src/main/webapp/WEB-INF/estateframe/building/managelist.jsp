@@ -887,7 +887,7 @@
                                             <th>楼层</th>
                                             <th>物业用途</th>
                                             <th>描述</th>
-                                            <th>禁止放盘</th>
+<%--                                            <th>禁止放盘</th>--%>
                                             <th>只租不售</th>
                                             <th>房号规则</th>
                                             <th>操作</th>
@@ -1112,7 +1112,7 @@
                                 <td>{{= floor}}</td>
                                 <td>{{= propertyUsage}}</td>
                                 <td>{{= floorDESC}}</td>
-                                <td>{{= noPublic}}</td>
+<%--                                <td>{{= noPublic}}</td>--%>
                                 <td>{{= isOnlyRent}}</td>
                                 <td>{{= roomNoRule}}</td>
                                 <td class="nowarp">

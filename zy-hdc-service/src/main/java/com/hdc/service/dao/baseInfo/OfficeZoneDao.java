@@ -60,11 +60,8 @@ public class OfficeZoneDao implements IBaseDao<OfficeZonePo, Integer> {
     /**
      * 搜索片区
      */
-    public PageInfo<OfficeZonePo> searchByCriteria(OfficeZoneCriteria search) {
-        PageHelper.startPage(search.getPageIndex(), search.getPageSize());
-        List<OfficeZonePo> resultList = officeZoneMapper.searchByCriteria(search);
-        PageInfo<OfficeZonePo> pageResult = new PageInfo<OfficeZonePo>(resultList);
-        return pageResult;
+    public List<OfficeZonePo> searchByCriteria(OfficeZoneCriteria search) {
+        return officeZoneMapper.searchByCriteria(search);
     }
 
     /**

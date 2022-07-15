@@ -1162,7 +1162,7 @@ $(function () {
                         data.field["estateID"]=estateID
 
                         if(!!data.field["completeYear"]){
-                            data.field["completeYear"]=data.field["completeYear"]+" 00:00:00"
+                            data.field["completeYear"]=data.field["completeYear"]+"-01-01"+" 00:00:00"
                         }
                         ajaxDataResult($, "/estateframe/building/batchGenerate", {
                             "model": data.field

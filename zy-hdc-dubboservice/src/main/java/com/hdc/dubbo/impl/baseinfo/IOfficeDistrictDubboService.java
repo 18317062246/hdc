@@ -1,7 +1,11 @@
 package com.hdc.dubbo.impl.baseinfo;
 
+import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.businessDistrict.SearchBusinessDistrictRequest;
+import com.hdc.entity.dto.request.district.SearchDistrictRequest;
 import com.hdc.entity.dto.request.officeDistrict.*;
+import com.hdc.entity.po.baseInfo.BusinessDistrictPo;
 import com.hdc.entity.po.baseInfo.OfficeDistrictPo;
 
 import java.util.List;
@@ -41,4 +45,10 @@ public interface IOfficeDistrictDubboService {
      * 根据id查询写字楼战区
      */
     DataResult<OfficeDistrictPo> getOfficeDistrictById(GetOfficeDistrictByIdRequest request);
+
+
+    /**
+     * 搜索所有写字楼战区
+     */
+    DataResult<PageInfo<OfficeDistrictPo>> searchByCriteriaForPage(SearchOfficeDistrictRequest request);
 }

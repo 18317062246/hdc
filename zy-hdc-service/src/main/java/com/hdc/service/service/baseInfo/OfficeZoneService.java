@@ -89,7 +89,7 @@ public class OfficeZoneService {
     /**
      * 搜索写字楼片区
      */
-    public PageInfo<OfficeZonePo> searchOfficeZone(SearchOfficeZoneRequest request) {
+    public List<OfficeZonePo> searchOfficeZone(SearchOfficeZoneRequest request) {
         OfficeZoneCriteria criteria = new OfficeZoneCriteria();
         BeanUtils.copyProperties(request, criteria);
         if(criteria.getCityID()==null || criteria.getCityID()==0) {

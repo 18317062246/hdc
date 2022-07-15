@@ -586,20 +586,20 @@ public enum ResultCode  implements Serializable {
     /**
      * 写字楼片区相关
      **/
-    OfficeZoneNotFound(0x00003601, "地理片区未找到"),
-    OfficeZoneExists(0x00003602, "地理片区名已存在"),
-    OfficeZoneOutOfDate(0x00003603, "地理片区已过期"),
-    OfficeZoneIdListEmpty(0x00003604, "地理片区列表为空"),
-    OfficeZoneNotDelete(0x00003605, "要删除的地理片区中还有对应{0}，无法删除"),
+    OfficeZoneNotFound(0x00003601, "写字楼片区未找到"),
+    OfficeZoneExists(0x00003602, "写字楼片区名已存在"),
+    OfficeZoneOutOfDate(0x00003603, "写字楼片区已过期"),
+    OfficeZoneIdListEmpty(0x00003604, "写字楼片区列表为空"),
+    OfficeZoneNotDelete(0x00003605, "要删除的写字楼片区中还有对应{0}，无法删除"),
 
     /**
      * 工商铺片区相关
      **/
-    ShopZoneNotFound(0x00000601, "地理片区未找到"),
-    ShopZoneExists(0x00000602, "地理片区名已存在"),
-    ShopZoneOutOfDate(0x00000603, "地理片区已过期"),
-    ShopZoneIdListEmpty(0x00000604, "地理片区列表为空"),
-    ShopZoneNotDelete(0x00000605, "要删除的地理片区中还有对应{0}，无法删除"),
+    ShopZoneNotFound(0x00000601, "工商铺片区未找到"),
+    ShopZoneExists(0x00000602, "工商铺片区名已存在"),
+    ShopZoneOutOfDate(0x00000603, "工商铺片区已过期"),
+    ShopZoneIdListEmpty(0x00000604, "工商铺片区列表为空"),
+    ShopZoneNotDelete(0x00000605, "要删除的工商铺片区中还有对应{0}，无法删除"),
     ;
 
 

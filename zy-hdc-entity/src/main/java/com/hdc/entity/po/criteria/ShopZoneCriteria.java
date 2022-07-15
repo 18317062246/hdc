@@ -12,12 +12,12 @@ public class ShopZoneCriteria extends BaseCriteria implements Serializable {
     /**
      * 片区名字匹配
      */
-    public String zoneNameMatch;
+    public String shopZoneNameMatch;
 
     /**
-     * 行政区名字匹配
+     * 工商铺战区名字匹配
      */
-    public String districtNameMatch;
+    public String shopDistrictNameMatch;
 
     /**
      * 城市iD
@@ -25,11 +25,11 @@ public class ShopZoneCriteria extends BaseCriteria implements Serializable {
     public Integer cityID;
 
     /**
-     * 行政区id
+     * 工商铺战区id
      */
-    public Integer businessDistrictID;
+    public Integer shopDistrictID;
     /**
-     * 行政区id
+     * 工商铺战区id
      */
     public String orderBySQL = orderBySQL();
 

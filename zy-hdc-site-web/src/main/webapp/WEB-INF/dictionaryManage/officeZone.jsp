@@ -15,7 +15,7 @@
                 <el-option label="写字楼战区" value="xzlZq"></el-option>
             </el-select>
             <el-input v-model="inputOfficeZoneContent" placeholder="请输入内容" size="mini" style="width: 240px"></el-input>
-            <el-button type="danger" size="mini" @click="">搜索</el-button>
+            <el-button type="danger" size="mini" @click="officeZoneSearch">搜索</el-button>
         </div>
     </div>
     <!-- 下方表格 -->

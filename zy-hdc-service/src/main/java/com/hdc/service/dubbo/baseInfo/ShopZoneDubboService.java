@@ -3,15 +3,26 @@ package com.hdc.service.dubbo.baseInfo;
 import com.github.pagehelper.PageInfo;
 import com.hdc.dubbo.impl.baseinfo.IShopZoneDubboService;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.shopZone.*;
 import com.hdc.entity.po.baseInfo.ShopZonePo;
+import com.hdc.service.service.baseInfo.ShopZoneService;
+import com.hdc.service.service.dubbo.APermissionService;
 import org.apache.dubbo.config.annotation.DubboService;
 import org.springframework.stereotype.Component;
+
+import javax.annotation.Resource;
+import java.util.List;
 
 @Component
 @DubboService(interfaceClass = IShopZoneDubboService.class)
 public class ShopZoneDubboService implements IShopZoneDubboService {
 
+    @Resource
+    private APermissionService aPermissionService;
+
+    @Resource
+    private ShopZoneService shopZoneService;
 
     /**
      * 添加工商铺片区
@@ -20,7 +31,7 @@ public class ShopZoneDubboService implements IShopZoneDubboService {
      */
     @Override
     public DataResult<Integer> addShopZone(AddOrUpdateShopZoneRequest request) {
-        return null;
+        return DataResult.Success(shopZoneService.addShopZone(request));
     }
 
     /**
@@ -30,7 +41,7 @@ public class ShopZoneDubboService implements IShopZoneDubboService {
      */
     @Override
     public DataResult<Integer> updateShopZone(AddOrUpdateShopZoneRequest request) {
-        return null;
+        return DataResult.Success(shopZoneService.updateShopZone(request));
     }
 
     /**
@@ -40,7 +51,7 @@ public class ShopZoneDubboService implements IShopZoneDubboService {
      */
     @Override
     public DataResult<Integer> deleteShopZone(DeleteShopZoneRequest request) {
-        return null;
+        return DataResult.Success(shopZoneService.deleteShopZone(request));
     }
 
     /**
@@ -50,7 +61,7 @@ public class ShopZoneDubboService implements IShopZoneDubboService {
      */
     @Override
     public DataResult<Boolean> checkShopZoneName(CheckShopZoneNameRequest request) {
-        return null;
+        return DataResult.Success(shopZoneService.checkShopZoneName(request));
     }
 
     /**
@@ -59,8 +70,8 @@ public class ShopZoneDubboService implements IShopZoneDubboService {
      * @param request
      */
     @Override
-    public DataResult<PageInfo<ShopZonePo>> searchShopZone(SearchShopZoneRequest request) {
-        return null;
+    public DataResult<List<ShopZonePo>> searchShopZone(SearchShopZoneRequest request) {
+        return DataResult.Success(shopZoneService.searchShopZone(request));
     }
 
     /**
@@ -70,6 +81,6 @@ public class ShopZoneDubboService implements IShopZoneDubboService {
      */
     @Override
     public DataResult<ShopZonePo> getShopZoneById(GetShopZoneByIdRequest request) {
-        return null;
+        return DataResult.Success(shopZoneService.getShopZoneById(request));
     }
 }

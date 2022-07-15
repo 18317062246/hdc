@@ -62,17 +62,6 @@ public class OfficeDistrictDao implements IBaseDao<OfficeDistrictPo, Integer> {
     public List<OfficeDistrictPo> searchByCriteria(OfficeDistrictCriteria search) {
         return officeDistrictMapper.searchByCriteria(search);
     }
-    /**
-     * 搜索片区
-     */
-    public PageInfo<OfficeDistrictPo> searchByCriteriaForPage(OfficeDistrictCriteria search) {
-        PageHelper.startPage(search.getPageIndex(), search.getPageSize());
-        List<OfficeDistrictPo> resultList = officeDistrictMapper.searchByCriteria(search);
-        PageInfo<OfficeDistrictPo> pageResult = new PageInfo<OfficeDistrictPo>(resultList);
-        return pageResult;
-    }
-
-
 
     /**
      * 检查能否删除

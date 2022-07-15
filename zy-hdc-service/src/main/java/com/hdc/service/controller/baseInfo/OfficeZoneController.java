@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import java.util.List;
+
 /**
  * 写字楼片区
  * */
@@ -73,7 +75,7 @@ public class OfficeZoneController {
     @ApiOperation(value = "搜索写字楼片区")
     @PostMapping("searchOfficeZone")
     @ResponseBody
-    public DataResult<PageInfo<OfficeZonePo>> searchOfficeZone(@RequestBody SearchOfficeZoneRequest request)
+    public DataResult<List<OfficeZonePo>> searchOfficeZone(@RequestBody SearchOfficeZoneRequest request)
     {
         return DataResult.Success(officeZoneService.searchOfficeZone(request));
     }
