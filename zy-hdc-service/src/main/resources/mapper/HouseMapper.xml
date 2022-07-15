@@ -656,7 +656,7 @@
     </select>
 
     <!--获取参数对应的id-->
-    <select id="getORMEnumItemID" parameterType="java.util.UUID" resultType="com.hdc.entity.po.enumItem.ORMEnumItemIDPo">
+    <select id="getORMEnumItemID" parameterType="java.lang.String" resultType="com.hdc.entity.po.enumItem.ORMEnumItemIDPo">
         SELECT  [ItemID]
                 ,[APlusItemID]
         FROM [dbo].[ORM_EnumItemID] WHERE APlusItemID = #{value}
