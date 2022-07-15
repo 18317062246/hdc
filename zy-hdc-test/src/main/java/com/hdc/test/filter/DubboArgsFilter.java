@@ -13,7 +13,7 @@ import org.apache.dubbo.rpc.*;
 public class DubboArgsFilter implements Filter {
     @Override
     public Result invoke(Invoker<?> invoker, Invocation invocation) throws RpcException {
-        RpcContext.getContext().setAttachment(ConstantUtils.ADUBBO_TOKEN,  "aplus%20eyJhbGciOiJIUzI1NiIsInppcCI6IkRFRiJ9.eNrEjjsOwjAQBe-ydVbyYns3TgdOaDhEtAYjhQrlI4EQd0eRnC49U0wxzXsfmJYEDUgBd7TRhwLuaKMnckGIOzwGiejYWawp1hgdR3duOxtPLVSQX09oiL1wCJ64gkHnEsjSGpYpj5f8_se5xzyss5nsNaUDkpKiM0Ko7BUTm5tKVr4bge8PAAD__w._RpuDh02oWjQXj7ALIRif4cZLGOM16YMHOJG6kTcn7c");
+        RpcContext.getContext().setAttachment(ConstantUtils.ADUBBO_TOKEN,  "aplus%20eyJhbGciOiJIUzI1NiIsInppcCI6IkRFRiJ9.eNrEjrEOgjAURf_lzbyh7evrK5sWXPwI0taS4GQEEozx39UIG7tnOMNZ7n3COCeowa3gjjY6v4I72uiUIu8Ut3jwLiAxGRQVBANxoFPTmnBsoIKy3KBWbJ0nr8RUMMTpF4S1-4Z5LPdzefzj3HUaPrOarU-x7zHLJSEly5iYMpoo2lrOHE2E1xsAAP__.AC3vqmThkm43FoIXec6b0Ba6hQliFbNgMz-xmTT8cTo");
         return invoker.invoke(invocation);
     }
 }

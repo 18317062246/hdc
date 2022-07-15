@@ -38,7 +38,7 @@ public class AuthUserUtils {
             atoken = RpcContext.getContext().getAttachment(ConstantUtils.ADUBBO_TOKEN);
         }
         if (!StringUtils.isEmpty(atoken)) {
-            return replaceAPlusToken(atoken);
+            return properties.A_JWT_TOKEN_PREFIX_REPLACE+" "+replaceAPlusToken(atoken);
         }
         //数据为空标识不是从A+登录
         return null;

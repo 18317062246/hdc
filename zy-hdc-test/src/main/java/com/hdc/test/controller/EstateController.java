@@ -1,9 +1,12 @@
 package com.hdc.test.controller;
 
 import com.hdc.apidubbo.entity.Constants;
+import com.hdc.dubbo.impl.baseinfo.IThirdBusinessDubboService;
 import com.hdc.dubbo.impl.estate.IEstateDubboService;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.estate.AddEstateRequest;
+import com.hdc.entity.dto.response.aplus.AplusDataResult;
+import com.hdc.entity.dto.response.aplus.NavigationResponse;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.estate.EstatePo;
 import org.apache.dubbo.config.annotation.DubboReference;
@@ -22,8 +25,15 @@ import java.util.List;
 public class EstateController {
     @DubboReference(interfaceClass = IEstateDubboService.class, registry = Constants.DUBBO_HDC)
     private IEstateDubboService iEstateDubboService;
+    @DubboReference(interfaceClass = IThirdBusinessDubboService.class, registry = Constants.DUBBO_HDC)
+    private IThirdBusinessDubboService iThirdBusinessService;
 
 
+    @RequestMapping("/mav")
+    public void mav() {
+        AplusDataResult<List<NavigationResponse>> result= iThirdBusinessService.getNavigationForAplus();
+        System.out.println("返回结果：" + result);
+    }
 
     @RequestMapping("/addEstate")
     public void addEstate() {
