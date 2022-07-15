@@ -75,7 +75,7 @@
     </select>
     <update id="updateById" parameterType="com.hdc.entity.po.baseInfo.ShopZonePo">
       DECLARE @IDs [dbo].[TYPE_TABLE_intID]
-      INSERT INTO @IDs VALUES(#{zoneID})
+      INSERT INTO @IDs VALUES(#{shopZoneID})
       EXEC [dbo].[SP_HDC_EDIT_GEO_ShopZone]
 		      @OperationType = 'UPDATE',
           @ShopZoneIDs = @IDs,
