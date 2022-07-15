@@ -24,9 +24,25 @@ public class APlusController {
     @RequestMapping("/houseTypeImg")
     public void houseTypeImg() {
         HdcHouseTypeImgReguest reguest = new HdcHouseTypeImgReguest();
-        reguest.setEstateKeyId("F6D943A8-5150-C798-76E7-08D4C509EEA1");
+        reguest.setEstateKeyId("411ACDE5-D3FC-4E22-8450-AC8D28B35700");
         HdcApiDataResult<List<HdcHouseTypeImgThirdResponse>> result = iHdcDubboService.houseTypeImg(reguest);
 
+        System.out.println("返回结果：" + result.getResultNo() + result.getResult());
+
+        reguest = new HdcHouseTypeImgReguest();
+        reguest.setEstateKeyId("258FEEAE-4727-CDEA-7A4E-08D562D8F66F");
+        result = iHdcDubboService.houseTypeImg(reguest);
+        System.out.println("返回结果：" + result.getResultNo() + result.getResult());
+
+        reguest = new HdcHouseTypeImgReguest();
+        reguest.setHouseKeyId("4B7B5C7D-C0EB-4E33-A308-5C9EB7C17F2A");
+        result = iHdcDubboService.houseTypeImg(reguest);
+
+        System.out.println("返回结果：" + result.getResultNo() + result.getResult());
+
+        reguest = new HdcHouseTypeImgReguest();
+        reguest.setHouseKeyId("1ABDD2A2-210D-C5D9-6778-08D36E41EF46");
+        result = iHdcDubboService.houseTypeImg(reguest);
         System.out.println("返回结果：" + result.getResultNo() + result.getResult());
     }
 }

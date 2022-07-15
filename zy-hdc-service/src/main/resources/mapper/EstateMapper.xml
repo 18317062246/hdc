@@ -816,7 +816,7 @@
   </select>
 
   <!--根据房间映射表查询栋座信息-->
-  <select id="getORMEstateID"  parameterType="java.util.UUID"  resultType="com.hdc.entity.po.estate.EstateMappingPlusIDPo">
+  <select id="getORMEstateID"  parameterType="java.lang.String"  resultType="com.hdc.entity.po.estate.EstateMappingPlusIDPo">
     SELECT  [EstateID]
             ,[EstateCode]
             ,[APlusID]

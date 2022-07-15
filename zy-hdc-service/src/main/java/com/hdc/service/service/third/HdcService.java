@@ -341,19 +341,18 @@ public class HdcService {
         List<HdcHouseTypeImgThirdResponse> result = new ArrayList<>();
         try {
             List<HouseTypeImgPo> temp = null;
-            if (!StringUtils.isEmpty(request.getEstateKeyId())) {
-                EstateMappingPlusIDPo ormestate = estateDao.getOrmEstateId(request.getEstateKeyId());
-                if (ormestate == null) {
-                    return HdcApiDataResult.Fail(0x00000002, "获取楼盘对象失败!", result);
-                }
-                temp = estateDao.getHouseTypeImgByEstateId(ormestate.getEstateID());
-            }
             if (!StringUtils.isEmpty(request.getHouseKeyId())) {
                 ORMHouseIDPo ormHouse = houseDao.getOrmHouseId(request.getHouseKeyId());
                 if (ormHouse == null) {
                     return HdcApiDataResult.Fail(0x00000014, "找不到A+中对应的房源！", result);
                 }
                 temp = houseDao.getHouseTypeImgs(ormHouse.getHouseID());
+            } else if (!StringUtils.isEmpty(request.getEstateKeyId())) {
+                EstateMappingPlusIDPo ormestate = estateDao.getOrmEstateId(request.getEstateKeyId());
+                if (ormestate == null) {
+                    return HdcApiDataResult.Fail(0x00000002, "获取楼盘对象失败!", result);
+                }
+                temp = estateDao.getHouseTypeImgByEstateId(ormestate.getEstateID());
             }
             if (temp == null) {
                 return HdcApiDataResult.Success(result);
