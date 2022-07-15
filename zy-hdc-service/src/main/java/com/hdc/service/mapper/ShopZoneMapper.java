@@ -19,7 +19,7 @@ public interface ShopZoneMapper {
     /**
      * 判断是否允许删除
      */
-    List<String> checkDelete(@Param("zoneId") Integer zoneId);
+    List<String> checkDelete(@Param("shopZoneId") Integer shopZoneId);
 
     /**
      * 根据id删除 记录用户no和用户名
@@ -39,7 +39,7 @@ public interface ShopZoneMapper {
     /**
      * 查找单个片区
      */
-    ShopZonePo getById(Integer zoneId);
+    ShopZonePo getById(Integer shopZoneId);
 
     /**
      * 根据城市id和名字查找片区总数
