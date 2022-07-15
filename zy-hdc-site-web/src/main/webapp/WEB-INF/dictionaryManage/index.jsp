@@ -100,17 +100,23 @@
                 tableOfficeZoneData: [],
                 tableShopZoneData: [],
                 itemIdList: [] , //需要删除的枚举项id列表
-                // 住宅片区相关
+                // 住宅片区
                 regionsSelectQ: 'dlPq',
+                inputRegionsContent: '',
                 zoneNameMatch: '', // 住宅片区
                 districtNameMatch: '', // 行政区
                 gScopeNameMatch: '', // 版块
                 storeNameMatch: '', // 门店
-                // 写字楼战区
-                officeZoneSelectQ: 'dlPq',
+                // 写字楼
+                officeZoneSelectQ: 'xzlPq',
                 inputOfficeZoneContent: '',
-                inputRegionsContent: '',
-                officeDistrictOptions: [],
+                officeZoneNameMatch: '',
+                officeDistrictNameMatch: '',
+                // 工商铺
+                shopZoneSelectQ: 'gspPq',
+                inputShopZoneContent: '',
+                shopZoneNameMatch: '',
+                shopDistrictNameMatch: '',
                 // 版块
                 inputBlockContent: '',
                 // 门店
@@ -714,8 +720,6 @@
 
             searchOfficeZoneApi() {
                 let datas = {
-                    pageIndex: this.currentPage,
-                    pageSize: this.pageSize,
                     officeZoneNameMatch: this.officeZoneNameMatch.trim(),
                     officeDistrictNameMatch: this.officeDistrictNameMatch.trim()
                 }
@@ -725,8 +729,7 @@
                     response => {
                         const data = response.data;
                         if (data.resultNo == 0 ) {
-                            this.tableOfficeZoneData = data.result.list;
-
+                            this.tableOfficeZoneData = data.result;
                         } else {
                             this.$message.error(data.message);
                         }
@@ -739,8 +742,6 @@
             },
             searchShopZoneApi() {
                 let datas = {
-                    pageIndex: this.currentPage,
-                    pageSize: this.pageSize,
                     shopZoneNameMatch: this.shopZoneNameMatch.trim(),
                     shopDistrictNameMatch: this.shopDistrictNameMatch.trim()
                 }
@@ -750,7 +751,7 @@
                     response => {
                         const data = response.data;
                         if (data.resultNo == 0 ) {
-                            this.tableShopZoneData = data.result.list;
+                            this.tableShopZoneData = data.result;
                         } else {
                             this.$message.error(data.message);
                         }
@@ -2655,17 +2656,40 @@
 
             regionsSearch() {
                 if (this.regionsSelectQ == 'dlPq') {
-                    // 住宅片区
                     this.zoneNameMatch = this.inputRegionsContent;
                     this.districtNameMatch = '';
                     this.searchRegionsApi();
                 } else {
-                    // 行政区
                     this.districtNameMatch = this.inputRegionsContent;
                     this.zoneNameMatch = '';
                     this.searchRegionsApi();
                 }
             },
+
+            officeZoneSearch() {
+                if (this.officeZoneSelectQ == 'xzlPq') {
+                    this.officeZoneNameMatch = this.inputOfficeZoneContent;
+                    this.officeDistrictNameMatch = '';
+                    this.searchOfficeZoneApi();
+                } else {
+                    this.officeDistrictNameMatch = this.inputOfficeZoneContent;
+                    this.officeZoneNameMatch = '';
+                    this.searchOfficeZoneApi();
+                }
+            },
+
+            shopZoneSearch() {
+                if (this.shopZoneSelectQ == 'gspPq') {
+                    this.shopZoneNameMatch = this.inputShopZoneContent;
+                    this.shopDistrictNameMatch = '';
+                    this.searchShopZoneApi();
+                } else {
+                    this.shopDistrictNameMatch = this.inputShopZoneContent;
+                    this.shopZoneNameMatch = '';
+                    this.searchShopZoneApi();
+                }
+            },
+
             radioStationChange(val) {
                 console.log('radioStationChange:'+ val)
                 this.radioStationValue = val;

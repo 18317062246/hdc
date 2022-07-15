@@ -1,9 +1,10 @@
 package com.hdc.dubbo.impl.baseinfo;
 
-import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.shopZone.*;
 import com.hdc.entity.po.baseInfo.ShopZonePo;
+
+import java.util.List;
 
 /**
  * 工商铺片区
@@ -34,7 +35,7 @@ public interface IShopZoneDubboService {
     /**
      * 搜索工商铺片区
      */
-    DataResult<PageInfo<ShopZonePo>> searchShopZone(SearchShopZoneRequest request);
+    DataResult<List<ShopZonePo>> searchShopZone(SearchShopZoneRequest request);
 
     /**
      * 查询工商铺片区信息

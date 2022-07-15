@@ -12,6 +12,7 @@ import org.apache.dubbo.config.annotation.DubboService;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 @Component
 @DubboService(interfaceClass = IShopZoneDubboService.class)
@@ -69,7 +70,7 @@ public class ShopZoneDubboService implements IShopZoneDubboService {
      * @param request
      */
     @Override
-    public DataResult<PageInfo<ShopZonePo>> searchShopZone(SearchShopZoneRequest request) {
+    public DataResult<List<ShopZonePo>> searchShopZone(SearchShopZoneRequest request) {
         return DataResult.Success(shopZoneService.searchShopZone(request));
     }
 

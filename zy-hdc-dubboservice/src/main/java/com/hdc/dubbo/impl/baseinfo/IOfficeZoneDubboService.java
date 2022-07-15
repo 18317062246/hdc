@@ -5,6 +5,8 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.officeZone.*;
 import com.hdc.entity.po.baseInfo.OfficeZonePo;
 
+import java.util.List;
+
 /**
  * 写字楼片区
  * @author wbluokang
@@ -34,7 +36,7 @@ public interface IOfficeZoneDubboService {
     /**
      * 搜索写字楼片区
      */
-    DataResult<PageInfo<OfficeZonePo>> searchOfficeZone(SearchOfficeZoneRequest request);
+    DataResult<List<OfficeZonePo>> searchOfficeZone(SearchOfficeZoneRequest request);
 
     /**
      * 查询写字楼片区信息

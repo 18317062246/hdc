@@ -505,7 +505,7 @@ public class DictionaryController {
 
     @PostMapping("officeZone/searchOfficeZone")
     @ResponseBody
-    public DataResult<PageInfo<OfficeZonePo>> searchOfficeZone(@RequestBody SearchOfficeZoneRequest request) {
+    public DataResult<List<OfficeZonePo>> searchOfficeZone(@RequestBody SearchOfficeZoneRequest request) {
         return officeZoneDubboService.searchOfficeZone(request);
     }
 
@@ -542,7 +542,7 @@ public class DictionaryController {
 
     @PostMapping("shopZone/searchShopZone")
     @ResponseBody
-    public DataResult<PageInfo<ShopZonePo>> searchShopZone(@RequestBody SearchShopZoneRequest request) {
+    public DataResult<List<ShopZonePo>> searchShopZone(@RequestBody SearchShopZoneRequest request) {
         return shopZoneDubboService.searchShopZone(request);
     }
 

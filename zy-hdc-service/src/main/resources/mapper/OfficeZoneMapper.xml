@@ -23,7 +23,7 @@
         </if>
         @UserName = #{userName}
     </sql>
-    <sql id="businessZoneColumnB">
+    <sql id="officeZoneColumnB">
         B.[OfficeZoneID]
       ,B.[OfficeZoneName]
       ,B.FullPY
@@ -45,8 +45,8 @@
         <if test="officeZoneNameMatch!=null and officeZoneNameMatch!=''">
             AND (OfficeZoneName LIKE '%' + #{officeZoneNameMatch} + '%' OR FullPY LIKE '%' + #{officeZoneNameMatch} + '%' OR FirstPY LIKE '%' + #{officeZoneNameMatch} + '%')
         </if>
-        <if test="districtNameMatch!=null and districtNameMatch!=''">
-            AND OfficeDistrictName LIKE '%' + #{districtNameMatch} + '%'
+        <if test="officeDistrictNameMatch!=null and officeDistrictNameMatch!=''">
+            AND OfficeDistrictName LIKE '%' + #{officeDistrictNameMatch} + '%'
         </if>
         <if test="officeDistrictID!=null and officeDistrictID>0">
             AND OfficeDistrictID = #{officeDistrictID}
@@ -54,7 +54,7 @@
     </sql>
     <sql id="selectFromBusinessZone">
         SELECT
-        <include refid="businessZoneColumnB"></include>
+        <include refid="officeZoneColumnB"></include>
         FROM [dbo].[V_HDC_GEO_OfficeZone] B
     </sql>
     <delete id="markForDelete" >

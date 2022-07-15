@@ -11,6 +11,7 @@ import org.apache.dubbo.config.annotation.DubboService;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 @Component
 @DubboService(interfaceClass = IOfficeZoneDubboService.class)
@@ -68,7 +69,7 @@ public class OfficeZoneDubboService implements IOfficeZoneDubboService {
      * @param request
      */
     @Override
-    public DataResult<PageInfo<OfficeZonePo>> searchOfficeZone(SearchOfficeZoneRequest request) {
+    public DataResult<List<OfficeZonePo>> searchOfficeZone(SearchOfficeZoneRequest request) {
         return DataResult.Success(officeZoneService.searchOfficeZone(request));
     }
 

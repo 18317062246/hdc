@@ -10,12 +10,12 @@
                    size="mini"
                    @click="addShopZoneFormVisible">新增</el-button>
         <div style="float: right;">
-            <el-select v-model="regionsSelectQ" size="mini" style="width: 120px">
-                <el-option label="工商铺片区" value="dlPq"></el-option>
-                <el-option label="工商铺战区" value="xzq"></el-option>
+            <el-select v-model="shopZoneSelectQ" size="mini" style="width: 120px">
+                <el-option label="工商铺片区" value="gspPq"></el-option>
+                <el-option label="工商铺战区" value="gspZq"></el-option>
             </el-select>
-            <el-input v-model="inputRegionsContent" placeholder="请输入内容" size="mini" style="width: 240px"></el-input>
-            <el-button type="danger" size="mini" @click="regionsSearch">搜索</el-button>
+            <el-input v-model="inputShopZoneContent" placeholder="请输入内容" size="mini" style="width: 240px"></el-input>
+            <el-button type="danger" size="mini" @click="shopZoneSearch">搜索</el-button>
         </div>
     </div>
     <!-- 下方表格 -->

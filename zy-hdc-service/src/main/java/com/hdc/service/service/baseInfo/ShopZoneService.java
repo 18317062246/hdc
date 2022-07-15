@@ -98,7 +98,7 @@ public class ShopZoneService {
     /**
      * 搜索工商铺片区
      */
-    public PageInfo<ShopZonePo> searchShopZone(SearchShopZoneRequest request) {
+    public List<ShopZonePo> searchShopZone(SearchShopZoneRequest request) {
         ShopZoneCriteria criteria = new ShopZoneCriteria();
         BeanUtils.copyProperties(request, criteria);
         if(criteria.getCityID()==null || criteria.getCityID()==0) {
