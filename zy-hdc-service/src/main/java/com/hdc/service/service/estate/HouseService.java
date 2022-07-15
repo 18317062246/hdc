@@ -303,8 +303,8 @@ public class HouseService {
             roomNoRuleCriteria.setEnumName(HDCEnumConstants.ROOMNO_RULE);
             List<EnumItemPo> roomNoRuleListEnumItem = enumItemDao.searchByCriteria(roomNoRuleCriteria);
             Integer roomNoRule=building.getRoomNoRule();
-            if(!StringUtils.isEmpty(dto.getFloorName())) {
-                BuildingFloorPo buildingFloorPo = buildingFloorDao.getBuildingFloorByFloorName(building.getBuildingID(), dto.getFloorName());
+            if(dto.getFloor()!=null) {
+                BuildingFloorPo buildingFloorPo = buildingFloorDao.getBuildingFloorByFloorName(building.getBuildingID(), dto.getFloor().toString());
                 if (buildingFloorPo != null && buildingFloorPo.getRoomNoRule() != null && buildingFloorPo.getRoomNoRule() > 0) {
                     roomNoRule = buildingFloorPo.getRoomNoRule();
                 }
@@ -421,8 +421,8 @@ public class HouseService {
         if (!CollectionUtils.isEmpty(filterEnum)) {
             {
                 Integer roomNoRule=building.getRoomNoRule();
-                if(!StringUtils.isEmpty(dto.getFloorName())) {
-                    BuildingFloorPo buildingFloorPo = buildingFloorDao.getBuildingFloorByFloorName(building.getBuildingID(), dto.getFloorName());
+                if( dto.getFloor()!=null) {
+                    BuildingFloorPo buildingFloorPo = buildingFloorDao.getBuildingFloorByFloorName(building.getBuildingID(),  dto.getFloor().toString());
                     if (buildingFloorPo != null && buildingFloorPo.getRoomNoRule() != null && buildingFloorPo.getRoomNoRule() > 0) {
                         roomNoRule = buildingFloorPo.getRoomNoRule();
                     }
