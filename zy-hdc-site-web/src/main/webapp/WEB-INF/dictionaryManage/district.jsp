@@ -46,10 +46,10 @@
                 <el-input v-model="districtForm.districtName"></el-input>
             </el-form-item>
             <el-form-item label="行政区经度" label-width="110px" prop="longitudes">
-                <el-input v-model="districtForm.longitudes"></el-input>
+                <el-input type="number" v-model="districtForm.longitudes"></el-input>
             </el-form-item>
             <el-form-item label="行政区纬度" label-width="110px" prop="latitudes">
-                <el-input v-model="districtForm.latitudes"></el-input>
+                <el-input type="number" v-model="districtForm.latitudes"></el-input>
                 <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
             </el-form-item>
 

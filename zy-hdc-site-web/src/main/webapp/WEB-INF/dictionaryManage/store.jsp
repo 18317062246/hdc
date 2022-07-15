@@ -83,12 +83,12 @@
             <el-row type="flex">
                 <el-col>
                     <el-form-item label="经度" :label-width="formLabelWidth" prop="longitudes">
-                        <el-input v-model="storeForm.longitudes" style="width: 200px"></el-input>
+                        <el-input type="number" v-model="storeForm.longitudes" style="width: 200px"></el-input>
                     </el-form-item>
                 </el-col>
                 <el-col>
                     <el-form-item label="纬度" :label-width="formLabelWidth" prop="latitudes">
-                        <el-input v-model="storeForm.latitudes" style="width: 200px"></el-input>
+                        <el-input type="number" v-model="storeForm.latitudes" style="width: 200px"></el-input>
                         <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
                     </el-form-item>
                 </el-col>

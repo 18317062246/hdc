@@ -90,10 +90,10 @@
                 </el-select>
             </el-form-item>
             <el-form-item label="行政区经度" :label-width="formLabelWidth" prop="longitudes">
-                <el-input v-model="blockForm.longitudes"></el-input>
+                <el-input type="number" v-model="blockForm.longitudes"></el-input>
             </el-form-item>
             <el-form-item label="行政区纬度" :label-width="formLabelWidth" prop="latitudes">
-                <el-input v-model="blockForm.latitudes"></el-input>
+                <el-input type="number" v-model="blockForm.latitudes"></el-input>
                 <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
             </el-form-item>
             <el-form-item label="可选项" :label-width="formLabelWidth">

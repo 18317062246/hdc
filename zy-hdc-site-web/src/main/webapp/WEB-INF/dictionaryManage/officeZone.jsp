@@ -62,7 +62,7 @@
             </el-form-item>
         </el-form>
         <div slot="footer" style="text-align: center">
-            <el-button @click="addFormRegions = false">取消</el-button>
+            <el-button @click="addFormOfficeZone = false">取消</el-button>
             <el-button type="danger" @click="saveOrUpdateOfficeZoneApi(officeZoneForm)">确定</el-button>
         </div>
     </el-dialog>

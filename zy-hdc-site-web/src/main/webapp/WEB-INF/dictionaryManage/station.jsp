@@ -80,10 +80,10 @@
                     </el-select>
                 </el-form-item>
                 <el-form-item label="经度" :label-width="formLabelWidth" prop="longitudes">
-                    <el-input v-model="stationForm.longitudes"></el-input>
+                    <el-input type="number" v-model="stationForm.longitudes"></el-input>
                 </el-form-item>
                 <el-form-item label="纬度" :label-width="formLabelWidth" prop="latitudes">
-                    <el-input v-model="stationForm.latitudes"></el-input>
+                    <el-input type="number" v-model="stationForm.latitudes"></el-input>
                 </el-form-item>
             </el-form>
             <div slot="footer" style="text-align: center">
