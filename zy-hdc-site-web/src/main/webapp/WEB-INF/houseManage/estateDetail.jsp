@@ -1121,7 +1121,9 @@
                 currentPage: 1,  // 当前页码
                 pageSize: 5,  // 每页显示的行数
                 buildingPoTotal: 0,
-                activeName: 'gkxx',
+                estateId: ${estateId},
+                isImage: ${isImage},
+                activeName: '',
                 hideUploadBtn: 0,
                 pickedIndex: 1,
                 menus: [],
@@ -1547,25 +1549,35 @@
         },
 
         mounted() {
-            // ArchitectureType	建筑类型
-            searchEnumItemByEnumName('ArchitectureType').then(res=>{
-                this.architectureTypes =res
-            });
-            // StairType	楼梯类型
-            searchEnumItemByEnumName('StairType').then(res=>{
-                this.stairTypes =res
-            });
-            // HeatingType	供暖类型
-            searchEnumItemByEnumName('HeatingType').then(res=>{
-                this.heatingTypes =res
-            });
-            searchEnumItemByEnumName('ArchitectureType').then(res=>{
-                this.architectureTypes =res
-            });
-            getNavigationForAPlus().then(res=>{
-                this.menus =res
-            });
             this.getEstateById()
+            if (this.isImage == 0) {
+                this.activeName = 'gkxx';
+                // ArchitectureType	建筑类型
+                searchEnumItemByEnumName('ArchitectureType').then(res=>{
+                    this.architectureTypes =res
+                });
+                // StairType	楼梯类型
+                searchEnumItemByEnumName('StairType').then(res=>{
+                    this.stairTypes =res
+                });
+                // HeatingType	供暖类型
+                searchEnumItemByEnumName('HeatingType').then(res=>{
+                    this.heatingTypes =res
+                });
+                searchEnumItemByEnumName('ArchitectureType').then(res=>{
+                    this.architectureTypes =res
+                });
+                getNavigationForAPlus().then(res=>{
+                    this.menus =res
+                });
+            } else {
+                this.activeName = 'lptp';
+                this.searchEstateImgApi(25);
+                this.radioEstateImage = '小区图';
+                searchEnumItemByEnumName('EstateImgType').then(res=>{
+                    this.estateImgTypeOptions =res
+                });
+            }
         },
 
         methods: {
@@ -2537,6 +2549,23 @@
                         });
                         break;
                     case 'gkxx':
+                        searchEnumItemByEnumName('ArchitectureType').then(res=>{
+                            this.architectureTypes =res
+                        });
+                        // StairType	楼梯类型
+                        searchEnumItemByEnumName('StairType').then(res=>{
+                            this.stairTypes =res
+                        });
+                        // HeatingType	供暖类型
+                        searchEnumItemByEnumName('HeatingType').then(res=>{
+                            this.heatingTypes =res
+                        });
+                        searchEnumItemByEnumName('ArchitectureType').then(res=>{
+                            this.architectureTypes =res
+                        });
+                        getNavigationForAPlus().then(res=>{
+                            this.menus =res
+                        });
                         break;
                     case 'dtxl':
                         this.searchLineType();
