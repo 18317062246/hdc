@@ -187,7 +187,7 @@
         </el-container>
     </el-container>
     <%--//恢复弹出框--%>
-    <el-dialog
+    <el-dialog :close-on-click-modal="false"
             title="提示"
             :visible.sync="restores"
             width="30%"
@@ -199,7 +199,7 @@
   </span>
     </el-dialog>
     <%--//删除弹出框--%>
-    <el-dialog
+    <el-dialog :close-on-click-modal="false"
             title="提示"
             :visible.sync="deletes"
             width="30%"

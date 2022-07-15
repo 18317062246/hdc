@@ -49,7 +49,7 @@
             </el-pagination>
         </el-footer>
     </div>
-    <el-dialog :title="storeForm.storeID?'编辑门店':'新增门店'" :visible.sync="storeFormVisible">
+    <el-dialog :close-on-click-modal="false" :title="storeForm.storeID?'编辑门店':'新增门店'" :visible.sync="storeFormVisible">
         <el-form :model="storeForm" :rules="storeCheck" :ref="storeForm">
             <el-row type="flex">
                 <el-col>
@@ -164,7 +164,7 @@
             <el-button type="danger" @click="saveOrUpdateStoreApi(storeForm)">确定</el-button>
         </div>
     </el-dialog>
-    <el-dialog title="查看门店详情" :visible.sync="seeStoreDetailVisible">
+    <el-dialog :close-on-click-modal="false" title="查看门店详情" :visible.sync="seeStoreDetailVisible">
         <el-descriptions :column="2" size="mini" border>
             <el-descriptions-item>
                 <template slot="label">门店名称</template>

@@ -52,7 +52,7 @@
         </el-footer>
     </div>
 
-    <el-dialog title="查看版块详情" :visible.sync="blockDetail">
+    <el-dialog :close-on-click-modal="false" title="查看版块详情" :visible.sync="blockDetail">
         <el-form :model="blockForm">
             <el-descriptions :column="2" size="mini" border>
                 <el-descriptions-item>
@@ -79,7 +79,7 @@
         </el-form>
     </el-dialog>
 
-    <el-dialog :title="blockForm.gscopeID?'编辑版块':'新增版块'" :visible.sync="blockFormVisible">
+    <el-dialog :close-on-click-modal="false" :title="blockForm.gscopeID?'编辑版块':'新增版块'" :visible.sync="blockFormVisible">
         <el-form :model="blockForm" :ref="blockForm" :rules="blockCheck">
             <el-form-item label="版块名称" :label-width="formLabelWidth" prop="gscopeName">
                 <el-input v-model="blockForm.gscopeName" autocomplete="off"></el-input>

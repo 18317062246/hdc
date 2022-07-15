@@ -37,7 +37,7 @@
         </el-table>
     </div>
 
-    <el-dialog :title="shopZoneForm.shopZoneID?'编辑工商铺片区':'新增工商铺片区'" :visible.sync="shopZoneFormVisible">
+    <el-dialog :close-on-click-modal="false" :title="shopZoneForm.shopZoneID?'编辑工商铺片区':'新增工商铺片区'" :visible.sync="shopZoneFormVisible">
         <el-form :model="shopZoneForm" :ref="shopZoneForm" :rules="shopZoneCheck">
             <el-form-item label="工商铺片区" :label-width="formLabelWidth" prop="shopZoneName">
                 <el-input v-model="shopZoneForm.shopZoneName" autocomplete="off"></el-input>

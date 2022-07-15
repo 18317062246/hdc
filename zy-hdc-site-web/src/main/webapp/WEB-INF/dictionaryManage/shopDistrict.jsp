@@ -39,7 +39,7 @@
             </el-pagination>
         </el-footer>
     </div>
-    <el-dialog :title="shopDistrictForm.shopDistrictID?'编辑工商铺战区':'新增工商铺战区'" :visible.sync="shopDistrictFormVisible">
+    <el-dialog :close-on-click-modal="false" :title="shopDistrictForm.shopDistrictID?'编辑工商铺战区':'新增工商铺战区'" :visible.sync="shopDistrictFormVisible">
         <el-form :model="shopDistrictForm" :rules="shopDistrictCheck" :ref="shopDistrictForm">
             <el-form-item label="工商铺战区名称" label-width="110px" prop="shopDistrictName">
                 <el-input v-model="shopDistrictForm.shopDistrictName"></el-input>

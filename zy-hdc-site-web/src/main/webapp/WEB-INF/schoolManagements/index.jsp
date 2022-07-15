@@ -109,7 +109,7 @@
         </el-container>
     </el-container>
     <%--//删除弹出框--%>
-    <el-dialog
+    <el-dialog :close-on-click-modal="false"
             title="提示"
             :visible.sync="deletes"
             width="30%"
@@ -121,7 +121,7 @@
   </span>
     </el-dialog>
     <%--//招生简章列表弹出框--%>
-    <el-dialog :title="zsjzDialogTitle" :visible.sync="zsjzDialog" width="40%">
+    <el-dialog :close-on-click-modal="false" :title="zsjzDialogTitle" :visible.sync="zsjzDialog" width="40%">
         <el-button type="danger" @click="add_zsjz_btn" size="mini">新增</el-button>
         <el-table :data="zsjzData">
             <el-table-column property="admissionsID" label="admissionsID" width="150" v-if="false"></el-table-column>
