@@ -561,6 +561,7 @@
         FROM [dbo].[EST_HouseTypeImg] A WITH(NOLOCK)
             INNER JOIN [dbo].[ORM_House_HouseTypeImg] B WITH(NOLOCK)
         ON A.[HouseTypeImgID]=B.[HouseTypeImgID]
+        WHERE B.HouseID = #{value}
     </select>
 
     <!--批量更新房间信息-->
