@@ -2,7 +2,6 @@ package com.hdc.web.controller;
 
 import com.hdc.dubbo.impl.baseinfo.IAuthorizedUserDubboService;
 import com.hdc.dubbo.impl.baseinfo.IThirdBusinessDubboService;
-import com.hdc.dubbo.impl.file.IImageDubboService;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.dto.request.anjk.SearchCommunityRequest;

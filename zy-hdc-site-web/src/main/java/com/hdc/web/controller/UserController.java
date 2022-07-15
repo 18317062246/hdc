@@ -5,11 +5,8 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.authorizedUser.AuthorizeUserLoginRequest;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.web.config.AppConfig;
-import com.hdc.web.service.AuthorizedUserService;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.dubbo.config.annotation.DubboReference;
-import org.apache.dubbo.rpc.RpcContext;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
