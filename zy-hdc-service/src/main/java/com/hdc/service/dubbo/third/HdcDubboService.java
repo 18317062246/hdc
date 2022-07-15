@@ -17,14 +17,14 @@ import java.util.List;
 public class HdcDubboService implements IHdcDubboService {
 
     @Autowired
-    private HdcService a_service;
+    private HdcService hdcService;
 
     /**
      * A+新增房源的时候新增楼盘字典房间
      */
     @Override
     public HdcApiDataResult<String> addHouse(HdcAddHouseRequest request) {
-        return a_service.addHouse(request);
+        return hdcService.addHouse(request);
     }
 
     /**
@@ -32,7 +32,7 @@ public class HdcDubboService implements IHdcDubboService {
      */
     @Override
     public HdcApiDataResult<Boolean> deleteHouse(HdcDeleteHouseRequest request) {
-        return a_service.deleteHouse(request);
+        return hdcService.deleteHouse(request);
     }
 
     /**
@@ -40,7 +40,7 @@ public class HdcDubboService implements IHdcDubboService {
      */
     @Override
     public HdcApiDataResult<Boolean> updateHouse(HdcUpdateHouseRequest request) {
-        return a_service.updateHouse(request);
+        return hdcService.updateHouse(request);
     }
 
     /**
@@ -48,7 +48,7 @@ public class HdcDubboService implements IHdcDubboService {
      */
     @Override
     public HdcApiDataResult<Boolean> lockHouse(HdcLockHouseRequest request) {
-        return a_service.lockHouse(request);
+        return hdcService.lockHouse(request);
     }
 
 
@@ -57,7 +57,7 @@ public class HdcDubboService implements IHdcDubboService {
      */
     @Override
     public HdcApiDataResult<List<HdcHouseTypeImgThirdResponse>> houseTypeImg(HdcHouseTypeImgReguest request) {
-        return a_service.houseTypeImg(request);
+        return hdcService.houseTypeImg(request);
     }
 
     /**
@@ -65,6 +65,6 @@ public class HdcDubboService implements IHdcDubboService {
      */
     @Override
     public HdcApiDataResult<List<HdcEstateImgResponse>> getEstateImg(HdcGetEstateImgReguest request) {
-        return a_service.getEstateImg(request);
+        return hdcService.getEstateImg(request);
     }
 }
