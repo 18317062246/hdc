@@ -45,7 +45,7 @@
             </el-pagination>
         </el-footer>
     </div>
-        <el-dialog :title="stationForm.stationID?'编辑地铁线路':'新增地铁线路'" :visible.sync="stationFormVisible">
+        <el-dialog :close-on-click-modal="false" :title="stationForm.stationID?'编辑地铁线路':'新增地铁线路'" :visible.sync="stationFormVisible">
             <el-form :model="stationForm" :rules="stationCheck" :ref="stationForm">
                 <el-form-item label="站点名称" :label-width="formLabelWidth" prop="stationName">
                     <el-input v-model="stationForm.stationName" ></el-input>

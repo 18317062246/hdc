@@ -131,7 +131,7 @@
                     </el-pagination>
                 </el-footer>
 
-                <el-dialog title="照片查看" :visible.sync="estateImageVisible">
+                <el-dialog :close-on-click-modal="false" title="照片查看" :visible.sync="estateImageVisible">
                     <el-row class="indexListBoxRow">
                         <el-col class="indexList_box"
                                 v-for="(item,index) in estateImages"

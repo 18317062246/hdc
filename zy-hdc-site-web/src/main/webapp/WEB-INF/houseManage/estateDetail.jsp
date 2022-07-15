@@ -778,7 +778,7 @@
                                 </el-tab-pane>
                             </el-tabs>
                         </div>
-                        <el-dialog :title="buildingForm.buildingName" :visible.sync="buildingInfoVisible">
+                        <el-dialog :close-on-click-modal="false" :title="buildingForm.buildingName" :visible.sync="buildingInfoVisible">
                             <el-form :model="buildingForm" :ref="buildingForm" :label-width="formLabelWidth">
                                 <el-form-item label="栋座产证名" style="width: 50%">
                                     <el-input v-model="buildingForm.certName"></el-input>
@@ -834,7 +834,7 @@
                                 <el-button type="danger" @click="updateBuilding(buildingForm)">确定</el-button>
                             </div>
                         </el-dialog>
-                        <el-dialog :title="buildingForm.buildingName" :visible.sync="buildingDetailInfoVisible" width="70%">
+                        <el-dialog :close-on-click-modal="false" :title="buildingForm.buildingName" :visible.sync="buildingDetailInfoVisible" width="70%">
                             <el-table :data="tableBuildingDetailData" stripe style="width: 100%" size="mini">
                                 <el-table-column prop="floorName" label="楼层"></el-table-column>
                                 <el-table-column prop="propertyUsageStr" label="物业用途"></el-table-column>
@@ -859,7 +859,7 @@
                                 </el-table-column>
                             </el-table>
                         </el-dialog>
-                        <el-dialog :title='buildingFloorForm.floorName + "层"' :visible.sync="buildingFloorInfoVisible">
+                        <el-dialog :close-on-click-modal="false" :title='buildingFloorForm.floorName + "层"' :visible.sync="buildingFloorInfoVisible">
                             <el-form :model="buildingFloorForm"
                                      :ref="buildingFloorForm"
                                      :label-width="formLabelWidth">
@@ -943,7 +943,7 @@
                                 <el-button type="danger" @click="updateBuildingFloor(buildingFloorForm)">确定</el-button>
                             </div>
                         </el-dialog>
-                        <el-dialog title="绑定对口学校" :visible.sync="estateSchoolVisible">
+                        <el-dialog :close-on-click-modal="false" title="绑定对口学校" :visible.sync="estateSchoolVisible">
                             <el-form :model="schoolForm" :label-width="formLabelWidth">
                                 <el-form-item label="学校信息">
                                     <el-select
@@ -969,7 +969,7 @@
                                 <el-button type="danger" @click="addEstateSchool(schoolForm.schoolID)">确定</el-button>
                             </div>
                         </el-dialog>
-                        <el-dialog :title="this.uploadImageType == 1 ? '户型图' : this.uploadImageType == 25 ? '小区图' : '平层图' " :visible.sync="uploadImageVisible">
+                        <el-dialog :close-on-click-modal="false" :title="this.uploadImageType == 1 ? '户型图' : this.uploadImageType == 25 ? '小区图' : '平层图' " :visible.sync="uploadImageVisible">
                             <el-form :model="houseTypeImgFrom" :label-width="formLabelWidth">
                                 <el-form-item>
                                     <el-upload
