@@ -161,6 +161,20 @@ public class EstateFrameService {
                 isEdit = true;
                 EditBuildingRequest editBuildingRequest = new EditBuildingRequest();
                 BuildingPo buildingPo = new BuildingPo();
+
+                DataResult<BuildingPo> buildingPoDataResult = new DataResult<>();
+                GetBuildingByIdRequest getBuildingByIdRequest=new GetBuildingByIdRequest();
+                getBuildingByIdRequest.setBuildingId(view.getBuildingID());
+                buildingPoDataResult = buildingDubboService.getBuildingById(getBuildingByIdRequest);
+                if(buildingPoDataResult.getResultNo()==0){
+                    buildingPo=buildingPoDataResult.getResult();
+
+                }
+                else{
+                    return DataResult.Fail(buildingPoDataResult.getResultNo(),buildingPoDataResult.getMessage(),false);
+                }
+
+
                 buildingPo.setBuildingName(view.getBuildingName());
                 buildingPo.setCertName(view.getCertName());
                 buildingPo.setStartFloor(view.getStartFloor());
@@ -334,6 +348,12 @@ public class EstateFrameService {
         return ConvertUtils.HousePosToRoomInfoViews(result) ;
     }
 
+    public PagingResult<RoomInfoView> queryRoomInfoList(SearchHouseListRequest request){
+        DataResult<List<HousePo>> result = new DataResult<>();
+        result= houseDubboService.searchHouseList(request);
+        return ConvertUtils.HousePoListToRoomInfoViews(result) ;
+    }
+
     public DataResult<RoomDetailView> queryRoomDetail(GetHouseByIdRequest request){
 
         DataResult<HousePo> result = new DataResult<>();
@@ -353,6 +373,21 @@ public class EstateFrameService {
         DataResult<Boolean> result = new DataResult<>();
         if(Objects.equals(view.getRoomSingle(), "roomSingle")){
             HousePo housePo=new HousePo();
+
+            if(view.getHouseId()!=null&& view.getHouseId()>0){
+                DataResult<HousePo> housePoDataResult = new DataResult<>();
+                GetHouseByIdRequest getHouseByIdRequest=new GetHouseByIdRequest();
+                getHouseByIdRequest.setHouseId(view.getHouseId());
+                housePoDataResult= houseDubboService.getHouseById(getHouseByIdRequest);
+                if(housePoDataResult.getResultNo()==0){
+                    housePo=housePoDataResult.getResult();
+                }
+                else{
+                    return DataResult.Fail(housePoDataResult.getResultNo(),housePoDataResult.getMessage(),false);
+                }
+            }
+
+
             housePo.setFloor(view.getFloor());
             housePo.setRoomNumber(view.getRoomNumber());
             housePo.setBalconyNumber(view.getBalconyNumber());
@@ -439,14 +474,18 @@ public class EstateFrameService {
 
     public PagingResult<RoomGroupByFloorView> queryRoomGroupByFloorList(QueryRoomGroupByFloorListRequest request){
 
-        SearchHouseRequest searchHouseRequest=new SearchHouseRequest();
+/*        SearchHouseRequest searchHouseRequest=new SearchHouseRequest();
         searchHouseRequest.setBuildingID(request.getBuildingID());
         searchHouseRequest.setPageIndex(request.getPageIndex());
-        searchHouseRequest.setPageSize(request.getPageSize());
+        searchHouseRequest.setPageSize(request.getPageSize());*/
+
+        SearchHouseListRequest searchHouseListRequest=new SearchHouseListRequest();
+        searchHouseListRequest.setBuildingID(request.getBuildingID());
 
         List<RoomGroupByFloorView> roomGroupByFloorViews=new ArrayList<>();
 
-        PagingResult<RoomInfoView> result= queryRoomInfoList(searchHouseRequest);
+        PagingResult<RoomInfoView>  result= queryRoomInfoList(searchHouseListRequest);
+        //PagingResult<RoomInfoView> result= queryRoomInfoList(searchHouseRequest);
         if(result.getResultNo()==0){
             List<RoomInfoView> roomInfoViews= result.getData();
             Map<Integer, List<RoomInfoView>> stringListMap= roomInfoViews.stream().collect(Collectors.groupingBy(RoomInfoView::getFloor));

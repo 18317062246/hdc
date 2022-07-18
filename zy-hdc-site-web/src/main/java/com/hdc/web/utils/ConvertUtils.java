@@ -409,6 +409,30 @@ public class ConvertUtils {
         return DataResultPageInfoToPagingResult(dataResult, callbackFunction);
     }
 
+    public static PagingResult<RoomInfoView>  HousePoListToRoomInfoViews(DataResult<List<HousePo>> dataResult){
+        Function<LinkedHashMap, RoomInfoView> callbackFunction = (hashmap) -> {
+            ObjectMapper objectMapper = new ObjectMapper();
+            HousePo model=objectMapper.convertValue(hashmap,HousePo.class);
+
+            RoomInfoView view = new RoomInfoView();
+            view.setRoomNo(model.getRoomNo());
+            view.setRoomCode(model.getHouseID());
+            view.setBuildingArea(model.getBuildingArea());
+            view.setHouseRightName(model.getHouseRightName());
+            view.setHouseType((model.getRoomNumber()==null?0:model.getRoomNumber())
+                    +"-"+(model.getHallNumber()==null?0: model.getHallNumber())
+                    +"-"+(model.getBalconyNumber()==null?0:model.getBalconyNumber())
+                    +"-"+(model.getToiletNumber()==null?0:model.getToiletNumber()));
+            view.setIsLock((model.getIsLock()!=null&& model.getIsLock()) ? "是" : "否");
+            view.setFloor(model.getFloor());
+            view.setIsHouseTypeImgLinked(model.getIsHouseTypeImgLinked());
+            return view;
+        };
+        return DataResultListToPagingResult(dataResult, callbackFunction);
+    }
+
+
+
     public static DataResult<RoomDetailView>  HousePoToRoomDetailView(DataResult<HousePo> dataResult){
         Function<LinkedHashMap, RoomDetailView> callbackFunction = (hashmap) -> {
             ObjectMapper objectMapper = new ObjectMapper();
@@ -431,6 +455,7 @@ public class ConvertUtils {
             view.setIsSpecialRoomNo(BoolToCheckBoxString(model.getIsSpecialRoomNo()));
             view.setIsLock(BoolToCheckBoxString(model.getIsLock()));
             view.setDirection(model.getDirection());
+            view.setIsNotUpdateRoomNo(model.getIsNotUpdateRoomNo());
             return view;
         };
         return DataResultObjectToPagingResult(dataResult, callbackFunction);
