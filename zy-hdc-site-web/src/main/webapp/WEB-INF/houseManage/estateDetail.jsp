@@ -2781,11 +2781,19 @@
                 window.open(filePath);
             },
             beforeFileUpload(file) {
+                const isData = this.tableEstateFileData.length == 0
+                if (!isData) {
+                    this.$message.error('楼书只能上传一个文件!');
+                }
+                const isPDF = file.type === 'application/pdf';
+                if (!isPDF) {
+                    this.$message.error('上传文件只能是 PDF 格式!');
+                }
                 const isLt6M = file.size / 1024 / 1024 <= 6
                 if (!isLt6M) {
                     this.$message.error('上传文件大小不能超过 6MB!');
                 }
-                return isLt6M
+                return isLt6M && isPDF && isData
             },
             handleRemove(file, fileList) {
                 console.log(file, fileList);
