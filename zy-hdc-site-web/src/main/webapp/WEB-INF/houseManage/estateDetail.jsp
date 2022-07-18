@@ -68,7 +68,13 @@
                                 </div>
                                 <div class="middle-three">
                                     <div>官网城区：{{ estateFrom.districtName}}</div>
-                                    <div>所属大盘：</div>
+                                    <div>所属大盘：
+                                        <span style="margin-right: 15px"
+                                              v-for="(item,index) in estateFrom.subEstateInfo"
+                                              :key="index">
+                                              {{item.estateName}}
+                                        </span>
+                                    </div>
                                     <div>物业用途：{{ estateFrom.propertyUsagesStr }}</div>
                                     <div>指导均价：{{ estateFrom.avgPrice }} 元/平</div>
                                 </div>
