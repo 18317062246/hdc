@@ -854,6 +854,10 @@ $(function () {
                     $("#actualArea").val(data.result.actualArea);
                     $("#houseRightName").val(data.result.houseRightName);
                     $("#roomNumber").val(data.result.roomNumber);
+
+                    if(data.result.isNotUpdateRoomNo===true){
+                        $("#roomNo").attr("readonly","true")
+                    }
                     $("#hallNumber").val(data.result.hallNumber);
                     $("#toiletNumber").val(data.result.toiletNumber);
                     $("#balconyNumber").val(data.result.balconyNumber);
@@ -1410,17 +1414,17 @@ $(function () {
             form.render('checkbox');
         });
 
-
+        var queryBuildingFloorDetail = function (floorID, callback,sync) {
+            ajaxDataResult($, "/estateframe/building/floor/detail", {"floorId": floorID}, function (data) {
+                if(data.result!=null){
+                    callback(data);
+                }
+            },sync)
+        }
 
         //编辑楼层
         $(".tableList").on("click", ".tableEdit1", function () {
-            var queryBuildingFloorDetail = function (floorID, callback) {
-                ajaxDataResult($, "/estateframe/building/floor/detail", {"floorId": floorID}, function (data) {
-                    if(data.result!=null){
-                        callback(data);
-                    }
-                })
-            }
+
             var renderBuildingFloorDetail = function (data) {
                 console.log(111)
                 console.log(data);
@@ -1475,11 +1479,24 @@ $(function () {
                         data.field["isOnlyRent"]=false;
                     }
                     buttonConfirmAjax($("#editBuildingFloorDetail"), function (callback) {
-                        ajaxDataResult($, "/estateframe/building/floor/detail/edit",{"model":data.field} , function (data) {
-                            callback(data);
-                            queryBuildingFloorList(null, null, renderBuildingFloorList);
-                            layer.close(index);
-                        })
+                        queryBuildingFloorDetail(floorID, function (qdata) {
+                            for (var a in data.field) {
+                                console.log('这是属性名' + a); /*属性名*/
+                                console.log('属性值' + data.field[a]); /*属性值*/
+                                console.log('寻找',qdata.result[a])
+                                if(data.field[a]!=null&&data.field[a]!==""){
+                                    qdata.result[a]=data.field[a]
+                                }
+                            };
+
+                            ajaxDataResult($, "/estateframe/building/floor/detail/edit",{"model":qdata.result} , function (data) {
+                                callback(data);
+                                queryBuildingFloorList(null, null, renderBuildingFloorList);
+                                layer.close(index);
+                            })
+                        });
+
+
                     })
 
                     return false;
@@ -1592,8 +1609,23 @@ $(function () {
                             else{
                                 data2.field["isOnlyRent"]=false;
                             }
+                            console.log(data2.field);
+                            queryBuildingFloorDetail(value, function (qdata) {
+                                for (var a in data2.field) {
+                                    console.log('这是属性名' + a); /*属性名*/
+                                    console.log('属性值' + data2.field[a]); /*属性值*/
+                                    console.log('寻找',qdata.result[a])
 
-                            list.push(data2.field);
+                                    if(data2.field[a]!=null&&data2.field[a]!==""){
+                                        qdata.result[a]=data2.field[a]
+                                        console.log('赋值',qdata.result[a])
+                                    }
+                                };
+                                list.push(qdata.result);
+                            },false);
+
+
+
                         });
                         console.log(list)
                         ajaxDataResult($, "/estateframe/building/floor/detail/batch/edit",{"models":list} , function (data) {

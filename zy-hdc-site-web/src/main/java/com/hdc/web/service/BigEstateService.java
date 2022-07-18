@@ -9,10 +9,7 @@ import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.dto.request.enumItem.SearchEnumItemRequest;
-import com.hdc.entity.dto.request.estate.AddEstateRequest;
-import com.hdc.entity.dto.request.estate.DeleteEstateRequest;
-import com.hdc.entity.dto.request.estate.EditEstateRequest;
-import com.hdc.entity.dto.request.estate.SearchEstateRequest;
+import com.hdc.entity.dto.request.estate.*;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.vo.CommunityInfoView;
@@ -83,6 +80,18 @@ public class BigEstateService {
         PagingResult<EnumItemPo> pcEnumItemPosDataResult2= dictionaryService.queryEnumItemPosNew(searchEnumItemRequest2);
         if(puEnumItemPosDataResult.getResultNo()==0&&pcEnumItemPosDataResult.getResultNo()==0&&pcEnumItemPosDataResult2.getResultNo()==0){
             EstatePo estatePo=new EstatePo();
+            if(view.getEstateID()!=null&& view.getEstateID()>0){
+                DataResult<EstatePo> estatePoDataResult = new DataResult<>();
+                GetEstateByIdRequest getEstateByIdRequest=new GetEstateByIdRequest();
+                getEstateByIdRequest.setEstateId(view.getEstateID());
+                estatePoDataResult=estateDubboService.getEstateById(getEstateByIdRequest);
+                if(estatePoDataResult.getResultNo()==0){
+                    estatePo=estatePoDataResult.getResult();
+                }
+                else{
+                    return DataResult.Fail(estatePoDataResult.getResultNo(),estatePoDataResult.getMessage(),false);
+                }
+            }
             estatePo.setEstateID(view.getEstateID());
             estatePo.setEstateAlias(view.getEstateAlias());
             estatePo.setEstateName(view.getEstateName());

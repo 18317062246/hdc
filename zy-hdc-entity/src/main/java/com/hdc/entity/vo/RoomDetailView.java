@@ -14,22 +14,22 @@ public class RoomDetailView implements Serializable {
     /**
      * 起始楼层
      **/
-    public Integer floorFrom;
+    private Integer floorFrom;
 
     /**
      * 终止楼层
      **/
-    public Integer floorTo;
+    private Integer floorTo;
 
     /**
      * 房号起始
      **/
-    public String roomNoFrom;
+    private String roomNoFrom;
 
     /**
      * 房号终止
      **/
-    public String roomNoTo;
+    private String roomNoTo;
 
 
 
@@ -38,7 +38,7 @@ public class RoomDetailView implements Serializable {
     /**
      * 房源id
      **/
-    public Long houseId;
+    private Long houseId;
     private Long roomCode;
 
     private Long buildingID;
@@ -48,72 +48,74 @@ public class RoomDetailView implements Serializable {
     /**
      * 所在楼层
      **/
-    public Integer floor;
+    private Integer floor;
 
     /**
      * 建筑面积
      **/
-    public BigDecimal buildingArea;
+    private BigDecimal buildingArea;
 
     /**
      * 实用面积
      **/
-    public BigDecimal actualArea;
+    private BigDecimal actualArea;
 
     /**
      * 房号产证名
      **/
-    public String houseRightName;
+    private String houseRightName;
 
     /**
      * 室
      **/
-    public Integer roomNumber;
+    private Integer roomNumber;
 
     /**
      * 厅
      **/
-    public Integer hallNumber;
+    private Integer hallNumber;
 
     /**
      * 卫
      **/
-    public Integer toiletNumber;
+    private Integer toiletNumber;
 
     /**
      * 阳台
      **/
-    public Integer balconyNumber;
+    private Integer balconyNumber;
 
     /**
      * 是否锁定
      **/
-    public String isLock;
+    private String isLock;
 
     /**
      * 是否一手
      **/
-    public String isNewHouse;
+    private String isNewHouse;
 
 
     /**
      * 是否特殊房号
      **/
-    public String isSpecialRoomNo;
+    private String isSpecialRoomNo;
 
 
     /**
      * 是否双拼
      **/
-    public String isDuplexHouse;
+    private String isDuplexHouse;
 
     /**
      * 朝向
      **/
-    public Integer direction;
+    private Integer direction;
 
     /**
      * 前缀
      **/
-    public String namePrefix;
+    private String namePrefix;
+
+    private Boolean isNotUpdateRoomNo;
 }
