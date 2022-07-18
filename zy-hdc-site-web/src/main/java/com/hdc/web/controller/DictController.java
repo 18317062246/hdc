@@ -30,30 +30,16 @@ public class DictController {
         return cities;
     }
 
+    /**
+     * 行政区
+     * @param request
+     * @return
+     */
     @PostMapping("/district/list")
     @ResponseBody
     public PagingResult<DistrictView> queryDistrictList(@RequestBody SearchDistrictRequest request){
         PagingResult<DistrictView> districts= dictionaryService.queryDistricts(request);
         return districts;
-    }
-
-    @PostMapping("/webDistrict/list")
-    @ResponseBody
-    public PagingResult<DistrictView> queryWebDistrictList(@RequestBody SearchBusinessDistrictRequest request){
-        PagingResult<DistrictView> districts= dictionaryService.queryWebDistricts(request);
-        return districts;
-    }
-
-    /**
-     * 地理片区
-     * @param
-     * @return
-     */
-    @PostMapping("/businessZone/list")
-    @ResponseBody
-    public PagingResult<BusinessZoneView> queryBusinessZoneList(@RequestBody SearchBusinessZoneRequest request){
-        PagingResult<BusinessZoneView> businessZones= dictionaryService.queryBusinessZones(request);
-        return businessZones;
     }
 
     /**
@@ -67,6 +53,32 @@ public class DictController {
         PagingResult<GscopeView> gscopes= dictionaryService.queryGscopes(request);
         return gscopes;
     }
+
+    /**
+     * 住宅战区
+     * @param request
+     * @return
+     */
+    @PostMapping("/webDistrict/list")
+    @ResponseBody
+    public PagingResult<DistrictView> queryWebDistrictList(@RequestBody SearchBusinessDistrictRequest request){
+        PagingResult<DistrictView> districts= dictionaryService.queryWebDistricts(request);
+        return districts;
+    }
+
+    /**
+     * 住宅片区
+     * @param
+     * @return
+     */
+    @PostMapping("/businessZone/list")
+    @ResponseBody
+    public PagingResult<BusinessZoneView> queryBusinessZoneList(@RequestBody SearchBusinessZoneRequest request){
+        PagingResult<BusinessZoneView> businessZones= dictionaryService.queryBusinessZones(request);
+        return businessZones;
+    }
+
+
 
     @PostMapping("/enumitem/list")
     @ResponseBody

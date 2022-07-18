@@ -7,9 +7,13 @@ var tempTotalCount = -1;
 var tempCityID = "";
 var tempDistrictID = "";
 var tempWebDistrictID = "";
+var tempShopDistrictID="";
+var tempOfficeDistrictID="";
 
-var cityIDStr="selectCity",districtIDStr="selectDistrict",webDistrictIDStr="selectWebDistrict",zoneIDStr="selectZone",gscopeIDStr="selectGscope";
+
 $(function () {
+	listPageInit();
+
 	verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限");
 	verifyButtonPermission("hdc.estate-big.manager.add");
 	verifyButtonPermission("hdc.estate-big.manager.delete");
@@ -76,8 +80,13 @@ $(function () {
 		form.on("select(selectCity)", function (data) {
 			var isCheck= bindDistrict(true, data.value , null,$("select[name='selectDistrict']")[0]);
 			bindWebDistrict(isCheck, data.value, null,$("select[name='selectWebDistrict']")[0]);
+			bindShopDistrict(isCheck, data.value, null,$("select[name='selectShopDistrict']")[0]);
+			bindOfficeDistrict(isCheck, data.value, null,$("select[name='selectOfficeDistrict']")[0]);
+
 			bindGscope(true, isCheck?$("#selectDistrict").val():"", null,$("select[name='selectGscope']")[0]);
 			bindBusinessZone(true, isCheck?$("#selectWebDistrict").val():"", null,$("select[name='selectZone']")[0]);
+			bindShopZone(true, isCheck?$("#selectShopDistrict").val():"", null,$("select[name='selectShopZone']")[0]);
+			bindOfficeZone(true, isCheck?$("#selectOfficeDistrict").val():"", null,$("select[name='selectOfficeZone']")[0]);
 		});
 
 
@@ -87,6 +96,14 @@ $(function () {
 
 		form.on("select(selectWebDistrict)", function (data) {
 			bindBusinessZone(true, data.value, null,$("select[name='selectZone']")[0]);
+		});
+
+		form.on("select(selectShopDistrict)", function (data) {
+			bindShopZone(true, data.value, null,$("select[name='selectShopZone']")[0]);
+		});
+
+		form.on("select(selectOfficeDistrict)", function (data) {
+			bindOfficeZone(true, data.value, null,$("select[name='selectOfficeZone']")[0]);
 		});
 
 		form.on('checkbox(cbxChooseAll)', function (data) {
@@ -139,16 +156,26 @@ var queryCommunityInfoList= function (data,first,callback) {
 		gscopeID = $("#selectGscope").val();
 		var businessDistrictID=$("#selectWebDistrict").val();
 
+		var selectShopDistrict=$("#selectShopDistrict").val();
+		var selectShopZone=$("#selectShopZone").val();
+		var selectOfficeDistrict=$("#selectOfficeDistrict").val();
+		var selectOfficeZone=$("#selectOfficeZone").val();
+
 		var communityName = $("#communityName").val();
 		ajaxPagingResult($, "/bigestate/info/list", {
 			"pageIndex": pageIndex,
 			"pageSize": pageSize,
 			"districtID": districtID,
+			"businessDistrictID":businessDistrictID,
 			"zoneID": zoneID,
 			"gscopeID": gscopeID,
+			"shopDistrictID":selectShopDistrict,
+			"shopZoneID":selectShopZone,
+			"officeDistrictID":selectOfficeDistrict,
+			"officeZoneID":selectOfficeZone,
 			"estateName": communityName,
 			"cityId": cityID,
-			"businessDistrictID":businessDistrictID,
+
 			"isBigEstate":true
 		}, function (data) {
 			callback(data);

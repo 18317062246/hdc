@@ -55,18 +55,26 @@
                                                 <option value="">城市</option>
                                             </select>
 
-                                            <div style="display: flex;"><p class="lableTop">官网行政区：</p><p class="lableTop required-fields">（必填）</p></div>
+                                            <div style="display: flex;"><p class="lableTop">行政区：</p><p class="lableTop required-fields">（必填）</p></div>
                                             <select class="selects" name="districtID" lay-verify="required"   id="districtID"
                                                     lay-filter="districtID">
-                                                <option value="">官网行政区</option>
-                                            </select>
-                                            <div style="display: flex;"><p class="lableTop">行政区：</p><p class="lableTop required-fields">（必填）</p></div>
-                                            <select class="selects" name="webDistrictID" lay-verify="required"   id="webDistrictID"
-                                                    lay-filter="webDistrictID">
                                                 <option value="">行政区</option>
                                             </select>
-
-
+                                            <div style="display: flex;"><p class="lableTop">住宅战区：</p></div>
+                                            <select class="selects" name="webDistrictID"  id="webDistrictID"
+                                                    lay-filter="webDistrictID">
+                                                <option value="">住宅战区</option>
+                                            </select>
+                                            <div style="display: flex;"><p class="lableTop">工商铺战区：</p></div>
+                                            <select class="selects" name="shopDistrictID"  id="shopDistrictID"
+                                                    lay-filter="shopDistrictID">
+                                                <option value="">工商铺战区</option>
+                                            </select>
+                                            <div style="display: flex;"><p class="lableTop">写字楼战区：</p></div>
+                                            <select class="selects" name="officeDistrictID"  id="officeDistrictID"
+                                                    lay-filter="officeDistrictID">
+                                                <option value="">写字楼战区</option>
+                                            </select>
                                         </div>
 
                                         <div class="layui-inline marginRight">
@@ -82,11 +90,18 @@
                                                 <option value="">板块</option>
                                             </select>
 
-                                            <div style="display: flex;"><p class="lableTop">地理片区：</p><p class="lableTop required-fields">（必填）</p></div>
-                                            <select class="selects" name="zoneID" id="zoneID" lay-verify="required"   lay-filter="zoneID">
-                                                <option value="">地理片区</option>
+                                            <div style="display: flex;"><p class="lableTop">住宅片区：</p></div>
+                                            <select class="selects" name="zoneID" id="zoneID"    lay-filter="zoneID">
+                                                <option value="">住宅片区</option>
                                             </select>
-
+                                            <div style="display: flex;"><p class="lableTop">工商铺片区：</p></div>
+                                            <select class="selects" name="shopZoneID" id="shopZoneID"    lay-filter="shopZoneID">
+                                                <option value="">工商铺片区</option>
+                                            </select>
+                                            <div style="display: flex;"><p class="lableTop">写字楼片区：</p></div>
+                                            <select class="selects" name="officeZoneID" id="officeZoneID"    lay-filter="officeZoneID">
+                                                <option value="">写字楼片区</option>
+                                            </select>
 
                                         </div>
                                     </div>
@@ -131,6 +146,11 @@
                                                 <option value="">房号规则</option>
                                             </select>
                                             </div>
+                                            <div style="display: flex;">
+                                                <p class="lableTop">竣工年代：</p>
+                                            </div>
+                                            <input type="text" name="completeYear" id="completeYear" placeholder=""
+                                                   class="layui-input  block-input"/>
                                         </div>
 
                                         <div class="layui-inline">
@@ -144,6 +164,9 @@
                                             <input type="text" id="estateExpert" name="estateExpert" placeholder=""
                                                    class="layui-input inputWidth block-input"/>
 
+                                            <p style="visibility: hidden" class="lableTop">占位：</p>
+                                            <input style="visibility: hidden" type="text" placeholder=""
+                                                   class="layui-input inputWidth block-input"/>
                                         </div>
                                     </div>
 

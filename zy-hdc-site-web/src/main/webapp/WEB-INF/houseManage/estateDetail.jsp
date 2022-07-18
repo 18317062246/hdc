@@ -28,7 +28,7 @@
                                 </el-col>
                                 <el-col :span="4">
                                     <div style="font-size: 12px;font-weight: bold;margin-top: 18px;">
-                                        <p>【{{ estateFrom.estateName }}】
+                                        <p>【{{ estateFrom.certName }}】
                                             <i class="el-icon-lock" v-if="estateFrom.isEstateImgLock" style="text-align: center;width: 21px;height: 17px;background-color: #FCBA70;border-radius: 4px"></i>
                                         </p>
                                     </div>
@@ -36,7 +36,7 @@
                             </el-row>
                             <el-row type="flex" style="font-size: 12px;color: #999999;">
                                 <el-col :span="10">
-                                    {{ estateFrom.districtName }}-{{ estateFrom.gscopeName }}/{{ estateFrom.detailAddress }}
+                                    {{ estateFrom.businessDistrictName }}-{{ estateFrom.zoneName }}/{{ estateFrom.detailAddress }}
                                 </el-col>
                                 <el-col :span="6">
                                     楼盘编号：{{ estateFrom.estateCode }}
@@ -47,7 +47,7 @@
                             <div class="sampleImg"><img :src="estateFrom.defaultImg.imgPath"></div>
                             <div class="middle-font">
                                 <div class="middle-one">
-                                    <div>楼盘产证名：{{ estateFrom.estateName }}</div>
+                                    <div>楼盘产证名：{{ estateFrom.certName }}</div>
                                     <div>首字母缩写：{{ estateFrom.estateNameFirstPY }}</div>
                                     <div>总户数：{{ estateFrom.propertyNumber }}</div>
                                     <div>房号规则：{{ estateFrom.roomNoRule }}</div>
@@ -56,7 +56,7 @@
                                               v-for="(item,index) in estateFrom.estatePeerCompanyEstates"
                                               :key="index"
                                               v-if="item.enumDescription=='行家楼盘'">
-                                            {{item.itemName}}：  {{item.peerEstate}}
+                                              {{item.peerEstate}}
                                         </span>
                                     </div>
                                 </div>
@@ -68,7 +68,13 @@
                                 </div>
                                 <div class="middle-three">
                                     <div>官网城区：{{ estateFrom.districtName}}</div>
-                                    <div>所属大盘：</div>
+                                    <div>所属大盘：
+                                        <span style="margin-right: 15px"
+                                              v-for="(item,index) in estateFrom.subEstateInfo"
+                                              :key="index">
+                                              {{item.estateName}}
+                                        </span>
+                                    </div>
                                     <div>物业用途：{{ estateFrom.propertyUsagesStr }}</div>
                                     <div>指导均价：{{ estateFrom.avgPrice }} 元/平</div>
                                 </div>
@@ -1121,7 +1127,9 @@
                 currentPage: 1,  // 当前页码
                 pageSize: 5,  // 每页显示的行数
                 buildingPoTotal: 0,
-                activeName: 'gkxx',
+                estateId: ${estateId},
+                isImage: ${isImage},
+                activeName: '',
                 hideUploadBtn: 0,
                 pickedIndex: 1,
                 menus: [],
@@ -1547,25 +1555,35 @@
         },
 
         mounted() {
-            // ArchitectureType	建筑类型
-            searchEnumItemByEnumName('ArchitectureType').then(res=>{
-                this.architectureTypes =res
-            });
-            // StairType	楼梯类型
-            searchEnumItemByEnumName('StairType').then(res=>{
-                this.stairTypes =res
-            });
-            // HeatingType	供暖类型
-            searchEnumItemByEnumName('HeatingType').then(res=>{
-                this.heatingTypes =res
-            });
-            searchEnumItemByEnumName('ArchitectureType').then(res=>{
-                this.architectureTypes =res
-            });
-            getNavigationForAPlus().then(res=>{
-                this.menus =res
-            });
             this.getEstateById()
+            if (this.isImage == 0) {
+                this.activeName = 'gkxx';
+                // ArchitectureType	建筑类型
+                searchEnumItemByEnumName('ArchitectureType').then(res=>{
+                    this.architectureTypes =res
+                });
+                // StairType	楼梯类型
+                searchEnumItemByEnumName('StairType').then(res=>{
+                    this.stairTypes =res
+                });
+                // HeatingType	供暖类型
+                searchEnumItemByEnumName('HeatingType').then(res=>{
+                    this.heatingTypes =res
+                });
+                searchEnumItemByEnumName('ArchitectureType').then(res=>{
+                    this.architectureTypes =res
+                });
+                getNavigationForAPlus().then(res=>{
+                    this.menus =res
+                });
+            } else {
+                this.activeName = 'lptp';
+                this.searchEstateImgApi(25);
+                this.radioEstateImage = '小区图';
+                searchEnumItemByEnumName('EstateImgType').then(res=>{
+                    this.estateImgTypeOptions =res
+                });
+            }
         },
 
         methods: {
@@ -2537,6 +2555,23 @@
                         });
                         break;
                     case 'gkxx':
+                        searchEnumItemByEnumName('ArchitectureType').then(res=>{
+                            this.architectureTypes =res
+                        });
+                        // StairType	楼梯类型
+                        searchEnumItemByEnumName('StairType').then(res=>{
+                            this.stairTypes =res
+                        });
+                        // HeatingType	供暖类型
+                        searchEnumItemByEnumName('HeatingType').then(res=>{
+                            this.heatingTypes =res
+                        });
+                        searchEnumItemByEnumName('ArchitectureType').then(res=>{
+                            this.architectureTypes =res
+                        });
+                        getNavigationForAPlus().then(res=>{
+                            this.menus =res
+                        });
                         break;
                     case 'dtxl':
                         this.searchLineType();
@@ -2752,11 +2787,19 @@
                 window.open(filePath);
             },
             beforeFileUpload(file) {
+                const isData = this.tableEstateFileData.length == 0
+                if (!isData) {
+                    this.$message.error('楼书只能上传一个文件!');
+                }
+                const isPDF = file.type === 'application/pdf';
+                if (!isPDF) {
+                    this.$message.error('上传文件只能是 PDF 格式!');
+                }
                 const isLt6M = file.size / 1024 / 1024 <= 6
                 if (!isLt6M) {
                     this.$message.error('上传文件大小不能超过 6MB!');
                 }
-                return isLt6M
+                return isLt6M && isPDF && isData
             },
             handleRemove(file, fileList) {
                 console.log(file, fileList);

@@ -470,10 +470,10 @@
         AND [CityId] = #{cityId}
          </if>
         <if test="estateName!=null and estateName!='' ">
-            AND  (EstateName LIKE '%'+ #{estateName} + '%' OR  [EstateNameFullPY] LIKE '%'+ #{estateName} + '%' OR [EstateNameFirstPY] LIKE '%'+ #{estateName}+ '%' OR [EstateAlias] LIKE '%' + #{estateName}+ '%')
+            AND (EstateName LIKE '%'+ #{estateName} + '%')
         </if>
         <if test="certName!=null and certName!='' ">
-            AND  (CertName LIKE #{estateName}+ '%' OR [CertNameFullPY] LIKE #{estateName}+ '%' OR [CertNameFirstPY] LIKE #{estateName}+ '%')
+            AND (CertName LIKE #{certName}+ '%')
         </if>
         <if test="detailAddress!=null and detailAddress!='' ">
             AND DetailAddress LIKE #{detailAddress}+ '%'
@@ -1092,6 +1092,6 @@
   </select>
   <select id="getSubEstateByParentId" resultType="com.hdc.entity.po.estate.SimpleEstatePo"  parameterType="java.lang.Integer">
     <include refid="selectFromEstate"></include>
-    WHERE E.ParentEstateID = #{value}
+    WHERE E.EstateID = #{value}
   </select>
 </mapper>

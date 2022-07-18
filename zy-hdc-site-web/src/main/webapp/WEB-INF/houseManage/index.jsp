@@ -94,7 +94,7 @@
                             <el-table :data="estateTableData" stripe style="width: 100%" size="mini">
                                 <el-table-column prop="estateName" label="楼盘名称">
                                     <template slot-scope="scope">
-                                        <el-button type="text" size="mini" @click="getEstateById(scope.row.estateID)">
+                                        <el-button type="text" size="mini" @click="getEstateById(scope.row.estateID, 0)">
                                             {{scope.row.estateName}}
                                         </el-button>
                                     </template>
@@ -104,11 +104,11 @@
                                 <el-table-column prop="detailAddress" label="地址"></el-table-column>
                                 <el-table-column prop="propertyUsagesStr" label="物业用途"></el-table-column>
                                 <el-table-column prop="buildingNum" label="栋座数"></el-table-column>
-                                <el-table-column prop="houseNum" label="总户数"></el-table-column>
+                                <el-table-column prop="propertyNumber" label="总户数"></el-table-column>
                                 <el-table-column prop="imgNum" label="照片">
                                     <template slot-scope="scope">
-                                        <el-button type="text" size="mini" @click="searchEstateImgApi(scope.row.estateID)">
-                                            {{scope.row.imgNum}}
+                                        <el-button type="text" size="mini" @click="getEstateById(scope.row.estateID, 1)">
+                                            {{Number(scope.row.imgNum) + Number(scope.row.houseTypeImgNum)}}
                                         </el-button>
                                     </template>
                                 </el-table-column>
@@ -289,8 +289,8 @@
                     },
                 );
             },
-            getEstateById(estateId) {
-                window.open('/estatemanage/estatedetail?estateId='+estateId);
+            getEstateById(estateId, isImage) {
+                window.open('/estatemanage/estatedetail?estateId='+estateId+'&isImage='+isImage);
             },
             getAllBusinessDistrict() {
                 let datas = {

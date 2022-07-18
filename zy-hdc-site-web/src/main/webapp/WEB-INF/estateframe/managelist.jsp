@@ -28,23 +28,43 @@
                             </select>
                         </div>
                         <div class="layui-inline selects-div-middle" >
-                            <select class="selects" name="selectDistrict" id="selectDistrict" lay-verify="" lay-filter="selectDistrict">
-                                <option value="">官网行政区</option>
-                            </select>
-                        </div>
-                        <div class="layui-inline selects-div-large" >
-                            <select class="selects" name="selectGscope" id="selectGscope" lay-verify="" lay-filter="selectGscope">
-                                <option value="">板块</option>
-                            </select>
-                        </div>
-                        <div class="layui-inline selects-div-middle" >
-                            <select class="selects" name="selectWebDistrict" id="selectWebDistrict" lay-verify="" lay-filter="selectWebDistrict">
+                            <select  name="selectDistrict" id="selectDistrict" lay-verify="" lay-filter="selectDistrict">
                                 <option value="">行政区</option>
                             </select>
                         </div>
+                        <div class="layui-inline selects-div-middle" >
+                            <select  name="selectGscope" id="selectGscope" lay-verify="" lay-filter="selectGscope">
+                                <option value="">板块</option>
+                            </select>
+                        </div>
                         <div class="layui-inline selects-div-large" >
-                            <select class="selects" name="selectZone" id="selectZone" lay-verify="" lay-filter="selectZone">
-                                <option value="">地理片区</option>
+                            <select  name="selectWebDistrict" id="selectWebDistrict" lay-verify="" lay-filter="selectWebDistrict">
+                                <option value="">住宅战区</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div-large" >
+                            <select  name="selectZone" id="selectZone" lay-verify="" lay-filter="selectZone">
+                                <option value="">住宅片区</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div-large" >
+                            <select  name="selectShopDistrict" id="selectShopDistrict" lay-verify="" lay-filter="selectShopDistrict">
+                                <option value="">工商铺战区</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div-large" >
+                            <select  name="selectShopZone" id="selectShopZone" lay-verify="" lay-filter="selectShopZone">
+                                <option value="">工商铺片区</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div-large" >
+                            <select  name="selectOfficeDistrict" id="selectOfficeDistrict" lay-verify="" lay-filter="selectOfficeDistrict">
+                                <option value="">写字楼战区</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div-large" >
+                            <select  name="selectOfficeZone" id="selectOfficeZone" lay-verify="" lay-filter="selectOfficeZone">
+                                <option value="">写字楼片区</option>
                             </select>
                         </div>
                         <div class="layui-inline selects-div-middle"  >
@@ -83,10 +103,14 @@
                             <tr>
                                 <th>楼盘名称</th>
                                 <th>城市</th>
-                                <th>官网行政区</th>
-                                <th>板块</th>
                                 <th>行政区</th>
-                                <th>地理片区</th>
+                                <th>板块</th>
+                                <th>住宅战区</th>
+                                <th>住宅片区</th>
+                                <th>工商铺战区</th>
+                                <th>工商铺片区</th>
+                                <th>写字楼战区</th>
+                                <th>写字楼片区</th>
                                 <th>地址</th>
                                 <th>类型</th>
                                 <th>栋座数</th>
@@ -151,10 +175,15 @@
             <tr>
                 <td><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">{{= estateName}}</a></td>
                 <td>{{= cityName}}</td>
-                <td>{{= districtName}}</td>
-                <td>{{= gscopeName}}</td>
-                <td>{{= businessDistrictName}}</td>
-                <td>{{= businessZoneName}}</td>
+                    <td>{{= districtName}}</td>
+                    <td>{{= gscopeName}}</td>
+                    <td>{{= businessDistrictName}}</td>
+                    <td>{{= businessZoneName}}</td>
+
+                    <td>{{= shopDistrictName}}</td>
+                    <td>{{= shopZoneName}}</td>
+                    <td>{{= officeDistrictName}}</td>
+                    <td>{{= officeZoneName}}</td>
                 <td>{{= detailAddress}}</td>
                 <td>{{= type}}</td>
                 <td><a  class='edit' target=”_blank” href="/hdc/estateframe/building/manage/list?estateID={{= estateID}}">{{= buildingNum}}</a></td>

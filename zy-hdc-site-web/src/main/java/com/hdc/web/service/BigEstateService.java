@@ -47,6 +47,11 @@ public class BigEstateService {
         queryCommunityInfoListRequest.setEstateName(ConvertUtils.CheckString(queryCommunityInfoListRequest.getEstateName()));
         queryCommunityInfoListRequest.setGscopeID(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getGscopeID()));
         queryCommunityInfoListRequest.setParentEstateID(ConvertUtils.CheckIntNull(queryCommunityInfoListRequest.getParentEstateID()));
+
+        queryCommunityInfoListRequest.setOfficeDistrictID(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getOfficeDistrictID()));
+        queryCommunityInfoListRequest.setOfficeZoneID(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getOfficeZoneID()));
+        queryCommunityInfoListRequest.setShopDistrictID(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getShopDistrictID()));
+        queryCommunityInfoListRequest.setShopZoneID(ConvertUtils.CheckInt(queryCommunityInfoListRequest.getShopZoneID()));
         DataResult<PageInfo<EstatePo>> result =new DataResult<>();
         //result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_SEARCHESTATE, queryCommunityInfoListRequest, result.getClass());
         result = estateDubboService.searchEstate(queryCommunityInfoListRequest);
@@ -93,6 +98,12 @@ public class BigEstateService {
             estatePo.setParentEstateID(view.getParentEstateID());
             estatePo.setIsBigEstate(view.getIsBigEstate());
 
+            estatePo.setShopDistrictID(view.getShopDistrictID());
+            estatePo.setShopZoneID(view.getShopZoneID());
+            estatePo.setOfficeDistrictID(view.getOfficeDistrictID());
+            estatePo.setOfficeZoneID(view.getOfficeZoneID());
+
+            estatePo.setCompletedYear(view.getCompleteYear());
             estatePo.setCertName(view.getCertName());
             estatePo.setEstateWebName(view.getWebEstateName());
             estatePo.setAvgPrice(view.getAvgPrice());

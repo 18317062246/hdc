@@ -105,7 +105,7 @@ public class EstateController {
     }
 
     @GetMapping("estatedetail")
-    public String getEstateById(@RequestParam("estateId") Integer estateId, Model model) {
+    public String getEstateById(@RequestParam("estateId") Integer estateId, @RequestParam("isImage") Integer isImage, Model model) {
         VerifyPermissionsRequest verifyPermissionsRequest = new VerifyPermissionsRequest();
         String codes = "hdc.estate.manager.information.edit," +
                 "hdc.estate.manager.infrastructure.edit," +
@@ -118,6 +118,7 @@ public class EstateController {
         verifyPermissionsRequest.setCodes(Arrays.asList(codes.split(",")));
         DataResult<HashMap<String, Boolean>> dataResult = authorizedUserDubboService.verifyPermissions(verifyPermissionsRequest);
         model.addAttribute("estateId", estateId);
+        model.addAttribute("isImage", isImage);
         if (dataResult.getResultNo() == 0) {
             model.addAttribute("verifyPermissions", JSON.toJSON(dataResult.getResult()));
         }

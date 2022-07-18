@@ -186,6 +186,10 @@ public class ConvertUtils {
             view.setGscopeName(model.getGscopeName());
             view.setCityName(model.getCityName());
 
+            view.setOfficeDistrictName(model.getOfficeDistrictName());
+            view.setOfficeZoneName(model.getOfficeZoneName());
+            view.setShopDistrictName(model.getShopDistrictName());
+            view.setShopZoneName(model.getShopZoneName());
             return view;
         };
         PagingResult<CommunityInfoView> pagingResult = DataResultPageInfoToPagingResult(dataResult, callbackFunction);
@@ -286,6 +290,7 @@ public class ConvertUtils {
             view.setEstateName(model.getEstateName());
             view.setCertName(model.getCertName());
             view.setDistrictName(model.getDistrictName());
+            view.setCompleteYear(model.getCompletedYear());
             view.setBusinessDistrictName(model.getBusinessDistrictName());
             view.setZoneName(model.getZoneName());
             view.setEstateCode(model.getEstateCode());
@@ -315,6 +320,11 @@ public class ConvertUtils {
             view.setEstateExpert(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"链家"));
             view.setSubEstateIds(model.getSubEstateInfo()==null?null:model.getSubEstateInfo().stream().map(t->t.estateID).collect(Collectors.toList()));
             view.setSubEstateInfo(model.getSubEstateInfo());
+
+            view.setOfficeDistrictID(model.getOfficeDistrictID());
+            view.setOfficeZoneID(model.getOfficeZoneID());
+            view.setShopDistrictID(model.getShopDistrictID());
+            view.setShopZoneID(model.getShopZoneID());
 
             return view;
         };

@@ -5,9 +5,13 @@ var tempTotalCount = -1;
 var tempCityID = "";
 var tempDistrictID = "";
 var tempWebDistrictID = "";
+var tempShopDistrictID="";
+var tempOfficeDistrictID="";
 
-var cityIDStr="selectCity",districtIDStr="selectDistrict",webDistrictIDStr="selectWebDistrict",zoneIDStr="selectZone",gscopeIDStr="selectGscope";
+
 $(function () {
+    listPageInit();
+
     verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
     var estateID = getQueryString("estateID");
     bindCity(false,440300,$("select[name='selectCity']")[0],true);
@@ -92,8 +96,13 @@ $(function () {
         form.on("select(selectCity)", function (data) {
             var isCheck= bindDistrict(true, data.value , null,$("select[name='selectDistrict']")[0]);
             bindWebDistrict(isCheck, data.value, null,$("select[name='selectWebDistrict']")[0]);
+            bindShopDistrict(isCheck, data.value, null,$("select[name='selectShopDistrict']")[0]);
+            bindOfficeDistrict(isCheck, data.value, null,$("select[name='selectOfficeDistrict']")[0]);
+
             bindGscope(true, isCheck?$("#selectDistrict").val():"", null,$("select[name='selectGscope']")[0]);
             bindBusinessZone(true, isCheck?$("#selectWebDistrict").val():"", null,$("select[name='selectZone']")[0]);
+            bindShopZone(true, isCheck?$("#selectShopDistrict").val():"", null,$("select[name='selectShopZone']")[0]);
+            bindOfficeZone(true, isCheck?$("#selectOfficeDistrict").val():"", null,$("select[name='selectOfficeZone']")[0]);
         });
 
 
@@ -105,6 +114,13 @@ $(function () {
             bindBusinessZone(true, data.value, null,$("select[name='selectZone']")[0]);
         });
 
+        form.on("select(selectShopDistrict)", function (data) {
+            bindShopZone(true, data.value, null,$("select[name='selectShopZone']")[0]);
+        });
+
+        form.on("select(selectOfficeDistrict)", function (data) {
+            bindOfficeZone(true, data.value, null,$("select[name='selectOfficeZone']")[0]);
+        });
     });
 })
 
@@ -234,6 +250,11 @@ var queryEstateFrameInfoList= function (data,first,callback) {
             propertyUsages.push(propertyUsageID)
         }
 
+        var selectShopDistrict=$("#selectShopDistrict").val();
+        var selectShopZone=$("#selectShopZone").val();
+        var selectOfficeDistrict=$("#selectOfficeDistrict").val();
+        var selectOfficeZone=$("#selectOfficeZone").val();
+
         var request={
             "pageIndex": pageIndex,
             "pageSize": pageSize,
@@ -245,6 +266,10 @@ var queryEstateFrameInfoList= function (data,first,callback) {
             "propertyUsageID": propertyUsageID,
             "propertyUsages":propertyUsages,
             "parentEstateID":estateID,
+            "shopDistrictID":selectShopDistrict,
+            "shopZoneID":selectShopZone,
+            "officeDistrictID":selectOfficeDistrict,
+            "officeZoneID":selectOfficeZone,
             "isBigEstate":false
         };
         var lockID = $("#selectLock").val();
