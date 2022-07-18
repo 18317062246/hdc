@@ -2,6 +2,7 @@ package com.hdc.service.dao.baseInfo;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.hdc.entity.po.baseInfo.ErrorLogPo;
+import com.hdc.entity.po.baseInfo.InterfaceVisitPo;
 import com.hdc.service.mapper.ErrorLogMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -17,8 +18,15 @@ public  class ErrorLogDao {
 
     /**
      * 添加错误日志
-     * */
-    public Integer addErrorLog(ErrorLogPo po){
+     */
+    public Integer addErrorLog(ErrorLogPo po) {
         return errorLogMapper.addErrorLog(po);
+    }
+
+    /**
+     * 添加请求日志
+     **/
+    public Integer addInterfaceVisit(InterfaceVisitPo po) {
+        return errorLogMapper.addInterfaceVisit(po);
     }
 }
