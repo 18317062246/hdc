@@ -10,7 +10,6 @@
     <script type="text/javascript" charset="utf-8" src="/static/ueditor/ueditor.all.js"></script>
     <script type="text/javascript" charset="utf-8" src="/static/ueditor/lang/zh-cn/zh-cn.js"></script>
 </head>
-</head>
 
 <body>
 <div id="estateDetail">
@@ -998,7 +997,6 @@
                                             :limit="1"
                                             :http-request="this.uploadImageType == 1 ? httpImageRequest : httpEstateImageRequest"
                                             :before-upload="beforeImageUpload"
-                                    <%-- :class="{'hide': hideUploadBtn}"--%>
                                             :file-list="fileList"
                                             :on-change="handleEditChange"
                                             :auto-upload="false">
@@ -2843,7 +2841,7 @@
                 let ue = UE.getEditor('editor',{
                     autoFloatEnabled: false, //是否保持toolbar位置不动
                     elementPathEnabled: false, //是否启用元素路径，默认是true显示
-                    initialFrameWidth: 900,
+                    initialFrameWidth: 800,
                     toolbars:[[
                         'source', //源代码
                         'undo', //撤销

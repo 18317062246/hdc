@@ -320,7 +320,7 @@ public class ConvertUtils {
             view.setEstateExpert(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"链家"));
             view.setSubEstateIds(model.getSubEstateInfo()==null?null:model.getSubEstateInfo().stream().map(t->t.estateID).collect(Collectors.toList()));
             view.setSubEstateInfo(model.getSubEstateInfo());
-
+            view.setFloorHeightType(model.getFloorHeightType());
 
             view.setOfficeDistrictID(model.getOfficeDistrictID());
             view.setOfficeZoneID(model.getOfficeZoneID());
