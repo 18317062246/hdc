@@ -1,6 +1,7 @@
 package com.hdc.service.service.baseInfo;
 
 import com.hdc.entity.po.baseInfo.ErrorLogPo;
+import com.hdc.entity.po.baseInfo.InterfaceVisitPo;
 import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.dao.baseInfo.ErrorLogDao;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,4 +40,24 @@ public class ErrorLogService {
         po.setCityCode(serviceAppConfig.cityId.toString());
         return errorLogDao.addErrorLog(po);
     }
+
+    /**
+     * 添加请求日志
+     **/
+    public Integer addInterfaceVisit(InterfaceVisitPo po) {
+        String ip = "";
+        String machineName = "";
+        try {
+            InetAddress ip4 = Inet4Address.getLocalHost();
+            machineName = ip4.getHostName();
+            ip = ip4.getHostAddress();
+        } catch (UnknownHostException e) {
+
+        }
+        po.setClientIP(ip);
+        po.setMachineName(machineName);
+        po.setCityCode(serviceAppConfig.cityId.toString());
+        return errorLogDao.addInterfaceVisit(po);
+    }
+
 }

@@ -22,4 +22,28 @@
                 , #{cityCode}
             )
     </insert>
+    <insert id="addInterfaceVisit" parameterType="com.hdc.entity.po.baseInfo.InterfaceVisitPo" >
+        INSERT INTO [dbo].[LOG_InterfaceVisit]
+        ([FullName]
+            ,[Request]
+            ,[Response]
+            ,[MethodName]
+            ,[Status]
+            ,[Message]
+            ,[CreateTime]
+            ,[ClientIP]
+            ,[MachineName]
+            ,[CityCode])
+        VALUES
+            (#{fullName}
+                ,#{request}
+                ,#{response}
+                ,#{methodName}
+                ,#{status}
+                ,#{message}
+                , getdate()
+                ,#{clientIP}
+                ,#{machineName}
+                ,#{cityCode})
+    </insert>
 </mapper>

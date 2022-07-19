@@ -651,4 +651,7 @@ CREATE TABLE [dbo].[CFG_AnjukeToken](
 ) ON [PRIMARY]
 
 GO
-																					
+
+
+--修改异常
+ALTER TABLE  [dbo].[LOG_ErrorLog]  ALTER COLUMN [Exception] varchar(MAX)   NULL
