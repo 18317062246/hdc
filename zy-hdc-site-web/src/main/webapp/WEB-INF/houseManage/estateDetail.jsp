@@ -500,8 +500,8 @@
                                         </el-table-column>
                                         <el-table-column prop="completeYear" label="竣工年代"></el-table-column>
                                         <el-table-column prop="stairTypeName" label="楼梯类型"></el-table-column>
-                                        <el-table-column prop="airConditioningOpenTime" label="空调开放时间"></el-table-column>
-                                        <el-table-column prop="airFeeDesc" label="空调加班费"></el-table-column>
+                                        <el-table-column prop="airConditioningOpenTimeStr" label="空调开放时间"></el-table-column>
+                                        <el-table-column prop="airFeeDescStr" label="空调加班费"></el-table-column>
                                         <el-table-column prop="roomNumber" label="房间"></el-table-column>
                                         <el-table-column prop="schoolNameStr" label="对口学校"></el-table-column>
                                     </el-table>
@@ -841,7 +841,7 @@
                             </div>
                         </el-dialog>
                         <el-dialog :close-on-click-modal="false" :title="buildingForm.buildingName" :visible.sync="buildingDetailInfoVisible" width="70%">
-                            <el-table :data="tableBuildingDetailData" stripe style="width: 100%" size="mini">
+                            <el-table fit :data="tableBuildingDetailData" stripe style="width: 100%" size="mini">
                                 <el-table-column prop="floorName" label="楼层"></el-table-column>
                                 <el-table-column prop="propertyUsageStr" label="物业用途"></el-table-column>
                                 <el-table-column prop="floorDESC" label="描述"></el-table-column>
@@ -855,8 +855,8 @@
                                 <el-table-column prop="propertyRightYears" label="产权年限"></el-table-column>
                                 <el-table-column prop="waterType" label="用水类型"></el-table-column>
                                 <el-table-column prop="electricityType" label="用电类型"></el-table-column>
-                                <el-table-column prop="airConditioningOpenTimeStr" label="空调开放时间"></el-table-column>
-                                <el-table-column prop="airFeeDescStr" label="空调加班费"></el-table-column>
+                                <el-table-column prop="airConditioningOpenTime" label="空调开放时间"></el-table-column>
+                                <el-table-column prop="airFeeDesc" label="空调加班费"></el-table-column>
                                 <el-table-column fixed="right" label="操作" width="100">
                                     <template slot-scope="scope">
                                         <el-button type="text" size="mini" @click="editBuildingFloor(scope.row.floorID)">编辑</el-button>
@@ -938,8 +938,20 @@
                                         </el-form-item>
                                     </el-col>
                                     <el-col>
-                                        <el-form-item label="空调加班费">
-                                            <el-input v-model="buildingFloorForm.airFeeDesc"></el-input>
+                                        <el-form-item label="空调计费方式">
+                                            <div style="display: flex">
+                                                <el-select v-model="estateFrom.uplinkInfo.airFeeType" clearable placeholder="请选择" style="width: 40%;margin-right: 5px">
+                                                    <el-option
+                                                            v-for="item in airFeeTypeOptions"
+                                                            :key="item.itemID"
+                                                            :label="item.itemName"
+                                                            :value="item.itemID">
+                                                    </el-option>
+                                                </el-select>
+                                                <el-input type="number" min="0" v-model="buildingFloorForm.airFeeDesc" style="width: 60%">
+                                                    <template slot="append">元/度</template>
+                                                </el-input>
+                                            </div>
                                         </el-form-item>
                                     </el-col>
                                 </el-row>
@@ -2364,6 +2376,7 @@
                                 duration: 800,
                                 onClose:()=> {
                                     this.buildingFloorInfoVisible = false;
+                                    this.searchBuildingFloor(formName.buildingID, this.buildingForm.buildingName);
                                 }
                             });
                         } else {
@@ -2522,6 +2535,10 @@
                 switch (this.activeName) {
                     case 'dzxx':
                         this.searchBuildingApi();
+                        // AirFeeType 空调计费方式
+                        searchEnumItemByEnumName('AirFeeType').then(res=>{
+                            this.airFeeTypeOptions =res
+                        });
                         break;
                     case 'jcss':
                         // PropertyLevel	物业等级
