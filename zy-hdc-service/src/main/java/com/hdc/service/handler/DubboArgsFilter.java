@@ -104,19 +104,21 @@ public class DubboArgsFilter implements Filter {
             visitPo.setFullName(serviceInterface);
             visitPo.setMethodName(methodName);
             try {
-                visitPo.setMessage(JSON.toJSONString(invocation.getArguments()));
+                visitPo.setRequest(JSON.toJSONString(invocation.getArguments()));
                 if (result.getValue() == null) {
-                    visitPo.setResponse(result.getException().toString());
+                    visitPo.setMessage(result.getException().toString());
+                    visitPo.setStatus("500");
                 } else {
                     visitPo.setResponse(JSON.toJSONString(result.getValue()));
+                    visitPo.setStatus("200");
                 }
             } catch (Exception ex) {
-
+                log.error(ex.getMessage());
             }
             try {
                 errorLogService.addInterfaceVisit(visitPo);
             } catch (Exception ex) {
-
+                log.error("addInterfaceVisit" + ex.getMessage());
             }
             if (result.hasException() && GenericService.class != invoker.getInterface()) {
                 //记录错误日志
@@ -137,7 +139,7 @@ public class DubboArgsFilter implements Filter {
                 errorLogService.addErrorLog(po);
             }
         } catch (Exception ex1) {
-            log.info(ex1.getMessage());
+            log.error("addErrorLog" + ex1.getMessage());
         }
         return result;
     }
