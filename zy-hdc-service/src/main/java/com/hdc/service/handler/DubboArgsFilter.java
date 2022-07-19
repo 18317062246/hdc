@@ -7,6 +7,7 @@ import com.alibaba.fastjson.JSON;
 import com.hdc.config.JwtInitProperties;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.po.baseInfo.ErrorLogPo;
+import com.hdc.entity.po.baseInfo.InterfaceVisitPo;
 import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.service.baseInfo.ErrorLogService;
 import com.hdc.service.utils.AuthUserUtils;
@@ -31,7 +32,11 @@ public class DubboArgsFilter implements Filter {
     private static List<String> returnUrl = Arrays.asList("IAuthorizedUserDubboService.login");
     private static volatile JwtInitProperties jwtInitProperties;
     private static volatile ServiceAppConfig serviceAppConfig;
-    private static Object object=new Object();
+    private static volatile ErrorLogService errorLogService;
+
+
+    private static Object object = new Object();
+
     @Override
     public Result invoke(Invoker<?> invoker, Invocation invocation) throws RpcException {
         if (jwtInitProperties == null) {
@@ -45,6 +50,13 @@ public class DubboArgsFilter implements Filter {
             synchronized (object) {
                 if (serviceAppConfig == null) {
                     serviceAppConfig = (ServiceAppConfig) SpringUtil.getBean(ServiceAppConfig.class);
+                }
+            }
+        }
+        if (errorLogService == null) {
+            synchronized (object) {
+                if (errorLogService == null) {
+                    errorLogService = (ErrorLogService) SpringUtil.getBean(ErrorLogService.class);
                 }
             }
         }
@@ -86,8 +98,28 @@ public class DubboArgsFilter implements Filter {
 
     private Result invokerHandler(Result result, Invoker<?> invoker, Invocation invocation) {
         try {
+            InterfaceVisitPo visitPo = new InterfaceVisitPo();
             String serviceInterface = invoker.getUrl().getServiceInterface();
             String methodName = invocation.getMethodName();
+            visitPo.setFullName(serviceInterface);
+            visitPo.setMethodName(methodName);
+            try {
+                visitPo.setRequest(JSON.toJSONString(invocation.getArguments()));
+                if (result.getValue() == null) {
+                    visitPo.setMessage(result.getException().toString());
+                    visitPo.setStatus("500");
+                } else {
+                    visitPo.setResponse(JSON.toJSONString(result.getValue()));
+                    visitPo.setStatus("200");
+                }
+            } catch (Exception ex) {
+                log.error(ex.getMessage());
+            }
+            try {
+                errorLogService.addInterfaceVisit(visitPo);
+            } catch (Exception ex) {
+                log.error("addInterfaceVisit" + ex.getMessage());
+            }
             if (result.hasException() && GenericService.class != invoker.getInterface()) {
                 //记录错误日志
                 Throwable exception = result.getException();
@@ -104,11 +136,10 @@ public class DubboArgsFilter implements Filter {
                     po.setRequest("不可识别");
                 }
                 po.setOperationName(serviceInterface + "." + methodName);
-                ErrorLogService errorLogService = (ErrorLogService) SpringUtil.getBean(ErrorLogService.class);
                 errorLogService.addErrorLog(po);
             }
         } catch (Exception ex1) {
-            log.info(ex1.getMessage());
+            log.error("addErrorLog" + ex1.getMessage());
         }
         return result;
     }

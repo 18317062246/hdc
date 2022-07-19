@@ -35,7 +35,7 @@ public class HouseController {
     public void addEstate() {
         AddHouseRequest request=new AddHouseRequest();
         HousePo po=new HousePo();
-        po.setBuildingID(283919l);
+        po.setBuildingID(61l);
         po.setRoomNo("9223");
         po.setFloor(1);
         po.setFloorName("1");

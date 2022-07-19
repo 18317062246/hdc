@@ -285,6 +285,14 @@ public class HouseService {
         if (building == null) {
             throw new RuntimeException(ResultCode.BuildingNotFound.getCode().toString());
         }
+        //车位验证
+        List<EnumItemPo> filterCheWeiEnum = listEnumItem.stream().filter(x -> x.getItemName().equals("车位")).collect(Collectors.toList())
+                .stream().filter(y -> y.getItemID().equals(building.getBuildingType())).collect(Collectors.toList());
+        if (CollectionUtils.isEmpty(filterCheWeiEnum)) {
+            if (buildingFloorDao.getByBuildingIdCount(building.getBuildingID()) == 0) {
+                throw new RuntimeException(ResultCode.BuildingFloorNotExists.getCode().toString());
+            }
+        }
         //获取楼盘
         EstatePo estate = estateDao.getById(building.getEstateID());
         if (estate == null) {
@@ -313,7 +321,7 @@ public class HouseService {
             List<EnumItemPo> roomNoRuleItems = roomNoRuleListEnumItem.stream().filter(x -> x.getItemID().equals(finalRoomNoRule)).collect(Collectors.toList());
             EnumItemPo roomNoRuleItem = null;
             if (CollectionUtils.isEmpty(roomNoRuleItems)) {
-                throw new RuntimeException(ResultCode.EstateRoomNoRuleNotExists.getCode().toString());
+                throw new RuntimeException(ResultCode.BuildingRoomNoRuleNotExists.getCode().toString());
             }
             roomNoRuleItem = roomNoRuleItems.get(0);
             if ((dto.getIsSpecialRoomNo() == null || dto.getIsSpecialRoomNo() == false)
@@ -398,6 +406,15 @@ public class HouseService {
         if (building == null) {
             throw new RuntimeException(ResultCode.BuildingNotFound.getCode().toString());
         }
+
+        //车位验证
+        List<EnumItemPo> filterCheWeiEnum = listEnumItem.stream().filter(x -> x.getItemName().equals("车位")).collect(Collectors.toList())
+                .stream().filter(y -> y.getItemID().equals(building.getBuildingType())).collect(Collectors.toList());
+        if (CollectionUtils.isEmpty(filterCheWeiEnum)) {
+            if (buildingFloorDao.getByBuildingIdCount(building.getBuildingID()) == 0) {
+                throw new RuntimeException(ResultCode.BuildingFloorNotExists.getCode().toString());
+            }
+        }
         //获取楼盘
         EstatePo estate = estateDao.getById(building.getEstateID());
         if (estate == null) {
@@ -438,7 +455,7 @@ public class HouseService {
 
                 EnumItemPo roomNoRuleItem = null;
                 if (CollectionUtils.isEmpty(roomNoRuleItems)) {
-                    throw new RuntimeException(ResultCode.EstateRoomNoRuleNotExists.getCode().toString());
+                    throw new RuntimeException(ResultCode.BuildingRoomNoRuleNotExists.getCode().toString());
                 }
                 roomNoRuleItem = roomNoRuleItems.get(0);
                 if ((dto.getIsSpecialRoomNo() == null || dto.getIsSpecialRoomNo() == false)
@@ -913,6 +930,19 @@ public class HouseService {
         BuildingPo building = buildingDao.getById(buildingId);
         if (building == null) {
             throw new RuntimeException(ResultCode.BuildingNotFound.getCode().toString());
+        }
+
+        //获取栋座类型对象（住宅）
+        EnumItemCriteria enumItemCriteria = new EnumItemCriteria();
+        enumItemCriteria.setEnumName(HDCEnumConstants.BUILDING_TYPE);
+        List<EnumItemPo> listEnumItem = enumItemDao.searchByCriteria(enumItemCriteria);
+        //车位验证
+        List<EnumItemPo> filterCheWeiEnum = listEnumItem.stream().filter(x -> x.getItemName().equals("车位")).collect(Collectors.toList())
+                .stream().filter(y -> y.getItemID().equals(building.getBuildingType())).collect(Collectors.toList());
+        if (CollectionUtils.isEmpty(filterCheWeiEnum)) {
+            if (buildingFloorDao.getByBuildingIdCount(building.getBuildingID()) == 0) {
+                throw new RuntimeException(ResultCode.BuildingFloorNotExists.getCode().toString());
+            }
         }
         List<String> logList = new ArrayList<>();
         houses.forEach(x -> {

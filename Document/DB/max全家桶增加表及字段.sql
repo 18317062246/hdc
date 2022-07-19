@@ -651,4 +651,11 @@ CREATE TABLE [dbo].[CFG_AnjukeToken](
 ) ON [PRIMARY]
 
 GO
-																					
+
+
+--修改异常
+ALTER TABLE  [dbo].[LOG_ErrorLog]  ALTER COLUMN [Exception] varchar(MAX)   NULL
+ALTER TABLE  LOG_InterfaceVisit  ALTER COLUMN Message varchar(MAX)   NULL
+ALTER TABLE  LOG_InterfaceVisit  ALTER COLUMN MethodName varchar(100)   NULL
+ALTER TABLE  LOG_InterfaceVisit  ALTER COLUMN Request  varchar(MAX)   NULL
+ALTER TABLE  LOG_InterfaceVisit  ALTER COLUMN Response varchar(MAX)   NULL
