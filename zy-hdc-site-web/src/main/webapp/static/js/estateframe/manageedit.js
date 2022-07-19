@@ -49,6 +49,16 @@ $(function () {
             }
 
             console.log(parseInt(values),"11111");
+
+            var estateAlias=""
+            $(".estateAlias").each(function (index,item) {
+                estateAlias+=$(item).val()+','
+            })
+            if(estateAlias!==""){
+                estateAlias=estateAlias.substring(0,estateAlias.length-1)
+            }
+            data.field["estateAlias"]=estateAlias;
+
             console.log(data.field);
             buttonConfirmAjax($("#manageEdit"), function (callback) {
                 ajaxDataResult($, "/bigestate/detail/edit", data.field, function (data) {
@@ -88,9 +98,29 @@ $(function () {
     });
 })
 
+var plusEstateAlias=function () {
+    $(".estateAliasHtml").after($("#estateAliasTmpl").tmpl());
+}
+
+var reduceEstateAlias=function (e) {
+    console.log(e)
+    $(e).parent().remove();
+}
+
 var renderCommunityDetail = function (data) {
     $("#estateName").val(data.result.estateName);
-    $("#estateAlias").val(data.result.estateAlias);
+
+    var estateAliaslist= data.result.estateAlias.split(',');
+    $(estateAliaslist).each(function (index,item) {
+        if (index > 0) {
+            plusEstateAlias();
+        }
+    })
+    $(".estateAlias").each(function (index,item) {
+        $(item).val(estateAliaslist[index])
+    })
+
+    //$("#estateAlias").val(data.result.estateAlias);
     $("#detailAddress").val(data.result.detailAddress);
     $("#landNumber").val(data.result.landNumber);
     bindCity(false, data.result.cityID,$("select[name='cityID']")[0]);
@@ -104,7 +134,17 @@ var renderCommunityDetail = function (data) {
 var render=function (data){
     $(document).attr("title",data.result.estateName+$(document).attr("title"));
 
-    $("#estateAlias").val(data.result.estateAlias);
+
+    var estateAliaslist= data.result.estateAlias.split(',');
+    $(estateAliaslist).each(function (index,item) {
+        if (index > 0) {
+            plusEstateAlias();
+        }
+    })
+    $(".estateAlias").each(function (index,item) {
+        $(item).val(estateAliaslist[index])
+    })
+    //$("#estateAlias").val(data.result.estateAlias);
     $("#webEstateName").val(data.result.webEstateName);
     $("#estateName").val(data.result.estateName);
     $("#propertyUsage").val(data.result.propertyUsage);

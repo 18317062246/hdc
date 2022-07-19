@@ -113,10 +113,13 @@
                                         <input id="certName" name="certName" type="text" placeholder=""
                                                class="layui-input block-input"/>
                                     </div>
-                                    <div class="layui-inline">
+                                    <div class="layui-inline estateAliasHtml">
                                         <p class="lableTop">楼盘别名：</p>
-                                        <input id="estateAlias" name="estateAlias" type="text" placeholder=""
-                                               class="layui-input block-input"/>
+                                        <div style="margin-right: 40px;">
+                                        <input   name="estateAlias" type="text" placeholder=""
+                                               class="layui-input block-input estateAlias"/>
+                                        </div>
+                                        <div class="plus" onclick="plusEstateAlias();" >+</div>
                                     </div>
                                     <div class="layui-inline sumoBigEstateDiv">
                                         <p class="lableTop">大盘：</p>
@@ -158,7 +161,7 @@
                                             <p class="lableTop">指导均价：</p>
                                             <input id="avgPrice" name="avgPrice" type="text" placeholder=""
                                                    class="layui-input block-input"/>
-                                            <p class="square2">元/平</p>
+                                            <p class="square">元/平</p>
 
                                             <p class="lableTop">行家对应楼盘：</p>
                                             <input type="text" id="estateExpert" name="estateExpert" placeholder=""
@@ -258,5 +261,16 @@
             },
         },
     })
+</script>
+
+<script type="text/x-jquery-tmpl" id="estateAliasTmpl">
+                                    <div class="layui-inline">
+                                        <p id="lableTop">楼盘别名：</p>
+                                        <div style="margin-right: 40px;">
+                                            <input type="text" name="estateAlias"   placeholder=""
+                                                   class="estateAlias layui-input block-input"/>
+                                        </div>
+                                        <div class="plus" onclick="reduceEstateAlias(this)" >-</div>
+                                    </div>
 </script>
 </html>
