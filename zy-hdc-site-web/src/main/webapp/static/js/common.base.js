@@ -465,6 +465,25 @@ var bindSelectBuildingNoSuffix=function (name,value) {
     })
 }
 
+var bindFloorHeightType=function (name,value) {
+    var request={enumName: "FloorHeightType"};
+    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
+        var select =$("select[name='"+name+"']")[0];
+        console.log("select[name='"+name+"']")
+        $(select).html("<option value=''>物业类型</opton>");
+        $(data.data).each(function (i, e) {
+            $(select).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
+        });
+        if (value != null) {
+            $(select).val(value);
+        }
+        layui.use('form', function () {
+            var form = layui.form;
+            form.render("select");
+        });
+    })
+}
+
 var bindSelectPropertyUsage=function (name) {
     var request={enumName: "PropertyUsage", isShow: true};
     ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {

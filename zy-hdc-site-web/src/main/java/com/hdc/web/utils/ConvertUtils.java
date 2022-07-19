@@ -321,6 +321,7 @@ public class ConvertUtils {
             view.setSubEstateIds(model.getSubEstateInfo()==null?null:model.getSubEstateInfo().stream().map(t->t.estateID).collect(Collectors.toList()));
             view.setSubEstateInfo(model.getSubEstateInfo());
 
+
             view.setOfficeDistrictID(model.getOfficeDistrictID());
             view.setOfficeZoneID(model.getOfficeZoneID());
             view.setShopDistrictID(model.getShopDistrictID());

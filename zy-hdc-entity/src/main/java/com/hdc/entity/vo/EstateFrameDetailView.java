@@ -165,4 +165,6 @@ public class EstateFrameDetailView {
      * 工商铺片区
      **/
     public String shopZoneName;
+
+    private Integer floorHeightType;
 }

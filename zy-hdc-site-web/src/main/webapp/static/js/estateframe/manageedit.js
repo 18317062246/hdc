@@ -7,6 +7,7 @@ var tempOfficeDistrictID="";
 $(function () {
     verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
     bindPropertyUsage($(".propertyUsage"));
+    bindFloorHeightType("floorHeightType");
     bindDate("#completeYear");
     var estateID = getQueryString("estateID");
     var bigestateID = getQueryString("bigestateID");
@@ -185,6 +186,7 @@ var render=function (data){
     $('#cbx5').prop("checked", data.result.cbx5);
     $('#cbx6').prop("checked", data.result.cbx6);
 
+    bindFloorHeightType("floorHeightType",data.result.floorHeightType);
     bindPropertyUsageValue($(".propertyUsage"),data);
     layui.use('form', function () {
         var form = layui.form;
