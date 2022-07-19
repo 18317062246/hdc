@@ -304,7 +304,7 @@ public class EstateController {
             GetEstateAdvantageRequest getEstateAdvantageRequest = new GetEstateAdvantageRequest();
             getEstateAdvantageRequest.setEstateId(estateId);
             String content = estateDubboService.getEstateAdvantage(getEstateAdvantageRequest).getResult();
-            String htmlContent = "<html><head></head><body style=\"font-family: SimSun;\">" + content + "</body></html>";
+            String htmlContent = "<html><head></head><body style=\"font-family: SimSun;\"><div style=\"word-break: break-all;width: 100%;word-wrap: break-word;\">" + content + "</div></body></html>";
             byte[] bytes = PdfUtil.htmlToPdf(htmlContent);
             responseEntity = new ResponseEntity<>(bytes, headers, HttpStatus.CREATED);
         } catch (Exception e) {
