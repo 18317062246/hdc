@@ -32,6 +32,8 @@
       ,G.[EstateBusinessType]
       ,G.[EstateBusinessTypeStr]
       ,G.[RoomNoRuleStr]
+      ,G.AirConditioningOpenTime
+      ,G.AirFeeDesc
     </sql>
     <sql id="selectFromFloor">
         SELECT
