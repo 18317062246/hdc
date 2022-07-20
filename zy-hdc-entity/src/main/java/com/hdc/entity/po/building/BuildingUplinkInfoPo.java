@@ -82,7 +82,7 @@ public class BuildingUplinkInfoPo implements Serializable {
      **/
     public String parking;
     /**
-     * 开发商
+     * 房企名称
      **/
     public String developer;
     /**

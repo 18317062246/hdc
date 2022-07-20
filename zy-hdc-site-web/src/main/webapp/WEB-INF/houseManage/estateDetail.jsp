@@ -163,16 +163,6 @@
                                         </el-row>
                                         <el-row :gutter="20">
                                             <el-col :span="5">
-                                                <el-form-item label="产证地址:">
-                                                    <el-input
-                                                            type="textarea"
-                                                            autosize
-                                                            placeholder="请输入内容"
-                                                            v-model="estateFrom.certAddress">
-                                                    </el-input>
-                                                </el-form-item>
-                                            </el-col>
-                                            <el-col :span="5">
                                                 <el-form-item prop="propertyRightYears">
                                                      <span slot="label">
                                                         产权年限<span style="color: red;">(必填):</span>
@@ -184,6 +174,21 @@
                                                         <el-option label=40 value=40></el-option>
                                                         <el-option label=50 value=50></el-option>
                                                         <el-option label=70 value=70></el-option>
+                                                    </el-select>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="5">
+                                                <el-form-item prop="propertyRight">
+                                                     <span slot="label">
+                                                        产权性质<span style="color: red;">(必填):</span>
+                                                     </span>
+                                                    <el-select v-model="estateFrom.propertyRight" clearable placeholder="请选择">
+                                                        <el-option
+                                                                v-for="item in propertyRights"
+                                                                :key="item.itemID"
+                                                                :label="item.itemName"
+                                                                :value="item.itemID">
+                                                        </el-option>
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
@@ -202,7 +207,7 @@
                                         </el-row>
                                         <el-row :gutter="20">
                                             <el-col :span="5">
-                                                <el-form-item label="开发商:">
+                                                <el-form-item label="房企名称:">
                                                     <el-input v-model="estateFrom.developer" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
@@ -301,6 +306,18 @@
                                             <el-col :span="5">
                                                 <el-form-item label="燃气:">
                                                     <el-input v-model="estateFrom.gasType" placeholder="请输入内容"></el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                        </el-row>
+                                        <el-row>
+                                            <el-col :span="10">
+                                                <el-form-item label="产证地址:">
+                                                    <el-input
+                                                            type="textarea"
+                                                            autosize
+                                                            placeholder="请输入内容"
+                                                            v-model="estateFrom.certAddress">
+                                                    </el-input>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
@@ -1356,6 +1373,8 @@
                     estateName: '',
                     architectureType: '',
                     elevatorNumber: '',
+                    propertyRight: '',
+                    propertyRights: [],
                     architecturalStructure: [],
                     estatePeerCompanyEstates: [],
                     buildingArea: '',
@@ -1542,6 +1561,9 @@
                     propertyRightYears: [
                         { required: true, message: '产权年限为必填项', trigger: 'change' }
                     ],
+                    propertyRight: [
+                        { required: true, message: '产权性质为必填项', trigger: 'change' }
+                    ],
                     greeningRate: [
                         { required: true, message: '绿化率为必填项', trigger: 'blur' }
                     ],
@@ -1579,6 +1601,10 @@
                 // HeatingType	供暖类型
                 searchEnumItemByEnumName('HeatingType').then(res=>{
                     this.heatingTypes =res
+                });
+                // PropertyRight 产权性质
+                searchEnumItemByEnumName('PropertyRight').then(res=>{
+                    this.propertyRights =res
                 });
                 searchEnumItemByEnumName('ArchitectureType').then(res=>{
                     this.architectureTypes =res
@@ -2572,6 +2598,10 @@
                     case 'gkxx':
                         searchEnumItemByEnumName('ArchitectureType').then(res=>{
                             this.architectureTypes =res
+                        });
+                        // PropertyRight 产权性质
+                        searchEnumItemByEnumName('PropertyRight').then(res=>{
+                            this.propertyRights =res
                         });
                         // StairType	楼梯类型
                         searchEnumItemByEnumName('StairType').then(res=>{

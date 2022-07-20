@@ -430,7 +430,7 @@ $(function () {
                                 return { label: item.ItemName, value: item.ItemName }
                             }));
                         } else {
-                            layer.msg(res.Message || "开发商信息拉取失败！");
+                            layer.msg(res.Message || "房企名称信息拉取失败！");
                         }
                     }
                 });

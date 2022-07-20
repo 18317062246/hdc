@@ -347,7 +347,7 @@ EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'电梯总数�
 GO
 EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'停车位' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'Parking'
 GO
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'开发商' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'Developer'
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'房企名称' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'Developer'
 GO
 EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'物业公司' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingUplinkInfo', @level2type=N'COLUMN',@level2name=N'PropertyCompany'
 GO
@@ -542,7 +542,7 @@ ALTER TABLE [dbo].[EDU_School] ADD EnrollmentYear     [int]  NULL
 --入学积分
 ALTER TABLE [dbo].[EDU_School] ADD EnrollmentScore    [decimal](18, 2) NULL  DEFAULT ((0))
 
---楼盘 开发商名称其他
+--楼盘 房企名称名称其他
 ALTER TABLE [dbo].[EST_Estate] ADD DeveloperOther  NVARCHAR(100) NULL 
 
 --栋座 楼盘商业类型(1:住宅,2:商业:3写字楼)

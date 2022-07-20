@@ -223,11 +223,11 @@ public class EstatePo implements Serializable {
     public String detailAddress;
 
     /**
-     * 开发商
+     * 房企名称
      **/
     public String developer;
     /**
-     * 其他开发商名称
+     * 其他房企名称名称
      **/
     public String developerOther;
 
