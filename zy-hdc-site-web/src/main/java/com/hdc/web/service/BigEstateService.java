@@ -128,6 +128,7 @@ public class BigEstateService {
             estatePo.setDetailAddress(view.getDetailAddress());
             estatePo.setSubEstateIds(view.getSubEstateIds());
             estatePo.setOperationSource("EstateFrame");
+            estatePo.setFloorHeightType(view.getFloorHeightType());
             if(view.getEstateID()!=null&& view.getEstateID()>0){
                 EditEstateRequest request =new EditEstateRequest();
                 request.setModel(estatePo);

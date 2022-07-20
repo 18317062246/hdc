@@ -167,9 +167,11 @@
                                             <input type="text" id="estateExpert" name="estateExpert" placeholder=""
                                                    class="layui-input inputWidth block-input"/>
 
-                                            <p style="visibility: hidden" class="lableTop">占位：</p>
-                                            <input style="visibility: hidden" type="text" placeholder=""
-                                                   class="layui-input inputWidth block-input"/>
+                                            <p class="lableTop">物业类型：</p>
+                                            <select class="selects" name="floorHeightType" lay-verify="required"  id="floorHeightType" lay-verify=""
+                                                    lay-filter="floorHeightType">
+                                                <option value="">物业类型</option>
+                                            </select>
                                         </div>
                                     </div>
 
