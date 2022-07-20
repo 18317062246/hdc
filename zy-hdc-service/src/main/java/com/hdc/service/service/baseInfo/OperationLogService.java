@@ -40,21 +40,15 @@ public class OperationLogService {
     public PageInfo<OperationLogPo> searchByCriteria(SearchOperationLogRequest request) {
         OperationLogCriteria search = new OperationLogCriteria();
         BeanUtils.copyProperties(request, search);
-        if (search.getEndTime() != null && search.getEndTime().before(new Date())) {
-            search.setEndTime(new Date());
-        }
         if (search.getEndTime() != null && search.getStartTime() != null) {
             Long diff = search.getEndTime().getTime() - search.getStartTime().getTime();
             Long day = diff / ConstantUtils.N_D;
             if (day > 30) {
                 Calendar c = Calendar.getInstance();
-                c.setTime(new Date());
+                c.setTime(search.getEndTime());
                 c.add(Calendar.DATE, -30);
                 search.setEndTime(c.getTime());
             }
-        }
-        if (search.getEndTime() == null) {
-            search.setEndTime(new Date());
         }
         PageHelper.startPage(search.getPageIndex(), search.getPageSize());
         PageInfo<OperationLogPo> pageResult = operationLogDao.searchByCriteria(search);

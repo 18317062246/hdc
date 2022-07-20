@@ -43,21 +43,25 @@
                                 </el-option>
                             </el-select>
                             <br>
-                            时       间：
-                            <el-date-picker
-                                    v-model="value1"
-                                    type="daterange"
-                                    range-separator="-"
-                                    start-placeholder="开始日期"
-                                    end-placeholder="结束日期"
-                                    value-format="yyyy-MM-dd"
-                                    size="mini">
-                            </el-date-picker>
-                            <div style="display: inline-block;width: 200px;">
-                                <el-input placeholder="可输入操作人\关键字" v-model="keyword" size="mini"></el-input>
+                            <div style="margin-top: 10px">
+                                时       间：
+                                <el-date-picker
+                                        v-model="value1"
+                                        type="daterange"
+                                        unlink-panels
+                                        range-separator="-"
+                                        start-placeholder="开始日期"
+                                        end-placeholder="结束日期"
+                                        value-format="yyyy-MM-dd"
+                                        :picker-options="pickerOptions"
+                                        size="mini">
+                                </el-date-picker>
+                                <div style="display: inline-block;width: 200px;">
+                                    <el-input placeholder="可输入操作人\关键字" v-model="keyword" size="mini"></el-input>
+                                </div>
+                                <el-button type="danger" size="mini" @click="searchBtn">搜索</el-button>
+                                <el-button type="primary" size="mini" @click="resetOperateLogForm">重置</el-button>
                             </div>
-                            <el-button type="danger" size="mini" @click="searchBtn">搜索</el-button>
-                            <el-button type="primary" size="mini" @click="resetOperateLogForm">重置</el-button>
                         </div>
                         <!-- 下方表格 -->
                         <div class="app-main-middle">
@@ -110,6 +114,25 @@
                 keyword:'',
                 pickedIndex: 5,
                 menus: [],
+                pickerOptions: {
+                    shortcuts: [{
+                        text: '最近一周',
+                        onClick(picker) {
+                            const end = new Date();
+                            const start = new Date();
+                            start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
+                            picker.$emit('pick', [start, end]);
+                        }
+                    }, {
+                        text: '最近一个月',
+                        onClick(picker) {
+                            const end = new Date();
+                            const start = new Date();
+                            start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
+                            picker.$emit('pick', [start, end]);
+                        }
+                    }]
+                },
             }
         },
         mounted() {
