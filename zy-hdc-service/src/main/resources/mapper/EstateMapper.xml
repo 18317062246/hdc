@@ -135,6 +135,7 @@
       ,E.[CreateUserName]
       ,E.[UpdateUserNo]
       ,E.[UpdateUserName]
+      ,E.[FloorHeightType]
     </sql>
     <sql id="spParams">
         <if test="cityID!=null and cityID > 0">
@@ -461,6 +462,9 @@
       </if>
       <if test="shopZoneID!=null">
         @ShopZoneID=#{shopZoneID},
+      </if>
+      <if test="floorHeightType!=null">
+        @FloorHeightType=#{floorHeightType},
       </if>
         @EstateName=#{estateName}
     </sql>
