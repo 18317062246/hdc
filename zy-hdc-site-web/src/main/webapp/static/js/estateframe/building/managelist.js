@@ -1469,7 +1469,7 @@ $(function () {
 
                 form.on("submit(editBuildingFloorDetail)", function (data) {
                     data.field["floorID"] = floorID;
-                    data.field["floorName"] =floorName
+                    //data.field["floorName"] =floorName
                     data.field["buildingID"] =buildingID
                     data.field["mappingFloorID"]=0;
                     if(data.field["isOnlyRent"]=="on"){
