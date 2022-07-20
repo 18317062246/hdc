@@ -57,7 +57,7 @@
                                 <el-input placeholder="可输入操作人\关键字" v-model="keyword" size="mini"></el-input>
                             </div>
                             <el-button type="danger" size="mini" @click="searchBtn">搜索</el-button>
-                            <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
+                            <el-button type="primary" size="mini" @click="resetOperateLogForm">重置</el-button>
                         </div>
                         <!-- 下方表格 -->
                         <div class="app-main-middle">
@@ -123,6 +123,16 @@
         },
 
         methods: {
+            // 重置
+            resetOperateLogForm() {
+                this.enumId = '';
+                this.OpertionItemSele = '';
+                this.OpertionType = '';
+                this.value1 = [];
+                this.keyword = '';
+                this.searchOperateLogApi();
+            },
+
             searchBtn(){
                 let datas = {
                     keyWordMatch: this.keyword,
@@ -153,10 +163,7 @@
                     },
                 );
             },
-            // 重置
-            resetEstateForm() {
-                // this.$refs.loginFormRef.resetFields();
-            },
+
             initSelect1(){
                 let datas1 = { "enumId": 11};
                 // 发ajax请求，用以获取数据

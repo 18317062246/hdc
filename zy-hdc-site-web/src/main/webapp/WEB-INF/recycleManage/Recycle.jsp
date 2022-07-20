@@ -130,7 +130,7 @@
                                 </el-col>
                                 <el-col :span="6">
                                     <el-button type="danger" size="mini" @click="searchBtn">搜索</el-button>
-                                    <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
+                                    <el-button type="primary" size="mini" @click="resetRecycleLogForm">重置</el-button>
                                 </el-col>
                             </el-row>
                         </div>
@@ -429,8 +429,15 @@
                 );
             },
             // 重置
-            resetEstateForm() {
-                // this.$refs.loginFormRef.resetFields();
+            resetRecycleLogForm() {
+                this.aplusId = '';
+                this.buildingNameMatch = '';
+                this.districtId = '';
+                this.estateNameMatch = '';
+                this.marketLevel = '';
+                this.roomNoMatch = '';
+                this.zoneId = '';
+                this.searchRecycleBinApi();
             },
             initSelect1(){
                 let datas1 = {"pageIndex": 0,"pageSize":1000};
