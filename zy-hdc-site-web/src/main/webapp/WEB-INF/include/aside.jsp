@@ -7,8 +7,9 @@
                     <div class="test">
                         <ul>
                             <li :class="{hoverStyle: pickedIndex == index}"
-                                v-for="(m, index) in item.menus" :key="index"
-                                @click="jumpUrl(m.menuUrl)"
+                                v-for="(m, index) in item.menus"
+                                :key="index"
+                                @click="jumpUrl(item.navigationName, item.domainName, m.menuUrl)"
                                 @mouseenter="hoverEven(index)">
                                 <div class="menuItem">{{m.menuName}}</div>
                             </li>

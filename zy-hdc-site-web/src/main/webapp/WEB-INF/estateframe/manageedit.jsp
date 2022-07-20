@@ -257,9 +257,14 @@
             userLogout() {
                 userLogout();
             },
-            jumpUrl(menuUrl) {
-                // 跳转
-                window.location.href = menuUrl
+            jumpUrl(navigationName, domainName, menuUrl) {
+                if(navigationName != '楼盘字典') {
+                    // 跳转
+                    window.location.href = domainName+menuUrl
+                } else {
+                    // 跳转
+                    window.location.href = menuUrl
+                }
             },
         },
     })
