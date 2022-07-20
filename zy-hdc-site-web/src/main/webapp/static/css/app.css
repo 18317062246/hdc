@@ -143,3 +143,25 @@ input::-webkit-inner-spin-button {
 input[type="number"]{
 	-moz-appearance: textfield;
 }
+
+.menu_username {
+	font-weight: bold;
+	font-size: 12px;
+}
+
+html, body {
+	height: 100%;
+	width: 100%;
+	padding: 0px;
+	margin: 0px;
+	background-color: #FAFAFA;
+}
+
+.menu-title {
+	width: 34px;
+	white-space: normal;
+	font-size: 12px;
+	margin-top: 4px;
+	line-height: 16px;
+	font-weight: 700;
+}

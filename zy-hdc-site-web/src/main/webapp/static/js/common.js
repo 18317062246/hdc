@@ -471,7 +471,7 @@ function searchEnumItemByEnumName(enumName) {
     })
 }
 
-function userLogout() {
+function userLogout(loginUrl) {
     let datas = {
     }
     const url = '/common/loginForAPlus';
@@ -481,6 +481,7 @@ function userLogout() {
             if (data.flag) {
                 // A+接口成功退出
                 console.log("退出成功")
+                location.href = loginUrl
             } else {
                 // 本地启动开发使用
                 location.href = "/login"

@@ -3,8 +3,8 @@
         type: "Get",
         url: "/common/getHead",
         success: function (res) {
-            if (res.ResultNo == 0) {
-                 $(".menu_username").html(res.Result.loginUserName);
+            if (res.resultNo == 0) {
+                 $(".menu_username").html(res.result.userName);
             }
         }
     });
