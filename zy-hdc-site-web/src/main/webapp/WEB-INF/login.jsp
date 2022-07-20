@@ -6,7 +6,7 @@
     <title>用户登录</title>
     <link rel="stylesheet" href="/static/css/login.css">
     <script src="/static/lib/jquery.min.js"></script>
-    <script src="/static/lib/layui/layui.js"></script>
+    <script src="/static/lib/layui-v2.6.8/layui.js"></script>
     <script src="/static/js/Login/UserLogin.js"></script>
 </head>
 <body>
