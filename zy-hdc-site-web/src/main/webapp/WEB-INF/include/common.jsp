@@ -7,7 +7,7 @@
     <link href="/static/css/centanet.css" rel="stylesheet" />
 
     <script src="/static/lib/jqueryUI/jquery-ui.min.js"></script>
-    <script src="/static/lib/jquery.tmpl.min.js"></script>
+    <script src="/static/lib/jqueryUI/jquery.tmpl.min.js"></script>
     <script src="/static/lib/json2.js"></script>
     <script src="/static/js/estate.base.js"></script>
     <script src="/static/js/swfUpload/webuploader.min.js"></script>
@@ -18,7 +18,6 @@
     <script type="text/javascript" src="/static/lib/layui-v2.6.8/layui_exts/excel.js"></script>
     <script type="text/javascript" src="/static/js/common.base.js"></script>
     <link rel="stylesheet" type="text/css" href="/static/css/common.base.css" />
-    <%--<link rel="stylesheet" type="text/css" href="/static/css/app.css" />--%>
     <link href="/static/lib/sumoselect/sumoselect.min.css" rel="stylesheet" />
     <script src="/static/lib/sumoselect/jquery.sumoselect.min.js"></script>
     <link href="/static/lib/select2/select2.min.css" rel="stylesheet" />

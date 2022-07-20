@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script type="text/javascript" src="/static/lib/jquery-1.9.0.min.js"></script>
     <script type="text/javascript" src="/static/js/common.js"></script>
+    <script type="text/javascript" src="/static/js/head.js"></script>
     <!-- 1. 引入vue -->
     <script src="/static/plugin/axios.min.js"></script>
     <script src="/static/plugin/vue.js"></script>
