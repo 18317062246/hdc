@@ -67,6 +67,13 @@
                                 <option value="">写字楼片区</option>
                             </select>
                         </div>
+                        <div class="layui-inline selects-div-middle"  >
+                            <select class="selects" name="selectSearchStr" id="selectSearchStr" lay-verify="" lay-filter="selectSearchStr">
+                                <option value="estateName">大盘名称</option>
+                                <option value="certName">楼盘产证名</option>
+                                <option value="detailAddress">楼盘地址</option>
+                            </select>
+                        </div>
                         <div class="layui-inline selects-div">
                             <input type="text" placeholder="大盘名称" id="communityName" class="layui-input input-height" />
                         </div>

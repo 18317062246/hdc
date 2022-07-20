@@ -89,6 +89,11 @@ $(function () {
 			bindOfficeZone(true, isCheck?$("#selectOfficeDistrict").val():"", null,$("select[name='selectOfficeZone']")[0]);
 		});
 
+		form.on("select(selectSearchStr)", function (data) {
+			var name = $(data.elem).find('option:selected').text()
+			$('#communityName').attr("placeholder", name)
+		});
+
 
 		form.on("select(selectDistrict)", function (data) {
 			bindGscope(true, data.value, null,$("select[name='selectGscope']")[0]);
@@ -161,7 +166,20 @@ var queryCommunityInfoList= function (data,first,callback) {
 		var selectOfficeDistrict=$("#selectOfficeDistrict").val();
 		var selectOfficeZone=$("#selectOfficeZone").val();
 
-		var communityName = $("#communityName").val();
+		var communityName
+		var detailAddress
+		var certName
+
+		var selectSearchStr=$('#selectSearchStr').val();
+		if(selectSearchStr==="estateName"){
+			communityName=$("#communityName").val();
+		}
+		if(selectSearchStr==="detailAddress"){
+			detailAddress=$("#communityName").val();
+		}
+		if(selectSearchStr==="certName"){
+			certName=$("#communityName").val();
+		}
 		ajaxPagingResult($, "/bigestate/info/list", {
 			"pageIndex": pageIndex,
 			"pageSize": pageSize,
@@ -174,6 +192,8 @@ var queryCommunityInfoList= function (data,first,callback) {
 			"officeDistrictID":selectOfficeDistrict,
 			"officeZoneID":selectOfficeZone,
 			"estateName": communityName,
+			"detailAddress":detailAddress,
+			"certName":certName,
 			"cityId": cityID,
 
 			"isBigEstate":true
