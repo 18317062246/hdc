@@ -956,7 +956,7 @@
                                     <el-col>
                                         <el-form-item label="空调计费方式">
                                             <div style="display: flex">
-                                                <el-select v-model="estateFrom.uplinkInfo.airFeeType" clearable placeholder="请选择" style="width: 40%;margin-right: 5px">
+                                                <el-select v-model="buildingFloorForm.airFeeType" clearable placeholder="请选择" style="width: 40%;margin-right: 5px">
                                                     <el-option
                                                             v-for="item in airFeeTypeOptions"
                                                             :key="item.itemID"
@@ -1527,6 +1527,7 @@
                     propertyUsage: '',
                     roomNoRule: '',
                     floorArea: '',
+                    airFeeType: '',
                     floorDESC: '',
                     propertyRightYears: '',
                     estateBusinessType: '',
@@ -2387,6 +2388,7 @@
                         roomNoRule: formName.roomNoRule,
                         floorArea: formName.floorArea,
                         floorDESC: formName.floorDESC,
+                        airFeeType: formName.airFeeType
                     }
                 }
                 const url = '/estateframe/building/floor/detail/edit';

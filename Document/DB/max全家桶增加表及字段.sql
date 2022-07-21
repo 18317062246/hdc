@@ -661,4 +661,7 @@ ALTER TABLE  LOG_InterfaceVisit  ALTER COLUMN Request  varchar(MAX)   NULL
 ALTER TABLE  LOG_InterfaceVisit  ALTER COLUMN Response varchar(MAX)   NULL
 
 --楼盘 物业类型
-ALTER TABLE [dbo].[EST_Estate] ADD FloorHeightType INT  NULL
+ALTER TABLE [dbo].[EST_Estate] ADD FloorHeightType INT NULL
+
+--楼栋楼层 空调计费方式
+ALTER TABLE [dbo].[EST_BuildingFloor] ADD AirFeeType INT NULL
