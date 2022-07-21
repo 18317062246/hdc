@@ -160,7 +160,7 @@
                 let datas = {
                     keyWordMatch: this.keyword,
                     startTime: this.value1[0] == null ? '' : this.value1[0] + " 00:00:00",
-                    endTime: this.value1[1] == null ? '' : this.value1[1] + " 00:00:00",
+                    endTime: this.value1[1] == null ? '' : this.value1[1] + " 24:00:00",
                     pageIndex: 1,
                     pageSize: 20,
                     moduleType:this.enumId,
