@@ -51,8 +51,8 @@
                 <el-input type="number" v-model="shopDistrictForm.latitudes"></el-input>
                 <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
             </el-form-item>
-            <el-form-item label="显示排序" label-width="110px">
-                <el-select clearable placeholder="请选择" v-model="shopDistrictForm.sequence">
+            <el-form-item label="显示排序" label-width="110px" prop="sequence">
+                <el-select  placeholder="请选择" v-model="shopDistrictForm.sequence">
                     <el-option
                             v-for="item in sequenceOptions"
                             :key="item.value"
