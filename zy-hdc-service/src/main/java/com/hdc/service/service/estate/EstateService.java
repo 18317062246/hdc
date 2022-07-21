@@ -293,7 +293,8 @@ public class EstateService {
         // end
         estate.setEstateStations(estateStationPos);
         estate.setEstatePeerCompanyEstates(estateDao.getPeerCompanyByEstateId(estate.getEstateID()));
-        estate.setSubEstateInfo(estateDao.getSubEstateByParentId(estate.getParentEstateID()));
+        int parentEstateId = estate.isBigEstate ? estate.getEstateID() : estate.getParentEstateID();
+        estate.setSubEstateInfo(estateDao.getSubEstateByParentId(parentEstateId));
         if (estate.getRoomNoRule() != null && estate.getRoomNoRule() > 0) {
             EnumItemCriteria roomNoRuleCriteria = new EnumItemCriteria();
             roomNoRuleCriteria.setEnumName(HDCEnumConstants.ROOMNO_RULE);
