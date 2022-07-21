@@ -139,4 +139,9 @@ public class BuildingFloorPo implements Serializable {
      * 楼盘业务类型1：住宅，2：写字楼，3：商铺
      **/
     public String estateBusinessTypeStr;
+
+    /**
+     * 空调计费方式
+     **/
+    public Integer airFeeType;
 }

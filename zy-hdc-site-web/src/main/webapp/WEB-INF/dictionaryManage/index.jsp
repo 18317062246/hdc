@@ -275,6 +275,9 @@
                     ],
                     latitudes: [
                         { required: true, message: '请输入行政区纬度', trigger: 'blur' }
+                    ],
+                    sequence: [
+                        { required: true, message: '请输入显示排序', trigger: 'blur' }
                     ]
                 },
                 regionsCheck: {
@@ -283,6 +286,9 @@
                     ],
                     businessDistrictID: [
                         { required: true, message: '请输入行政区名称', trigger: 'change' }
+                    ],
+                    sequence: [
+                        { required: true, message: '请输入显示排序', trigger: 'blur' }
                     ]
                 },
                 officeDistrictFormCheck: {
@@ -294,6 +300,9 @@
                     ],
                     latitudes: [
                         { required: true, message: '请输入写字楼战区纬度', trigger: 'blur' }
+                    ],
+                    sequence: [
+                        { required: true, message: '请输入显示排序', trigger: 'blur' }
                     ]
                 },
                 shopDistrictCheck: {
@@ -305,6 +314,9 @@
                     ],
                     latitudes: [
                         { required: true, message: '请输入工商铺战区纬度', trigger: 'blur' }
+                    ],
+                    sequence: [
+                        { required: true, message: '请输入显示排序', trigger: 'blur' }
                     ]
                 },
                 officeZoneCheck: {
@@ -313,6 +325,9 @@
                     ],
                     officeDistrictID: [
                         { required: true, message: '请输入写字楼战区名称', trigger: 'change' }
+                    ],
+                    sequence: [
+                        { required: true, message: '请输入显示排序', trigger: 'blur' }
                     ]
                 },
                 shopZoneCheck: {
@@ -321,11 +336,17 @@
                     ],
                     shopDistrictID: [
                         { required: true, message: '请输入工商铺战区名称', trigger: 'change' }
+                    ],
+                    sequence: [
+                        { required: true, message: '请输入显示排序', trigger: 'blur' }
                     ]
                 },
                 businessDistrictCheck: {
                     businessDistrictName: [
                         { required: true, message: '请输入住宅战区名称', trigger: 'blur' }
+                    ],
+                    sequence: [
+                        { required: true, message: '请输入显示排序', trigger: 'blur' }
                     ]
                 },
                 blockCheck: {
@@ -340,11 +361,17 @@
                     ],
                     gscopeName: [
                         { required: true, message: '请输入版块名称', trigger: 'blur' }
+                    ],
+                    sequence: [
+                        { required: true, message: '请输入显示排序', trigger: 'blur' }
                     ]
                 },
                 lineCheck: {
                     lineName: [
                         { required: true, message: '请输入地铁线路名称', trigger: 'blur' }
+                    ],
+                    sequence: [
+                        { required: true, message: '请输入显示排序', trigger: 'blur' }
                     ]
                 },
                 stationCheck: {
@@ -365,6 +392,9 @@
                     ],
                     latitudes: [
                         { required: true, message: '请输入纬度', trigger: 'blur' }
+                    ],
+                    sequence: [
+                        { required: true, message: '请输入显示排序', trigger: 'blur' }
                     ]
                 },
                 storeCheck: {
@@ -2267,6 +2297,8 @@
                     }
                 })
                 if (isValidate) {
+                    this.$message.error('新增字段名和显示排序不允许为空！');
+
                   return false;
                 }
                 if (isAdd) {

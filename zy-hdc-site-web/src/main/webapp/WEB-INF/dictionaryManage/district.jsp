@@ -56,8 +56,8 @@
             <el-form-item label="可选项" label-width="110px">
                 <el-checkbox v-model="districtForm.showInWeb">是否官网显示</el-checkbox>
             </el-form-item>
-            <el-form-item label="显示排序" label-width="110px">
-                <el-select clearable placeholder="请选择" v-model="districtForm.sequence">
+            <el-form-item label="显示排序" label-width="110px" prop="sequence">
+                <el-select  placeholder="请选择" v-model="districtForm.sequence">
                     <el-option
                             v-for="item in sequenceOptions"
                             :key="item.value"

@@ -20,15 +20,15 @@
         </el-descriptions>
 
         <el-dialog :close-on-click-modal="false" :title='"编辑"+ baseInfoForms[0].enumDescription' :visible.sync="editBaseInfoFormVisible">
-            <el-form :model="baseInfoForm" :ref="baseInfoForm" v-for="baseInfoForm in baseInfoForms" :key="baseInfoForm.itemID">
+            <el-form :model="baseInfoForm" :ref="baseInfoForm" :rules="baseInfoCheck" v-for="baseInfoForm in baseInfoForms" :key="baseInfoForm.itemID">
                 <el-row type="flex">
                     <el-col :span="10">
-                        <el-form-item label="显示排序" :label-width="formLabelWidth">
+                        <el-form-item label="显示排序" :label-width="formLabelWidth" prop="sequence">
                             <el-input onkeyup="value=value.replace(/\D|^0/g,'')" v-model="baseInfoForm.sequence" style="width: 50%"></el-input>
                         </el-form-item>
                     </el-col>
                     <el-col :span="12">
-                        <el-form-item label="新增字段名" :label-width="formLabelWidth">
+                        <el-form-item label="新增字段名" :label-width="formLabelWidth" prop="itemName">
                             <el-input v-model="baseInfoForm.itemName"></el-input>
                         </el-form-item>
                     </el-col>

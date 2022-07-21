@@ -23,8 +23,8 @@
             <el-form-item label="地铁线路" :label-width="formLabelWidth" prop="lineName">
                 <el-input v-model="lineForm.lineName"></el-input>
             </el-form-item>
-            <el-form-item label="显示排序" :label-width="formLabelWidth">
-                <el-select clearable placeholder="请选择" v-model="lineForm.sequence">
+            <el-form-item label="显示排序" :label-width="formLabelWidth" prop="sequence">
+                <el-select  placeholder="请选择" v-model="lineForm.sequence">
                     <el-option
                             v-for="item in sequenceOptions"
                             :key="item.value"

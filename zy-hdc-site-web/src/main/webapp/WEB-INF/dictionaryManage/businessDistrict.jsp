@@ -41,8 +41,8 @@
             <el-form-item label="住宅战区名称" :label-width="formLabelWidth" prop="businessDistrictName">
                 <el-input v-model="businessDistrictForm.businessDistrictName" autocomplete="off"></el-input>
             </el-form-item>
-            <el-form-item label="显示排序" :label-width="formLabelWidth">
-                <el-select clearable placeholder="请选择" v-model="businessDistrictForm.sequence">
+            <el-form-item label="显示排序" :label-width="formLabelWidth"  prop="sequence">
+                <el-select  placeholder="请选择" v-model="businessDistrictForm.sequence">
                     <el-option
                             v-for="item in sequenceOptions"
                             :key="item.value"

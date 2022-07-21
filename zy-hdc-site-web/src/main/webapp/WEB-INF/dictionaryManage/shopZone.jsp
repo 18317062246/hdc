@@ -50,8 +50,8 @@
                                :value="item.shopDistrictID"></el-option>
                 </el-select>
             </el-form-item>
-            <el-form-item label="显示排序" :label-width="formLabelWidth">
-                <el-select clearable placeholder="请选择" v-model="shopZoneForm.sequence">
+            <el-form-item label="显示排序" :label-width="formLabelWidth" prop="sequence">
+                <el-select  placeholder="请选择" v-model="shopZoneForm.sequence">
                     <el-option
                             v-for="item in sequenceOptions"
                             :key="item.value"
