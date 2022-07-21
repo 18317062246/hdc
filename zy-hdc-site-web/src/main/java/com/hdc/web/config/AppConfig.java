@@ -30,6 +30,4 @@ public class AppConfig {
     private String loginUrl;
     @Value("${hdc.remove.cookieName}")
     private String cookieName;
-    @Value("${hdc.remove.cookieDomain}")
-    private String cookieDomain;
 }

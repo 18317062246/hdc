@@ -455,8 +455,8 @@
             },
             jumpUrl(navigationName, domainName, menuUrl) {
                 if(navigationName != '楼盘字典') {
-                    // 跳转
-                    window.location.href = domainName+menuUrl
+                    // 当前页面打开新的地址
+                    window.open(domainName+menuUrl, '_self');
                 } else {
                     // 跳转
                     window.location.href = menuUrl

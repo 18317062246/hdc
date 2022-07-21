@@ -471,7 +471,22 @@ function searchEnumItemByEnumName(enumName) {
     })
 }
 
-function userLogout(loginUrl) {
+function userLogout() {
+    let datas = {
+    }
+    const url = '/User/logout';
+    axios.post(url, datas).then(
+        response => {
+            this.loginForAPlus(response.data.result);
+        }
+    ).catch(
+        response => {
+            this.$message.error('请求失败');
+        },
+    );
+}
+
+function loginForAPlus(loginUrl) {
     let datas = {
     }
     const url = '/common/loginForAPlus';

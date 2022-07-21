@@ -60,7 +60,6 @@ public class UserController {
                 if (cookieNames.contains(cookies[i].getName())) {
                     cookies[i].setMaxAge(0);
                     cookies[i].setPath("/");
-                    cookies[i].setDomain(appConfig.getCookieDomain());
                     response.addCookie(cookies[i]);
                 }
             }
