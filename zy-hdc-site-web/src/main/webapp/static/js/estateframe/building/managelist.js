@@ -163,7 +163,7 @@ $(function () {
                 jumpcheck(first, data,queryRoomInfoList,renderRoom);
             });
         }
-        var checkRoom = function (first, data) {
+/*        var checkRoom = function (first, data) {
             console.log("数量对比 " + (tempTotalCount - data.totalCount));
             if ((tempTotalCount - data.totalCount) == 0) {
                 console.log("数量无变化 " + tempTotalCount + " " + data.totalCount);
@@ -176,7 +176,7 @@ $(function () {
                 }
                 tempTotalCount = data.totalCount;
             }
-        }
+        }*/
 
         var queryCarportInfoList = function (data, first, callback) {
             if (first == true) {
@@ -949,15 +949,6 @@ $(function () {
 
                     form.on("radio(radioCarport)", function (data) {
                         var val = data.value;
-/*                        if(val=="roomBatch"){
-                            $(".divSingle").css("display","none")
-                            $(".divBatch").css("display","block")
-
-                        }
-                        if(val=="roomSingle"){
-                            $(".divSingle").css("display","block")
-                            $(".divBatch").css("display","none")
-                        }*/
                         if(val=="roomBatch"){
                             displaynone('.divSingle');
                             displayblock(".divBatch")

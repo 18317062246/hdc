@@ -211,8 +211,6 @@ var bindDistrict = function (isCheck, cityID, value,districtObj) {
     return returnIsCheck;
 }
 
-
-
 var bindShopDistrict = function (isCheck, cityID, value,shopDistrictObj) {
     console.log(1)
     var returnIsCheck=isCheck;
@@ -692,8 +690,6 @@ var bindEstate2=function(obj,isBigEstate,estates,max,type) {
             data: data
         }
     });*/
-
-
 }
 
 var bindEstate=function(obj,isBigEstate,bigestateIDs,max){
@@ -842,7 +838,6 @@ var addVerifyRequired=function (obj) {
 }
 
 var bindDate=function (idf,callback,type){
-
     layui.use('laydate', function(){
         var laydate = layui.laydate;
         //执行一个laydate实例
@@ -853,7 +848,6 @@ var bindDate=function (idf,callback,type){
         if(callback!=null){
             callback();
         }
-
     });
 }
 
@@ -861,7 +855,7 @@ var buttonAjax=function(target,callbackAjax){
     layui.use('form', function () {
         var $ = layui.jquery,
             form = layui.form;
-        layer.confirm('确定'+$(target).text()+'吗？', {
+        layer.confirm('确定吗？', {
             btn: ['确定', '取消'] //按钮
         }, function (index) {
             callbackAjax(function () {
@@ -873,8 +867,6 @@ var buttonAjax=function(target,callbackAjax){
         });
     });
 }
-
-
 
 var buttonConfirmAjax=function(target,callbackAjax){
     layui.use('form', function () {
@@ -1135,19 +1127,4 @@ var checkDataFiled=function (data) {
         }
     }
 }
-/*$(document).ready(function() {
-    //窗口被放大和缩小时自动适配
-    ChangeWindow();
-    function ChangeWindow() {
-        var width = document.body.clientWidth;
-        var height = document.body.clientHeight;
-        console.log(height)
-        var menuwidth = $(".c-left").width();
-        $(".c-left,.c-center").height(height - 20);
-        $(".c-right").width(width - menuwidth - 20).height(height - 20)
-    }
 
-    window.onresize = function() {
-        ChangeWindow();
-    }
-})*/

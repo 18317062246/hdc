@@ -9,7 +9,7 @@ var tempDistrictID = "";
 var tempWebDistrictID = "";
 var tempShopDistrictID="";
 var tempOfficeDistrictID="";
-
+var deleteflag=false;
 
 $(function () {
 	listPageInit();
@@ -18,11 +18,11 @@ $(function () {
 	verifyButtonPermission("hdc.estate-big.manager.add");
 	verifyButtonPermission("hdc.estate-big.manager.delete");
 
-	queryCommunityInfoList(null, null, render);
+	queryCommunityInfoList(null, null, renderCommunityInfoList);
 	bindCity(false,440300,$("select[name='selectCity']")[0],true);
 	$("#btnSearch").click(function () {
 		pageIndex = 1;
-		queryCommunityInfoList(null, null, render);
+		queryCommunityInfoList(null, null, renderCommunityInfoList);
 	})
 
 
@@ -40,7 +40,8 @@ $(function () {
 		}, function (ids, callback) {
 			ajaxDataResult($,"/bigestate/delete",{ "ids": ids},function (data) {
 				callback();
-				queryCommunityInfoList(null, null, render);
+				deleteflag=true;
+				queryCommunityInfoList(null, null, renderCommunityInfoList);
 			})
 		})
 	})
@@ -125,7 +126,7 @@ $(function () {
 
 
 
-var render=function (data) {
+var renderCommunityInfoList=function (data) {
 	var laypage = layui.laypage;
 	layui.use(['laypage'], function () {
 		laypage.render({
@@ -140,7 +141,7 @@ var render=function (data) {
 			, limits:[20, 30, 40, 50]
 			, layout:['count','limit','prev', 'page', 'next','skip']
 			, jump: function (obj, first) {
-				jump(obj,first,data);
+				jumpCommunityInfoList(obj,first,data);
 			}
 		});
 	});
@@ -148,7 +149,7 @@ var render=function (data) {
 
 
 var queryCommunityInfoList= function (data,first,callback) {
-	if(first==true){
+	if(first===true){
 		callback(data);
 	}
 	else{
@@ -203,7 +204,7 @@ var queryCommunityInfoList= function (data,first,callback) {
 	}
 }
 
-var jump=function (obj,first,data) {
+var jumpCommunityInfoList=function (obj, first, data) {
 	pageIndex = obj.curr;
 	pageSize = obj.limit
 	queryCommunityInfoList(data,first, function (data) {
@@ -220,24 +221,10 @@ var jump=function (obj,first,data) {
 		});
 		verifyAPermission("hdc.estate-big.manager.edit","无编辑权限");
 		verifyAPermission("nav.hdc.estate.frame","无楼盘框架权限");
-		check(first,data);
+		jumpcheck(first, data,queryCommunityInfoList,renderCommunityInfoList);
 	});
 }
 
-var check=function (first,data) {
-	console.log("数量对比 " + (tempTotalCount - data.totalCount));
-	if ((tempTotalCount - data.totalCount) == 0) {
-		console.log("数量无变化 " + tempTotalCount + " " + data.totalCount);
-	} else {
-		if (first != true) {
-			console.log("数量有变化 " + tempTotalCount + " " + data.totalCount);
-			queryCommunityInfoList(null,null, render);
-		} else {
-			console.log("数量有变化但第一次 " + tempTotalCount + " " + data.totalCount);
-		}
-		tempTotalCount = data.totalCount;
-	}
-}
 
 
 

@@ -180,7 +180,7 @@
     })
 </script>
 
-<script type="text/x-jquery-tmpl" id="tdCommunityInfoTmpl" length="14">
+<script type="text/x-jquery-tmpl" id="tdCommunityInfoTmpl" length="18">
 
                 <tr>
                     <td>

@@ -96,7 +96,7 @@
 <%--                            <div id="import" class="search-middle">导入</div>
                             <div id="export" class="search-middle">导出</div>--%>
                             <%--                <a href="/estateframe/manage/edit"  target="_blank"><div  class="search-long">新增一手框架</div></a>--%>
-                            <div id="addBtn" class="search-long">新增二手框架</div>
+                            <div id="addBtn" url="/hdc/estateframe/manage/edit" class="search-long">新增二手框架</div>
                         </div>
                         <table class="layui-table" lay-even="" lay-skin="nob">
                             <thead>
@@ -176,7 +176,7 @@
     })
 </script>
 
-<script type="text/x-jquery-tmpl" id="tdEstateFrameInfoTmpl" length="15">
+<script type="text/x-jquery-tmpl" id="tdEstateFrameInfoTmpl" length="19">
             <tr>
                 <td><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">{{= estateName}}</a></td>
                 <td>{{= cityName}}</td>
@@ -200,7 +200,7 @@
                 <td  class="nowarp">
 <%--                    <div><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">编辑</a></div>--%>
                     <div><a target="_blank" class="edit" estateID="{{= estateID}}" businessDistrictID="{{= businessDistrictID}}" districtID="{{= districtID}}" onclick="transfer(this)">转移区域</a></div>
-                    <div onclick="del(this)" estateID="{{= estateID}}" class="edit">删除</div>
+                    <div onclick="deleteEstateFrame(this)" estateID="{{= estateID}}" class="edit">删除</div>
                 </td>
             </tr>
 </script>

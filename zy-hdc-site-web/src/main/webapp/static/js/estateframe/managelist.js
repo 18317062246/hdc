@@ -7,7 +7,7 @@ var tempDistrictID = "";
 var tempWebDistrictID = "";
 var tempShopDistrictID="";
 var tempOfficeDistrictID="";
-
+var deleteflag=false;
 
 $(function () {
     listPageInit();
@@ -15,22 +15,20 @@ $(function () {
     verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
     var estateID = getQueryString("estateID");
     bindCity(false,440300,$("select[name='selectCity']")[0],true);
-    bindSelectPropertyUsage();
-    queryEstateFrameInfoList(null, null, render);
+    bindSelectPropertyUsage("selectPropertyUsage");
+    queryEstateFrameInfoList(null, null, renderEstateFrameInfoList);
     $("#btnSearch").click(function () {
         pageIndex = 1;
-        queryEstateFrameInfoList(null, null, render);
+        queryEstateFrameInfoList(null, null, renderEstateFrameInfoList);
     })
 
     $("#addBtn").click(function () {
-        if(estateID==null){
-            window.open("/hdc/estateframe/manage/edit");
+        var url = $(this).attr("url");
+        if (estateID == null) {
+            window.open(url);
+        } else {
+            window.open(url + "?bigestateID=" + estateID);
         }
-        else{
-            window.open("/hdc/estateframe/manage/edit?bigestateID="+estateID);
-        }
-
-
     })
 
     $("#btnReset").click(function () {
@@ -188,25 +186,25 @@ var transfer=function (e) {
                 "zoneID": $('#selectSingleZone').val()
             },function (data) {
                 callback();
-                queryEstateFrameInfoList(null, null, render);
+                queryEstateFrameInfoList(null, null, renderEstateFrameInfoList);
                 layer.close(index);
             })
         })
     })
 }
-var del=function (obj){
+var deleteEstateFrame=function (obj){
     var estateID = $(obj).attr("estateID");
     var ids=[];
     ids.push(estateID);
     buttonAjax(obj.target,  function (callback) {
         ajaxDataResult($,"/bigestate/delete",{ "ids": ids},function (data) {
             callback();
-            queryEstateFrameInfoList(null, null, render);
+            queryEstateFrameInfoList(null, null, renderEstateFrameInfoList);
         })
     })
 }
 
-var render=function (data) {
+var renderEstateFrameInfoList=function (data) {
     var laypage = layui.laypage;
     layui.use(['laypage'], function () {
         laypage.render({
@@ -221,7 +219,7 @@ var render=function (data) {
             , limits:[20, 30, 40, 50]
             , layout:['count','limit','prev', 'page', 'next','skip']
             , jump: function (obj, first) {
-                jump(obj,first,data);
+                jumpEstateFrameInfoList(obj,first,data);
             }
         });
     });
@@ -229,7 +227,7 @@ var render=function (data) {
 
 
 var queryEstateFrameInfoList= function (data,first,callback) {
-    if(first==true){
+    if(first===true){
         callback(data);
     }
     else{
@@ -283,7 +281,7 @@ var queryEstateFrameInfoList= function (data,first,callback) {
     }
 }
 
-var jump=function (obj,first,data) {
+var jumpEstateFrameInfoList=function (obj, first, data) {
     pageIndex = obj.curr;
     pageSize = obj.limit
     queryEstateFrameInfoList(data,first, function (data) {
@@ -295,40 +293,9 @@ var jump=function (obj,first,data) {
             var notHtml = "<tr><td align='center' colspan=" + ($("#tdEstateFrameInfoTmpl").attr("length")) + ">暂无数据</td></tr>";
             $(notHtml).appendTo("#tdEstateFrameInfo");
         }
-        check(first,data);
+        jumpcheck(first, data,queryEstateFrameInfoList,renderEstateFrameInfoList);
     });
 }
 
-var check=function (first,data) {
-    console.log("数量对比 " + (tempTotalCount - data.totalCount));
-    if ((tempTotalCount - data.totalCount) == 0) {
-        console.log("数量无变化 " + tempTotalCount + " " + data.totalCount);
-    } else {
-        if (first != true) {
-            console.log("数量有变化 " + tempTotalCount + " " + data.totalCount);
-            queryEstateFrameInfoList(null,null, render);
-        } else {
-            console.log("数量有变化但第一次 " + tempTotalCount + " " + data.totalCount);
-        }
-        tempTotalCount = data.totalCount;
-    }
-}
-
-
-
-var bindSelectPropertyUsage=function () {
-    var request={enumName: "PropertyUsage", isShow: true};
-    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
-        var selectPropertyUsage =$("select[name='selectPropertyUsage']")[0];
-        $(selectPropertyUsage).html("<option value=''>物业类型</opton>");
-        $(data.data).each(function (i, e) {
-            $(selectPropertyUsage).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
-        });
-        layui.use('form', function () {
-            var form = layui.form;
-            form.render("select");
-        });
-    })
-}
 
 
