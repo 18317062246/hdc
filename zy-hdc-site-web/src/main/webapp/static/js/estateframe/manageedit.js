@@ -1,8 +1,3 @@
-var tempCityID = "";
-var tempDistrictID = "";
-var tempWebDistrictID = "";
-var tempShopDistrictID="";
-var tempOfficeDistrictID="";
 
 $(function () {
     verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
@@ -194,38 +189,3 @@ var render=function (data){
     });
 }
 
-
-
-
-var bindCommunity=function(value){
-    return;
-    var districtID = $("#districtID").val();
-    var cityID = $("#cityID").val();
-    var zoneID, gscopeID;
-    zoneID = $("#zoneID").val();
-    gscopeID = $("#gscopeID").val();
-
-
-    ajaxPagingResult($,"/bigestate/info/list",{
-        "pageIndex": 1,
-        "pageSize": 10000,
-        "districtID": districtID,
-        "zoneID": zoneID,
-        "gscopeID": gscopeID,
-        "cityId": cityID,
-        "isBigEstate":true
-    },function (data) {
-        var parentEstateID =$("select[name='parentEstateID']")[0];
-        $(parentEstateID).html("<option value='-1'>大盘</opton>");
-        $(data.data).each(function (i, e) {
-            $(parentEstateID).append("<option value='" + e.estateID + "'>" +e.estateName + "</option>");
-        });
-        if(value!=null){
-            $(parentEstateID).val(value);
-        }
-        layui.use('form', function () {
-            var form = layui.form;
-            form.render("select");
-        });
-    })
-}

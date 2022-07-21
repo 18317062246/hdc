@@ -1,25 +1,12 @@
 
-
-var pageIndex=1;
-var pageSize=20;
-var tempTotalCount = -1;
-
-var tempCityID = "";
-var tempDistrictID = "";
-var tempWebDistrictID = "";
-var tempShopDistrictID="";
-var tempOfficeDistrictID="";
-var deleteflag=false;
-
 $(function () {
-	listPageInit();
-
 	verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限");
 	verifyButtonPermission("hdc.estate-big.manager.add");
 	verifyButtonPermission("hdc.estate-big.manager.delete");
 
 	queryCommunityInfoList(null, null, renderCommunityInfoList);
-	bindCity(false,440300,$("select[name='selectCity']")[0],true);
+	locationSelect.selectNameListInit()
+	locationSelect.bindCity(false,440300,true);
 	$("#btnSearch").click(function () {
 		pageIndex = 1;
 		queryCommunityInfoList(null, null, renderCommunityInfoList);
@@ -29,7 +16,7 @@ $(function () {
 	$("#btnReset").click(function () {
 		pageIndex = 1;
 		tempTotalCount = -1;
-		clearSelect("reset");
+		locationSelect.clearSelectAll();
 		$("#communityName").val("");
 	})
 
@@ -77,40 +64,13 @@ $(function () {
 
 	layui.use('form', function(){
 		var form = layui.form;
-
-		form.on("select(selectCity)", function (data) {
-			var isCheck= bindDistrict(true, data.value , null,$("select[name='selectDistrict']")[0]);
-			bindWebDistrict(isCheck, data.value, null,$("select[name='selectWebDistrict']")[0]);
-			bindShopDistrict(isCheck, data.value, null,$("select[name='selectShopDistrict']")[0]);
-			bindOfficeDistrict(isCheck, data.value, null,$("select[name='selectOfficeDistrict']")[0]);
-
-			bindGscope(true, isCheck?$("#selectDistrict").val():"", null,$("select[name='selectGscope']")[0]);
-			bindBusinessZone(true, isCheck?$("#selectWebDistrict").val():"", null,$("select[name='selectZone']")[0]);
-			bindShopZone(true, isCheck?$("#selectShopDistrict").val():"", null,$("select[name='selectShopZone']")[0]);
-			bindOfficeZone(true, isCheck?$("#selectOfficeDistrict").val():"", null,$("select[name='selectOfficeZone']")[0]);
-		});
+		locationSelect.listen()
 
 		form.on("select(selectSearchStr)", function (data) {
 			var name = $(data.elem).find('option:selected').text()
 			$('#communityName').attr("placeholder", name)
 		});
 
-
-		form.on("select(selectDistrict)", function (data) {
-			bindGscope(true, data.value, null,$("select[name='selectGscope']")[0]);
-		});
-
-		form.on("select(selectWebDistrict)", function (data) {
-			bindBusinessZone(true, data.value, null,$("select[name='selectZone']")[0]);
-		});
-
-		form.on("select(selectShopDistrict)", function (data) {
-			bindShopZone(true, data.value, null,$("select[name='selectShopZone']")[0]);
-		});
-
-		form.on("select(selectOfficeDistrict)", function (data) {
-			bindOfficeZone(true, data.value, null,$("select[name='selectOfficeZone']")[0]);
-		});
 
 		form.on('checkbox(cbxChooseAll)', function (data) {
 			var child = $(data.elem).parents('table').find('tbody input[type="checkbox"]');

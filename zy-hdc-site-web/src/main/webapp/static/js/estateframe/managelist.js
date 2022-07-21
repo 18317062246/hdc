@@ -1,20 +1,11 @@
-var pageIndex=1;
-var pageSize=20;
-var tempTotalCount = -1;
-
-var tempCityID = "";
-var tempDistrictID = "";
-var tempWebDistrictID = "";
-var tempShopDistrictID="";
-var tempOfficeDistrictID="";
-var deleteflag=false;
 
 $(function () {
-    listPageInit();
+
 
     verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
     var estateID = getQueryString("estateID");
-    bindCity(false,440300,$("select[name='selectCity']")[0],true);
+    locationSelect.selectNameListInit()
+    locationSelect.bindCity(false,440300,true);
     bindSelectPropertyUsage("selectPropertyUsage");
     queryEstateFrameInfoList(null, null, renderEstateFrameInfoList);
     $("#btnSearch").click(function () {
@@ -34,7 +25,7 @@ $(function () {
     $("#btnReset").click(function () {
         $("#selectLock").val("");
         $("#selectPropertyUsage").val("");
-        clearSelect("reset");
+        locationSelect.clearSelectAll();
 
     })
 
@@ -91,65 +82,10 @@ $(function () {
 
     layui.use('form', function(){
         var form = layui.form;
-        form.on("select(selectCity)", function (data) {
-            var isCheck= bindDistrict(true, data.value , null,$("select[name='selectDistrict']")[0]);
-            bindWebDistrict(isCheck, data.value, null,$("select[name='selectWebDistrict']")[0]);
-            bindShopDistrict(isCheck, data.value, null,$("select[name='selectShopDistrict']")[0]);
-            bindOfficeDistrict(isCheck, data.value, null,$("select[name='selectOfficeDistrict']")[0]);
-
-            bindGscope(true, isCheck?$("#selectDistrict").val():"", null,$("select[name='selectGscope']")[0]);
-            bindBusinessZone(true, isCheck?$("#selectWebDistrict").val():"", null,$("select[name='selectZone']")[0]);
-            bindShopZone(true, isCheck?$("#selectShopDistrict").val():"", null,$("select[name='selectShopZone']")[0]);
-            bindOfficeZone(true, isCheck?$("#selectOfficeDistrict").val():"", null,$("select[name='selectOfficeZone']")[0]);
-        });
-
-
-        form.on("select(selectDistrict)", function (data) {
-            bindGscope(true, data.value, null,$("select[name='selectGscope']")[0]);
-        });
-
-        form.on("select(selectWebDistrict)", function (data) {
-            bindBusinessZone(true, data.value, null,$("select[name='selectZone']")[0]);
-        });
-
-        form.on("select(selectShopDistrict)", function (data) {
-            bindShopZone(true, data.value, null,$("select[name='selectShopZone']")[0]);
-        });
-
-        form.on("select(selectOfficeDistrict)", function (data) {
-            bindOfficeZone(true, data.value, null,$("select[name='selectOfficeZone']")[0]);
-        });
+        locationSelect.listen()
     });
 })
 
-var bindSingleGscope = function (districtID,gscopeObj) {
-    var request = {"pageIndex": 1, "pageSize": 100, "districtID": districtID};
-    ajaxPagingResult($, "/dictionary/gscope/list", request, function (data) {
-        $(gscopeObj).html("<option value=''>板块</opton>");
-        console.log($(gscopeObj));
-        $(data.data).each(function (i, e) {
-            $(gscopeObj).append("<option value='" + e.gscopeID + "'>" + e.gscopeName + "</option>");
-        });
-        layui.use('form', function () {
-            var form = layui.form;
-            form.render("select");
-        });
-    })
-}
-
-var bindSingleBusinessZone = function (webDistrictID,zoneObj) {
-    var request = {"pageIndex": 1, "pageSize": 100, "businessDistrictID": webDistrictID};
-    ajaxPagingResult($, "/dictionary/businessZone/list", request, function (data) {
-        $(zoneObj).html("<option value=''>地理片区</opton>");
-        $(data.data).each(function (i, e) {
-            $(zoneObj).append("<option value='" + e.zoneID + "'>" + e.zoneName + "</option>");
-        });
-        layui.use('form', function () {
-            var form = layui.form;
-            form.render("select");
-        });
-    })
-}
 
 var transfer=function (e) {
     var index = layer.open({
@@ -170,8 +106,8 @@ var transfer=function (e) {
     var businessDistrictID = $(e).attr("businessDistrictID");
     var estateID = $(e).attr("estateID");
 
-    bindSingleGscope(districtID,$('#selectSingleGscope'))
-    bindSingleBusinessZone(businessDistrictID,$('#selectSingleZone'))
+    locationSelect.bindSingleGscope(districtID,$('#selectSingleGscope'))
+    locationSelect.bindSingleBusinessZone(businessDistrictID,$('#selectSingleZone'))
     layui.use('form', function () {
         var form = layui.form;
         form.render("select");

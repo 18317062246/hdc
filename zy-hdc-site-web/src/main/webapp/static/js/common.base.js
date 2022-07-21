@@ -17,6 +17,17 @@ document.write(
     '<link rel="stylesheet" type="text/css" href="https://unpkg.com/layui@2.6.8/dist/css/layui.css" />' +
     '<script type="text/javascript" src="https://unpkg.com/layui@2.6.8/dist/layui.js"></script>');*/
 
+var pageIndex=1;
+var pageSize=20;
+var tempTotalCount = -1;
+
+var tempCityID = "";
+var tempDistrictID = "";
+var tempWebDistrictID = "";
+var tempShopDistrictID="";
+var tempOfficeDistrictID="";
+var deleteflag=false;
+
 var cityIDStr="cityID",districtIDStr="districtID",webDistrictIDStr="webDistrictID",zoneIDStr="zoneID",gscopeIDStr="gscopeID";
 var shopDistrictIDStr="shopDistrictID" ,shopZoneIDStr="shopZoneID";
 var officeDistrictIDStr="officeDistrictID" ,officeZoneIDStr="officeZoneID";

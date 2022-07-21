@@ -1,23 +1,17 @@
-var tempCityID = "";
-var tempDistrictID = "";
-var tempWebDistrictID = "";
-var tempShopDistrictID="";
-var tempOfficeDistrictID="";
-
-
 
 $(function () {
     verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限");
     bindPropertyUsage($(".propertyUsage"));
     bindDate("#completeYear");
-
+    locationSelect.selectNameInfoInit()
     var estateID = getQueryString("estateID");
     if (estateID != null) {
         queryCommunityDetail(estateID, function (data) {
             renderCommunityDetail(data);
         });
     } else {
-        bindCity(false,null,$("select[name='cityID']")[0]);
+
+        locationSelect.bindCity(false);
         //bindEstate($(".estateSumo"),false,null,100);
         bindEstate2($(".estateSumo2"),false,null,100,1);
     }
@@ -73,33 +67,7 @@ $(function () {
             return false;
         })
 
-        form.on("select(cityID)", function (data) {
-            var isCheck= bindDistrict(true, data.value , null,$("select[name='districtID']")[0]);
-            bindWebDistrict(isCheck, data.value, null,$("select[name='webDistrictID']")[0]);
-            bindShopDistrict(isCheck, data.value, null,$("select[name='shopDistrictID']")[0]);
-            bindOfficeDistrict(isCheck, data.value, null,$("select[name='officeDistrictID']")[0]);
-
-            bindGscope(true, isCheck?$("#districtID").val():"", null,$("select[name='gscopeID']")[0]);
-            bindBusinessZone(true, isCheck?$("#webDistrictID").val():"", null,$("select[name='zoneID']")[0]);
-            bindShopZone(true, isCheck?$("#shopDistrictID").val():"", null,$("select[name='shopZoneID']")[0]);
-            bindOfficeZone(true, isCheck?$("#officeDistrictID").val():"", null,$("select[name='officeZoneID']")[0]);
-        });
-
-        form.on("select(districtID)", function (data) {
-            bindGscope(true, data.value, null,$("select[name='gscopeID']")[0]);
-        });
-
-        form.on("select(webDistrictID)", function (data) {
-            bindBusinessZone(true, data.value, null,$("select[name='zoneID']")[0]);
-        });
-
-        form.on("select(shopDistrictID)", function (data) {
-            bindShopZone(true, data.value, null,$("select[name='shopZoneID']")[0]);
-        });
-
-        form.on("select(officeDistrictID)", function (data) {
-            bindOfficeZone(true, data.value, null,$("select[name='officeZoneID']")[0]);
-        });
+        locationSelect.listen()
     });
 })
 var plusEstateAlias=function () {
@@ -129,7 +97,7 @@ var renderCommunityDetail = function (data) {
     $("#completeYear").val(data.result.completeYear);
     $("#detailAddress").val(data.result.detailAddress);
     $("#landNumber").val(data.result.landNumber);
-    bindCity(false, data.result.cityID,$("select[name='cityID']")[0]);
+    locationSelect.bindCity(false, data.result.cityID,$("select[name='cityID']")[0]);
     bindDistrict(false,data.result.cityID, data.result.districtID,$("select[name='districtID']")[0]);
     bindWebDistrict(false,data.result.cityID, data.result.webDistrictID,$("select[name='webDistrictID']")[0]);
     bindBusinessZone(false,data.result.webDistrictID, data.result.zoneID,$("select[name='zoneID']")[0])
