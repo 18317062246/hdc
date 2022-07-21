@@ -715,7 +715,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     /**
      * 获取关联楼盘
      */
-    public  List<SimpleEstatePo> getSubEstateByParentId(Integer parentEstateId){
-        return estateMapper.getSubEstateByParentId(parentEstateId);
+    public List<SimpleEstatePo> getSubEstateByParentId(Integer estateId, Integer parentEstateId, Integer isBigEstate){
+        return estateMapper.getSubEstateByParentId(estateId, parentEstateId, isBigEstate);
     }
 }

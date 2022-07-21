@@ -190,5 +190,5 @@ public interface EstateMapper {
     /**
      * 获取关联楼盘
      */
-    List<SimpleEstatePo> getSubEstateByParentId(Integer parentEstateId);
+    List<SimpleEstatePo> getSubEstateByParentId(@Param("estateId") Integer estateId,@Param("parentEstateId") Integer parentEstateId, @Param("isBigEstate") Integer isBigEstate);
 }

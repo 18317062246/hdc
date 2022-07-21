@@ -1094,8 +1094,14 @@
     SELECT EstateAdvantage FROM [dbo].[EST_Estate_AdditionInfo]
     WHERE EstateID=#{value}
   </select>
-  <select id="getSubEstateByParentId" resultType="com.hdc.entity.po.estate.SimpleEstatePo"  parameterType="java.lang.Integer">
+  <select id="getSubEstateByParentId" resultType="com.hdc.entity.po.estate.SimpleEstatePo">
     <include refid="selectFromEstate"></include>
-    WHERE E.EstateID = #{value}
+    WHERE E.IsDelete = 0
+    <if test="estateId != null and isBigEstate == 0">
+      AND E.ParentEstateID = #{estateId}
+    </if>
+    <if test="parentEstateId != null">
+      AND E.EstateID = #{parentEstateId}
+    </if>
   </select>
 </mapper>

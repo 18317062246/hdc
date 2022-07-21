@@ -293,8 +293,9 @@ public class EstateService {
         // end
         estate.setEstateStations(estateStationPos);
         estate.setEstatePeerCompanyEstates(estateDao.getPeerCompanyByEstateId(estate.getEstateID()));
-        int parentEstateId = estate.isBigEstate ? estate.getEstateID() : estate.getParentEstateID();
-        estate.setSubEstateInfo(estateDao.getSubEstateByParentId(parentEstateId));
+        // 查询关联楼盘 用于前端展示,大盘数据关注子盘信息，子盘信息关注大盘信息，逻辑处理
+        int isBigEstate = estate.isBigEstate ? 0 : 1;
+        estate.setSubEstateInfo(estateDao.getSubEstateByParentId(estate.getEstateID(), estate.getParentEstateID(), isBigEstate));
         if (estate.getRoomNoRule() != null && estate.getRoomNoRule() > 0) {
             EnumItemCriteria roomNoRuleCriteria = new EnumItemCriteria();
             roomNoRuleCriteria.setEnumName(HDCEnumConstants.ROOMNO_RULE);
