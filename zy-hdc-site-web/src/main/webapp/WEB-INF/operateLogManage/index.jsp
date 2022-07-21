@@ -52,9 +52,8 @@
                                         range-separator="-"
                                         start-placeholder="开始日期"
                                         end-placeholder="结束日期"
-                                        value-format="yyyy-MM-dd HH:mm:ss"
+                                        value-format="yyyy-MM-dd"
                                         :picker-options="pickerOptions"
-                                        :default-time="['00:00:00', '23:59:59']"
                                         size="mini">
                                 </el-date-picker>
                                 <div style="display: inline-block;width: 200px;">
@@ -160,8 +159,8 @@
             searchBtn(){
                 let datas = {
                     keyWordMatch: this.keyword,
-                    startTime: this.value1[0] == null ? '' : this.value1[0],
-                    endTime: this.value1[1] == null ? '' : this.value1[1],
+                    startTime: this.value1[0] == null ? '' : this.value1[0] + " 00:00:00",
+                    endTime: this.value1[1] == null ? '' : this.value1[1] + " 24:00:00",
                     pageIndex: 1,
                     pageSize: 20,
                     moduleType:this.enumId,
