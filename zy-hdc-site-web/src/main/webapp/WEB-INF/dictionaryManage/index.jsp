@@ -72,8 +72,8 @@
                 pickedIndex: 3,
                 menus: [],
                 activeName: 'businessDistrict',
-                currentPage: 1,  // 当前页码
-                pageSize: 20,  // 每页显示的行数
+                currentPage: 1,  // 住宅战区当前页码
+                pageSize: 20,  // 住宅战区每页显示的行数
                 districtTotal: 0,
                 officeDistrictTotal: 0,
                 shopDistrictTotal: 0,
@@ -101,6 +101,9 @@
                 tableShopZoneData: [],
                 itemIdList: [] , //需要删除的枚举项id列表
                 // 住宅片区
+                regionsCurrentPage: 1,  // 当前页码
+                regionsPageSize: 20,  // 每页显示的行数
+                regionsTotal: 0, // 总数量
                 regionsSelectQ: 'dlPq',
                 inputRegionsContent: '',
                 zoneNameMatch: '', // 住宅片区
@@ -112,11 +115,19 @@
                 inputOfficeZoneContent: '',
                 officeZoneNameMatch: '',
                 officeDistrictNameMatch: '',
+                // 写字楼片区
+                officeZoneCurrentPage: 1,  // 当前页码
+                officeZonePageSize: 20,  // 每页显示的行数
+                officeZoneTotal: 0, // 总数量
                 // 工商铺
                 shopZoneSelectQ: 'gspPq',
                 inputShopZoneContent: '',
                 shopZoneNameMatch: '',
                 shopDistrictNameMatch: '',
+                // 工商铺片区
+                shopZoneCurrentPage: 1,  // 当前页码
+                shopZonePageSize: 20,  // 每页显示的行数
+                shopZoneTotal: 0, // 总数量
                 // 版块
                 inputBlockContent: '',
                 // 门店
@@ -646,8 +657,8 @@
             searchRegionsApi() {
                 this.getAllBusinessDistrict();
                 let datas = {
-                    pageIndex: this.currentPage,
-                    pageSize: this.pageSize,
+                    pageIndex: this.regionsCurrentPage,
+                    pageSize: this.regionsPageSize,
                     zoneNameMatch: this.zoneNameMatch.trim(),
                     districtNameMatch: this.districtNameMatch.trim()
                 }
@@ -658,6 +669,7 @@
                         const data = response.data;
                         if (data.resultNo == 0 ) {
                             this.tableRegionsData = data.result.list;
+                            this.regionsTotal = data.result.total;
                         } else {
                             this.$message.error(data.message);
                         }
@@ -755,16 +767,19 @@
 
             searchOfficeZoneApi() {
                 let datas = {
+                    pageIndex: this.officeZoneCurrentPage,
+                    pageSize: this.officeZonePageSize,
                     officeZoneNameMatch: this.officeZoneNameMatch.trim(),
                     officeDistrictNameMatch: this.officeDistrictNameMatch.trim()
                 }
                 // 发ajax请求，用以获取数据
-                const url = 'officeZone/searchOfficeZone';
+                const url = 'officeZone/searchOfficeZonePage';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
                         if (data.resultNo == 0 ) {
-                            this.tableOfficeZoneData = data.result;
+                            this.tableOfficeZoneData = data.result.list;
+                            this.officeZoneTotal = data.result.total;
                         } else {
                             this.$message.error(data.message);
                         }
@@ -777,16 +792,19 @@
             },
             searchShopZoneApi() {
                 let datas = {
+                    pageIndex: this.shopZoneCurrentPage,
+                    pageSize: this.shopZonePageSize,
                     shopZoneNameMatch: this.shopZoneNameMatch.trim(),
                     shopDistrictNameMatch: this.shopDistrictNameMatch.trim()
                 }
                 // 发ajax请求，用以获取数据
-                const url = 'shopZone/searchShopZone';
+                const url = 'shopZone/searchShopZonePage';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
                         if (data.resultNo == 0 ) {
-                            this.tableShopZoneData = data.result;
+                            this.tableShopZoneData = data.result.list;
+                            this.shopZoneTotal = data.result.total;
                         } else {
                             this.$message.error(data.message);
                         }
@@ -816,6 +834,23 @@
                 this.currentPage = currentPage
                 this.searchBusinessDistrictApi();
             },
+            /**
+             * 住宅片区每页显示行数切换
+             * @param size
+             */
+            redionsSizeChange: function (size) {
+                this.regionsPageSize = size
+                this.searchRegionsApi();
+            },
+            /**
+             * 住宅片区分页切换
+             * @param currentPage
+             */
+            redionsCurrentChange: function (currentPage) {
+                this.regionsCurrentPage = currentPage
+                this.searchRegionsApi();
+            },
+
             officeDistrictSizeChange: function (size) {
                 this.pageSize = size
                 this.searchOfficeDistrictApi();
@@ -824,6 +859,24 @@
                 this.currentPage = currentPage
                 this.searchOfficeDistrictApi();
             },
+            /**
+             * 写字楼片区每页显示行数切换
+             * @param currentPage
+             */
+
+            officeZoneCurrentChange: function (currentPage) {
+                this.officeZoneCurrentPage = currentPage
+                this.searchOfficeZoneApi();
+            },
+            /**
+             * 写字楼片区分页切换
+             * @param currentPage
+             */
+            officeZoneSizeChange: function (size) {
+                this.officeZonePageSize = size
+                this.searchOfficeZoneApi();
+            },
+
             shopDistrictSizeChange: function (size) {
                 this.pageSize = size
                 this.searchShopDistrictApi();

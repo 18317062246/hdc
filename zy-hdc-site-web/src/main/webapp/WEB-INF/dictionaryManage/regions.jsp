@@ -32,6 +32,19 @@
                 </template>
             </el-table-column>
         </el-table>
+        <el-footer style="text-align: center;margin-top: 10px">
+            <!-- 分页 -->
+            <el-pagination
+                    background
+                    @size-change="redionsSizeChange"
+                    @current-change="redionsCurrentChange"
+                    :current-page="regionsCurrentPage"
+                    :page-sizes="[20, 30, 40, 50]"
+                    :page-size="regionsPageSize"
+                    layout="total, sizes, prev, pager, next, jumper"
+                    :total="regionsTotal">
+            </el-pagination>
+        </el-footer>
     </div>
 
     <el-dialog :close-on-click-modal="false" :title="regionsForm.zoneID?'编辑住宅片区':'新增住宅片区'" :visible.sync="addFormRegions">

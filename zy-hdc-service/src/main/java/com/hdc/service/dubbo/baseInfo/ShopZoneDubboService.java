@@ -75,6 +75,16 @@ public class ShopZoneDubboService implements IShopZoneDubboService {
     }
 
     /**
+     * 搜索工商铺片区分页
+     * @param request
+     * @return
+     */
+    @Override
+    public DataResult<PageInfo<ShopZonePo>> searchShopZonePage(SearchShopZoneRequest request) {
+        return DataResult.Success(shopZoneService.searchShopZonePage(request));
+    }
+
+    /**
      * 查询工商铺片区信息
      *
      * @param request

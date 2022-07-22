@@ -4,6 +4,7 @@ import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
+import com.hdc.entity.po.baseInfo.DistrictPo;
 import com.hdc.entity.po.baseInfo.OfficeZonePo;
 import com.hdc.entity.po.criteria.OfficeZoneCriteria;
 import com.hdc.service.impl.IBaseDao;
@@ -58,9 +59,19 @@ public class OfficeZoneDao implements IBaseDao<OfficeZonePo, Integer> {
     }
 
     /**
+     * 分页搜索片区
+     */
+    public PageInfo<OfficeZonePo> searchPageByCriteria(OfficeZoneCriteria search) {
+        PageHelper.startPage(search.getPageIndex(), search.getPageSize());
+        List<OfficeZonePo> resultList = officeZoneMapper.searchByCriteria(search);
+        PageInfo<OfficeZonePo> pageResult = new PageInfo<OfficeZonePo>(resultList);
+        return pageResult;
+    }
+    /**
      * 搜索片区
      */
     public List<OfficeZonePo> searchByCriteria(OfficeZoneCriteria search) {
+
         return officeZoneMapper.searchByCriteria(search);
     }
 

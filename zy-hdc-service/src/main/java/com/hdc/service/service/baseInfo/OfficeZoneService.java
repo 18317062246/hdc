@@ -98,6 +98,15 @@ public class OfficeZoneService {
         return officeZoneDao.searchByCriteria(criteria);
     }
 
+    public PageInfo<OfficeZonePo> searchOfficeZonePage(SearchOfficeZoneRequest request) {
+        OfficeZoneCriteria criteria = new OfficeZoneCriteria();
+        BeanUtils.copyProperties(request, criteria);
+        if(criteria.getCityID()==null || criteria.getCityID()==0) {
+            criteria.setCityID(serviceAppConfig.cityId);
+        }
+        return officeZoneDao.searchPageByCriteria(criteria);
+    }
+
     /**
      * 根据城市id和片区id查询写字楼片区信息
      */
