@@ -79,7 +79,7 @@ var locationSelect= {
             if (value != null) {
                 if (isChange == null) {
                     $(cityObj).val(value);
-                    this.tempCityID = value;
+                    e.tempCityID = value;
                 }
                 //$(cityObj).val(value).change();
 
@@ -90,6 +90,7 @@ var locationSelect= {
                 /*            $('select[name="modules"]').next().find('.layui-select-title input').click();
                             $('select[name="modules"]').next().find('.layui-anim').children('dd[lay-value="20"]').click();*/
                 if (isChange != null) {
+                    console.log(111,isChange)
                     var select = 'dd[lay-value="' + value + '"]';
                     $(cityObj).siblings("div.layui-form-select").find(select).click();//触发
                 }
@@ -174,7 +175,8 @@ var locationSelect= {
         var e=this
         var returnIsCheck = isCheck;
         if (isCheck) {
-            console.log("ddd")
+            console.log("ddd1",e.tempCityID)
+            console.log("ddd2",cityID)
             if (this.tempCityID === cityID) {
                 returnIsCheck = true;
                 return returnIsCheck;
@@ -182,7 +184,7 @@ var locationSelect= {
                 returnIsCheck = false;
                 this.tempCityID = cityID;
             }
-            console.log("eee")
+            console.log("eee",cityID)
             if (cityID === "") {
                 console.log("fff")
                 this.clearSelect(this.cityIDStr);
@@ -195,7 +197,7 @@ var locationSelect= {
         }
         var request = {"pageIndex": 1, "pageSize": 200, "cityID": cityID};
         ajaxPagingResult($, "/dictionary/district/list", request, function (data) {
-            $(districtObj).html("<option value=''>行政区</opton>");
+            $(districtObj).html("<option value=''>行政区2</opton>");
             $(data.data).each(function (i, e) {
                 $(districtObj).append("<option value='" + e.districtID + "'>" + e.districtName + "</option>");
             });
@@ -277,7 +279,7 @@ var locationSelect= {
             });
             if (value != null) {
                 $(officeDistrictObj).val(value);
-                e.tempShopDistrictID = value;
+                e.tempOfficeDistrictID = value;
             }
             layui.use('form', function () {
                 var form = layui.form;
@@ -290,6 +292,7 @@ var locationSelect= {
     bindShopZone: function (isCheck, shopDistrictID, value, shopZoneObj) {
         var returnIsCheck = isCheck;
         if (isCheck) {
+            console.log("556",shopDistrictID,this.tempShopDistrictID)
             if (this.tempShopDistrictID === shopDistrictID) {
                 returnIsCheck = true;
                 return returnIsCheck;
@@ -325,15 +328,21 @@ var locationSelect= {
 
     bindOfficeZone: function (isCheck, officeDistrictID, value, officeZoneObj) {
         var returnIsCheck = isCheck;
+        console.log("777")
         if (isCheck) {
+            console.log("666")
             if (this.tempOfficeDistrictID === officeDistrictID) {
+                console.log("555",officeDistrictID,this.tempOfficeDistrictID)
                 returnIsCheck = true;
                 return returnIsCheck;
             } else {
+                console.log("444")
                 returnIsCheck = false;
                 this.tempOfficeDistrictID = officeDistrictID;
             }
+            console.log("999")
             if (officeDistrictID === "") {
+                console.log("888")
                 this.clearSelect(this.officeDistrictIDStr);
                 returnIsCheck = true;
                 return returnIsCheck;
@@ -414,9 +423,9 @@ var locationSelect= {
         var shopZoneID=$("select[name='"+this.shopZoneIDStr+"']")[0];
         var officeDistrictID=$("select[name='"+this.officeDistrictIDStr+"']")[0];
         var officeZoneID=$("select[name='"+this.officeZoneIDStr+"']")[0];
-        console.log("bbb")
+        console.log("bbb123",obj)
         if (obj === this.cityIDStr||obj===this.resetStr) {
-            console.log("aaa",gscopeID)
+            console.log("aaa",officeZoneID)
             cityID.value="";
             districtID.value = "";
             webDistrictID.value = "";
