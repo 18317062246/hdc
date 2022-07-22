@@ -288,7 +288,7 @@ var bindOfficeDistrict = function (isCheck, cityID, value,officeDistrictObj) {
         });
         if (value != null) {
             $(officeDistrictObj).val(value);
-            tempShopDistrictID = value;
+            tempOfficeDistrictID = value;
         }
         layui.use('form', function () {
             var form = layui.form;

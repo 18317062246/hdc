@@ -168,7 +168,7 @@
                                                    class="layui-input inputWidth block-input"/>
 
                                             <p class="lableTop">物业类型：</p>
-                                            <select class="selects" name="floorHeightType" lay-verify="required"  id="floorHeightType" lay-verify=""
+                                            <select class="selects" name="floorHeightType"    id="floorHeightType" lay-verify=""
                                                     lay-filter="floorHeightType">
                                                 <option value="">物业类型</option>
                                             </select>
