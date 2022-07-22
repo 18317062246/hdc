@@ -2972,8 +2972,6 @@
                 let datas = {
                     estateId: this.estateId
                 }
-                //设置当前编辑区域不可编辑
-                ue.setDisabled();
                 const url = '/estatemanage/getEstateAdvantage';
                 axios.post(url, datas).then(
                     response => {
@@ -2984,6 +2982,8 @@
                                 ue.execCommand('cleardoc');
                                 ue.execCommand('insertHtml', data.result)
                             });
+                            //设置当前编辑区域不可编辑
+                            ue.setDisabled();
                         } else {
                             this.$message.error(data.message);
                         }

@@ -41,7 +41,7 @@
                                 <el-tab-pane label="版块" name="block">
                                     <jsp:include page="../dictionaryManage/block.jsp"/>
                                 </el-tab-pane>
-                                <el-tab-pane label="地铁路线" name="line">
+                                <el-tab-pane label="地铁线路" name="line">
                                     <jsp:include page="../dictionaryManage/line.jsp"/>
                                 </el-tab-pane>
                                 <el-tab-pane label="地铁站点" name="station">
