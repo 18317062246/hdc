@@ -97,18 +97,9 @@ var renderCommunityDetail = function (data) {
     $("#completeYear").val(data.result.completeYear);
     $("#detailAddress").val(data.result.detailAddress);
     $("#landNumber").val(data.result.landNumber);
-    locationSelect.bindCity(false, data.result.cityID);
-    locationSelect.bindDistrict(false,data.result.cityID, data.result.districtID,$("select[name='districtID']")[0]);
-    locationSelect.bindWebDistrict(false,data.result.cityID, data.result.webDistrictID,$("select[name='webDistrictID']")[0]);
-    locationSelect.bindBusinessZone(false,data.result.webDistrictID, data.result.zoneID,$("select[name='zoneID']")[0])
-    locationSelect.bindGscope(false,data.result.districtID, data.result.gscopeID,$("select[name='gscopeID']")[0]);
+    locationSelect.render(data.result)
+
     bindPropertyUsageValue($(".propertyUsage"),data);
-
-    locationSelect.bindShopDistrict(false,data.result.cityID, data.result.shopDistrictID,$("select[name='shopDistrictID']")[0]);
-    locationSelect.bindOfficeDistrict(false,data.result.cityID, data.result.officeDistrictID, $("select[name='officeDistrictID']")[0]);
-    locationSelect.bindShopZone(false,data.result.shopDistrictID, data.result.shopZoneID, $("select[name='shopZoneID']")[0]);
-    locationSelect.bindOfficeZone(false, data.result.officeDistrictID, data.result.officeZoneID, $("select[name='officeZoneID']")[0]);
-
     //bindEstate($(".estateSumo"),false, data.result.subEstateIds,100);
     bindEstate2($(".estateSumo2"),false,data.result.subEstateInfo,100,1);
 

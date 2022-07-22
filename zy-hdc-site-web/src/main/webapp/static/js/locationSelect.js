@@ -9,7 +9,6 @@ var locationSelect= {
     shopZoneIDStr: "",
     officeDistrictIDStr: "",
     officeZoneIDStr: "",
-    resetStr:"reset",
     tempCityID : "",
     tempDistrictID : "",
     tempWebDistrictID : "",
@@ -45,27 +44,44 @@ var locationSelect= {
         })
     },
 
+    selectNameInit:function(obj){
+        this.cityIDStr = obj.cityIDStr
+        this.districtIDStr = obj.districtIDStr
+        this.webDistrictIDStr = obj.webDistrictIDStr
+        this.zoneIDStr = obj.zoneIDStr
+        this.gscopeIDStr = obj.gscopeIDStr
+        this.shopDistrictIDStr = obj.shopDistrictIDStr
+        this.shopZoneIDStr = obj.shopZoneIDStr
+        this.officeDistrictIDStr = obj.officeDistrictIDStr
+        this.officeZoneIDStr = obj.officeZoneIDStr
+    },
+
+
     selectNameListInit: function () {
-        this.cityIDStr = "selectCity"
-        this.districtIDStr = "selectDistrict"
-        this.webDistrictIDStr = "selectWebDistrict"
-        this.zoneIDStr = "selectZone"
-        this.gscopeIDStr = "selectGscope";
-        this.shopDistrictIDStr = "selectShopDistrict"
-        this.shopZoneIDStr = "selectShopZone";
-        this.officeDistrictIDStr = "selectOfficeDistrict"
-        this.officeZoneIDStr = "selectOfficeZone";
+        this.selectNameInit({
+            cityIDStr:"selectCity",
+            districtIDStr:"selectDistrict",
+            webDistrictIDStr:"selectWebDistrict",
+            zoneIDStr:"selectZone",
+            gscopeIDStr:"selectGscope",
+            shopDistrictIDStr:"selectShopDistrict",
+            shopZoneIDStr:"selectShopZone",
+            officeDistrictIDStr:"selectOfficeDistrict",
+            officeZoneIDStr:"selectOfficeZone",
+        })
     },
     selectNameInfoInit: function () {
-        this.cityIDStr = "cityID"
-        this.districtIDStr = "districtID"
-        this.webDistrictIDStr = "webDistrictID"
-        this.zoneIDStr = "zoneID"
-        this.gscopeIDStr = "gscopeID";
-        this.shopDistrictIDStr = "shopDistrictID"
-        this.shopZoneIDStr = "shopZoneID";
-        this.officeDistrictIDStr = "officeDistrictID"
-        this.officeZoneIDStr = "officeZoneID";
+        this.selectNameInit({
+            cityIDStr:"cityID",
+            districtIDStr:"districtID",
+            webDistrictIDStr:"webDistrictID",
+            zoneIDStr:"zoneID",
+            gscopeIDStr:"gscopeID",
+            shopDistrictIDStr:"shopDistrictID",
+            shopZoneIDStr:"shopZoneID",
+            officeDistrictIDStr:"officeDistrictID",
+            officeZoneIDStr:"officeZoneID",
+        })
     },
     bindCity: function (isCheck, value, isChange) {
         var e=this
@@ -411,7 +427,7 @@ var locationSelect= {
     },
 
     clearSelectAll:function(){
-        this.clearSelect(this.resetStr)
+        this.clearSelect(this.cityIDStr)
     },
     clearSelect : function (obj) {
         var cityID = $("select[name='"+this.cityIDStr+"']")[0];
@@ -424,7 +440,7 @@ var locationSelect= {
         var officeDistrictID=$("select[name='"+this.officeDistrictIDStr+"']")[0];
         var officeZoneID=$("select[name='"+this.officeZoneIDStr+"']")[0];
         console.log("bbb123",obj)
-        if (obj === this.cityIDStr||obj===this.resetStr) {
+        if (obj === this.cityIDStr) {
             console.log("aaa",officeZoneID)
             cityID.value="";
             districtID.value = "";
@@ -509,6 +525,18 @@ var locationSelect= {
         form.on("select("+e.officeDistrictIDStr+")", function (data) {
             e.bindOfficeZone(true, data.value, null,$("select[name='"+e.officeZoneIDStr+"']")[0]);
         });
+    },
+
+    render:function (dataResult) {
+        locationSelect.bindCity(false, dataResult.cityID);
+        locationSelect.bindDistrict(false,dataResult.cityID, dataResult.districtID,$("select[name='"+districtIDStr+"']")[0]);
+        locationSelect.bindWebDistrict(false,dataResult.cityID, dataResult.webDistrictID,$("select[name='"+webDistrictIDStr+"']")[0]);
+        locationSelect.bindBusinessZone(false,dataResult.webDistrictID, dataResult.zoneID,$("select[name='"+zoneIDStr+"']")[0])
+        locationSelect.bindGscope(false,dataResult.districtID, dataResult.gscopeID,$("select[name='"+gscopeIDStr+"']")[0]);
+        locationSelect.bindShopDistrict(false,dataResult.cityID, dataResult.shopDistrictID,$("select[name='"+shopDistrictIDStr+"']")[0]);
+        locationSelect.bindOfficeDistrict(false,dataResult.cityID, dataResult.officeDistrictID, $("select[name='"+officeDistrictIDStr+"']")[0]);
+        locationSelect.bindShopZone(false,dataResult.shopDistrictID, dataResult.shopZoneID, $("select[name='"+shopZoneIDStr+"']")[0]);
+        locationSelect.bindOfficeZone(false, dataResult.officeDistrictID, dataResult.officeZoneID, $("select[name='"+officeZoneIDStr+"']")[0]);
     }
 }
 
