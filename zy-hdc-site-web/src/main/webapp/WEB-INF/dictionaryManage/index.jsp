@@ -436,8 +436,6 @@
         mounted() {
             this.searchBusinessDistrictApi();
             this.metroSort();
-            this.getAllDistrict();
-            this.getAllBusinessDistrict();
             getNavigationForAPlus().then(res=>{
                 this.menus =res
             });
@@ -646,6 +644,7 @@
                 );
             },
             searchRegionsApi() {
+                this.getAllBusinessDistrict();
                 let datas = {
                     pageIndex: this.currentPage,
                     pageSize: this.pageSize,
@@ -2194,7 +2193,6 @@
             saveOrUpdateDistrictApi(formName) {
                 this.$refs[formName].validate((valid) => {
                     if (valid) {
-                        this.districtFormVisible = false;
                         let updateTime = getNowFormatTime();
                         let datas = {
                             model: {
@@ -2208,40 +2206,47 @@
                                 updateTime: updateTime
                             }
                         }
-                        const url = datas.model.districtID != '' ? 'district/updateDistrict' : 'district/addDistrict';
-                        axios.post(url, datas).then(
-                            response => {
-                                const data = response.data;
-                                if (datas.model.districtID != '' && data.result == 1) {
-                                    this.$message({
-                                        type: 'success',
-                                        message: '修改成功!',
-                                        duration: 800,
-                                        onClose:()=>{
-                                            this.searchDistrictApi();
-                                        }
-                                    });
-                                } else if (datas.model.districtID == '' && data.resultNo == 0) {
-                                    this.$message({
-                                        type: 'success',
-                                        message: '保存成功!',
-                                        duration: 800,
-                                        onClose:()=>{
-                                            this.searchDistrictApi();
-                                        }
-                                    });
-                                } else {
-                                    this.$message({
-                                        type: 'error',
-                                        message: data.message
-                                    });
+                        this.$confirm(datas.model.districtID != ''?'确定要修改当前信息吗?':'确定要新增当前信息吗?', '提示', {
+                            confirmButtonText: '确定',
+                            cancelButtonText: '取消',
+                            type: 'warning'
+                        }).then(() => {
+                            this.districtFormVisible = false;
+                            const url = datas.model.districtID != '' ? 'district/updateDistrict' : 'district/addDistrict';
+                            axios.post(url, datas).then(
+                                response => {
+                                    const data = response.data;
+                                    if (datas.model.districtID != '' && data.result == 1) {
+                                        this.$message({
+                                            type: 'success',
+                                            message: '修改成功!',
+                                            duration: 800,
+                                            onClose:()=>{
+                                                this.searchDistrictApi();
+                                            }
+                                        });
+                                    } else if (datas.model.districtID == '' && data.resultNo == 0) {
+                                        this.$message({
+                                            type: 'success',
+                                            message: '保存成功!',
+                                            duration: 800,
+                                            onClose:()=>{
+                                                this.searchDistrictApi();
+                                            }
+                                        });
+                                    } else {
+                                        this.$message({
+                                            type: 'error',
+                                            message: data.message
+                                        });
+                                    }
                                 }
-                            }
-                        ).catch(
-                            response => {
-                                alert('请求失败');
-                            },
-                        );
+                            ).catch(
+                                response => {
+                                    alert('请求失败');
+                                },
+                            )
+                        })
                     } else {
                         console.log('error submit!!');
                         return false;
@@ -2252,7 +2257,6 @@
             saveOrUpdateStoreApi(formName) {
                 this.$refs[formName].validate((valid) => {
                     if (valid) {
-                        this.storeFormVisible = false;
                         let updateTime = getNowFormatTime();
                         let datas = {
                             model: {
@@ -2277,40 +2281,47 @@
                                 updateTime: updateTime
                             }
                         }
-                        const url = datas.model.storeID != '' ? 'store/updateStore' : 'store/addStore';
-                        axios.post(url, datas).then(
-                            response => {
-                                const data = response.data;
-                                if (datas.model.storeID != '' && data.resultNo == 0) {
-                                    this.$message({
-                                        type: 'success',
-                                        message: '修改成功!',
-                                        duration: 800,
-                                        onClose:()=>{
-                                            this.searchStoreApi();
-                                        }
-                                    });
-                                } else if (datas.model.storeID == '' && data.resultNo == 0) {
-                                    this.$message({
-                                        type: 'success',
-                                        message: '保存成功!',
-                                        duration: 800,
-                                        onClose:()=>{
-                                            this.searchStoreApi();
-                                        }
-                                    });
-                                } else {
-                                    this.$message({
-                                        type: 'error',
-                                        message: data.message
-                                    });
+                        this.$confirm(datas.model.storeID != ''?'确定要修改当前信息吗?':'确定要新增当前信息吗?', '提示', {
+                            confirmButtonText: '确定',
+                            cancelButtonText: '取消',
+                            type: 'warning'
+                        }).then(() => {
+                            this.storeFormVisible = false;
+                            const url = datas.model.storeID != '' ? 'store/updateStore' : 'store/addStore';
+                            axios.post(url, datas).then(
+                                response => {
+                                    const data = response.data;
+                                    if (datas.model.storeID != '' && data.resultNo == 0) {
+                                        this.$message({
+                                            type: 'success',
+                                            message: '修改成功!',
+                                            duration: 800,
+                                            onClose:()=>{
+                                                this.searchStoreApi();
+                                            }
+                                        });
+                                    } else if (datas.model.storeID == '' && data.resultNo == 0) {
+                                        this.$message({
+                                            type: 'success',
+                                            message: '保存成功!',
+                                            duration: 800,
+                                            onClose:()=>{
+                                                this.searchStoreApi();
+                                            }
+                                        });
+                                    } else {
+                                        this.$message({
+                                            type: 'error',
+                                            message: data.message
+                                        });
+                                    }
                                 }
-                            }
-                        ).catch(
-                            response => {
-                                alert('请求失败');
-                            },
-                        );
+                            ).catch(
+                                response => {
+                                    alert('请求失败');
+                                },
+                            )
+                        })
                     } else {
                         console.log('error submit!!');
                         return false;
@@ -2331,12 +2342,10 @@
                   return false;
                 }
                 if (isAdd) {
-                    this.addBaseInfoFormVisible = false;
                     datas = {
                         list: formNames
                     }
                 } else {
-                    this.editBaseInfoFormVisible = false;
                     let updateTime = getNowFormatTime();
                     formNames.forEach((enumItem,index,formName)=>{
                         formName[index].updateTime = updateTime;
@@ -2347,47 +2356,57 @@
                         enumItemList: formNames
                     }
                 }
-                const url = isAdd == false ? 'enum/batchDeleteAndUpdateEnumItem' : 'enum/batchAddEnumItem';
-                axios.post(url, datas).then(
-                    response => {
-                        const data = response.data;
-                        if (isAdd == false && data.resultNo == 0) {
-                            this.$message({
-                                type: 'success',
-                                message: '修改成功!',
-                                duration: 800,
-                                onClose:()=>{
-                                    this.searchEnumApi();
-                                    this.searchEnumItemApi();
-                                }
-                            });
-                        } else if (isAdd && data.resultNo == 0) {
-                            this.$message({
-                                type: 'success',
-                                message: '保存成功!',
-                                duration: 800,
-                                onClose:()=>{
-                                    this.searchEnumApi();
-                                    this.searchEnumItemApi();
-                                }
-                            });
-                        } else {
-                            this.$message({
-                                type: 'error',
-                                message: data.message
-                            });
-                        }
+                this.$confirm(isAdd == false ?'确定要修改当前信息吗?':'确定要新增当前信息吗?', '提示', {
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
+                }).then(() => {
+                    if (isAdd) {
+                        this.addBaseInfoFormVisible = false
+                    } else {
+                        this.editBaseInfoFormVisible = false
                     }
-                ).catch(
-                    response => {
-                        alert('请求失败');
-                    },
-                );
+                    const url = isAdd == false ? 'enum/batchDeleteAndUpdateEnumItem' : 'enum/batchAddEnumItem';
+                    axios.post(url, datas).then(
+                        response => {
+                            const data = response.data;
+                            if (isAdd == false && data.resultNo == 0) {
+                                this.$message({
+                                    type: 'success',
+                                    message: '修改成功!',
+                                    duration: 800,
+                                    onClose:()=>{
+                                        this.searchEnumApi();
+                                        this.searchEnumItemApi();
+                                    }
+                                });
+                            } else if (isAdd && data.resultNo == 0) {
+                                this.$message({
+                                    type: 'success',
+                                    message: '保存成功!',
+                                    duration: 800,
+                                    onClose:()=>{
+                                        this.searchEnumApi();
+                                        this.searchEnumItemApi();
+                                    }
+                                });
+                            } else {
+                                this.$message({
+                                    type: 'error',
+                                    message: data.message
+                                });
+                            }
+                        }
+                    ).catch(
+                        response => {
+                            alert('请求失败');
+                        },
+                    )
+                })
             },
             saveOrUpdateRegionsApi(formName) {
                 this.$refs[formName].validate((valid) => {
                     if (valid) {
-                        this.addFormRegions = false;
                         let updateTime = getNowFormatTime();
                         let datas = {
                             model: {
@@ -2399,40 +2418,47 @@
                                 updateTime: updateTime
                             }
                         }
-                        const url = datas.model.zoneID != '' ? 'regions/updateBusinessZone' : 'regions/addBusinessZone';
-                        axios.post(url, datas).then(
-                            response => {
-                                const data = response.data;
-                                if (datas.model.zoneID != '' && data.result == 1) {
-                                    this.$message({
-                                        type: 'success',
-                                        message: '修改成功!',
-                                        duration: 800,
-                                        onClose:()=>{
-                                            this.searchRegionsApi();
-                                        }
-                                    });
-                                } else if (datas.model.zoneID == '' && data.resultNo == 0) {
-                                    this.$message({
-                                        type: 'success',
-                                        message: '保存成功!',
-                                        duration: 800,
-                                        onClose:()=>{
-                                            this.searchRegionsApi();
-                                        }
-                                    });
-                                } else {
-                                    this.$message({
-                                        type: 'error',
-                                        message: data.message
-                                    });
+                        this.$confirm(datas.model.zoneID != '' ?'确定要修改当前信息吗?':'确定要新增当前信息吗?', '提示', {
+                            confirmButtonText: '确定',
+                            cancelButtonText: '取消',
+                            type: 'warning'
+                        }).then(() => {
+                            this.addFormRegions = false;
+                            const url = datas.model.zoneID != '' ? 'regions/updateBusinessZone' : 'regions/addBusinessZone';
+                            axios.post(url, datas).then(
+                                response => {
+                                    const data = response.data;
+                                    if (datas.model.zoneID != '' && data.result == 1) {
+                                        this.$message({
+                                            type: 'success',
+                                            message: '修改成功!',
+                                            duration: 800,
+                                            onClose:()=>{
+                                                this.searchRegionsApi();
+                                            }
+                                        });
+                                    } else if (datas.model.zoneID == '' && data.resultNo == 0) {
+                                        this.$message({
+                                            type: 'success',
+                                            message: '保存成功!',
+                                            duration: 800,
+                                            onClose:()=>{
+                                                this.searchRegionsApi();
+                                            }
+                                        });
+                                    } else {
+                                        this.$message({
+                                            type: 'error',
+                                            message: data.message
+                                        });
+                                    }
                                 }
-                            }
-                        ).catch(
-                            response => {
-                                alert('请求失败');
-                            },
-                        );
+                            ).catch(
+                                response => {
+                                    alert('请求失败');
+                                },
+                            )
+                        })
                     } else {
                         console.log('error submit!!');
                         return false;
@@ -2455,40 +2481,46 @@
                                 updateTime: updateTime
                             }
                         }
-                        const url = datas.model.officeZoneID != '' ? 'officeZone/updateOfficeZone' : 'officeZone/addOfficeZone';
-                        axios.post(url, datas).then(
-                            response => {
-                                const data = response.data;
-                                if (datas.model.officeZoneID != '' && data.result == 1) {
-                                    this.$message({
-                                        type: 'success',
-                                        message: '修改成功!',
-                                        duration: 800,
-                                        onClose:()=>{
-                                            this.searchRegionsApi();
-                                        }
-                                    });
-                                } else if (datas.model.officeZoneID == '' && data.resultNo == 0) {
-                                    this.$message({
-                                        type: 'success',
-                                        message: '保存成功!',
-                                        duration: 800,
-                                        onClose:()=>{
-                                            this.searchRegionsApi();
-                                        }
-                                    });
-                                } else {
-                                    this.$message({
-                                        type: 'error',
-                                        message: data.message
-                                    });
+                        this.$confirm(datas.model.officeZoneID != '' ?'确定要修改当前信息吗?':'确定要新增当前信息吗?', '提示', {
+                            confirmButtonText: '确定',
+                            cancelButtonText: '取消',
+                            type: 'warning'
+                        }).then(() => {
+                            const url = datas.model.officeZoneID != '' ? 'officeZone/updateOfficeZone' : 'officeZone/addOfficeZone';
+                            axios.post(url, datas).then(
+                                response => {
+                                    const data = response.data;
+                                    if (datas.model.officeZoneID != '' && data.result == 1) {
+                                        this.$message({
+                                            type: 'success',
+                                            message: '修改成功!',
+                                            duration: 800,
+                                            onClose:()=>{
+                                                this.searchRegionsApi();
+                                            }
+                                        });
+                                    } else if (datas.model.officeZoneID == '' && data.resultNo == 0) {
+                                        this.$message({
+                                            type: 'success',
+                                            message: '保存成功!',
+                                            duration: 800,
+                                            onClose:()=>{
+                                                this.searchRegionsApi();
+                                            }
+                                        });
+                                    } else {
+                                        this.$message({
+                                            type: 'error',
+                                            message: data.message
+                                        });
+                                    }
                                 }
-                            }
-                        ).catch(
-                            response => {
-                                alert('请求失败');
-                            },
-                        );
+                            ).catch(
+                                response => {
+                                    alert('请求失败');
+                                },
+                            )
+                        })
                     } else {
                         console.log('error submit!!');
                         return false;
@@ -2499,7 +2531,6 @@
             saveOrUpdateShopZoneApi(formName) {
                 this.$refs[formName].validate((valid) => {
                     if (valid) {
-                        this.shopZoneFormVisible = false;
                         let updateTime = getNowFormatTime();
                         let datas = {
                             model: {
@@ -2511,40 +2542,47 @@
                                 updateTime: updateTime
                             }
                         }
-                        const url = datas.model.shopZoneID != '' ? 'shopZone/updateShopZone' : 'shopZone/addShopZone';
-                        axios.post(url, datas).then(
-                            response => {
-                                const data = response.data;
-                                if (datas.model.shopZoneID != '' && data.result == 1) {
-                                    this.$message({
-                                        type: 'success',
-                                        message: '修改成功!',
-                                        duration: 800,
-                                        onClose:()=>{
-                                            this.searchShopZoneApi();
-                                        }
-                                    });
-                                } else if (datas.model.shopZoneID == '' && data.resultNo == 0) {
-                                    this.$message({
-                                        type: 'success',
-                                        message: '保存成功!',
-                                        duration: 800,
-                                        onClose:()=>{
-                                            this.searchShopZoneApi();
-                                        }
-                                    });
-                                } else {
-                                    this.$message({
-                                        type: 'error',
-                                        message: data.message
-                                    });
+                        this.$confirm(datas.model.shopZoneID != '' ?'确定要修改当前信息吗?':'确定要新增当前信息吗?', '提示', {
+                            confirmButtonText: '确定',
+                            cancelButtonText: '取消',
+                            type: 'warning'
+                        }).then(() => {
+                            this.shopZoneFormVisible = false;
+                            const url = datas.model.shopZoneID != '' ? 'shopZone/updateShopZone' : 'shopZone/addShopZone';
+                            axios.post(url, datas).then(
+                                response => {
+                                    const data = response.data;
+                                    if (datas.model.shopZoneID != '' && data.result == 1) {
+                                        this.$message({
+                                            type: 'success',
+                                            message: '修改成功!',
+                                            duration: 800,
+                                            onClose:()=>{
+                                                this.searchShopZoneApi();
+                                            }
+                                        });
+                                    } else if (datas.model.shopZoneID == '' && data.resultNo == 0) {
+                                        this.$message({
+                                            type: 'success',
+                                            message: '保存成功!',
+                                            duration: 800,
+                                            onClose:()=>{
+                                                this.searchShopZoneApi();
+                                            }
+                                        });
+                                    } else {
+                                        this.$message({
+                                            type: 'error',
+                                            message: data.message
+                                        });
+                                    }
                                 }
-                            }
-                        ).catch(
-                            response => {
-                                alert('请求失败');
-                            },
-                        );
+                            ).catch(
+                                response => {
+                                    alert('请求失败');
+                                },
+                            )
+                        })
                     } else {
                         console.log('error submit!!');
                         return false;
@@ -2555,7 +2593,6 @@
             saveOrUpdateOfficeDistrictApi(formName) {
                 this.$refs[formName].validate((valid) => {
                     if (valid) {
-                        this.officeDistrictFormVisible = false;
                         let updateTime = getNowFormatTime();
                         let datas = {
                             model: {
@@ -2568,40 +2605,47 @@
                                 updateTime: updateTime
                             }
                         }
-                        const url = datas.model.officeDistrictID != '' ? 'officeDistrict/updateOfficeDistrict' : 'officeDistrict/addOfficeDistrict';
-                        axios.post(url, datas).then(
-                            response => {
-                                const data = response.data;
-                                if (datas.model.officeDistrictID != '' && data.result == 1) {
-                                    this.$message({
-                                        type: 'success',
-                                        message: '修改成功!',
-                                        duration: 800,
-                                        onClose:()=>{
-                                            this.searchOfficeDistrictApi();
-                                        }
-                                    });
-                                } else if (datas.model.officeDistrictID == '' && data.resultNo == 0) {
-                                    this.$message({
-                                        type: 'success',
-                                        message: '保存成功!',
-                                        duration: 800,
-                                        onClose:()=>{
-                                            this.searchOfficeDistrictApi();
-                                        }
-                                    });
-                                } else {
-                                    this.$message({
-                                        type: 'error',
-                                        message: data.message
-                                    });
+                        this.$confirm(datas.model.officeDistrictID != '' ?'确定要修改当前信息吗?':'确定要新增当前信息吗?', '提示', {
+                            confirmButtonText: '确定',
+                            cancelButtonText: '取消',
+                            type: 'warning'
+                        }).then(() => {
+                            this.officeDistrictFormVisible = false;
+                            const url = datas.model.officeDistrictID != '' ? 'officeDistrict/updateOfficeDistrict' : 'officeDistrict/addOfficeDistrict';
+                            axios.post(url, datas).then(
+                                response => {
+                                    const data = response.data;
+                                    if (datas.model.officeDistrictID != '' && data.result == 1) {
+                                        this.$message({
+                                            type: 'success',
+                                            message: '修改成功!',
+                                            duration: 800,
+                                            onClose:()=>{
+                                                this.searchOfficeDistrictApi();
+                                            }
+                                        });
+                                    } else if (datas.model.officeDistrictID == '' && data.resultNo == 0) {
+                                        this.$message({
+                                            type: 'success',
+                                            message: '保存成功!',
+                                            duration: 800,
+                                            onClose:()=>{
+                                                this.searchOfficeDistrictApi();
+                                            }
+                                        });
+                                    } else {
+                                        this.$message({
+                                            type: 'error',
+                                            message: data.message
+                                        });
+                                    }
                                 }
-                            }
-                        ).catch(
-                            response => {
-                                alert('请求失败');
-                            },
-                        );
+                            ).catch(
+                                response => {
+                                    alert('请求失败');
+                                },
+                            )
+                        })
                     } else {
                         console.log('error submit!!');
                         return false;
@@ -2611,7 +2655,6 @@
             saveOrUpdateShopDistrictApi(formName) {
                 this.$refs[formName].validate((valid) => {
                     if (valid) {
-                        this.shopDistrictFormVisible = false;
                         let updateTime = getNowFormatTime();
                         let datas = {
                             model: {
@@ -2624,40 +2667,47 @@
                                 updateTime: updateTime
                             }
                         }
-                        const url = datas.model.shopDistrictID != '' ? 'shopDistrict/updateShopDistrict' : 'shopDistrict/addShopDistrict';
-                        axios.post(url, datas).then(
-                            response => {
-                                const data = response.data;
-                                if (datas.model.shopDistrictID != '' && data.result == 1) {
-                                    this.$message({
-                                        type: 'success',
-                                        message: '修改成功!',
-                                        duration: 800,
-                                        onClose:()=>{
-                                            this.searchShopDistrictApi();
-                                        }
-                                    });
-                                } else if (datas.model.shopDistrictID == '' && data.resultNo == 0) {
-                                    this.$message({
-                                        type: 'success',
-                                        message: '保存成功!',
-                                        duration: 800,
-                                        onClose:()=>{
-                                            this.searchShopDistrictApi();
-                                        }
-                                    });
-                                } else {
-                                    this.$message({
-                                        type: 'error',
-                                        message: data.message
-                                    });
+                        this.$confirm(datas.model.shopDistrictID != '' ?'确定要修改当前信息吗?':'确定要新增当前信息吗?', '提示', {
+                            confirmButtonText: '确定',
+                            cancelButtonText: '取消',
+                            type: 'warning'
+                        }).then(() => {
+                            this.shopDistrictFormVisible = false;
+                            const url = datas.model.shopDistrictID != '' ? 'shopDistrict/updateShopDistrict' : 'shopDistrict/addShopDistrict';
+                            axios.post(url, datas).then(
+                                response => {
+                                    const data = response.data;
+                                    if (datas.model.shopDistrictID != '' && data.result == 1) {
+                                        this.$message({
+                                            type: 'success',
+                                            message: '修改成功!',
+                                            duration: 800,
+                                            onClose:()=>{
+                                                this.searchShopDistrictApi();
+                                            }
+                                        });
+                                    } else if (datas.model.shopDistrictID == '' && data.resultNo == 0) {
+                                        this.$message({
+                                            type: 'success',
+                                            message: '保存成功!',
+                                            duration: 800,
+                                            onClose:()=>{
+                                                this.searchShopDistrictApi();
+                                            }
+                                        });
+                                    } else {
+                                        this.$message({
+                                            type: 'error',
+                                            message: data.message
+                                        });
+                                    }
                                 }
-                            }
-                        ).catch(
-                            response => {
-                                alert('请求失败');
-                            },
-                        );
+                            ).catch(
+                                response => {
+                                    alert('请求失败');
+                                },
+                            )
+                        })
                     } else {
                         console.log('error submit!!');
                         return false;
@@ -2671,6 +2721,7 @@
                         this.searchBusinessDistrictApi();
                         break;
                     case 'regions':
+                        this.getAllBusinessDistrict();
                         this.searchRegionsApi();
                         break;
                     case 'officeDistrict':
@@ -2691,6 +2742,7 @@
                         this.searchDistrictApi();
                         break;
                     case 'block':
+                        this.getAllDistrict();
                         this.searchBlockApi();
                         break;
                     case 'line':

@@ -41,7 +41,12 @@
             </el-form-item>
             <el-form-item label="住宅战区" :label-width="formLabelWidth" prop="businessDistrictID">
                 <el-select clearable placeholder="住宅战区" v-model="regionsForm.businessDistrictID">
-                    <el-option v-for="item in districtDistrictOptions" :key="item.businessDistrictID" :label="item.businessDistrictName" :value="item.businessDistrictID"></el-option>
+                    <el-option v-for="item in districtDistrictOptions"
+                               :key="item.businessDistrictID"
+                               :label="item.businessDistrictName"
+                               :value="item.businessDistrictID">
+
+                    </el-option>
                 </el-select>
             </el-form-item>
             <el-form-item label="显示排序" :label-width="formLabelWidth" prop="sequence">
