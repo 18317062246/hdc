@@ -298,6 +298,7 @@
                                     <el-select
                                             v-model="textarea"
                                             multiple
+                                            collapse-tags
                                             filterable
                                             remote
                                             reserve-keyword

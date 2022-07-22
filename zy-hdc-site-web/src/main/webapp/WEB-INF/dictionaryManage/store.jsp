@@ -100,6 +100,7 @@
                         <el-select
                                 v-model="storeForm.estateIds"
                                 multiple
+                                collapse-tags
                                 filterable
                                 remote
                                 reserve-keyword
