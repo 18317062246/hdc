@@ -2749,6 +2749,7 @@
                         this.searchLineApi();
                         break;
                     case 'station':
+                        this.radioStationValue = '0';
                         this.searchStationApi();
                         break;
                     case 'store':
