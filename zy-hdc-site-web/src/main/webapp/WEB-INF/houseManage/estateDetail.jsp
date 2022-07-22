@@ -543,7 +543,7 @@
                                     <el-button v-show="verifyPermissions['hdc.estate.manager.info-school.edit']"
                                                type="danger"
                                                size="mini"
-                                               @click="estateSchoolVisible = true">新增对口学校</el-button>
+                                               @click="addEstateSchoolVisible">新增对口学校</el-button>
                                     <el-descriptions v-for="school in schoolData" :key="school.schoolID" :title=school.schoolTypeName direction="vertical" :column="8" border size="mini" style="margin-top: 15px">
                                         <el-descriptions-item label="学校名称">{{ school.schoolName }}</el-descriptions-item>
                                         <el-descriptions-item label="学校等级">{{ school.schoolGradeName }}</el-descriptions-item>
@@ -830,12 +830,15 @@
                                 </el-form-item>
                                 <el-form-item label="纬度" class="longitudes_latitudes" prop="latitudes">
                                     <el-input type="number" min="0" v-model="buildingForm.latitudes"></el-input>
+                                </el-form-item>
+                                <el-form-item>
                                     <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
                                 </el-form-item>
                                 <el-form-item label="对口学校">
                                     <el-select
                                             v-model="buildingForm.schoolIds"
                                             multiple
+                                            collapse-tags
                                             filterable
                                             remote
                                             reserve-keyword
@@ -983,6 +986,7 @@
                                     <el-select
                                             v-model="schoolForm.schoolID"
                                             multiple
+                                            collapse-tags
                                             filterable
                                             remote
                                             reserve-keyword
@@ -1140,7 +1144,6 @@
                 isEstateFromDTXLDisabled: true,
                 isEstateFromLPTPDisabled: true,
                 isGKXXDisabled: false,
-                isJCSSDisabled: false,
                 isDTXLDisabled: false,
                 isLPTPDisabled: false,
                 loading: false,
@@ -1678,13 +1681,14 @@
                         let datas = {
                             model
                         }
+                        this.isGKXXDisabled = false;
+                        this.isEstateFromGKXXDisabled = true;
                         const url = '/estatemanage/editEstate';
                         axios.post(url, datas).then(
                             response => {
                                 let data = response.data;
                                 if (data.resultNo == 0) {
-                                    this.isGKXXDisabled = false;
-                                    this.isEstateFromGKXXDisabled = true;
+
                                     this.$message({
                                         message: '保存成功',
                                         type: 'success',
@@ -1694,15 +1698,13 @@
                                         }
                                     });
                                 } else {
-                                    this.isGKXXDisabled = false;
                                     this.$message.error(data.message);
                                 }
                             }
                         ).catch(
                             response => {
-                                this.isGKXXDisabled = false;
                                 this.$message.error('请求失败');
-                            },
+                            }
                         );
                     } else {
                         console.log('error submit!!');
@@ -1715,13 +1717,14 @@
                 let datas = {
                     model
                 }
+                this.isJJSSDisabled = false;
+                this.isEstateFromJCSSDisabled = true;
                 const url = '/estatemanage/editEstate';
                 axios.post(url, datas).then(
                     response => {
                         let data = response.data;
                         if (data.resultNo == 0) {
-                            this.isJJSSDisabled = false;
-                            this.isEstateFromJCSSDisabled = true;
+
                             this.$message({
                                 message: '保存成功',
                                 type: 'success',
@@ -1731,15 +1734,13 @@
                                 }
                             });
                         } else {
-                            this.isJJSSDisabled = false;
                             this.$message.error(data.message);
                         }
                     }
                 ).catch(
                     response => {
-                        this.isJJSSDisabled = false;
                         this.$message.error('请求失败');
-                    },
+                    }
                 );
             },
             saveEstateDTXL(model) {
@@ -1752,14 +1753,13 @@
                 let datas = {
                     model
                 }
-                // console.log(datas);
+                this.isDTXLDisabled = false;
+                this.isEstateFromDTXLDisabled = true;
                 const url = '/estatemanage/editEstate';
                 axios.post(url, datas).then(
                     response => {
                         let data = response.data;
                         if (data.resultNo == 0) {
-                            this.isDTXLDisabled = false;
-                            this.isEstateFromDTXLDisabled = true;
                             this.$message({
                                 message: '保存成功',
                                 type: 'success',
@@ -1769,15 +1769,13 @@
                                 }
                             });
                         } else {
-                            this.isDTXLDisabled = false;
                             this.$message.error(data.message);
                         }
                     }
                 ).catch(
                     response => {
-                        this.isDTXLDisabled = false;
                         this.$message.error('请求失败');
-                    },
+                    }
                 );
             },
             downLoadZip() {
@@ -1961,8 +1959,8 @@
                     }
                 ).catch(
                     response => {
-                        alert('接口请求失败');
-                    },
+                        this.$message.error('请求失败');
+                    }
                 )
             },
             uploadEstateImage(data) {
@@ -1980,8 +1978,8 @@
                     }
                 ).catch(
                     response => {
-                        alert('接口请求失败');
-                    },
+                        this.$message.error('请求失败');
+                    }
                 )
             },
             // 上传文件异步方法
@@ -2002,7 +2000,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('接口请求失败');
+                        this.$message.error('请求失败');
                     },
                 )
             },
@@ -2080,7 +2078,7 @@
                 ).catch(
                     response => {
                         this.$message.error('请求失败');
-                    },
+                    }
                 );
             },
             addSingleEstateImg(formName) {
@@ -2097,28 +2095,34 @@
                         imgDesc: formName.imgDesc
                     },
                 }
-                const url = '/estatemanage/addSingleEstateImg';
-                axios.post(url, datas).then(
-                    response => {
-                        const data = response.data;
-                        if (data.resultNo == 0) {
-                            this.$message({
-                                message: '上传成功',
-                                type: 'success',
-                                duration: 800,
-                                onClose:()=> {
-                                    this.searchEstateImgApi(this.uploadImageType);
-                                }
-                            });
-                        } else {
-                            this.$message.error(data.message);
+                this.$confirm('确定要新增当前信息吗?', '提示', {
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
+                }).then(() => {
+                    const url = '/estatemanage/addSingleEstateImg';
+                    axios.post(url, datas).then(
+                        response => {
+                            const data = response.data;
+                            if (data.resultNo == 0) {
+                                this.$message({
+                                    message: '上传成功',
+                                    type: 'success',
+                                    duration: 800,
+                                    onClose:()=> {
+                                        this.searchEstateImgApi(this.uploadImageType);
+                                    }
+                                });
+                            } else {
+                                this.$message.error(data.message);
+                            }
                         }
-                    }
-                ).catch(
-                    response => {
-                        this.$message.error('请求失败');
-                    },
-                );
+                    ).catch(
+                        response => {
+                            this.$message.error('请求失败');
+                        }
+                    )
+                })
             },
             updateEstateImages(estateImgs) {
                 let datas = {}
@@ -2143,33 +2147,35 @@
                         estateImgs: estateImgs
                     }
                 }
-                this.isDisabled = true;
-                const url = this.uploadImageType == 1 ? '/estatemanage/addHouseTypeImg' : '/estatemanage/addEstateImg';
-                axios.post(url, datas).then(
-                    response => {
-                        const data = response.data;
-                        if (data.resultNo == 0) {
-                            this.isEstateFromLPTPDisabled = true;
-                            this.isDisabled = false;
-                            this.$message({
-                                message: '修改成功',
-                                type: 'success',
-                                duration: 800,
-                                onClose:()=> {
-                                    this.uploadImageType == 1 ? this.searchHouseTypeImgApi() : this.searchEstateImgApi(this.uploadImageType)
-                                }
-                            });
-                        } else {
-                            this.isDisabled = false;
-                            this.$message.error(data.message);
+                this.$confirm('确定要修改当前信息吗?', '提示', {
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
+                }).then(() => {
+                    this.isEstateFromLPTPDisabled = true;
+                    const url = this.uploadImageType == 1 ? '/estatemanage/addHouseTypeImg' : '/estatemanage/addEstateImg';
+                    axios.post(url, datas).then(
+                        response => {
+                            const data = response.data;
+                            if (data.resultNo == 0) {
+                                this.$message({
+                                    message: '修改成功',
+                                    type: 'success',
+                                    duration: 800,
+                                    onClose:()=> {
+                                        this.uploadImageType == 1 ? this.searchHouseTypeImgApi() : this.searchEstateImgApi(this.uploadImageType)
+                                    }
+                                });
+                            } else {
+                                this.$message.error(data.message);
+                            }
                         }
-                    }
-                ).catch(
-                    response => {
-                        this.isDisabled = false;
-                        this.$message.error('请求失败');
-                    },
-                );
+                    ).catch(
+                        response => {
+                            this.$message.error('请求失败');
+                        }
+                    )
+                })
             },
 
             // 保存上次楼书文件接口
@@ -2232,7 +2238,7 @@
                     ).catch(
                         response => {
                             this.$message.error('请求失败');
-                        },
+                        }
                     );
                 }).catch(() => {
                     this.$message({
@@ -2327,32 +2333,38 @@
                                 waterType: formName.waterType
                             }
                         }
-                        const url = '/estatemanage/editBuilding';
-                        axios.post(url, datas).then(
-                            response => {
-                                const result = response.data.result;
-                                if (result == 1) {
-                                    this.$message({
-                                        type: 'success',
-                                        message: '修改成功!',
-                                        duration: 800,
-                                        onClose:()=> {
-                                            this.buildingInfoVisible = false;
-                                            this.searchBuildingApi();
-                                        }
-                                    });
-                                } else {
-                                    this.$message({
-                                        type: 'error',
-                                        message: response.data.message
-                                    });
+                        this.$confirm('确定要修改当前信息吗?', '提示', {
+                            confirmButtonText: '确定',
+                            cancelButtonText: '取消',
+                            type: 'warning'
+                        }).then(() => {
+                            this.buildingInfoVisible = false;
+                            const url = '/estatemanage/editBuilding';
+                            axios.post(url, datas).then(
+                                response => {
+                                    const result = response.data.result;
+                                    if (result == 1) {
+                                        this.$message({
+                                            type: 'success',
+                                            message: '修改成功!',
+                                            duration: 800,
+                                            onClose:()=> {
+                                                this.searchBuildingApi();
+                                            }
+                                        });
+                                    } else {
+                                        this.$message({
+                                            type: 'error',
+                                            message: response.data.message
+                                        });
+                                    }
                                 }
-                            }
-                        ).catch(
-                            response => {
-                                alert('接口请求失败');
-                            },
-                        )
+                            ).catch(
+                                response => {
+                                    this.$message.error('请求失败');
+                                },
+                            )
+                        })
                     } else {
                         console.log('error submit!!');
                         return false;
@@ -2377,7 +2389,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('接口请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -2407,32 +2419,38 @@
                         airFeeType: formName.airFeeType
                     }
                 }
-                const url = '/estateframe/building/floor/detail/edit';
-                axios.post(url, datas).then(
-                    response => {
-                        const result = response.data.result;
-                        if (result == 1) {
-                            this.$message({
-                                type: 'success',
-                                message: '修改成功!',
-                                duration: 800,
-                                onClose:()=> {
-                                    this.buildingFloorInfoVisible = false;
-                                    this.searchBuildingFloor(formName.buildingID, this.buildingForm.buildingName);
-                                }
-                            });
-                        } else {
-                            this.$message({
-                                type: 'error',
-                                message: response.data.message
-                            });
+                this.$confirm('确定要修改当前信息吗?', '提示', {
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
+                }).then(() => {
+                    this.buildingFloorInfoVisible = false;
+                    const url = '/estateframe/building/floor/detail/edit';
+                    axios.post(url, datas).then(
+                        response => {
+                            const result = response.data.result;
+                            if (result == 1) {
+                                this.$message({
+                                    type: 'success',
+                                    message: '修改成功!',
+                                    duration: 800,
+                                    onClose:()=> {
+                                        this.searchBuildingFloor(formName.buildingID, this.buildingForm.buildingName);
+                                    }
+                                });
+                            } else {
+                                this.$message({
+                                    type: 'error',
+                                    message: response.data.message
+                                });
+                            }
                         }
-                    }
-                ).catch(
-                    response => {
-                        alert('接口请求失败');
-                    },
-                );
+                    ).catch(
+                        response => {
+                            this.$message.error('请求失败');
+                        }
+                    )
+                })
             },
             deleteBuildingFloor: function (buildingId, floorId) {
                 this.$confirm('此操作将删除该数据, 是否继续?', '提示', {
@@ -2466,8 +2484,8 @@
                         }
                     ).catch(
                         response => {
-                            alert('接口请求失败');
-                        },
+                            this.$message.error('请求失败');
+                        }
                     );
 
                 }).catch(() => {
@@ -2548,7 +2566,6 @@
                                     message: '删除成功!',
                                     duration: 800,
                                     onClose:()=> {
-                                        this.buildingDetailInfoVisible = false;
                                         this.searchEstateSchoolApi();
                                     }
                                 });
@@ -2561,8 +2578,8 @@
                         }
                     ).catch(
                         response => {
-                            alert('接口请求失败');
-                        },
+                            this.$message.error('请求失败');
+                        }
                     );
 
                 }).catch(() => {
@@ -2667,7 +2684,7 @@
                 ).catch(
                     response => {
                         this.$message.error('请求失败');
-                    },
+                    }
                 );
             },
             searchEstateSchoolApi() {
@@ -2687,7 +2704,7 @@
                 ).catch(
                     response => {
                         this.$message.error('请求失败');
-                    },
+                    }
                 );
             },
             searchLsApi() {
@@ -2707,7 +2724,7 @@
                 ).catch(
                     response => {
                         this.$message.error('请求失败');
-                    },
+                    }
                 );
             },
             // 地铁路线
@@ -2728,7 +2745,7 @@
                 ).catch(
                     response => {
                         alert('请求失败');
-                    },
+                    }
                 );
             },
             // 地铁站点
@@ -2763,37 +2780,48 @@
                 );
             },
 
+            addEstateSchoolVisible() {
+                this.estateSchoolVisible = true;
+                this.schoolForm.schoolID = [] ;
+            },
+
             addEstateSchool: function(schoolId) {
                 let datas = {
                     estateId: this.estateId,
                     schoolIds: schoolId
                 }
-                const url = '/estatemanage/addEstateSchool';
-                axios.post(url, datas).then(
-                    response => {
-                        const result = response.data.result;
-                        if (result) {
-                            this.$message({
-                                type: 'success',
-                                message: '新增成功!',
-                                duration: 800,
-                                onClose:()=> {
-                                    this.estateSchoolVisible = false;
-                                    this.searchEstateSchoolApi();
-                                }
-                            });
-                        } else {
-                            this.$message({
-                                type: 'error',
-                                message: response.data.message
-                            });
+                this.$confirm('确定要新增当前信息吗?', '提示', {
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
+                }).then(() => {
+                    this.estateSchoolVisible = false;
+                    const url = '/estatemanage/addEstateSchool';
+                    axios.post(url, datas).then(
+                        response => {
+                            const result = response.data.result;
+                            if (result) {
+                                this.$message({
+                                    type: 'success',
+                                    message: '新增成功!',
+                                    duration: 800,
+                                    onClose:()=> {
+                                        this.searchEstateSchoolApi();
+                                    }
+                                });
+                            } else {
+                                this.$message({
+                                    type: 'error',
+                                    message: response.data.message
+                                });
+                            }
                         }
-                    }
-                ).catch(
-                    response => {
-                        this.$message.error('请求失败');
-                    },
-                );
+                    ).catch(
+                        response => {
+                            this.$message.error('请求失败');
+                        },
+                    )
+                })
             },
             //学校信息 下拉使用，只显示20条
             remoteSchoolMethod(query) {
@@ -2944,6 +2972,8 @@
                 let datas = {
                     estateId: this.estateId
                 }
+                //设置当前编辑区域不可编辑
+                ue.setDisabled();
                 const url = '/estatemanage/getEstateAdvantage';
                 axios.post(url, datas).then(
                     response => {
@@ -2954,8 +2984,6 @@
                                 ue.execCommand('cleardoc');
                                 ue.execCommand('insertHtml', data.result)
                             });
-                            //设置当前编辑区域不可编辑
-                            ue.setDisabled();
                         } else {
                             this.$message.error(data.message);
                         }
@@ -2963,7 +2991,7 @@
                 ).catch(
                     response => {
                         this.$message({message: '请求失败', type: 'error'});
-                    },
+                    }
                 );
             },
             exportPDFEstateAdvantage() {
@@ -2981,12 +3009,12 @@
                     estateId: this.estateId,
                     estateAdvantage: UE.getEditor('editor').getContent()
                 }
+                this.isAddOrUpdateEstateAdvantage = false;
                 const url = '/estatemanage/addOrUpdateEstateAdvantage';
                 axios.post(url, datas).then(
                     response => {
                         let data = response.data;
                         if (data.resultNo == 0) {
-                            this.isAddOrUpdateEstateAdvantage = false;
                             this.$message({
                                 message: '保存成功',
                                 type: 'success',
