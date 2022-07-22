@@ -21,5 +21,5 @@ public class DistrictCriteria extends BaseSearch implements Serializable {
     /**
      * 排序
      **/
-    public String orderBySQL = "UpdateTime DESC";
+    public String orderBySQL = "Sequence ASC ,UpdateTime DESC";
 }

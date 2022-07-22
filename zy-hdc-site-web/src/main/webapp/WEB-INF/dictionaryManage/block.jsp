@@ -89,12 +89,12 @@
                     <el-option v-for="item in districtOptions" :key="item.districtID" :label="item.districtName" :value="item.districtID"></el-option>
                 </el-select>
             </el-form-item>
-            <el-form-item label="行政区经度" :label-width="formLabelWidth" prop="longitudes">
+            <el-form-item label="行政区经度" :label-width="formLabelWidth" prop="longitudes" class="longitudes_latitudes">
                 <el-input type="number" v-model="blockForm.longitudes"></el-input>
             </el-form-item>
-            <el-form-item label="行政区纬度" :label-width="formLabelWidth" prop="latitudes">
+            <el-form-item label="行政区纬度" :label-width="formLabelWidth" prop="latitudes" class="longitudes_latitudes">
                 <el-input type="number" v-model="blockForm.latitudes"></el-input>
-                <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
+                <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
             </el-form-item>
             <el-form-item label="可选项" :label-width="formLabelWidth">
                 <el-checkbox v-model="blockForm.showInWeb">是否官网显示</el-checkbox>
