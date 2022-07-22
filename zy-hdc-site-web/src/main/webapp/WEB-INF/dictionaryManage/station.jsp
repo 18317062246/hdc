@@ -67,27 +67,35 @@
                         </el-option>
                     </el-select>
                 </el-form-item>
-                <el-form-item label="行政区" :label-width="formLabelWidth" prop="districtName">
-                    <el-select clearable placeholder="行政区" v-model="stationForm.districtName">
-                        <el-option v-for="item in districtOptions" :key="item.districtID" :label="item.districtName" :value="item.districtID"></el-option>
+                <el-form-item label="行政区" :label-width="formLabelWidth" prop="districtID">
+                    <el-select clearable placeholder="行政区" v-model="stationForm.districtID" @change="getGScopeByDistrictId(stationForm.districtID)">
+                        <el-option v-for="item in districtOptions"
+                                   :key="item.districtID"
+                                   :label="item.districtName"
+                                   :value="item.districtID">
+                        </el-option>
                     </el-select>
                 </el-form-item>
                 <el-form-item label="板块" :label-width="formLabelWidth" prop="gscopeID">
-                    <el-select clearable placeholder="请选择" v-model="stationForm.gscopeID">
-                        <c:forEach items="${linePos}" var="linePo">
-                            <el-option label="${linePo.lineName}" value="${linePo.lineID}"></el-option>
-                        </c:forEach>
+                    <el-select clearable placeholder="版块" v-model="stationForm.gscopeID">
+                        <el-option v-for="item in gScopeOptions"
+                                   :key="item.gscopeID"
+                                   :label="item.gscopeName"
+                                   :value="item.gscopeID">
+
+                        </el-option>
                     </el-select>
                 </el-form-item>
-                <el-form-item label="经度" :label-width="formLabelWidth" prop="longitudes">
+                <el-form-item label="经度" :label-width="formLabelWidth" prop="longitudes" class="longitudes_latitudes">
                     <el-input type="number" v-model="stationForm.longitudes"></el-input>
                 </el-form-item>
-                <el-form-item label="纬度" :label-width="formLabelWidth" prop="latitudes">
+                <el-form-item label="纬度" :label-width="formLabelWidth" prop="latitudes" class="longitudes_latitudes">
                     <el-input type="number" v-model="stationForm.latitudes"></el-input>
+                    <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
                 </el-form-item>
             </el-form>
             <div slot="footer" style="text-align: center">
-                <el-button size="mini" @click="stationFormVisible = false">取消</el-button>
+                <el-button @click="stationFormVisible = false">取消</el-button>
                 <el-button type="danger" @click="saveOrUpdateStationApi(stationForm)">确定</el-button>
             </div>
         </el-dialog>

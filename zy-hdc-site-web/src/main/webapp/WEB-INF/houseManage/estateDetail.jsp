@@ -234,7 +234,7 @@
                                             <el-col :span="5">
                                                 <el-form-item label="经度:">
                                                     <el-input type="number" min="0" v-model="estateFrom.longitudes" placeholder="请输入内容"></el-input>
-                                                    <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
+                                                    <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
@@ -263,7 +263,7 @@
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
-                                                <el-form-item label="纬度:">
+                                                <el-form-item label="纬度:" prop="latitudes">
                                                     <el-input type="number" min="0" v-model="estateFrom.latitudes" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
@@ -801,7 +801,7 @@
                             </el-tabs>
                         </div>
                         <el-dialog :close-on-click-modal="false" :title="buildingForm.buildingName" :visible.sync="buildingInfoVisible">
-                            <el-form :model="buildingForm" :ref="buildingForm" :label-width="formLabelWidth">
+                            <el-form :model="buildingForm" :ref="buildingForm" :label-width="formLabelWidth" :rules="buildingCheck">
                                 <el-form-item label="栋座产证名" style="width: 50%">
                                     <el-input v-model="buildingForm.certName"></el-input>
                                 </el-form-item>
@@ -825,12 +825,12 @@
                                         </el-option>
                                     </el-select>
                                 </el-form-item>
-                                <el-form-item label="经度" style="width: 30%">
+                                <el-form-item label="经度" class="longitudes_latitudes">
                                     <el-input type="number" min="0" v-model="buildingForm.longitudes"></el-input>
                                 </el-form-item>
-                                <el-form-item label="纬度" style="width: 30%">
+                                <el-form-item label="纬度" class="longitudes_latitudes" prop="latitudes">
                                     <el-input type="number" min="0" v-model="buildingForm.latitudes"></el-input>
-                                    <el-link type="danger" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
+                                    <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
                                 </el-form-item>
                                 <el-form-item label="对口学校">
                                     <el-select
@@ -1555,7 +1555,15 @@
                         { required: true, message: '户型名为必填项', trigger: 'blur' }
                     ]
                 },
+                buildingCheck: {
+                    latitudes: [
+                        { pattern: /^90$|^(\d|[1-8]\d)(\.\d+)*$/, message: "输入的值不允许大于90", trigger: "blur" }
+                    ]
+                },
                 gkxxCheck: {
+                    latitudes: [
+                        { pattern: /^90$|^(\d|[1-8]\d)(\.\d+)*$/, message: "输入的值不允许大于90", trigger: "blur" }
+                    ],
                     architectureType: [
                         { required: true,  message: '建筑类型为必填项', trigger: 'change' }
                     ],
@@ -2266,83 +2274,91 @@
             },
 
             updateBuilding:function (formName) {
-                let datas = {
-                    model: {
-                        architecturalStructure: formName.architecturalStructure,
-                        architectureType: formName.architectureType,
-                        basementFloor: formName.basementFloor,
-                        buildingArea: formName.buildingArea,
-                        buildingID: formName.buildingID,
-                        buildingName: formName.buildingName,
-                        buildingNameFirstPY: formName.buildingNameFirstPY,
-                        buildingNameFullPY: formName.buildingNameFullPY,
-                        buildingPeerCompanyEstates: formName.buildingPeerCompanyEstates,
-                        buildingSchools: formName.buildingSchools,
-                        buildingType: formName.buildingType,
-                        certName: formName.certName,
-                        certNameFirstPY: formName.certNameFirstPY,
-                        completeYear: formName.completeYear,
-                        dataSource: formName.dataSource,
-                        denyAdd: formName.denyAdd,
-                        denyDelete: formName.denyDelete,
-                        denyUpdate: formName.denyUpdate,
-                        denyUpdateFloor: formName.denyUpdateFloor,
-                        electricityType: formName.electricityType,
-                        elevatorNumber: formName.elevatorNumber,
-                        elevatorRoomNumber: formName.elevatorRoomNumber,
-                        estateBusinessType: formName.estateBusinessType,
-                        estateID: formName.estateID,
-                        floorHeightType: formName.floorHeightType,
-                        heatingType: formName.heatingType,
-                        isDelete: formName.isDelete,
-                        isInheritUpdate: formName.isInheritUpdate,
-                        isPublicHouse: formName.isPublicHouse,
-                        isRecycleBin: formName.isRecycleBin,
-                        latitudes: formName.latitudes,
-                        longitudes: formName.longitudes,
-                        ownHouseType: formName.ownHouseType,
-                        propertyManagementFee: formName.propertyManagementFee,
-                        propertyManagementFeeDesc: formName.propertyManagementFeeDesc,
-                        propertyRightYears: formName.propertyRightYears,
-                        propertyUsages: formName.propertyUsages,
-                        roomNoRule: formName.roomNoRule,
-                        roomNumber: formName.roomNumber,
-                        schoolIds: formName.schoolIds,
-                        sequence: formName.sequence,
-                        stairType: formName.stairType,
-                        startFloor: formName.startFloor,
-                        totalFloors: formName.totalFloors,
-                        unitNumber: formName.unitNumber,
-                        uplinkInfo: formName.uplinkInfo,
-                        waterType: formName.waterType
-                    }
-                }
-                const url = '/estatemanage/editBuilding';
-                axios.post(url, datas).then(
-                    response => {
-                        const result = response.data.result;
-                        if (result == 1) {
-                            this.$message({
-                                type: 'success',
-                                message: '修改成功!',
-                                duration: 800,
-                                onClose:()=> {
-                                    this.buildingInfoVisible = false;
-                                    this.searchBuildingApi();
-                                }
-                            });
-                        } else {
-                            this.$message({
-                                type: 'error',
-                                message: response.data.message
-                            });
+                this.$refs[formName].validate((valid) => {
+                    if (valid) {
+                        let datas = {
+                            model: {
+                                architecturalStructure: formName.architecturalStructure,
+                                architectureType: formName.architectureType,
+                                basementFloor: formName.basementFloor,
+                                buildingArea: formName.buildingArea,
+                                buildingID: formName.buildingID,
+                                buildingName: formName.buildingName,
+                                buildingNameFirstPY: formName.buildingNameFirstPY,
+                                buildingNameFullPY: formName.buildingNameFullPY,
+                                buildingPeerCompanyEstates: formName.buildingPeerCompanyEstates,
+                                buildingSchools: formName.buildingSchools,
+                                buildingType: formName.buildingType,
+                                certName: formName.certName,
+                                certNameFirstPY: formName.certNameFirstPY,
+                                completeYear: formName.completeYear,
+                                dataSource: formName.dataSource,
+                                denyAdd: formName.denyAdd,
+                                denyDelete: formName.denyDelete,
+                                denyUpdate: formName.denyUpdate,
+                                denyUpdateFloor: formName.denyUpdateFloor,
+                                electricityType: formName.electricityType,
+                                elevatorNumber: formName.elevatorNumber,
+                                elevatorRoomNumber: formName.elevatorRoomNumber,
+                                estateBusinessType: formName.estateBusinessType,
+                                estateID: formName.estateID,
+                                floorHeightType: formName.floorHeightType,
+                                heatingType: formName.heatingType,
+                                isDelete: formName.isDelete,
+                                isInheritUpdate: formName.isInheritUpdate,
+                                isPublicHouse: formName.isPublicHouse,
+                                isRecycleBin: formName.isRecycleBin,
+                                latitudes: formName.latitudes,
+                                longitudes: formName.longitudes,
+                                ownHouseType: formName.ownHouseType,
+                                propertyManagementFee: formName.propertyManagementFee,
+                                propertyManagementFeeDesc: formName.propertyManagementFeeDesc,
+                                propertyRightYears: formName.propertyRightYears,
+                                propertyUsages: formName.propertyUsages,
+                                roomNoRule: formName.roomNoRule,
+                                roomNumber: formName.roomNumber,
+                                schoolIds: formName.schoolIds,
+                                sequence: formName.sequence,
+                                stairType: formName.stairType,
+                                startFloor: formName.startFloor,
+                                totalFloors: formName.totalFloors,
+                                unitNumber: formName.unitNumber,
+                                uplinkInfo: formName.uplinkInfo,
+                                waterType: formName.waterType
+                            }
                         }
+                        const url = '/estatemanage/editBuilding';
+                        axios.post(url, datas).then(
+                            response => {
+                                const result = response.data.result;
+                                if (result == 1) {
+                                    this.$message({
+                                        type: 'success',
+                                        message: '修改成功!',
+                                        duration: 800,
+                                        onClose:()=> {
+                                            this.buildingInfoVisible = false;
+                                            this.searchBuildingApi();
+                                        }
+                                    });
+                                } else {
+                                    this.$message({
+                                        type: 'error',
+                                        message: response.data.message
+                                    });
+                                }
+                            }
+                        ).catch(
+                            response => {
+                                alert('接口请求失败');
+                            },
+                        )
+                    } else {
+                        console.log('error submit!!');
+                        return false;
                     }
-                ).catch(
-                    response => {
-                        alert('接口请求失败');
-                    },
-                );
+                })
+
             },
             editBuildingFloor:function (floorId) {
                 this.buildingFloorInfoVisible = true;
