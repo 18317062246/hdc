@@ -79,6 +79,13 @@ public class ShopZoneDao implements IBaseDao<ShopZonePo, Integer> {
     /**
      * 搜索片区
      */
+    public PageInfo<ShopZonePo> searchPageByCriteria(ShopZoneCriteria search) {
+        PageHelper.startPage(search.getPageIndex(), search.getPageSize());
+        List<ShopZonePo> resultList = shopZoneMapper.searchByCriteria(search);
+        PageInfo<ShopZonePo> pageResult = new PageInfo<ShopZonePo>(resultList);
+        return pageResult;
+    }
+
     public List<ShopZonePo> searchByCriteria(ShopZoneCriteria search) {
         return shopZoneMapper.searchByCriteria(search);
     }

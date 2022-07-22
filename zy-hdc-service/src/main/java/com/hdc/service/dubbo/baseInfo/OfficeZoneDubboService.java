@@ -73,6 +73,17 @@ public class OfficeZoneDubboService implements IOfficeZoneDubboService {
         return DataResult.Success(officeZoneService.searchOfficeZone(request));
     }
 
+
+    /**
+     * 搜索写字楼片区分页
+     *
+     * @param request
+     */
+    @Override
+    public DataResult<PageInfo<OfficeZonePo>> searchOfficeZonePage(SearchOfficeZoneRequest request) {
+        return DataResult.Success(officeZoneService.searchOfficeZonePage(request));
+    }
+
     /**
      * 查询写字楼片区信息
      *

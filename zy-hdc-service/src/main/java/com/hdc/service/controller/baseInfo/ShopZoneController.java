@@ -82,6 +82,14 @@ public class ShopZoneController {
         return DataResult.Success(shopZoneService.searchShopZone(request));
     }
 
+    @ApiOperation(value = "搜索工商铺片区")
+    @PostMapping("searchShopZonePage")
+    @ResponseBody
+    public DataResult<PageInfo<ShopZonePo>> searchShopZonePage(@RequestBody SearchShopZoneRequest request)
+    {
+        return DataResult.Success(shopZoneService.searchShopZonePage(request));
+    }
+
     @ApiOperation(value = "根据城市id和片区id查询工商铺片区信息")
     @PostMapping("getShopZoneById")
     @ResponseBody

@@ -107,6 +107,15 @@ public class ShopZoneService {
         return shopZoneDao.searchByCriteria(criteria);
     }
 
+    public PageInfo<ShopZonePo> searchShopZonePage(SearchShopZoneRequest request) {
+        ShopZoneCriteria criteria = new ShopZoneCriteria();
+        BeanUtils.copyProperties(request, criteria);
+        if(criteria.getCityID()==null || criteria.getCityID()==0) {
+            criteria.setCityID(serviceAppConfig.cityId);
+        }
+        return shopZoneDao.searchPageByCriteria(criteria);
+    }
+
 
     /**
      * 根据工商铺片区id删除工商铺片区信息

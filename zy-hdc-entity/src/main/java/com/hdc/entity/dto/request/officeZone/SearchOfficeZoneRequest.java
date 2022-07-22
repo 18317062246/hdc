@@ -1,5 +1,6 @@
 package com.hdc.entity.dto.request.officeZone;
 
+import com.hdc.entity.dto.BaseSearch;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -9,7 +10,7 @@ import java.io.Serializable;
  * @author wbluokang
  */
 @Data
-public class SearchOfficeZoneRequest implements Serializable {
+public class SearchOfficeZoneRequest extends BaseSearch implements Serializable {
 
     /**
      * 写字楼片区名字匹配

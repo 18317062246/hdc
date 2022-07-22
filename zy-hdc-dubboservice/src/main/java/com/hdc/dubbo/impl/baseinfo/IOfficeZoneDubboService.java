@@ -38,6 +38,8 @@ public interface IOfficeZoneDubboService {
      */
     DataResult<List<OfficeZonePo>> searchOfficeZone(SearchOfficeZoneRequest request);
 
+    public DataResult<PageInfo<OfficeZonePo>> searchOfficeZonePage(SearchOfficeZoneRequest request);
+
     /**
      * 查询写字楼片区信息
      */

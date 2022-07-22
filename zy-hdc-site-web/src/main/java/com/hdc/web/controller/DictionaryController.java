@@ -509,6 +509,12 @@ public class DictionaryController {
         return officeZoneDubboService.searchOfficeZone(request);
     }
 
+    @PostMapping("officeZone/searchOfficeZonePage")
+    @ResponseBody
+    public DataResult<PageInfo<OfficeZonePo>> searchOfficeZonePage(@RequestBody SearchOfficeZoneRequest request) {
+        return officeZoneDubboService.searchOfficeZonePage(request);
+    }
+
     @PostMapping("officeZone/checkOfficeZoneName")
     @ResponseBody
     public DataResult<Boolean> checkOfficeZoneName(@RequestBody CheckOfficeZoneNameRequest request) {
@@ -544,6 +550,11 @@ public class DictionaryController {
     @ResponseBody
     public DataResult<List<ShopZonePo>> searchShopZone(@RequestBody SearchShopZoneRequest request) {
         return shopZoneDubboService.searchShopZone(request);
+    }
+    @PostMapping("shopZone/searchShopZonePage")
+    @ResponseBody
+    public DataResult<PageInfo<ShopZonePo>> searchShopZonePage(@RequestBody SearchShopZoneRequest request) {
+        return shopZoneDubboService.searchShopZonePage(request);
     }
 
     @PostMapping("shopZone/checkShopZoneName")

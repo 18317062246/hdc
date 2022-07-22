@@ -35,6 +35,19 @@
                 </template>
             </el-table-column>
         </el-table>
+        <el-footer style="text-align: center;margin-top: 10px">
+            <!-- 分页 -->
+            <el-pagination
+                    background
+                    @size-change="officeZoneSizeChange"
+                    @current-change="officeZoneCurrentChange"
+                    :current-page="officeZoneCurrentPage"
+                    :page-sizes="[20, 30, 40, 50]"
+                    :page-size="officeZonePageSize"
+                    layout="total, sizes, prev, pager, next, jumper"
+                    :total="officeZoneTotal">
+            </el-pagination>
+        </el-footer>
     </div>
 
     <el-dialog :close-on-click-modal="false" :title="officeZoneForm.officeZoneID?'编辑写字楼片区':'新增写字楼片区'" :visible.sync="addFormOfficeZone">
