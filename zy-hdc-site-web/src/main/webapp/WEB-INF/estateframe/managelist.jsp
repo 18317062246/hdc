@@ -68,6 +68,12 @@
                             </select>
                         </div>
                         <div class="layui-inline selects-div-middle"  >
+                            <select class="selects" name="selectLockType" id="selectLockType" lay-verify="" lay-filter="selectLockType">
+                                <option value="estateLock">楼盘锁定</option>
+                                <option value="houseTypeImgLock">户型图锁定</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div-middle"  >
                             <select class="selects" name="selectLock" id="selectLock" lay-verify="" lay-filter="selectLock">
                                 <option value="">锁定</option>
                                 <option value="true">是</option>
@@ -76,7 +82,7 @@
                         </div>
                         <div class="layui-inline selects-div-middle" >
                             <select class="selects" name="selectPropertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
-                                <option value="">物业类型</option>
+                                <option value="">物业用途</option>
                             </select>
                         </div>
                         <div class="layui-inline selects-div">
@@ -112,7 +118,7 @@
                                 <th>写字楼战区</th>
                                 <th>写字楼片区</th>
                                 <th>地址</th>
-                                <th>类型</th>
+                                <th>物业用途</th>
                                 <th>栋座数</th>
                                 <th>房间数</th>
                                 <th>锁定</th>
@@ -190,7 +196,7 @@
                     <td>{{= officeDistrictName}}</td>
                     <td>{{= officeZoneName}}</td>
                 <td>{{= detailAddress}}</td>
-                <td>{{= type}}</td>
+                <td>{{= propertyUsage}}</td>
                 <td><a  class='edit' target=”_blank” href="/hdc/estateframe/building/manage/list?estateID={{= estateID}}">{{= buildingNum}}</a></td>
                 <td>{{= roomNum}}</td>
                 <td>{{= isLock}}</td>

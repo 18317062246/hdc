@@ -206,10 +206,18 @@ var queryEstateFrameInfoList= function (data,first,callback) {
             "officeZoneID":selectOfficeZone,
             "isBigEstate":false
         };
-        var lockID = $("#selectLock").val();
-        if(!!lockID){
-            request["isLock"]=lockID;
+        var selectLock = $("#selectLock").val();
+        var selectLockType= $("#selectLockType").val();
+        if(!!selectLock){
+            if(selectLockType==="estateLock"){
+                request["isLock"]=selectLock;
+            }
+            if(selectLockType==="houseTypeImgLock"){
+                request["isHouseTypeImgLock"]=selectLock;
+            }
         }
+
+
 
         ajaxPagingResult($, "/bigestate/info/list", request, function (data) {
             callback(data);

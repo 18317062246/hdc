@@ -164,7 +164,7 @@ public class ConvertUtils {
             view.setEstateName(model.getEstateName());
             view.setDistrictName(model.getDistrictName());
             view.setDetailAddress(model.getDetailAddress());
-            view.setPropertyUsage(PropertyUsagesToString(model.getPropertyUsages()));
+            view.setPropertyUsage(model.getPropertyUsagesStr());
             view.setBuildingNum(model.getBuildingNum());
             view.setRoomNum(model.getHouseNum());
             view.setIsLock(BoolToCString(model.getIsLock()));

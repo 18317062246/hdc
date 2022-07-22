@@ -497,7 +497,7 @@ var bindSelectPropertyUsage=function (name) {
     var request={enumName: "PropertyUsage", isShow: true};
     ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
         var selectPropertyUsage =$("select[name='"+name+"']")[0];
-        $(selectPropertyUsage).html("<option value=''>物业类型</opton>");
+        $(selectPropertyUsage).html("<option value=''>物业用途</opton>");
         $(data.data).each(function (i, e) {
 
             $(selectPropertyUsage).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
