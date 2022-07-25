@@ -19,7 +19,7 @@
     <div class="app-main-middle">
         <el-table :data="tableBlockData" stripe style="width: 100%" size="mini">
             <el-table-column prop="gscopeID" label="编号"></el-table-column>
-            <el-table-column prop="gscopeName" label="板块名称" >
+            <el-table-column prop="gscopeName" label="板块名称">
                 <template slot-scope="tableBlockData">
                     <el-button type="text" size="mini" @click="editBlock(tableBlockData.row.gscopeID, 1)">{{tableBlockData.row.gscopeName}}</el-button>
                 </template>
@@ -82,7 +82,7 @@
     <el-dialog :close-on-click-modal="false" :title="blockForm.gscopeID?'编辑版块':'新增版块'" :visible.sync="blockFormVisible">
         <el-form :model="blockForm" :ref="blockForm" :rules="blockCheck">
             <el-form-item label="版块名称" :label-width="formLabelWidth" prop="gscopeName">
-                <el-input v-model="blockForm.gscopeName" autocomplete="off"></el-input>
+                <el-input v-model="blockForm.gscopeName" class="width_input"></el-input>
             </el-form-item>
             <el-form-item label="行政区名称" :label-width="formLabelWidth" prop="districtID">
                 <el-select clearable placeholder="行政区" v-model="blockForm.districtID">
@@ -94,13 +94,13 @@
             </el-form-item>
             <el-form-item label="行政区纬度" :label-width="formLabelWidth" prop="latitudes" class="longitudes_latitudes">
                 <el-input type="number" v-model="blockForm.latitudes"></el-input>
-                <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取百度坐标</el-link>
+                <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
             </el-form-item>
             <el-form-item label="可选项" :label-width="formLabelWidth">
                 <el-checkbox v-model="blockForm.showInWeb">是否官网显示</el-checkbox>
             </el-form-item>
             <el-form-item label="显示排序" :label-width="formLabelWidth" prop="sequence">
-                <el-select  placeholder="请选择" v-model="blockForm.sequence">
+                <el-select placeholder="请选择" v-model="blockForm.sequence" >
                     <el-option
                             v-for="item in sequenceOptions"
                             :key="item.value"

@@ -48,7 +48,7 @@
         <el-dialog :close-on-click-modal="false" :title="stationForm.stationID?'编辑地铁线路':'新增地铁线路'" :visible.sync="stationFormVisible">
             <el-form :model="stationForm" :rules="stationCheck" :ref="stationForm">
                 <el-form-item label="站点名称" :label-width="formLabelWidth" prop="stationName">
-                    <el-input v-model="stationForm.stationName" ></el-input>
+                    <el-input v-model="stationForm.stationName" class="width_input"></el-input>
                 </el-form-item>
                 <el-form-item label="地铁线路" :label-width="formLabelWidth" prop="lineName">
                     <el-select clearable placeholder="请选择" v-model="stationForm.lineName">

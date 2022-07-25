@@ -39,7 +39,7 @@
     <el-dialog :close-on-click-modal="false" :title="businessDistrictForm.businessDistrictID?'编辑住宅战区':'新增住宅战区'" :visible.sync="businessDistrictFormVisible">
         <el-form :model="businessDistrictForm" :ref="businessDistrictForm" :rules="businessDistrictCheck">
             <el-form-item label="住宅战区名称" :label-width="formLabelWidth" prop="businessDistrictName">
-                <el-input v-model="businessDistrictForm.businessDistrictName" autocomplete="off" class="width_input"></el-input>
+                <el-input v-model="businessDistrictForm.businessDistrictName" class="width_input"></el-input>
             </el-form-item>
             <el-form-item label="房源类型" :label-width="formLabelWidth" prop="districtTypes">
                 <el-select  placeholder="请选择"

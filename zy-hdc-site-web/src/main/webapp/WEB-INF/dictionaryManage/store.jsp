@@ -54,7 +54,7 @@
             <el-row type="flex">
                 <el-col>
                     <el-form-item label="门店名称" :label-width="formLabelWidth" prop="storeName">
-                        <el-input v-model="storeForm.storeName" style="width: 200px"></el-input>
+                        <el-input v-model="storeForm.storeName" class="width_input"></el-input>
                     </el-form-item>
                 </el-col>
                 <el-col>

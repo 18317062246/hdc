@@ -43,7 +43,7 @@
     <el-dialog :close-on-click-modal="false" :title="districtForm.districtID?'编辑行政区':'新增行政区'" :visible.sync="districtFormVisible">
         <el-form :model="districtForm" :rules="districtCheck" :ref="districtForm">
             <el-form-item label="行政区名称" label-width="110px" prop="districtName">
-                <el-input v-model="districtForm.districtName"></el-input>
+                <el-input v-model="districtForm.districtName" class="width_input"></el-input>
             </el-form-item>
             <el-form-item label="行政区经度" label-width="110px" prop="longitudes" class="longitudes_latitudes">
                 <el-input type="number" v-model="districtForm.longitudes"></el-input>
