@@ -1,5 +1,6 @@
 package com.hdc.service.service.baseInfo;
 
+import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.enums.FunctionModuleEnum;
@@ -97,6 +98,18 @@ public class LineService {
             lineCriteria.setCityId(serviceAppConfig.cityId);
         }
         return lineDao.SearchByCriteria(lineCriteria);
+    }
+
+    /**
+     * 地铁线搜索分页
+     **/
+    public PageInfo<LinePo> searchLinePage(SearchLineRequest request) {
+        LineCriteria lineCriteria = new LineCriteria();
+        BeanUtils.copyProperties(request,lineCriteria);
+        if(lineCriteria.getCityId()==null || lineCriteria.getCityId()==0) {
+            lineCriteria.setCityId(serviceAppConfig.cityId);
+        }
+        return lineDao.SearchByCriteriaPage(lineCriteria);
     }
 
     /**

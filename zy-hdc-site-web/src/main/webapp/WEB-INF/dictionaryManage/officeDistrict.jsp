@@ -31,9 +31,9 @@
                     background
                     @size-change="officeDistrictSizeChange"
                     @current-change="officeDistrictCurrentChange"
-                    :current-page="currentPage"
+                    :current-page="officeDistrictCurrentPage"
                     :page-sizes="[20, 30, 40, 50]"
-                    :page-size="pageSize"
+                    :page-size="officeDistrictPageSize"
                     layout="total, sizes, prev, pager, next, jumper"
                     :total="officeDistrictTotal">
             </el-pagination>

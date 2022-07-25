@@ -16,6 +16,20 @@
             <el-table-column prop="updateTime" label="更新时间"></el-table-column>
             <el-table-column prop="sequence" label="显示顺序"></el-table-column>
         </el-table>
+
+        <el-footer style="text-align: center;margin-top: 10px">
+            <!-- 分页 -->
+            <el-pagination
+                    background
+                    @size-change="lineSizeChange"
+                    @current-change="lineCurrentChange"
+                    :current-page="lineCurrentPage"
+                    :page-sizes="[20, 30, 40, 50]"
+                    :page-size="linePageSize"
+                    layout="total, sizes, prev, pager, next, jumper"
+                    :total="lineTotal">
+            </el-pagination>
+        </el-footer>
     </div>
 
     <el-dialog :close-on-click-modal="false" :title="lineForm.lineID?'编辑地铁线路':'新增地铁线路'" :visible.sync="lineFormVisible">

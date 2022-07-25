@@ -37,9 +37,9 @@
                     background
                     @size-change="stationSizeChange"
                     @current-change="stationCurrentChange"
-                    :current-page="currentPage"
+                    :current-page="stationCurrentPage"
                     :page-sizes="[20, 30, 40, 50]"
-                    :page-size="pageSize"
+                    :page-size="stationPageSize"
                     layout="total, sizes, prev, pager, next, jumper"
                     :total="stationTotal">
             </el-pagination>

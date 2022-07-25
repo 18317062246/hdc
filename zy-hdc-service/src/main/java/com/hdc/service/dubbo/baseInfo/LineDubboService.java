@@ -1,5 +1,6 @@
 package com.hdc.service.dubbo.baseInfo;
 
+import com.github.pagehelper.PageInfo;
 import com.hdc.dubbo.impl.baseinfo.ILineDubboService;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.ResultCode;
@@ -60,6 +61,11 @@ public class LineDubboService implements ILineDubboService {
     @Override
     public DataResult<List<LinePo>> searchLine(SearchLineRequest request) {
         return DataResult.Success(lineService.searchLine(request));
+    }
+
+    @Override
+    public DataResult<PageInfo<LinePo>> searchLinePage(SearchLineRequest request) {
+        return DataResult.Success(lineService.searchLinePage(request));
     }
 
     /**

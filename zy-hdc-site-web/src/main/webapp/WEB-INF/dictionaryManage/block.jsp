@@ -43,9 +43,9 @@
                     background
                     @size-change="blockSizeChange"
                     @current-change="blockCurrentChange"
-                    :current-page="currentPage"
+                    :current-page="blockCurrentPage"
                     :page-sizes="[20, 30, 40, 50]"
-                    :page-size="pageSize"
+                    :page-size="blockPageSize"
                     layout="total, sizes, prev, pager, next, jumper"
                     :total="blockTotal">
             </el-pagination>

@@ -74,11 +74,21 @@
                 activeName: 'businessDistrict',
                 currentPage: 1,  // 住宅战区当前页码
                 pageSize: 20,  // 住宅战区每页显示的行数
+                districtCurrentPage: 1,  // 行政区区当前页码
+                districtPageSize: 20,  // 行政区区每页显示的行数
                 districtTotal: 0,
+                officeDistrictCurrentPage: 1,  // 写字楼战区战区当前页码
+                officeDistrictPageSize: 20,  // 写字楼战区战区每页显示的行数
                 officeDistrictTotal: 0,
+                shopDistrictCurrentPage: 1,  // 工商铺战区战区当前页码
+                shopDistrictPageSize: 20,  // 工商铺战区战区每页显示的行数
                 shopDistrictTotal: 0,
                 businessDistrictTotal: 0,
+                blockCurrentPage: 1,  // 板块当前页码
+                blockPageSize: 20,  // 板块每页显示的行数
                 blockTotal: 0,
+                stationCurrentPage: 1,  // 地铁站点当前页码
+                stationPageSize: 20,  // 地铁站点每页显示的行数
                 stationTotal: 0,
                 storeTotal: 0,
                 storeSelectQ: 'md',
@@ -128,6 +138,9 @@
                 shopZoneCurrentPage: 1,  // 当前页码
                 shopZonePageSize: 20,  // 每页显示的行数
                 shopZoneTotal: 0, // 总数量
+                lineCurrentPage: 1,  // 地铁线路当前页码
+                linePageSize: 20,  // 地铁线路每页显示的行数
+                lineTotal: 0, // 地铁线路总数量
                 // 版块
                 inputBlockContent: '',
                 // 门店
@@ -564,8 +577,8 @@
             },
             searchStationApi() {
                 let datas = {
-                    pageIndex: this.currentPage,
-                    pageSize: this.pageSize,
+                    pageIndex: this.stationCurrentPage,
+                    pageSize: this.stationPageSize,
                     lineId: this.radioStationValue
                 }
                 const url = 'station/searchStation';
@@ -587,8 +600,8 @@
             },
             searchDistrictApi() {
                 let datas = {
-                    pageIndex: this.currentPage,
-                    pageSize: this.pageSize,
+                    pageIndex: this.districtCurrentPage,
+                    pageSize: this.districtPageSize,
                     districtNameMatch: ""
                 }
                 // 发ajax请求，用以获取数据
@@ -635,15 +648,17 @@
             },
             searchLineApi() {
                 let datas = {
-
+                    pageIndex: this.lineCurrentPage,
+                    pageSize: this.linePageSize,
                 }
                 // 发ajax请求，用以获取数据
-                const url = 'line/searchLine';
+                const url = 'line/searchLinePage';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
                         if (data.resultNo == 0 ) {
-                            this.tableLineData = data.result;
+                            this.tableLineData = data.result.list;
+                            this.lineTotal = data.result.total;
                         } else {
                             this.$message.error(data.message);
                         }
@@ -695,8 +710,8 @@
                 let datas = {
                     districtNameMatch: this.districtNameMatch.trim(),
                     gscopeNameMatch: this.gScopeNameMatch.trim(),
-                    pageIndex: this.currentPage,
-                    pageSize: this.pageSize
+                    pageIndex: this.blockCurrentPage,
+                    pageSize: this.blockPageSize
                 }
                 const url = 'block/searchGScope';
                 axios.post(url, datas).then(
@@ -717,8 +732,8 @@
             },
             searchOfficeDistrictApi() {
                 let datas = {
-                    pageIndex: this.currentPage,
-                    pageSize: this.pageSize,
+                    pageIndex: this.officeDistrictCurrentPage,
+                    pageSize: this.officeDistrictPageSize,
                     officeDistrictNameMatch: ""
                 }
                 // 发ajax请求，用以获取数据
@@ -742,8 +757,8 @@
 
             searchShopDistrictApi() {
                 let datas = {
-                    pageIndex: this.currentPage,
-                    pageSize: this.pageSize,
+                    pageIndex: this.shopDistrictCurrentPage,
+                    pageSize: this.shopDistrictPageSize,
                     shopDistrictNameMatch: ""
                 }
                 // 发ajax请求，用以获取数据
@@ -818,12 +833,12 @@
 
             // size-change	pageSize 改变时会触发	每页条数size
             handleSizeChange: function (size) {
-                this.pageSize = size
+                this.districtPageSize = size
                 this.searchDistrictApi();
             },
             // current-change	currentPage 改变时会触发	当前页currentPage
             handleCurrentChange: function (currentPage) {
-                this.currentPage = currentPage
+                this.districtCurrentPage = currentPage
                 this.searchDistrictApi();
             },
             businessDistrictSizeChange: function (size) {
@@ -852,11 +867,11 @@
             },
 
             officeDistrictSizeChange: function (size) {
-                this.pageSize = size
+                this.officeDistrictPageSize = size
                 this.searchOfficeDistrictApi();
             },
             officeDistrictCurrentChange: function (currentPage) {
-                this.currentPage = currentPage
+                this.officeDistrictCurrentPage = currentPage
                 this.searchOfficeDistrictApi();
             },
             /**
@@ -878,27 +893,35 @@
             },
 
             shopDistrictSizeChange: function (size) {
-                this.pageSize = size
+                this.shopDistrictPageSize = size
                 this.searchShopDistrictApi();
             },
             shopDistrictCurrentChange: function (currentPage) {
-                this.currentPage = currentPage
+                this.shopDistrictCurrentPage = currentPage
                 this.searchShopDistrictApi();
             },
             blockSizeChange: function (size) {
-                this.pageSize = size
+                this.blockPageSize = size
                 this.searchBlockApi();
             },
             blockCurrentChange: function (currentPage) {
-                this.currentPage = currentPage
+                this.blockCurrentPage = currentPage
                 this.searchBlockApi();
             },
+            lineSizeChange: function (size) {
+                this.linePageSize = size
+                this.searchLineApi();
+            },
+            lineCurrentChange: function (currentPage) {
+                this.lineCurrentPage = currentPage
+                this.searchLineApi();
+            },
             stationSizeChange: function (size) {
-                this.pageSize = size
+                this.stationPageSize = size
                 this.searchStationApi();
             },
             stationCurrentChange: function (currentPage) {
-                this.currentPage = currentPage
+                this.stationCurrentPage = currentPage
                 this.searchStationApi();
             },
             storeSizeChange: function (size) {

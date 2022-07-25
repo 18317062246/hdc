@@ -1,5 +1,6 @@
 package com.hdc.entity.dto.request.line;
 
+import com.hdc.entity.dto.BaseSearch;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -8,7 +9,7 @@ import java.io.Serializable;
 *地铁线搜索
 **/
 @Data
-public class SearchLineRequest implements Serializable {
+public class SearchLineRequest extends BaseSearch implements Serializable {
     /**
      * 城市id
      **/

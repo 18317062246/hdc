@@ -32,9 +32,9 @@
                     background
                     @size-change="handleSizeChange"
                     @current-change="handleCurrentChange"
-                    :current-page="currentPage"
+                    :current-page="districtCurrentPage"
                     :page-sizes="[20, 30, 40, 50]"
-                    :page-size="pageSize"
+                    :page-size="districtPageSize"
                     layout="total, sizes, prev, pager, next, jumper"
                     :total="districtTotal">
             </el-pagination>

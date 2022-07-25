@@ -1,6 +1,9 @@
 package com.hdc.service.dao.baseInfo;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
+import com.hdc.entity.po.baseInfo.GscopePo;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.dto.request.line.CheckLineNameRequest;
 import com.hdc.entity.po.baseInfo.LinePo;
@@ -94,5 +97,12 @@ public class LineDao implements IBaseDao<LinePo, Integer> {
      */
     public List<LinePo> SearchByCriteria(LineCriteria request){
         return  lineMapper.searchByCriteria(request);
+    }
+
+    public PageInfo<LinePo> SearchByCriteriaPage(LineCriteria request){
+        PageHelper.startPage(request.getPageIndex(), request.getPageSize());
+        List<LinePo> resultList = lineMapper.searchByCriteria(request);
+        PageInfo<LinePo> pageResult = new PageInfo<LinePo>(resultList);
+        return  pageResult;
     }
 }

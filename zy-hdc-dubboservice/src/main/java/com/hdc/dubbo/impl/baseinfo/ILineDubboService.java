@@ -1,5 +1,6 @@
 package com.hdc.dubbo.impl.baseinfo;
 
+import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.po.baseInfo.LinePo;
@@ -30,6 +31,10 @@ public interface ILineDubboService {
      * 地铁线搜索
      **/
     DataResult<List<LinePo>> searchLine(SearchLineRequest request);
+    /**
+     * 地铁线搜索
+     **/
+    DataResult<PageInfo<LinePo>> searchLinePage(SearchLineRequest request);
 
     /**
      * 根据地铁线ID列表批量删除地铁线

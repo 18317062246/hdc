@@ -31,9 +31,9 @@
                     background
                     @size-change="shopDistrictSizeChange"
                     @current-change="shopDistrictCurrentChange"
-                    :current-page="currentPage"
+                    :current-page="shopDistrictCurrentPage"
                     :page-sizes="[20, 30, 40, 50]"
-                    :page-size="pageSize"
+                    :page-size="shopDistrictPageSize"
                     layout="total, sizes, prev, pager, next, jumper"
                     :total="shopDistrictTotal">
             </el-pagination>

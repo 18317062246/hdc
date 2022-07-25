@@ -244,6 +244,11 @@ public class DictionaryController {
     public DataResult<List<LinePo>> searchLine(@RequestBody SearchLineRequest request) {
         return lineDubboService.searchLine(request);
     }
+    @PostMapping("line/searchLinePage")
+    @ResponseBody
+    public DataResult<PageInfo<LinePo>> searchLinePage(@RequestBody SearchLineRequest request) {
+        return lineDubboService.searchLinePage(request);
+    }
 
     @PostMapping("line/addLine")
     @ResponseBody
