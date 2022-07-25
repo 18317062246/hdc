@@ -22,26 +22,6 @@ var pageSize=20;
 var tempTotalCount = -1;
 var deleteflag=false;
 
-/*var tempCityID = "";
-var tempDistrictID = "";
-var tempWebDistrictID = "";
-var tempShopDistrictID="";
-var tempOfficeDistrictID="";
-var cityIDStr="cityID",districtIDStr="districtID",webDistrictIDStr="webDistrictID",zoneIDStr="zoneID",gscopeIDStr="gscopeID";
-var shopDistrictIDStr="shopDistrictID" ,shopZoneIDStr="shopZoneID";
-var officeDistrictIDStr="officeDistrictID" ,officeZoneIDStr="officeZoneID";*/
-
-/*var listPageInit=function () {
-    cityIDStr="selectCity"
-    districtIDStr="selectDistrict"
-    webDistrictIDStr="selectWebDistrict"
-    zoneIDStr="selectZone"
-    gscopeIDStr="selectGscope";
-    shopDistrictIDStr="selectShopDistrict"
-    shopZoneIDStr="selectShopZone";
-    officeDistrictIDStr="selectOfficeDistrict"
-    officeZoneIDStr="selectOfficeZone";
-}*/
 
 var jumpcheck = function (first, data,querycallback,rendercallback) {
     console.log("数量对比 " + (tempTotalCount - data.totalCount));
@@ -218,83 +198,6 @@ var bindRoomNoRule=function (roomNoRuleName) {
     },false)
 }
 
-/*var clearSelect = function (obj) {
-    var cityID = $("select[name='"+cityIDStr+"']")[0];
-    var districtID = $("select[name='"+districtIDStr+"']")[0];
-    var webDistrictID = $("select[name='"+webDistrictIDStr+"']")[0];
-    var zoneID = $("select[name='"+zoneIDStr+"']")[0];
-    var gscopeID = $("select[name='"+gscopeIDStr+"']")[0];
-    var shopDistrictID=$("select[name='"+shopDistrictIDStr+"']")[0];
-    var shopZoneID=$("select[name='"+shopZoneIDStr+"']")[0];
-    var officeDistrictID=$("select[name='"+officeDistrictIDStr+"']")[0];
-    var officeZoneID=$("select[name='"+officeZoneIDStr+"']")[0];
-
-    if (obj == "cityID"||obj=="reset") {
-        cityID.value="";
-        districtID.value = "";
-        webDistrictID.value = "";
-        zoneID.value = "";
-        gscopeID.value = "";
-        shopDistrictID.value="";
-        officeDistrictID.value="";
-        shopZoneID.value = "";
-        officeZoneID.value="";
-        $("#"+districtIDStr+" option:gt(0)").remove();
-        $("#"+webDistrictIDStr+" option:gt(0)").remove();
-        $("#"+zoneIDStr+" option:gt(0)").remove();
-        $("#"+gscopeIDStr+" option:gt(0)").remove();
-        $("#"+shopDistrictIDStr+" option:gt(0)").remove();
-        $("#"+shopZoneIDStr+" option:gt(0)").remove();
-        $("#"+officeDistrictIDStr+" option:gt(0)").remove();
-        $("#"+officeZoneIDStr+" option:gt(0)").remove();
-        tempCityID = "";
-        tempDistrictID = "";
-        tempWebDistrictID="";
-        tempShopDistrictID="";
-        tempOfficeDistrictID="";
-    }
-    if (obj == "districtID") {
-        gscopeID.value = "";
-        $("#"+gscopeIDStr+" option:gt(0)").remove();
-        tempDistrictID = "";
-    }
-    if (obj == "webDistrictID") {
-        zoneID.value = "";
-        $("#"+zoneIDStr+" option:gt(0)").remove();
-        tempWebDistrictID = "";
-    }
-    if(obj=="shopDistrictID"){
-        shopZoneID.value = "";
-        $("#"+shopZoneIDStr+" option:gt(0)").remove();
-        tempShopDistrictID = "";
-    }
-    if(obj="officeDistrictID"){
-        officeZoneID.value = "";
-        $("#"+officeZoneIDStr+" option:gt(0)").remove();
-        tempOfficeDistrictID = "";
-    }
-
-/!*    if(obj=="reset"){
-        cityID.value="";
-        districtID.value = "";
-        shopDistrictID.value="";
-        webDistrictID.value = "";
-        zoneID.value = "";
-        gscopeID.value = "";
-        $("#"+districtIDStr+" option:gt(0)").remove();
-        $("#"+webDistrictIDStr+" option:gt(0)").remove();
-        $("#"+zoneIDStr+" option:gt(0)").remove();
-        $("#"+gscopeIDStr+" option:gt(0)").remove();
-        tempCityID = "";
-        tempDistrictID = "";
-        tempWebDistrictID="";
-    }*!/
-
-    layui.use('form', function () {
-        var form = layui.form;
-        form.render("select");
-    });
-}*/
 
 var getSumoSelectValues=function (obj){
     var lis=obj.next().find("li.selected");
@@ -412,12 +315,14 @@ var initBuildingSumo=function (obj) {
         csvDispCount :  5
     });
 }
+
 var clearBuildingSumo=function (obj) {
     $(obj).empty();
     var buildingSumoObj = $(obj)[0].sumo
     console.log("111",buildingSumoObj)
     buildingSumoObj.reload()
 }
+
 var bindBuildingSumo=function(obj,estateID){
     ajaxPagingResult($,"/estateframe/building/info/list",{
         "pageIndex": 1,
@@ -443,7 +348,6 @@ var bindBuildingSumo=function(obj,estateID){
 
     })
 }
-
 
 var bindBuildingSumo2=function(obj,estateID,pageSize) {
     $(obj).select2({
@@ -488,42 +392,6 @@ var bindPropertyUsageValue=function (obj,data) {
     $(obj)[0].sumo.reload()
 }
 
-
-
-var displaynone2=function (obj) {
-    $(obj).css("display","none");
-    $(obj).find('input').each(function (index,item) {
-        console.log("bbb",$(item).attr("lay-verify"))
-        $(item).attr("lay-verify",$(item).attr("lay-verify")+"close");
-    })
-}
-
-var displayblock2=function (obj) {
-
-    $(obj).find('input').each(function (index,item) {
-        console.log("ccc",$(item).attr("lay-verify"))
-        $(item).attr("lay-verify",$(item).attr("lay-verify").replace("close", ""));
-    })
-    $(obj).css("display","block");
-}
-
-var displaynone=function (obj) {
-    $(obj).css("display","none");
-    $(obj +" :input").attr("lay-verify","");
-    $(obj).attr("lay-verify","");
-}
-
-var displayblock=function (obj) {
-    $(obj).css("display","block");
-}
-
-var addVerifyNumber=function (obj) {
-    $(obj).attr("lay-verify","number");
-}
-
-var addVerifyRequired=function (obj) {
-    $(obj).attr("lay-verify","required");
-}
 
 var bindDate=function (idf,callback,type){
     layui.use('laydate', function(){
@@ -578,8 +446,6 @@ var buttonConfirmAjax=function(target,callbackAjax){
     });
 }
 
-
-
 var cbxButtonAjax=function (target,checked,callbackArray,callbackAjax) {
     var length = checked.length;
     if (length <= 0) {
@@ -606,7 +472,6 @@ var cbxButtonAjax=function (target,checked,callbackArray,callbackAjax) {
         });
     });
 }
-
 
 var ajaxDataResult=function($,url,data,callback,async){
     OpenLoading();
@@ -655,13 +520,7 @@ var queryCommunityDetail = function (estateID, callback) {
     })
 }
 
-
-var verifyLayerMsg=function (msg){
-    layer.msg(msg, { icon: 2 });
-    return false;
-}
-
-function winClose() {
+var winClose= function() {
     window.history.back()
     window.opener = null;
     window.open('', '_self');
@@ -712,8 +571,7 @@ var ajaxPagingResult=function($,url,data,callback,async){
     });
 }
 
-var getQueryString =function(name)
-{
+var getQueryString =function(name) {
     var reg = new RegExp("(^|&)"+ name +"=([^&]*)(&|$)",'i');
     var r = window.location.search.substr(1).match(reg);
     if(r!=null)return  unescape(r[2]); return null;

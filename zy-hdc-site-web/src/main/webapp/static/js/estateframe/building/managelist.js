@@ -804,16 +804,16 @@ $(function () {
                     form.on("radio(roomSingle)", function (data) {
                         var val = data.value;
                         if(val=="roomBatch"){
-                            displaynone('.divSingle');
-                            displayblock(".divBatch")
-                            addVerifyNumber('.inputBatchNumberVerify');
-                            addVerifyRequired('.inputBatchRequiredVerify');
+                            layverify.displaynone('.divSingle');
+                            layverify.displayblock(".divBatch")
+                            layverify.addVerifyNumber('.inputBatchNumberVerify');
+                            layverify.addVerifyRequired('.inputBatchRequiredVerify');
                         }
                         if(val=="roomSingle"){
-                            displayblock('.divSingle');
-                            displaynone('.divBatch');
-                            addVerifyNumber('.inputSingleNumberVerify');
-                            addVerifyRequired('.inputSingleRequiredVerify');
+                            layverify.displayblock('.divSingle');
+                            layverify.displaynone('.divBatch');
+                            layverify.addVerifyNumber('.inputSingleNumberVerify');
+                            layverify.addVerifyRequired('.inputSingleRequiredVerify');
                         }
                     });
 
@@ -950,16 +950,16 @@ $(function () {
                     form.on("radio(radioCarport)", function (data) {
                         var val = data.value;
                         if(val=="roomBatch"){
-                            displaynone('.divSingle');
-                            displayblock(".divBatch")
-                            addVerifyNumber('.inputBatchNumberVerify');
-                            addVerifyRequired('.inputBatchRequiredVerify');
+                            layverify.displaynone('.divSingle');
+                            layverify.displayblock(".divBatch")
+                            layverify.addVerifyNumber('.inputBatchNumberVerify');
+                            layverify.addVerifyRequired('.inputBatchRequiredVerify');
                         }
                         if(val=="roomSingle"){
-                            displayblock('.divSingle');
-                            displaynone('.divBatch');
-                            addVerifyNumber('.inputSingleNumberVerify');
-                            addVerifyRequired('.inputSingleRequiredVerify');
+                            layverify.displayblock('.divSingle');
+                            layverify.displaynone('.divBatch');
+                            layverify.addVerifyNumber('.inputSingleNumberVerify');
+                            layverify.addVerifyRequired('.inputSingleRequiredVerify');
                         }
                     });
 
@@ -1899,24 +1899,24 @@ var addBuildingHtmlPic = function () {
             if(data.value=="车位"){
                 $(this).parent().parent().parent().css("height","140px")
                 console.log("ddd",$(this).parent().parent().next().html())
-                displayblock2($(this).parent().parent().next());
+                layverify.displayblock2($(this).parent().parent().next());
 
                 //$(this).parent().parent().next().css("display","block")
-                displaynone2($(this).parent().parent().next().next())
-                displaynone2($(this).parent().parent().next().next().next())
-                displaynone2($(this).parent().parent().next().next().next().next())
+                layverify.displaynone2($(this).parent().parent().next().next())
+                layverify.displaynone2($(this).parent().parent().next().next().next())
+                layverify.displaynone2($(this).parent().parent().next().next().next().next())
                 /*$(this).parent().parent().next().next().css("display","none")
                 $(this).parent().parent().next().next().next().css("display","none")
                 $(this).parent().parent().next().next().next().next().css("display","none")*/
-                addVerifyRequired();
+                layverify.addVerifyRequired();
             }
             else{
                 $(this).parent().parent().parent().css("height","238px")
-                displaynone2($(this).parent().parent().next())
+                layverify.displaynone2($(this).parent().parent().next())
                 //$(this).parent().parent().next().css("display","none")
-                displayblock2($(this).parent().parent().next().next());
-                displayblock2($(this).parent().parent().next().next().next());
-                displayblock2($(this).parent().parent().next().next().next().next());
+                layverify.displayblock2($(this).parent().parent().next().next());
+                layverify.displayblock2($(this).parent().parent().next().next().next());
+                layverify.displayblock2($(this).parent().parent().next().next().next().next());
                 /*$(this).parent().parent().next().next().css("display","block")
                 $(this).parent().parent().next().next().next().css("display","block")
                 $(this).parent().parent().next().next().next().next().css("display","block")*/
