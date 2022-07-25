@@ -66,6 +66,11 @@ public class BigEstateService {
         view.setGscopeID(ConvertUtils.CheckInt(view.getGscopeID()));
         view.setWebDistrictID(ConvertUtils.CheckInt(view.getWebDistrictID()));
 
+        view.setOfficeDistrictID(ConvertUtils.CheckInt(view.getOfficeDistrictID()));
+        view.setOfficeZoneID(ConvertUtils.CheckInt(view.getOfficeZoneID()));
+        view.setShopDistrictID(ConvertUtils.CheckInt(view.getShopDistrictID()));
+        view.setShopZoneID(ConvertUtils.CheckInt(view.getShopZoneID()));
+
         DataResult<Boolean> result = new DataResult<>();
         DataResult<List<EnumItemPo>> puEnumItemPosDataResult= dictionaryService.queryPropertyUsageEnumItemPos(view.getPropertyUsages());
 

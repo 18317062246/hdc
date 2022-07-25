@@ -92,8 +92,7 @@ public class EstateService {
     @Transactional
     public Boolean addEstate(AddEstateRequest request) {
         if (request.getModel() == null || request.getModel().getDistrictID() == 0
-                || request.getModel().getGscopeID() == 0 || request.getModel().getZoneID() == 0
-                || request.getModel().getBusinessDistrictID() == 0 ||
+                || request.getModel().getGscopeID() == 0  ||
                 request.getModel().getEstateBusinessType() == null) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
@@ -107,20 +106,29 @@ public class EstateService {
             throw new RuntimeException(ResultCode.DistrictNotFound.getCode().toString());
         }
         request.getModel().setDistrictName(district.getDistrictName());
-        BusinessZonePo zone = zoneDao.getById(estate.getZoneID());
-        if (zone == null) {
-            throw new RuntimeException(ResultCode.BusinessZoneNotFound.getCode().toString());
+
+        BusinessZonePo zone =null;
+        if(estate.getZoneID()!=null&&estate.getZoneID()!=0){
+            zone = zoneDao.getById(estate.getZoneID());
+            if (zone == null) {
+                throw new RuntimeException(ResultCode.BusinessZoneNotFound.getCode().toString());
+            }
         }
+
         GscopePo gscope = gscopeDao.getById(estate.getGscopeID());
         if (gscope == null) {
             throw new RuntimeException(ResultCode.GscopeNotFound.getCode().toString());
         }
         request.getModel().setGscopeName(gscope.getGscopeName());
-        BusinessDistrictPo districtPo = businessDistrictDao.getById(estate.getBusinessDistrictID());
-        if (districtPo == null) {
-            throw new RuntimeException(ResultCode.BusinessDistrictNotFound.getCode().toString());
+
+        if(estate.getBusinessDistrictID()!=null&&estate.getBusinessDistrictID()!=0){
+            BusinessDistrictPo districtPo = businessDistrictDao.getById(estate.getBusinessDistrictID());
+            if (districtPo == null) {
+                throw new RuntimeException(ResultCode.BusinessDistrictNotFound.getCode().toString());
+            }
+            request.getModel().setBusinessDistrictName(districtPo.getBusinessDistrictName());
         }
-        request.getModel().setBusinessDistrictName(districtPo.getBusinessDistrictName());
+
         EstatePo result = null;
         try {
             result = estateDao.insert(estate);
@@ -143,7 +151,7 @@ public class EstateService {
         }
 
         String logDetail = String.format("新增楼盘%s-%s - 城区名称: %s - 地理片区: %s - 板块:%s 。",
-                estate.getEstateCode(), estate.getEstateName(), district.getDistrictName(), zone.getZoneName(), estate.getGscopeName());
+                estate.getEstateCode(), estate.getEstateName(), district.getDistrictName(),zone==null?"": zone.getZoneName(), estate.getGscopeName());
         operationLogService.insert("EstateFrame".equals(request.getModel().getOperationSource()) ? FunctionModuleEnum.EstateFrame : FunctionModuleEnum.EstateManager
                 , OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Add, logDetail);
         return result.getEstateID() > 0;
@@ -169,7 +177,12 @@ public class EstateService {
         DistrictPo district = districtDao.getById(oldEstate.getDistrictID());
         BusinessZonePo zone = zoneDao.getById(oldEstate.getZoneID());
         GscopePo gscope = gscopeDao.getById(oldEstate.getGscopeID());
-        BusinessDistrictPo businessDistrictPo = businessDistrictDao.getById(oldEstate.getBusinessDistrictID());
+
+        BusinessDistrictPo businessDistrictPo =null;
+        if(oldEstate.getBusinessDistrictID()!=null&&oldEstate.getBusinessDistrictID()!=0){
+            businessDistrictPo = businessDistrictDao.getById(oldEstate.getBusinessDistrictID());
+        }
+        
         String logDetail = "";
         if (!oldEstate.getEstateName().equals(estate.getEstateName())) {
             logDetail += String.format("%s-%s更名为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), estate.getEstateName());
@@ -183,20 +196,27 @@ public class EstateService {
             logDetail += String.format("%s-%s城区名称由%s变更为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), districtName, newdistrict.getDistrictName());
         }
         if (oldEstate.getBusinessDistrictID() != estate.getBusinessDistrictID()) {
-            BusinessDistrictPo newdistrict = businessDistrictDao.getById(estate.getBusinessDistrictID());
-            if (newdistrict == null) {
-                throw new RuntimeException(ResultCode.BusinessDistrictNotFound.getCode().toString());
+            BusinessDistrictPo newdistrict=null;
+            if(estate.getBusinessDistrictID()!=null&&estate.getBusinessDistrictID()!=0){
+                newdistrict = businessDistrictDao.getById(estate.getBusinessDistrictID());
+                if (newdistrict == null) {
+                    throw new RuntimeException(ResultCode.BusinessDistrictNotFound.getCode().toString());
+                }
             }
             String districtName = businessDistrictPo != null ? businessDistrictPo.getBusinessDistrictName() : "";
-            logDetail += String.format("%s-%s业务城区名称由%s变更为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), districtName, newdistrict.getBusinessDistrictName());
+            logDetail += String.format("%s-%s业务城区名称由%s变更为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), districtName,newdistrict==null?"": newdistrict.getBusinessDistrictName());
         }
         if (oldEstate.getZoneID() != estate.getZoneID()) {
-            BusinessZonePo newzone = zoneDao.getById(estate.getZoneID());
-            if (newzone == null) {
-                throw new RuntimeException(ResultCode.BusinessZoneNotFound.getCode().toString());
+            BusinessZonePo newzone=null;
+            if(estate.getZoneID()!=null&&estate.getZoneID()!=0){
+                newzone = zoneDao.getById(estate.getZoneID());
+                if (newzone == null) {
+                    throw new RuntimeException(ResultCode.BusinessZoneNotFound.getCode().toString());
+                }
             }
+
             String zoneName = zone != null ? zone.getZoneName() : "";
-            logDetail += String.format("%s-%s地理片区由%s变更为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), zoneName, newzone.getZoneName());
+            logDetail += String.format("%s-%s地理片区由%s变更为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), zoneName,newzone==null?"": newzone.getZoneName());
         }
         if (oldEstate.getGscopeID() != estate.getGscopeID()) {
             GscopePo newgscope = gscopeDao.getById(estate.getGscopeID());
