@@ -26,12 +26,12 @@ public class BusinessDistrictDao implements IBaseDao<BusinessDistrictPo, Integer
     @Override
     public BusinessDistrictPo insert(BusinessDistrictPo t) {
         t.setCreateTime(new Date());
-
         AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
         t.setUpdateUserNo(authorizedUserPo.getUserNo());
         t.setUpdateUserName(authorizedUserPo.getUserName());
         t.setUpdateTime(new Date());
         Integer id = businessDistrictMapper.insert(t);
+        businessDistrictMapper.insertBatchUpdateBusinessDistrictDistrictType(id, t.getDistrictTypes());
         t.setBusinessDistrictID(id);
         return t;
     }
@@ -51,13 +51,17 @@ public class BusinessDistrictDao implements IBaseDao<BusinessDistrictPo, Integer
         t.setUpdateUserNo(authorizedUserPo.getUserNo());
         t.setUpdateUserName(authorizedUserPo.getUserName());
         t.setUpdateTime(new Date());
+
+        businessDistrictMapper.deleteBatchUpdateBusinessDistrictDistrictType(t.getBusinessDistrictID());
+        businessDistrictMapper.insertBatchUpdateBusinessDistrictDistrictType(t.getBusinessDistrictID(), t.getDistrictTypes());
         return businessDistrictMapper.updateById(t);
     }
 
     @Override
     public BusinessDistrictPo getById(Integer integer) {
-
-        return businessDistrictMapper.getById(integer);
+        BusinessDistrictPo businessDistrictPo = businessDistrictMapper.getById(integer);
+        businessDistrictPo.setDistrictTypes(businessDistrictMapper.selectBusinessDistrictDistrictType(integer));
+        return businessDistrictPo;
     }
 
     /**

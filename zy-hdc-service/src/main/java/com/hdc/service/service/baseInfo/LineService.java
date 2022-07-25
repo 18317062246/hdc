@@ -65,6 +65,7 @@ public class LineService {
     public Integer updateLine(UpdateLineRequest request) {
         LinePo line = new LinePo();
         BeanUtils.copyProperties(request.getModel(),line);
+
         Integer count = lineDao.getByCityAndLine(line);
         if (count > 0)
         {

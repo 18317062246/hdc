@@ -89,7 +89,7 @@
                 <el-col>
                     <el-form-item label="纬度" :label-width="formLabelWidth" prop="latitudes">
                         <el-input type="number" v-model="storeForm.latitudes" style="width: 200px"></el-input>
-                        <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
+                        <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取百度坐标</el-link>
                     </el-form-item>
                 </el-col>
             </el-row>

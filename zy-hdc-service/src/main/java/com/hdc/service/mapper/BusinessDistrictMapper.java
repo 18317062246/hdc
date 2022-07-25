@@ -42,4 +42,10 @@ public interface BusinessDistrictMapper {
      * 检查能否添加
      */
     Integer checkName(@Param("name") String name,@Param("id") Integer id);
+
+    Integer insertBatchUpdateBusinessDistrictDistrictType(@Param("businessDistrictId") int businessDistrictId, List<Integer> districtTypes);
+
+    Integer deleteBatchUpdateBusinessDistrictDistrictType(@Param("businessDistrictId") int businessDistrictId);
+
+    List<Integer> selectBusinessDistrictDistrictType(@Param("businessDistrictId") int businessDistrictId);
 }

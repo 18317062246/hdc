@@ -50,7 +50,7 @@
             </el-form-item>
             <el-form-item label="行政区纬度" label-width="110px" prop="latitudes" class="longitudes_latitudes">
                 <el-input type="number" v-model="districtForm.latitudes"></el-input>
-                <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
+                <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取百度坐标</el-link>
             </el-form-item>
 
             <el-form-item label="可选项" label-width="110px">

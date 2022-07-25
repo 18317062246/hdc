@@ -234,7 +234,7 @@
                                             <el-col :span="5">
                                                 <el-form-item label="经度:">
                                                     <el-input type="number" min="0" v-model="estateFrom.longitudes" placeholder="请输入内容"></el-input>
-                                                    <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
+                                                    <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取百度坐标</el-link>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
@@ -832,7 +832,7 @@
                                     <el-input type="number" min="0" v-model="buildingForm.latitudes"></el-input>
                                 </el-form-item>
                                 <el-form-item>
-                                    <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
+                                    <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取百度坐标</el-link>
                                 </el-form-item>
                                 <el-form-item label="对口学校">
                                     <el-select

@@ -49,7 +49,7 @@
     <sql id="selectFromBusinessDistrict">
         SELECT
         <include refid="districtColumnG"></include>
-        FROM [dbo].[GEO_BusinessDistrict] G
+        FROM [dbo].[GEO_BusinessDistrict] G WITH(NOLOCK)
     </sql>
     <sql id="searchByCriteriaWhere">
         WHERE IsDelete = 0
@@ -57,7 +57,7 @@
             AND CityID = #{cityID}
         </if>
         <if test="businessDistrictName!=null and businessDistrictName!=''">
-            AND (BusinessDistrictName LIKE '%' + #{businessDistrictName} + '%' OR FullPY LIKE '%' + #{businessDistrictName} + '%' OR FirstPY LIKE '%' + #{businessDistrictName} + '%')
+            AND (BusinessDistrictName LIKE '%' + #{businessDistrictName} + '%')
         </if>
         <if test="businessDistrictID!=null and businessDistrictID>0">
             AND BusinessDistrictID = #{businessDistrictID}
@@ -102,9 +102,26 @@
        SELECT COUNT(1) resultcount FROM [dbo].[V_HDC_EST_Estate] WHERE IsDelete = 0 AND BusinessDistrictID = #{value}
     </select>
     <select id="checkName"   parameterType="java.lang.String" resultType="java.lang.Integer">
-        SELECT COUNT(1) FROM  [dbo].[GEO_BusinessDistrict] B WHERE B.BusinessDistrictName = #{name} AND B.IsDelete = 0
+        SELECT COUNT(1) FROM  [dbo].[GEO_BusinessDistrict] B WITH(NOLOCK) WHERE B.BusinessDistrictName = #{name} AND B.IsDelete = 0
         <if test="id!=null and id>0 ">
             AND B.BusinessDistrictID != #{id}
         </if>
+    </select>
+
+    <insert id="insertBatchUpdateBusinessDistrictDistrictType">
+        INSERT INTO [dbo].[ORM_BusinessDistrict_DistrictType](BusinessDistrictID,ItemID,CreateTime,UpdateTime) VALUES
+        <if test="districtTypes!=null and districtTypes.size() >0">
+            <foreach collection="districtTypes" item="item" index="index" open="" close="" separator=",">
+                (#{businessDistrictId},#{item},GETDATE(),GETDATE())
+            </foreach>
+        </if>
+    </insert>
+
+    <delete id="deleteBatchUpdateBusinessDistrictDistrictType">
+        DELETE FROM [dbo].[ORM_BusinessDistrict_DistrictType] WHERE BusinessDistrictID = #{businessDistrictId}
+    </delete>
+
+    <select id="selectBusinessDistrictDistrictType" resultType="java.lang.Integer">
+        SELECT ItemID FROM [dbo].[ORM_BusinessDistrict_DistrictType] WITH(NOLOCK) WHERE BusinessDistrictID = #{businessDistrictId}
     </select>
 </mapper>
