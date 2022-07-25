@@ -6,7 +6,7 @@ var radioIndex = 0
 var deleteflag=false;
 var bigestateID ;
 $(function () {
-    verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
+    verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
     //分页初始化
     layui.use(['laypage', 'layer'], function () {
         var laypage = layui.laypage,

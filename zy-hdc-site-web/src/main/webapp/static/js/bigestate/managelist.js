@@ -1,8 +1,8 @@
 
 $(function () {
-	verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限");
-	verifyButtonPermission("hdc.estate-big.manager.add");
-	verifyButtonPermission("hdc.estate-big.manager.delete");
+    verifypermissions.verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限");
+    verifypermissions.verifyButtonPermission("hdc.estate-big.manager.add");
+    verifypermissions.verifyButtonPermission("hdc.estate-big.manager.delete");
 
 	queryCommunityInfoList(null, null, renderCommunityInfoList);
 	locationSelect.selectNameListInit()
@@ -179,8 +179,8 @@ var jumpCommunityInfoList=function (obj, first, data) {
 			var form = layui.form;
 			form.render("checkbox");
 		});
-		verifyAPermission("hdc.estate-big.manager.edit","无编辑权限");
-		verifyAPermission("nav.hdc.estate.frame","无楼盘框架权限");
+        verifypermissions.verifyAPermission("hdc.estate-big.manager.edit","无编辑权限");
+        verifypermissions.verifyAPermission("nav.hdc.estate.frame","无楼盘框架权限");
 		jumpcheck(first, data,queryCommunityInfoList,renderCommunityInfoList);
 	});
 }

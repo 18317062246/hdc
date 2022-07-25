@@ -1,6 +1,6 @@
 
 $(function () {
-    verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限");
+    verifypermissions.verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限");
     bindPropertyUsage($(".propertyUsage"));
     bindDate("#completeYear");
     locationSelect.selectNameInfoInit()
@@ -22,12 +22,12 @@ $(function () {
         var $ = layui.jquery;
         form.on("submit(manageEdit)", function (data) {
             if(!estateID){
-                if(!verifySubmitPermission("hdc.estate-big.manager.add","无添加权限")){
+                if(!verifypermissions.verifySubmitPermission("hdc.estate-big.manager.add","无添加权限")){
                     return false;
                 }
             }
             else {
-                if(!verifySubmitPermission("hdc.estate-big.manager.edit","无编辑权限")){
+                if(!verifypermissions.verifySubmitPermission("hdc.estate-big.manager.edit","无编辑权限")){
                     return false;
                 }
             }

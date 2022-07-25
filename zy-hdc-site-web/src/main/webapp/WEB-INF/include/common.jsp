@@ -17,8 +17,9 @@
     <script type="text/javascript" src="/static/lib/layui-v2.6.8/layui.js"></script>
     <script type="text/javascript" src="/static/lib/layui-v2.6.8/layui_exts/excel.js"></script>
     <script type="text/javascript" src="/static/js/common.base.js"></script>
-    <script type="text/javascript" src="/static/js/locationSelect.js"></script>
+    <script type="text/javascript" src="/static/js/module/locationSelect.js"></script>
     <link rel="stylesheet" type="text/css" href="/static/css/common.base.css" />
+    <script type="text/javascript" src="/static/js/module/verifypermissions.js"></script>
     <link href="/static/lib/sumoselect/sumoselect.min.css" rel="stylesheet" />
     <script src="/static/lib/sumoselect/jquery.sumoselect.min.js"></script>
     <link href="/static/lib/select2/select2.min.css" rel="stylesheet" />

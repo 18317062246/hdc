@@ -3,7 +3,7 @@ var pageSize=20;
 var tempTotalCount = -1;
 
 $(function () {
-    verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
+    verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
     searchAnjkCommunity(null, null, render);
     $("#btnSearch").click(function () {
         pageIndex = 1;
