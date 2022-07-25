@@ -450,7 +450,7 @@ public class EstateService {
      * 批量添加小区 栋座图片
      */
     public Boolean addEstateImg(AddEstateImgRequest request) {
-        if (CollectionUtils.isEmpty(request.getEstateImgs())) {
+        if (request.getEstateId() == null) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         Integer result = estateDao.batchInsertEstateImg(request.getEstateId(), request.getImageType(), request.getEstateImgs());
@@ -470,7 +470,7 @@ public class EstateService {
      * 替换现有户型图 图片
      */
     public Boolean addHouseTypeImg(AddHouseTypeImgRequest request) {
-        if (request.getHouseTypeImgs() == null || request.getEstateId() == null) {
+        if (request.getEstateId() == null) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
 //        List<Integer> inUseHouseTypeImgs = estateDao.getInUseHouseTypeImgByEstateId(request.getEstateId());
@@ -494,7 +494,7 @@ public class EstateService {
      * 添加户型图 图片
      */
     public Boolean addSingleHouseTypeImg(AddSingleHouseTypeImgRequest request) {
-        if (request.getHouseTypeImg() == null || request.getHouseTypeImg().getEstateID() == null) {
+        if (request.getHouseTypeImg().getEstateID() == null) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         List<HouseTypeImgPo> imgPos = estateDao.getHouseTypeImgByEstateId(request.getHouseTypeImg().getEstateID());

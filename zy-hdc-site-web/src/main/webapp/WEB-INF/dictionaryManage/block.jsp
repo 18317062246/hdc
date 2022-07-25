@@ -94,7 +94,7 @@
             </el-form-item>
             <el-form-item label="行政区纬度" :label-width="formLabelWidth" prop="latitudes" class="longitudes_latitudes">
                 <el-input type="number" v-model="blockForm.latitudes"></el-input>
-                <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
+                <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取百度坐标</el-link>
             </el-form-item>
             <el-form-item label="可选项" :label-width="formLabelWidth">
                 <el-checkbox v-model="blockForm.showInWeb">是否官网显示</el-checkbox>
