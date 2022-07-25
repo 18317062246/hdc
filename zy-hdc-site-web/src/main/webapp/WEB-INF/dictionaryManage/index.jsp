@@ -900,6 +900,18 @@
                 this.shopDistrictCurrentPage = currentPage
                 this.searchShopDistrictApi();
             },
+            /**
+             * 工商铺片区分页切换
+             * @param size
+             */
+            shopZoneSizeChange: function (size) {
+                this.shopZonePageSize = size
+                this.searchShopZoneApi();
+            },
+            shopZoneCurrentChange: function (currentPage) {
+                this.shopZoneCurrentPage = currentPage
+                this.searchShopZoneApi();
+            },
             blockSizeChange: function (size) {
                 this.blockPageSize = size
                 this.searchBlockApi();
