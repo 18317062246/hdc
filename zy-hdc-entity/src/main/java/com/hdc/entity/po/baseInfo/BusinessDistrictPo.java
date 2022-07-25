@@ -7,6 +7,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 
 /**
  * 业务行政区 Table
@@ -83,4 +84,9 @@ public class BusinessDistrictPo implements Serializable {
      * 更新用户名
      */
     public String updateUserName;
+
+    /**
+     * 房源类型
+     * */
+    public List<Integer> districtTypes;
 }

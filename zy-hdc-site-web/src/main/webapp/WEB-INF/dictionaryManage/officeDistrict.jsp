@@ -42,14 +42,14 @@
     <el-dialog :close-on-click-modal="false" :title="officeDistrictForm.districtID?'编辑写字楼战区':'新增写字楼战区'" :visible.sync="officeDistrictFormVisible">
         <el-form :model="officeDistrictForm" :rules="officeDistrictFormCheck" :ref="officeDistrictForm">
             <el-form-item label="写字楼战区名称" label-width="110px" prop="officeDistrictName">
-                <el-input v-model="officeDistrictForm.officeDistrictName"></el-input>
+                <el-input v-model="officeDistrictForm.officeDistrictName" class="width_input"></el-input>
             </el-form-item>
             <el-form-item label="写字楼战区经度" label-width="110px" prop="longitudes" class="longitudes_latitudes">
                 <el-input type="number" v-model="officeDistrictForm.longitudes"></el-input>
             </el-form-item>
             <el-form-item label="写字楼战区纬度" label-width="110px" prop="latitudes" class="longitudes_latitudes">
                 <el-input type="number" v-model="officeDistrictForm.latitudes"></el-input>
-                <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
+                <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取百度坐标</el-link>
             </el-form-item>
             <el-form-item label="显示排序" label-width="110px" prop="sequence">
                 <el-select  placeholder="请选择" v-model="officeDistrictForm.sequence">

@@ -45,7 +45,7 @@
     <el-dialog :close-on-click-modal="false" :title="lineForm.lineID?'编辑地铁线路':'新增地铁线路'" :visible.sync="lineFormVisible">
         <el-form :model="lineForm" :rules="lineCheck" :ref="lineForm">
             <el-form-item label="地铁线路" :label-width="formLabelWidth" prop="lineName">
-                <el-input v-model="lineForm.lineName"></el-input>
+                <el-input v-model="lineForm.lineName" class="width_input"></el-input>
             </el-form-item>
             <el-form-item label="显示排序" :label-width="formLabelWidth" prop="sequence">
                 <el-select  placeholder="请选择" v-model="lineForm.sequence">

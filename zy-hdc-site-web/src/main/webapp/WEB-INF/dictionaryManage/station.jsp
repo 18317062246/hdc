@@ -48,7 +48,7 @@
         <el-dialog :close-on-click-modal="false" :title="stationForm.stationID?'编辑地铁线路':'新增地铁线路'" :visible.sync="stationFormVisible">
             <el-form :model="stationForm" :rules="stationCheck" :ref="stationForm">
                 <el-form-item label="站点名称" :label-width="formLabelWidth" prop="stationName">
-                    <el-input v-model="stationForm.stationName" ></el-input>
+                    <el-input v-model="stationForm.stationName" class="width_input"></el-input>
                 </el-form-item>
                 <el-form-item label="地铁线路" :label-width="formLabelWidth" prop="lineName">
                     <el-select clearable placeholder="请选择" v-model="stationForm.lineName">
@@ -91,7 +91,7 @@
                 </el-form-item>
                 <el-form-item label="纬度" :label-width="formLabelWidth" prop="latitudes" class="longitudes_latitudes">
                     <el-input type="number" v-model="stationForm.latitudes"></el-input>
-                    <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
+                    <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取百度坐标</el-link>
                 </el-form-item>
             </el-form>
             <div slot="footer" style="text-align: center">

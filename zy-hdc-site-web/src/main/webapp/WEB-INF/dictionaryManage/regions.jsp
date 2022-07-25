@@ -50,7 +50,7 @@
     <el-dialog :close-on-click-modal="false" :title="regionsForm.zoneID?'编辑住宅片区':'新增住宅片区'" :visible.sync="addFormRegions">
         <el-form :model="regionsForm" :ref="regionsForm" :rules="regionsCheck">
             <el-form-item label="住宅片区" :label-width="formLabelWidth" prop="zoneName">
-                <el-input v-model="regionsForm.zoneName" autocomplete="off"></el-input>
+                <el-input v-model="regionsForm.zoneName" class="width_input"></el-input>
             </el-form-item>
             <el-form-item label="住宅战区" :label-width="formLabelWidth" prop="businessDistrictID">
                 <el-select clearable placeholder="住宅战区" v-model="regionsForm.businessDistrictID">

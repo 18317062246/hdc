@@ -42,14 +42,14 @@
     <el-dialog :close-on-click-modal="false" :title="shopDistrictForm.shopDistrictID?'编辑工商铺战区':'新增工商铺战区'" :visible.sync="shopDistrictFormVisible">
         <el-form :model="shopDistrictForm" :rules="shopDistrictCheck" :ref="shopDistrictForm">
             <el-form-item label="工商铺战区名称" label-width="110px" prop="shopDistrictName">
-                <el-input v-model="shopDistrictForm.shopDistrictName"></el-input>
+                <el-input v-model="shopDistrictForm.shopDistrictName" class="width_input"></el-input>
             </el-form-item>
             <el-form-item label="工商铺战区经度" label-width="110px" prop="longitudes" class="longitudes_latitudes">
                 <el-input type="number" v-model="shopDistrictForm.longitudes"></el-input>
             </el-form-item>
             <el-form-item label="工商铺战区纬度" label-width="110px" prop="latitudes" class="longitudes_latitudes">
                 <el-input type="number" v-model="shopDistrictForm.latitudes"></el-input>
-                <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取坐标</el-link>
+                <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取百度坐标</el-link>
             </el-form-item>
             <el-form-item label="显示排序" label-width="110px" prop="sequence">
                 <el-select  placeholder="请选择" v-model="shopDistrictForm.sequence">

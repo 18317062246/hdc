@@ -71,6 +71,7 @@
                 loading: false,
                 pickedIndex: 3,
                 menus: [],
+                districtTypes: [],
                 activeName: 'businessDistrict',
                 currentPage: 1,  // 住宅战区当前页码
                 pageSize: 20,  // 住宅战区每页显示的行数
@@ -190,7 +191,8 @@
                     businessDistrictID: '',
                     cityID: '',
                     businessDistrictName: '',
-                    sequence: []
+                    sequence: [],
+                    districtTypes: []
                 },
                 regionsForm: {
                     zoneID: '',
@@ -372,6 +374,9 @@
                     businessDistrictName: [
                         { required: true, message: '请输入住宅战区名称', trigger: 'blur' }
                     ],
+                    districtTypes: [
+                        { required: true, message: '请输入房源类型名称', trigger: 'change' }
+                    ],
                     sequence: [
                         { required: true, message: '请输入显示排序', trigger: 'blur' }
                     ]
@@ -462,6 +467,10 @@
             this.metroSort();
             getNavigationForAPlus().then(res=>{
                 this.menus =res
+            });
+            // DistrictType 房源类型（行政区类型）
+            searchEnumItemByEnumName('DistrictType').then(res=>{
+                this.districtTypes =res
             });
         },
         methods: {
@@ -1117,6 +1126,7 @@
                 this.businessDistrictForm = {
                     businessDistrictID: '',
                     businessDistrictName: '',
+                    districtTypes: [],
                     sequence: '1'
                 };
                 this.businessDistrictFormVisible = true;
@@ -2227,6 +2237,7 @@
                                 businessDistrictID: formName.businessDistrictID,
                                 cityID: formName.cityID,
                                 businessDistrictName: formName.businessDistrictName,
+                                districtTypes: formName.districtTypes,
                                 sequence: formName.sequence,
                                 updateTime: updateTime
                             }
@@ -2807,6 +2818,10 @@
                 this.activeName = tab.name;
                 switch (this.activeName) {
                     case 'businessDistrict':
+                        // DistrictType 房源类型（行政区类型）
+                        searchEnumItemByEnumName('DistrictType').then(res=>{
+                            this.districtTypes =res
+                        });
                         this.searchBusinessDistrictApi();
                         break;
                     case 'regions':
