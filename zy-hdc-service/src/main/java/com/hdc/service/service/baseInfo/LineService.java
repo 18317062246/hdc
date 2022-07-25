@@ -65,13 +65,11 @@ public class LineService {
     public Integer updateLine(UpdateLineRequest request) {
         LinePo line = new LinePo();
         BeanUtils.copyProperties(request.getModel(),line);
-
         Integer count = lineDao.getByCityAndLine(line);
-        if (count > 0)
+        if (count > 0 )
         {
             throw new RuntimeException(ResultCode.LineExists.getCode().toString());
         }
-
         LinePo lineInDb = lineDao.getById(line.getLineID());
         if (lineInDb == null)
         {

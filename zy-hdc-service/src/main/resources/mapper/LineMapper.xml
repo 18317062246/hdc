@@ -47,13 +47,13 @@
     <select id="getById" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.baseInfo.LinePo">
         select
         <include refid="lineColumnL" />
-        FROM [dbo].[TFC_Line] L
+        FROM [dbo].[TFC_Line] L WITH(NOLOCK)
         where
         IsDelete = 0
         AND  lineID = #{lineID}
     </select>
     <select id="checkLineName" resultType="java.lang.Integer">
-        SELECT COUNT(1) FROM [dbo].[TFC_Line] L
+        SELECT COUNT(1) FROM [dbo].[TFC_Line] L WITH(NOLOCK)
         <where>
             L.IsDelete = 0
             <if test="lineName != null and lineName != ''">
@@ -87,9 +87,9 @@
                         )
     </insert>
     <select id="getByCityAndLine" parameterType="com.hdc.entity.po.baseInfo.LinePo" resultType="java.lang.Integer">
-        SELECT COUNT(1) FROM [dbo].[TFC_Line] L WHERE L.LineName = #{lineName} AND L.CityID = #{cityID} AND L.IsDelete = 0
+        SELECT COUNT(1) FROM [dbo].[TFC_Line] L WITH(NOLOCK) WHERE L.LineName = #{lineName} AND L.CityID = #{cityID} AND L.IsDelete = 0
         <if test="lineID != null and lineID > 0">
-            and L.LineId = #{lineID}
+            and L.LineId != #{lineID}
         </if>
     </select>
 
@@ -114,7 +114,7 @@
     </delete>
 
     <select id="filterIds" resultType="java.lang.Integer">
-        select LineId from [dbo].[TFC_Line]
+        select LineId from [dbo].[TFC_Line] WITH(NOLOCK)
         <where>
             IsDelete = 0
             and LineID in
