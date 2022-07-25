@@ -5,16 +5,26 @@
     <!-- 各种表单选择框 -->
     <div class="app-main-head">
         <el-button v-show="verifyPermissions['hdc.sys-dictionary.geographical-route.edit']" type="danger" size="mini" @click="addLineFormVisible">新增</el-button>
-        <el-button v-show="verifyPermissions['hdc.sys-dictionary.geographical-route.edit']" type="danger" size="mini" @click="editLine">编辑</el-button>
+       <%-- <el-button v-show="verifyPermissions['hdc.sys-dictionary.geographical-route.edit']" type="danger" size="mini" @click="editLine">编辑</el-button>
         <el-button v-show="verifyPermissions['hdc.sys-dictionary.geographical-route.edit']" type="danger" size="mini" @click="deleteLine">删除</el-button>
+   --%>
     </div>
     <!-- 下方表格 -->
     <div class="app-main-middle">
         <el-table :data="tableLineData" stripe style="width: 100%" size="mini" ref="lineTable">
-            <el-table-column prop="lineID" type="selection" width="55" align="center"></el-table-column>
+            <%--<el-table-column prop="lineID" type="selection" width="55" align="center"></el-table-column>--%>
+            <el-table-column prop="sequence" label="显示顺序"></el-table-column>
             <el-table-column prop="lineName" label="地铁线路"></el-table-column>
             <el-table-column prop="updateTime" label="更新时间"></el-table-column>
-            <el-table-column prop="sequence" label="显示顺序"></el-table-column>
+
+            <el-table-column fixed="right" label="操作" width="100">
+                <template slot-scope="scope">
+                    <el-button :disabled=!verifyPermissions['hdc.sys-dictionary.geographical-route.edit']
+                               type="text" size="mini" @click="editLine(scope.row.lineID)">编辑</el-button>
+                    <el-button :disabled=!verifyPermissions['hdc.sys-dictionary.geographical-route.edit']
+                               @click="deleteLine(scope.row.lineID)" type="text" size="mini">删除</el-button>
+                </template>
+            </el-table-column>
         </el-table>
 
         <el-footer style="text-align: center;margin-top: 10px">

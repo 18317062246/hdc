@@ -1280,15 +1280,16 @@
                     });
                 });
             },
-            deleteLine:function () {
-                let currentSelect = this.$refs.lineTable.selection;
+            deleteLine:function (lineID) {
+                // let currentSelect = this.$refs.lineTable.selection;
                 let lines = [];
-                if (currentSelect.length == 0) {
+                /*if (currentSelect.length == 0) {
                     return this.$message({type: 'warning',message: '请选择需要删除的数据！'});
                 }
                 for(let i in currentSelect){
-                    lines.push(currentSelect[i].lineID);
-                }
+                    lines.push(lineID);
+                }*/
+                lines.push(lineID);
                 this.$confirm('此操作将删除该数据, 是否继续?', '提示', {
                     confirmButtonText: '确定',
                     cancelButtonText: '取消',
@@ -1907,15 +1908,15 @@
                     },
                 );
             },
-            editLine: function () {
-                let currentSelect = this.$refs.lineTable.selection;
+            editLine: function (lineId) {
+                /*let currentSelect = this.$refs.lineTable.selection;
                 if (currentSelect.length == 0) {
                     return this.$message({type: 'warning',message: '请勾选一条数据！'});
                 }
                 if (currentSelect.length > 1) {
                     return this.$message({type: 'warning',message: '每次只能编辑一条数据！'});
                 }
-                let lineId = currentSelect[0].lineID;
+                let lineId = currentSelect[0].lineID;*/
                 this.lineFormVisible = true;
                 let datas = {
                     lineId: lineId
