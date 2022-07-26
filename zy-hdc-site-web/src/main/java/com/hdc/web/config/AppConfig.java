@@ -13,17 +13,10 @@ public class AppConfig {
     private boolean cookieSecure;
     @Value("${hdc.cityInfo.id}")
     private int cityInfoId;
-    @Value("${hdc.cityInfo.shortEname}")
-    private String shortEnName;
-    @Value("${hdc.cityInfo.ename}")
-    private String enName;
-    @Value("${hdc.cityInfo.cname}")
-    private String cnName;
 
     @Value("${hdc.anjk.serverurl}")
     private String anjkServerUrl;
-    @Value("${hdc.anjk.cilentSecret}")
-    private String anjkCilentSecret;
+
     @Value("${hdc.anjk.clientID}")
     private String anjkClientID;
     @Value("${hdc.login.url}")
