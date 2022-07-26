@@ -9,10 +9,6 @@ public class ServiceAppConfig {
     public Integer cityId;
     @Value("${hdc.server.city.shortename}")
     public String cityShortEname;
-    @Value("${hdc.server.city.cname}")
-    public String cityCname;
-    @Value("${hdc.server.city.enname}")
-    public String cityEnName;
     @Value("${hdc.server.verifypermission}")
     public Boolean verifyPermission;
 
