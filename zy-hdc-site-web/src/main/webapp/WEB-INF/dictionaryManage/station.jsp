@@ -45,16 +45,18 @@
             </el-pagination>
         </el-footer>
     </div>
-        <el-dialog :close-on-click-modal="false" :title="stationForm.stationID?'编辑地铁线路':'新增地铁线路'" :visible.sync="stationFormVisible">
+        <el-dialog :close-on-click-modal="false" :title="stationForm.stationID?'编辑地铁站点':'新增地铁站点'" :visible.sync="stationFormVisible">
             <el-form :model="stationForm" :rules="stationCheck" :ref="stationForm">
                 <el-form-item label="站点名称" :label-width="formLabelWidth" prop="stationName">
                     <el-input v-model="stationForm.stationName" class="width_input"></el-input>
                 </el-form-item>
-                <el-form-item label="地铁线路" :label-width="formLabelWidth" prop="lineName">
-                    <el-select clearable placeholder="请选择" v-model="stationForm.lineName">
-                        <c:forEach items="${linePos}" var="linePo">
-                            <el-option label="${linePo.lineName}" value="${linePo.lineID}"></el-option>
-                        </c:forEach>
+                <el-form-item label="地铁线路" :label-width="formLabelWidth" prop="lineID">
+                    <el-select clearable placeholder="请选择" v-model="stationForm.lineID">
+                        <el-option v-for="item in lineOptions"
+                                   :key="item.lineID"
+                                   :label="item.lineName"
+                                   :value="item.lineID">
+                        </el-option>
                     </el-select>
                 </el-form-item>
                 <el-form-item label="显示排序" :label-width="formLabelWidth" prop="sequence">

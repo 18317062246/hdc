@@ -288,6 +288,7 @@
                 shopZoneOptions: [],
                 shopDistrictOptions: [],
                 districtDistrictOptions: [],
+                lineOptions: [],
                 gScopeOptions: [],
                 storeStatus: [{label: '营运',value: 0},{label: '休眠', value: 1},{label: '撤铺', value: 2}],
                 centaBoxSwitchOptions: [{label: '关闭',value: false},{label: '开启', value: true}],
@@ -411,7 +412,7 @@
                     stationName: [
                         { required: true, message: '请输入站点名称', trigger: 'blur' }
                     ],
-                    lineName: [
+                    lineID: [
                         { required: true, message: '请输入地铁线路名称', trigger: 'change' }
                     ],
                     districtID: [
@@ -978,6 +979,26 @@
                         const data = response.data;
                         if (data.resultNo == 0) {
                             this.officeDistrictOptions = data.result
+                        } else {
+                            this.$message.error(data.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                );
+            },
+            getAllLines() {
+                let datas = {
+
+                }
+                const url = 'line/searchLine';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.lineOptions = data.result
                         } else {
                             this.$message.error(data.message);
                         }
@@ -2854,6 +2875,8 @@
                         break;
                     case 'station':
                         this.radioStationValue = '0';
+                        this.getAllDistrict();
+                        this.getAllLines();
                         this.searchStationApi();
                         break;
                     case 'store':

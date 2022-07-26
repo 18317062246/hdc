@@ -103,9 +103,6 @@ public class DictionaryController {
                 "hdc.sys-dictionary.estate.edit";
         verifyPermissionsRequest.setCodes(Arrays.asList(codes.split(",")));
         DataResult<HashMap<String, Boolean>> dataResult = authorizedUserDubboService.verifyPermissions(verifyPermissionsRequest);
-        SearchLineRequest searchLineRequest = new SearchLineRequest();
-        DataResult<List<LinePo>> linePos = lineDubboService.searchLine(searchLineRequest);
-        model.addAttribute("linePos", linePos.getResult());
         model.addAttribute("keyBoxState", webPageConfig.keyBoxState);
         model.addAttribute("verifyPermissions", JSON.toJSON(dataResult.getResult()));
         return "dictionaryManage/index";
