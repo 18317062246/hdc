@@ -2928,6 +2928,8 @@
             radioStationChange(val) {
                 console.log('radioStationChange:'+ val)
                 this.radioStationValue = val;
+                // 页码置为1，否则线路切换查询时，会以之前的页码进行查询
+                this.stationCurrentPage= 1;
                 this.searchStationApi();
             },
 
