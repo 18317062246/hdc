@@ -1,7 +1,5 @@
 <!DOCTYPE html>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-
 <!-- 字典参数-地铁站点 -->
 <div>
     <!-- 各种表单选择框 -->
@@ -14,9 +12,9 @@
     <div class="app-main-middle">
         <el-radio-group v-model="radioStationValue" size="mini" @change="radioStationChange">
             <el-radio label="0">全部</el-radio>
-            <c:forEach items="${linePos}" var="linePo">
-                <el-radio :label="${linePo.lineID}">${linePo.lineName}</el-radio>
-            </c:forEach>
+            <el-radio v-for="item in lineOptions" :key="item.lineID" :label="item.lineID">
+                {{ item.lineName }}
+            </el-radio>
         </el-radio-group>
     </div>
 
