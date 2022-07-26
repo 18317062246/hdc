@@ -25,6 +25,7 @@ import com.hdc.service.dao.estate.BuildingDao;
 import com.hdc.service.dao.estate.EstateDao;
 import com.hdc.service.dao.estate.EstateUplinkInfoDao;
 import com.hdc.service.service.baseInfo.OperationLogService;
+import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -314,8 +315,13 @@ public class EstateService {
         estate.setEstateStations(estateStationPos);
         estate.setEstatePeerCompanyEstates(estateDao.getPeerCompanyByEstateId(estate.getEstateID()));
         // 查询关联楼盘 用于前端展示,大盘数据关注子盘信息，子盘信息关注大盘信息，逻辑处理
-        int isBigEstate = estate.isBigEstate ? 0 : 1;
-        estate.setSubEstateInfo(estateDao.getSubEstateByParentId(estate.getEstateID(), estate.getParentEstateID(), isBigEstate));
+        int isBigEstate = estate.isBigEstate ? 1 : 0;
+        if (isBigEstate == 0 && ObjectUtils.isEmpty(estate.getParentEstateID())) {
+            // 该楼盘为子盘并且父楼盘ID为null，则没有关联楼盘信息
+            estate.setSubEstateInfo(null);
+        } else {
+            estate.setSubEstateInfo(estateDao.getSubEstateByParentId(estate.getEstateID(), estate.getParentEstateID(), isBigEstate));
+        }
         if (estate.getRoomNoRule() != null && estate.getRoomNoRule() > 0) {
             EnumItemCriteria roomNoRuleCriteria = new EnumItemCriteria();
             roomNoRuleCriteria.setEnumName(HDCEnumConstants.ROOMNO_RULE);

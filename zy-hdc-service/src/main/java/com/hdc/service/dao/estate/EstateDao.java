@@ -191,16 +191,15 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         pos.setEstateID(estateId);
         pos.setEstateImgs(list);
         pos.setImageType(imageType);
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
         pos.setUserName(authorizedUserPo.getUserName());
         pos.setUserNo(authorizedUserPo.getUserNo());
-        if (CollectionUtils.isEmpty(list)) {
-            return 0;
-        }
-        for (EstateImgPo po : pos.getEstateImgs()) {
-            po.setUserName(authorizedUserPo.getUserName());
-            po.setUserNo(authorizedUserPo.getUserNo());
-            po.setCreateTime(new Date());
+        if (!CollectionUtils.isEmpty(list)) {
+            for (EstateImgPo po : pos.getEstateImgs()) {
+                po.setUserName(authorizedUserPo.getUserName());
+                po.setUserNo(authorizedUserPo.getUserNo());
+                po.setCreateTime(new Date());
+            }
         }
         List<Integer> result = estateMapper.batchInsertEstateImg(pos);
         return result == null ? 0 : result.size();

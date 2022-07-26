@@ -1097,10 +1097,10 @@
   <select id="getSubEstateByParentId" resultType="com.hdc.entity.po.estate.SimpleEstatePo">
     <include refid="selectFromEstate"></include>
     WHERE E.IsDelete = 0
-    <if test="estateId != null and isBigEstate == 0">
+    <if test="estateId != null and isBigEstate == 1">
       AND E.ParentEstateID = #{estateId}
     </if>
-    <if test="parentEstateId != null">
+    <if test="parentEstateId != null and isBigEstate == 0">
       AND E.EstateID = #{parentEstateId}
     </if>
   </select>
