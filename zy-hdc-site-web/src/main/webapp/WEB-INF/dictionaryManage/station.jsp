@@ -12,9 +12,7 @@
     <div class="app-main-middle">
         <el-radio-group v-model="radioStationValue" size="mini" @change="radioStationChange">
             <el-radio label="0">全部</el-radio>
-            <el-radio v-for="item in lineOptions" :key="item.lineID" :label="item.lineID">
-                {{ item.lineName }}
-            </el-radio>
+            <el-radio v-for="item in lineOptions" :key="item.lineID" :label="item.lineID">{{item.lineName}}</el-radio>
         </el-radio-group>
     </div>
 
