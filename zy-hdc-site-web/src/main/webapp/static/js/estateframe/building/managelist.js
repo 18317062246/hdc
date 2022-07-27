@@ -1250,7 +1250,7 @@ $(function () {
 
         }
 
-
+        bindBuildingType("buildingType");
         bindRoomNoRule("roomNoRule");
         bindDate("#completeYear");
         //取消添加地理片区

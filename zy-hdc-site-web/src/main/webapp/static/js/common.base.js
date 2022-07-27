@@ -182,6 +182,22 @@ var bindSelectEstateBusinessType=function (estateBusinessTypeName) {
     },false)
 }
 
+var bindBuildingType=function (buildingTypeName) {
+    var request={enumName: "BuildingType"};
+    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
+        var roomNoRule =$("select[name='"+buildingTypeName+"']")[0];
+
+        $(roomNoRule).html("<option value=''>栋座类型</opton>");
+        $(data.data).each(function (i, e) {
+            $(roomNoRule).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
+        });
+        layui.use('form', function () {
+            var form = layui.form;
+            form.render("select");
+        });
+    },false)
+}
+
 var bindRoomNoRule=function (roomNoRuleName) {
     var request={enumName: "RoomNoRule"};
     ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {

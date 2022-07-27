@@ -812,9 +812,6 @@
                                             <select class="" name="buildingType" lay-verify="required"   id="buildingType"
                                                     lay-filter="buildingType">
                                                 <option value="">栋座类型</option>
-                                                <option value="214">住宅</option>
-                                                <option value="212">写字楼</option>
-                                                <option value="261">商铺</option>
                                             </select>
                                         </div>
                                     </div>

@@ -15,7 +15,7 @@ var locationSelect= {
     tempShopDistrictID: "",
     tempOfficeDistrictID: "",
 
-    bindSingleGscope : function (districtID,gscopeObj) {
+    bindSingleGscope : function (districtID,gscopeObj,value) {
         var request = {"pageIndex": 1, "pageSize": 200, "districtID": districtID};
         ajaxPagingResult($, "/dictionary/gscope/list", request, function (data) {
             $(gscopeObj).html("<option value=''>板块</opton>");
@@ -23,6 +23,10 @@ var locationSelect= {
             $(data.data).each(function (i, e) {
                 $(gscopeObj).append("<option value='" + e.gscopeID + "'>" + e.gscopeName + "</option>");
             });
+            console.log("aaa",value)
+            if (value != null) {
+                $(gscopeObj).val(value);
+            }
             layui.use('form', function () {
                 var form = layui.form;
                 form.render("select");

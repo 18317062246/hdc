@@ -184,6 +184,7 @@ public class ConvertUtils {
             view.setUpdateUserName(model.getUpdateUserName());
             view.setHouseTypeImgNum(model.getHouseTypeImgNum());
             view.setGscopeName(model.getGscopeName());
+            view.setGscopeID(model.getGscopeID());
             view.setCityName(model.getCityName());
 
             view.setOfficeDistrictName(model.getOfficeDistrictName());

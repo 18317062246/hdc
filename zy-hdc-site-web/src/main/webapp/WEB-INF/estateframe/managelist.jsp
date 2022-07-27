@@ -205,7 +205,7 @@
                 <td>{{= createTime}}</td>
                 <td  class="nowarp">
 <%--                    <div><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">编辑</a></div>--%>
-                    <div><a target="_blank" class="edit" estateID="{{= estateID}}" businessDistrictID="{{= businessDistrictID}}" districtID="{{= districtID}}" onclick="transfer(this)">转移区域</a></div>
+                    <div><a target="_blank" class="edit" estateID="{{= estateID}}" gscopeID="{{= gscopeID}}" businessDistrictID="{{= businessDistrictID}}" districtID="{{= districtID}}" onclick="transfer(this)">转移区域</a></div>
                     <div onclick="deleteEstateFrame(this)" estateID="{{= estateID}}" class="edit">删除</div>
                 </td>
             </tr>
@@ -217,14 +217,10 @@
                                 <div style="width: 445px;margin: 0 auto">
                                     <div style="margin-top: 5px">选中的楼盘转移到</div>
                                     <div style="display: flex;margin-top: 5px">
-                                        <div class="layui-inline selects-div-large" style="margin-right: 5px" >
+                                        <p style="height: 28px;line-height: 28px; ">请选择</p>
+                                        <div class="layui-inline selects-div-slarge" style="margin-left: 5px" >
                                             <select class="selects" name="selectSingleGscope" id="selectSingleGscope" lay-verify="required" lay-filter="selectSingleGscope">
                                                 <option value="">板块</option>
-                                            </select>
-                                        </div>
-                                        <div class="layui-inline selects-div-large" >
-                                            <select class="selects" name="selectSingleZone" id="selectSingleZone" lay-verify="required" lay-filter="selectSingleZone">
-                                                <option value="">地理片区</option>
                                             </select>
                                         </div>
                                     </div>

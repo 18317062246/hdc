@@ -125,6 +125,8 @@ public class CommunityInfoView {
      **/
     public String gscopeName;
 
+    public Integer gscopeID;
+
     public String cityName;
 
 

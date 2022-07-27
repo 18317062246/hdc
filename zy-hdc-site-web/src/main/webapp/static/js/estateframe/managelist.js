@@ -105,9 +105,10 @@ var transfer=function (e) {
     var districtID = $(e).attr("districtid");
     var businessDistrictID = $(e).attr("businessDistrictID");
     var estateID = $(e).attr("estateID");
+    var gscopeID = $(e).attr("gscopeID");
 
-    locationSelect.bindSingleGscope(districtID,$('#selectSingleGscope'))
-    locationSelect.bindSingleBusinessZone(businessDistrictID,$('#selectSingleZone'))
+    locationSelect.bindSingleGscope(districtID,$('#selectSingleGscope'),gscopeID)
+    //locationSelect.bindSingleBusinessZone(businessDistrictID,$('#selectSingleZone'))
     layui.use('form', function () {
         var form = layui.form;
         form.render("select");

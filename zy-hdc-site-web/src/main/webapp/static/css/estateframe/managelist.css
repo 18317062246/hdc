@@ -32,6 +32,14 @@ body .layui-layer-transferHtml .layui-layer-content {
     width: 200px !important;
 
 }
+
+.selects-div-slarge{
+    width: 400px !important;
+}
+.selects-div-slarge .layui-form-select{
+    width: 400px !important;
+
+}
 .selects-div{
     width: 170px !important;
 }
