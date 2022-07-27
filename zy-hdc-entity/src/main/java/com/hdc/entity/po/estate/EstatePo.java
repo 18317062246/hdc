@@ -346,7 +346,7 @@ public class EstatePo implements Serializable {
      * 竣工年份
      **/
     @DateTimeFormat(pattern = JwtConstants.DATE_YEAR_FORMAT)
-    @JsonFormat(pattern = JwtConstants.DATE_YEAR_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_YEAR_FORMAT, timezone = "Asia/Shanghai")
     public Date completedYear;
 
     /**

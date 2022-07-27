@@ -35,7 +35,7 @@ public class ConvertUtils {
             List<K> ks = new ArrayList<>();
 
             if(dataResult.getResult()!=null){
-                PageInfo<T> pageInfo = Convert(dataResult.getResult());
+                PageInfo<T> pageInfo = dataResult.getResult();
 
                 if (pageInfo != null) {
                     pagingResult.setTotalCount(Math.toIntExact(pageInfo.getTotal()));
@@ -64,7 +64,7 @@ public class ConvertUtils {
         PageInfo<T> pageInfo;
         if (t instanceof Map) {
             Map<String, Object> temp = (Map<String, Object>) t;
-            ObjectMapper objectMapper = new ObjectMapper().setTimeZone(TimeZone.getTimeZone("GMT+8"));
+            ObjectMapper objectMapper = new ObjectMapper();//.setTimeZone(TimeZone.getTimeZone("GMT+8"));
             pageInfo = objectMapper.convertValue(temp, PageInfo.class);
         } else {
             pageInfo = t;
@@ -77,8 +77,8 @@ public class ConvertUtils {
         if (t instanceof LinkedHashMap) {
             k = callbackFunction.nextFunction((J) t);
         } else {
-            ObjectMapper objectMapper = new ObjectMapper()
-                    .setTimeZone(TimeZone.getTimeZone("GMT+8"));
+            ObjectMapper objectMapper = new ObjectMapper();
+                   // .setTimeZone(TimeZone.getTimeZone("GMT+8"));
             LinkedHashMap linkedHashMap = objectMapper.convertValue(t, LinkedHashMap.class);
             k = callbackFunction.nextFunction((J) linkedHashMap);
         }
