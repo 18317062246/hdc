@@ -176,6 +176,7 @@ var queryEstateFrameInfoList= function (data,first,callback) {
         var zoneID, gscopeID;
         zoneID = $("#selectZone").val();
         gscopeID = $("#selectGscope").val();
+        var businessDistrictID=$("#selectWebDistrict").val();
 
         var communityName = $("#communityName").val();
         var propertyUsageID = $("#selectPropertyUsage").val();
@@ -194,6 +195,7 @@ var queryEstateFrameInfoList= function (data,first,callback) {
             "pageIndex": pageIndex,
             "pageSize": pageSize,
             "districtID": districtID,
+            "businessDistrictID":businessDistrictID,
             "zoneID": zoneID,
             "gscopeID": gscopeID,
             "estateName": communityName,
