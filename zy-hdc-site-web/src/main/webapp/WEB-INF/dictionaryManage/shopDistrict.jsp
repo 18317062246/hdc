@@ -39,8 +39,8 @@
             </el-pagination>
         </el-footer>
     </div>
-    <el-dialog :close-on-click-modal="false" :title="shopDistrictForm.shopDistrictID?'编辑工商铺战区':'新增工商铺战区'" :visible.sync="shopDistrictFormVisible">
-        <el-form :model="shopDistrictForm" :rules="shopDistrictCheck" :ref="shopDistrictForm">
+    <el-dialog @close="$refs['shopDistrictForm'].resetFields()" :close-on-click-modal="false" :title="shopDistrictForm.shopDistrictID?'编辑工商铺战区':'新增工商铺战区'" :visible.sync="shopDistrictFormVisible">
+        <el-form :model="shopDistrictForm" :rules="shopDistrictCheck" ref="shopDistrictForm">
             <el-form-item label="工商铺战区名称" label-width="110px" prop="shopDistrictName">
                 <el-input v-model="shopDistrictForm.shopDistrictName" class="width_input"></el-input>
             </el-form-item>

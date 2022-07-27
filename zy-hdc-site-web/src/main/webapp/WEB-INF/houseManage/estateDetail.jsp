@@ -618,7 +618,19 @@
                                         </el-col>
                                         <el-col :span="8" :push="3">
                                             <el-button v-show="verifyPermissions['hdc.estate.manager.images.edit']" v-if="this.uploadImageType !='' " type="danger" size="mini" @click="downLoadZip">下载</el-button>
-                                            <el-button v-show="verifyPermissions['hdc.estate.manager.images.edit']" v-if="this.uploadImageType !='' " type="danger" size="mini" @click="addUploadImage">新增</el-button>
+                                            <div style="display: inline-block;">
+                                                <el-upload
+                                                        v-show="verifyPermissions['hdc.estate.manager.images.edit']"
+                                                        action
+                                                        multiple
+                                                        ref="uploadImage"
+                                                        accept="image/jpeg,image/jpg,image/png"
+                                                        :http-request="this.uploadImageType == 1 ? httpImageRequest : httpEstateImageRequest"
+                                                        :before-upload="beforeImageUpload"
+                                                        :show-file-list="false">
+                                                    <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="addUploadImage">新增</el-button>
+                                                </el-upload>
+                                            </div>
                                             <el-button v-show="verifyPermissions['hdc.estate.manager.images.edit']" v-if="this.uploadImageType !='' " type="danger" size="mini" @click="editEstate(4)">编辑</el-button>
                                         </el-col>
                                     </el-row>
@@ -752,8 +764,7 @@
                                         <el-button @click="cancelEditEstate(4)" v-if="!isEstateFromLPTPDisabled">取消</el-button>
                                         <el-button type="danger"
                                                    v-if="!isEstateFromLPTPDisabled"
-                                                   @click="updateEstateImages(estateImages)"
-                                                   :disabled="isLPTPDisabled">保存</el-button>
+                                                   @click="updateEstateImages(estateImages)" :disabled="isLPTPDisabled">保存</el-button>
                                     </div>
                                 </el-tab-pane>
                                 <el-tab-pane label="楼书" name="ls">
@@ -762,6 +773,7 @@
                                             action
                                             :http-request="httpRequest"
                                             :before-upload="beforeFileUpload"
+                                            :show-file-list="false"
                                             accept="application/pdf">
                                         <el-button type="primary" size="mini">上传文件<i class="el-icon-upload el-icon--right"></i></el-button>
                                         <span style="font-size: 12px;color: #F56C6C">（说明：只能上传pdf文件，不超过6M）</span>
@@ -1007,121 +1019,120 @@
                                 <el-button type="danger" @click="addEstateSchool(schoolForm.schoolID)">确定</el-button>
                             </div>
                         </el-dialog>
-                        <el-dialog :close-on-click-modal="false" :title="this.uploadImageType == 1 ? '户型图' : this.uploadImageType == 25 ? '小区图' : '平层图' " :visible.sync="uploadImageVisible">
-                            <el-form :model="houseTypeImgFrom" :label-width="formLabelWidth">
-                                <el-form-item>
-                                    <el-upload
-                                            action
-                                            list-type="picture"
-                                            ref="uploadImage"
-                                            accept="image/jpeg,image/jpg,image/png"
-                                            :limit="1"
-                                            :http-request="this.uploadImageType == 1 ? httpImageRequest : httpEstateImageRequest"
-                                            :before-upload="beforeImageUpload"
-                                            :file-list="fileList"
-                                            :on-change="handleEditChange"
-                                            :auto-upload="false">
-                                        <el-button type="primary" size="mini">上传<i class="el-icon-upload el-icon--right"></i></el-button>
-                                        <span style="font-size: 12px;color: #F56C6C">（说明：上传图片只能是 JPG、JPEG、PNG 格式! 不超过1M）</span>
-                                    </el-upload>
-                                </el-form-item>
-                                <el-form-item v-if="this.uploadImageType == 25">
-                                    <el-select
-                                            v-model="estateImgFrom.imgSubType"
-                                            clearable
-                                            placeholder="请选择小区图类型">
-                                        <el-option
-                                                v-for="item in estateImgTypeOptions"
-                                                :key="item.itemID"
-                                                :label="item.itemName"
-                                                :value="item.itemID">
-                                        </el-option>
-                                    </el-select>
-                                </el-form-item>
-                                <el-form-item v-if="this.uploadImageType == 25">
-                                    <el-input type="textarea"
-                                              placeholder="请输入图片描述"
-                                              v-model="estateImgFrom.imgDesc"
-                                              maxlength="50"
-                                              show-word-limit>
-                                    </el-input>
-                                </el-form-item>
-                                <el-form-item v-if="this.uploadImageType == 1">
-                                    <el-select v-model="houseTypeImgFrom.roomNumber"
-                                               style="width: 100px;"
-                                               clearable placeholder="请选择室">
-                                        <el-option
-                                                v-for="item in roomNumbers"
-                                                :key="item.value"
-                                                :label="item.label"
-                                                :value="item.value">
-                                        </el-option>
-                                    </el-select>
-                                    <el-select
-                                               v-model="houseTypeImgFrom.hallNumber"
-                                               style="width: 100px;"
-                                               clearable placeholder="请选择厅">
-                                        <el-option
-                                                v-for="item in hallNumbers"
-                                                :key="item.value"
-                                                :label="item.label"
-                                                :value="item.value">
-                                        </el-option>
-                                    </el-select>
-                                    <el-select v-model="houseTypeImgFrom.toiletNumber"
-                                               style="width: 100px;"
-                                               clearable placeholder="请选择卫">
-                                        <el-option
-                                                v-for="item in toiletNumbers"
-                                                :key="item.value"
-                                                :label="item.label"
-                                                :value="item.value">
-                                        </el-option>
-                                    </el-select>
-                                    <el-select v-model="houseTypeImgFrom.balconyNumber"
-                                               style="width: 100px;"
-                                               clearable placeholder="请选择阳台">
-                                        <el-option
-                                                v-for="item in balconyNumbers"
-                                                :key="item.value"
-                                                :label="item.label"
-                                                :value="item.value">
-                                        </el-option>
-                                    </el-select>
-                                </el-form-item>
-                                <el-form-item v-if="this.uploadImageType == 1" label="户型名称">
-                                    <el-input v-model="houseTypeImgFrom.houseTypeName"></el-input>
-                                </el-form-item>
-                                <el-form-item v-if="this.uploadImageType == 1" label="分摊面积">
-                                    <el-input-number
-                                                     :precision="2"
-                                                     :step="0.01"
-                                                     :min="0.00"
-                                                     v-model="houseTypeImgFrom.shareArea">
-                                    </el-input-number>
-                                </el-form-item>
-                                <el-form-item v-if="this.uploadImageType == 1" label="建筑面积">
-                                    <el-input-number
-                                                     :precision="2"
-                                                     :step="0.01"
-                                                     :min="0.00"
-                                                     v-model="houseTypeImgFrom.buildingArea">
-                                    </el-input-number>
-                                </el-form-item>
-                                <el-form-item v-if="this.uploadImageType == 1" label="实用面积">
-                                    <el-input-number
-                                                     :precision="2"
-                                                     :step="0.01"
-                                                     :min="0.00"
-                                                     v-model="houseTypeImgFrom.actualArea">
-                                    </el-input-number>
-                                </el-form-item>
-                            </el-form>
-                            <div slot="footer" style="text-align: center">
-                                <el-button @click="uploadImageVisible = false">取消</el-button>
-                                <el-button type="danger" @click="submitImageUpload">确定</el-button>
-                            </div>
-                        </el-dialog>
+
+<%--                        <el-dialog :close-on-click-modal="false" :title="this.uploadImageType == 1 ? '户型图' : this.uploadImageType == 25 ? '小区图' : '平层图' " :visible.sync="uploadImageVisible">--%>
+<%--                            <el-form :model="houseTypeImgFrom" :label-width="formLabelWidth">--%>
+<%--                                <el-form-item>--%>
+<%--                                    <el-upload--%>
+<%--                                            action--%>
+<%--                                            multiple--%>
+<%--                                            list-type="picture"--%>
+<%--                                            ref="uploadImage"--%>
+<%--                                            accept="image/jpeg,image/jpg,image/png"--%>
+<%--                                            :http-request="this.uploadImageType == 1 ? httpImageRequest : httpEstateImageRequest"--%>
+<%--                                            :before-upload="beforeImageUpload"--%>
+<%--                                            :auto-upload="false">--%>
+<%--                                        <el-button type="primary" size="mini">上传<i class="el-icon-upload el-icon--right"></i></el-button>--%>
+<%--                                        <span style="font-size: 12px;color: #F56C6C">（说明：上传图片只能是 JPG、JPEG、PNG 格式! 不超过1M）</span>--%>
+<%--                                    </el-upload>--%>
+<%--                                </el-form-item>--%>
+<%--                                <el-form-item v-if="this.uploadImageType == 25">--%>
+<%--                                    <el-select--%>
+<%--                                            v-model="estateImgFrom.imgSubType"--%>
+<%--                                            clearable--%>
+<%--                                            placeholder="请选择小区图类型">--%>
+<%--                                        <el-option--%>
+<%--                                                v-for="item in estateImgTypeOptions"--%>
+<%--                                                :key="item.itemID"--%>
+<%--                                                :label="item.itemName"--%>
+<%--                                                :value="item.itemID">--%>
+<%--                                        </el-option>--%>
+<%--                                    </el-select>--%>
+<%--                                </el-form-item>--%>
+<%--                                <el-form-item v-if="this.uploadImageType == 25">--%>
+<%--                                    <el-input type="textarea"--%>
+<%--                                              placeholder="请输入图片描述"--%>
+<%--                                              v-model="estateImgFrom.imgDesc"--%>
+<%--                                              maxlength="50"--%>
+<%--                                              show-word-limit>--%>
+<%--                                    </el-input>--%>
+<%--                                </el-form-item>--%>
+<%--                                <el-form-item v-if="this.uploadImageType == 1">--%>
+<%--                                    <el-select v-model="houseTypeImgFrom.roomNumber"--%>
+<%--                                               style="width: 100px;"--%>
+<%--                                               clearable placeholder="请选择室">--%>
+<%--                                        <el-option--%>
+<%--                                                v-for="item in roomNumbers"--%>
+<%--                                                :key="item.value"--%>
+<%--                                                :label="item.label"--%>
+<%--                                                :value="item.value">--%>
+<%--                                        </el-option>--%>
+<%--                                    </el-select>--%>
+<%--                                    <el-select--%>
+<%--                                               v-model="houseTypeImgFrom.hallNumber"--%>
+<%--                                               style="width: 100px;"--%>
+<%--                                               clearable placeholder="请选择厅">--%>
+<%--                                        <el-option--%>
+<%--                                                v-for="item in hallNumbers"--%>
+<%--                                                :key="item.value"--%>
+<%--                                                :label="item.label"--%>
+<%--                                                :value="item.value">--%>
+<%--                                        </el-option>--%>
+<%--                                    </el-select>--%>
+<%--                                    <el-select v-model="houseTypeImgFrom.toiletNumber"--%>
+<%--                                               style="width: 100px;"--%>
+<%--                                               clearable placeholder="请选择卫">--%>
+<%--                                        <el-option--%>
+<%--                                                v-for="item in toiletNumbers"--%>
+<%--                                                :key="item.value"--%>
+<%--                                                :label="item.label"--%>
+<%--                                                :value="item.value">--%>
+<%--                                        </el-option>--%>
+<%--                                    </el-select>--%>
+<%--                                    <el-select v-model="houseTypeImgFrom.balconyNumber"--%>
+<%--                                               style="width: 100px;"--%>
+<%--                                               clearable placeholder="请选择阳台">--%>
+<%--                                        <el-option--%>
+<%--                                                v-for="item in balconyNumbers"--%>
+<%--                                                :key="item.value"--%>
+<%--                                                :label="item.label"--%>
+<%--                                                :value="item.value">--%>
+<%--                                        </el-option>--%>
+<%--                                    </el-select>--%>
+<%--                                </el-form-item>--%>
+<%--                                <el-form-item v-if="this.uploadImageType == 1" label="户型名称">--%>
+<%--                                    <el-input v-model="houseTypeImgFrom.houseTypeName"></el-input>--%>
+<%--                                </el-form-item>--%>
+<%--                                <el-form-item v-if="this.uploadImageType == 1" label="分摊面积">--%>
+<%--                                    <el-input-number--%>
+<%--                                                     :precision="2"--%>
+<%--                                                     :step="0.01"--%>
+<%--                                                     :min="0.00"--%>
+<%--                                                     v-model="houseTypeImgFrom.shareArea">--%>
+<%--                                    </el-input-number>--%>
+<%--                                </el-form-item>--%>
+<%--                                <el-form-item v-if="this.uploadImageType == 1" label="建筑面积">--%>
+<%--                                    <el-input-number--%>
+<%--                                                     :precision="2"--%>
+<%--                                                     :step="0.01"--%>
+<%--                                                     :min="0.00"--%>
+<%--                                                     v-model="houseTypeImgFrom.buildingArea">--%>
+<%--                                    </el-input-number>--%>
+<%--                                </el-form-item>--%>
+<%--                                <el-form-item v-if="this.uploadImageType == 1" label="实用面积">--%>
+<%--                                    <el-input-number--%>
+<%--                                                     :precision="2"--%>
+<%--                                                     :step="0.01"--%>
+<%--                                                     :min="0.00"--%>
+<%--                                                     v-model="houseTypeImgFrom.actualArea">--%>
+<%--                                    </el-input-number>--%>
+<%--                                </el-form-item>--%>
+<%--                            </el-form>--%>
+<%--                            <div slot="footer" style="text-align: center">--%>
+<%--                                <el-button @click="uploadImageVisible = false">取消</el-button>--%>
+<%--                                <el-button type="danger" @click="submitImageUpload">确定</el-button>--%>
+<%--                            </div>--%>
+<%--                        </el-dialog>--%>
                     </div>
                 </el-main>
             </el-container>
@@ -1371,13 +1382,13 @@
                 estateImgTypeOptions: [],
                 stairTypes: [],
                 estateSchools: [],
+                propertyRights: [],
                 estateFrom: {
                     estateID: '',
                     estateName: '',
                     architectureType: '',
                     elevatorNumber: '',
                     propertyRight: '',
-                    propertyRights: [],
                     architecturalStructure: [],
                     estatePeerCompanyEstates: [],
                     buildingArea: '',
@@ -1549,7 +1560,6 @@
                 tableBuildingDetailData: [],
                 schoolData: [],
                 srcList: [],
-                fileList: [],
                 estateImageCheck: {
                     imgSubType: [
                         { required: true, message: '小区图类型为必填项', trigger: 'change' }
@@ -1925,25 +1935,20 @@
                 this.uploadFile(param)
             },
 
-            submitImageUpload() {
-                if (this.uploadImageType == 1) {
-                    // 户型图
-                    if (this.houseTypeImgFrom.roomNumber == '' || this.houseTypeImgFrom.roomNumber == '0') {
-                        return this.$message.warning("请选择几室不能为空！");
-                    }
-                    if (this.houseTypeImgFrom.houseTypeName == '') {
-                        return this.$message.warning("户型名称不能为空！");
-                    }
-                }
+            // submitImageUpload() {
+            //     if (this.uploadImageType == 1) {
+            //         // 户型图
+            //         if (this.houseTypeImgFrom.roomNumber == '' || this.houseTypeImgFrom.roomNumber == '0') {
+            //             return this.$message.warning("请选择几室不能为空！");
+            //         }
+            //         if (this.houseTypeImgFrom.houseTypeName == '') {
+            //             return this.$message.warning("户型名称不能为空！");
+            //         }
+            //     }
+            //     this.$refs.uploadImage.submit();
+            //     this.uploadImageVisible = false;
+            // },
 
-                if (this.uploadImageType == 25) {
-                    if (this.estateImgFrom.imgSubType == '') {
-                        return this.$message.warning("小区图类型不能为空!");
-                    }
-                }
-                this.$refs.uploadImage.submit();
-                this.uploadImageVisible = false;
-            },
             uploadImage(data) {
                 let params = new FormData()
                 params.append('file', data.file)
@@ -2014,8 +2019,7 @@
                 }
             },
             addUploadImage() {
-                this.uploadImageVisible = true;
-                this.fileList = [];
+                // this.uploadImageVisible = true;
                 if (this.uploadImageType == 1) {
                     this.houseTypeImgFrom = {
                             houseTypeImgID: 0,
@@ -2063,14 +2067,8 @@
                     response => {
                         const data = response.data;
                         if (data.resultNo == 0) {
-                            this.$message({
-                                message: '上传成功',
-                                type: 'success',
-                                duration: 800,
-                                onClose:()=> {
-                                    this.searchHouseTypeImgApi();
-                                }
-                            });
+                            this.searchHouseTypeImgApi();
+                            this.isEstateFromLPTPDisabled = false
                         } else {
                             this.$message.error(data.message);
                         }
@@ -2095,42 +2093,39 @@
                         imgDesc: formName.imgDesc
                     },
                 }
-                this.$confirm('确定要新增当前信息吗?', '提示', {
-                    confirmButtonText: '确定',
-                    cancelButtonText: '取消',
-                    type: 'warning'
-                }).then(() => {
-                    const url = '/estatemanage/addSingleEstateImg';
-                    axios.post(url, datas).then(
-                        response => {
-                            const data = response.data;
-                            if (data.resultNo == 0) {
-                                this.$message({
-                                    message: '上传成功',
-                                    type: 'success',
-                                    duration: 800,
-                                    onClose:()=> {
-                                        this.searchEstateImgApi(this.uploadImageType);
-                                    }
-                                });
-                            } else {
-                                this.$message.error(data.message);
-                            }
+                const url = '/estatemanage/addSingleEstateImg';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.searchEstateImgApi(this.uploadImageType);
+                            this.isEstateFromLPTPDisabled = false
+                        } else {
+                            this.$message.error(data.message);
                         }
-                    ).catch(
-                        response => {
-                            this.$message.error('请求失败');
-                        }
-                    )
-                })
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    }
+                )
             },
             updateEstateImages(estateImgs) {
-                let datas = {}
+                let datas = {};
                 if (this.uploadImageType == 1) {
-                    for (let i=0; i< estateImgs.length; i++) {
-                        for (let j=i+1; j< estateImgs.length; j++) {
-                            if (estateImgs[i].houseTypeName == estateImgs[j].houseTypeName) {
-                                return this.$message.warning("存在相同的户型名，请检查！");
+                    if (estateImgs.length > 0) {
+                        for (let i=0; i< estateImgs.length; i++) {
+                            // 户型图
+                            if (!estateImgs[i].roomNumber || estateImgs[i].roomNumber == '0') {
+                                return this.$message.warning("请选择几室不能为空！");
+                            }
+                            if (!estateImgs[i].houseTypeName) {
+                                return this.$message.warning("户型名称不能为空！");
+                            }
+                            for (let j=i+1; j< estateImgs.length; j++) {
+                                if (estateImgs[i].houseTypeName == estateImgs[j].houseTypeName) {
+                                    return this.$message.warning("存在相同的户型名，请检查！");
+                                }
                             }
                         }
                     }
@@ -2140,10 +2135,19 @@
                         houseTypeImgs: estateImgs
                     }
                 } else {
+                    if (estateImgs.length > 0) {
+                        if (this.uploadImageType == 25) {
+                            for (let i=0; i < estateImgs.length; i++) {
+                                if (!estateImgs[i].imgSubType) {
+                                    return this.$message.warning("小区图类型不能为空！");
+                                }
+                            }
+                        }
+                    }
                     // 小区图
                     datas = {
                         estateId: this.estateId,
-                        imageType: 25,
+                        imageType: this.uploadImageType,
                         estateImgs: estateImgs
                     }
                 }
@@ -2158,17 +2162,11 @@
                         response => {
                             const data = response.data;
                             if (data.resultNo == 0) {
-                                this.$message({
-                                    message: '修改成功',
-                                    type: 'success',
-                                    duration: 800,
-                                    onClose:()=> {
-                                        this.uploadImageType == 1 ? this.searchHouseTypeImgApi() : this.searchEstateImgApi(this.uploadImageType)
-                                    }
-                                });
+                                this.$message.success('保存成功');
                             } else {
                                 this.$message.error(data.message);
                             }
+                            this.uploadImageType == 1 ? this.searchHouseTypeImgApi() : this.searchEstateImgApi(this.uploadImageType)
                         }
                     ).catch(
                         response => {
@@ -2744,7 +2742,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     }
                 );
             },
@@ -2775,7 +2773,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -2897,13 +2895,6 @@
                 }
                 return isLt6M && isPDF && isData
             },
-            handleRemove(file, fileList) {
-                console.log(file, fileList);
-            },
-            handleEditChange(file, fileList) {
-                this.hideUploadBtn = fileList.length >= 1;
-            },
-
             removeEstateImageItem(item) {
                 let index = this.estateImages.indexOf(item)
                 if (index !== -1) {
@@ -3015,26 +3006,16 @@
                     response => {
                         let data = response.data;
                         if (data.resultNo == 0) {
-                            this.$message({
-                                message: '保存成功',
-                                type: 'success',
-                                duration: 800,
-                                onClose:()=> {
-                                    this.getEstateAdvantage();
-                                }
-                            });
+                            this.$message.success('保存成功');
                         } else {
                             this.$message.error(data.message);
                         }
-
+                        this.getEstateAdvantage();
                     }
                 ).catch(
                     response => {
-                        this.$message({
-                            message: '请求失败',
-                            type: 'error'
-                        });
-                    },
+                        this.$message.error('请求失败');
+                    }
                 );
             }
         },

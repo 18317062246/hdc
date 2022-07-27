@@ -62,7 +62,7 @@ public class CommonController {
     @PostMapping("/common/uploadImg")
     @ResponseBody
     public DataResult<FileResponse> uploadImg(MultipartFile file) throws IOException {
-        return DataResult.Success(imageService.uploadImg(file));
+        return imageService.uploadImg(file);
     }
 
     @PostMapping("/common/searchanjkcommunity")

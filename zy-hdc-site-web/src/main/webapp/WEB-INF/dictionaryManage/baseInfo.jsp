@@ -19,8 +19,8 @@
             </el-descriptions-item>
         </el-descriptions>
 
-        <el-dialog :close-on-click-modal="false" :title='"编辑"+ baseInfoForms[0].enumDescription' :visible.sync="editBaseInfoFormVisible">
-            <el-form :model="baseInfoForm" :ref="baseInfoForm" :rules="baseInfoCheck" v-for="baseInfoForm in baseInfoForms" :key="baseInfoForm.itemID">
+        <el-dialog @close="editBaseInfoClose" :close-on-click-modal="false" :title='"编辑"+ baseInfoForms[0].enumDescription' :visible.sync="editBaseInfoFormVisible">
+            <el-form :model="baseInfoForm" ref="editBaseInfoRef" :rules="baseInfoCheck" v-for="baseInfoForm in baseInfoForms" :key="baseInfoForm.itemID">
                 <el-row type="flex">
                     <el-col :span="10">
                         <el-form-item label="显示排序" :label-width="formLabelWidth" prop="sequence">
@@ -42,8 +42,8 @@
                 <el-button type="danger" @click="saveOrUpdateBaseInfoApi(baseInfoForms,false)">确定</el-button>
             </div>
         </el-dialog>
-        <el-dialog :close-on-click-modal="false" :title='"新增"+ baseInfoForms[0].enumDescription' :visible.sync="addBaseInfoFormVisible">
-            <el-form :model="baseInfoForm" :ref="baseInfoForm" :rules="baseInfoCheck" v-for="(baseInfoForm,index) in baseInfoForms" :key="index">
+        <el-dialog @close="addBaseInfoClose" :close-on-click-modal="false" :title='"新增"+ baseInfoForms[0].enumDescription' :visible.sync="addBaseInfoFormVisible">
+            <el-form :model="baseInfoForm" ref="addBaseInfoRef" :rules="baseInfoCheck" v-for="(baseInfoForm,index) in baseInfoForms" :key="index">
                 <el-row type="flex">
                     <el-col :span="10">
                         <el-form-item label="显示排序" :label-width="formLabelWidth" prop="sequence">

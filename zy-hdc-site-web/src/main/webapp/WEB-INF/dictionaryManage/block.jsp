@@ -79,8 +79,8 @@
         </el-form>
     </el-dialog>
 
-    <el-dialog :close-on-click-modal="false" :title="blockForm.gscopeID?'编辑版块':'新增版块'" :visible.sync="blockFormVisible">
-        <el-form :model="blockForm" :ref="blockForm" :rules="blockCheck">
+    <el-dialog @close="$refs['blockForm'].resetFields()" :close-on-click-modal="false" :title="blockForm.gscopeID?'编辑版块':'新增版块'" :visible.sync="blockFormVisible">
+        <el-form :model="blockForm" ref="blockForm" :rules="blockCheck">
             <el-form-item label="版块名称" :label-width="formLabelWidth" prop="gscopeName">
                 <el-input v-model="blockForm.gscopeName" class="width_input"></el-input>
             </el-form-item>

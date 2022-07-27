@@ -499,11 +499,13 @@ public class EstateService {
         if (request.getEstateId() == null) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
-//        List<Integer> inUseHouseTypeImgs = estateDao.getInUseHouseTypeImgByEstateId(request.getEstateId());
-//        List<Integer> intersect = request.getHouseTypeImgs().stream().map((x) -> x.getHouseTypeImgID()).collect(Collectors.toList());
-//        if (intersect.size() != inUseHouseTypeImgs.size()) {
-//            throw new RuntimeException(ResultCode.EstateHouseTypeImgsInUse.getCode().toString());
-//        }
+        // 查找正在使用的户型图
+        List<Integer> inUseHouseTypeImgs = estateDao.getInUseHouseTypeImgByEstateId(request.getEstateId());
+        List<Integer> intersect = request.getHouseTypeImgs().stream().map((x) -> x.getHouseTypeImgID()).collect(Collectors.toList());
+        // 如果替换的户型图不包含所正在使用的户型图ID, 抛出户型图正在使用业务异常
+        if (!intersect.containsAll(inUseHouseTypeImgs)) {
+            throw new RuntimeException(ResultCode.EstateHouseTypeImgsInUse.getCode().toString());
+        }
         Integer result = estateDao.batchInsertHouseTypeImg(request.getEstateId(), request.getHouseTypeImgs());
         List<String> logList = new ArrayList<>();
         request.getHouseTypeImgs().forEach(x->{
@@ -524,9 +526,9 @@ public class EstateService {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         List<HouseTypeImgPo> imgPos = estateDao.getHouseTypeImgByEstateId(request.getHouseTypeImg().getEstateID());
-        if (imgPos.stream().anyMatch(h -> h.getHouseTypeName().equals(request.getHouseTypeImg().getHouseTypeName()))) {
-            throw new RuntimeException(ResultCode.EstateExistsHouseTypeImgs.getCode().toString());
-        }
+//        if (imgPos.stream().anyMatch(h -> h.getHouseTypeName().equals(request.getHouseTypeImg().getHouseTypeName()))) {
+//            throw new RuntimeException(ResultCode.EstateExistsHouseTypeImgs.getCode().toString());
+//        }
         imgPos.add(request.getHouseTypeImg());
         Integer result = estateDao.batchInsertHouseTypeImg(request.getHouseTypeImg().getEstateID(), imgPos);
 

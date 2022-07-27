@@ -1,5 +1,7 @@
 package com.hdc.web.service;
 
+import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.response.file.FileResponse;
 import com.hdc.web.config.UploadFileConfig;
 import com.hdc.web.utils.RestTemplateUtils;
@@ -12,7 +14,6 @@ import org.springframework.web.multipart.MultipartFile;
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
-import java.text.SimpleDateFormat;
 
 /**
  * 上传文件服务接
@@ -37,8 +38,7 @@ public class ImageService {
     /**
      * 上传图片【
      */
-    public FileResponse uploadImg(MultipartFile file) throws IOException {
-        FileResponse fileResponse = new FileResponse();
+    public DataResult<FileResponse> uploadImg(MultipartFile file) throws IOException {
         BufferedImage imageIO = null;
         try {
             imageIO = ImageIO.read(file.getInputStream());
@@ -50,36 +50,31 @@ public class ImageService {
             String[] imgSuffix = {".jpg", ".jpeg", ".png"};
 
             if (!ArrayUtils.contains(imgSuffix, suffix)) {
-                Throwable throwable = new Throwable("上传图片不在限定范围内，请重新选择！");
-                throw new RuntimeException(throwable);
+                return DataResult.Fail(ResultCode.Fail.getCode(), "上传图片不在限定范围内，请重新选择！");
             }
 
             if (file.getBytes().length > uploadFileConfig.getImageMaxSize()) {
-                Throwable throwable = new Throwable("图片大小不能大于" + uploadFileConfig.getImageMaxSize() / 1024 / 1024 + "M!");
-                throw new RuntimeException(throwable);
+                return DataResult.Fail(ResultCode.Fail.getCode(), "图片大小不能大于" + uploadFileConfig.getImageMaxSize() / 1024 / 1024 + "M!");
             }
-            imageIO.getWidth();
+
             if (imageIO.getWidth() < uploadFileConfig.getImageMinWidth()) {
-                Throwable throwable = new Throwable("图片宽度不能小于" + uploadFileConfig.getImageMinWidth() + "px!");
-                throw new RuntimeException(throwable);
+                return DataResult.Fail(ResultCode.Fail.getCode(), "图片宽度不能小于" + uploadFileConfig.getImageMinWidth() + "px!");
             }
+
             if (imageIO.getHeight() < uploadFileConfig.getImageMinHeight()) {
-                Throwable throwable = new Throwable("图片高度不能小于" + uploadFileConfig.getImageMinHeight() + "px!");
-                throw new RuntimeException(throwable);
+                return DataResult.Fail(ResultCode.Fail.getCode(), "图片高度不能小于" + uploadFileConfig.getImageMinHeight() + "px!");
             }
-            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd-");
 
             String filePath = restTemplateUtils.uploadFile(uploadFileConfig.getUploadPath(), file);
             if (StringUtils.isEmpty(filePath)) {
-                Throwable throwable = new Throwable("上传异常");
-                throw new RuntimeException(throwable);
+                return DataResult.Fail(ResultCode.Fail.getCode(), "上传异常");
             }
+            FileResponse fileResponse = new FileResponse();
             String fileUrl = uploadFileConfig.getImageUrl() + filePath;
             fileResponse.setFileUrl(fileUrl);
-            return fileResponse;
+            return DataResult.Success(fileResponse);
         } else {
-            Throwable throwable = new Throwable("上传异常");
-            throw new RuntimeException(throwable);
+            return DataResult.Fail(ResultCode.Fail.getCode(), "上传异常");
         }
     }
 }

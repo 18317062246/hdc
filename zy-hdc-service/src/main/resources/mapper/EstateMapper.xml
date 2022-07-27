@@ -514,16 +514,16 @@
         </if>
         <if test="schoolID!=null and schoolID!=0 ">
             AND EstateID IN (
-            select  EstateID from [dbo].[ORM_Estate_School] where SchoolID=#{schoolID}
+            select  EstateID from [dbo].[ORM_Estate_School] WITH (NOLOCK) where SchoolID=#{schoolID}
             union all
-            select distinct(EstateID) from [dbo].[ORM_Building_School]  buildingSchool
-            inner join [dbo].[EST_Building] building on buildingSchool.[BuildingID]=building.[BuildingID]
+            select distinct(EstateID) from [dbo].[ORM_Building_School] WITH (NOLOCK) buildingSchool
+            inner join [dbo].[EST_Building] building WITH (NOLOCK) on buildingSchool.[BuildingID]=building.[BuildingID]
             where buildingSchool.SchoolID=#{schoolID}
             )
         </if>
         <if test="propertyUsages!=null  and propertyUsages.size()>0">
             AND EstateID IN (
-            SELECT DISTINCT (EstateID) from [dbo].[EST_EstatePropertyUsage] WHERE PropertyUsage IN
+            SELECT DISTINCT (EstateID) from [dbo].[EST_EstatePropertyUsage] WITH (NOLOCK) WHERE PropertyUsage IN
                 <foreach collection="propertyUsages" item="item" index="index" open="(" close=")" separator=",">
                     #{item}
                 </foreach>
@@ -665,11 +665,10 @@
   <select id="getBuildingEstateBySchoolId" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.estate.EstateSchoolPo">
       SELECT DISTINCT
         B.SchoolID,B.SchoolName, estate.EstateID,estate.EstateName,estate.CreateTime, estate.UpdateTime
-      FROM [dbo].[ORM_Building_School] A
-        JOIN [dbo].[EDU_School] B ON A.SchoolID=B.SchoolID
-        JOIN [dbo].[EST_Building] C
-        ON A.[BuildingID]=C.[BuildingID]
-        JOIN [dbo].[EST_Estate] estate ON estate.EstateID=C.EstateID
+      FROM [dbo].[ORM_Building_School] A WITH (NOLOCK)
+        JOIN [dbo].[EDU_School] B WITH (NOLOCK) ON A.SchoolID=B.SchoolID
+        JOIN [dbo].[EST_Building] C WITH (NOLOCK) ON A.[BuildingID]=C.[BuildingID]
+        JOIN [dbo].[EST_Estate] estate WITH (NOLOCK) ON estate.EstateID=C.EstateID
       WHERE B.SchoolID= #{value}
 	</select>
 
@@ -691,8 +690,8 @@
             ,E.[IsDelete]
             ,E.[CreateTime]
             ,E.[UpdateTime]
-    FROM  [EST_EstateImg] AS E
-    LEFT JOIN [EST_Building] AS B ON E.[BuildingID] = B.[BuildingID]
+    FROM  [EST_EstateImg] AS E WITH (NOLOCK)
+    LEFT JOIN [EST_Building] AS B WITH (NOLOCK) ON E.[BuildingID] = B.[BuildingID]
     WHERE E.[IsDelete] = 0 AND E.EstateID = #{estateId}
     <if test="imgType!=null and estateId!=0">
       AND ImgType = #{imgType}
@@ -715,11 +714,11 @@
             ,E.[IsDelete]
             ,E.[CreateTime]
             ,E.[UpdateTime]
-    FROM  [EST_EstateImg] AS E
-      LEFT JOIN [EST_Building] AS B ON E.[BuildingID] = B.[BuildingID]
+    FROM  [EST_EstateImg] AS E WITH (NOLOCK)
+      LEFT JOIN [EST_Building] AS B WITH (NOLOCK) ON E.[BuildingID] = B.[BuildingID]
     WHERE E.[IsDelete] = 0 AND  E.EstateID IN
     (
-      select [EstateID] from [dbo].[ORM_EstateID] where [APlusID]=#{value}
+      select [EstateID] from [dbo].[ORM_EstateID] WITH (NOLOCK) where [APlusID]=#{value}
      )
   </select>
 
@@ -742,7 +741,7 @@
                 ,[UpdateUserNo]
                 ,[UpdateUserName]
                 ,[UpdateTime]
-        FROM [dbo].[EST_EstateImg] where [EstateID]=#{value} and  [IsDefault]=1 AND [IsDelete] = 0
+        FROM [dbo].[EST_EstateImg] WITH (NOLOCK) where [EstateID]=#{value} and  [IsDefault]=1 AND [IsDelete] = 0
     </select>
   <!--行家楼盘、端口对应关系-->
   <select id="getEstatePeerCompanyByEstateId" parameterType="java.lang.Integer"  resultType="com.hdc.entity.po.estate.EstatePeerCompanyEstatePo" >
@@ -806,15 +805,15 @@
             ,[IsMain]
             ,[CreateTime]
             ,[UpdateTime]
-    FROM [dbo].[EST_HouseTypeImg] WHERE [IsDelete] = 0 AND  EstateID = #{value}
+    FROM [dbo].[EST_HouseTypeImg] WITH (NOLOCK) WHERE [IsDelete] = 0 AND  EstateID = #{value}
     ORDER BY HouseTypeName DESC
   </select>
 
   <!--查找正在使用的户型图-->
   <select id="getInUseHouseTypeImgByEstateId" parameterType="java.lang.Integer" resultType="java.lang.Integer">
     SELECT O.HouseTypeImgID
-    FROM EST_House H
-           LEFT JOIN ORM_House_HouseTypeImg O ON H.HouseID = O.HouseID
+    FROM EST_House H WITH (NOLOCK)
+           LEFT JOIN ORM_House_HouseTypeImg O WITH (NOLOCK) ON H.HouseID = O.HouseID
     WHERE H.IsDelete = 0 AND O.HouseTypeImgID IS NOT NULL AND H.EstateID =  #{value}
     GROUP BY O.HouseTypeImgID
   </select>
@@ -826,7 +825,7 @@
             ,[APlusID]
             ,[CreateTime]
             ,[UpdateTime]
-    FROM [ORM_EstateID] WHERE [APlusID] =#{value}
+    FROM [ORM_EstateID] WITH (NOLOCK) WHERE [APlusID] =#{value}
    </select>
 
 
@@ -1005,7 +1004,8 @@
                 ,[ItemNo]
                 ,[Sequence]
                 ,[IsDelete] from
-         [dbo].[EST_EstatePropertyUsage] ep INNER join [dbo].[CFG_EnumItem] cf on cf.[ItemID]=ep.PropertyUsage and cf.IsDelete=0 and ep.EstateID=#{estateID}
+         [dbo].[EST_EstatePropertyUsage] ep WITH (NOLOCK)
+                INNER join [dbo].[CFG_EnumItem] cf WITH (NOLOCK) on cf.[ItemID]=ep.PropertyUsage and cf.IsDelete=0 and ep.EstateID=#{estateID}
         order by Sequence asc
     </select>
 
@@ -1076,11 +1076,11 @@
             ,[CreateUserName]  as UserName
             ,[CreateTime]
             ,[UpdateTime]
-    FROM [dbo].[EST_EstateFile] WHERE [IsDelete]=0 AND [EstateID]=#{estateID} ORDER BY [Sequence] ASC
+    FROM [dbo].[EST_EstateFile] WITH (NOLOCK) WHERE [IsDelete]=0 AND [EstateID]=#{estateID} ORDER BY [Sequence] ASC
   </select>
   <select id="containsEstateAdditionInfo" resultType="java.lang.Integer"  parameterType="java.lang.Integer">
     SELECT  COUNT(1)
-    FROM [dbo].[EST_Estate_AdditionInfo] where [EstateID]=#{value}
+    FROM [dbo].[EST_Estate_AdditionInfo] WITH (NOLOCK) where [EstateID]=#{value}
   </select>
   <insert id="addEstateAdvantage" >
     INSERT INTO [dbo].[EST_Estate_AdditionInfo] ([EstateID],[EstateAdvantage])
@@ -1091,7 +1091,7 @@
    WHERE EstateID=#{estateID}
   </update>
   <select id="getEstateAdvantage" resultType="java.lang.String" parameterType="java.lang.Integer">
-    SELECT EstateAdvantage FROM [dbo].[EST_Estate_AdditionInfo]
+    SELECT EstateAdvantage FROM [dbo].[EST_Estate_AdditionInfo] WITH (NOLOCK)
     WHERE EstateID=#{value}
   </select>
   <select id="getSubEstateByParentId" resultType="com.hdc.entity.po.estate.SimpleEstatePo">
