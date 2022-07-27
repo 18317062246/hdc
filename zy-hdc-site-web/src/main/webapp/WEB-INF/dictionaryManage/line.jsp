@@ -42,8 +42,8 @@
         </el-footer>
     </div>
 
-    <el-dialog :close-on-click-modal="false" :title="lineForm.lineID?'编辑地铁线路':'新增地铁线路'" :visible.sync="lineFormVisible">
-        <el-form :model="lineForm" :rules="lineCheck" :ref="lineForm">
+    <el-dialog @close="$refs['lineForm'].resetFields()" :close-on-click-modal="false" :title="lineForm.lineID?'编辑地铁线路':'新增地铁线路'" :visible.sync="lineFormVisible">
+        <el-form :model="lineForm" :rules="lineCheck" ref="lineForm">
             <el-form-item label="地铁线路" :label-width="formLabelWidth" prop="lineName">
                 <el-input v-model="lineForm.lineName" class="width_input"></el-input>
             </el-form-item>

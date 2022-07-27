@@ -456,7 +456,7 @@
             jumpUrl(navigationName, domainName, menuUrl) {
                 if(navigationName != '楼盘字典') {
                     // 当前页面打开新的地址
-                    window.open(domainName+menuUrl, '_self');
+                    window.open(domainName+menuUrl, '_blank');
                 } else {
                     // 跳转
                     window.location.href = menuUrl

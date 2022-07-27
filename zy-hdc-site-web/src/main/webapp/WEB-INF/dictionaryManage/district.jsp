@@ -40,8 +40,8 @@
             </el-pagination>
         </el-footer>
     </div>
-    <el-dialog :close-on-click-modal="false" :title="districtForm.districtID?'编辑行政区':'新增行政区'" :visible.sync="districtFormVisible">
-        <el-form :model="districtForm" :rules="districtCheck" :ref="districtForm">
+    <el-dialog @close="$refs['districtForm'].resetFields()" :close-on-click-modal="false" :title="districtForm.districtID?'编辑行政区':'新增行政区'" :visible.sync="districtFormVisible">
+        <el-form :model="districtForm" :rules="districtCheck" ref="districtForm">
             <el-form-item label="行政区名称" label-width="110px" prop="districtName">
                 <el-input v-model="districtForm.districtName" class="width_input"></el-input>
             </el-form-item>

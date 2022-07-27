@@ -49,8 +49,8 @@
             </el-pagination>
         </el-footer>
     </div>
-    <el-dialog :close-on-click-modal="false" :title="storeForm.storeID?'编辑门店':'新增门店'" :visible.sync="storeFormVisible">
-        <el-form :model="storeForm" :rules="storeCheck" :ref="storeForm">
+    <el-dialog @close="$refs['storeForm'].resetFields()" :close-on-click-modal="false" :title="storeForm.storeID?'编辑门店':'新增门店'" :visible.sync="storeFormVisible">
+        <el-form :model="storeForm" :rules="storeCheck" ref="storeForm">
             <el-row type="flex">
                 <el-col>
                     <el-form-item label="门店名称" :label-width="formLabelWidth" prop="storeName">

@@ -1096,48 +1096,30 @@
 
             addOfficeDistrictFormVisible:function () {
                 this.officeDistrictForm = {
-                    officeDistrictID: '',
-                    officeDistrictName: '',
-                    longitudes: '',
-                    latitudes: '',
                     sequence: '1'
                 };
                 this.officeDistrictFormVisible = true;
             },
             addOfficeZoneFormVisible:function () {
                 this.officeZoneForm = {
-                    officeZoneID: '',
-                    officeZoneName: '',
-                    officeDistrictID: '',
                     sequence: '1'
                 };
                 this.addFormOfficeZone = true;
             },
             addShopZoneFormVisible:function () {
                 this.shopZoneForm = {
-                    shopZoneID: '',
-                    shopZoneName: '',
-                    shopDistrictID: '',
                     sequence: '1'
                 };
                 this.shopZoneFormVisible = true;
             },
             addShopDistrictFormVisible:function () {
                 this.shopDistrictForm = {
-                    shopDistrictID: '',
-                    shopDistrictName: '',
-                    longitudes: '',
-                    latitudes: '',
                     sequence: '1'
                 };
                 this.shopDistrictFormVisible = true;
             },
             addDistrictFormVisible:function () {
                 this.districtForm = {
-                    districtID: '',
-                    districtName: '',
-                    longitudes: '',
-                    latitudes: '',
                     showInWeb: false,
                     sequence: '1'
                 };
@@ -1145,8 +1127,6 @@
             },
             addBusinessDistrictFormVisible:function () {
                 this.businessDistrictForm = {
-                    businessDistrictID: '',
-                    businessDistrictName: '',
                     districtTypes: [],
                     sequence: '1'
                 };
@@ -1154,24 +1134,12 @@
             },
             addLineFormVisible:function () {
                 this.lineForm = {
-                    lineID: '',
-                    lineName: '',
                     sequence: 1
                 };
                 this.lineFormVisible = true;
             },
             addStationFormVisible:function () {
                 this.stationForm = {
-                    stationID: '',
-                    stationName: '',
-                    lineID: '',
-                    lineName: '',
-                    districtID: '',
-                    districtName: '',
-                    gscopeID: '',
-                    gscopeName: '',
-                    longitudes: '',
-                    latitudes: '',
                     sequence: 1
                 };
                 this.stationFormVisible= true;
@@ -1207,23 +1175,24 @@
                 }],
                 this.addBaseInfoFormVisible= true;
             },
+            addBaseInfoClose: function () {
+                this.$refs['addBaseInfoRef'].forEach((baseInfo,index)=>{
+                    baseInfo.resetFields()
+                })
+            },
+            editBaseInfoClose: function () {
+                this.$refs['editBaseInfoRef'].forEach((baseInfo,index)=>{
+                    baseInfo.resetFields()
+                })
+            },
             addRegionsFormVisible:function () {
                 this.regionsForm = {
-                    businessDistrictID: '',
-                    zoneID: '',
-                    zoneName: '',
                     sequence: '1'
                 };
                 this.addFormRegions = true;
             },
             addBlockFormVisible:function () {
                 this.blockForm = {
-                    gscopeID: '',
-                    gscopeName: '',
-                    districtID: '',
-                    districtName: '',
-                    longitudes: '',
-                    latitudes: '',
                     showInWeb: false,
                     sequence: 1
                 };
@@ -2057,7 +2026,7 @@
             },
             // 新增修改方法
             saveOrUpdateStationApi(formName) {
-                this.$refs[formName].validate((valid) => {
+                this.$refs.stationForm.validate((valid) => {
                     if (valid) {
                         let updateTime = getNowFormatTime();
                         let datas = {
@@ -2124,7 +2093,7 @@
                 });
             },
             saveOrUpdateLineApi(formName) {
-                this.$refs[formName].validate((valid) => {
+                this.$refs.lineForm.validate((valid) => {
                     if (valid) {
                         let updateTime = getNowFormatTime();
                         let datas = {
@@ -2185,7 +2154,7 @@
                 });
             },
             saveOrUpdateBlockApi(formName) {
-                this.$refs[formName].validate((valid) => {
+                this.$refs.blockForm.validate((valid) => {
                     if (valid) {
                         let updateTime = getNowFormatTime();
                         let datas = {
@@ -2250,7 +2219,7 @@
                 });
             },
             saveOrUpdateBusinessDistrictApi(formName) {
-                this.$refs[formName].validate((valid) => {
+                this.$refs.businessDistrictForm.validate((valid) => {
                     if (valid) {
                         let updateTime = getNowFormatTime();
                         let datas = {
@@ -2312,7 +2281,7 @@
                 });
             },
             saveOrUpdateDistrictApi(formName) {
-                this.$refs[formName].validate((valid) => {
+                this.$refs.districtForm.validate((valid) => {
                     if (valid) {
                         let updateTime = getNowFormatTime();
                         let datas = {
@@ -2376,7 +2345,7 @@
                 });
             },
             saveOrUpdateStoreApi(formName) {
-                this.$refs[formName].validate((valid) => {
+                this.$refs.storeForm.validate((valid) => {
                     if (valid) {
                         let updateTime = getNowFormatTime();
                         let datas = {
@@ -2459,8 +2428,7 @@
                 })
                 if (isValidate) {
                     this.$message.error('新增字段名和显示排序不允许为空！');
-
-                  return false;
+                    return false;
                 }
                 if (isAdd) {
                     datas = {
@@ -2526,7 +2494,7 @@
                 })
             },
             saveOrUpdateRegionsApi(formName) {
-                this.$refs[formName].validate((valid) => {
+                this.$refs.regionsForm.validate((valid) => {
                     if (valid) {
                         let updateTime = getNowFormatTime();
                         let datas = {
@@ -2588,7 +2556,7 @@
                 });
             },
             saveOrUpdateOfficeZoneApi(formName) {
-                this.$refs[formName].validate((valid) => {
+                this.$refs.officeZoneForm.validate((valid) => {
                     if (valid) {
                         this.addFormOfficeZone = false;
                         let updateTime = getNowFormatTime();
@@ -2650,7 +2618,7 @@
                 });
             },
             saveOrUpdateShopZoneApi(formName) {
-                this.$refs[formName].validate((valid) => {
+                this.$refs.shopZoneForm.validate((valid) => {
                     if (valid) {
                         let updateTime = getNowFormatTime();
                         let datas = {
@@ -2712,7 +2680,7 @@
                 });
             },
             saveOrUpdateOfficeDistrictApi(formName) {
-                this.$refs[formName].validate((valid) => {
+                this.$refs.officeDistrictForm.validate((valid) => {
                     if (valid) {
                         let updateTime = getNowFormatTime();
                         let datas = {
@@ -2774,7 +2742,7 @@
                 });
             },
             saveOrUpdateShopDistrictApi(formName) {
-                this.$refs[formName].validate((valid) => {
+                this.$refs.shopDistrictForm.validate((valid) => {
                     if (valid) {
                         let updateTime = getNowFormatTime();
                         let datas = {

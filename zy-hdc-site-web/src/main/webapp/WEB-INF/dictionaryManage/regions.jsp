@@ -47,8 +47,8 @@
         </el-footer>
     </div>
 
-    <el-dialog :close-on-click-modal="false" :title="regionsForm.zoneID?'编辑住宅片区':'新增住宅片区'" :visible.sync="addFormRegions">
-        <el-form :model="regionsForm" :ref="regionsForm" :rules="regionsCheck">
+    <el-dialog @close="$refs['regionsForm'].resetFields()" :close-on-click-modal="false" :title="regionsForm.zoneID?'编辑住宅片区':'新增住宅片区'" :visible.sync="addFormRegions">
+        <el-form :model="regionsForm" ref="regionsForm" :rules="regionsCheck">
             <el-form-item label="住宅片区" :label-width="formLabelWidth" prop="zoneName">
                 <el-input v-model="regionsForm.zoneName" class="width_input"></el-input>
             </el-form-item>

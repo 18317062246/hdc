@@ -50,8 +50,8 @@
         </el-footer>
     </div>
 
-    <el-dialog :close-on-click-modal="false" :title="officeZoneForm.officeZoneID?'编辑写字楼片区':'新增写字楼片区'" :visible.sync="addFormOfficeZone">
-        <el-form :model="officeZoneForm" :ref="officeZoneForm" :rules="officeZoneCheck">
+    <el-dialog @close="$refs['officeZoneForm'].resetFields()" :close-on-click-modal="false" :title="officeZoneForm.officeZoneID?'编辑写字楼片区':'新增写字楼片区'" :visible.sync="addFormOfficeZone">
+        <el-form :model="officeZoneForm" ref="officeZoneForm" :rules="officeZoneCheck">
             <el-form-item label="写字楼片区" :label-width="formLabelWidth" prop="officeZoneName">
                 <el-input v-model="officeZoneForm.officeZoneName" class="width_input"></el-input>
             </el-form-item>
