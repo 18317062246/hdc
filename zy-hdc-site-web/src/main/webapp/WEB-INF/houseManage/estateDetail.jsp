@@ -2111,7 +2111,7 @@
                 )
             },
             updateEstateImages(estateImgs) {
-                let datas = {}
+                let datas = {};
                 if (this.uploadImageType == 1) {
                     if (estateImgs.length > 0) {
                         for (let i=0; i< estateImgs.length; i++) {
@@ -2147,6 +2147,7 @@
                     // 小区图
                     datas = {
                         estateId: this.estateId,
+                        imageType: this.uploadImageType,
                         estateImgs: estateImgs
                     }
                 }
@@ -2161,7 +2162,7 @@
                         response => {
                             const data = response.data;
                             if (data.resultNo == 0) {
-                                this.$messag.success('保存成功');
+                                this.$message.success('保存成功');
                             } else {
                                 this.$message.error(data.message);
                             }
