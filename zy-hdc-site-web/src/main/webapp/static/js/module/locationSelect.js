@@ -15,6 +15,8 @@ var locationSelect= {
     tempShopDistrictID: "",
     tempOfficeDistrictID: "",
 
+    isList:true,
+
     bindSingleGscope : function (districtID,gscopeObj,value) {
         var request = {"pageIndex": 1, "pageSize": 200, "districtID": districtID};
         ajaxPagingResult($, "/dictionary/gscope/list", request, function (data) {
@@ -48,7 +50,7 @@ var locationSelect= {
         })
     },
 
-    selectNameInit:function(obj){
+    init:function(obj){
         this.cityIDStr = obj.cityIDStr
         this.districtIDStr = obj.districtIDStr
         this.webDistrictIDStr = obj.webDistrictIDStr
@@ -58,11 +60,12 @@ var locationSelect= {
         this.shopZoneIDStr = obj.shopZoneIDStr
         this.officeDistrictIDStr = obj.officeDistrictIDStr
         this.officeZoneIDStr = obj.officeZoneIDStr
+        this.isList=obj.isList
     },
 
 
-    selectNameListInit: function () {
-        this.selectNameInit({
+    listInit: function () {
+        this.init({
             cityIDStr:"selectCity",
             districtIDStr:"selectDistrict",
             webDistrictIDStr:"selectWebDistrict",
@@ -72,10 +75,11 @@ var locationSelect= {
             shopZoneIDStr:"selectShopZone",
             officeDistrictIDStr:"selectOfficeDistrict",
             officeZoneIDStr:"selectOfficeZone",
+            isList:true
         })
     },
-    selectNameInfoInit: function () {
-        this.selectNameInit({
+    infoInit: function () {
+        this.init({
             cityIDStr:"cityID",
             districtIDStr:"districtID",
             webDistrictIDStr:"webDistrictID",
@@ -85,6 +89,7 @@ var locationSelect= {
             shopZoneIDStr:"shopZoneID",
             officeDistrictIDStr:"officeDistrictID",
             officeZoneIDStr:"officeZoneID",
+            isList:false
         })
     },
     bindCity: function (isCheck, value, isChange) {

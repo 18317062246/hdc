@@ -5,7 +5,7 @@ $(function () {
     verifypermissions.verifyButtonPermission("hdc.estate-big.manager.delete");
 
 	queryCommunityInfoList(null, null, renderCommunityInfoList);
-	locationSelect.selectNameListInit()
+	locationSelect.listInit()
 	locationSelect.bindCity(false,440300,true);
 	$("#btnSearch").click(function () {
 		pageIndex = 1;

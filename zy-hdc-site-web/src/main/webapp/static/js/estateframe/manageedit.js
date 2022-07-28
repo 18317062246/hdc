@@ -4,7 +4,7 @@ $(function () {
     bindPropertyUsage($(".propertyUsage"));
     bindFloorHeightType("floorHeightType");
     bindDate("#completeYear");
-    locationSelect.selectNameInfoInit()
+    locationSelect.infoInit()
     var estateID = getQueryString("estateID");
     var bigestateID = getQueryString("bigestateID");
     bindRoomNoRule("roomNoRule");
