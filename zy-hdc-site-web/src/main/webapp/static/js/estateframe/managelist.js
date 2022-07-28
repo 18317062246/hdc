@@ -4,7 +4,7 @@ $(function () {
 
     verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
     var estateID = getQueryString("estateID");
-    locationSelect.selectNameListInit()
+    locationSelect.listInit()
     locationSelect.bindCity(false,440300,true);
     bindSelectPropertyUsage("selectPropertyUsage");
     queryEstateFrameInfoList(null, null, renderEstateFrameInfoList);

@@ -93,7 +93,11 @@ public class EstateService {
     @Transactional
     public Boolean addEstate(AddEstateRequest request) {
         if (request.getModel() == null || request.getModel().getDistrictID() == 0
-                || request.getModel().getGscopeID() == 0  ||
+                || request.getModel().getGscopeID() == 0 || request.getModel().getZoneID() == 0
+                || request.getModel().getBusinessDistrictID() == 0 ||request.getModel().getShopDistrictID() == 0 ||
+                request.getModel().getShopZoneID() == 0 ||request.getModel().getOfficeDistrictID() == 0 ||
+                request.getModel().getOfficeZoneID() == 0 ||
+                request.getModel().getCityID() == 0 ||
                 request.getModel().getEstateBusinessType() == null) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }

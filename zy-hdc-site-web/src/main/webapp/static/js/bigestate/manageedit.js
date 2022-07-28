@@ -3,7 +3,7 @@ $(function () {
     verifypermissions.verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限");
     bindPropertyUsage($(".propertyUsage"));
     bindDate("#completeYear");
-    locationSelect.selectNameInfoInit()
+    locationSelect.infoInit()
     var estateID = getQueryString("estateID");
     if (estateID != null) {
         queryCommunityDetail(estateID, function (data) {
