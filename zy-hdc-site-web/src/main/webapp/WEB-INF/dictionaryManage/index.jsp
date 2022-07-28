@@ -1147,6 +1147,9 @@
             addStationFormVisible:function () {
                 this.stationForm = {
                     stationID: '',
+                    lineID: '',
+                    districtID: '',
+                    gscopeID: '',
                     sequence: 1
                 };
                 this.stationFormVisible= true;
@@ -1195,6 +1198,7 @@
             addRegionsFormVisible:function () {
                 this.regionsForm = {
                     businessDistrictID: '',
+                    zoneID: '',
                     sequence: '1'
                 };
                 this.addFormRegions = true;
@@ -1202,6 +1206,7 @@
             addBlockFormVisible:function () {
                 this.blockForm = {
                     gscopeID: '',
+                    districtID: '',
                     showInWeb: false,
                     sequence: 1
                 };
