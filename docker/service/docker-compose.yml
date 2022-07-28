@@ -15,8 +15,8 @@ services:
       DUBBO_PORT_TO_REGISTRY: ${DUBBO_PORT}
       DUBBO_PORT_TO_BIND: ${DUBBO_PORT}
       dubbo.protocol.port: ${DUBBO_PORT}
-      applicationName: ${applicationName}
-      agentId: ${agentId}
+      APPLICATIONNAME: ${APPLICATIONNAME}
+      AGENTID: ${AGENTID}
     mem_limit: 2gb
     memswap_limit: 2gb
     cpus: 3
