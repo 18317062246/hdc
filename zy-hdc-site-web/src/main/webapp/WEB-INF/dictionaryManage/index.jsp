@@ -1096,30 +1096,35 @@
 
             addOfficeDistrictFormVisible:function () {
                 this.officeDistrictForm = {
+                    officeDistrictID: '',
                     sequence: '1'
                 };
                 this.officeDistrictFormVisible = true;
             },
             addOfficeZoneFormVisible:function () {
                 this.officeZoneForm = {
+                    officeZoneID: '',
                     sequence: '1'
                 };
                 this.addFormOfficeZone = true;
             },
             addShopZoneFormVisible:function () {
                 this.shopZoneForm = {
+                    shopZoneID: '',
                     sequence: '1'
                 };
                 this.shopZoneFormVisible = true;
             },
             addShopDistrictFormVisible:function () {
                 this.shopDistrictForm = {
+                    shopDistrictID: '',
                     sequence: '1'
                 };
                 this.shopDistrictFormVisible = true;
             },
             addDistrictFormVisible:function () {
                 this.districtForm = {
+                    districtID: '',
                     showInWeb: false,
                     sequence: '1'
                 };
@@ -1127,19 +1132,21 @@
             },
             addBusinessDistrictFormVisible:function () {
                 this.businessDistrictForm = {
-                    districtTypes: [],
+                    businessDistrictID: '',
                     sequence: '1'
                 };
                 this.businessDistrictFormVisible = true;
             },
             addLineFormVisible:function () {
                 this.lineForm = {
+                    lineID: '',
                     sequence: 1
                 };
                 this.lineFormVisible = true;
             },
             addStationFormVisible:function () {
                 this.stationForm = {
+                    stationID: '',
                     sequence: 1
                 };
                 this.stationFormVisible= true;
@@ -1187,12 +1194,14 @@
             },
             addRegionsFormVisible:function () {
                 this.regionsForm = {
+                    businessDistrictID: '',
                     sequence: '1'
                 };
                 this.addFormRegions = true;
             },
             addBlockFormVisible:function () {
                 this.blockForm = {
+                    gscopeID: '',
                     showInWeb: false,
                     sequence: 1
                 };
