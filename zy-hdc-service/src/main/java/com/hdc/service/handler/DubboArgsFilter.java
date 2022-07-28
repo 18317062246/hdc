@@ -125,6 +125,8 @@ public class DubboArgsFilter implements Filter {
                 Throwable exception = result.getException();
                 ErrorLogPo po = new ErrorLogPo();
                 po.setException(exception.getMessage());
+
+
                 StringBuilder builder = new StringBuilder();
                 for (StackTraceElement info : exception.getStackTrace()) {
                     builder.append(info.toString() + "\r\n");
@@ -136,7 +138,12 @@ public class DubboArgsFilter implements Filter {
                     po.setRequest("不可识别");
                 }
                 po.setOperationName(serviceInterface + "." + methodName);
-                errorLogService.addErrorLog(po);
+                try {
+                    //正常返回的验证异常不纪录
+                    Integer.parseInt(po.getException());
+                } catch (Exception ex2) {
+                    errorLogService.addErrorLog(po);
+                }
             }
         } catch (Exception ex1) {
             log.error("addErrorLog" + ex1.getMessage());
