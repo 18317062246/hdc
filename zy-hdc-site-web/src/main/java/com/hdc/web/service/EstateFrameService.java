@@ -334,6 +334,12 @@ public class EstateFrameService {
         return result;
     }
 
+    public DataResult<Boolean> batchGenerateBuildingFloor(BatchGenerateBuildingFloorRequest request){
+        DataResult<Boolean> result = new DataResult<>();
+        result= buildingFloorDubboService.batchGenerateBuildingFloor(request);
+        return result;
+    }
+
     public  DataResult<Boolean> batchTransferHouse(BatchTransferHouseRequest request) {
         DataResult<Boolean> result = new DataResult<>();
         //result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_BATCHTRANSFERHOUSE, request, result.getClass());

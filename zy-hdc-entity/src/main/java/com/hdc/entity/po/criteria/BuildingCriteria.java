@@ -44,6 +44,6 @@ public class BuildingCriteria extends BaseCriteria implements Serializable {
     public String orderBySQL=orderBySQL();
     @Override
     public String orderBySQL() {
-        return "[BuildingName] ASC";
+            return "[CreateTime] DESC";
     }
 }

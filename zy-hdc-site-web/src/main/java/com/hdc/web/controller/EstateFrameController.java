@@ -185,6 +185,12 @@ public class EstateFrameController {
         return dataResult;
     }
 
+    @PostMapping("/building/floor/batchgenerate")
+    @ResponseBody
+    public DataResult<Boolean> batchGenerateBuildingFloor(@RequestBody BatchGenerateBuildingFloorRequest request) {
+        return estateFrameService.batchGenerateBuildingFloor(request);
+    }
+
     @PostMapping("/room/transfer")
     @ResponseBody
     public DataResult<Boolean> batchTransferHouse(@RequestBody BatchTransferHouseRequest request) {

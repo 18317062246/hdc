@@ -82,6 +82,9 @@ public class GenerateBuildingFloorPo implements Serializable {
      * 空调费
      **/
     public String airFeeDesc;
+
+    public Integer airFeeType;
+
     /**
      * 楼层描述
      **/
