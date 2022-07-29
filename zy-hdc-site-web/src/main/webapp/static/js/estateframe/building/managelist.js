@@ -1423,7 +1423,7 @@ $(function () {
                 $("#selectPropertyUsage").val(data.result.propertyUsage);
                 $("#selectEstateBusinessType").val(data.result.estateBusinessType);
                 $('#isOnlyRent').prop("checked", data.result.isOnlyRent);
-                /* $('#noPublic').prop("checked", data.result.noPublic);*/
+                $('#noPublic').prop("checked", data.result.noPublic);
                 $("#floorDESC").val(data.result.floorDESC);
                 layui.use('form', function () {
                     var $ = layui.jquery,
@@ -1468,6 +1468,12 @@ $(function () {
                     }
                     else{
                         data.field["isOnlyRent"]=false;
+                    }
+                    if(data.field["noPublic"]=="on"){
+                        data.field["noPublic"]=true;
+                    }
+                    else{
+                        data.field["noPublic"]=false;
                     }
                     buttonConfirmAjax($("#editBuildingFloorDetail"), function (callback) {
                         queryBuildingFloorDetail(floorID, function (qdata) {
@@ -1534,9 +1540,17 @@ $(function () {
                     else{
                         data.field["isOnlyRent"]=false;
                     }
+                    if(data.field["noPublic"]=="on"){
+                        data.field["noPublic"]=true;
+                    }
+                    else{
+                        data.field["noPublic"]=false;
+                    }
+
+                    //data.field["totalFloors"]=data.field["endFloor"]-data.field["startFloor"]+1;
                     console.log(data.field)
                     buttonConfirmAjax($("#addBuildingFloorDetail"), function (callback) {
-                        ajaxDataResult($, "/estateframe/building/floor/detail/edit", {"model":data.field}, function (data) {
+                        ajaxDataResult($, "/estateframe/building/floor/batchgenerate", {"model":data.field}, function (data) {
                             callback(data);
                             queryBuildingFloorList(null, null, renderBuildingFloorList);
                             layer.close(index);

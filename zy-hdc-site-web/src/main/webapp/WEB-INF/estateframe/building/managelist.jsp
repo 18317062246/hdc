@@ -884,7 +884,7 @@
                                             <th>楼层</th>
                                             <th>物业用途</th>
                                             <th>描述</th>
-<%--                                            <th>禁止放盘</th>--%>
+                                            <th>禁止放盘</th>
                                             <th>只租不售</th>
                                             <th>房号规则</th>
                                             <th>操作</th>
@@ -913,9 +913,9 @@
 <script type="text/x-jquery-tmpl" class="tableEditHtml">
                             <form class="layui-form layui-form-pane" action="" style="margin-left: 60px;margin-top: 20px;">
                                 <div class="CheckBox">
-<%--                                    <div class="CheckBox-one">
+                                    <div class="CheckBox-one">
                                         <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary" checked/>
-                                    </div>--%>
+                                    </div>
 
                                     <div class="CheckBox-two">
                                         <input type="checkbox" id="isOnlyRent" title="只租不售" name="isOnlyRent" lay-filter="isOnlyRent" lay-skin="primary" />
@@ -969,10 +969,10 @@
 <script type="text/x-jquery-tmpl" class="addEstateHtml">
                             <form class="layui-form layui-form-pane" action="" style="margin: 10px auto;width: 334px;">
                                 <div class="CheckBox">
-<%--                                    <div class="CheckBox-one">
+                                    <div class="CheckBox-one">
                                         <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary"
                                                checked/>
-                                    </div>--%>
+                                    </div>
 
                                     <div class="CheckBox-two">
                                         <input type="checkbox" id="isOnlyRent" title="只租不售" name="isOnlyRent" lay-filter="isOnlyRent" lay-skin="primary"
@@ -984,10 +984,16 @@
                                         <div class="layui-inline inputWidth">
                                             <p>生成楼层</p>
                                             <span>（必填）</span>
-                                            <div class="inputBoxTwo">
+<%--                                            <div class="inputBoxTwo">
                                                 <input type="text" placeholder="" class="layui-input inputStyle" lay-verify="number" id="floorName" name="floorName"/>
                                                 <p class="square">层</p>
+                                            </div>--%>
+                                            <div style="display: flex;">
+                                                <input type="text" style="width:140px !important" placeholder="起始楼层" class="layui-input inputStyle" lay-verify="number" id="startFloor" name="startFloor"/>
+                                                <input type="text" style="width:140px !important" placeholder="结束楼层" class="layui-input inputStyle" lay-verify="number" id="totalFloors" name="totalFloors"/>
                                             </div>
+
+
                                         </div>
                                     </div>
                                     <div class="inputBox-two" >
@@ -1109,7 +1115,7 @@
                                 <td>{{= floor}}</td>
                                 <td>{{= propertyUsage}}</td>
                                 <td>{{= floorDESC}}</td>
-<%--                                <td>{{= noPublic}}</td>--%>
+                                <td>{{= noPublic}}</td>
                                 <td>{{= isOnlyRent}}</td>
                                 <td>{{= roomNoRule}}</td>
                                 <td class="nowarp">
