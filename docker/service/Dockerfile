@@ -19,6 +19,6 @@ ENV APOLLO_META ""
 ENV appPort 0
 ENV JAVA_OPTS ""
 ENV JMX_OPTS ""
-ENV applicationName ""
-ENV agentId ""
-ENTRYPOINT ["sh","-c","java $JAVA_OPTS $JMX_OPTS -Dpinpoint.applicationName=${applicationName} -Dpinpoint.container -Dpinpoint.agentId=${agentId} -Djava.security.egd=file:/dev/./urandom -jar /zy-hdc-service.jar --apollo.meta=${APOLLO_META} --apollo.bootstrap.enabled=true --app.id=${appId} --server.port=${appPort}"]
+ENV APPLICATIONNAME ""
+ENV AGENTID ""
+ENTRYPOINT ["sh","-c","java $JAVA_OPTS $JMX_OPTS -Dpinpoint.applicationName=${APPLICATIONNAME} -Dpinpoint.container -Dpinpoint.agentId=${AGENTID} -Djava.security.egd=file:/dev/./urandom -jar /zy-hdc-service.jar --apollo.meta=${APOLLO_META} --apollo.bootstrap.enabled=true --app.id=${appId} --server.port=${appPort}"]
