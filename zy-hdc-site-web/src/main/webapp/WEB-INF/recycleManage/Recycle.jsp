@@ -65,7 +65,7 @@
 
                             <el-row type="flex" style="padding: 10px 0;">
                                 <el-col :span="6">
-                                    <div style="display: inline-block;width: 300px;">
+                                    <div style="display: inline-block;">
                                         <el-select
                                                 size="mini"
                                                 v-model="estateNameMatch"
@@ -82,12 +82,10 @@
                                                     :value="obj.estateName">
                                             </el-option>
                                         </el-select>
-
-<%--                                        <el-input placeholder="请输入楼盘名称" v-model="estateNameMatch" size="mini"></el-input>--%>
                                     </div>
                                 </el-col>
                                 <el-col :span="6">
-                                    <div style="display: inline-block;width: 300px;">
+                                    <div style="display: inline-block;">
                                         <el-select
                                                 size="mini"
                                                 v-model="buildingNameMatch"
@@ -104,11 +102,10 @@
                                                     :value="obj.buildingName">
                                             </el-option>
                                         </el-select>
-<%--                                        <el-input placeholder="请输入栋座单元" v-model="buildingNameMatch" size="mini"></el-input>--%>
                                     </div>
                                 </el-col>
                                 <el-col :span="6">
-                                    <div style="display: inline-block;width: 300px;">
+                                    <div style="display: inline-block;">
                                         <el-select
                                                 size="mini"
                                                 v-model="roomNoMatch"
@@ -125,7 +122,6 @@
                                                     :value="obj.roomNo">
                                             </el-option>
                                         </el-select>
-<%--                                        <el-input placeholder="请输入房间号" v-model="roomNoMatch" size="mini"></el-input>--%>
                                     </div>
                                 </el-col>
                                 <el-col :span="6">
@@ -250,7 +246,6 @@
         mounted() {
             this.searchRecycleBinApi()
             this.initSelect1()
-            // this.initSelect2()
             getNavigationForAPlus().then(res=>{
                 this.menus =res
             });
@@ -306,7 +301,7 @@
                             response => {
                                 const data = response.data;
                                 if (data.resultNo == 0){
-                                    this.estateList = this.unique(data.result, "estateName");
+                                    this.estateList = this.unique(data.result.list, "estateName");
                                 } else {
                                     this.$message.error(data.message);
                                 }
@@ -339,7 +334,7 @@
                             response => {
                                 const data = response.data;
                                 if (data.resultNo == 0){
-                                    this.buildingList = this.unique(data.result, "buildingName");
+                                    this.buildingList = this.unique(data.result.list, "buildingName");
                                 } else {
                                     this.$message.error(data.message);
                                 }
@@ -373,7 +368,7 @@
                             response => {
                                 const data = response.data;
                                 if (data.resultNo == 0){
-                                    this.rooms = this.unique(data.result, "roomNo");
+                                    this.rooms = this.unique(data.result.list, "roomNo");
                                 } else {
                                     this.$message.error(data.message);
                                 }
@@ -418,9 +413,13 @@
                 const url = '/recyclebin/searchRecycleBins';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data;
-                        this.RecycleTableData = result.result;
-                        this.RecycleTotal = result.total;
+                        const r = response.data;
+                        if (r.resultNo == 0) {
+                            this.RecycleTableData = r.result.list;
+                            this.RecycleTotal = r.result.total;
+                        } else {
+                            this.$message.error(r.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -445,7 +444,12 @@
                 const url = '/dictionary/district/list';
                 axios.post(url, datas1).then(
                     response => {
-                        this.districts = response.data.data;
+                        const r = response.data;
+                        if (r.resultNo == 0) {
+                            this.districts = r.data;
+                        } else {
+                            this.$message.error(r.message);
+                        }
                     }
                 ).catch(
                     response => {
@@ -462,7 +466,7 @@
                 const url = '/dictionary/businessZone/list';
                 axios.post(url, datas1).then(
                     response => {
-                        this.zones = response.data.data;
+                        this.zones = response.data.result;
                     }
                 ).catch(
                     response => {
@@ -508,9 +512,13 @@
                 const url = '/recyclebin/searchRecycleBins';
                 axios.post(url, datas).then(
                     response => {
-                        const result = response.data;
-                        this.RecycleTableData = result.result;
-                        this.RecycleTotal = result.total;
+                        const r = response.data;
+                        if (r.resultNo == 0) {
+                            this.RecycleTableData = r.result.list;
+                            this.RecycleTotal = r.result.total;
+                        } else {
+                            this.$message.error(r.message);
+                        }
                     }
                 ).catch(
                     response => {
