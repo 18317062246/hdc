@@ -12,9 +12,9 @@ import java.util.UUID;
 @Data
 public class SearchRecycleBinRequest extends BaseSearch implements Serializable {
     /**
-     * 行政区id
+     * 住宅战区
      **/
-    public Integer districtId;
+    public Integer businessDistrictId;
 
     /**
      * 片区id

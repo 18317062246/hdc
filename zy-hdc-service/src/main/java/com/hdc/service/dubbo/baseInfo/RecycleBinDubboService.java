@@ -27,6 +27,7 @@ public class RecycleBinDubboService implements IRecycleBinDubboService {
     /**
      * 回收站搜索
      */
+    @Override
     public DataResult<PageInfo<RecycleBinPo>> searchRecycleBin(SearchRecycleBinRequest request) {
         if (aPermissionService.verifyPermissions("nav.hdc.recycle-bin") == false) {
             throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
@@ -37,6 +38,7 @@ public class RecycleBinDubboService implements IRecycleBinDubboService {
     /**
      * 回收站搜索
      */
+    @Override
     public DataResult<List<RecycleBinPo>> searchRecycleBins(SearchRecycleBinRequest request) {
         List<RecycleBinPo> recycleBinPos = recycleBinService.searchRecycleBins(request);
         DataResult<List<RecycleBinPo>> result = DataResult.Success(recycleBinPos);
@@ -47,6 +49,7 @@ public class RecycleBinDubboService implements IRecycleBinDubboService {
     /**
      * 批量删除房源
      */
+    @Override
     public DataResult<Integer> batchDeleteHouse(BatchDeleteHouseRequest request) {
         if (aPermissionService.verifyPermissions("hdc.recycle-bin.house.delete") == false) {
             throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
@@ -57,6 +60,7 @@ public class RecycleBinDubboService implements IRecycleBinDubboService {
     /**
      * 批量恢复房源
      */
+    @Override
     public DataResult<Integer> batchRestoreHouse(BatchRestoreHouseRequest request) {
         if (aPermissionService.verifyPermissions("hdc.recycle-bin.house.recovery") == false) {
             throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());

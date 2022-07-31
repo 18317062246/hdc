@@ -34,14 +34,14 @@ public class RecycleBinPo implements Serializable {
     public String estateCode;
 
     /**
-     * 行政区id
+     * 住宅战区
      **/
-    public Integer districtID;
+    public Integer businessDistrictId;
 
     /**
      * 行政区名字
      **/
-    public String districtName;
+    public String businessDistrictName;
 
     /**
      * 地理片区id

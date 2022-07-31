@@ -20,11 +20,15 @@
                         <div class="app-main-head">
                             <el-row type="flex">
                                 <el-col :span="4">
-                                    <el-select size="mini" clearable placeholder="行政区" v-model="districtId" @change="initSelect2">
-                                        <el-option v-for="obj1 in districts"
-                                                   :value="obj1.districtID"
-                                                   :label="obj1.districtName"
-                                                   :key="obj1.districtID">
+                                    <el-select size="mini" clearable
+                                               placeholder="住宅战区"
+                                               v-model="businessDistrictId"
+                                               @change="initSelect2">
+                                        <el-option v-for="item in districtDistrictOptions"
+                                                   :key="item.businessDistrictID"
+                                                   :label="item.businessDistrictName"
+                                                   :value="item.businessDistrictID">
+
                                         </el-option>
                                     </el-select>
                                 </el-col>
@@ -32,12 +36,8 @@
                                     <el-select
                                             size="mini"
                                             v-model="zoneId"
-                                            filterable
-                                            remote
-                                            reserve-keyword
-                                            placeholder="住宅片区"
-                                            :remote-method="remoteZoneMethod"
-                                            :loading="loading" >
+                                            clearable
+                                            placeholder="住宅片区">
                                         <el-option
                                                 v-for="obj in zones"
                                                 :key="obj.zoneID"
@@ -140,10 +140,9 @@
                                     style="width: 100%"
                                     size="mini"
                                     @selection-change="handleSelectionChange"
-                                    ref="registTable"
-                            >
+                                    ref="registTable">
                                 <el-table-column type="selection" width="55" align="center"> </el-table-column>
-                                <el-table-column prop="districtName" label="行政区"></el-table-column>
+                                <el-table-column prop="businessDistrictName" label="住宅战区"></el-table-column>
                                 <el-table-column prop="zoneName" label="住宅片区"></el-table-column>
                                 <el-table-column prop="houseCode" label="房源编号">
                                     <template slot-scope="scope">
@@ -220,10 +219,10 @@
                 zoneId:'',
                 marketLevel:'',
                 estateNameMatch:'',
-                districtId:'',
+                businessDistrictId:'',
                 aplusId:'',
                 buildingNameMatch:'',
-                districts:[],
+                districtDistrictOptions:[],
                 zones:[],
                 estateList:[],
                 buildingList:[],
@@ -245,45 +244,13 @@
         },
         mounted() {
             this.searchRecycleBinApi()
-            this.initSelect1()
+            this.getAllBusinessDistrict()
             getNavigationForAPlus().then(res=>{
                 this.menus =res
             });
         },
 
         methods: {
-            //住宅片区下拉使用，只显示20条
-            remoteZoneMethod(query) {
-                if (query !== '') {
-                    this.loading = true;
-                    setTimeout(() => {
-                        this.loading = false;
-                        let datas = {
-                            zoneNameMatch: query.trim(),
-                            pageIndex: 1,
-                            pageSize: 20
-                        }
-                        // 发ajax请求，用以获取数据
-                        const url = '/dictionary/businessZone/list';
-                        axios.post(url, datas).then(
-                            response => {
-                                const data = response.data;
-                                if (data.resultNo == 0){
-                                    this.zones = data.data;
-                                } else {
-                                    this.$message.error(data.message);
-                                }
-                            }
-                        ).catch(
-                            response => {
-                                this.$message.error('请求失败');
-                            },
-                        );
-                    }, 200);
-                } else {
-                    this.zones = [];
-                }
-            },
             //楼盘下拉使用，只显示20条
             remoteEstateMethod(query) {
                 if (query !== '') {
@@ -394,8 +361,8 @@
                 if(this.buildingNameMatch != null && this.buildingNameMatch != ''){
                     datas.buildingNameMatch=this.buildingNameMatch
                 }
-                if(this.districtId != null && this.districtId != ''){
-                    datas.districtId=this.districtId
+                if(this.businessDistrictId != null && this.businessDistrictId != ''){
+                    datas.businessDistrictId=this.businessDistrictId
                 }
                 if(this.estateNameMatch != null && this.estateNameMatch != ''){
                     datas.estateNameMatch=this.estateNameMatch
@@ -431,42 +398,48 @@
             resetRecycleLogForm() {
                 this.aplusId = '';
                 this.buildingNameMatch = '';
-                this.districtId = '';
+                this.businessDistrictId = '';
                 this.estateNameMatch = '';
                 this.marketLevel = '';
                 this.roomNoMatch = '';
                 this.zoneId = '';
                 this.searchRecycleBinApi();
             },
-            initSelect1(){
-                let datas1 = {"pageIndex": 0,"pageSize":1000};
-                // 发ajax请求，用以获取数据
-                const url = '/dictionary/district/list';
-                axios.post(url, datas1).then(
+
+            getAllBusinessDistrict() {
+                let datas = {
+                    businessDistrictName: ''
+                }
+                const url = '/dictionarymanage/district/getAllBusinessDistrict';
+                axios.post(url, datas).then(
                     response => {
-                        const r = response.data;
-                        if (r.resultNo == 0) {
-                            this.districts = r.data;
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.districtDistrictOptions = data.result
                         } else {
-                            this.$message.error(r.message);
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        alert('接口请求失败');
                     },
                 );
             },
+
             handleSelectionChange(val) {
                 this.multipleSelection = val;
             },
-            initSelect2(){
-                let datas1 = { "pageIndex": 0,"pageSize":1000,"businessDistrictID":this.districtId};
+            initSelect2() {
+                let datas1 = { "pageIndex": 0,"pageSize":1000,"businessDistrictID":this.businessDistrictId};
                 // 发ajax请求，用以获取数据
                 const url = '/dictionary/businessZone/list';
                 axios.post(url, datas1).then(
                     response => {
-                        this.zones = response.data.result;
+                        const r = response.data;
+                        if (r.resultNo == 0) {
+                            this.zones = r.data
+                        }
                     }
                 ).catch(
                     response => {
@@ -477,15 +450,8 @@
             //请求列表数据接口
             searchRecycleBinApi() {
                 let datas = {
-                    // aplusId: this.aplusId,
                     pageIndex: this.currentPage,
-                    pageSize: this.pageSize,
-                    // buildingNameMatch:this.buildingNameMatch,
-                    // districtId:this.districtId,
-                    // estateNameMatch:this.estateNameMatch,
-                    // marketLevel:this.marketLevel,
-                    // roomNoMatch:this.roomNoMatch,
-                    // zoneId:this.zoneId
+                    pageSize: this.pageSize
                 }
                 if(this.aplusId != null && this.aplusId != ''){
                     datas.aplusId=this.aplusId
@@ -493,8 +459,8 @@
                 if(this.buildingNameMatch != null && this.buildingNameMatch != ''){
                     datas.buildingNameMatch=this.buildingNameMatch
                 }
-                if(this.districtId != null && this.districtId != ''){
-                    datas.districtId=this.districtId
+                if(this.businessDistrictId != null && this.businessDistrictId != ''){
+                    datas.businessDistrictId=this.businessDistrictId
                 }
                 if(this.estateNameMatch != null && this.estateNameMatch != ''){
                     datas.estateNameMatch=this.estateNameMatch

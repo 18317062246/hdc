@@ -26,8 +26,8 @@
     </sql>
     <sql id="searchByCriteriaWhere">
         <where>
-            <if test="districtId != null and districtId > 0">
-                AND R.DistrictID =#{districtId}
+            <if test="businessDistrictId != null and businessDistrictId > 0">
+                AND R.BusinessDistrictID =#{businessDistrictId}
             </if>
             <if test="zoneId != null and zoneId > 0">
                 AND R.ZoneID =#{zoneId}
@@ -66,7 +66,7 @@
     <select id="searchByCriterias" parameterType="com.hdc.entity.po.criteria.RecycleBinCriteria" resultType="com.hdc.entity.po.baseInfo.RecycleBinPo">
         EXEC [dbo].[SP_HDC_GET_EST_House]
         <if test="districtId != null">
-            @DistrictID = #{districtId},
+            @BusinessDistrictID = #{businessDistrictId},
         </if>
 
         <if test="zoneId != null">
