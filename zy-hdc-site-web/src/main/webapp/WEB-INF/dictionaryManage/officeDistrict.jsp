@@ -34,8 +34,16 @@
                     :current-page="officeDistrictCurrentPage"
                     :page-sizes="[20, 30, 40, 50]"
                     :page-size="officeDistrictPageSize"
-                    layout="total, sizes, prev, pager, next, jumper"
+                    layout="total, sizes, prev, pager, next, slot"
                     :total="officeDistrictTotal">
+                     <span class="el-pagination__jump">前往
+                            <div class="el-input el-pagination__editor is-in-pagination"><!---->
+                                <input type="number" autocomplete="off" min="1" v-model.number="officeDistrictToCurrentPage"  max="100" class="el-input__inner">
+
+                            </div>页
+                     </span>
+                <el-button  size="mini" type="primary" plain  @click=" officeDistrictCurrentChange(officeDistrictToCurrentPage)"  >确定</el-button>
+
             </el-pagination>
         </el-footer>
     </div>

@@ -74,21 +74,27 @@
                 districtTypes: [],
                 activeName: 'businessDistrict',
                 currentPage: 1,  // 住宅战区当前页码
+                toCurrentPage: 1,  // 去往哪一页
                 pageSize: 20,  // 住宅战区每页显示的行数
                 districtCurrentPage: 1,  // 行政区区当前页码
+                districtToCurrentPage: 1,  // 去往哪一页
                 districtPageSize: 20,  // 行政区区每页显示的行数
                 districtTotal: 0,
                 officeDistrictCurrentPage: 1,  // 写字楼战区战区当前页码
+                officeDistrictToCurrentPage: 1,  // 去往哪一页
                 officeDistrictPageSize: 20,  // 写字楼战区战区每页显示的行数
                 officeDistrictTotal: 0,
                 shopDistrictCurrentPage: 1,  // 工商铺战区战区当前页码
+                shopDistrictToCurrentPage: 1,  // 去往哪一页
                 shopDistrictPageSize: 20,  // 工商铺战区战区每页显示的行数
                 shopDistrictTotal: 0,
                 businessDistrictTotal: 0,
                 blockCurrentPage: 1,  // 板块当前页码
+                blockToCurrentPage: 1,  // 去往哪一页
                 blockPageSize: 20,  // 板块每页显示的行数
                 blockTotal: 0,
                 stationCurrentPage: 1,  // 地铁站点当前页码
+                stationToCurrentPage: 1,  // 去往哪一页
                 stationPageSize: 20,  // 地铁站点每页显示的行数
                 stationTotal: 0,
                 storeTotal: 0,
@@ -113,6 +119,7 @@
                 itemIdList: [] , //需要删除的枚举项id列表
                 // 住宅片区
                 regionsCurrentPage: 1,  // 当前页码
+                regionsToCurrentPage: 1,  // 去往哪一页
                 regionsPageSize: 20,  // 每页显示的行数
                 regionsTotal: 0, // 总数量
                 regionsSelectQ: 'dlPq',
@@ -128,6 +135,7 @@
                 officeDistrictNameMatch: '',
                 // 写字楼片区
                 officeZoneCurrentPage: 1,  // 当前页码
+                officeZoneToCurrentPage: 1,  // 去往哪一页
                 officeZonePageSize: 20,  // 每页显示的行数
                 officeZoneTotal: 0, // 总数量
                 // 工商铺
@@ -137,9 +145,11 @@
                 shopDistrictNameMatch: '',
                 // 工商铺片区
                 shopZoneCurrentPage: 1,  // 当前页码
+                shopZoneToCurrentPage: 1,  // 去往哪一页
                 shopZonePageSize: 20,  // 每页显示的行数
                 shopZoneTotal: 0, // 总数量
                 lineCurrentPage: 1,  // 地铁线路当前页码
+                lineToCurrentPage: 1,  // 去往哪一页
                 linePageSize: 20,  // 地铁线路每页显示的行数
                 lineTotal: 0, // 地铁线路总数量
                 // 版块
@@ -848,7 +858,8 @@
             },
             // current-change	currentPage 改变时会触发	当前页currentPage
             handleCurrentChange: function (currentPage) {
-                this.districtCurrentPage = currentPage
+                this.districtCurrentPage = currentPage;
+                this.districtToCurrentPage = currentPage;
                 this.searchDistrictApi();
             },
             businessDistrictSizeChange: function (size) {
@@ -856,7 +867,8 @@
                 this.searchBusinessDistrictApi();
             },
             businessDistrictCurrentChange: function (currentPage) {
-                this.currentPage = currentPage
+                this.currentPage = currentPage;
+                this.toCurrentPage= currentPage;
                 this.searchBusinessDistrictApi();
             },
             /**
@@ -872,7 +884,8 @@
              * @param currentPage
              */
             redionsCurrentChange: function (currentPage) {
-                this.regionsCurrentPage = currentPage
+                this.regionsCurrentPage = currentPage;
+                this.regionsToCurrentPage = currentPage;
                 this.searchRegionsApi();
             },
 
@@ -881,7 +894,8 @@
                 this.searchOfficeDistrictApi();
             },
             officeDistrictCurrentChange: function (currentPage) {
-                this.officeDistrictCurrentPage = currentPage
+                this.officeDistrictCurrentPage = currentPage;
+                this.officeDistrictToCurrentPage = currentPage;
                 this.searchOfficeDistrictApi();
             },
             /**
@@ -919,7 +933,8 @@
                 this.searchShopZoneApi();
             },
             shopZoneCurrentChange: function (currentPage) {
-                this.shopZoneCurrentPage = currentPage
+                this.shopZoneCurrentPage = currentPage;
+                this.shopZoneToCurrentPage = currentPage;
                 this.searchShopZoneApi();
             },
             blockSizeChange: function (size) {
@@ -927,7 +942,8 @@
                 this.searchBlockApi();
             },
             blockCurrentChange: function (currentPage) {
-                this.blockCurrentPage = currentPage
+                this.blockCurrentPage = currentPage;
+                this.blockToCurrentPage = currentPage;
                 this.searchBlockApi();
             },
             lineSizeChange: function (size) {
@@ -935,7 +951,8 @@
                 this.searchLineApi();
             },
             lineCurrentChange: function (currentPage) {
-                this.lineCurrentPage = currentPage
+                this.lineCurrentPage = currentPage;
+                this.lineToCurrentPage = currentPage;
                 this.searchLineApi();
             },
             stationSizeChange: function (size) {
@@ -943,7 +960,8 @@
                 this.searchStationApi();
             },
             stationCurrentChange: function (currentPage) {
-                this.stationCurrentPage = currentPage
+                this.stationCurrentPage = currentPage;
+                this.stationToCurrentPage = currentPage;
                 this.searchStationApi();
             },
             storeSizeChange: function (size) {
@@ -951,7 +969,8 @@
                 this.searchStoreApi();
             },
             storeCurrentChange: function (currentPage) {
-                this.currentPage = currentPage
+                this.currentPage = currentPage;
+                this.toCurrentPage = currentPage;
                 this.searchStoreApi();
             },
             // 官网显示格式化显示
