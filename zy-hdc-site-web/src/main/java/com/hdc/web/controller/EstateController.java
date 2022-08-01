@@ -87,13 +87,6 @@ public class EstateController {
 
     @GetMapping("index")
     public String index(Model model) {
-        GetAllDistrictRequest request = new GetAllDistrictRequest();
-        request.setDistrictNameMatch("");
-        DataResult<List<DistrictPo>> dataResult = districtDubboService.getAllDistrict(request);
-        model.addAttribute("districtViewModel", dataResult.getResult());
-        SearchLineRequest searchLineRequest = new SearchLineRequest();
-        DataResult<List<LinePo>> linePos = lineDubboService.searchLine(searchLineRequest);
-        model.addAttribute("linePos", linePos.getResult());
         model.addAttribute("cityValue", appConfig.getCityInfoId());
         return "houseManage/index";
     }
