@@ -28,7 +28,7 @@ public class BuildingController {
     @RequestMapping("/manage/list")
     public String buildingmanagelist(Model output) {
         output.addAttribute("Title","楼盘框架栋座列表");
-        return "estateframe/building/managelist";
+        return "building/managelist";
     }
 
     @PostMapping("/batchlock")

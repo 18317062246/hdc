@@ -91,7 +91,7 @@ public class HouseController {
     @RequestMapping("/manage/list")
     public String buildingroommanagelist(Model output) {
         output.addAttribute("Title","销控列表");
-        return "estateframe/building/room/managelist";
+        return "room/managelist";
     }
 
     @PostMapping("/groupbyfloor/list")

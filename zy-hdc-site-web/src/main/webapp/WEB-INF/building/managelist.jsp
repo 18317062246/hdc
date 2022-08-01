@@ -3,19 +3,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <jsp:include page="../../include/headNew.jsp"/>
-    <jsp:include page="../../include/common.jsp"/>
-    <link rel="stylesheet" type="text/css" href="/static/css/estateframe/building/managelist.css"/>
-    <script type="text/javascript" src="/static/js/estateframe/building/managelist.js"></script>
+    <jsp:include page="../include/headNew.jsp"/>
+    <jsp:include page="../include/common.jsp"/>
+    <link rel="stylesheet" type="text/css" href="/static/css/building/managelist.css"/>
+    <script type="text/javascript" src="/static/js/building/managelist.js"></script>
 
 
 </head>
 <body>
 <div id="building">
     <el-container>
-        <jsp:include page="../../include/header.jsp"/>
+        <jsp:include page="../include/header.jsp"/>
         <el-container>
-            <jsp:include page="../../include/aside.jsp"/>
+            <jsp:include page="../include/aside.jsp"/>
             <el-container>
                 <div class="layui-body" style="left: 0px">
                     <div class="BuildingP">
