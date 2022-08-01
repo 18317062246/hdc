@@ -530,8 +530,14 @@
                                                 :current-page="currentPage"
                                                 :page-sizes="[5, 10]"
                                                 :page-size="pageSize"
-                                                layout="total, sizes, prev, pager, next, jumper"
+                                                layout="total, sizes, prev, pager, next, slot"
                                                 :total="buildingPoTotal">
+                                            <span class="el-pagination__jump">前往
+                                                <div class="el-input el-pagination__editor is-in-pagination">
+                                                    <input type="number" v-model.number="toCurrentPage" class="el-input__inner">
+                                                </div>页
+                                            </span>
+                                            <el-button  size="mini" type="primary" plain  @click="handleCurrentBuildingChange(toCurrentPage)">确定</el-button>
                                         </el-pagination>
                                     </el-footer>
                                 </el-tab-pane>
@@ -1058,6 +1064,7 @@
                 estateSchoolVisible: false,
                 currentPage: 1,  // 当前页码
                 pageSize: 5,  // 每页显示的行数
+                toCurrentPage: 1,  // 去往哪一页
                 buildingPoTotal: 0,
                 estateId: ${estateId},
                 isImage: ${isImage},
@@ -2727,7 +2734,8 @@
                 this.searchBuildingApi();
             },
             handleCurrentBuildingChange: function (currentPage) {
-                this.currentPage = currentPage
+                this.toCurrentPage = currentPage;
+                this.currentPage = currentPage;
                 console.log(this.currentPage) // 点击第几页
                 this.searchBuildingApi();
             },

@@ -57,9 +57,11 @@
                                 </el-col>
                                 <el-col :span="4">
                                     <el-select size="mini" clearable placeholder="地铁线路" v-model="lineID">
-                                        <c:forEach items="${linePos}" var="linePo">
-                                            <el-option value="${linePo.lineID}" label="${linePo.lineName}"></el-option>
-                                        </c:forEach>
+                                        <el-option v-for="item in lineOptions"
+                                                   :key="item.lineID"
+                                                   :label="item.lineName"
+                                                   :value="item.lineID">
+                                        </el-option>
                                     </el-select>
                                 </el-col>
                             </el-row>
@@ -126,8 +128,14 @@
                             :current-page="currentPage"
                             :page-sizes="[20, 30, 40, 50]"
                             :page-size="pageSize"
-                            layout="total, sizes, prev, pager, next, jumper"
+                            layout="total, sizes, prev, pager, next, slot"
                             :total="estateTotal">
+                        <span class="el-pagination__jump">前往
+                            <div class="el-input el-pagination__editor is-in-pagination">
+                                <input type="number" v-model.number="toCurrentPage" class="el-input__inner">
+                            </div>页
+                        </span>
+                        <el-button  size="mini" type="primary" plain  @click="handleCurrentEstateChange(toCurrentPage)">确定</el-button>
                     </el-pagination>
                 </el-footer>
 
@@ -184,6 +192,7 @@
                 estateImages: [],
                 menus: [],
                 srcList: [],
+                lineOptions: [],
                 estateImageVisible: false,
                 districtID: '',
                 gscopeID: '',
@@ -193,6 +202,7 @@
                 loading: false,
                 currentPage: 1,  // 当前页码
                 pageSize: 20,  // 每页显示的行数
+                toCurrentPage: 1,  // 去往哪一页
                 estateTableData: [],
                 estateTotal: 0,
                 pickedIndex: 1,
@@ -216,12 +226,34 @@
             this.searchCityList();
             this.searchPropertyUsage();
             this.getAllBusinessDistrict();
+            this.getAllLines();
             this.getAllDistrict();
             getNavigationForAPlus().then(res=>{
                 this.menus =res
             });
         },
         methods: {
+            getAllLines() {
+                let datas = {
+
+                }
+                const url = '/dictionarymanage/line/searchLine';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        if (data.resultNo == 0) {
+                            this.lineOptions = data.result
+                        } else {
+                            this.$message.error(data.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        alert('接口请求失败');
+                    },
+                );
+            },
+
             getAllDistrict() {
                 let datas = {
                     districtNameMatch: ''
@@ -341,7 +373,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -358,7 +390,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -401,7 +433,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -442,7 +474,8 @@
                 this.searchEstateApi();
             },
             handleCurrentEstateChange: function (currentPage) {
-                this.currentPage = currentPage
+                this.currentPage = currentPage;
+                this.toCurrentPage = currentPage;
                 console.log(this.currentPage) // 点击第几页
                 this.searchEstateApi();
             },

@@ -101,8 +101,14 @@
                             :current-page="currentPage"
                             :page-sizes="[20, 30, 40, 50]"
                             :page-size="pageSize"
-                            layout="total, sizes, prev, pager, next, jumper"
+                            layout="total, sizes, prev, pager, next, slot"
                             :total="logTotal">
+                        <span class="el-pagination__jump">前往
+                            <div class="el-input el-pagination__editor is-in-pagination">
+                                <input type="number" v-model.number="toCurrentPage" class="el-input__inner">
+                            </div>页
+                        </span>
+                        <el-button  size="mini" type="primary" plain  @click="handleCurrentChange(toCurrentPage)">确定</el-button>
                     </el-pagination>
                 </el-footer>
             </el-container>
@@ -145,6 +151,7 @@
             return {
                 currentPage: 1,  // 当前页码
                 pageSize: 20,  // 每页显示的行数
+                toCurrentPage: 1,  // 去往哪一页
                 logTableData: [],
                 logTotal: 0,
                 pickedIndex: 4,
@@ -287,7 +294,8 @@
             },
             // current-change	currentPage 改变时会触发	当前页currentPage
             handleCurrentChange: function (currentPage) {
-                this.currentPage = currentPage
+                this.toCurrentPage = currentPage;
+                this.currentPage = currentPage;
                 console.log(this.currentPage) // 点击第几页
                 this.searchOperateLogApi();
             },

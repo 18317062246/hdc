@@ -34,8 +34,15 @@
                     :current-page="shopDistrictCurrentPage"
                     :page-sizes="[20, 30, 40, 50]"
                     :page-size="shopDistrictPageSize"
-                    layout="total, sizes, prev, pager, next, jumper"
+                    layout="total, sizes, prev, pager, next, slot"
                     :total="shopDistrictTotal">
+                <span class="el-pagination__jump">前往
+                            <div class="el-input el-pagination__editor is-in-pagination"><!---->
+                                <input type="number" autocomplete="off" min="1" v-model.number="shopDistrictToCurrentPage"  max="100" class="el-input__inner">
+
+                            </div>页
+                     </span>
+                <el-button  size="mini" type="primary" plain  @click=" shopDistrictCurrentChange(shopDistrictToCurrentPage)"  >确定</el-button>
             </el-pagination>
         </el-footer>
     </div>

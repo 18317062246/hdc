@@ -41,8 +41,16 @@
                     :current-page="regionsCurrentPage"
                     :page-sizes="[20, 30, 40, 50]"
                     :page-size="regionsPageSize"
-                    layout="total, sizes, prev, pager, next, jumper"
+                    layout="total, sizes, prev, pager, next, slot"
                     :total="regionsTotal">
+                <span class="el-pagination__jump">前往
+                            <div class="el-input el-pagination__editor is-in-pagination"><!---->
+                                <input type="number" autocomplete="off" min="1" v-model.number="regionsToCurrentPage"  max="100" class="el-input__inner">
+
+                            </div>页
+                        </span>
+                <el-button  size="mini" type="primary" plain  @click=" redionsCurrentChange(regionsToCurrentPage)"  >确定</el-button>
+
             </el-pagination>
         </el-footer>
     </div>
