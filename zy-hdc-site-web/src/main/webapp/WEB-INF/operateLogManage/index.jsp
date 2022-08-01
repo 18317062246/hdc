@@ -86,9 +86,20 @@
                             :current-page="currentPage"
                             :page-sizes="[20, 30, 40, 50]"
                             :page-size="pageSize"
-                            layout="total, sizes, prev, pager, next, jumper"
+                            layout="total, sizes, prev, pager, next,slot"
                             :total="logTotal">
+
+                        <span class="el-pagination__jump">前往
+                            <div class="el-input el-pagination__editor is-in-pagination"><!---->
+                                <input type="number" autocomplete="off" min="1" v-model.number="toCurrentPage"  max="100" class="el-input__inner">
+
+                            </div>页
+                        </span>
+                        <%--style="background-color: #409EFF;color: #FFF;"--%>
+
+                        <el-button  size="mini" type="primary" plain  @click=" handleCurrentChange(toCurrentPage)"  >确定</el-button>
                     </el-pagination>
+
                 </el-footer>
             </el-container>
         </el-container>
@@ -103,6 +114,7 @@
             return {
                 currentPage: 1,  // 当前页码
                 pageSize: 20,  // 每页显示的行数
+                toCurrentPage: 1,  // 去往哪一页
                 logTableData: [],
                 logTotal: 0,
                 value1:[],
@@ -268,13 +280,14 @@
             },
             // size-change	pageSize 改变时会触发	每页条数size
             handleSizeChange: function (size) {
-                this.pageSize = size
+                this.pageSize = size;
                 console.log(this.pageSize) // 每页下拉显示数据
                 this.searchOperateLogApi();
             },
             // current-change	currentPage 改变时会触发	当前页currentPage
             handleCurrentChange: function (currentPage) {
-                this.currentPage = currentPage
+                this.currentPage = currentPage;
+                this.toCurrentPage = currentPage;
                 console.log(this.currentPage) // 点击第几页
                 this.searchOperateLogApi();
             },
