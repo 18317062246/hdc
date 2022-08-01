@@ -1894,12 +1894,19 @@ var addBuildingHtmlPic = function () {
 
     var completeYearName='completeYear['+radioIndex+']';
     bindDate("input[name='"+completeYearName+"']",function () {
-        if(bigestateID!=null&&bigestateID!=""&&bigestateID!=0){
-            queryCommunityDetail(bigestateID, function (data) {
+        var estateID = getQueryString("estateID");
+        if(estateID!=null&&estateID!=""&&estateID!=0){
+            queryCommunityDetail(estateID, function (data) {
                 console.log(333,bigestateID,$("input[id='"+completeYearName+"']"))
                 $("input[id='"+completeYearName+"']").val(data.result.completeYear)
             });
         }
+/*        if(bigestateID!=null&&bigestateID!=""&&bigestateID!=0){
+            queryCommunityDetail(bigestateID, function (data) {
+                console.log(333,bigestateID,$("input[id='"+completeYearName+"']"))
+                $("input[id='"+completeYearName+"']").val(data.result.completeYear)
+            });
+        }*/
     });
 
 
