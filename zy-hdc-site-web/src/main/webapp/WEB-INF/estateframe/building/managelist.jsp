@@ -275,7 +275,7 @@
                                         <form class="layui-form" action="">
                                             <div id="mainAddRoom" class="mainAddRoom">新增房间</div>
                                         </form>
-                                        <a href="/hdc/estateframe/building/room/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
+                                        <a href="/hdc/house/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
 <%--                                        <div buildingid={{= buildingid}} class="importRoom" name="importRoom" id="main-bottom-btns-edit">导入</div>
                                         <div buildingid={{= buildingid}} class="exportRoom" name="exportRoom" id="main-bottom-btns-edit">导出</div>--%>
                                         <div id="main-bottom-btns-edit" class="transferroom">转移</div>
@@ -344,7 +344,7 @@
                                         <form class="layui-form" action="">
                                             <div class="addaddCrport" id="addaddCrport" name="addaddCrport">新增车位</div>
                                         </form>
-                                        <a href="/estateframe/building/room/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
+                                        <a href="/hdc/house/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
 <%--                                        <div buildingid={{= buildingid}} class="importRoom" name="importRoom" id="main-bottom-btns-edit">导入</div>
                                         <div buildingid={{= buildingid}} class="exportRoom" name="exportRoom" id="main-bottom-btns-edit">导出</div>--%>
                                         <div id="main-bottom-btns-edit" class="transfercarport">转移</div>

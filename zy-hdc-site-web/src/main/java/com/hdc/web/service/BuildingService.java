@@ -1,0 +1,238 @@
+package com.hdc.web.service;
+
+import com.github.pagehelper.PageInfo;
+import com.hdc.dubbo.impl.estate.IBuildingDubboService;
+import com.hdc.dubbo.impl.estate.IBuildingFloorDubboService;
+import com.hdc.dubbo.impl.estate.IEstateDubboService;
+import com.hdc.dubbo.impl.estate.IHouseDubboService;
+import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.PagingResult;
+import com.hdc.entity.dto.request.building.*;
+import com.hdc.entity.dto.request.buildingFloor.*;
+import com.hdc.entity.dto.request.enumItem.SearchEnumItemRequest;
+import com.hdc.entity.dto.request.estate.CheckImportEstateReguest;
+import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
+import com.hdc.entity.dto.request.estate.GetHouseTypeImgReguest;
+import com.hdc.entity.dto.request.estate.TransferEstateRequest;
+import com.hdc.entity.dto.request.estateFrame.BindHouseTypeImageRequest;
+import com.hdc.entity.dto.request.estateFrame.QueryHouseTypeImageListRequest;
+import com.hdc.entity.dto.request.estateFrame.QueryRoomGroupByFloorListRequest;
+import com.hdc.entity.dto.request.file.ImportEstateReguest;
+import com.hdc.entity.dto.request.house.*;
+import com.hdc.entity.dto.response.clean.ImportEstateResult;
+import com.hdc.entity.po.building.BuildingFloorPo;
+import com.hdc.entity.po.building.BuildingPo;
+import com.hdc.entity.po.building.BuildingUplinkInfoPo;
+import com.hdc.entity.po.enumItem.EnumItemPo;
+import com.hdc.entity.po.estate.EstateHouseTypeImgPo;
+import com.hdc.entity.po.estate.EstatePo;
+import com.hdc.entity.po.house.*;
+import com.hdc.entity.vo.*;
+import com.hdc.utils.ConstantUtils;
+import com.hdc.web.utils.ConvertUtils;
+import com.hdc.web.utils.RestTemplateUtils;
+import org.apache.dubbo.config.annotation.DubboReference;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestBody;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
+
+
+@Service
+public class BuildingService {
+
+
+    @Autowired
+    private DictionaryService dictionaryService;
+
+    @Autowired
+    private EstateFrameService estateFrameService;
+
+    @DubboReference(interfaceClass = IEstateDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IEstateDubboService estateDubboService;
+
+    @DubboReference(interfaceClass = IBuildingDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IBuildingDubboService buildingDubboService;
+
+    @DubboReference(interfaceClass = IBuildingFloorDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IBuildingFloorDubboService buildingFloorDubboService;
+
+    @DubboReference(interfaceClass = IHouseDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IHouseDubboService houseDubboService;
+
+
+
+
+    public DataResult<Boolean> batchSetLockBuilding(BatchSetLockBuildingRequest request){
+        DataResult<Boolean> result = new DataResult<>();
+        result= buildingDubboService.batchSetLockBuilding(request);
+        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_BATCHSETLOCKBUILDING, request, result.getClass());
+        return result;
+    }
+
+    public DataResult<Boolean> batchGenerateBuilding(BatchGenerateBuildingRequest request){
+        DataResult<Boolean> result = new DataResult<>();
+        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_BATCHGENERATEBUILDING, request, result.getClass());
+        result= buildingDubboService.batchGenerateBuilding(request);
+        return result;
+    }
+
+    public DataResult<Boolean> batchTransferBuilding( BatchTransferBuildingRequest request){
+        DataResult<Boolean> result = new DataResult<>();
+        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_BATCHTANSFERBUILDING, request, result.getClass());
+        result= buildingDubboService.batchTransferBuilding(request);
+        return result;
+    }
+
+    public PagingResult<EstateFrameBuildingInfoView> queryEstateFrameBuildingInfoList(SearchBuildingRequest request){
+        if(request!=null&&request.getPageSize()==0){
+            return PagingResult.Success(new ArrayList<>());
+        }
+        DataResult<PageInfo<BuildingPo>> result = new DataResult<>();
+        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_SEARCHBUILDING, request, result.getClass());
+        result= buildingDubboService.searchBuilding(request);
+        return ConvertUtils.BuildingPosToEstateFrameBuildingInfoViews(result) ;
+    }
+
+    public DataResult<Boolean> editEstateFrameBuildingDetail(List<EstateFrameBuildingDetailView> views) {
+        DataResult<Boolean> result = new DataResult<>();
+        BatchAddBuildingRequest batchAddBuildingRequest = new BatchAddBuildingRequest();
+        List<BuildingPo> buildings = new ArrayList<>();
+        Boolean isEdit = false;
+        for (EstateFrameBuildingDetailView view : views) {
+            if (view.getBuildingID() != null && view.getBuildingID() > 0) {
+                isEdit = true;
+                EditBuildingRequest editBuildingRequest = new EditBuildingRequest();
+                BuildingPo buildingPo = new BuildingPo();
+
+                DataResult<BuildingPo> buildingPoDataResult = new DataResult<>();
+                GetBuildingByIdRequest getBuildingByIdRequest=new GetBuildingByIdRequest();
+                getBuildingByIdRequest.setBuildingId(view.getBuildingID());
+                buildingPoDataResult = buildingDubboService.getBuildingById(getBuildingByIdRequest);
+                if(buildingPoDataResult.getResultNo()==0){
+                    buildingPo=buildingPoDataResult.getResult();
+
+                }
+                else{
+                    return DataResult.Fail(buildingPoDataResult.getResultNo(),buildingPoDataResult.getMessage(),false);
+                }
+
+
+                buildingPo.setBuildingName(view.getBuildingName());
+                buildingPo.setCertName(view.getCertName());
+                buildingPo.setStartFloor(view.getStartFloor());
+                buildingPo.setTotalFloors(view.getTotalFloors());
+                buildingPo.setCompleteYear(view.getCompleteYear());
+                buildingPo.setRoomNoRule(view.getRoomNoRule());
+                buildingPo.setDenyAdd(ConvertUtils.StringToBool(view.getCbxDenyAdd()));
+                buildingPo.setDenyDelete(ConvertUtils.StringToBool(view.getCbxDenyDelete()));
+                buildingPo.setBuildingID(view.getBuildingID());
+                buildingPo.setEstateID(view.getEstateID());
+                buildingPo.setStairType(view.getStairType());
+                buildingPo.setBuildingType(view.getBuildingType()==null?null:Integer.parseInt(view.getBuildingType()));
+                BuildingUplinkInfoPo buildingUplinkInfoPo = new BuildingUplinkInfoPo();
+                buildingUplinkInfoPo.setAddress(view.getAddress());
+                buildingPo.setUplinkInfo(buildingUplinkInfoPo);
+                buildingPo.setElevatorNumber(view.getElevatorNumber());
+                buildingPo.setElevatorRoomNumber(view.getElevatorRoomNumber());
+                buildingPo.setBuildingType(view.getBuildingType()==null?null:Integer.parseInt(view.getBuildingType()));
+                editBuildingRequest.setModel(buildingPo);
+                //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_EDITBUILDING, editBuildingRequest, result.getClass());
+                result = buildingDubboService.editBuilding(editBuildingRequest);
+            } else {
+
+                SearchEnumItemRequest searchEnumItemRequest =new SearchEnumItemRequest();
+                searchEnumItemRequest.setEnumName("BuildingType");
+                PagingResult<EnumItemPo> puEnumItemPosDataResult= dictionaryService.queryEnumItemPosNew(searchEnumItemRequest);
+                if(puEnumItemPosDataResult.getResultNo()==0){
+                    BuildingPo buildingPo = new BuildingPo();
+                    buildingPo.setBuildingName(view.getBuildingType()!=null&& Objects.equals(view.getBuildingType(), "车位") ?view.getBuildingCarportName(): view.getBuildingName());
+                    buildingPo.setCertName(view.getCertName());
+                    buildingPo.setStartFloor(view.getStartFloor());
+                    buildingPo.setTotalFloors(view.getTotalFloors());
+                    buildingPo.setCompleteYear(view.getCompleteYear());
+                    buildingPo.setRoomNoRule(view.getRoomNoRule());
+                    buildingPo.setBuildingID(view.getBuildingID());
+                    buildingPo.setEstateID(view.getEstateID());
+                    buildingPo.setCertName(view.getCertName());
+                    buildingPo.setCompleteYear(view.getCompleteYear());
+                    buildingPo.setElevatorNumber(view.getElevatorNumber());
+                    buildingPo.setElevatorRoomNumber(view.getElevatorRoomNumber());
+                    buildingPo.setEstateBusinessType(view.getEstateBusinessType());
+                    BuildingUplinkInfoPo buildingUplinkInfoPo = new BuildingUplinkInfoPo();
+                    buildingUplinkInfoPo.setAddress(view.getAddress());
+                    buildingPo.setUplinkInfo(buildingUplinkInfoPo);
+                    buildingPo.setStairType(view.getSelectStairType());
+                    EnumItemPo puEnumItemPoDataResult= puEnumItemPosDataResult.getData().stream().filter(t-> Objects.equals(t.getItemName(), view.getBuildingType())).findFirst().orElse(null);
+                    if(puEnumItemPoDataResult!=null){
+                        buildingPo.setBuildingType(puEnumItemPoDataResult.getItemID());
+                    }
+                    buildings.add(buildingPo);
+                }
+            }
+        }
+
+        if (isEdit == false) {
+            batchAddBuildingRequest.setBuildings(buildings);
+            //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_BATCHADDBUILDING, batchAddBuildingRequest, result.getClass());
+            result =buildingDubboService.batchAddBuilding(batchAddBuildingRequest);
+        }
+
+
+        return result;
+    }
+
+    public DataResult<EstateFrameBuildingDetailView> queryEstateFrameBuildingDetail(GetBuildingByIdRequest request){
+
+        DataResult<BuildingPo> result = new DataResult<>();
+        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_GETBUILDINGBYID, request, result.getClass());
+        result = buildingDubboService.getBuildingById(request);
+        DataResult<EstateFrameBuildingDetailView> estateFrameBuildingDetailViewDataResult= ConvertUtils.BuildingPoToEstateFrameBuildingDetailView(result) ;
+
+        if(estateFrameBuildingDetailViewDataResult.getResultNo()==0){
+            if(estateFrameBuildingDetailViewDataResult.getResult()!=null){
+                GetEstateByIdRequest getEstateByIdRequest=new GetEstateByIdRequest();
+                getEstateByIdRequest.setEstateId(estateFrameBuildingDetailViewDataResult.getResult().getEstateID());
+                DataResult<EstateFrameDetailView> estateFrameDetailViewDataResult=  estateFrameService.queryEstateFrameDetail(getEstateByIdRequest);
+                if(estateFrameDetailViewDataResult.getResultNo()==0){
+                    if(estateFrameDetailViewDataResult.getResult()!=null){
+                        estateFrameBuildingDetailViewDataResult.getResult().setEstateName(estateFrameDetailViewDataResult.getResult().getEstateName());
+                        estateFrameBuildingDetailViewDataResult.getResult().setDistrictName(estateFrameDetailViewDataResult.getResult().getDistrictName());
+                        estateFrameBuildingDetailViewDataResult.getResult().setZoneName(estateFrameDetailViewDataResult.getResult().getZoneName());
+                    }
+                }
+            }
+        }
+        return estateFrameBuildingDetailViewDataResult;
+    }
+
+    public DataResult<Boolean> deleteEstateFrameBuilding(DeleteBuildingRequest request){
+
+        DataResult<Boolean> result = new DataResult<>();
+        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_DELETEBUILDINGBYID, request, result.getClass());
+        result =buildingDubboService.deleteBuilding(request);
+        return result;
+    }
+
+    public DataResult<Boolean> batchMergeBuilding(BatchMergeBuildingRequest request){
+        DataResult<Boolean> result = new DataResult<>();
+        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_BATCHMERGEBUILDING, request, result.getClass());
+        result= buildingDubboService.batchMergeBuilding(request);
+        return result;
+    }
+
+    public DataResult<Boolean> updateBuildingCompleteYear( UpdateBuildingCompleteYearRequest request){
+        DataResult<Boolean> result = new DataResult<>();
+        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_UPDATEBUILDINGCOMPLETEYEAR, request, result.getClass());
+        result= buildingDubboService.updateBuildingCompleteYear(request);
+        return result;
+    }
+
+
+
+}

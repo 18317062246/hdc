@@ -89,7 +89,7 @@ $(function () {
                 data.field["roomCodes"]=roomCodes;
 
                 buttonConfirmAjax($("#manageEdit"), function (callback) {
-                    ajaxDataResult($, "/estateframe/housetype/bindimage", data.field, function (data) {
+                    ajaxDataResult($, "/house/housetype/bindimage", data.field, function (data) {
                         callback(data);
                         queryRoomGroupByFloorList(null, null, renderRoomGroupByFloorList);
                         layer.close(index);
@@ -224,7 +224,7 @@ $(function () {
                 data.field["houseIds"]=roomCodes;
                 console.log( data.field)
                 buttonConfirmAjax($("#manageEdit"), function (callback) {
-                    ajaxDataResult($, "/estateframe/room/batch/edit", data.field, function (data) {
+                    ajaxDataResult($, "/house/batch/edit", data.field, function (data) {
                         callback(data);
                         queryRoomGroupByFloorList(null, null, renderRoomGroupByFloorList);
                         layer.close(index);
@@ -253,7 +253,7 @@ $(function () {
         console.log(data);
 
         buttonConfirmAjax($("#manageEdit"), function (callback) {
-            ajaxDataResult($, "/estateframe/housetype/bindimage", data, function (data) {
+            ajaxDataResult($, "/house/housetype/bindimage", data, function (data) {
                 callback(data);
                 queryRoomGroupByFloorList(null, null, renderRoomGroupByFloorList);
             })
@@ -271,7 +271,7 @@ $(function () {
             var $ = layui.jquery;
             var selectHousemodeltype = $("#selectHousemodeltype").val();
             var selectRoomType = $("#selectRoomType").val();
-            ajaxPagingResult($, "/estateframe/housetype/image/list", {
+            ajaxPagingResult($, "/house/housetype/image/list", {
                 "estateId": estateID,
                 "houseTypeName": selectHousemodeltype,
                 "roomtype": selectRoomType
@@ -440,7 +440,7 @@ $(function () {
 
 var bindHouseTypeImageGroup=function(){
     var estateID = getQueryString("estateID");
-    ajaxPagingResult($,"/estateframe/housetype/image/group/list", {"estateId":estateID},function (data) {
+    ajaxPagingResult($,"/house/housetype/image/group/list", {"estateId":estateID},function (data) {
         var selectHousemodeltype =$("select[name='selectHousemodeltype']")[0];
         $(selectHousemodeltype).html("<option value='-1'>-全部-</opton>");
         $(data.data).each(function (i, e) {
@@ -456,7 +456,7 @@ var bindHouseTypeImageGroup=function(){
 
 
 var queryEstateFrameBuildingDetail = function (buildingID, callback) {
-    ajaxDataResult($, "/estateframe/building/detail", {"buildingId": buildingID}, function (data) {
+    ajaxDataResult($, "/building/detail", {"buildingId": buildingID}, function (data) {
         callback(data);
     })
 }
@@ -479,7 +479,7 @@ var queryRoomGroupByFloorList= function (data,first,callback) {
         var $ = layui.jquery;
         var buildingID = getQueryString("buildingID");
 
-        ajaxPagingResult($, "/estateframe/room/groupbyfloor/list", {
+        ajaxPagingResult($, "/house/groupbyfloor/list", {
             "pageIndex": pageIndex,
             "pageSize": pageSize,
             "buildingID": buildingID

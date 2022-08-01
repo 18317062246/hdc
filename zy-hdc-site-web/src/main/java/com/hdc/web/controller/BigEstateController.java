@@ -40,26 +40,6 @@ public class BigEstateController {
         return "bigestate/manageedit";
     }
 
-    @PostMapping("/info/list")
-    @ResponseBody
-    public PagingResult<CommunityInfoView> queryCommunityInfoList(@RequestBody SearchEstateRequest request) {
-        PagingResult<CommunityInfoView> pagingResult = communityService.queryCommunityInfos(request);
-        return pagingResult;
-    }
 
-
-
-    @PostMapping("/detail/edit")
-    @ResponseBody
-    public DataResult<Boolean> editCommunityDetail(@RequestBody EstateFrameDetailView communityDetailView) {
-        DataResult<Boolean> dataResult = communityService.editCommunityDetail(communityDetailView);
-        return dataResult;
-    }
-
-    @PostMapping("/delete")
-    @ResponseBody
-    public DataResult<Boolean> deleteCommunity(@RequestBody DeleteEstateRequest request){
-        return communityService.deleteCommunity(request);
-    }
 
 }

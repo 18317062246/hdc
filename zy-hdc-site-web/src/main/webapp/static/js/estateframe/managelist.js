@@ -134,7 +134,7 @@ var deleteEstateFrame=function (obj){
     var ids=[];
     ids.push(estateID);
     buttonAjax(obj.target,  function (callback) {
-        ajaxDataResult($,"/bigestate/delete",{ "ids": ids},function (data) {
+        ajaxDataResult($,"/estateframe/delete",{ "ids": ids},function (data) {
             callback();
             queryEstateFrameInfoList(null, null, renderEstateFrameInfoList);
         })
@@ -222,7 +222,7 @@ var queryEstateFrameInfoList= function (data,first,callback) {
 
 
 
-        ajaxPagingResult($, "/bigestate/info/list", request, function (data) {
+        ajaxPagingResult($, "/estateframe/info/list", request, function (data) {
             callback(data);
         })
     }

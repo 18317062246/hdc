@@ -244,7 +244,7 @@ var bindEstate2=function(obj,isBigEstate,estates,max,type) {
         allowClear: true,
         ajax: {
             async:true,
-            url: '/bigestate/info/list',
+            url: '/estateframe/info/list',
             type: "POST",
             contentType: "application/json",
             data: function (params) {
@@ -300,7 +300,7 @@ var bindEstate2=function(obj,isBigEstate,estates,max,type) {
 }
 
 var bindEstate=function(obj,isBigEstate,bigestateIDs,max){
-    ajaxPagingResult($,"/bigestate/info/list",{
+    ajaxPagingResult($,"/estateframe/info/list",{
         "pageIndex": 1,
         "pageSize": 10000,
         "isBigEstate":isBigEstate==null?false:isBigEstate,
@@ -340,7 +340,7 @@ var clearBuildingSumo=function (obj) {
 }
 
 var bindBuildingSumo=function(obj,estateID){
-    ajaxPagingResult($,"/estateframe/building/info/list",{
+    ajaxPagingResult($,"/building/info/list",{
         "pageIndex": 1,
         "pageSize": 10000,
         "estateID":estateID,
@@ -372,7 +372,7 @@ var bindBuildingSumo2=function(obj,estateID,pageSize) {
         allowClear: true,
         ajax: {
             async:true,
-            url: '/estateframe/building/info/list',
+            url: '/building/info/list',
             type: "POST",
             contentType: "application/json",
             data: function (params) {
@@ -545,7 +545,7 @@ var winClose= function() {
 
 
 var queryRoomHouseTypeImg = function (houseId, callback) {
-    ajaxPagingResult($, "/estateframe/room/housetypeimg", {
+    ajaxPagingResult($, "/house/housetypeimg", {
         "houseId": houseId
     }, function (data) {
         callback(data);

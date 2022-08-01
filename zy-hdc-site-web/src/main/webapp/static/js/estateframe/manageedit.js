@@ -58,7 +58,7 @@ $(function () {
 
             console.log(data.field);
             buttonConfirmAjax($("#manageEdit"), function (callback) {
-                ajaxDataResult($, "/bigestate/detail/edit", data.field, function (data) {
+                ajaxDataResult($, "/estateframe/detail/edit", data.field, function (data) {
                     callback(data);
                 })
             })

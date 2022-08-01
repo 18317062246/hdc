@@ -25,7 +25,7 @@ $(function () {
 		cbxButtonAjax(e.target, checked, function (item) {
 			return parseInt(item.attr("estateId"));
 		}, function (ids, callback) {
-			ajaxDataResult($,"/bigestate/delete",{ "ids": ids},function (data) {
+			ajaxDataResult($,"/estateframe/delete",{ "ids": ids},function (data) {
 				callback();
 				deleteflag=true;
 				queryCommunityInfoList(null, null, renderCommunityInfoList);
@@ -141,7 +141,7 @@ var queryCommunityInfoList= function (data,first,callback) {
 		if(selectSearchStr==="certName"){
 			certName=$("#communityName").val();
 		}
-		ajaxPagingResult($, "/bigestate/info/list", {
+		ajaxPagingResult($, "/estateframe/info/list", {
 			"pageIndex": pageIndex,
 			"pageSize": pageSize,
 			"districtID": districtID,

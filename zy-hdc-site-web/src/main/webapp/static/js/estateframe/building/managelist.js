@@ -35,7 +35,7 @@ $(function () {
         cbxButtonAjax(e.target, checked, function (item) {
             return parseInt(item.attr("buildingID"));
         }, function (ids, callback) {
-            ajaxDataResult($, "/estateframe/building/batchlock", {"buildingIds": ids,"denyAdd": true,"denyDelete": true}, function (data) {
+            ajaxDataResult($, "/building/batchlock", {"buildingIds": ids,"denyAdd": true,"denyDelete": true}, function (data) {
                 queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
                 callback();
             })
@@ -47,7 +47,7 @@ $(function () {
         cbxButtonAjax(e.target, checked, function (item) {
             return parseInt(item.attr("buildingID"));
         }, function (ids, callback) {
-            ajaxDataResult($, "/estateframe/building/batchlock", {"buildingIds": ids,"denyAdd": false,"denyDelete": false}, function (data) {
+            ajaxDataResult($, "/building/batchlock", {"buildingIds": ids,"denyAdd": false,"denyDelete": false}, function (data) {
                 queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
                 callback();
             })
@@ -83,7 +83,7 @@ $(function () {
             cbxButtonAjax(e.target, checked, function (item) {
                 return parseInt(item.attr("buildingID"));
             }, function (ids, callback) {
-                ajaxDataResult($, "/estateframe/building/completeyear/update", {"buildingIds": ids,"completeYear":$('#batchEditBuildingCompleteYear').val()}, function (data) {
+                ajaxDataResult($, "/building/completeyear/update", {"buildingIds": ids,"completeYear":$('#batchEditBuildingCompleteYear').val()}, function (data) {
                     callback();
                     queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
                     layer.close(index);
@@ -106,7 +106,7 @@ $(function () {
             } else {
                 console.log("first " + first);
                 var $ = layui.jquery;
-                ajaxPagingResult($, "/estateframe/room/info/list", {
+                ajaxPagingResult($, "/house/info/list", {
                     "pageIndex": pageIndex,
                     "pageSize": pageSize,
                     "buildingID": buildingIDRoom,
@@ -184,7 +184,7 @@ $(function () {
             } else {
                 console.log("first " + first);
                 var $ = layui.jquery;
-                ajaxPagingResult($, "/estateframe/room/info/list", {
+                ajaxPagingResult($, "/house/info/list", {
                     "pageIndex": pageIndex,
                     "pageSize": pageSize,
                     "buildingID": buildingIDRoom,
@@ -320,7 +320,7 @@ $(function () {
                     var item = $(e);
                     ids.push(parseInt(item.attr("roomCode")));
                 });
-                ajaxDataResult($, "/estateframe/room/propertychief", {
+                ajaxDataResult($, "/house/propertychief", {
                     "houseIds": ids
                 }, function (data) {
                     $('#mergeRoomInput1').val(ids[0]+"["+data.result[0].PropertyNo+"]")
@@ -351,7 +351,7 @@ $(function () {
                                 return parseInt(item.attr("roomCode"));
                             }, function (ids, callback) {
 
-                                ajaxDataResult($, "/estateframe/room/merge", {
+                                ajaxDataResult($, "/house/merge", {
                                     "isMergeContact": $('#isMergeContact')[0].checked,
                                     "isMergeDeal": $('#isMergeDeal')[0].checked,
                                     "isMergeEntrust": $('#isMergeEntrust')[0].checked,
@@ -411,7 +411,7 @@ $(function () {
                     var item = $(e);
                     ids.push(parseInt(item.attr("roomCode")));
                 });
-                ajaxDataResult($, "/estateframe/room/propertychief", {
+                ajaxDataResult($, "/house/propertychief", {
                     "houseIds": ids
                 }, function (data) {
                     $('#mergeRoomInput1').val(ids[0]+"["+data.result[0].PropertyNo+"]")
@@ -441,7 +441,7 @@ $(function () {
                                 return parseInt(item.attr("roomCode"));
                             }, function (ids, callback) {
 
-                                ajaxDataResult($, "/estateframe/room/merge", {
+                                ajaxDataResult($, "/house/merge", {
                                     "isMergeContact": $('#isMergeContact')[0].checked,
                                     "isMergeDeal": $('#isMergeDeal')[0].checked,
                                     "isMergeEntrust": $('#isMergeEntrust')[0].checked,
@@ -535,7 +535,7 @@ $(function () {
                         return parseInt(item.attr("roomCode"));
                     }, function (ids, callback) {
                         var values = $('.buildingSumo2').val();
-                        ajaxDataResult($, "/estateframe/room/transfer", {
+                        ajaxDataResult($, "/house/transfer", {
                             "houseIds": ids,
                             "originBuildingId": parseInt(buildingIDRoom),
                             "targetBuildingId": parseInt(values)
@@ -607,7 +607,7 @@ $(function () {
                         return parseInt(item.attr("roomCode"));
                     }, function (ids, callback) {
                         var values = $('.buildingSumo2').val();
-                        ajaxDataResult($, "/estateframe/room/transfer", {
+                        ajaxDataResult($, "/house/transfer", {
                             "houseIds": ids,
                             "originBuildingId": parseInt(buildingIDRoom),
                             "targetBuildingId": parseInt(values)
@@ -690,7 +690,7 @@ $(function () {
                 ids.push(parseInt(roomCode) )
 
                 buttonAjax(e.target, function (callback) {
-                    ajaxDataResult($, "/estateframe/room/delete", {"ids": ids}, function (data) {
+                    ajaxDataResult($, "/estateframe/delete", {"ids": ids}, function (data) {
                         callback();
                         deleteflag=true;
                         queryRoomInfoList(null, null, renderRoom);
@@ -707,7 +707,7 @@ $(function () {
                 ids.push(roomCode)
 
                 buttonAjax(e.target, function (callback) {
-                    ajaxDataResult($, "/estateframe/room/delete", {"ids": ids}, function (data) {
+                    ajaxDataResult($, "/estateframe/delete", {"ids": ids}, function (data) {
                         callback();
                         deleteflag=true;
                         queryCarportInfoList(null, null, renderCarport);
@@ -723,7 +723,7 @@ $(function () {
                 cbxButtonAjax(e.target, checked, function (item) {
                     return parseInt(item.attr("roomCode"));
                 }, function (ids, callback) {
-                    ajaxDataResult($, "/estateframe/room/batchSetLockHouse", {"houseIds": ids,"isLock": true}, function (data) {
+                    ajaxDataResult($, "/estateframe/batchSetLockHouse", {"houseIds": ids,"isLock": true}, function (data) {
                         callback();
                         queryRoomInfoList(null, null, renderRoom);
                     })
@@ -737,7 +737,7 @@ $(function () {
                 cbxButtonAjax(e.target, checked, function (item) {
                     return parseInt(item.attr("roomCode"));
                 }, function (ids, callback) {
-                    ajaxDataResult($, "/estateframe/room/batchSetLockHouse", {"houseIds": ids,"isLock": true}, function (data) {
+                    ajaxDataResult($, "/estateframe/batchSetLockHouse", {"houseIds": ids,"isLock": true}, function (data) {
                         callback();
                         queryCarportInfoList(null, null, renderCarport);
                     })
@@ -751,7 +751,7 @@ $(function () {
                 cbxButtonAjax(e.target, checked, function (item) {
                     return parseInt(item.attr("roomCode"));
                 }, function (ids, callback) {
-                    ajaxDataResult($, "/estateframe/room/batchSetLockHouse", {"houseIds": ids,"isLock": false}, function (data) {
+                    ajaxDataResult($, "/estateframe/batchSetLockHouse", {"houseIds": ids,"isLock": false}, function (data) {
                         callback();
                         queryRoomInfoList(null, null, renderRoom);
                     })
@@ -765,7 +765,7 @@ $(function () {
                 cbxButtonAjax(e.target, checked, function (item) {
                     return parseInt(item.attr("roomCode"));
                 }, function (ids, callback) {
-                    ajaxDataResult($, "/estateframe/room/batchSetLockHouse", {"houseIds": ids,"isLock": false}, function (data) {
+                    ajaxDataResult($, "/estateframe/batchSetLockHouse", {"houseIds": ids,"isLock": false}, function (data) {
                         callback();
                         queryCarportInfoList(null, null, renderCarport);
                     })
@@ -821,7 +821,7 @@ $(function () {
                         data.field["buildingID"] = buildingID;
                         console.log(data);
                         buttonConfirmAjax($("#roomSave"), function (callback) {
-                            ajaxDataResult($, "/estateframe/room/detail/edit", data.field, function (data) {
+                            ajaxDataResult($, "/house/detail/edit", data.field, function (data) {
                                 callback(data);
                                 queryRoomInfoList(null, null, renderRoom);
                                 layer.close(index);
@@ -843,7 +843,7 @@ $(function () {
             $(".tableList").off("click", "#roomEdit");
             $(".tableList").on("click", "#roomEdit", function () {
                 var queryRoomDetail = function (roomCode, callback) {
-                    ajaxDataResult($, "/estateframe/room/detail", {"houseId": roomCode}, function (data) {
+                    ajaxDataResult($, "/house/detail", {"houseId": roomCode}, function (data) {
                         callback(data);
                     })
                 }
@@ -905,7 +905,7 @@ $(function () {
                     form.on("submit(roomSave)", function (data) {
                         data.field["houseId"] = roomCode;
                         buttonConfirmAjax($("#roomSave"), function (callback) {
-                            ajaxDataResult($, "/estateframe/room/detail/edit", data.field, function (data) {
+                            ajaxDataResult($, "/house/detail/edit", data.field, function (data) {
                                 callback(data);
                                 queryRoomInfoList(null, null, renderRoom);
                                 layer.close(index);
@@ -967,7 +967,7 @@ $(function () {
                         data.field["buildingID"] = buildingID;
                         data.field["roomSingle"] =  data.field["radioCarport"];
                         buttonConfirmAjax($("#carportSave"), function (callback) {
-                            ajaxDataResult($, "/estateframe/room/detail/edit", data.field, function (data) {
+                            ajaxDataResult($, "/house/detail/edit", data.field, function (data) {
                                 callback(data);
                                 queryCarportInfoList(null, null, renderCarport);
                                 layer.close(index);
@@ -988,7 +988,7 @@ $(function () {
             $(".tableList").off("click", "#carportEdit");
             $(".tableList").on("click", "#carportEdit", function () {
                 var queryCarportDetail = function (roomCode, callback) {
-                    ajaxDataResult($, "/estateframe/room/detail", {"houseId": roomCode}, function (data) {
+                    ajaxDataResult($, "/house/detail", {"houseId": roomCode}, function (data) {
                         callback(data);
                     })
                 }
@@ -1035,7 +1035,7 @@ $(function () {
                         data.field["houseId"] = roomCode;
                         data.field["roomSingle"] =  data.field["radioCarport"];
                         buttonConfirmAjax($("#carportSave"), function (callback) {
-                            ajaxDataResult($, "/estateframe/room/detail/edit", data.field, function (data) {
+                            ajaxDataResult($, "/house/detail/edit", data.field, function (data) {
                                 callback(data);
                                 queryCarportInfoList(null, null, renderCarport);
                                 layer.close(index);
@@ -1090,7 +1090,7 @@ $(function () {
         cbxButtonAjax(e.target, checked, function (item) {
             return parseInt(item.attr("buildingID"));
         }, function (ids, callback) {
-            ajaxDataResult($, "/estateframe/building/delete", {"ids": ids}, function (data) {
+            ajaxDataResult($, "/building/delete", {"ids": ids}, function (data) {
                 callback();
                 queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
                 console.log(11111)
@@ -1159,7 +1159,7 @@ $(function () {
                         if(!!data.field["completeYear"]){
                             data.field["completeYear"]=data.field["completeYear"]+"-01-01"+" 00:00:00"
                         }
-                        ajaxDataResult($, "/estateframe/building/batchGenerate", {
+                        ajaxDataResult($, "/building/batchGenerate", {
                             "model": data.field
                         }, function (data) {
                             callback(data);
@@ -1202,7 +1202,7 @@ $(function () {
                 }
                 console.log(field)
                 buttonConfirmAjax($("#saveAddBuildingHtml"), function (callback) {
-                    ajaxDataResult($, "/estateframe/building/detail/edit", field, function (data) {
+                    ajaxDataResult($, "/building/detail/edit", field, function (data) {
                         callback(data);
                         queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
                         layer.close(index);
@@ -1276,7 +1276,7 @@ $(function () {
                         var list = [];
                         list.push(data.field);
 
-                        ajaxDataResult($, "/estateframe/building/detail/edit", list, function (data) {
+                        ajaxDataResult($, "/building/detail/edit", list, function (data) {
                             callback(data);
                             queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
                             layer.close(index);
@@ -1312,7 +1312,7 @@ $(function () {
             } else {
                 console.log("first " + first);
                 var $ = layui.jquery;
-                ajaxPagingResult($, "/estateframe/building/floor/info/list", {
+                ajaxPagingResult($, "/floor/info/list", {
                     "pageIndex": pageIndex,
                     "pageSize": pageSize,
                     "buildingId": buildingID
@@ -1406,7 +1406,7 @@ $(function () {
         });
 
         var queryBuildingFloorDetail = function (floorID, callback,sync) {
-            ajaxDataResult($, "/estateframe/building/floor/detail", {"floorId": floorID}, function (data) {
+            ajaxDataResult($, "/floor/detail", {"floorId": floorID}, function (data) {
                 if(data.result!=null){
                     callback(data);
                 }
@@ -1486,7 +1486,7 @@ $(function () {
                                 }
                             };
 
-                            ajaxDataResult($, "/estateframe/building/floor/detail/edit",{"model":qdata.result} , function (data) {
+                            ajaxDataResult($, "/floor/detail/edit",{"model":qdata.result} , function (data) {
                                 callback(data);
                                 queryBuildingFloorList(null, null, renderBuildingFloorList);
                                 layer.close(index);
@@ -1550,7 +1550,7 @@ $(function () {
                     //data.field["totalFloors"]=data.field["endFloor"]-data.field["startFloor"]+1;
                     console.log(data.field)
                     buttonConfirmAjax($("#addBuildingFloorDetail"), function (callback) {
-                        ajaxDataResult($, "/estateframe/building/floor/batchgenerate", {"model":data.field}, function (data) {
+                        ajaxDataResult($, "/floor/batchgenerate", {"model":data.field}, function (data) {
                             callback(data);
                             queryBuildingFloorList(null, null, renderBuildingFloorList);
                             layer.close(index);
@@ -1633,7 +1633,7 @@ $(function () {
 
                         });
                         console.log(list)
-                        ajaxDataResult($, "/estateframe/building/floor/detail/batch/edit",{"models":list} , function (data) {
+                        ajaxDataResult($, "/floor/detail/batch/edit",{"models":list} , function (data) {
                             callback();
                             queryBuildingFloorList(null, null, renderBuildingFloorList);
                             layer.close(index);
@@ -1653,7 +1653,7 @@ $(function () {
             cbxButtonAjax(e.target, checked, function (item) {
                 return item.attr("floorID");
             }, function (ids, callback) {
-                ajaxDataResult($, "/estateframe/building/floor/delete", {"floorIds": ids}, function (data) {
+                ajaxDataResult($, "/floor/delete", {"floorIds": ids}, function (data) {
                     callback();
                     queryBuildingFloorList(null, null, renderBuildingFloorList);
                 })
@@ -1667,7 +1667,7 @@ $(function () {
             ids.push(floorID)
 
             buttonAjax(e.target, function (callback) {
-                ajaxDataResult($, "/estateframe/building/floor/delete", {"floorIds": ids}, function (data) {
+                ajaxDataResult($, "/floor/delete", {"floorIds": ids}, function (data) {
                     callback();
                     queryBuildingFloorList(null, null, renderBuildingFloorList);
                 })
@@ -1793,7 +1793,7 @@ var mergebuilding=function (e) {
                 "targetEstateId": parseInt(values)
             }
             console.log(request)
-            ajaxDataResult($,"/estateframe/building/merge",request,function (data) {
+            ajaxDataResult($,"/building/merge",request,function (data) {
                 callback();
                 queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
                 layer.close(index);
@@ -1841,7 +1841,7 @@ var transferbuilding=function (e) {
         }, function (ids, callback) {
             var values = $('.estateSumo2').val();
             console.log(values);
-            ajaxDataResult($,"/estateframe/building/transfer",{
+            ajaxDataResult($,"/building/transfer",{
                 "buildingIds": ids,
                 "targetEstateId": parseInt(values)
             },function (data) {
@@ -1877,7 +1877,7 @@ var renderEstateFrameBuildingDetail = function (data) {
     });
 }
 var queryEstateFrameBuildingDetail = function (buildingID, callback) {
-    ajaxDataResult($, "/estateframe/building/detail", {"buildingId": buildingID}, function (data) {
+    ajaxDataResult($, "/building/detail", {"buildingId": buildingID}, function (data) {
         callback(data);
     })
 }
@@ -1992,7 +1992,7 @@ var queryEstateFrameBuildingInfoList = function (data, first, callback) {
     } else {
         console.log("first " + first);
         var $ = layui.jquery;
-        ajaxPagingResult($, "/estateframe/building/info/list", {
+        ajaxPagingResult($, "/building/info/list", {
             "pageIndex": pageIndex,
             "pageSize": pageSize,
             "estateID": estateID

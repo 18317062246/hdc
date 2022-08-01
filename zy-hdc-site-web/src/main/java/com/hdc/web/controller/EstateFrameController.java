@@ -6,7 +6,9 @@ import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.building.*;
 import com.hdc.entity.dto.request.buildingFloor.*;
+import com.hdc.entity.dto.request.estate.DeleteEstateRequest;
 import com.hdc.entity.dto.request.estate.GetEstateByIdRequest;
+import com.hdc.entity.dto.request.estate.SearchEstateRequest;
 import com.hdc.entity.dto.request.estate.TransferEstateRequest;
 import com.hdc.entity.dto.request.estateFrame.BindHouseTypeImageRequest;
 import com.hdc.entity.dto.request.estateFrame.QueryHouseTypeImageListRequest;
@@ -56,6 +58,28 @@ public class EstateFrameController {
         return "estateframe/village/search";
     }
 
+    @PostMapping("/info/list")
+    @ResponseBody
+    public PagingResult<CommunityInfoView> queryCommunityInfoList(@RequestBody SearchEstateRequest request) {
+        PagingResult<CommunityInfoView> pagingResult = estateFrameService.queryCommunityInfos(request);
+        return pagingResult;
+    }
+
+
+
+    @PostMapping("/detail/edit")
+    @ResponseBody
+    public DataResult<Boolean> editCommunityDetail(@RequestBody EstateFrameDetailView communityDetailView) {
+        DataResult<Boolean> dataResult = estateFrameService.editCommunityDetail(communityDetailView);
+        return dataResult;
+    }
+
+    @PostMapping("/delete")
+    @ResponseBody
+    public DataResult<Boolean> deleteCommunity(@RequestBody DeleteEstateRequest request){
+        return estateFrameService.deleteCommunity(request);
+    }
+
     /**
      * 楼盘详情
      * @param request
@@ -84,7 +108,7 @@ public class EstateFrameController {
 
 
 
-    @RequestMapping("/building/manage/list")
+/*    @RequestMapping("/building/manage/list")
     public String buildingmanagelist(Model output) {
         output.addAttribute("Title","楼盘框架栋座列表");
         return "estateframe/building/managelist";
@@ -147,9 +171,9 @@ public class EstateFrameController {
     public DataResult<Boolean> updateBuildingCompleteYear(@RequestBody UpdateBuildingCompleteYearRequest request) {
         DataResult<Boolean> dataResult = estateFrameService.updateBuildingCompleteYear(request);
         return dataResult;
-    }
+    }*/
 
-    @PostMapping("/building/floor/info/list")
+/*    @PostMapping("/building/floor/info/list")
     @ResponseBody
     public PagingResult<BuildingFloorInfoView> queryBuildingFloorInfoList(@RequestBody GetBuildingFloorByBuildingIdRequest request) {
         PagingResult<BuildingFloorInfoView> pagingResult = estateFrameService.queryBuildingFloorInfoList(request);
@@ -189,8 +213,9 @@ public class EstateFrameController {
     @ResponseBody
     public DataResult<Boolean> batchGenerateBuildingFloor(@RequestBody BatchGenerateBuildingFloorRequest request) {
         return estateFrameService.batchGenerateBuildingFloor(request);
-    }
+    }*/
 
+/*
     @PostMapping("/room/transfer")
     @ResponseBody
     public DataResult<Boolean> batchTransferHouse(@RequestBody BatchTransferHouseRequest request) {
@@ -296,6 +321,7 @@ public class EstateFrameController {
     public DataResult<List<EstateHouseTypeImgPo>> getHouseTypeImgById(@RequestBody GetHouseTypeImgByIdRequest request) {
         return estateFrameService.getHouseTypeImgById(request);
     }
+*/
 
 
 
