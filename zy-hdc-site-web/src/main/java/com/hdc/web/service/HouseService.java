@@ -67,14 +67,12 @@ public class HouseService {
 
     public  DataResult<Boolean> batchTransferHouse(BatchTransferHouseRequest request) {
         DataResult<Boolean> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_BATCHTRANSFERHOUSE, request, result.getClass());
         result= houseDubboService.batchTransferHouse(request);
         return result;
     }
 
     public PagingResult<RoomInfoView> queryRoomInfoList(SearchHouseRequest request){
         DataResult<PageInfo<HousePo>> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_SEARCHHOUSE, request, result.getClass());
         result= houseDubboService.searchHouse(request);
         return ConvertUtils.HousePosToRoomInfoViews(result) ;
     }
@@ -88,14 +86,12 @@ public class HouseService {
     public DataResult<RoomDetailView> queryRoomDetail(GetHouseByIdRequest request){
 
         DataResult<HousePo> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_GETHOUSEBYID, request, result.getClass());
         result= houseDubboService.getHouseById(request);
         return ConvertUtils.HousePoToRoomDetailView(result);
     }
 
     public DataResult<Boolean> batchSetLockHouse(BatchSetLockHouseRequest request){
         DataResult<Boolean> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_BATCHSETLOCKHOUSE, request, result.getClass());
         result=houseDubboService.batchSetLockHouse(request);
         return result;
     }
@@ -140,13 +136,11 @@ public class HouseService {
             if(view.getHouseId()!=null&& view.getHouseId()>0){
                 EditHouseRequest addHouseRequest=new EditHouseRequest();
                 addHouseRequest.setModel(housePo);
-                //result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_EDITHOUSE, addHouseRequest, result.getClass());
                 result= houseDubboService.editHouse(addHouseRequest);
             }
             else{
                 AddHouseRequest editHouseRequest=new AddHouseRequest();
                 editHouseRequest.setModel(housePo);
-                //result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_ADDHOUSE, editHouseRequest, result.getClass());
                 result= houseDubboService.addHouse(editHouseRequest);
             }
         }
@@ -170,9 +164,6 @@ public class HouseService {
             generateHousePo.setNamePrefix(view.getNamePrefix());
             generateHousePo.setDirection(view.getDirection());
             batchGenerateHouseRequest.setModel(generateHousePo);
-
-
-            //result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_BATCHGENERATEHOUSE, batchGenerateHouseRequest, result.getClass());
             result= houseDubboService.batchGenerateHouse(batchGenerateHouseRequest);
         }
         return result;
@@ -183,21 +174,18 @@ public class HouseService {
     public DataResult<Boolean> deleteRoom(DeleteHouseRequest request){
 
         DataResult<Boolean> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_DELETEHOUSE, request, result.getClass());
         result= houseDubboService.deleteHouse(request);
         return result;
     }
 
     public DataResult<List<HousePropertyChiefPo>> housePropertyChief( HousePropertyChiefRequest request){
         DataResult<List<HousePropertyChiefPo>> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_HOUSEPROPERTYCHIEF, request, result.getClass());
         result= houseDubboService.housePropertyChief(request);
         return result;
     }
 
     public DataResult<Boolean> mergeHouse(@RequestBody MergeHouseRequest request){
         DataResult<Boolean> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_MERGEHOUSE, request, result.getClass());
         result= houseDubboService.mergeHouse(request);
         return result;
     }
@@ -205,10 +193,6 @@ public class HouseService {
 
     public PagingResult<RoomGroupByFloorView> queryRoomGroupByFloorList(QueryRoomGroupByFloorListRequest request){
 
-/*        SearchHouseRequest searchHouseRequest=new SearchHouseRequest();
-        searchHouseRequest.setBuildingID(request.getBuildingID());
-        searchHouseRequest.setPageIndex(request.getPageIndex());
-        searchHouseRequest.setPageSize(request.getPageSize());*/
 
         SearchHouseListRequest searchHouseListRequest=new SearchHouseListRequest();
         searchHouseListRequest.setBuildingID(request.getBuildingID());
@@ -216,7 +200,6 @@ public class HouseService {
         List<RoomGroupByFloorView> roomGroupByFloorViews=new ArrayList<>();
 
         PagingResult<RoomInfoView>  result= queryRoomInfoList(searchHouseListRequest);
-        //PagingResult<RoomInfoView> result= queryRoomInfoList(searchHouseRequest);
         if(result.getResultNo()==0){
             List<RoomInfoView> roomInfoViews= result.getData();
             Map<Integer, List<RoomInfoView>> stringListMap= roomInfoViews.stream().collect(Collectors.groupingBy(RoomInfoView::getFloor));
@@ -257,12 +240,10 @@ public class HouseService {
 
             }
             setHouseTypeImgLinkRequest.setHouseTypeImgs(setHouseTypeImgLinkPos);
-            //result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_SETHOUSETYPEIMGLINK, setHouseTypeImgLinkRequest, result.getClass());
             result= houseDubboService.setHouseTypeImgLink(setHouseTypeImgLinkRequest);
         } else {
             CancelHouseTypeImgLinkRequest cancelHouseTypeImgLinkRequest = new CancelHouseTypeImgLinkRequest();
             cancelHouseTypeImgLinkRequest.setHouseIds(request.getRoomCodes());
-            //result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_CANCELHOUSETYPEIMGLINK, cancelHouseTypeImgLinkRequest, result.getClass());
             result= houseDubboService.cancelHouseTypeImgLink(cancelHouseTypeImgLinkRequest);
         }
 
@@ -272,7 +253,6 @@ public class HouseService {
     public DataResult<Boolean> batchEditRoomDetail(BatchUpdateHouseRequest request){
 
         DataResult<Boolean> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_BATCHUPDATEHOUSE, request, result.getClass());
         result= houseDubboService.batchUpdateHouse(request);
         return result;
     }
@@ -282,7 +262,6 @@ public class HouseService {
         getHouseTypeImgReguest.setEstateId(request.getEstateId());
 
         DataResult<List<HouseTypeImgPo>> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_ESTATE_GETHOUSETYPEIMG, getHouseTypeImgReguest, result.getClass());
         result= estateDubboService.getHouseTypeImg(getHouseTypeImgReguest);
         return ConvertUtils.HouseTypeImgPoPosToHouseTypeImgViews(result, request);
     }
@@ -309,7 +288,6 @@ public class HouseService {
 
     public DataResult<List<EstateHouseTypeImgPo>> getHouseTypeImgById(@RequestBody GetHouseTypeImgByIdRequest request){
         DataResult<List<EstateHouseTypeImgPo>> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_HOUSE_GETHOUSETYPEIMGBYID, request, result.getClass());
         result= houseDubboService.getHouseTypeImgById(request);
         return result;
     }

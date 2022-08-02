@@ -71,20 +71,17 @@ public class BuildingService {
     public DataResult<Boolean> batchSetLockBuilding(BatchSetLockBuildingRequest request){
         DataResult<Boolean> result = new DataResult<>();
         result= buildingDubboService.batchSetLockBuilding(request);
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_BATCHSETLOCKBUILDING, request, result.getClass());
         return result;
     }
 
     public DataResult<Boolean> batchGenerateBuilding(BatchGenerateBuildingRequest request){
         DataResult<Boolean> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_BATCHGENERATEBUILDING, request, result.getClass());
         result= buildingDubboService.batchGenerateBuilding(request);
         return result;
     }
 
     public DataResult<Boolean> batchTransferBuilding( BatchTransferBuildingRequest request){
         DataResult<Boolean> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_BATCHTANSFERBUILDING, request, result.getClass());
         result= buildingDubboService.batchTransferBuilding(request);
         return result;
     }
@@ -94,7 +91,6 @@ public class BuildingService {
             return PagingResult.Success(new ArrayList<>());
         }
         DataResult<PageInfo<BuildingPo>> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_SEARCHBUILDING, request, result.getClass());
         result= buildingDubboService.searchBuilding(request);
         return ConvertUtils.BuildingPosToEstateFrameBuildingInfoViews(result) ;
     }
@@ -142,7 +138,6 @@ public class BuildingService {
                 buildingPo.setElevatorRoomNumber(view.getElevatorRoomNumber());
                 buildingPo.setBuildingType(view.getBuildingType()==null?null:Integer.parseInt(view.getBuildingType()));
                 editBuildingRequest.setModel(buildingPo);
-                //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_EDITBUILDING, editBuildingRequest, result.getClass());
                 result = buildingDubboService.editBuilding(editBuildingRequest);
             } else {
 
@@ -179,7 +174,6 @@ public class BuildingService {
 
         if (isEdit == false) {
             batchAddBuildingRequest.setBuildings(buildings);
-            //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_BATCHADDBUILDING, batchAddBuildingRequest, result.getClass());
             result =buildingDubboService.batchAddBuilding(batchAddBuildingRequest);
         }
 
@@ -190,7 +184,6 @@ public class BuildingService {
     public DataResult<EstateFrameBuildingDetailView> queryEstateFrameBuildingDetail(GetBuildingByIdRequest request){
 
         DataResult<BuildingPo> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_GETBUILDINGBYID, request, result.getClass());
         result = buildingDubboService.getBuildingById(request);
         DataResult<EstateFrameBuildingDetailView> estateFrameBuildingDetailViewDataResult= ConvertUtils.BuildingPoToEstateFrameBuildingDetailView(result) ;
 
@@ -214,21 +207,18 @@ public class BuildingService {
     public DataResult<Boolean> deleteEstateFrameBuilding(DeleteBuildingRequest request){
 
         DataResult<Boolean> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_DELETEBUILDINGBYID, request, result.getClass());
         result =buildingDubboService.deleteBuilding(request);
         return result;
     }
 
     public DataResult<Boolean> batchMergeBuilding(BatchMergeBuildingRequest request){
         DataResult<Boolean> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_BATCHMERGEBUILDING, request, result.getClass());
         result= buildingDubboService.batchMergeBuilding(request);
         return result;
     }
 
     public DataResult<Boolean> updateBuildingCompleteYear( UpdateBuildingCompleteYearRequest request){
         DataResult<Boolean> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDING_UPDATEBUILDINGCOMPLETEYEAR, request, result.getClass());
         result= buildingDubboService.updateBuildingCompleteYear(request);
         return result;
     }
