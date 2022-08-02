@@ -239,6 +239,11 @@ var bindPropertyUsage=function (obj) {
 
 var bindEstate2=function(obj,isBigEstate,estates,max,type) {
     $(obj).select2({
+        language: {
+            noResults: function(params) {
+                return '暂无数据';
+            }
+        },
         //laceholderOption: "first",
         placeholder: '请选择',
         allowClear: true,
@@ -368,6 +373,11 @@ var bindBuildingSumo=function(obj,estateID){
 var bindBuildingSumo2=function(obj,estateID,pageSize) {
     $(obj).select2({
         //laceholderOption: "first",
+        language: {
+            noResults: function(params) {
+                return '暂无数据';
+            }
+        },
         placeholder: '请选择',
         allowClear: true,
         ajax: {
