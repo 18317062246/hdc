@@ -60,6 +60,7 @@
     <select id="searchByCriteria" parameterType="com.hdc.entity.po.criteria.RecycleBinCriteria" resultType="com.hdc.entity.po.baseInfo.RecycleBinPo">
         select * from V_HDC_EST_RecycleBin R
         <include refid="searchByCriteriaWhere"/>
+        ORDER BY ${orderBySQL}
     </select>
 
 

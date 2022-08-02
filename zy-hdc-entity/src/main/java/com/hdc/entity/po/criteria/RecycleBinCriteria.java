@@ -56,7 +56,7 @@ public class RecycleBinCriteria extends BaseCriteria implements Serializable {
 
     @Override
     public String orderBySQL() {
-        return " Sequence ASC ,UpdateTime DESC ";
+        return " UpdateTime DESC ";
     }
 
 
