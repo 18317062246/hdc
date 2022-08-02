@@ -117,8 +117,8 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     /**
      * 批量转移楼盘区域
      */
-    public Integer transferEstate(List<Integer> list, Integer gscopeID, Integer zoneID) {
-        return estateMapper.transferEstate(list, gscopeID, zoneID);
+    public Integer transferEstate(List<Integer> list, Integer gscopeID) {
+        return estateMapper.transferEstate(list, gscopeID);
     }
 
     /**

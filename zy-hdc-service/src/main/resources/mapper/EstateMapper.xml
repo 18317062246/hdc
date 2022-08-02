@@ -930,7 +930,7 @@
 
     <!--转移楼盘区域-->
     <update id="transferEstate">
-      UPDATE [EST_Estate] SET UpdateTime= GETDATE(),[GscopeID] = #{gscopeID},[ZoneID] = #{zoneID} WHERE EstateID IN
+      UPDATE [EST_Estate] SET UpdateTime= GETDATE(),[GscopeID] = #{gscopeID} WHERE EstateID IN
         <if test="estateIds!=null and estateIds.size() >0">
             <foreach collection="estateIds" item="item" index="index" open="(" close=")" separator=",">
                 #{item}

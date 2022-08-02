@@ -382,7 +382,7 @@ public class EstateService {
      */
     public Boolean transferEstate(TransferEstateRequest request) {
 
-        if (request.getGscopeID() == null || request.getGscopeID() == 0 || CollectionUtils.isEmpty(request.getIds()) || request.getZoneID() == null || request.getZoneID() == 0) {
+        if (request.getGscopeID() == null || request.getGscopeID() == 0 || CollectionUtils.isEmpty(request.getIds()) ) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         EstateCriteria estateCriteria = new EstateCriteria();
@@ -396,17 +396,14 @@ public class EstateService {
         if (gscope == null) {
             throw new RuntimeException(ResultCode.GscopeNotFound.getCode().toString());
         }
-        BusinessZonePo zone = zoneDao.getById(request.getZoneID());
-        if (zone == null) {
-            throw new RuntimeException(ResultCode.BusinessZoneNotFound.getCode().toString());
-        }
+
         List<String> logList = new ArrayList<>();
         estates.forEach((e) -> {
             String logDetail = String.format("转移楼盘%s-%s的所属地理片区、板块由%s、%s到%s、%s。",
-                    e.getEstateCode(), e.getEstateName(), e.getZoneName(), e.getGscopeName(), zone.getZoneName(), gscope.getGscopeName());
+                    e.getEstateCode(), e.getEstateName(), e.getZoneName(), e.getGscopeName(), e.getZoneName(), gscope.getGscopeName());
             logList.add(logDetail);
         });
-        Integer result = estateDao.transferEstate(request.getIds(), request.getGscopeID(), request.getZoneID());
+        Integer result = estateDao.transferEstate(request.getIds(), request.getGscopeID());
         if (result > 0) {
             operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Transfer, logList);
 

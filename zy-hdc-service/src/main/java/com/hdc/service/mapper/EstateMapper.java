@@ -135,7 +135,7 @@ public interface EstateMapper {
     /**
      * 批量转移楼盘区域
      */
-    Integer transferEstate(@Param("estateIds") List<Integer> list, @Param("gscopeID") Integer gscopeID, @Param("zoneID") Integer zoneID);
+    Integer transferEstate(@Param("estateIds") List<Integer> list, @Param("gscopeID") Integer gscopeID);
 
     /**
      * 删除户型图
