@@ -178,7 +178,7 @@
                             :total="RecycleTotal">
                         <span class="el-pagination__jump">前往
                             <div class="el-input el-pagination__editor is-in-pagination">
-                                <input type="number" v-model.number="toCurrentPage" class="el-input__inner">
+                                <input type="number" v-model.number="toCurrentPage" min="1" @change="toCurrentPageChange" class="el-input__inner">
                             </div>页
                         </span>
                         <el-button  size="mini" type="primary" plain  @click="handleCurrentChange(toCurrentPage)">确定</el-button>
@@ -645,6 +645,16 @@
                 const res = new Map()
                 return arr.filter((item) => !res.has(item[val]) && res.set(item[val], 1))
             },
+
+            // 页码change事件
+            toCurrentPageChange(){
+                // 总数量/每页显示数量向上取整 计算出最大页码
+                let maxPage = Math.ceil(this.RecycleTotal/this.pageSize);
+                // 如果超出最大页码则修改为最大页码
+                if(this.toCurrentPage > maxPage){
+                    this.toCurrentPage =  maxPage;
+                }
+            }
         },
     })
 </script>
