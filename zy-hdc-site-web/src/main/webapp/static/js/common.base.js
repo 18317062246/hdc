@@ -182,20 +182,33 @@ var bindSelectEstateBusinessType=function (estateBusinessTypeName) {
     },false)
 }
 
-var bindBuildingType=function (buildingTypeName) {
+var bindBuildingType=function (buildingTypeName,besides) {
     var request={enumName: "BuildingType"};
     ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
         var roomNoRule =$("select[name='"+buildingTypeName+"']")[0];
 
         $(roomNoRule).html("<option value=''>栋座类型</opton>");
         $(data.data).each(function (i, e) {
-            $(roomNoRule).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
+            //alert(besides)
+            if(besides!=null&& besides==e.enumItemName){
+            }
+            else {
+                $(roomNoRule).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
+            }
+
         });
         layui.use('form', function () {
             var form = layui.form;
             form.render("select");
         });
     },false)
+}
+
+var queryBuildingType=function (callback, sync){
+    var request={enumName: "BuildingType"};
+    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
+        callback(data)
+    },sync)
 }
 
 var bindRoomNoRule=function (roomNoRuleName) {

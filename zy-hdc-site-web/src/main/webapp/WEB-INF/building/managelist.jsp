@@ -585,9 +585,12 @@
                                     <div class="contentTop-one">
                                         <div class="layui-form-item">
                                             <label class="layui-form-label borderNone">栋座类型</label>
-                                            <input type="radio" name="buildingType[{{= id}}]" lay-filter="buildingType[{{= id}}]" value="住宅" title="住宅" checked>
+<%--                                            <input type="radio" name="buildingType[{{= id}}{{= data[0].enumItemID}}]" lay-filter="buildingType[{{= id}}]" value="住宅" title="住宅" checked>
                                             <input type="radio" name="buildingType[{{= id}}]" lay-filter="buildingType[{{= id}}]" value="写字楼" title="写字楼">
                                             <input type="radio" name="buildingType[{{= id}}]" lay-filter="buildingType[{{= id}}]" value="商铺" title="商铺">
+                                            <input type="radio" name="buildingType[{{= id}}]" lay-filter="buildingType[{{= id}}]" value="车位" title="车位">--%>
+
+                                            {{each(i,buildingType) data}} <input type="radio" name="buildingType[{{= id}}]" {{if i==0}}checked{{/if}} lay-filter="buildingType[{{= id}}]" value="{{= buildingType.enumItemName}}" title="{{= buildingType.enumItemName}}"> {{/each}}
                                             <input type="radio" name="buildingType[{{= id}}]" lay-filter="buildingType[{{= id}}]" value="车位" title="车位">
                                         </div>
 
