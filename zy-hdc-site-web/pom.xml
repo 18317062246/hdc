@@ -52,7 +52,7 @@
         <dependency>
             <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
-            <version>2.6</version>
+            <version>${commons-io-version}</version>
         </dependency>
 
         <!--A+Plus安全中心-->
@@ -60,12 +60,6 @@
             <groupId>com.centaline.aplus</groupId>
             <artifactId>aplus-securitycenter-provider</artifactId>
             <version>0.0.4-SNAPSHOT</version>
-        </dependency>
-
-        <dependency>
-            <groupId>com.ctrip.framework.apollo</groupId>
-            <artifactId>apollo-client</artifactId>
-            <version>1.7.0</version>
         </dependency>
         <!-- poi-->
 
@@ -84,22 +78,22 @@
         <dependency>
             <groupId>org.apache.dubbo</groupId>
             <artifactId>dubbo</artifactId>
-            <version>2.7.16</version>
+            <version>${dubbo-version}</version>
         </dependency>
         <dependency>
             <groupId>com.ctrip.framework.apollo</groupId>
             <artifactId>apollo-client</artifactId>
-            <version>1.7.0</version>
+            <version>${apollo-client-version}</version>
         </dependency>
         <dependency>
             <groupId>org.apache.dubbo</groupId>
             <artifactId>dubbo-spring-boot-starter</artifactId>
-            <version>2.7.16</version>
+            <version>${dubbo-version}</version>
         </dependency>
         <dependency>
             <groupId>org.apache.dubbo</groupId>
             <artifactId>dubbo-dependencies-zookeeper</artifactId>
-            <version>2.7.16</version>
+            <version>${dubbo-version}</version>
             <type>pom</type>
             <exclusions>
                 <exclusion>
@@ -144,7 +138,7 @@
         <dependency>
             <groupId>org.apache.dubbo</groupId>
             <artifactId>dubbo-serialization-kryo</artifactId>
-            <version>2.7.16</version>
+            <version>${dubbo-version}</version>
             <exclusions>
                 <exclusion>
                     <artifactId>log4j</artifactId>
