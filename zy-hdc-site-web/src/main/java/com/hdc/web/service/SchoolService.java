@@ -71,19 +71,16 @@ public class SchoolService {
 
     public DataResult<List<SchoolAdmissionsPo>> searchSchoolAdmissions(SearchSchoolAdmissionsRequest request) {
         DataResult<List<SchoolAdmissionsPo>> result = new DataResult<List<SchoolAdmissionsPo>>();
-//        result= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_ADMISSIONS,request,result.getClass());
         return schoolDubboService.searchSchoolAdmissions(request);
     }
 
     public DataResult<Boolean> updateSchoolAdmissions(UpdateSchoolAdmissionsRequest request) {
         DataResult<Boolean> result = new DataResult<Boolean>();
-//        result= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_UPDATEADMISSIONSBYID,request,result.getClass());
         return schoolDubboService.updateSchoolAdmissions(request);
     }
 
     public DataResult<Boolean> checkSchoolName(CheckSchoolNameRequest request) {
         DataResult<Boolean> result = new DataResult<Boolean>();
-//        result= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_CHECKSCHOOLNAME,request,result.getClass());
         return schoolDubboService.checkSchoolName(request);
     }
 
@@ -176,7 +173,6 @@ public class SchoolService {
             AddSchoolRequest addSchoolRequest = new AddSchoolRequest();
             addSchoolRequest.setModel(schoolPo);
             DataResult<Boolean> result = new DataResult<Boolean>();
-//            restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_ADDSCHOOL,addSchoolRequest,result.getClass());
             schoolDubboService.addSchool(addSchoolRequest);
             //获取主键schoolID
             SearchSchoolRequest searchSchoolRequest = new SearchSchoolRequest();
@@ -184,7 +180,6 @@ public class SchoolService {
             searchSchoolRequest.setPageIndex(1);
             searchSchoolRequest.setPageSize(10);
             DataResult<PageInfo<SchoolPo>>  resultSchoolPo = new DataResult<PageInfo<SchoolPo>>();
-//            resultSchoolPo= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_SEARCHSCHOOL,searchSchoolRequest,resultSchoolPo.getClass());
             schoolDubboService.searchSchool(searchSchoolRequest);
             List<SchoolPo> schoolPos = JSON.parseObject(JSON.toJSONString(resultSchoolPo)).getJSONObject("result").getJSONArray("list").toJavaList(SchoolPo.class);
             //赋值招生简章
@@ -197,7 +192,6 @@ public class SchoolService {
             AddSchoolAdmissionsRequest admissionsRequest = new AddSchoolAdmissionsRequest();
             admissionsRequest.setModel(schoolAdmissionsPo);
             //添加招生简章
-//            restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_ADDADMISSIONS,admissionsRequest,result.getClass());
             schoolDubboService.addSchoolAdmissions(admissionsRequest);
             //添加对应小区
             if(row.getCell(24) != null && !StringUtils.isEmpty(row.getCell(24).getStringCellValue())){
@@ -206,7 +200,6 @@ public class SchoolService {
                 addEstateSchoolRequest.setSchoolID(schoolPos.get(0).getSchoolID());
                 int[] estates = Arrays.asList(estateIds).stream().mapToInt(Integer::parseInt).toArray();
                 addEstateSchoolRequest.setEstateIds(estates);
-//                restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_ADDESTATESCHOOL,addEstateSchoolRequest,result.getClass());
                 schoolDubboService.addEstateSchool(addEstateSchoolRequest);
             }
         }else{
@@ -217,7 +210,6 @@ public class SchoolService {
             searchSchoolRequest.setPageIndex(1);
             searchSchoolRequest.setPageSize(10);
             DataResult<PageInfo<SchoolPo>>  resultSchoolPo = new DataResult<PageInfo<SchoolPo>>();
-//            resultSchoolPo= restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_SEARCHSCHOOL,searchSchoolRequest,resultSchoolPo.getClass());
             schoolDubboService.searchSchool(searchSchoolRequest);
             List<SchoolPo> schoolPos = JSON.parseObject(JSON.toJSONString(resultSchoolPo)).getJSONObject("result").getJSONArray("list").toJavaList(SchoolPo.class);
             schoolPo.setSchoolID(schoolPos.get(0).getSchoolID());
@@ -226,7 +218,6 @@ public class SchoolService {
             UpdateSchoolRequest updateSchoolRequest = new UpdateSchoolRequest();
             updateSchoolRequest.setModel(schoolPo);
             DataResult<Boolean> result = new DataResult<Boolean>();
-//            restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_UPDATESCHOOL,updateSchoolRequest,result.getClass());
             schoolDubboService.updateSchool(updateSchoolRequest);
             //招生简章年份+招生简章描述
             SearchSchoolAdmissionsRequest searchSchoolAdmissionsRequest = new SearchSchoolAdmissionsRequest();
@@ -256,7 +247,6 @@ public class SchoolService {
                     schoolAdmissionsPo.setDescription(row.getCell(23).getStringCellValue() );
                     admissionsRequest.setModel(schoolAdmissionsPo);
                     //添加招生简章
-//                    restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_ADDADMISSIONS, admissionsRequest, result.getClass());
                     schoolDubboService.addSchoolAdmissions(admissionsRequest);
                 }
             }
@@ -268,7 +258,6 @@ public class SchoolService {
                 addEstateSchoolRequest.setSchoolID(schoolPos.get(0).getSchoolID());
                 int[] estates = Arrays.asList(estateIds).stream().mapToInt(Integer::parseInt).toArray();
                 addEstateSchoolRequest.setEstateIds(estates);
-//                restTemplateUtils.post(HdcServiceUrls.URL_SCHOOL_RESTADDESTATESCHOOL,addEstateSchoolRequest,result.getClass());
                 schoolDubboService.restAddEstateSchool(addEstateSchoolRequest);
             }
         }
@@ -280,7 +269,6 @@ public class SchoolService {
             request.setDistrictNameMatch("");
             DataResult<List<DistrictPo>> result = new DataResult<List<DistrictPo>>();
 
-//            result = restTemplateUtils.post(HdcServiceUrls.URL_DICTIONARY_GETALLDISTRICT, request, result.getClass());
             districtDubboService.getAllDistrict(request);
             JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(result));
 
@@ -290,7 +278,6 @@ public class SchoolService {
             SearchEnumItemRequest request = new SearchEnumItemRequest();
             request.setEnumId(6);
             DataResult<List<EnumItemPo>> result = new DataResult<List<EnumItemPo>>();
-//            result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
             enumItemDubboService.searchEnumItem(request);
             JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(result));
             this.schoolTypeList = jsonObject.getJSONArray("result").toJavaList(EnumItemPo.class);
@@ -300,7 +287,6 @@ public class SchoolService {
             SearchEnumItemRequest request = new SearchEnumItemRequest();
             request.setEnumId(7);
             DataResult<List<EnumItemPo>> result = new DataResult<List<EnumItemPo>>();
-//            result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
             enumItemDubboService.searchEnumItem(request);
 
             JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(result));
@@ -310,7 +296,6 @@ public class SchoolService {
             SearchEnumItemRequest request = new SearchEnumItemRequest();
             request.setEnumId(8);
             DataResult<List<EnumItemPo>> result = new DataResult<List<EnumItemPo>>();
-//            result = restTemplateUtils.post(HdcServiceUrls.URL_ENUM_SEARCHENUMITEM, request, result.getClass());
             enumItemDubboService.searchEnumItem(request);
             JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(result));
             this.schooPropertysList = jsonObject.getJSONArray("result").toJavaList(EnumItemPo.class);
@@ -320,7 +305,6 @@ public class SchoolService {
             request.setPageIndex(0);
             request.setPageSize(999);
             DataResult<PageInfo<Map<String,Object>>> result = new DataResult<PageInfo<Map<String,Object>>>();
-//            result = restTemplateUtils.post(HdcServiceUrls.URL_GSCOPE_SEARCHGSCOPE, request, result.getClass());
             gscopeDubboService.searchGscope(request);
             JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(result));
             this.gscopeList = jsonObject.getJSONObject("result").getJSONArray("list").toJavaList(GscopePo.class);
