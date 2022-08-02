@@ -91,7 +91,7 @@
 
                         <span class="el-pagination__jump">前往
                             <div class="el-input el-pagination__editor is-in-pagination"><!---->
-                                <input type="number" autocomplete="off" min="1" v-model.number="toCurrentPage"  max="100" class="el-input__inner">
+                                <input type="number" autocomplete="off" min="1" v-model.number="toCurrentPage"  @change="toCurrentPageChange" class="el-input__inner">
 
                             </div>页
                         </span>
@@ -115,6 +115,7 @@
                 currentPage: 1,  // 当前页码
                 pageSize: 20,  // 每页显示的行数
                 toCurrentPage: 1,  // 去往哪一页
+                pageMax: 10,
                 logTableData: [],
                 logTotal: 0,
                 value1:[],
@@ -307,6 +308,15 @@
                     window.location.href = menuUrl
                 }
             },
+            // 页码change事件
+            toCurrentPageChange(){
+                // 总数量/每页显示数量向上取整 计算出最大页码
+                let maxPage = Math.ceil(this.logTotal/this.pageSize);
+                // 如果超出最大页码则修改为最大页码
+                if(this.toCurrentPage > maxPage){
+                    this.toCurrentPage =  maxPage;
+                }
+            }
 
         },
     })

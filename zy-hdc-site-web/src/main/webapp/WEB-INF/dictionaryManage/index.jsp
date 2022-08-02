@@ -2973,6 +2973,98 @@
                     window.location.href = menuUrl
                 }
             },
+
+            // 住宅战区页码change事件
+            toCurrentPageChange(){
+                // 总数量/每页显示数量向上取整 计算出最大页码
+                let maxPage = Math.ceil(this.businessDistrictTotal/this.pageSize);
+                // 如果超出最大页码则修改为最大页码
+                if(this.toCurrentPage > maxPage){
+                    this.toCurrentPage =  maxPage;
+                }
+            },
+            // 住宅片区区页码change事件
+            regionsToCurrentPageChange(){
+                // 总数量/每页显示数量向上取整 计算出最大页码
+                let maxPage = Math.ceil(this.regionsTotal/this.regionsPageSize);
+                // 如果超出最大页码则修改为最大页码
+                if(this.regionsToCurrentPage > maxPage){
+                    this.regionsToCurrentPage =  maxPage;
+                }
+            },
+
+            // 写字楼战区页码change事件
+            officeDistrictToCurrentPageChange(){
+                // 总数量/每页显示数量向上取整 计算出最大页码
+                let maxPage = Math.ceil(this.officeDistrictTotal/this.officeDistrictPageSize);
+                // 如果超出最大页码则修改为最大页码
+                if(this.officeDistrictToCurrentPage > maxPage){
+                    this.officeDistrictToCurrentPage =  maxPage;
+                }
+            },
+            // 写字楼片区页码change事件
+            officeZoneToCurrentPageChange(){
+                // 总数量/每页显示数量向上取整 计算出最大页码
+                let maxPage = Math.ceil(this.officeZoneTotal/this.officeZonePageSize);
+                // 如果超出最大页码则修改为最大页码
+                if(this.officeZoneToCurrentPage > maxPage){
+                    this.officeZoneToCurrentPage =  maxPage;
+                }
+            },
+            // 工商铺战区页码change事件
+            shopDistrictToCurrentPageChange(){
+                // 总数量/每页显示数量向上取整 计算出最大页码
+                let maxPage = Math.ceil(this.shopDistrictTotal/this.shopDistrictPageSize);
+                // 如果超出最大页码则修改为最大页码
+                if(this.shopDistrictToCurrentPage > maxPage){
+                    this.shopDistrictToCurrentPage =  maxPage;
+                }
+            },
+            // 工商铺片区页码change事件
+            shopZoneToCurrentPageChange(){
+                // 总数量/每页显示数量向上取整 计算出最大页码
+                let maxPage = Math.ceil(this.shopZoneTotal/this.shopZonePageSize);
+                // 如果超出最大页码则修改为最大页码
+                if(this.shopZoneToCurrentPage > maxPage){
+                    this.shopZoneToCurrentPage =  maxPage;
+                }
+            },
+            // 行政区页码change事件
+            districtToCurrentPageChange(){
+                // 总数量/每页显示数量向上取整 计算出最大页码
+                let maxPage = Math.ceil(this.districtTotal/this.districtPageSize);
+                // 如果超出最大页码则修改为最大页码
+                if(this.districtToCurrentPage > maxPage){
+                    this.districtToCurrentPage =  maxPage;
+                }
+            },
+            // 板块页码change事件
+            blockToCurrentPageChange(){
+                // 总数量/每页显示数量向上取整 计算出最大页码
+                let maxPage = Math.ceil(this.blockTotal/this.blockPageSize);
+                // 如果超出最大页码则修改为最大页码
+                if(this.blockToCurrentPage > maxPage){
+                    this.blockToCurrentPage =  maxPage;
+                }
+            },
+            // 线路页码change事件
+            lineToCurrentPageChange(){
+                // 总数量/每页显示数量向上取整 计算出最大页码
+                let maxPage = Math.ceil(this.lineTotal/this.linePageSize);
+                // 如果超出最大页码则修改为最大页码
+                if(this.lineToCurrentPage > maxPage){
+                    this.lineToCurrentPage =  maxPage;
+                }
+            },
+            // 站点页码change事件
+            stationToCurrentPageChange(){
+                // 总数量/每页显示数量向上取整 计算出最大页码
+                let maxPage = Math.ceil(this.stationTotal/this.stationPageSize);
+                // 如果超出最大页码则修改为最大页码
+                if(this.stationToCurrentPage > maxPage){
+                    this.stationToCurrentPage =  maxPage;
+                }
+            },
         },
     })
 </script>

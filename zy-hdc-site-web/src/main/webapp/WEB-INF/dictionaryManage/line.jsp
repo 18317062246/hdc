@@ -40,7 +40,7 @@
                     :total="lineTotal">
                 <span class="el-pagination__jump">前往
                             <div class="el-input el-pagination__editor is-in-pagination"><!---->
-                                <input type="number" autocomplete="off" min="1" v-model.number="lineToCurrentPage"  max="100" class="el-input__inner">
+                                <input type="number" autocomplete="off" min="1" v-model.number="lineToCurrentPage" @change="lineToCurrentPageChange"  max="100" class="el-input__inner">
 
                             </div>页
                         </span>
