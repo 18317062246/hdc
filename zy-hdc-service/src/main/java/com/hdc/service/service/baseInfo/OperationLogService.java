@@ -1,12 +1,9 @@
 package com.hdc.service.service.baseInfo;
 
-import com.alibaba.druid.sql.visitor.functions.If;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.request.operationLog.SearchOperationLogRequest;
-import com.hdc.entity.po.criteria.EnumItemCriteria;
 import com.hdc.entity.po.criteria.OperationLogCriteria;
-import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.constants.HDCEnumConstants;
 import com.hdc.entity.enums.OpertionTypeEnum;
 import com.hdc.entity.enums.FunctionModuleEnum;
@@ -17,7 +14,6 @@ import com.hdc.service.dao.baseInfo.OperationLogDao;
 import com.hdc.utils.ConstantUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
@@ -90,7 +86,6 @@ public class OperationLogService {
         if (CollectionUtils.isEmpty(operationContentList)) {
             return;
         }
-        List<OperationLogPo> logs = new ArrayList<OperationLogPo>();
         HashMap<String, Integer> operationLogItem = enumItemDao.getAllOptionEnumItemCache();
         operationLogDao.batchInsert(operationLogItem.get(HDCEnumConstants.FUNCTION_MODULE + moduleType.getValue()),
                 operationLogItem.get(HDCEnumConstants.OPERTION_ITEM + operationItem.getValue()),
@@ -102,7 +97,6 @@ public class OperationLogService {
         if (CollectionUtils.isEmpty(operationContentList)) {
             return;
         }
-        List<OperationLogPo> logs = new ArrayList<OperationLogPo>();
         HashMap<String, Integer> operationLogItem = enumItemDao.getAllOptionEnumItemCache();
         operationLogDao.batchInsert(operationLogItem.get(HDCEnumConstants.FUNCTION_MODULE + moduleType.getValue()),
                 operationLogItem.get(HDCEnumConstants.OPERTION_ITEM + operationItem.getValue()),

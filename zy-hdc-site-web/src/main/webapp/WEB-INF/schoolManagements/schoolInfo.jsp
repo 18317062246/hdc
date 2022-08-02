@@ -166,7 +166,9 @@
                                 </div>
                                 <div class="els sub">
                                     <p style="font-size: 12px;">入学积分</p>
-                                    <el-input type="number" v-model="enrollmentScore" placeholder="请输入内容" size="mini" class="input-with-select">
+                                    <el-input type="textarea"
+                                              autosize
+                                              v-model="enrollmentScore" placeholder="请输入内容" size="mini">
                                         <el-select v-model="enrollmentYear" slot="prepend" placeholder="2020" size="mini">
                                             <el-option label="2020" value="2020"></el-option>
                                             <el-option label="2021" value="2021"></el-option>

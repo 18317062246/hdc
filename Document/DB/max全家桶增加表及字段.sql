@@ -665,3 +665,7 @@ ALTER TABLE [dbo].[EST_Estate] ADD FloorHeightType INT NULL
 
 --楼栋楼层 空调计费方式
 ALTER TABLE [dbo].[EST_BuildingFloor] ADD AirFeeType INT NULL
+
+--删除表约束，执行修改字段类型，表约束可能会变动，具体看执行库表信息
+ALTER TABLE [dbo].[EDU_School] DROP CONSTRAINT DF__EDU_Schoo__Enrol__666B225D
+ALTER TABLE [dbo].[EDU_School] ALTER COLUMN EnrollmentScore NVARCHAR(100) NULL

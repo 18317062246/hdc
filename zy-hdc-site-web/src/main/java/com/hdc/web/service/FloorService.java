@@ -68,7 +68,6 @@ public class FloorService {
     public PagingResult<BuildingFloorInfoView> queryBuildingFloorInfoList(GetBuildingFloorByBuildingIdRequest request){
 
         DataResult<List<BuildingFloorPo>> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_GETBUILDINGFLOORBYBUILDINGID, request, result.getClass());
         result= buildingFloorDubboService.getBuildingFloorByBuildingId(request);
         return ConvertUtils.BuildingFloorPosToBuildingFloorInfoViews(result) ;
     }
@@ -76,13 +75,11 @@ public class FloorService {
     public DataResult<Boolean> editBuildingFloorDetail(@RequestBody AddBuildingFloorRequest request){
         DataResult<Boolean> result = new DataResult<>();
         if(request.getModel().getFloorID()!=null&& request.getModel().getFloorID()>0){
-            //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_UPDATEBUILDINGFLOOR, request, result.getClass());
             UpdateBuildingFloorRequest updateBuildingFloorRequest=new UpdateBuildingFloorRequest();
             updateBuildingFloorRequest.setModel(request.getModel());
             result= buildingFloorDubboService.updateBuildingFloor(updateBuildingFloorRequest);
         }
         else{
-            //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_ADDBUILDINGFLOOR, request, result.getClass());
             result= buildingFloorDubboService.addBuildingFloor(request);
         }
 
@@ -92,7 +89,6 @@ public class FloorService {
     public DataResult<BuildingFloorPo> queryBuildingFloorDetail(GetBuildingFloorByFloorIdRequest request){
 
         DataResult<BuildingFloorPo> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_GETBUILDINGFLOORBYFLOORID, request, result.getClass());
         result= buildingFloorDubboService.getBuildingFloorByFloorId(request);
         return ConvertUtils.BuildingFloorPoToBuildingFloorDetailView(result);
     }
@@ -100,7 +96,6 @@ public class FloorService {
     public DataResult<Boolean> batchEditBuildingFloorDetail(BatchAddOrUpdateBuildingFloorRequest request){
 
         DataResult<Boolean> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_BATCHADDORUPDATEBUILDINGFLOOR, request, result.getClass());
         result= buildingFloorDubboService.batchAddOrUpdateBuildingFloor(request);
         return result;
     }
@@ -108,7 +103,6 @@ public class FloorService {
     public DataResult<Boolean> deleteBuildingFloor(DeleteBuildingFloorRequest request){
 
         DataResult<Boolean> result = new DataResult<>();
-        //result = restTemplateUtils.post(HdcServiceUrls.URL_BUILDINGFLOOR_DELETEBUILDINGFLOOR, request, result.getClass());
         result= buildingFloorDubboService.deleteBuildingFloor(request);
         return result;
     }

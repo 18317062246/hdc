@@ -8,10 +8,9 @@
 	<name>zy-hdc-test</name>
 	<description>hdc service</description>
 	<parent>
-		<groupId>org.springframework.boot</groupId>
-		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>2.5.13</version>
-		<relativePath></relativePath>
+		<artifactId>zy-hdc-base</artifactId>
+		<groupId>com.hdc</groupId>
+		<version>0.0.2-SNAPSHOT</version>
 	</parent>
 	<dependencies>
 		<dependency>
@@ -62,7 +61,7 @@
 		<dependency>
 			<groupId>commons-io</groupId>
 			<artifactId>commons-io</artifactId>
-			<version>2.6</version>
+			<version>${commons-io-version}</version>
 		</dependency>
 		<dependency>
 			<groupId>com.centaline.aplus</groupId>
@@ -74,22 +73,22 @@
 		<dependency>
 			<groupId>org.apache.dubbo</groupId>
 			<artifactId>dubbo</artifactId>
-			<version>2.7.16</version>
+			<version>${dubbo-version}</version>
 		</dependency>
 		<dependency>
 			<groupId>com.ctrip.framework.apollo</groupId>
 			<artifactId>apollo-client</artifactId>
-			<version>1.7.0</version>
+			<version>${apollo-client-version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.dubbo</groupId>
 			<artifactId>dubbo-spring-boot-starter</artifactId>
-			<version>2.7.16</version>
+			<version>${dubbo-version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.dubbo</groupId>
 			<artifactId>dubbo-dependencies-zookeeper</artifactId>
-			<version>2.7.16</version>
+			<version>${dubbo-version}</version>
 			<type>pom</type>
 			<exclusions>
 				<exclusion>
@@ -113,7 +112,7 @@
 		<dependency>
 			<groupId>org.apache.dubbo</groupId>
 			<artifactId>dubbo-serialization-kryo</artifactId>
-			<version>2.7.16</version>
+			<version>${dubbo-version}</version>
 			<exclusions>
 				<exclusion>
 					<artifactId>log4j</artifactId>

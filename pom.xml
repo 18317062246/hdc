@@ -7,7 +7,9 @@
         <java.version>1.8</java.version>
         <spring-boot-version>2.5.13</spring-boot-version>
         <fastjson-version>1.2.70</fastjson-version>
-        <jedis-version>3.3.0</jedis-version>
+        <dubbo-version>2.7.16</dubbo-version>
+        <commons-io-version>2.6</commons-io-version>
+        <apollo-client-version>1.7.0</apollo-client-version>
     </properties>
     <artifactId>zy-hdc-base</artifactId>
     <groupId>com.hdc</groupId>

@@ -171,7 +171,9 @@
                                 </div>
                                 <div class="els sub">
                                     <p style="font-size: 12px;">入学积分</p>
-                                    <el-input type="number" v-model="enrollmentScore" placeholder="请输入内容" size="mini" class="input-with-select">
+                                    <el-input type="textarea"
+                                              autosize
+                                              v-model="enrollmentScore" placeholder="请输入内容" size="mini">
                                     <el-select v-model="enrollmentYear" slot="prepend" placeholder="" size="mini">
                                         <el-option label="2020" value="2020"></el-option>
                                         <el-option label="2021" value="2021"></el-option>
@@ -196,10 +198,6 @@
                                     <p style="font-size: 12px;">特色标签<span style="color: red;">（九年/十二年只能二选一）</span></p>
                                     <el-checkbox-group v-model="featureLabel">
                                         <el-checkbox v-for="obj in featureLabeled" :label="obj" :key="obj">{{obj}}</el-checkbox>
-<%--                                        <el-checkbox label="九年一贯" key="九年一贯">九年一贯</el-checkbox>--%>
-<%--                                        <el-checkbox label="十二年一贯" key="十二年一贯">十二年一贯</el-checkbox>--%>
-<%--                                        <el-checkbox label="完全初中" key="完全初中">完全初中</el-checkbox>--%>
-<%--                                        <el-checkbox label="大学区" key="大学区">大学区</el-checkbox>--%>
                                     </el-checkbox-group>
 
                                 </div>
@@ -298,11 +296,10 @@
                                     <el-select
                                             v-model="textarea"
                                             multiple
-                                            collapse-tags
                                             filterable
+                                            placeholder=""
                                             remote
                                             reserve-keyword
-                                            placeholder="无"
                                             :remote-method="remoteEstateMethod"
                                             :disabled="true"
                                             :loading="loading" style="width: 100%;display: block;">
@@ -325,8 +322,8 @@
                             <el-upload
                                     action
                                     multiple
+                                    :show-file-list="false"
                                     :http-request="httpImageRequest1"
-                                    :before-upload="beforeImageUpload"
                             style="display: inline-block;float: right;">
                                 <el-button size="mini">上传图片</el-button>
                             </el-upload>
@@ -351,23 +348,6 @@
                                         </div>
                                     </div>
                                 </c:forEach>
-
-<%--                                <div class="imageObj">--%>
-<%--                                    <img style="width: auto;height: auto;max-width: 100%;max-height: 100%; " src="https://imghdc.centainfo.com/images/2022-06-14-229aa6e3-ddc7-4ac3-98b7-3cca87572a5f.jpg">--%>
-<%--                                    <div class="mb" style="display: none;">--%>
-<%--                                        <button type="button" class="fmt">设为封面</button>--%>
-<%--                                    </div>--%>
-<%--                                    <div style="position: absolute; top: 0px; left: 0px;" class="image_fmt">--%>
-<%--                                        <img style="width: 100%;" src="/static/img/cover.png">--%>
-<%--                                    </div>--%>
-<%--                                    <div style="position: absolute; bottom: 0px; right: 0px;" class="view_image" >--%>
-<%--                                        <img style="width: 100%;" src="http://10.7.19.31:8013/Resource/img/look.png" onclick="previewImg(this)">--%>
-<%--                                    </div>--%>
-<%--                                    <div style="position: absolute; top: 0px; right: 0px;" class="close_image">--%>
-<%--                                        <i class="el-icon-close"></i>--%>
-<%--                                    </div>--%>
-<%--                                </div>--%>
-
                             </div>
                         </div>
                     </div>
@@ -561,32 +541,6 @@
             },
             httpImageRequest1(param) {
                 this.uploadImage1(param)
-            },
-            beforeImageUpload(file) {
-                // 上传了图片前的校验
-                const isLt1M = file.size / 1024 / 1024 < 1
-                if (!isLt1M) {
-                    this.$message.error('上传的图片大小不能超过 1MB!')
-                }
-                // const isSize = new Promise(function(resolve, reject) {
-                //     const width = 800
-                //     const height = 800
-                //     const _URL = window.URL || window.webkitURL
-                //     const img = new Image()
-                //     img.onload = function() {
-                //         const valid = img.width >= width && img.height >= height
-                //         valid ? resolve() : reject()
-                //     }
-                //     img.src = _URL.createObjectURL(file)
-                // }).then(() => {
-                //     this.hideUpload = false
-                //     if (this.$refs.upload.uploadFiles.length > 1) this.$refs.upload.uploadFiles.splice(0, 1)
-                //     return file
-                // }, () => {
-                //     this.$message.error('上传的图片尺寸应不小于800*800px')
-                //     return Promise.reject()
-                // })
-                return isLt1M // && isSize
             },
             uploadImage1(data) {
                 let params = new FormData()

@@ -201,5 +201,5 @@ public class SchoolPo implements Serializable {
     /**
      * 招生分数
      **/
-    public BigDecimal enrollmentScore;
+    public String enrollmentScore;
 }
