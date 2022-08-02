@@ -18,7 +18,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 /**
- * 地理片区Service
+ * 住宅片区Service
  * */
 @Service
 public class BusinessZoneService {
@@ -29,7 +29,7 @@ public class BusinessZoneService {
     @Autowired
     private ServiceAppConfig serviceAppConfig;
     /**
-     * 添加地理片区
+     * 添加住宅片区
      */
     public Integer addBusinessZone(AddBusinessZoneRequest request) {
         if (request.getModel() == null || !StringUtils.isNotEmpty(request.getModel().getZoneName())) {
@@ -42,13 +42,13 @@ public class BusinessZoneService {
 
         BusinessZonePo result = businessZoneDao.insert(request.getModel());
 
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Add, String.format("新增地理片区%s。", request.getModel().getZoneName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Add, String.format("新增住宅片区%s。", request.getModel().getZoneName()));
 
         return result.zoneID;
     }
 
     /**
-     * 更新地理片区
+     * 更新住宅片区
      */
     public Integer updateBusinessZone(UpdateBusinessZoneRequest request) {
         if (request.getModel() == null || !StringUtils.isNotEmpty(request.getModel().getZoneName())) {
@@ -72,7 +72,7 @@ public class BusinessZoneService {
 
         StringBuilder operationLogContent = new StringBuilder();
         if (businessZone.getZoneName() != businessZoneInDb.getZoneName()) {
-            operationLogContent.append("地理片区名称由" + businessZoneInDb.getZoneName() + "变更为" + businessZone.getZoneName());
+            operationLogContent.append("住宅片区名称由" + businessZoneInDb.getZoneName() + "变更为" + businessZone.getZoneName());
         }
         if (businessZone.getBusinessDistrictID() != businessZoneInDb.getBusinessDistrictID()) {
             operationLogContent.append("行政区由" + businessZoneInDb.getBusinessDistrictName() + "变更为" + businessZone.getBusinessDistrictName() + "。");
@@ -85,7 +85,7 @@ public class BusinessZoneService {
 
 
     /**
-     * 搜索地理片区
+     * 搜索住宅片区
      */
     public PageInfo<BusinessZonePo> searchBusinessZone(SearchBusinessZoneRequest request) {
         BusinessZoneCriteria criteria = new BusinessZoneCriteria();
@@ -97,7 +97,7 @@ public class BusinessZoneService {
     }
 
     /**
-     * 根据城市id和片区id查询地理片区信息
+     * 根据城市id和片区id查询住宅片区信息
      */
     public BusinessZonePo getBusinessZoneById(GetBusinessZoneByIdRequest request) {
         BusinessZonePo businessZone = businessZoneDao.getById(request.getZoneId());
@@ -109,7 +109,7 @@ public class BusinessZoneService {
 
 
     /**
-     * 根据地理片区id删除地理片区信息
+     * 根据住宅片区id删除住宅片区信息
      */
     public Integer deleteBusinessZone(DeleteBusinessZoneRequest request) {
         BusinessZonePo businessZone = businessZoneDao.getById(request.getZoneId());
@@ -125,13 +125,13 @@ public class BusinessZoneService {
             throw new RuntimeException(ResultCode.BusinessZoneNotDelete.getCode().toString(), throwable);
         }
         Integer result = businessZoneDao.markForDelete(request.getZoneId());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Delete, String.format("删除地理片区%s。", businessZone.getZoneName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Delete, String.format("删除住宅片区%s。", businessZone.getZoneName()));
 
         return result;
     }
 
     /**
-     * 检查地理片区名字是否存在
+     * 检查住宅片区名字是否存在
      */
     public Boolean checkBusinessZoneName(CheckBusinessZoneNameRequest request) {
         Integer count = businessZoneDao.getByCityAndBusinessZone(request.getCityId(), request.getZoneId(), request.getZoneName());

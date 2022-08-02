@@ -155,7 +155,7 @@ public class SchoolService {
         schoolPo.setRecommendLabel(row.getCell(11) == null ? null : row.getCell(11).getStringCellValue());
         Double v = Double.parseDouble(row.getCell(12).getStringCellValue());
         schoolPo.setEnrollmentYear(v.intValue());
-        schoolPo.setEnrollmentScore(row.getCell(13) == null || StringUtils.isEmpty(row.getCell(13).getStringCellValue()) ? null: BigDecimal.valueOf(Long.parseLong(row.getCell(13).getStringCellValue())));
+        schoolPo.setEnrollmentScore(row.getCell(13) == null || StringUtils.isEmpty(row.getCell(13).getStringCellValue()) ? null: row.getCell(13).getStringCellValue());
         schoolPo.setFeatureLabel(row.getCell(14) == null ? null :row.getCell(14) == null ? null :row.getCell(20).getStringCellValue());
         schoolPo.setSchoolInfo(row.getCell(15) == null ? null :row.getCell(15).getStringCellValue());
         schoolPo.setHeadMasterInfo(row.getCell(16) == null ? null :row.getCell(16).getStringCellValue());
