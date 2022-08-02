@@ -1614,6 +1614,12 @@ $(function () {
                             else{
                                 data2.field["isOnlyRent"]=false;
                             }
+                            if(data2.field["noPublic"]=="on"){
+                                data2.field["noPublic"]=true;
+                            }
+                            else{
+                                data2.field["noPublic"]=false;
+                            }
                             console.log(data2.field);
                             queryBuildingFloorDetail(value, function (qdata) {
                                 for (var a in data2.field) {
