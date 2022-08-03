@@ -14,23 +14,23 @@ import com.hdc.apidubbo.dto.response.HdcHouseByThirdResponse;
  * */
 public interface IHdcThirdDubboService {
 
-    /**
-     * A+/CCAI回写建筑面积，锁定房间
-     */
-    HdcApiDataResult<Boolean> lockHouse(HdcLockHouseRequest request);
-
-    /**
-     * 根据housekeyid 获取house信息
-     */
-    HdcApiDataResult<HdcHouseResponse> getHouseByHouseKeyId(HdcGetHouseByHouseKeyIdRequest request);
-
-    /**
-     * 根据筛选条件获取house信息
-     */
-    HdcApiDataResult<PageInfo<HdcHouseByThirdResponse>> getHousesByCriteria(HdcGetHousesByCriteriaRequest request);
-
-    /**
-     * A+/CCAI回写建筑面积，锁定房间
-     */
-    HdcApiDataResult<Boolean> addSimpleEstate(HdcAddSimpleEstateRequest request);
+//    /**
+//     * A+/CCAI回写建筑面积，锁定房间
+//     */
+//    HdcApiDataResult<Boolean> lockHouse(HdcLockHouseRequest request);
+//
+//    /**
+//     * 根据housekeyid 获取house信息
+//     */
+//    HdcApiDataResult<HdcHouseResponse> getHouseByHouseKeyId(HdcGetHouseByHouseKeyIdRequest request);
+//
+//    /**
+//     * 根据筛选条件获取house信息
+//     */
+//    HdcApiDataResult<PageInfo<HdcHouseByThirdResponse>> getHousesByCriteria(HdcGetHousesByCriteriaRequest request);
+//
+//    /**
+//     * A+/CCAI回写建筑面积，锁定房间
+//     */
+//    HdcApiDataResult<Boolean> addSimpleEstate(HdcAddSimpleEstateRequest request);
 }
