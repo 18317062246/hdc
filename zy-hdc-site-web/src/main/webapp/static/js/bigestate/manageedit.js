@@ -57,6 +57,17 @@ $(function () {
             if(estateAlias!==""){
                 estateAlias=estateAlias.substring(0,estateAlias.length-1)
             }
+
+            var detailAddress=""
+            $(".detailAddress").each(function (index,item) {
+                console.log(123,$(item).val())
+                detailAddress+=$(item).val()+','
+            })
+            if(detailAddress!==""){
+                detailAddress=detailAddress.substring(0,detailAddress.length-1)
+            }
+
+            data.field["detailAddress"]=detailAddress;
             data.field["estateAlias"]=estateAlias;
             console.log("bbb",data.field)
             buttonConfirmAjax($("#manageEdit"), function (callback) {
@@ -74,7 +85,17 @@ var plusEstateAlias=function () {
     $(".estateAliasHtml").after($("#estateAliasTmpl").tmpl());
 }
 
+var plusEstateAddress=function () {
+    $(".estateAddressHtml").after($("#estateAddressTmpl").tmpl());
+}
+
+
 var reduceEstateAlias=function (e) {
+    console.log(e)
+    $(e).parent().remove();
+}
+
+var reduceEstateAddress=function (e) {
     console.log(e)
     $(e).parent().remove();
 }
@@ -94,8 +115,21 @@ var renderCommunityDetail = function (data) {
     })
     //$("#estateAlias").val(data.result.estateAlias);
 
+
+    var estateAddresslist= data.result.detailAddress.split(',');
+    $(estateAddresslist).each(function (index,item) {
+        if (index > 0) {
+            plusEstateAddress();
+        }
+    })
+    $(".detailAddress").each(function (index,item) {
+        console.log(5555555,item)
+        $(item).val(estateAddresslist[index])
+    })
+    //$("#detailAddress").val(data.result.detailAddress);
+
     $("#completeYear").val(data.result.completeYear);
-    $("#detailAddress").val(data.result.detailAddress);
+
     $("#landNumber").val(data.result.landNumber);
     locationSelect.render(data.result)
 

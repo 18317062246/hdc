@@ -690,7 +690,7 @@ $(function () {
                 ids.push(parseInt(roomCode) )
 
                 buttonAjax(e.target, function (callback) {
-                    ajaxDataResult($, "/estateframe/delete", {"ids": ids}, function (data) {
+                    ajaxDataResult($, "/house/delete", {"ids": ids}, function (data) {
                         callback();
                         deleteflag=true;
                         queryRoomInfoList(null, null, renderRoom);
@@ -707,7 +707,7 @@ $(function () {
                 ids.push(roomCode)
 
                 buttonAjax(e.target, function (callback) {
-                    ajaxDataResult($, "/estateframe/delete", {"ids": ids}, function (data) {
+                    ajaxDataResult($, "/house/delete", {"ids": ids}, function (data) {
                         callback();
                         deleteflag=true;
                         queryCarportInfoList(null, null, renderCarport);
@@ -723,7 +723,7 @@ $(function () {
                 cbxButtonAjax(e.target, checked, function (item) {
                     return parseInt(item.attr("roomCode"));
                 }, function (ids, callback) {
-                    ajaxDataResult($, "/estateframe/batchSetLockHouse", {"houseIds": ids,"isLock": true}, function (data) {
+                    ajaxDataResult($, "/house/batchSetLockHouse", {"houseIds": ids,"isLock": true}, function (data) {
                         callback();
                         queryRoomInfoList(null, null, renderRoom);
                     })
@@ -737,7 +737,7 @@ $(function () {
                 cbxButtonAjax(e.target, checked, function (item) {
                     return parseInt(item.attr("roomCode"));
                 }, function (ids, callback) {
-                    ajaxDataResult($, "/estateframe/batchSetLockHouse", {"houseIds": ids,"isLock": true}, function (data) {
+                    ajaxDataResult($, "/house/batchSetLockHouse", {"houseIds": ids,"isLock": true}, function (data) {
                         callback();
                         queryCarportInfoList(null, null, renderCarport);
                     })
@@ -751,7 +751,7 @@ $(function () {
                 cbxButtonAjax(e.target, checked, function (item) {
                     return parseInt(item.attr("roomCode"));
                 }, function (ids, callback) {
-                    ajaxDataResult($, "/estateframe/batchSetLockHouse", {"houseIds": ids,"isLock": false}, function (data) {
+                    ajaxDataResult($, "/house/batchSetLockHouse", {"houseIds": ids,"isLock": false}, function (data) {
                         callback();
                         queryRoomInfoList(null, null, renderRoom);
                     })
@@ -765,7 +765,7 @@ $(function () {
                 cbxButtonAjax(e.target, checked, function (item) {
                     return parseInt(item.attr("roomCode"));
                 }, function (ids, callback) {
-                    ajaxDataResult($, "/estateframe/batchSetLockHouse", {"houseIds": ids,"isLock": false}, function (data) {
+                    ajaxDataResult($, "/house/batchSetLockHouse", {"houseIds": ids,"isLock": false}, function (data) {
                         callback();
                         queryCarportInfoList(null, null, renderCarport);
                     })

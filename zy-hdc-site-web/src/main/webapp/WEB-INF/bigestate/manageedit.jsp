@@ -122,11 +122,13 @@
                                 </div>
                                 <!-- 右侧的input框 -->
                                 <div class="layui-form  marginLeft block" action="">
-                                    <div class="layui-inline">
+                                    <div class="layui-inline estateAddressHtml">
                                         <div style="display: flex;"><p id="lableTop">楼盘地址：</p><p id="lableTop" class="required-fields">（必填）</p></div>
+                                        <div style="margin-right: 40px;">
                                         <input type="text" name="detailAddress" id="detailAddress" placeholder="" lay-verify="required"
-                                                class="layui-input block-input"/>
-
+                                                class="detailAddress layui-input block-input"/>
+                                        </div>
+                                        <div class="plus" onclick="plusEstateAddress();" >+</div>
                                     </div>
                                     <div class="layui-inline sumoEstateDiv">
                                         <p id="lableTop">关联楼盘：</p>
@@ -220,6 +222,17 @@
                                                    class="estateAlias layui-input block-input"/>
                                         </div>
                                         <div class="plus" onclick="reduceEstateAlias(this)" >-</div>
+                                    </div>
+</script>
+
+<script type="text/x-jquery-tmpl" id="estateAddressTmpl">
+                                    <div class="layui-inline">
+                                        <div style="display: flex;"><p id="lableTop">楼盘地址：</p><p id="lableTop" class="required-fields">（必填）</p></div>
+                                        <div style="margin-right: 40px;">
+                                        <input type="text" name="detailAddress" id="detailAddress" placeholder="" lay-verify="required"
+                                                class="detailAddress layui-input block-input"/>
+                                        </div>
+                                        <div class="plus" onclick="reduceEstateAddress(this);" >-</div>
                                     </div>
 </script>
 </html>
