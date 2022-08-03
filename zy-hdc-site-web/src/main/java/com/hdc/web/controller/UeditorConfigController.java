@@ -2,16 +2,18 @@ package com.hdc.web.controller;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
-import com.hdc.dubbo.impl.file.IImageDubboService;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.response.file.FileResponse;
 import com.hdc.utils.ConstantUtils;
+import com.hdc.web.service.ImageService;
 import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
@@ -30,13 +32,17 @@ import java.util.Map;
 @RequestMapping("config")
 public class UeditorConfigController {
 
-    @DubboReference(interfaceClass = IImageDubboService.class, registry = ConstantUtils.DUBBO_HDC)
-    private IImageDubboService imageDubboService;
+   /* @DubboReference(interfaceClass = IImageDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IImageDubboService imageDubboService;*/
+
+    @Resource
+    private ImageService imageService;
 
     @RequestMapping("/ueconfig")
+    @ResponseBody
     public void getUEConfig(HttpServletRequest request, HttpServletResponse response, MultipartFile file, String action) throws IOException {
         if("uploadimage".equals(action)){
-            DataResult<FileResponse> resultData = imageDubboService.uploadImg(file);
+            DataResult<FileResponse> resultData = imageService.uploadImg(file);
             FileResponse result = resultData.getResult();
             Map<String, Object> map = new HashMap<String, Object>();
             map.put("state", "SUCCESS");
