@@ -1280,7 +1280,7 @@ $(function () {
                             callback(data);
                             queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
                             layer.close(index);
-                        })
+                        },false)
                     });
                 })
                 return false;
