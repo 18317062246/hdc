@@ -1250,7 +1250,7 @@ $(function () {
 
         }
 
-        bindBuildingType("buildingType");
+        bindBuildingType("buildingType","车位");
         bindRoomNoRule("roomNoRule");
         bindDate("#completeYear");
         //取消添加地理片区
@@ -1280,7 +1280,7 @@ $(function () {
                             callback(data);
                             queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
                             layer.close(index);
-                        })
+                        },false)
                     });
                 })
                 return false;
@@ -1892,7 +1892,18 @@ var addBuildingHtmlPic = function () {
     /*    var contentTops= addBuildingHtmlContent.find(".contentTop");
         var addBuildingHtmlContentTopTmpl = $($("#addBuildingHtmlContentTopTmpl").html());*/
 
-    addBuildingHtmlContent.append($("#addBuildingHtmlContentTopTmpl").tmpl({"id": radioIndex}));
+    queryBuildingType(function (data) {
+        var obj={"id": radioIndex,"data": data.data};
+        $(data.data).each(function (i, e) {
+            if(e.enumItemName=="车位"){
+                data.data.splice(i,1)
+            }
+        });
+        console.log(123,obj)
+        addBuildingHtmlContent.append($("#addBuildingHtmlContentTopTmpl").tmpl(obj));
+    },false)
+
+
 
     bindSelectStairType("selectStairType["+radioIndex+"]");
 
@@ -1941,6 +1952,8 @@ var addBuildingHtmlPic = function () {
                 $(this).parent().parent().parent().css("height","238px")
                 layverify.displaynone2($(this).parent().parent().next())
                 //$(this).parent().parent().next().css("display","none")
+                console.log("aaaaaaa1",$(this).parent().parent().next())
+                console.log("aaaaaaa2",$(this).parent().parent().next().next())
                 layverify.displayblock2($(this).parent().parent().next().next());
                 layverify.displayblock2($(this).parent().parent().next().next().next());
                 layverify.displayblock2($(this).parent().parent().next().next().next().next());

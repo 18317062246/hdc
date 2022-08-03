@@ -215,16 +215,16 @@
             },
             // 重置
             resetEstateForm() {
-                this.keyword = '';
                 this.schoolType = [];
-                this.schoolType = [];
-                this.select='1';
+                this.schoolNameMatch = '';
+                this.districtNameMatch = '';
+                this.searchOperateLogApi();
             },
             searchBtn(){
                 let datas = {
                     pageIndex: 1,
                     pageSize: 20,
-                    schoolType:this.schoolType,
+                    schoolType: this.schoolType,
                 }
                 if(this.select == '1' ){
                     datas.schoolNameMatch = this.keyword;

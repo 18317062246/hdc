@@ -18,8 +18,8 @@
                         <div class="app-main-top"><span class="header-search-left">楼盘管理</span></div>
                         <!-- 各种表单选择框 -->
                         <div class="app-main-head">
-                            <el-row type="flex">
-                                <el-col :span="4">
+                            <el-row>
+                                <div style="display: flex;margin: 0 10px">
                                     <el-select size="mini" clearable placeholder="城市" v-model="cityValue">
                                         <el-option
                                                 v-for="item in citys"
@@ -28,25 +28,41 @@
                                                 :value="item.cityID">
                                         </el-option>
                                     </el-select>
-                                </el-col>
-                                <el-col :span="4">
-                                    <el-select size="mini" clearable placeholder="行政区" v-model="districtID" @change="getGScopeByDistrictId(districtID)">
-                                        <el-option v-for="item in districtOptions" :key="item.districtID" :label="item.districtName" :value="item.districtID"></el-option>
+
+                                    <el-select style="margin: 0 10px"
+                                               size="mini"
+                                               clearable
+                                               placeholder="行政区"
+                                               v-model="districtID"
+                                               @change="getGScopeByDistrictId(districtID)">
+                                        <el-option v-for="item in districtOptions"
+                                                   :key="item.districtID"
+                                                   :label="item.districtName"
+                                                   :value="item.districtID"></el-option>
                                     </el-select>
-                                </el-col>
-                                <el-col :span="4">
-                                    <el-select size="mini" clearable placeholder="版块" v-model="gscopeID">
-                                        <el-option v-for="item in gScopeOptions" :key="item.gscopeID" :label="item.gscopeName" :value="item.gscopeID"></el-option>
+                                    <el-select style="margin: 0 10px"
+                                               size="mini"
+                                               clearable
+                                               placeholder="版块"
+                                               v-model="gscopeID">
+                                        <el-option v-for="item in gScopeOptions"
+                                                   :key="item.gscopeID"
+                                                   :label="item.gscopeName"
+                                                   :value="item.gscopeID"></el-option>
                                     </el-select>
-                                </el-col>
-                                <el-col :span="4">
-                                    <el-select size="mini" clearable placeholder="类型" v-model="marketLevel">
+                                    <el-select style="margin: 0 10px"
+                                               size="mini"
+                                               clearable
+                                               placeholder="类型"
+                                               v-model="marketLevel">
                                         <el-option label="一手楼盘" value="2"></el-option>
                                         <el-option label="二手楼盘" value="3"></el-option>
                                     </el-select>
-                                </el-col>
-                                <el-col :span="4">
-                                    <el-select size="mini" clearable placeholder="物业用途" v-model="propertyUsageValue">
+                                    <el-select size="mini"
+                                               style="margin: 0 10px"
+                                               clearable
+                                               placeholder="物业用途"
+                                               v-model="propertyUsageValue">
                                         <el-option
                                                 v-for="item in propertyUsages"
                                                 :key="item.enumItemID"
@@ -54,19 +70,21 @@
                                                 :value="item.enumItemID">
                                         </el-option>
                                     </el-select>
-                                </el-col>
-                                <el-col :span="4">
-                                    <el-select size="mini" clearable placeholder="地铁线路" v-model="lineID">
+                                    <el-select style="margin: 0 10px"
+                                               size="mini"
+                                               clearable
+                                               placeholder="地铁线路"
+                                               v-model="lineID">
                                         <el-option v-for="item in lineOptions"
                                                    :key="item.lineID"
                                                    :label="item.lineName"
                                                    :value="item.lineID">
                                         </el-option>
                                     </el-select>
-                                </el-col>
+                                </div>
                             </el-row>
-                            <el-row type="flex" style="padding: 10px 0;" :gutter="20">
-                                <el-col :span="6">
+                            <el-row>
+                                <div style="display: flex;margin: 10px 10px 0px 10px">
                                     <el-select
                                             v-model="schoolID"
                                             clearable
@@ -75,7 +93,8 @@
                                             reserve-keyword
                                             placeholder="请输入对口学校"
                                             :remote-method="remoteMethod"
-                                            :loading="loading" size="mini" style="width: 300px">
+                                            :loading="loading"
+                                            size="mini">
                                         <el-option
                                                 v-for="item in schoolOptions"
                                                 :key="item.schoolID"
@@ -83,12 +102,26 @@
                                                 :value="item.schoolID">
                                         </el-option>
                                     </el-select>
-                                </el-col>
-                                <el-col :span="18">
-                                    <el-input size="mini" clearable placeholder="楼盘名称" v-model="estateName" style="width: 300px"></el-input>
+                                    <el-select style="margin: 0 10px"
+                                            v-model="estateID"
+                                            clearable
+                                            filterable
+                                            remote
+                                            reserve-keyword
+                                            placeholder="请输入楼盘名称"
+                                            :remote-method="remoteEstateMethod"
+                                            :loading="loading"
+                                            size="mini">
+                                        <el-option
+                                                v-for="estate in estateOptions"
+                                                :key="estate.estateID"
+                                                :label="estate.estateName"
+                                                :value="estate.estateID">
+                                        </el-option>
+                                    </el-select>
                                     <el-button type="danger" size="mini" @click="searchEstateApi">搜索</el-button>
                                     <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
-                                </el-col>
+                                </div>
                             </el-row>
                         </div>
                         <!-- 下方表格 -->
@@ -189,6 +222,7 @@
         el: '#estateManage',
         data() {
             return {
+                estateOptions: [],
                 estateImages: [],
                 menus: [],
                 srcList: [],
@@ -211,7 +245,7 @@
                 cityValue: ${cityValue},
                 propertyUsages: '',
                 propertyUsageValue: '',
-                estateName:'',
+                estateID:'',
                 districtDistrictOptions: [],
                 regionsOptions: [],
                 schoolOptions: [],
@@ -233,6 +267,38 @@
             });
         },
         methods: {
+            //小区楼盘信息下拉使用，只显示20条
+            remoteEstateMethod(query) {
+                if (query !== '') {
+                    this.loading = true;
+                    setTimeout(() => {
+                        this.loading = false;
+                        let datas = {
+                            estateName: query.trim(),
+                            pageIndex: this.currentPage,
+                            pageSize: 20
+                        }
+                        // 发ajax请求，用以获取数据
+                        const url = '/estatemanage/searchEstate';
+                        axios.post(url, datas).then(
+                            response => {
+                                const data = response.data;
+                                if (data.resultNo == 0){
+                                    this.estateOptions = data.result.list;
+                                } else {
+                                    this.$message.error(data.message);
+                                }
+                            }
+                        ).catch(
+                            response => {
+                                alert('请求失败');
+                            },
+                        );
+                    }, 200);
+                } else {
+                    this.estateOptions = [];
+                }
+            },
             getAllLines() {
                 let datas = {
 
@@ -249,7 +315,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('接口请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -268,7 +334,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('接口请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -286,7 +352,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('接口请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -338,7 +404,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('接口请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -358,7 +424,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('接口请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
@@ -399,7 +465,7 @@
                 this.districtID = '';
                 this.lineID = '';
                 this.cityValue = '';
-                this.estateName = '';
+                this.estateID = '';
                 this.marketLevel = '';
                 this.propertyUsageValue = '';
                 this.gscopeID = '';
@@ -414,7 +480,7 @@
                     gscopeID: this.gscopeID,
                     schoolID: this.schoolID,
                     propertyUsages: this.propertyUsageValue == '' ? [] : [this.propertyUsageValue],
-                    estateName: this.estateName.trim(),
+                    estateID: this.estateID,
                     marketLevel: this.marketLevel,
                     pageIndex: this.currentPage,
                     pageSize: this.pageSize
