@@ -974,12 +974,12 @@
                                 <div class="CheckBox">
                                     <div class="CheckBox-one">
                                         <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary"
-                                               checked/>
+                                               />
                                     </div>
 
                                     <div class="CheckBox-two">
                                         <input type="checkbox" id="isOnlyRent" title="只租不售" name="isOnlyRent" lay-filter="isOnlyRent" lay-skin="primary"
-                                               checked/>
+                                               />
                                     </div>
                                 </div>
                                 <div class="inputBox">
