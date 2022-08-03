@@ -44,7 +44,7 @@
                                 <el-checkbox label="146">中学</el-checkbox>
                             </el-checkbox-group>
                             <el-button type="danger" size="mini" @click="searchBtn">搜索</el-button>
-                            <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
+                            <el-button type="primary" size="mini" @click="resetSchoolForm">重置</el-button>
                         </div>
                         <!-- CURD BTNS-->
                         <div class="app-main-btns app-main-head" style="margin-top: 10px;">
@@ -172,7 +172,7 @@
             }
         },
         mounted() {
-            this.searchOperateLogApi()
+            this.searchSchoolApi()
             hideText();
             getNavigationForAPlus().then(res=>{
                 this.menus =res
@@ -214,11 +214,12 @@
                 this.fileList = fileList.slice(-3);
             },
             // 重置
-            resetEstateForm() {
+            resetSchoolForm() {
                 this.schoolType = [];
+                this.keyword = '',
                 this.schoolNameMatch = '';
                 this.districtNameMatch = '';
-                this.searchOperateLogApi();
+                this.searchSchoolApi();
             },
             searchBtn(){
                 let datas = {
@@ -253,7 +254,7 @@
                 );
             },
             //请求列表数据接口
-            searchOperateLogApi() {
+            searchSchoolApi() {
 
                 let datas = {
                     pageIndex: this.currentPage,
@@ -290,14 +291,14 @@
             handleSizeChange: function (size) {
                 this.pageSize = size
                 console.log(this.pageSize) // 每页下拉显示数据
-                this.searchOperateLogApi();
+                this.searchSchoolApi();
             },
             // current-change	currentPage 改变时会触发	当前页currentPage
             handleCurrentChange: function (currentPage) {
                 this.toCurrentPage = currentPage;
                 this.currentPage = currentPage;
                 console.log(this.currentPage) // 点击第几页
-                this.searchOperateLogApi();
+                this.searchSchoolApi();
             },
 
             hoverEven(data) {
@@ -388,7 +389,7 @@
                         }else{
                             this.$message.error(data.message);
                         }
-                        this.searchOperateLogApi();
+                        this.searchSchoolApi();
                     }
                 ).catch(
                     response => {
@@ -475,7 +476,7 @@
                                 message: '导入成功',
                                 type: 'success'
                             });
-                            this.searchOperateLogApi();
+                            this.searchSchoolApi();
                         }else{
                             this.$message.error(data.message);
                         }
