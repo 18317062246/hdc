@@ -429,7 +429,7 @@
                     }
                 ).catch(
                     response => {
-                        alert('接口请求失败');
+                        this.$message.error('请求失败');
                     },
                 );
             },
