@@ -39,9 +39,10 @@
                                 </el-input>
                             </div>
                             <el-checkbox-group v-model="schoolType" style="display: inline-block;">
-                                <el-checkbox label="75">幼儿园</el-checkbox>
-                                <el-checkbox label="85">小学</el-checkbox>
-                                <el-checkbox label="146">中学</el-checkbox>
+                                <el-checkbox  v-for="item in schoolTypes"
+                                              :key="item.itemID"
+                                              :label="item.itemID"
+                                              :value="item.itemID">{{item.itemName}}</el-checkbox>
                             </el-checkbox-group>
                             <el-button type="danger" size="mini" @click="searchBtn">搜索</el-button>
                             <el-button type="primary" size="mini" @click="resetSchoolForm">重置</el-button>
@@ -161,6 +162,7 @@
                 districtNameMatch:'',
                 schoolNameMatch:'',
                 schoolType:[],
+                schoolTypes:[],
                 deletes:false,
                 zsjzDialog:false,
                 zsjzDialogTitle:"",
@@ -177,6 +179,7 @@
             getNavigationForAPlus().then(res=>{
                 this.menus =res
             });
+            this.initSelectSchoolTypes();
         },
 
         methods: {
@@ -496,8 +499,30 @@
                 if(this.toCurrentPage > maxPage){
                     this.toCurrentPage =  maxPage;
                 }
-            }
+            },
+            // 查询学校类型
+            initSelectSchoolTypes(){
+                let datas1 = { "enumId": 6};
+                // 发ajax请求，用以获取数据
+                const url = '/opeartelog/enumItemList';
+                axios.post(url, datas1).then(
+                    response => {
+                        let resultArry = response.data.result;
+
+                        // 数据过滤 只显示幼儿园、小学、中学
+                        this.schoolTypes =  resultArry.filter(item => {
+                            return item.itemName === '幼儿园' || item.itemName === '小学'|| item.itemName === '初中'
+                        })
+
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
         },
+
     })
     function hideText(){
         $(".el-upload-list--text").attr("style","display:none;")
