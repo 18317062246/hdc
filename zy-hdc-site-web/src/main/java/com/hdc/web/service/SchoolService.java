@@ -164,7 +164,7 @@ public class SchoolService {
             DataResult<PageInfo<SchoolPo>> resultSchoolPo = schoolDubboService.searchSchool(searchSchoolRequest);
             List<SchoolPo> schoolPos = JSON.parseObject(JSON.toJSONString(resultSchoolPo)).getJSONObject("result").getJSONArray("list").toJavaList(SchoolPo.class);
             //赋值招生简章
-            if (StringUtils.isNotEmpty(row.getCell(23).getStringCellValue())) {
+            if (row.getCell(23) != null && StringUtils.isNotEmpty(row.getCell(23).getStringCellValue())) {
                 SchoolAdmissionsPo schoolAdmissionsPo = new SchoolAdmissionsPo();
                 Calendar calendar = Calendar.getInstance();
                 schoolAdmissionsPo.setGuideYear(calendar.get(Calendar.YEAR));
@@ -177,7 +177,7 @@ public class SchoolService {
                 schoolDubboService.addSchoolAdmissions(admissionsRequest);
             }
             //添加对应小区
-            if(StringUtils.isNotEmpty(row.getCell(24).getStringCellValue())){
+            if(row.getCell(24) != null &&StringUtils.isNotEmpty(row.getCell(24).getStringCellValue())){
                 String[] estateIds = row.getCell(24).getStringCellValue().split(",");
                 AddEstateSchoolRequest addEstateSchoolRequest = new AddEstateSchoolRequest();
                 addEstateSchoolRequest.setSchoolID(schoolPos.get(0).getSchoolID());
