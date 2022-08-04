@@ -56,9 +56,6 @@ public class SchoolService {
     @DubboReference(interfaceClass = IGscopeDubboService.class, registry = ConstantUtils.DUBBO_HDC)
     private IGscopeDubboService gscopeDubboService;
 
-//    @Autowired
-//    private RestTemplateUtils restTemplateUtils;
-
     @Autowired
     private AppConfig appConfig;
     private int[] rows = {0,2,3,4,5,6,7,8,9,12,23};
@@ -268,10 +265,8 @@ public class SchoolService {
             GetAllDistrictRequest request = new GetAllDistrictRequest();
             request.setDistrictNameMatch("");
             DataResult<List<DistrictPo>> result = new DataResult<List<DistrictPo>>();
-
             districtDubboService.getAllDistrict(request);
             JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(result));
-
             this.districtList = jsonObject.getJSONArray("result").toJavaList(DistrictPo.class);
         }
         if(this.schoolTypeList == null){

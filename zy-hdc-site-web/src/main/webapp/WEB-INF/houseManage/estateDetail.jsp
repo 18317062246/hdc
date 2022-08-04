@@ -2436,7 +2436,32 @@
                 );
             },
             seeEstateSchool: function (schoolId) {
-                window.open("/school/estateJumpSchool?schoolID=" + schoolId);
+                let datas = {
+                    schoolID: schoolId
+                }
+                // 发ajax请求，用以获取数据
+                const url = '/school/searchSchoolAdmissions';
+                axios.post(url, datas).then(
+                    response => {
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+                            const result = response.data.result;
+                            if (result.length ==0 ) {
+                                return this.$message({
+                                    message: '该学校没招生简章信息，请完善！',
+                                    type: 'warning'
+                                });
+                            }
+                            window.open("/school/estateJumpSchool?schoolID=" + schoolId);
+                        }else{
+                            this.$message.error('接口请求失败');
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('接口请求失败');
+                    },
+                );
             },
             deleteEstateSchool: function (schoolId) {
                 this.$confirm('此操作将删除该数据, 是否继续?', '提示', {

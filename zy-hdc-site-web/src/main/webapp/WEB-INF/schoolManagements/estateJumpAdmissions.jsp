@@ -142,7 +142,7 @@
                     }
                 ).catch(
                     response => {
-                        this.$message.error('删除失败');
+                        this.$message.error('接口请求失败');
                     },
                 );
             },
