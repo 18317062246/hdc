@@ -142,7 +142,7 @@ public class SchoolService {
         }
         Integer result = schoolDao.batchDelete(schoolIdList);
         if (result > -1) {
-            List<SchoolPo> deleteSchoolList = schoolDao.searchByIds(schoolIdList);
+            List<SchoolPo> deleteSchoolList = schoolDao.searchAllByIds(schoolIdList);
             List<String> operationContentList = new ArrayList<>();
             deleteSchoolList.forEach(x -> {
                 operationContentList.add(String.format("删除学校%s。", x.getSchoolName()));

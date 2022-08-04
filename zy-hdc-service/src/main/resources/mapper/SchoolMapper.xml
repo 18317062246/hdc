@@ -250,6 +250,18 @@
     </select>
 
 
+    <!--搜索学校 学校id 包含已删除得数据-->
+    <select id="searchAllByIds"  resultType="com.hdc.entity.po.school.SchoolPo">
+        <include refid="selectFromSchool" />
+        WHERE  S.SchoolID IN
+        <if test="ids!=null and ids.size() >0">
+            <foreach collection="ids" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+
+
 
     <select id="getSchoolImageBySchoolId" parameterType="java.lang.Integer" resultType="com.hdc.entity.po.school.SchoolImagePo">
         SELECT [ImageID],[SchoolID],[ImagePath],[IsDefault],[IsDelete],[CreateTime],[UpdateTime] from [dbo].[EDU_SchoolImage]

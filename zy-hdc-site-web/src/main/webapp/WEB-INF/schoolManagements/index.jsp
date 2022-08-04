@@ -39,12 +39,13 @@
                                 </el-input>
                             </div>
                             <el-checkbox-group v-model="schoolType" style="display: inline-block;">
-                                <el-checkbox label="75">幼儿园</el-checkbox>
-                                <el-checkbox label="85">小学</el-checkbox>
-                                <el-checkbox label="146">中学</el-checkbox>
+                                <el-checkbox  v-for="item in schoolTypes"
+                                              :key="item.itemID"
+                                              :label="item.itemID"
+                                              :value="item.itemID">{{item.itemName}}</el-checkbox>
                             </el-checkbox-group>
                             <el-button type="danger" size="mini" @click="searchBtn">搜索</el-button>
-                            <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
+                            <el-button type="primary" size="mini" @click="resetSchoolForm">重置</el-button>
                         </div>
                         <!-- CURD BTNS-->
                         <div class="app-main-btns app-main-head" style="margin-top: 10px;">
@@ -161,6 +162,7 @@
                 districtNameMatch:'',
                 schoolNameMatch:'',
                 schoolType:[],
+                schoolTypes:[],
                 deletes:false,
                 zsjzDialog:false,
                 zsjzDialogTitle:"",
@@ -172,11 +174,12 @@
             }
         },
         mounted() {
-            this.searchOperateLogApi()
+            this.searchSchoolApi()
             hideText();
             getNavigationForAPlus().then(res=>{
                 this.menus =res
             });
+            this.initSelectSchoolTypes();
         },
 
         methods: {
@@ -214,11 +217,12 @@
                 this.fileList = fileList.slice(-3);
             },
             // 重置
-            resetEstateForm() {
+            resetSchoolForm() {
                 this.schoolType = [];
+                this.keyword = '',
                 this.schoolNameMatch = '';
                 this.districtNameMatch = '';
-                this.searchOperateLogApi();
+                this.searchSchoolApi();
             },
             searchBtn(){
                 let datas = {
@@ -253,7 +257,7 @@
                 );
             },
             //请求列表数据接口
-            searchOperateLogApi() {
+            searchSchoolApi() {
 
                 let datas = {
                     pageIndex: this.currentPage,
@@ -290,14 +294,14 @@
             handleSizeChange: function (size) {
                 this.pageSize = size
                 console.log(this.pageSize) // 每页下拉显示数据
-                this.searchOperateLogApi();
+                this.searchSchoolApi();
             },
             // current-change	currentPage 改变时会触发	当前页currentPage
             handleCurrentChange: function (currentPage) {
                 this.toCurrentPage = currentPage;
                 this.currentPage = currentPage;
                 console.log(this.currentPage) // 点击第几页
-                this.searchOperateLogApi();
+                this.searchSchoolApi();
             },
 
             hoverEven(data) {
@@ -388,7 +392,7 @@
                         }else{
                             this.$message.error(data.message);
                         }
-                        this.searchOperateLogApi();
+                        this.searchSchoolApi();
                     }
                 ).catch(
                     response => {
@@ -475,7 +479,7 @@
                                 message: '导入成功',
                                 type: 'success'
                             });
-                            this.searchOperateLogApi();
+                            this.searchSchoolApi();
                         }else{
                             this.$message.error(data.message);
                         }
@@ -495,8 +499,30 @@
                 if(this.toCurrentPage > maxPage){
                     this.toCurrentPage =  maxPage;
                 }
-            }
+            },
+            // 查询学校类型
+            initSelectSchoolTypes(){
+                let datas1 = { "enumId": 6};
+                // 发ajax请求，用以获取数据
+                const url = '/opeartelog/enumItemList';
+                axios.post(url, datas1).then(
+                    response => {
+                        let resultArry = response.data.result;
+
+                        // 数据过滤 只显示幼儿园、小学、中学
+                        this.schoolTypes =  resultArry.filter(item => {
+                            return item.itemName === '幼儿园' || item.itemName === '小学'|| item.itemName === '初中'
+                        })
+
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
         },
+
     })
     function hideText(){
         $(".el-upload-list--text").attr("style","display:none;")

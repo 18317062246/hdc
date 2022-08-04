@@ -93,6 +93,13 @@ public class SchoolDao implements IBaseDao<SchoolPo, Integer> {
         return schoolMapper.searchByIds(ids);
     }
 
+    /**
+     * 根据id列表搜索学校(包含已删除得数据)
+     **/
+    public List<SchoolPo> searchAllByIds(List<Integer> ids) {
+        return schoolMapper.searchAllByIds(ids);
+    }
+
     @Transactional
     public Boolean addOrUpdateSchoolImage(List<SchoolImagePo> schoolImages) {
         if (CollectionUtils.isEmpty(schoolImages)) {

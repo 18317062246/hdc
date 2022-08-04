@@ -57,15 +57,11 @@
                         <div class="app-main-middle">
                             <span style="color: red; font-size: 12px;">*</span>
                             <span style="font-size: 12px;">编辑内容</span>
-                            <script id="editor" type="text/plain" style="width:1024px;height:500px;">
-                            </script>
+                            <script id="editor" type="text/plain" style="width:1024px;height:500px;"></script>
                         </div>
-
-                            <el-button type="danger" @click="edit_zsjz_btn" size="mini" v-if="type =='edit' && !unlock">保存</el-button>
-
-                            <el-button type="danger" @click="unlocks" size="mini" v-if="unlock">编辑</el-button>
-
-                        <el-button type="danger" @click="add_zsjz_btn" size="mini" v-if="type == 'add'">保存</el-button>
+                        <el-button :disabled="schoolAdmissionsEditBtn" type="danger" @click="edit_zsjz_btn" size="mini" v-if="type =='edit' && !unlock">保存</el-button>
+                        <el-button type="danger" @click="unlocks" size="mini" v-if="unlock">编辑</el-button>
+                        <el-button :disabled="schoolAdmissionsSaveBtn" type="danger" @click="add_zsjz_btn" size="mini" v-if="type == 'add'">保存</el-button>
                     </div>
                 </el-main>
             </el-container>
@@ -79,6 +75,8 @@
         el: '#app',
         data() {
             return {
+                schoolAdmissionsEditBtn: false,
+                schoolAdmissionsSaveBtn: false,
                 admissionsID:'${data.admissionsID}',
                 guideYear:'${data.guideYear}',
                 type:'${type}',
@@ -162,7 +160,7 @@
                 this.unlock = false;
                 this.type = 'edit';
             },
-            add_zsjz_btn(){
+            add_zsjz_btn() {
                 if(this.guideYear == ''){
                     this.$message({
                         message: '请选择简章年份',
@@ -178,15 +176,15 @@
                     return;
                 }
                 let data = {
-                    "description":UE.getEditor('editor').getContent(),
-                    "guideYear":this.guideYear,
-                    "schoolID":this.schoolID,
+                    model: {
+                        description: UE.getEditor('editor').getContent(),
+                        guideYear: this.guideYear,
+                        schoolID: this.schoolID
+                    }
                 }
-                let model = {
-                    "model":data
-                };
+                this.schoolAdmissionsSaveBtn = true;
                 const url = '/school/addSchoolAdmissions';
-                axios.post(url, model).then(
+                axios.post(url, data).then(
                     response => {
                         this.$message({
                             message: '添加成功',
@@ -216,15 +214,16 @@
                 }
             },
             edit_zsjz_btn(){
-                let datas={};
-                let model = {
-                    "admissionsID":this.admissionsID,
-                    "description":UE.getEditor('editor').getContent(),
-                    "guideYear":this.guideYear,
-                }
-                datas.model = model;
+                let datas={
+                    model: {
+                        admissionsID : this.admissionsID,
+                        description : UE.getEditor('editor').getContent(),
+                        guideYear : this.guideYear
+                    }
+                };
                 this.$confirm('确定要修改当前信息吗？')
                     .then(_ => {
+                        this.schoolAdmissionsEditBtn = true;
                         const url = '/school/updateSchoolAdmissions';
                         axios.post(url, datas).then(
                             response => {
