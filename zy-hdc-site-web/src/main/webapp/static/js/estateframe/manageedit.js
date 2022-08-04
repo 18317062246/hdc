@@ -1,5 +1,6 @@
 
 $(function () {
+    var isFirstChange=true;
     verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
     bindPropertyUsage($(".propertyUsage"));
     bindFloorHeightType("floorHeightType");
@@ -9,8 +10,10 @@ $(function () {
     var bigestateID = getQueryString("bigestateID");
     bindRoomNoRule("roomNoRule");
     if (estateID != null) {
-        queryEstateFrameDetail(estateID, function (data) {
-            render(data);
+        queryEstateFrameDetail(estateID, function (dataEstateFrameDetail) {
+            queryCommunityDetail(dataEstateFrameDetail.result.parentEstateID, function (dataCommunityDetail) {
+                render(dataEstateFrameDetail,dataCommunityDetail);
+            })
         });
     }
     else {
@@ -19,11 +22,13 @@ $(function () {
         if(bigestateID!=null){
             queryCommunityDetail(bigestateID, function (data) {
                 bindEstate2($("#estateSumo2"),true,[{"estateID":bigestateID,"estateName":data.result.estateName}]);
+                bindBigEstateAddress($("#detailAddress"),data.result.detailAddress);
                 renderCommunityDetail(data);
             });
         }
         else{
             bindEstate2($("#estateSumo2"),true,null);
+            bindBigEstateAddress($("#detailAddress"));
         }
     }
 
@@ -31,6 +36,12 @@ $(function () {
         var form = layui.form;
         var $ = layui.jquery;
         form.on("submit(manageEdit)", function (data) {
+            var values = $('#detailAddress').val();
+            if(!values){
+                layer.msg('详细地址不能为空',{icon: 5})
+                return false;
+            }
+
             //data.field["propertyUsages"] = getSumoSelectValues($(".propertyUsage"));
             data.field["propertyUsages"] = $(".propertyUsage").val();
             data.field["estateID"]=estateID;
@@ -67,7 +78,22 @@ $(function () {
 
         locationSelect.listen()
     });
+
+    $("#estateSumo2").on("change", function(e) {
+        if(isFirstChange===true){
+            isFirstChange=false;
+        }
+        else {
+
+            var values = $('#estateSumo2').val();
+            queryEstateFrameDetail(values, function (data){
+                bindBigEstateAddress($("#detailAddress"),data.result.detailAddress);
+            })
+        }
+    });
 })
+
+
 
 var plusEstateAlias=function () {
     $(".estateAliasHtml").after($("#estateAliasTmpl").tmpl());
@@ -100,11 +126,11 @@ var renderCommunityDetail = function (data) {
     bindPropertyUsageValue($(".propertyUsage"),data);
 }
 
-var render=function (data){
-    $(document).attr("title",data.result.estateName+$(document).attr("title"));
+var render=function (dataEstateFrameDetail,dataCommunityDetail){
+    $(document).attr("title",dataEstateFrameDetail.result.estateName+$(document).attr("title"));
 
 
-    var estateAliaslist= data.result.estateAlias.split(',');
+    var estateAliaslist= dataEstateFrameDetail.result.estateAlias.split(',');
     $(estateAliaslist).each(function (index,item) {
         if (index > 0) {
             plusEstateAlias();
@@ -113,42 +139,45 @@ var render=function (data){
     $(".estateAlias").each(function (index,item) {
         $(item).val(estateAliaslist[index])
     })
-    //$("#estateAlias").val(data.result.estateAlias);
-    $("#webEstateName").val(data.result.webEstateName);
-    $("#estateName").val(data.result.estateName);
-    $("#propertyUsage").val(data.result.propertyUsage);
-    $("#certName").val(data.result.certName);
-    $("#communityName").val(data.result.communityName);
+    //$("#estateAlias").val(dataEstateFrameDetail.result.estateAlias);
+    $("#webEstateName").val(dataEstateFrameDetail.result.webEstateName);
+    $("#estateName").val(dataEstateFrameDetail.result.estateName);
+    $("#propertyUsage").val(dataEstateFrameDetail.result.propertyUsage);
+    $("#certName").val(dataEstateFrameDetail.result.certName);
+    $("#communityName").val(dataEstateFrameDetail.result.communityName);
 
-    $("#landNumber").val(data.result.landNumber);
-    $("#avgPrice").val(data.result.avgPrice);
-    $("#roomNoRule").val(data.result.roomNoRule);
-    $("#estateExpert").val(data.result.estateExpert);
-    $("#sinaName").val(data.result.sinaName);
-    $("#sofangName").val(data.result.sofangName);
-    $("#anjukeName").val(data.result.anjukeName);
-    $("#detailAddress").val(data.result.detailAddress);
-    $("#completeYear").val(data.result.completeYear);
+    $("#landNumber").val(dataEstateFrameDetail.result.landNumber);
+    $("#avgPrice").val(dataEstateFrameDetail.result.avgPrice);
+    $("#roomNoRule").val(dataEstateFrameDetail.result.roomNoRule);
+    $("#estateExpert").val(dataEstateFrameDetail.result.estateExpert);
+    $("#sinaName").val(dataEstateFrameDetail.result.sinaName);
+    $("#sofangName").val(dataEstateFrameDetail.result.sofangName);
+    $("#anjukeName").val(dataEstateFrameDetail.result.anjukeName);
 
-    locationSelect.render(data.result)
+    $("#completeYear").val(dataEstateFrameDetail.result.completeYear);
+
+    locationSelect.render(dataEstateFrameDetail.result)
 
 
     var bigestateID = getQueryString("bigestateID");
-    if(data.result.parentEstateID!=null){
-        bigestateID=data.result.parentEstateID;
+    if(dataEstateFrameDetail.result.parentEstateID!=null){
+        bigestateID=dataEstateFrameDetail.result.parentEstateID;
     }
-    bindEstate2($("#estateSumo2"),true,[{"estateID":bigestateID,"estateName":data.result.communityName}]);
+    bindEstate2($("#estateSumo2"),true,[{"estateID":bigestateID,"estateName":dataEstateFrameDetail.result.communityName}]);
     //bindCommunity(bigestateID);
 
-    $('#cbx1').prop("checked", data.result.cbx1);
-    $('#cbx2').prop("checked", data.result.cbx2);
-    $('#cbx3').prop("checked", data.result.cbx3);
-    $('#cbx4').prop("checked", data.result.cbx4);
-    $('#cbx5').prop("checked", data.result.cbx5);
-    $('#cbx6').prop("checked", data.result.cbx6);
+    bindBigEstateAddress($("#detailAddress"),dataCommunityDetail.result.detailAddress,dataEstateFrameDetail.result.detailAddress);
+    //$("#detailAddress").val(dataEstateFrameDetail.result.detailAddress);
 
-    bindFloorHeightType("floorHeightType",data.result.floorHeightType);
-    bindPropertyUsageValue($(".propertyUsage"),data);
+    $('#cbx1').prop("checked", dataEstateFrameDetail.result.cbx1);
+    $('#cbx2').prop("checked", dataEstateFrameDetail.result.cbx2);
+    $('#cbx3').prop("checked", dataEstateFrameDetail.result.cbx3);
+    $('#cbx4').prop("checked", dataEstateFrameDetail.result.cbx4);
+    $('#cbx5').prop("checked", dataEstateFrameDetail.result.cbx5);
+    $('#cbx6').prop("checked", dataEstateFrameDetail.result.cbx6);
+
+    bindFloorHeightType("floorHeightType",dataEstateFrameDetail.result.floorHeightType);
+    bindPropertyUsageValue($(".propertyUsage"),dataEstateFrameDetail);
     layui.use('form', function () {
         var form = layui.form;
         form.render("checkbox");

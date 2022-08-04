@@ -35,10 +35,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 import java.util.stream.Collectors;
 
 
@@ -106,18 +103,17 @@ public class EstateFrameService {
         searchEnumItemRequest2.setIsShow(true);
         searchEnumItemRequest2.setEnumName("PeerCompanyEstate");
         PagingResult<EnumItemPo> pcEnumItemPosDataResult2= dictionaryService.queryEnumItemPosNew(searchEnumItemRequest2);
-        if(puEnumItemPosDataResult.getResultNo()==0&&pcEnumItemPosDataResult.getResultNo()==0&&pcEnumItemPosDataResult2.getResultNo()==0){
-            EstatePo estatePo=new EstatePo();
-            if(view.getEstateID()!=null&& view.getEstateID()>0){
+        if(puEnumItemPosDataResult.getResultNo()==0&&pcEnumItemPosDataResult.getResultNo()==0&&pcEnumItemPosDataResult2.getResultNo()==0) {
+            EstatePo estatePo = new EstatePo();
+            if (view.getEstateID() != null && view.getEstateID() > 0) {
                 DataResult<EstatePo> estatePoDataResult = new DataResult<>();
-                GetEstateByIdRequest getEstateByIdRequest=new GetEstateByIdRequest();
+                GetEstateByIdRequest getEstateByIdRequest = new GetEstateByIdRequest();
                 getEstateByIdRequest.setEstateId(view.getEstateID());
-                estatePoDataResult=estateDubboService.getEstateById(getEstateByIdRequest);
-                if(estatePoDataResult.getResultNo()==0){
-                    estatePo=estatePoDataResult.getResult();
-                }
-                else{
-                    return DataResult.Fail(estatePoDataResult.getResultNo(),estatePoDataResult.getMessage(),false);
+                estatePoDataResult = estateDubboService.getEstateById(getEstateByIdRequest);
+                if (estatePoDataResult.getResultNo() == 0) {
+                    estatePo = estatePoDataResult.getResult();
+                } else {
+                    return DataResult.Fail(estatePoDataResult.getResultNo(), estatePoDataResult.getMessage(), false);
                 }
             }
             estatePo.setEstateID(view.getEstateID());
@@ -151,23 +147,53 @@ public class EstateFrameService {
             estatePo.setIsOnlyRent(ConvertUtils.StringToBool(view.getCbx4()));
             estatePo.setShowInWeb(ConvertUtils.StringToBool(view.getCbx5()));
             estatePo.setNoPublic(ConvertUtils.StringToBool(view.getCbx6()));
-            estatePo.setEstatePeerCompanyEstates(ConvertUtils.toEstatePeerCompanyEstatePos(pcEnumItemPosDataResult.getData(),pcEnumItemPosDataResult2.getData(), view.getSinaName(),view.getSofangName(),view.getAnjukeName(),view.getEstateExpert()));
+            estatePo.setEstatePeerCompanyEstates(ConvertUtils.toEstatePeerCompanyEstatePos(pcEnumItemPosDataResult.getData(), pcEnumItemPosDataResult2.getData(), view.getSinaName(), view.getSofangName(), view.getAnjukeName(), view.getEstateExpert()));
             estatePo.setEstateBusinessType(0);
             estatePo.setDetailAddress(view.getDetailAddress());
             estatePo.setSubEstateIds(view.getSubEstateIds());
             estatePo.setOperationSource("EstateFrame");
             estatePo.setFloorHeightType(view.getFloorHeightType());
-            if(view.getEstateID()!=null&& view.getEstateID()>0){
-                EditEstateRequest request =new EditEstateRequest();
-                request.setModel(estatePo);
-                result= estateDubboService.editEstate(request);
-            }
-            else {
-                AddEstateRequest request =new AddEstateRequest();
-                request.setModel(estatePo);
-                result=estateDubboService.addEstate(request);
 
+            if (view.getEstateID() != null && view.getEstateID() > 0) {
+                EditEstateRequest request = new EditEstateRequest();
+                request.setModel(estatePo);
+                result = estateDubboService.editEstate(request);
+            } else {
+                AddEstateRequest request = new AddEstateRequest();
+                request.setModel(estatePo);
+                result = estateDubboService.addEstate(request);
             }
+            if (result.getResultNo() == 0) {
+                if (estatePo.getParentEstateID() != null) {
+                    GetEstateByIdRequest getEstateByIdRequest = new GetEstateByIdRequest();
+                    getEstateByIdRequest.setEstateId(view.getParentEstateID());
+                    DataResult<EstatePo> bigEstatePoDataResult = estateDubboService.getEstateById(getEstateByIdRequest);
+
+                    if (bigEstatePoDataResult.getResultNo() == 0 && bigEstatePoDataResult.getResult() != null) {
+                        EstatePo bigEstatePo = bigEstatePoDataResult.getResult();
+                        String bigEstateDetailAddress = bigEstatePo.getDetailAddress();
+                        if (bigEstateDetailAddress == null) {
+                            bigEstateDetailAddress = "";
+                        }
+                        List<String> bigEstateDetailAddressList = new ArrayList(Arrays.asList(bigEstateDetailAddress.split(",")));
+                        String estateDetailAddress = estatePo.getDetailAddress();
+                        String d = bigEstateDetailAddressList.stream().filter(t -> Objects.equals(t, estateDetailAddress)).findFirst().orElse(null);
+                        if (d == null) {
+                            if (Objects.equals(bigEstateDetailAddress, "")) {
+                                bigEstateDetailAddress = estateDetailAddress;
+                            } else {
+                                bigEstateDetailAddress = bigEstateDetailAddress + "," + estateDetailAddress;
+                            }
+                            bigEstatePo.setDetailAddress(bigEstateDetailAddress);
+                            EditEstateRequest request = new EditEstateRequest();
+                            request.setModel(bigEstatePo);
+                            DataResult<Boolean> editBigEstateResult = estateDubboService.editEstate(request);
+                            return editBigEstateResult;
+                        }
+                    }
+                }
+            }
+
         }
         else
         {

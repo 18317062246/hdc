@@ -327,6 +327,7 @@ public class ConvertUtils {
             view.setOfficeZoneID(model.getOfficeZoneID());
             view.setShopDistrictID(model.getShopDistrictID());
             view.setShopZoneID(model.getShopZoneID());
+            view.setParentEstateID(model.getParentEstateID());
 
             return view;
         };

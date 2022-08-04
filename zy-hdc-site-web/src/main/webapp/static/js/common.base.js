@@ -250,6 +250,48 @@ var bindPropertyUsage=function (obj) {
     })
 }
 
+var bindBigEstateAddress=function(obj,detailAddress,value) {
+    $(obj).empty()
+    $(obj).append('<option></option>');
+    console.log(8888888888)
+    var estateAddresslist=detailAddress==null?[]: detailAddress.split(',');
+    var data=[]
+
+    var flag=false;
+    $(estateAddresslist).each(function (index,item) {
+        if(value!=null){
+            if(item==value){
+                flag=true
+            }
+        }
+        data.push({"id":item,"text":item});
+    })
+
+    if(value!=null){
+        if(flag==false){
+            data.push({"id":value,"text":value});
+        }
+    }
+    console.log("678",data)
+
+    $(obj).select2({
+        tags: true,
+        language: {
+            noResults: function(params) {
+                return '暂无数据';
+            }
+        },
+        placeholder: '请选择',
+        allowClear: true,
+        data: data,
+    });
+
+    if(value!=null){
+        console.log("aaaaaaaaaaaa")
+        $(obj).val(value).trigger("change");
+    }
+}
+
 var bindEstate2=function(obj,isBigEstate,estates,max,type) {
     $(obj).select2({
         language: {

@@ -32,6 +32,7 @@ $(function () {
                 }
             }
 
+
             //data.field["propertyUsages"] = getSumoSelectValues($(".propertyUsage"));
             data.field["propertyUsages"] = $(".propertyUsage").val();
             data.field["estateID"] = estateID;

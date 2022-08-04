@@ -36,8 +36,13 @@
                                     </div>
                                     <div class="layui-inline">
                                         <div style="display: flex;"><p class="lableTop">详细地址：</p><p class="lableTop required-fields">（必填）</p></div>
-                                        <input id="detailAddress" name="detailAddress" type="text" placeholder="" lay-verify="required"
-                                               class="layui-input block-input"/>
+<%--                                        <input id="detailAddress" name="detailAddress" type="text" placeholder="" lay-verify="required"
+                                               class="layui-input block-input"/>--%>
+                                        <div style="margin-top: 6px !important;">
+                                        <select lay-ignore class="detailAddress" id="detailAddress" name="detailAddress" >
+                                            <option></option>
+                                        </select>
+                                        </div>
                                     </div>
 <%--                                    <div class="layui-inline sumoDiv">
                                         <p class="lableTop">大盘：</p>
@@ -126,7 +131,7 @@
 <%--                                        <select lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
                                         </select>--%>
                                         <div style="margin-top: 6px !important;">
-                                        <select lay-ignore class="estateSumo2" id="estateSumo2" name="state" >
+                                        <select lay-ignore class="estateSumo2" id="estateSumo2" name="estateSumo2" >
                                             <option></option>
                                         </select>
                                         </div>
