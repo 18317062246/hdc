@@ -61,6 +61,13 @@ public interface SchoolMapper {
      * */
     List<SchoolPo> searchByIds(@Param("ids") List<Integer> ids);
 
+    /**
+     * 搜索学校 学校id包含已删除得数据
+     * @param ids
+     * @return
+     */
+    List<SchoolPo> searchAllByIds(@Param("ids") List<Integer> ids);
+
     List<SchoolImagePo> getSchoolImageBySchoolId(Integer id);
 
 
