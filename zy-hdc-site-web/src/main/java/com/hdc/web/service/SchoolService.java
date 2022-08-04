@@ -67,36 +67,26 @@ public class SchoolService {
 
 
     public DataResult<List<SchoolAdmissionsPo>> searchSchoolAdmissions(SearchSchoolAdmissionsRequest request) {
-        DataResult<List<SchoolAdmissionsPo>> result = new DataResult<List<SchoolAdmissionsPo>>();
         return schoolDubboService.searchSchoolAdmissions(request);
     }
 
     public DataResult<Boolean> updateSchoolAdmissions(UpdateSchoolAdmissionsRequest request) {
-        DataResult<Boolean> result = new DataResult<Boolean>();
         return schoolDubboService.updateSchoolAdmissions(request);
     }
 
     public DataResult<Boolean> checkSchoolName(CheckSchoolNameRequest request) {
-        DataResult<Boolean> result = new DataResult<Boolean>();
         return schoolDubboService.checkSchoolName(request);
     }
 
     public DataResult<Boolean> importSchoolExcel(MultipartFile file) throws IOException {
         //初始化字典数据,避免每次都查询
         initData();
-        DataResult<Boolean> result = new DataResult<Boolean>();
-
         List<Integer> rowsList = Arrays.stream(rows).boxed().collect(Collectors.toList());
-
-
         InputStream inputStream = file.getInputStream();
-
         //创建工作薄
         Workbook workbook = new XSSFWorkbook(inputStream);
-
         //获得工作表
         Sheet sheet = workbook.getSheetAt(1);
-
         //获得行
         //先检查数据是否合法,必填数据是否填写
         for (int i = 1; i <= sheet.getLastRowNum(); i++) {
@@ -106,22 +96,19 @@ public class SchoolService {
                 Cell cell = row.getCell(j);
                 if(cell == null){
                     if(rowsList.contains(j)){
-                        result = DataResult.Fail(-1,"line:"+i+",row:"+j+"为必填项不得为空",false);
-                        return result;
+                        return DataResult.Fail(-1,"line:"+i+",row:"+j+"为必填项不得为空",false);
                     }
                 }else{
                     cell.setCellType(1);
                 }
             }
         }
-
         //循环行插入
         for (int i = 1; i <= sheet.getLastRowNum(); i++) {
             excelRowToSchool(sheet.getRow(i));
         }
         inputStream.close();
-        result = DataResult.Success(true,"导入成功");
-        return result;
+        return DataResult.Success(true,"导入成功");
     }
 
 
@@ -133,7 +120,6 @@ public class SchoolService {
                 row.getCell(i).setCellType(1);
             }
         }
-
         //赋值学校对象
         schoolPo.setSchoolName(row.getCell(0).getStringCellValue());
         schoolPo.setSchoolShortName(row.getCell(1)==null ? null : row.getCell(1).getStringCellValue());
@@ -169,29 +155,29 @@ public class SchoolService {
             //封装学校请求参数添加
             AddSchoolRequest addSchoolRequest = new AddSchoolRequest();
             addSchoolRequest.setModel(schoolPo);
-            DataResult<Boolean> result = new DataResult<Boolean>();
-            schoolDubboService.addSchool(addSchoolRequest);
+            DataResult<Boolean> result = schoolDubboService.addSchool(addSchoolRequest);
             //获取主键schoolID
             SearchSchoolRequest searchSchoolRequest = new SearchSchoolRequest();
             searchSchoolRequest.setSchoolNameMatch(schoolPo.getSchoolName());
             searchSchoolRequest.setPageIndex(1);
             searchSchoolRequest.setPageSize(10);
-            DataResult<PageInfo<SchoolPo>>  resultSchoolPo = new DataResult<PageInfo<SchoolPo>>();
-            schoolDubboService.searchSchool(searchSchoolRequest);
+            DataResult<PageInfo<SchoolPo>> resultSchoolPo = schoolDubboService.searchSchool(searchSchoolRequest);
             List<SchoolPo> schoolPos = JSON.parseObject(JSON.toJSONString(resultSchoolPo)).getJSONObject("result").getJSONArray("list").toJavaList(SchoolPo.class);
             //赋值招生简章
-            SchoolAdmissionsPo schoolAdmissionsPo = new SchoolAdmissionsPo();
-            Calendar calendar = Calendar.getInstance();
-            schoolAdmissionsPo.setGuideYear(calendar.get(Calendar.YEAR));
-            schoolAdmissionsPo.setDescription(row.getCell(23).getStringCellValue());
-            schoolAdmissionsPo.setSchoolID(schoolPos.get(0).getSchoolID());
-            //封装招生简章请求参数
-            AddSchoolAdmissionsRequest admissionsRequest = new AddSchoolAdmissionsRequest();
-            admissionsRequest.setModel(schoolAdmissionsPo);
-            //添加招生简章
-            schoolDubboService.addSchoolAdmissions(admissionsRequest);
+            if (StringUtils.isNotEmpty(row.getCell(23).getStringCellValue())) {
+                SchoolAdmissionsPo schoolAdmissionsPo = new SchoolAdmissionsPo();
+                Calendar calendar = Calendar.getInstance();
+                schoolAdmissionsPo.setGuideYear(calendar.get(Calendar.YEAR));
+                schoolAdmissionsPo.setDescription(row.getCell(23).getStringCellValue());
+                schoolAdmissionsPo.setSchoolID(schoolPos.get(0).getSchoolID());
+                //封装招生简章请求参数
+                AddSchoolAdmissionsRequest admissionsRequest = new AddSchoolAdmissionsRequest();
+                admissionsRequest.setModel(schoolAdmissionsPo);
+                //添加招生简章
+                schoolDubboService.addSchoolAdmissions(admissionsRequest);
+            }
             //添加对应小区
-            if(row.getCell(24) != null && !StringUtils.isEmpty(row.getCell(24).getStringCellValue())){
+            if(StringUtils.isNotEmpty(row.getCell(24).getStringCellValue())){
                 String[] estateIds = row.getCell(24).getStringCellValue().split(",");
                 AddEstateSchoolRequest addEstateSchoolRequest = new AddEstateSchoolRequest();
                 addEstateSchoolRequest.setSchoolID(schoolPos.get(0).getSchoolID());
@@ -206,20 +192,17 @@ public class SchoolService {
             searchSchoolRequest.setSchoolNameMatch(schoolPo.getSchoolName());
             searchSchoolRequest.setPageIndex(1);
             searchSchoolRequest.setPageSize(10);
-            DataResult<PageInfo<SchoolPo>>  resultSchoolPo = new DataResult<PageInfo<SchoolPo>>();
-            schoolDubboService.searchSchool(searchSchoolRequest);
+            DataResult<PageInfo<SchoolPo>> resultSchoolPo = schoolDubboService.searchSchool(searchSchoolRequest);
             List<SchoolPo> schoolPos = JSON.parseObject(JSON.toJSONString(resultSchoolPo)).getJSONObject("result").getJSONArray("list").toJavaList(SchoolPo.class);
             schoolPo.setSchoolID(schoolPos.get(0).getSchoolID());
             schoolPo.setUpdateTime(new Date());
             //封装学校请求参数修改
             UpdateSchoolRequest updateSchoolRequest = new UpdateSchoolRequest();
             updateSchoolRequest.setModel(schoolPo);
-            DataResult<Boolean> result = new DataResult<Boolean>();
-            schoolDubboService.updateSchool(updateSchoolRequest);
+            DataResult<Boolean> result = schoolDubboService.updateSchool(updateSchoolRequest);
             //招生简章年份+招生简章描述
             SearchSchoolAdmissionsRequest searchSchoolAdmissionsRequest = new SearchSchoolAdmissionsRequest();
             searchSchoolAdmissionsRequest.setSchoolID(schoolPo.getSchoolID());
-
             DataResult<List<SchoolAdmissionsPo>> listDataResult = this.searchSchoolAdmissions(searchSchoolAdmissionsRequest);
             List<SchoolAdmissionsPo> result2 = JSON.parseObject(JSON.toJSONString(listDataResult)).getJSONArray("result").toJavaList(SchoolAdmissionsPo.class);
             if(result2 != null && result2.size() > 0){
@@ -247,7 +230,6 @@ public class SchoolService {
                     schoolDubboService.addSchoolAdmissions(admissionsRequest);
                 }
             }
-
             //对应小区
             if(row.getCell(24) != null && !StringUtils.isEmpty(row.getCell(24).toString())){
                 String[] estateIds = row.getCell(24).getStringCellValue().split(",");
@@ -264,34 +246,28 @@ public class SchoolService {
         if(this.districtList == null){
             GetAllDistrictRequest request = new GetAllDistrictRequest();
             request.setDistrictNameMatch("");
-            DataResult<List<DistrictPo>> result = new DataResult<List<DistrictPo>>();
-            districtDubboService.getAllDistrict(request);
+            DataResult<List<DistrictPo>> result = districtDubboService.getAllDistrict(request);
             JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(result));
             this.districtList = jsonObject.getJSONArray("result").toJavaList(DistrictPo.class);
         }
         if(this.schoolTypeList == null){
             SearchEnumItemRequest request = new SearchEnumItemRequest();
             request.setEnumId(6);
-            DataResult<List<EnumItemPo>> result = new DataResult<List<EnumItemPo>>();
-            enumItemDubboService.searchEnumItem(request);
+            DataResult<List<EnumItemPo>> result = enumItemDubboService.searchEnumItem(request);
             JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(result));
             this.schoolTypeList = jsonObject.getJSONArray("result").toJavaList(EnumItemPo.class);
         }
-
         if(this.schoolGradeList == null){
             SearchEnumItemRequest request = new SearchEnumItemRequest();
             request.setEnumId(7);
-            DataResult<List<EnumItemPo>> result = new DataResult<List<EnumItemPo>>();
-            enumItemDubboService.searchEnumItem(request);
-
+            DataResult<List<EnumItemPo>> result = enumItemDubboService.searchEnumItem(request);
             JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(result));
             this.schoolGradeList = jsonObject.getJSONArray("result").toJavaList(EnumItemPo.class);
         }
         if(this.schooPropertysList == null){
             SearchEnumItemRequest request = new SearchEnumItemRequest();
             request.setEnumId(8);
-            DataResult<List<EnumItemPo>> result = new DataResult<List<EnumItemPo>>();
-            enumItemDubboService.searchEnumItem(request);
+            DataResult<List<EnumItemPo>> result = enumItemDubboService.searchEnumItem(request);
             JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(result));
             this.schooPropertysList = jsonObject.getJSONArray("result").toJavaList(EnumItemPo.class);
         }
@@ -299,13 +275,10 @@ public class SchoolService {
             SearchGscopeRequest request = new SearchGscopeRequest();
             request.setPageIndex(0);
             request.setPageSize(999);
-            DataResult<PageInfo<Map<String,Object>>> result = new DataResult<PageInfo<Map<String,Object>>>();
-            gscopeDubboService.searchGscope(request);
+            DataResult<PageInfo<GscopePo>> result = gscopeDubboService.searchGscope(request);
             JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(result));
             this.gscopeList = jsonObject.getJSONObject("result").getJSONArray("list").toJavaList(GscopePo.class);
         }
-
     }
-
 
 }
