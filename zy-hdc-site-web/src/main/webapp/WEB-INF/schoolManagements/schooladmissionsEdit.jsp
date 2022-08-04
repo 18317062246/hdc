@@ -60,12 +60,9 @@
                             <script id="editor" type="text/plain" style="width:1024px;height:500px;">
                             </script>
                         </div>
-
-                            <el-button type="danger" @click="edit_zsjz_btn" size="mini" v-if="type =='edit' && !unlock">保存</el-button>
-
-                            <el-button type="danger" @click="unlocks" size="mini" v-if="unlock">编辑</el-button>
-
-                        <el-button type="danger" @click="add_zsjz_btn" size="mini" v-if="type == 'add'">保存</el-button>
+                        <el-button :disabled="schoolAdmissionsEditBtn" type="danger" @click="edit_zsjz_btn" size="mini" v-if="type =='edit' && !unlock">保存</el-button>
+                        <el-button type="danger" @click="unlocks" size="mini" v-if="unlock">编辑</el-button>
+                        <el-button :disabled="schoolAdmissionsSaveBtn" type="danger" @click="add_zsjz_btn" size="mini" v-if="type == 'add'">保存</el-button>
                     </div>
                 </el-main>
             </el-container>
@@ -79,6 +76,8 @@
         el: '#app',
         data() {
             return {
+                schoolAdmissionsEditBtn: false,
+                schoolAdmissionsSaveBtn: false,
                 admissionsID:'${data.admissionsID}',
                 guideYear:'${data.guideYear}',
                 type:'${type}',
@@ -163,6 +162,7 @@
                 this.type = 'edit';
             },
             add_zsjz_btn(){
+                this.schoolAdmissionsSaveBtn = true;
                 if(this.guideYear == ''){
                     this.$message({
                         message: '请选择简章年份',
@@ -225,6 +225,7 @@
                 datas.model = model;
                 this.$confirm('确定要修改当前信息吗？')
                     .then(_ => {
+                        this.schoolAdmissionsEditBtn = true;
                         const url = '/school/updateSchoolAdmissions';
                         axios.post(url, datas).then(
                             response => {
