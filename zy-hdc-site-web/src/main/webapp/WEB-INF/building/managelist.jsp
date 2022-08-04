@@ -882,7 +882,7 @@
                                         <thead>
                                         <tr>
                                             <th>
-                                                <input type="checkbox" name="" class="cbxChooseAllBuildingFloor" lay-skin="primary" lay-filter="cbxChooseAllBuildingFloor">
+                                                <input type="checkbox" name="" id="cbxChooseAllBuildingFloor" class="cbxChooseAllBuildingFloor" lay-skin="primary" lay-filter="cbxChooseAllBuildingFloor">
                                             </th>
                                             <th>楼层</th>
                                             <th>物业用途</th>
@@ -917,7 +917,7 @@
                             <form class="layui-form layui-form-pane" action="" style="margin-left: 60px;margin-top: 20px;">
                                 <div class="CheckBox">
                                     <div class="CheckBox-one">
-                                        <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary" checked/>
+                                        <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary"/>
                                     </div>
 
                                     <div class="CheckBox-two">
@@ -1110,7 +1110,7 @@
 <script type="text/x-jquery-tmpl" id="tdBuildingFloorInfoTmpl" length="8">
                             <tr>
                                 <td>
-                                    <input type="checkbox" name="cbxChooseBuildingFloor" lay-skin="primary" floorID="{{= floorID}}" class="cbxChooseBuildingFloor" " lay-filter="cbxChooseBuildingFloor">
+                                    <input type="checkbox" name="cbxChooseBuildingFloor" id="cbxChooseBuildingFloor" lay-skin="primary" floorID="{{= floorID}}" class="cbxChooseBuildingFloor" " lay-filter="cbxChooseBuildingFloor">
                                     <div class="layui-unselect layui-form-checkbox"   lay-skin="primary">
                                         <i class="layui-icon layui-icon-ok"></i>
                                     </div>

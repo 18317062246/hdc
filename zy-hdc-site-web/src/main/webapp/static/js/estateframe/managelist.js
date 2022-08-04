@@ -26,7 +26,7 @@ $(function () {
         $("#selectLock").val("");
         $("#selectPropertyUsage").val("");
         locationSelect.clearSelectAll();
-
+        queryEstateFrameInfoList(null, null, renderEstateFrameInfoList);
     })
 
     $("#export").click(function (e) {

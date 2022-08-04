@@ -18,6 +18,7 @@ $(function () {
 		tempTotalCount = -1;
 		locationSelect.clearSelectAll();
 		$("#communityName").val("");
+		queryCommunityInfoList(null, null, renderCommunityInfoList);
 	})
 
 	$("#main-bottom-btns-del").click(function (e) {

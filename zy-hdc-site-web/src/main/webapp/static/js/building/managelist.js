@@ -1597,6 +1597,7 @@ $(function () {
 
                 form.on("submit(editBuildingFloorDetail)", function (data) {
 
+
                     cbxButtonAjax(e.target, checked, function (item) {
                         return item.attr("floorID");
                     }, function (ids, callback) {
@@ -1621,10 +1622,11 @@ $(function () {
                                 data2.field["noPublic"]=false;
                             }
                             console.log(data2.field);
-                            queryBuildingFloorDetail(value, function (qdata) {
+                            list.push(data2.field);
+                           /* queryBuildingFloorDetail(value, function (qdata) {
                                 for (var a in data2.field) {
-                                    console.log('这是属性名' + a); /*属性名*/
-                                    console.log('属性值' + data2.field[a]); /*属性值*/
+                                    console.log('这是属性名' + a); /!*属性名*!/
+                                    console.log('属性值' + data2.field[a]); /!*属性值*!/
                                     console.log('寻找',qdata.result[a])
 
                                     if(data2.field[a]!=null&&data2.field[a]!==""){
@@ -1633,7 +1635,7 @@ $(function () {
                                     }
                                 };
                                 list.push(qdata.result);
-                            },false);
+                            },false);*/
 
 
 
@@ -1643,6 +1645,10 @@ $(function () {
                             callback();
                             queryBuildingFloorList(null, null, renderBuildingFloorList);
                             layer.close(index);
+                            //console.log(3333333,$('.cbxChooseAllBuildingFloor'))
+                            $('#cbxChooseAllBuildingFloor').removeAttr("checked");
+                            //form.render('checkbox');
+
                         })
                     })
                     return false;
