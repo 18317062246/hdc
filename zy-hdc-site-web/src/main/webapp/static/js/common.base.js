@@ -300,7 +300,7 @@ var bindEstate2=function(obj,isBigEstate,estates,max,type) {
             }
         },
         //laceholderOption: "first",
-        placeholder: '请选择',
+        placeholder: '请选择小区名称',
         allowClear: true,
         ajax: {
             async:true,
