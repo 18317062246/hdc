@@ -48,17 +48,14 @@
                                     </div>
                                 </div>
                             </div>
-
                         </div>
                         <!-- 下方表格 -->
                         <div class="app-main-middle">
                             <span style="color: red; font-size: 12px;">*</span>
                             <span style="font-size: 12px;">编辑内容</span>
-                            <script id="editor" type="text/plain" style="width:1024px;height:500px;">
-                            </script>
+                            <script id="editor" type="text/plain" style="width:1024px;height:500px;"></script>
                         </div>
-
-                            <el-button type="danger" @click="edit_zsjz_btn" size="mini" >关闭</el-button>
+                        <el-button type="danger" @click="edit_zsjz_btn" size="mini" >关闭</el-button>
                     </div>
                 </el-main>
             </el-container>
@@ -72,10 +69,10 @@
         el: '#app',
         data() {
             return {
-                schoolID:'${schoolID}',
+                schoolID: '${schoolID}',
                 pickedIndex: 4,
-                obj:[],
-                year:'',
+                obj: [],
+                year: '',
                 menus: [],
             }
         },
@@ -117,6 +114,9 @@
                         let data = response.data;
                         if (data.resultNo == 0) {
                             this.obj = data.result;
+                            this.year = data.result[data.result.length-1].guideYear;
+                            let admissionsID = data.result[data.result.length-1].admissionsID;
+                            this.loadUeditor(admissionsID);
                         }else{
                             this.$message.error('接口请求失败');
                         }
