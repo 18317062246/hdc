@@ -660,17 +660,20 @@
                                                                   :preview-src-list="srcList">
                                                         </el-image>
                                                     </div>
-                                                    <el-select v-if="item.imgType==25"
-                                                               style="width: 100%;margin-top: 5px"
-                                                               v-model="item.imgSubType" clearable
-                                                               placeholder="请选择小区图类型">
-                                                        <el-option
-                                                                v-for="item in estateImgTypeOptions"
-                                                                :key="item.itemID"
-                                                                :label="item.itemName"
-                                                                :value="item.itemID">
-                                                        </el-option>
-                                                    </el-select>
+                                                    <el-form-item prop="imgSubType">
+                                                        <el-select v-if="item.imgType==25"
+                                                                   style="width: 100%;margin-top: 5px"
+                                                                   v-model="item.imgSubType"
+                                                                   clearable
+                                                                   placeholder="请选择小区图类型">
+                                                            <el-option
+                                                                    v-for="item in estateImgTypeOptions"
+                                                                    :key="item.itemID"
+                                                                    :label="item.itemName"
+                                                                    :value="item.itemID">
+                                                            </el-option>
+                                                        </el-select>
+                                                    </el-form-item>
                                                     <el-input
                                                             v-if="item.imgType==25"
                                                             style="width: 100%;margin-top: 5px"
@@ -680,7 +683,6 @@
                                                             maxlength="50"
                                                             show-word-limit>
                                                     </el-input>
-
                                                     <div style="display: flex;margin-top: 5px">
                                                         <el-select v-if="uploadImageType == 1"
                                                                    style="width: 50%"
@@ -730,12 +732,16 @@
                                                             </el-option>
                                                         </el-select>
                                                     </div>
-                                                    <el-form-item v-if="uploadImageType == 1" label="户型名称">
-                                                        <el-input style="width: 70%" v-model="item.houseTypeName"></el-input>
+                                                    <el-form-item v-if="uploadImageType == 1">
+                                                        <span slot="label">
+                                                        户型名称<span style="color: red;">(必填):</span>
+                                                        </span>
+                                                        <el-input style="width: 100%" v-model="item.houseTypeName"></el-input>
                                                     </el-form-item>
                                                     <el-form-item v-if="uploadImageType == 1" label="分摊面积">
                                                         <el-input-number
                                                                 style="width: 70%"
+                                                                controls-position="right"
                                                                 :precision="2"
                                                                 :step="0.01"
                                                                 :min="0.00"
@@ -745,6 +751,7 @@
                                                     <el-form-item v-if="uploadImageType == 1" label="建筑面积">
                                                         <el-input-number
                                                                 style="width: 70%"
+                                                                controls-position="right"
                                                                 :precision="2"
                                                                 :step="0.01"
                                                                 :min="0.00"
@@ -754,6 +761,7 @@
                                                     <el-form-item v-if="uploadImageType == 1" label="实用面积">
                                                         <el-input-number
                                                                 style="width: 70%"
+                                                                controls-position="right"
                                                                 :precision="2"
                                                                 :step="0.01"
                                                                 :min="0.00"
@@ -1895,10 +1903,13 @@
             },
             radioEstateImageChange: function (radioEstateImage) {
                 if (radioEstateImage == '小区图') {
+                    this.isEstateFromLPTPDisabled = true;
                     this.searchEstateImgApi(25);
                 } else if(radioEstateImage == '户型图') {
+                    this.isEstateFromLPTPDisabled = true;
                     this.searchHouseTypeImgApi();
                 } else if(radioEstateImage == '平层图') {
+                    this.isEstateFromLPTPDisabled = true;
                     this.searchEstateImgApi(39);
                 }
             },
@@ -2000,14 +2011,17 @@
                         for (let i=0; i< estateImgs.length; i++) {
                             // 户型图
                             if (!estateImgs[i].roomNumber || estateImgs[i].roomNumber == '0') {
-                                return this.$message.warning("请选择几室不能为空！");
+                                this.$message.error("请选择几室不能为空！");
+                                return false;
                             }
                             if (!estateImgs[i].houseTypeName) {
-                                return this.$message.warning("户型名称不能为空！");
+                                this.$message.error("户型名称不能为空！");
+                                return false;
                             }
                             for (let j=i+1; j< estateImgs.length; j++) {
                                 if (estateImgs[i].houseTypeName == estateImgs[j].houseTypeName) {
-                                    return this.$message.warning("存在相同的户型名，请检查！");
+                                    this.$message.error("存在相同的户型名，请检查！");
+                                    return false;
                                 }
                             }
                         }
@@ -2022,7 +2036,8 @@
                         if (this.uploadImageType == 25) {
                             for (let i=0; i < estateImgs.length; i++) {
                                 if (!estateImgs[i].imgSubType) {
-                                    return this.$message.warning("小区图类型不能为空！");
+                                    this.$message.error("小区图类型不能为空！");
+                                    return false;
                                 }
                             }
                         }
@@ -2254,7 +2269,7 @@
                 let datas = {
                     floorId: floorId
                 }
-                const url = '/estateframe/building/floor/detail';
+                const url = '/floor/detail';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
@@ -2302,7 +2317,7 @@
                     type: 'warning'
                 }).then(() => {
                     this.buildingFloorInfoVisible = false;
-                    const url = '/estateframe/building/floor/detail/edit';
+                    const url = '/floor/detail/edit';
                     axios.post(url, datas).then(
                         response => {
                             const result = response.data.result;
