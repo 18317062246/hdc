@@ -114,8 +114,7 @@
      * 将单个影片信息插入编辑器中
      */
     function insertSingle(){
-        var e = "";
-        var width = $G("videoWidth"),
+        let width = $G("videoWidth"),
             height = $G("videoHeight"),
             url=$G('videoUrl').value,//########################################
             align = findFocus("videoFloat","name");
@@ -125,38 +124,7 @@
           }*/
         if(!url) return false;
         if ( !checkNum( [width, height] ) ) return false;
-        // editor.execCommand('insertvideo', {
-        //     url: url,
-        //     width: 380,
-        //     height: 250,
-        //     align: align
-        // }, isModifyUploadVideo ? 'upload':null);
-        if(url.indexOf("youtu") != -1){ //youtube
-            if(url.indexOf("/shorts/") != -1){ //https://www.youtube.com/shorts/mC6ui6-kloQ
-                url = url.replaceAll("/shorts/","/embed/");
-            }
-            if(url.indexOf("/watch?v=") != -1){ //https://www.youtube.com/shorts/mC6ui6-kloQ
-                url = url.replaceAll("/watch?v=","/embed/");
-            }
-            if(url.indexOf("m.youtube.com") != -1){ //https://m.youtube.com/watch?v=0PhPC0bJYuY&t
-                url = url.replaceAll("m.youtube.com","youtube.com");
-            }
-            if(url.indexOf("youtu.be/") != -1){ //https://youtu.be/0PhPC0bJYuY
-                url = url.replaceAll("youtu.be/","youtube.com/embed/");
-            }
-            if(url.indexOf("&t") != -1){ //https://youtu.be/0PhPC0bJYuY
-                url = url.replaceAll("&t","");
-            }
-            e = '<iframe width="420" height="280" src="'+url+'" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'
-        }else{
-            if(url.indexOf("m.facebook") != -1){ //m.facebook
-                url = url.replaceAll("m.facebook","facebook");
-            }
-            if(url.indexOf("fb.me") != -1){ //fb.me
-                url = url.replaceAll("fb.me","facebook.com");
-            }
-            e = '<iframe src="https://www.facebook.com/plugins/video.php?height=314&href='+url+'&show_text=false&width=560&t=0" width="560" height="314" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen="true"></iframe>'
-        }
+        let e = '<iframe src="'+url+'" width="560" height="314" allowfullscreen="true"></iframe>'
         UE.getEditor('editor').execCommand('insertHtml', e)
     }
 
@@ -299,36 +267,10 @@
      */
     function createPreviewVideo(url) {
         if (!url)return;
-        var e = "";
         // var conUrl = convert_url(url);
         //
         // conUrl = utils.unhtmlForUrl(conUrl);
-        if(url.indexOf("youtu") != -1){ //youtube
-            if(url.indexOf("/shorts/") != -1){ //https://www.youtube.com/shorts/mC6ui6-kloQ
-                url = url.replaceAll("/shorts/","/embed/");
-            }
-            if(url.indexOf("/watch?v=") != -1){ //https://www.youtube.com/shorts/mC6ui6-kloQ
-                url = url.replaceAll("/watch?v=","/embed/");
-            }
-            if(url.indexOf("m.youtube.com") != -1){ //https://m.youtube.com/watch?v=0PhPC0bJYuY&t
-                url = url.replaceAll("m.youtube.com","youtube.com");
-            }
-            if(url.indexOf("youtu.be/") != -1){ //https://youtu.be/0PhPC0bJYuY
-                url = url.replaceAll("youtu.be/","youtube.com/embed/");
-            }
-            if(url.indexOf("&t") != -1){ //https://youtu.be/0PhPC0bJYuY
-                url = url.replaceAll("&t","");
-            }
-            e = '<iframe width="420" height="280" src="'+url+'" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'
-        }else{
-            if(url.indexOf("m.facebook") != -1){
-                url = url.replaceAll("m.facebook","facebook");
-            }
-            if(url.indexOf("fb.me") != -1){
-                url = url.replaceAll("fb.me","facebook.com");
-            }
-            e = '<iframe src="https://www.facebook.com/plugins/video.php?height=314&href='+url+'&show_text=false&width=560&t=0" width="560" height="314" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen="true"></iframe>'
-        }
+        let e = '<iframe src="'+url+'" width="560" height="314" allowfullscreen="true"></iframe>'
 
         $G("preview").innerHTML =
             // '<div class="previewMsg"><span>' + lang.urlError + '</span></div>' +
