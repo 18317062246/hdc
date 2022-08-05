@@ -28,6 +28,7 @@ $(function () {
         $("#selectPropertyUsage").val("");
         locationSelect.clearSelectAll();
         $("#communityName").empty();
+        $("#communityName").append('<option></option>');
         queryEstateFrameInfoList(null, null, renderEstateFrameInfoList);
     })
 

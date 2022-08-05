@@ -3,7 +3,7 @@ $(function () {
     verifypermissions.verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限");
     verifypermissions.verifyButtonPermission("hdc.estate-big.manager.add");
     verifypermissions.verifyButtonPermission("hdc.estate-big.manager.delete");
-
+	bindEstateName($("#communityNameSelect"),true,null,null,1,true);
 	queryCommunityInfoList(null, null, renderCommunityInfoList);
 	locationSelect.listInit()
 	locationSelect.bindCity(false,440300,true);
@@ -18,6 +18,8 @@ $(function () {
 		tempTotalCount = -1;
 		locationSelect.clearSelectAll();
 		$("#communityName").val("");
+		$("#communityNameSelect").empty();
+		$("#communityNameSelect").append('<option></option>');
 		queryCommunityInfoList(null, null, renderCommunityInfoList);
 	})
 
@@ -70,6 +72,15 @@ $(function () {
 		form.on("select(selectSearchStr)", function (data) {
 			var name = $(data.elem).find('option:selected').text()
 			$('#communityName').attr("placeholder", name)
+
+			if(name==="大盘名称"){
+				$('#communityName').css("display","none");
+				$('#communityNameDiv').css("display","block");
+			}
+			else{
+				$('#communityName').css("display","block");
+				$('#communityNameDiv').css("display","none");
+			}
 		});
 
 
@@ -134,7 +145,7 @@ var queryCommunityInfoList= function (data,first,callback) {
 
 		var selectSearchStr=$('#selectSearchStr').val();
 		if(selectSearchStr==="estateName"){
-			communityName=$("#communityName").val();
+			communityName=$("#communityNameSelect").val();
 		}
 		if(selectSearchStr==="detailAddress"){
 			detailAddress=$("#communityName").val();

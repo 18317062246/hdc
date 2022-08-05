@@ -75,7 +75,13 @@
                             </select>
                         </div>
                         <div class="layui-inline selects-div">
-                            <input type="text" placeholder="大盘名称" id="communityName" class="layui-input input-height" />
+                            <input style="display: none" type="text" placeholder="大盘名称" id="communityName" class="layui-input input-height" />
+                            <div id="communityNameDiv" >
+                                <select  lay-ignore class="communityNameSelect" id="communityNameSelect" name="communityNameSelect" >
+                                    <option></option>
+                                </select>
+                            </div>
+
                         </div>
 
                         <div class="layui-inline" >
