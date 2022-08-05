@@ -48,6 +48,10 @@ body .layui-layer-transferHtml .layui-layer-content {
     width: 170px !important;
 }
 
+.selects-div-large .select2{
+    width: 100% !important;
+}
+
 
 .iconfont {
 	font-family: "iconfont" !important;

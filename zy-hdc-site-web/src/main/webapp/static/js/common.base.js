@@ -292,7 +292,7 @@ var bindBigEstateAddress=function(obj,detailAddress,value) {
     }
 }
 
-var bindEstate2=function(obj,isBigEstate,estates,max,type) {
+var bindEstateName=function(obj,isBigEstate,estates,max,type,tags) {
     $(obj).select2({
         language: {
             noResults: function(params) {
@@ -302,6 +302,75 @@ var bindEstate2=function(obj,isBigEstate,estates,max,type) {
         //laceholderOption: "first",
         placeholder: '请选择小区名称',
         allowClear: true,
+        tags: tags==null?false:true,
+        ajax: {
+            async:true,
+            url: '/estateframe/info/list',
+            type: "POST",
+            contentType: "application/json",
+            data: function (params) {
+                var query = {
+                    "pageIndex": 1,
+                    "pageSize": 20,
+                    "isBigEstate": isBigEstate == null ? false : isBigEstate,
+                    "estateName": params.term
+                }
+                return JSON.stringify(query);
+            },
+            processResults: function (data) {
+                var list = [];
+                console.log(data);
+                $(data.data).each(function (i, e) {
+                    var name = "";
+                    if(type==1){
+                        name =  e.estateName;
+                    }
+                    else{
+                        name = e.businessDistrictName + " " + e.businessZoneName + " " + e.estateName;
+                    }
+                    list.push({"id": name, "text": name})
+                });
+                console.log(list);
+                return {
+                    results: list
+                };
+            }
+        }
+    });
+
+    $(estates).each(function (index,item) {
+        // create the option and append to Select2
+        if(item.estateID!=null&&item.estateID!=0){
+            console.log("123",item.estateID)
+            var option = new Option(item.estateName, item.estateID, false, true);
+            obj.append(option).trigger('change');
+        }
+
+        //obj.select2('val',item.estateID)
+        //obj.val([item.estateID]).trigger('change');
+
+    })
+
+    /*    // manually trigger the `select2:select` event
+        studentSelect.trigger({
+            type: 'select2:select',
+            params: {
+                data: data
+            }
+        });*/
+}
+
+var bindEstate2=function(obj,isBigEstate,estates,max,type,tags) {
+    $(obj).select2({
+        language: {
+            noResults: function(params) {
+                return '暂无数据';
+            }
+        },
+        //laceholderOption: "first",
+        placeholder: '请选择小区名称',
+        allowClear: true,
+        tags: tags==null?false:true,
         ajax: {
             async:true,
             url: '/estateframe/info/list',
