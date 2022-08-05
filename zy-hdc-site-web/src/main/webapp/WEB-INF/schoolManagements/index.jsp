@@ -55,7 +55,7 @@
                             <el-button type="danger" size="mini" @click="downLoadTemplate" plain>下载模板</el-button>
                             <el-upload
                                     class="upload-demo"
-                                    action=".xls"
+                                    action
                                     :multiple="false"
                                     :before-upload="beforeUpload"
                                     :on-change="handleChange"
@@ -204,10 +204,10 @@
             },
             beforeUpload(file) {
                 const fileSuffix = file.name.substring(file.name.lastIndexOf(".") + 1);
-                const whiteList = ["xls"];
+                const whiteList = ["xls","xlsx"];
                 if (whiteList.indexOf(fileSuffix) === -1) {
                     this.$message({
-                        message: '只能上传xls文件',
+                        message: '只能上传xls或xlsx文件',
                         type: 'warning'
                     });
                     return false;
@@ -258,7 +258,6 @@
             },
             //请求列表数据接口
             searchSchoolApi() {
-
                 let datas = {
                     pageIndex: this.currentPage,
                     pageSize: this.pageSize,
