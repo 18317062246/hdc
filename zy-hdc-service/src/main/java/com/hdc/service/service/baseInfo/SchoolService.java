@@ -239,20 +239,22 @@ public class SchoolService {
      * 新增招生简章
      */
     public Boolean addSchoolAdmissions(AddSchoolAdmissionsRequest request) {
+        Integer result = 0;
         if (request.getModel() == null || request.getModel().getSchoolID() == null || request.getModel().getSchoolID() == 0
                 || request.getModel().getGuideYear() == null || request.getModel().getGuideYear() == 0) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
         SchoolAdmissionsPo schoolAdmissionsPo = request.getModel();
         Integer checkName = schoolDao.getSchoolAdmissionsExists(schoolAdmissionsPo.getSchoolID(), schoolAdmissionsPo.getGuideYear());
-
         if (checkName > 0) {
-            throw new RuntimeException(ResultCode.SchoolAdmissionsExists.getCode().toString());
-        }
-
-        Integer result = schoolDao.insertSchoolAdmissions(schoolAdmissionsPo);
-        if (result > 0) {
-            operationLogService.insert(FunctionModuleEnum.SchoolManager, OperationItemEnum.SchoolInfo, OpertionTypeEnum.Add, String.format("学校%s,新增学校招生简章%s。", schoolAdmissionsPo.getSchoolID(), result));
+            // 学校招生简介存在对应年份直接覆盖更新
+            int updateCount = schoolDao.updateSchoolAdmissionsByGuideYear(schoolAdmissionsPo.getSchoolID(), schoolAdmissionsPo.getGuideYear(), schoolAdmissionsPo.getDescription());
+        } else {
+            // 新增
+            result = schoolDao.insertSchoolAdmissions(schoolAdmissionsPo);
+            if (result > 0) {
+                operationLogService.insert(FunctionModuleEnum.SchoolManager, OperationItemEnum.SchoolInfo, OpertionTypeEnum.Add, String.format("学校%s,新增学校招生简章%s。", schoolAdmissionsPo.getSchoolID(), result));
+            }
         }
         return result > 0;
     }
@@ -264,14 +266,11 @@ public class SchoolService {
         if (request.getModel() == null || request.getModel().getAdmissionsID() == null || request.getModel().getAdmissionsID() == 0) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
-
         SchoolAdmissionsPo schoolInDB = schoolDao.getSchoolAdmissionsById(request.getModel().getAdmissionsID());
         if (schoolInDB == null) {
             throw new RuntimeException(ResultCode.SchoolAdmissionsNotFound.getCode().toString());
         }
-
         Integer result = schoolDao.updateSchoolAdmissionsById(request.getModel());
-
         if (result > 0) {
             operationLogService.insert(FunctionModuleEnum.SchoolManager, OperationItemEnum.SchoolInfo, OpertionTypeEnum.Change, String.format("学校%s,修改招生简章%s。", schoolInDB.getSchoolID(), schoolInDB.getAdmissionsID()));
         }

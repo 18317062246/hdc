@@ -380,4 +380,9 @@
             INSERT INTO [dbo].[ORM_Building_School](SchoolID,BuildingID) values(#{schoolID},#{id});
         </foreach>
     </insert>
+    
+    <update id="updateSchoolAdmissionsByGuideYear">
+        UPDATE [dbo].[EDU_SchoolAdmissions] SET UpdateTime = GETDATE(),Description = #{description}
+        WHERE SchoolID = #{schoolId} AND GuideYear = #{guideYear}
+    </update>
 </mapper>

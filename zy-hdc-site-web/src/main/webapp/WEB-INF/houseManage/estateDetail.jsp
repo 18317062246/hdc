@@ -665,7 +665,7 @@
                                                         <span style="color: red;">(必填):</span>
                                                         </span>
                                                         <el-select v-if="item.imgType==25"
-                                                                   style="width: 70%;margin-top: 5px"
+                                                                   style="width: 75%;margin-top: 5px"
                                                                    v-model="item.imgSubType"
                                                                    clearable
                                                                    placeholder="请选择小区图类型">
