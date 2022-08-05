@@ -1,6 +1,7 @@
 
 $(function () {
 
+    bindEstateName($("#communityName"),false,null,null,1,true);
 
     verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
     var estateID = getQueryString("estateID");
@@ -26,6 +27,7 @@ $(function () {
         $("#selectLock").val("");
         $("#selectPropertyUsage").val("");
         locationSelect.clearSelectAll();
+        $("#communityName").empty();
         queryEstateFrameInfoList(null, null, renderEstateFrameInfoList);
     })
 

@@ -85,8 +85,11 @@
                                 <option value="">物业用途</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div">
-                            <input type="text"  placeholder="楼盘名称"  placeholder="" id="communityName" class="layui-input input-height" />
+                        <div class="layui-inline selects-div-large">
+                            <select lay-ignore class="communityName" id="communityName" name="communityName" >
+                                <option></option>
+                            </select>
+                            <%--<input type="text"  placeholder="楼盘名称"  placeholder="" id="communityName" class="layui-input input-height" />--%>
                         </div>
 
                         <!-- 2个按钮 -->
