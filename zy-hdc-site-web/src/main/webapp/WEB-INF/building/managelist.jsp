@@ -282,6 +282,7 @@
                                         <div id="main-bottom-btns-del" class="mergeroom">合并</div>
                                         <div id="btnLock" class="main-bottom-btns-edit">锁定</div>
                                         <div id="btnUnlock"  class="main-bottom-btns-edit">解锁</div>
+                                        <div id="btnRoomDelete"  class="main-bottom-btns-edit">删除</div>
                                         <input type="text" name="tableContentInput" id="tableContentInput"  />
                                         <div buildingid={{= buildingid}} id="tableContentSearch">搜索</div>
                                     </div>
@@ -351,6 +352,7 @@
                                         <div id="main-bottom-btns-del" class="mergecarport">合并</div>
                                         <div id="btnLockCarport" class="main-bottom-btns-edit">锁定</div>
                                         <div id="btnUnlockCarport"  class="main-bottom-btns-edit">解锁</div>
+                                        <div id="btnCarportDelete"  class="main-bottom-btns-edit">删除</div>
                                         <input type="text" name="tableContentInputCarport" id="tableContentInputCarport"  />
                                         <div buildingid={{= buildingid}} id="tableContentSearchCarport">搜索</div>
                                     </div>

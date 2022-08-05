@@ -744,6 +744,34 @@ $(function () {
                 })
             })
 
+            //批量删除房间
+            $(".tableList").off("click", "#btnRoomDelete");
+            $(".tableList").on("click", "#btnRoomDelete", function (e) {
+                var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseRoom");
+                cbxButtonAjax(e.target, checked, function (item) {
+                    return parseInt(item.attr("roomCode"));
+                }, function (ids, callback) {
+                    ajaxDataResult($, "/house/delete", {"ids": ids}, function (data) {
+                        callback();
+                        queryRoomInfoList(null, null, renderRoom);
+                    })
+                })
+            })
+
+            //批量删除车位
+            $(".tableList").off("click", "#btnCarportDelete");
+            $(".tableList").on("click", "#btnCarportDelete", function (e) {
+                var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseCarport");
+                cbxButtonAjax(e.target, checked, function (item) {
+                    return parseInt(item.attr("roomCode"));
+                }, function (ids, callback) {
+                    ajaxDataResult($, "/house/delete", {"ids": ids}, function (data) {
+                        callback();
+                        queryCarportInfoList(null, null, renderCarport);
+                    })
+                })
+            })
+
             //解锁房间
             $(".tableList").off("click", "#btnUnlock");
             $(".tableList").on("click", "#btnUnlock", function (e) {
