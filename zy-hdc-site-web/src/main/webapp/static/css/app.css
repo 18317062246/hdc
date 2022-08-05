@@ -171,3 +171,7 @@ html, body {
 .width_input {
 	width: 50%;
 }
+
+.el-input-group__append, .el-input-group__prepend {
+	padding: 0 5px;
+}
