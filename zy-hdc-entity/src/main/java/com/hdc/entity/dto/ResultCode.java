@@ -492,7 +492,8 @@ public enum ResultCode  implements Serializable {
     HouseIsContractProperty(0x00005016, "该房间CCES已为非不可售，不能删除！房间Code:{0}"),
     HouseRuleError(0x00005017, "未找到该房号规则!"),
     HouseFloorNotFound(0x00005018, "当前楼层未维护!"),
-
+    HouseFloorDenyAdd(0x00005019, "栋座锁定，禁止新增!"),
+    HouseFloorDenyDelete(0x00005020, "栋座锁定，禁止删除!"),
 
     /**
      * 用户名未找到
