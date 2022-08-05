@@ -219,4 +219,8 @@ public class SchoolDao implements IBaseDao<SchoolPo, Integer> {
     public Integer restAddEstateSchool(Integer schoolID, int[] estateIds) {
         return schoolMapper.restAddEstateSchool(schoolID,estateIds);
     }
+
+    public Integer updateSchoolAdmissionsByGuideYear(Integer schoolId, Integer guideYear, String description) {
+        return schoolMapper.updateSchoolAdmissionsByGuideYear(schoolId, guideYear, description);
+    }
 }

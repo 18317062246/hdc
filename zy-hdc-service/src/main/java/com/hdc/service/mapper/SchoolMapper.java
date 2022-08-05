@@ -117,4 +117,7 @@ public interface SchoolMapper {
      */
     Integer restAddEstateSchool(@Param("schoolID")Integer schoolID, @Param("estateIds")int[] estateIds);
 
+    Integer updateSchoolAdmissionsByGuideYear(@Param("schoolId") Integer schoolId,
+                                              @Param("guideYear") Integer guideYear,
+                                              @Param("description") String description);
 }
