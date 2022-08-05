@@ -234,18 +234,15 @@ public class SchoolController {
     @GetMapping("outSchoolExcel")
     @ResponseBody
     public void outSchoolExcel(HttpServletResponse response,SearchSchoolRequest request) throws IOException {
-        ClassPathResource file = new ClassPathResource("template/schoolOutTemplate.xls");
+        ClassPathResource file = new ClassPathResource("template/schoolOutTemplate.xlsx");
         InputStream inputStream = file.getInputStream();
         //创建工作薄
         Workbook workbook = new XSSFWorkbook(inputStream);
-
         //获得工作表
         Sheet sheet = workbook.getSheetAt(1);
-
         DataResult<PageInfo<SchoolPo>> pageInfoDataResult = schoolDubboService.searchSchool(request);
         JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(pageInfoDataResult));
         List<SchoolPo> schoolPos = jsonObject.getJSONObject("result").getJSONArray("list").toJavaList(SchoolPo.class);
-
         for (int i = 0; i < schoolPos.size(); i++) {
             Row row = sheet.createRow(i + 1);
             //基本信息回填
@@ -272,9 +269,6 @@ public class SchoolController {
             row.createCell(20).setCellValue(schoolPos.get(i).getSchoolFeature() == null ? "" : schoolPos.get(i).getSchoolFeature());
             row.createCell(21).setCellValue(schoolPos.get(i).getTrafficInfo() == null ? "" : schoolPos.get(i).getTrafficInfo());
             row.createCell(22).setCellValue(schoolPos.get(i).getEnrollmentTel() == null ? "" : schoolPos.get(i).getEnrollmentTel());
-
-
-
             //招生简章年份+招生简章描述
             SearchSchoolAdmissionsRequest searchSchoolAdmissionsRequest = new SearchSchoolAdmissionsRequest();
             searchSchoolAdmissionsRequest.setSchoolID(schoolPos.get(i).getSchoolID());
@@ -300,7 +294,7 @@ public class SchoolController {
         //Content-Disposition的作用：告知浏览器以何种方式显示响应返回的文件，用浏览器打开还是以附件的形式下载到本地保存
         //attachment表示以附件方式下载 inline表示在线打开 "Content-Disposition: inline; filename=文件名.mp3"
         // filename表示文件的默认名称，因为网络传输只支持URL编码的相关支付，因此需要将文件名URL编码后进行传输,前端收到后需要反编码才能获取到真正的名称
-        response.addHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(sdf.format(new Date()) + ".xls", "UTF-8"));
+        response.addHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(sdf.format(new Date()) + ".xlsx", "UTF-8"));
         // 告知浏览器文件的大小
         response.addHeader("Pargam", "no-cache");
         response.addHeader("Cache-Control", "no-cache");
@@ -331,7 +325,7 @@ public class SchoolController {
     public void getApplicationTemplate(HttpServletRequest req, HttpServletResponse res) {
         try {
             //获取要下载的模板名称
-            String fileName = "schoolTemplate.xls";
+            String fileName = "schoolTemplate.xlsx";
             //设置要下载的文件的名称
             res.setHeader("Content-disposition", "attachment;fileName=" + fileName);
             //通知客服文件的MIME类型

@@ -58,7 +58,7 @@ public class SchoolService {
 
     @Autowired
     private AppConfig appConfig;
-    private int[] rows = {0,2,3,4,5,6,7,8,9,12,23};
+    private int[] rows = {0,2,3,4,5,6,7,8,9,12};
     private List<DistrictPo> districtList = null;
     private List<EnumItemPo> schoolTypeList = null;
     private List<EnumItemPo> schoolGradeList = null;
@@ -96,7 +96,9 @@ public class SchoolService {
                 Cell cell = row.getCell(j);
                 if(cell == null){
                     if(rowsList.contains(j)){
-                        return DataResult.Fail(-1,"line:"+i+",row:"+j+"为必填项不得为空",false);
+                        i++;
+                        j++;
+                        return DataResult.Fail(-1,"第"+ i +"行"+ j +"列为必填项不得为空！",false);
                     }
                 }else{
                     cell.setCellType(1);

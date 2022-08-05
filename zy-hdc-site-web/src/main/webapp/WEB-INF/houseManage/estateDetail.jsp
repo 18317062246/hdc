@@ -660,9 +660,12 @@
                                                                   :preview-src-list="srcList">
                                                         </el-image>
                                                     </div>
-                                                    <el-form-item prop="imgSubType">
+                                                    <el-form-item>
+                                                        <span slot="label">
+                                                        <span style="color: red;">(必填):</span>
+                                                        </span>
                                                         <el-select v-if="item.imgType==25"
-                                                                   style="width: 100%;margin-top: 5px"
+                                                                   style="width: 70%;margin-top: 5px"
                                                                    v-model="item.imgSubType"
                                                                    clearable
                                                                    placeholder="请选择小区图类型">
