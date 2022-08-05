@@ -33,10 +33,7 @@
                 AND R.ZoneID =#{zoneId}
             </if>
             <if test="estateNameMatch != null and estateNameMatch != ''">
-                AND (
-                R.EstateName =#{estateNameMatch}
-                or R.EstateNameFirstPY like concat('%',#{estateNameMatch},'%')
-                )
+                AND R.EstateName =#{estateNameMatch}
             </if>
             <if test="buildingNameMatch != null and buildingNameMatch!= ''">
                 AND R.BuildingName like concat('%',#{buildingNameMatch},'%')

@@ -74,7 +74,7 @@
                                                 reserve-keyword
                                                 placeholder="请输入楼盘名称"
                                                 :remote-method="remoteEstateMethod"
-                                                :loading="loading2" >
+                                                :loading="loading2" clearable >
                                             <el-option
                                                     v-for="obj in estateList"
                                                     :key="obj.estateName"
@@ -94,7 +94,7 @@
                                                 reserve-keyword
                                                 placeholder="请输入栋座单元"
                                                 :remote-method="remoteBudingMethod"
-                                                :loading="loading3" >
+                                                :loading="loading3" clearable >
                                             <el-option
                                                     v-for="obj in buildingList"
                                                     :key="obj.buildingName"
@@ -114,7 +114,7 @@
                                                 reserve-keyword
                                                 placeholder="请输入房间号"
                                                 :remote-method="remoteRoomMethod"
-                                                :loading="loading4" >
+                                                :loading="loading4" clearable >
                                             <el-option
                                                     v-for="obj in rooms"
                                                     :key="obj.roomNo"
@@ -263,7 +263,7 @@
                 if (query !== '') {
                     this.loading2 = true;
                     setTimeout(() => {
-                        this.loading2 = false;
+
                         let datas = {
                             estateNameMatch: query.trim(),
                             pageIndex: 1,
@@ -279,11 +279,14 @@
                                 } else {
                                     this.$message.error(data.message);
                                 }
+                                this.loading2 = false;
                             }
                         ).catch(
                             response => {
                                 this.$message.error('请求失败');
+                                this.loading2 = false;
                             },
+
                         );
                     }, 200);
                 } else {
@@ -295,7 +298,7 @@
                 if (query !== '') {
                     this.loading3 = true;
                     setTimeout(() => {
-                        this.loading3 = false;
+
                         let datas = {
                             estateNameMatch: this.estateNameMatch,
                             buildingNameMatch:query.trim(),
@@ -312,10 +315,12 @@
                                 } else {
                                     this.$message.error(data.message);
                                 }
+                                this.loading3 = false;
                             }
                         ).catch(
                             response => {
                                 this.$message.error('请求失败');
+                                this.loading3 = false;
                             },
                         );
                     }, 200);
@@ -328,7 +333,7 @@
                 if (query !== '') {
                     this.loading4 = true;
                     setTimeout(() => {
-                        this.loading4 = false;
+
                         let datas = {
                             estateNameMatch: this.estateNameMatch,
                             buildingNameMatch:this.buildingNameMatch,
@@ -346,10 +351,12 @@
                                 } else {
                                     this.$message.error(data.message);
                                 }
+                                this.loading4 = false;
                             }
                         ).catch(
                             response => {
                                 this.$message.error('请求失败');
+                                this.loading4 = false;
                             },
                         );
                     }, 200);
