@@ -514,11 +514,7 @@
         </if>
         <if test="schoolID!=null and schoolID!=0 ">
             AND EstateID IN (
-            select  EstateID from [dbo].[ORM_Estate_School] WITH (NOLOCK) where SchoolID=#{schoolID}
-            union all
-            select distinct(EstateID) from [dbo].[ORM_Building_School] buildingSchool WITH (NOLOCK)
-            inner join [dbo].[EST_Building] building WITH (NOLOCK) on buildingSchool.[BuildingID]=building.[BuildingID]
-            where buildingSchool.SchoolID=#{schoolID}
+            select EstateID from [dbo].[ORM_Estate_School] WITH (NOLOCK) where SchoolID=#{schoolID}
             )
         </if>
         <if test="propertyUsages!=null  and propertyUsages.size()>0">
