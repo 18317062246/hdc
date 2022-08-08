@@ -6,7 +6,7 @@
 }
 .sampleImg img {
     width: 320px;
-    height: 220px;
+    height: 260px;
     float: left;
     border-radius: 6px;
 }
@@ -59,7 +59,7 @@
 .title-two {
     display: flex;
     flex-direction: row;
-    margin-top: 10px;
+    margin: 15px;
     padding-left: 16px;
     font-size: 12px;
 }

@@ -446,6 +446,11 @@ public class EstatePo implements Serializable {
     public Integer roomNoRule;
 
     /**
+     * 房号规则name
+     **/
+    public String roomNoRuleName;
+
+    /**
      * 售楼地址
      **/
     public String saleAddress;

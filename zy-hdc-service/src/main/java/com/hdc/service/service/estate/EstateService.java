@@ -29,6 +29,7 @@ import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.util.NullableUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -327,6 +328,10 @@ public class EstateService {
             estate.setSubEstateInfo(estateDao.getSubEstateByParentId(estate.getEstateID(), estate.getParentEstateID(), isBigEstate));
         }
         if (estate.getRoomNoRule() != null && estate.getRoomNoRule() > 0) {
+            EnumItemPo enumItemPo = enumItemDao.getById(estate.getRoomNoRule());
+            if (ObjectUtils.isNotEmpty(enumItemPo)) {
+                estate.setRoomNoRuleName(enumItemPo.getItemName());
+            }
             EnumItemCriteria roomNoRuleCriteria = new EnumItemCriteria();
             roomNoRuleCriteria.setEnumName(HDCEnumConstants.ROOMNO_RULE);
             List<EnumItemPo> roomNoRuleListEnumItem = enumItemDao.searchByCriteria(roomNoRuleCriteria);
