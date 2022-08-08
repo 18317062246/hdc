@@ -516,7 +516,7 @@
             AND EstateID IN (
             select  EstateID from [dbo].[ORM_Estate_School] WITH (NOLOCK) where SchoolID=#{schoolID}
             union all
-            select distinct(EstateID) from [dbo].[ORM_Building_School] WITH (NOLOCK) buildingSchool
+            select distinct(EstateID) from [dbo].[ORM_Building_School] buildingSchool WITH (NOLOCK)
             inner join [dbo].[EST_Building] building WITH (NOLOCK) on buildingSchool.[BuildingID]=building.[BuildingID]
             where buildingSchool.SchoolID=#{schoolID}
             )
@@ -655,8 +655,11 @@
   </select>
   <!--判断楼盘是否存在-->
   <select id="existsEstate" resultType="java.lang.Integer">
-        SELECT COUNT(0) FROM [dbo].[V_HDC_EST_Estate] AS E with(nolock)
-        WHERE E.CityID = #{cityId} AND E.IsDelete = 0 AND  E.[IsRecycleBin] = 0 AND E.DistrictID = #{districtID}  AND E.EstateName = LTRIM(RTRIM(#{estateName}))
+    SELECT COUNT(0) FROM [dbo].[V_HDC_EST_Estate] AS E
+    WHERE E.CityID = #{cityId} AND E.IsDelete = 0
+    AND E.[IsRecycleBin] = 0
+    AND E.DistrictID = #{districtID}
+    AND E.EstateName = LTRIM(RTRIM(#{estateName}))
     <if test="estateId!=null and estateId!=0">
         AND EstateID != #{estateId}
     </if>
