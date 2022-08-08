@@ -1,12 +1,15 @@
 package com.hdc.service.service.estate;
 
 import com.hdc.entity.dto.ResultCode;
+import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
 import com.hdc.entity.dto.request.buildingFloor.*;
 import com.hdc.entity.enums.FunctionModuleEnum;
 import com.hdc.entity.enums.OperationItemEnum;
 import com.hdc.entity.enums.OpertionTypeEnum;
 import com.hdc.entity.po.building.BuildingFloorPo;
+import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.service.dao.estate.*;
+import com.hdc.service.dubbo.estate.BuildingDubboService;
 import com.hdc.service.service.baseInfo.OperationLogService;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,6 +31,12 @@ public class BuildingFloorService {
     private BuildingFloorDao buildingFloorDao;
     @Autowired
     private OperationLogService operationLogService;
+
+    @Autowired
+    private BuildingService buildingService;
+
+    @Autowired
+    private BuildingDao buildingDao;
 
     /**
      * 获取栋座楼层列表
@@ -141,6 +150,14 @@ public class BuildingFloorService {
         if (request.getModel() == null || request.getModel().getStartFloor() == null || request.getModel().getTotalFloors() == null || request.getModel().getBuildingID() == null) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
         }
+        BuildingPo building = buildingDao.getById(request.getModel().getBuildingID());
+        Integer totalFloors=building==null?0:building.getTotalFloors();
+        List<BuildingFloorPo> buildingFloorPos= buildingFloorDao.getByBuildingId(request.getModel().getBuildingID());
+        Integer buildingFloorPosCount=buildingFloorPos==null?0:buildingFloorPos.size();
+        if(buildingFloorPosCount+(request.getModel().getTotalFloors()-request.getModel().getStartFloor()+1)>totalFloors) {
+            throw new RuntimeException(ResultCode.BuildingFloorTotalFloorsLimit.getCode().toString());
+        }
+
         buildingFloorDao.batchAdd(request.getModel());
 
         operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildingFloor, OpertionTypeEnum.Add,
