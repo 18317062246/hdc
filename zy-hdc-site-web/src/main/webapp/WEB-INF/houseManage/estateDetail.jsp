@@ -49,7 +49,7 @@
                                     <div>楼盘产证名：{{ estateFrom.certName }}</div>
                                     <div>首字母缩写：{{ estateFrom.estateNameFirstPY }}</div>
                                     <div>总户数：{{ estateFrom.propertyNumber }}</div>
-                                    <div>房号规则：{{ estateFrom.roomNoRule }}</div>
+                                    <div>房号规则：{{ estateFrom.roomNoRuleName }}</div>
                                     <div>行家对应：
                                         <span style="margin-right: 15px"
                                               v-for="(item,index) in estateFrom.estatePeerCompanyEstates"
@@ -92,8 +92,9 @@
                                 <div>
                                     <el-tag style="margin-left: 10px" :type="estateFrom.showInWeb ? 'warning' : 'info'">官网显示</el-tag>
                                     <el-tag style="margin-left: 10px" :type="estateFrom.isOnlyRent ? 'warning' : 'info'">只租不售</el-tag>
-                                    <el-tag style="margin-left: 10px" :type="estateFrom.noPubli ? 'warning' : 'info'">禁止放盘</el-tag>
                                     <el-tag style="margin-left: 10px" :type="estateFrom.isEstateImgLock ? 'warning' : 'info'">小区图锁定</el-tag>
+                                    <el-tag style="margin-left: 10px" :type="estateFrom.isLock ? 'warning' : 'info'">清洗后锁定</el-tag>
+                                    <el-tag style="margin-left: 10px" :type="estateFrom.isHouseTypeImgLock ? 'warning' : 'info'">户型图锁定</el-tag>
                                 </div>
                             </div>
                         </div>
@@ -232,8 +233,8 @@
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
-                                                <el-form-item label="经度:">
-                                                    <el-input type="number" min="0" v-model="estateFrom.longitudes" placeholder="请输入内容"></el-input>
+                                                <el-form-item label="经度:" prop="longitudes">
+                                                    <el-input type="number" min="0" max="180" v-model="estateFrom.longitudes" placeholder="请输入内容"></el-input>
                                                     <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取百度坐标</el-link>
                                                 </el-form-item>
                                             </el-col>
@@ -264,7 +265,7 @@
                                             </el-col>
                                             <el-col :span="5">
                                                 <el-form-item label="纬度:" prop="latitudes">
-                                                    <el-input type="number" min="0" v-model="estateFrom.latitudes" placeholder="请输入内容"></el-input>
+                                                    <el-input type="number" min="0" max="90" v-model="estateFrom.latitudes" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
@@ -616,7 +617,10 @@
                                 <el-tab-pane label="楼盘图片" name="lptp">
                                     <el-row type="flex" :gutter="20">
                                         <el-col :span="16">
-                                                <el-radio-group v-model="radioEstateImage" size="mini" @change="radioEstateImageChange(radioEstateImage)">
+                                                <el-radio-group v-model="radioEstateImage"
+                                                                size="mini"
+                                                                :disabled="isEstateFromLPTPDisabled==false"
+                                                                @change="radioEstateImageChange(radioEstateImage)">
                                                     <el-radio-button label="小区图"></el-radio-button>
                                                     <el-radio-button label="户型图"></el-radio-button>
                                                     <el-radio-button label="平层图"></el-radio-button>
@@ -660,7 +664,7 @@
                                                                   :preview-src-list="srcList">
                                                         </el-image>
                                                     </div>
-                                                    <el-form-item>
+                                                    <el-form-item v-if="item.imgType==25">
                                                         <span slot="label">
                                                         <span style="color: red;">(必填):</span>
                                                         </span>
@@ -856,11 +860,11 @@
                                         </el-option>
                                     </el-select>
                                 </el-form-item>
-                                <el-form-item label="经度" class="longitudes_latitudes">
-                                    <el-input type="number" min="0" v-model="buildingForm.longitudes"></el-input>
+                                <el-form-item label="经度" class="longitudes_latitudes" prop="longitudes">
+                                    <el-input type="number" min="0" max="180" v-model="buildingForm.longitudes"></el-input>
                                 </el-form-item>
                                 <el-form-item label="纬度" class="longitudes_latitudes" prop="latitudes">
-                                    <el-input type="number" min="0" v-model="buildingForm.latitudes"></el-input>
+                                    <el-input type="number" min="0" max="90" v-model="buildingForm.latitudes"></el-input>
                                 </el-form-item>
                                 <el-form-item>
                                     <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取百度坐标</el-link>
@@ -1481,11 +1485,17 @@
                 buildingCheck: {
                     latitudes: [
                         { pattern: /^90$|^(\d|[1-8]\d)(\.\d+)*$/, message: "输入的值不允许大于90", trigger: "blur" }
+                    ],
+                    longitudes: [
+                        { pattern: /^180$|^(\d|[1-8]\d)(\.\d+)*$/, message: "输入的值不允许大于180", trigger: "blur" }
                     ]
                 },
                 gkxxCheck: {
                     latitudes: [
                         { pattern: /^90$|^(\d|[1-8]\d)(\.\d+)*$/, message: "输入的值不允许大于90", trigger: "blur" }
+                    ],
+                    longitudes: [
+                        { pattern: /^180$|^(\d|[1-8]\d)(\.\d+)*$/, message: "输入的值不允许大于180", trigger: "blur" }
                     ],
                     architectureType: [
                         { required: true,  message: '建筑类型为必填项', trigger: 'change' }
