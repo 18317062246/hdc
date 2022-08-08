@@ -91,7 +91,11 @@
                             </select>
                             <%--<input type="text"  placeholder="楼盘名称"  placeholder="" id="communityName" class="layui-input input-height" />--%>
                         </div>
-
+                        <div class="layui-inline selects-div-large">
+                            <select lay-ignore class="schoolName" id="schoolName" name="schoolName" >
+                                <option></option>
+                            </select>
+                        </div>
                         <!-- 2个按钮 -->
                         <div class="layui-inline">
                             <input type="button" class="search-middle" id="btnSearch"  value="搜索"/>

@@ -292,6 +292,45 @@ var bindBigEstateAddress=function(obj,detailAddress,value) {
     }
 }
 
+var bindSchoolName=function(obj,tags) {
+    $(obj).select2({
+        language: {
+            noResults: function(params) {
+                return '暂无数据';
+            }
+        },
+        //laceholderOption: "first",
+        placeholder: '请输入学校名称',
+        allowClear: true,
+        tags: tags==null?false:true,
+        ajax: {
+            async:true,
+            url: '/estatemanage/searchSchool',
+            type: "POST",
+            contentType: "application/json",
+            data: function (params) {
+                var query = {
+                    "pageIndex": 1,
+                    "pageSize": 20,
+                    "schoolNameMatch": params.term
+                }
+                return JSON.stringify(query);
+            },
+            processResults: function (data) {
+                var list = [];
+                console.log(data);
+                $(data.result.list).each(function (i, e) {
+                    list.push({"id": e.schoolID, "text": e.schoolName})
+                });
+                console.log(list);
+                return {
+                    results: list
+                };
+            }
+        }
+    });
+}
+
 var bindEstateName=function(obj,isBigEstate,estates,max,type,tags) {
     $(obj).select2({
         language: {
@@ -300,7 +339,7 @@ var bindEstateName=function(obj,isBigEstate,estates,max,type,tags) {
             }
         },
         //laceholderOption: "first",
-        placeholder: '请选择小区名称',
+        placeholder: '请输入楼盘名称',
         allowClear: true,
         tags: tags==null?false:true,
         ajax: {
@@ -346,18 +385,7 @@ var bindEstateName=function(obj,isBigEstate,estates,max,type,tags) {
             obj.append(option).trigger('change');
         }
 
-        //obj.select2('val',item.estateID)
-        //obj.val([item.estateID]).trigger('change');
-
     })
-
-    /*    // manually trigger the `select2:select` event
-        studentSelect.trigger({
-            type: 'select2:select',
-            params: {
-                data: data
-            }
-        });*/
 }
 
 var bindEstate2=function(obj,isBigEstate,estates,max,type,tags) {
@@ -368,7 +396,7 @@ var bindEstate2=function(obj,isBigEstate,estates,max,type,tags) {
             }
         },
         //laceholderOption: "first",
-        placeholder: '请选择小区名称',
+        placeholder: '请输入楼盘名称',
         allowClear: true,
         tags: tags==null?false:true,
         ajax: {

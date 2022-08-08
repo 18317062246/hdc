@@ -2,7 +2,7 @@
 $(function () {
 
     bindEstateName($("#communityName"),false,null,null,1,true);
-
+    bindSchoolName($("#schoolName"))
     verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
     var estateID = getQueryString("estateID");
     locationSelect.listInit()
@@ -194,23 +194,26 @@ var queryEstateFrameInfoList= function (data,first,callback) {
         var selectOfficeDistrict=$("#selectOfficeDistrict").val();
         var selectOfficeZone=$("#selectOfficeZone").val();
 
-        var request={
+        var schoolID=$("#schoolName").val();
+
+        var request= {
             "pageIndex": pageIndex,
             "pageSize": pageSize,
             "districtID": districtID,
-            "businessDistrictID":businessDistrictID,
+            "businessDistrictID": businessDistrictID,
             "zoneID": zoneID,
             "gscopeID": gscopeID,
             "estateName": communityName,
             "cityId": cityID,
             "propertyUsageID": propertyUsageID,
-            "propertyUsages":propertyUsages,
-            "parentEstateID":estateID,
-            "shopDistrictID":selectShopDistrict,
-            "shopZoneID":selectShopZone,
-            "officeDistrictID":selectOfficeDistrict,
-            "officeZoneID":selectOfficeZone,
-            "isBigEstate":false
+            "propertyUsages": propertyUsages,
+            "parentEstateID": estateID,
+            "shopDistrictID": selectShopDistrict,
+            "shopZoneID": selectShopZone,
+            "officeDistrictID": selectOfficeDistrict,
+            "officeZoneID": selectOfficeZone,
+            "isBigEstate": false,
+            "schoolID": schoolID == null ? null : parseInt(schoolID)
         };
         var selectLock = $("#selectLock").val();
         var selectLockType= $("#selectLockType").val();
