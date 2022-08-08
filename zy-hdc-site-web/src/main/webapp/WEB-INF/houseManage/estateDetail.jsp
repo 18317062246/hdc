@@ -349,7 +349,7 @@
                                             <el-button v-show="verifyPermissions['hdc.estate.manager.infrastructure.edit']" type="danger" size="mini" @click="editEstate(2)" v-else>编辑</el-button>
                                         </el-col>
                                     </el-row>
-                                    <el-form :model="estateFrom" :disabled="isEstateFromJCSSDisabled" label-width="auto">
+                                    <el-form :model="estateFrom" :rules="estateBaseRules"  :disabled="isEstateFromJCSSDisabled" label-width="auto">
                                         <el-row :gutter="20">
                                             <el-col :span="5">
                                                 <el-form-item label="物业等级:">
@@ -381,8 +381,8 @@
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
-                                                <el-form-item label="电梯数量:">
-                                                    <el-input type="number" v-model="estateFrom.elevatorNumber" placeholder="请输入内容"></el-input>
+                                                <el-form-item label="电梯数量:" prop="elevatorNumber">
+                                                    <el-input type="number" min="0" v-model.number="estateFrom.elevatorNumber" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
@@ -1060,6 +1060,7 @@
                 uploadImageVisible: false,
                 isEstateFromGKXXDisabled: true,
                 isEstateFromJCSSDisabled: true,
+                isJJSSDisabled: true,
                 isEstateFromDTXLDisabled: true,
                 isEstateFromLPTPDisabled: true,
                 isGKXXDisabled: false,
@@ -1513,7 +1514,12 @@
                     electricityType: [
                         { required: true, message: '用电类型为必填项', trigger: 'change' }
                     ]
-                }
+                },
+                estateBaseRules: {
+                    elevatorNumber: [
+                        { pattern:/^[+]{0,1}(\d+)$/, message: "电梯数量不可为负数", trigger: "blur" }
+                    ]
+                },
             }
         },
 
