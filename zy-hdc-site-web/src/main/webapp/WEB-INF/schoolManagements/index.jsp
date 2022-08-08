@@ -9,6 +9,10 @@
         .el-select .el-input {
             width: 130px;
         }
+        /** 该样式被app.css覆盖导致排版出现问题，所以在此重写 */
+        .el-input-group__prepend{
+            padding: 0 20px;
+        }
         #adclass .el-form-item{
             margin-top: 10px;
             margin-bottom:0;!important;
