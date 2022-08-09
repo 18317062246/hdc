@@ -78,6 +78,13 @@ $(function () {
             layer.close(index);
         })
 
+        layui.use('form', function () {
+            var $ = layui.jquery,
+                form = layui.form;
+            form.render('checkbox');
+        })
+
+        $("body").off("click", "#batchEditBuildingSave");
         $("body").on("click", "#batchEditBuildingSave", function (){
             console.log(checked)
             cbxButtonAjax(e.target, checked, function (item) {
@@ -933,13 +940,15 @@ $(function () {
                     form.on("submit(roomSave)", function (data) {
                         data.field["houseId"] = roomCode;
                         buttonConfirmAjax($("#roomSave"), function (callback) {
-                            ajaxDataResult($, "/house/detail/edit", data.field, function (data) {
-                                callback(data);
-                                queryRoomInfoList(null, null, renderRoom);
-                                layer.close(index);
-                            })
+                            queryRoomDetail(roomCode, function (qdata) {
+                                qdata=setDataFiled(qdata,data);
+                                ajaxDataResult($, "/house/detail/edit", qdata.result, function (data) {
+                                    callback(data);
+                                    queryRoomInfoList(null, null, renderRoom);
+                                    layer.close(index);
+                                },false)
+                            });
                         })
-
                         return false;
                     })
 
@@ -1296,7 +1305,15 @@ $(function () {
 
 
                 buttonConfirmAjax($("#editEstateFrameBuildingDetail"), function (callback) {
-                    queryEstateFrameBuildingDetail(buildingID, function (estateFrameBuildingDetail) {
+                    var list = [];
+                    list.push(data.field);
+
+                    ajaxDataResult($, "/building/detail/edit", list, function (data) {
+                        callback(data);
+                        queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                        layer.close(index);
+                    },false)
+/*                    queryEstateFrameBuildingDetail(buildingID, function (estateFrameBuildingDetail) {
                         console.log("aaaa"+estateFrameBuildingDetail.result.buildingType+"bbbb"+estateFrameBuildingDetail.result.stairType)
                         //data.field["buildingType"]=estateFrameBuildingDetail.result.buildingType;
                         data.field["stairType"]=estateFrameBuildingDetail.result.stairType;
@@ -1309,7 +1326,7 @@ $(function () {
                             queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
                             layer.close(index);
                         },false)
-                    });
+                    });*/
                 })
                 return false;
             })

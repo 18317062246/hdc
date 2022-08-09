@@ -18,6 +18,8 @@ import com.hdc.entity.po.house.HouseTypeImgPo;
 import com.hdc.entity.vo.*;
 import org.apache.poi.ss.formula.functions.T;
 
+import javax.xml.crypto.Data;
+import java.math.BigDecimal;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -524,6 +526,45 @@ public class ConvertUtils {
         return str;
     }
 
+    public static Integer SetNull(Integer a){
+        if(a==-1){
+            return null;
+        }
+        else {
+            return  a;
+        }
+    }
+
+    public static Date SetNull(Date a){
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(a);
+        int year = calendar.get(Calendar.YEAR);
+        if(year==1900){
+            return null;
+        }
+        else {
+            return  a;
+        }
+    }
+
+    public static List<Integer> SetNull(List<Integer> arr){
+        if(arr.size()==1&& arr.get(0) ==-1){
+            return null;
+        }
+        else{
+            return arr;
+        }
+    }
+
+    public static BigDecimal SetNull(BigDecimal a){
+        if(a.equals(BigDecimal.valueOf(-1))){
+            return null;
+        }
+        else {
+            return  a;
+        }
+    }
+
     public static Boolean StringToBool(String str){
         if(str==null){
             return null;
@@ -576,7 +617,7 @@ public class ConvertUtils {
     public static List<EstatePeerCompanyEstatePo> toEstatePeerCompanyEstatePos(List<EnumItemPo> enumItemPos,List<EnumItemPo> enumItemPos2,  String sinaName, String sofangName, String anjukeName,String estateExpert) {
         List<EstatePeerCompanyEstatePo> estatePeerCompanyEstatePos = new ArrayList<>();
         ObjectMapper objectMapper = new ObjectMapper();
-        if(sinaName!=null&& !sinaName.equals("")){
+        if(sinaName!=null){
             EnumItemPo enumItemPo=  enumItemPos.stream().filter(t-> Objects.equals(t.getItemName(), "新浪")).findFirst().orElse(null);
             if(enumItemPo!=null){
                 EstatePeerCompanyEstatePo estatePo1 = new EstatePeerCompanyEstatePo();
@@ -587,7 +628,7 @@ public class ConvertUtils {
 
         }
 
-        if(sofangName!=null&& !sofangName.equals("")){
+        if(sofangName!=null){
             EnumItemPo enumItemPo=  enumItemPos.stream().filter(t-> Objects.equals(t.getItemName(), "搜房")).findFirst().orElse(null);
             if(enumItemPo!=null) {
                 EstatePeerCompanyEstatePo estatePo2 = new EstatePeerCompanyEstatePo();
@@ -597,7 +638,7 @@ public class ConvertUtils {
             }
         }
 
-        if(anjukeName!=null&& !anjukeName.equals("")){
+        if(anjukeName!=null){
             EnumItemPo enumItemPo=  enumItemPos.stream().filter(t-> Objects.equals(t.getItemName(), "安居客")).findFirst().orElse(null);
             if(enumItemPo!=null) {
                 EstatePeerCompanyEstatePo estatePo3 = new EstatePeerCompanyEstatePo();
@@ -607,7 +648,7 @@ public class ConvertUtils {
             }
         }
 
-        if(estateExpert!=null&& !estateExpert.equals("")){
+        if(estateExpert!=null){
             EnumItemPo enumItemPo=  enumItemPos2.stream().filter(t-> Objects.equals(t.getItemName(), "链家")).findFirst().orElse(null);
             if(enumItemPo!=null) {
                 EstatePeerCompanyEstatePo estatePo4 = new EstatePeerCompanyEstatePo();

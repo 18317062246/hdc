@@ -101,7 +101,7 @@ public class HouseService {
         if(Objects.equals(view.getRoomSingle(), "roomSingle")){
             HousePo housePo=new HousePo();
 
-            if(view.getHouseId()!=null&& view.getHouseId()>0){
+/*            if(view.getHouseId()!=null&& view.getHouseId()>0){
                 DataResult<HousePo> housePoDataResult = new DataResult<>();
                 GetHouseByIdRequest getHouseByIdRequest=new GetHouseByIdRequest();
                 getHouseByIdRequest.setHouseId(view.getHouseId());
@@ -112,7 +112,7 @@ public class HouseService {
                 else{
                     return DataResult.Fail(housePoDataResult.getResultNo(),housePoDataResult.getMessage(),false);
                 }
-            }
+            }*/
 
 
             housePo.setFloor(view.getFloor());

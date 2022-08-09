@@ -1479,3 +1479,9 @@ body {
 .select2-dropdown{
     z-index: 2147483647 !important;
 }
+
+.BatchEditBuildingDivOne{
+    width: 387px;
+    margin: 0 auto;
+    display: flex;
+}

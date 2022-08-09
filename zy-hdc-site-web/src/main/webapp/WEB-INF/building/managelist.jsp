@@ -320,6 +320,15 @@
 <!-- 批量编辑栋座 -->
 <script type="text/x-jquery-tmpl" class="batchEditBuildingHtml">
                             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
+                                <div class="BatchEditBuildingDivOne">
+                                    <div class="CheckBox-one">
+                                        <input type="checkbox" id="cbxDenyAdd" title="禁止新增" name="cbxDenyAdd"    lay-skin="primary" />
+                                    </div>
+
+                                    <div class="CheckBox-two">
+                                        <input type="checkbox" id="cbxDenyDelete" title="禁止删除" name="cbxDenyDelete"   lay-skin="primary" />
+                                    </div>
+                                </div>
                                 <div class="inputBox">
                                     <div class="inputBox-one2 ">
                                         <div class="layui-inline inputWidth" style="margin: 0 auto;">

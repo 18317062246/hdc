@@ -134,8 +134,10 @@
                                         <p id="lableTop">关联楼盘：</p>
 <%--                                        <select lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
                                         </select>--%>
-                                        <select lay-ignore class="estateSumo2" name="states[]" multiple="multiple">
-                                        </select>
+                                        <div class="marginTop6">
+                                            <select lay-ignore class="estateSumo2" name="estateSumo2" multiple="multiple">
+                                            </select>
+                                        </div>
                                     </div>
 
 <%--                                    <div class="layui-inline">

@@ -24,6 +24,7 @@ import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.entity.po.building.BuildingUplinkInfoPo;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.estate.EstateHouseTypeImgPo;
+import com.hdc.entity.po.estate.EstatePeerCompanyEstatePo;
 import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.house.*;
 import com.hdc.entity.vo.*;
@@ -35,6 +36,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import java.math.BigDecimal;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -116,43 +118,51 @@ public class EstateFrameService {
                     return DataResult.Fail(estatePoDataResult.getResultNo(), estatePoDataResult.getMessage(), false);
                 }
             }
-            estatePo.setEstateID(view.getEstateID());
-            estatePo.setEstateAlias(view.getEstateAlias());
-            estatePo.setEstateName(view.getEstateName());
-            estatePo.setPropertyUsages(puEnumItemPosDataResult.getResult());
-            estatePo.setCompletedYear(view.getCompleteYear());
-            estatePo.setDetailAddress(view.getDetailAddress());
-            estatePo.setLandNumber(view.getLandNumber());
-            estatePo.setDistrictID(view.getDistrictID());
-            estatePo.setZoneID(view.getZoneID());
-            estatePo.setGscopeID(view.getGscopeID());
-            estatePo.setCityID(view.getCityID());
-            estatePo.setBusinessDistrictID(view.getWebDistrictID());
-            estatePo.setParentEstateID(view.getParentEstateID());
-            estatePo.setIsBigEstate(view.getIsBigEstate());
+            estatePo.setEstateID(view.getEstateID()==null?estatePo.getEstateID():view.getEstateID());
+            estatePo.setEstateAlias(view.getEstateAlias()==null?estatePo.getEstateAlias():view.getEstateAlias());
+            estatePo.setEstateName(view.getEstateName()==null?estatePo.getEstateName():view.getEstateName());
+            estatePo.setPropertyUsages(puEnumItemPosDataResult.getResult()==null?estatePo.getPropertyUsages():puEnumItemPosDataResult.getResult());
+            estatePo.setCompletedYear(view.getCompleteYear()==null?estatePo.getCompletedYear():view.getCompleteYear());
+            estatePo.setDetailAddress(view.getDetailAddress()==null?estatePo.getDetailAddress():view.getDetailAddress());
+            estatePo.setLandNumber(view.getLandNumber()==null?estatePo.getLandNumber():view.getLandNumber());
+            estatePo.setDistrictID(view.getDistrictID()==null?estatePo.getDistrictID():view.getDistrictID());
+            estatePo.setZoneID(view.getZoneID()==null?estatePo.getZoneID():view.getZoneID());
+            estatePo.setGscopeID(view.getGscopeID()==null?estatePo.getGscopeID():view.getGscopeID());
+            estatePo.setCityID(view.getCityID()==null?estatePo.getCityID():view.getCityID());
+            estatePo.setBusinessDistrictID(view.getWebDistrictID()==null?estatePo.getBusinessDistrictID():view.getWebDistrictID());
 
-            estatePo.setShopDistrictID(view.getShopDistrictID());
-            estatePo.setShopZoneID(view.getShopZoneID());
-            estatePo.setOfficeDistrictID(view.getOfficeDistrictID());
-            estatePo.setOfficeZoneID(view.getOfficeZoneID());
+            estatePo.setParentEstateID(view.getParentEstateID()==null?estatePo.getParentEstateID():ConvertUtils.SetNull(view.getParentEstateID()));
 
-            estatePo.setCompletedYear(view.getCompleteYear());
-            estatePo.setCertName(view.getCertName());
-            estatePo.setEstateWebName(view.getWebEstateName());
-            estatePo.setAvgPrice(view.getAvgPrice());
-            estatePo.setRoomNoRule(view.getRoomNoRule());
-            estatePo.setIsLock(ConvertUtils.StringToBool(view.getCbx1()));
-            estatePo.setIsHouseTypeImgLock(ConvertUtils.StringToBool(view.getCbx2()));
-            estatePo.setIsEstateImgLock(ConvertUtils.StringToBool(view.getCbx3()));
-            estatePo.setIsOnlyRent(ConvertUtils.StringToBool(view.getCbx4()));
-            estatePo.setShowInWeb(ConvertUtils.StringToBool(view.getCbx5()));
-            estatePo.setNoPublic(ConvertUtils.StringToBool(view.getCbx6()));
-            estatePo.setEstatePeerCompanyEstates(ConvertUtils.toEstatePeerCompanyEstatePos(pcEnumItemPosDataResult.getData(), pcEnumItemPosDataResult2.getData(), view.getSinaName(), view.getSofangName(), view.getAnjukeName(), view.getEstateExpert()));
+            estatePo.setIsBigEstate(view.getIsBigEstate()==null?estatePo.getIsBigEstate():view.getIsBigEstate());
+
+            estatePo.setShopDistrictID(view.getShopDistrictID()==null?estatePo.getShopDistrictID():view.getShopDistrictID());
+            estatePo.setShopZoneID(view.getShopZoneID()==null?estatePo.getShopZoneID():view.getShopZoneID());
+            estatePo.setOfficeDistrictID(view.getOfficeDistrictID()==null?estatePo.getOfficeDistrictID():view.getOfficeDistrictID());
+            estatePo.setOfficeZoneID(view.getOfficeZoneID()==null?estatePo.getOfficeZoneID():view.getOfficeZoneID());
+
+            estatePo.setCompletedYear(view.getCompleteYear()==null?estatePo.getCompletedYear():ConvertUtils.SetNull(view.getCompleteYear()));
+            estatePo.setCertName(view.getCertName()==null?estatePo.getCertName():view.getCertName());
+            estatePo.setEstateWebName(view.getWebEstateName()==null?estatePo.getEstateWebName():view.getWebEstateName());
+
+
+            estatePo.setAvgPrice(view.getAvgPrice()==null?estatePo.getAvgPrice():ConvertUtils.SetNull(view.getAvgPrice()));
+
+            estatePo.setRoomNoRule(view.getRoomNoRule()==null?estatePo.getRoomNoRule():ConvertUtils.SetNull(view.getRoomNoRule()));
+
+            estatePo.setIsLock(view.getCbx1()==null?estatePo.getIsLock(): ConvertUtils.StringToBool(view.getCbx1()));
+            estatePo.setIsHouseTypeImgLock(view.getCbx2()==null?estatePo.getIsHouseTypeImgLock():ConvertUtils.StringToBool(view.getCbx2()));
+            estatePo.setIsEstateImgLock(view.getCbx3()==null?estatePo.getIsEstateImgLock():ConvertUtils.StringToBool(view.getCbx3()));
+            estatePo.setIsOnlyRent(view.getCbx4()==null?estatePo.getIsOnlyRent():ConvertUtils.StringToBool(view.getCbx4()));
+            estatePo.setShowInWeb(view.getCbx5()==null?estatePo.getShowInWeb():ConvertUtils.StringToBool(view.getCbx5()));
+            //estatePo.setNoPublic(view.getCbx6()==null?estatePo.getNoPublic():ConvertUtils.StringToBool(view.getCbx6()));
+
+            List<EstatePeerCompanyEstatePo> estatePeerCompanyEstatePos= ConvertUtils.toEstatePeerCompanyEstatePos(pcEnumItemPosDataResult.getData(), pcEnumItemPosDataResult2.getData(), view.getSinaName(), view.getSofangName(), view.getAnjukeName(), view.getEstateExpert());
+            estatePo.setEstatePeerCompanyEstates((view.getSinaName()==null&&view.getSofangName()==null&&view.getAnjukeName()==null&&view.getEstateExpert()==null)?estatePo.getEstatePeerCompanyEstates():estatePeerCompanyEstatePos);
             estatePo.setEstateBusinessType(0);
-            estatePo.setDetailAddress(view.getDetailAddress());
-            estatePo.setSubEstateIds(view.getSubEstateIds());
+            estatePo.setDetailAddress(view.getDetailAddress()==null?estatePo.getDetailAddress():view.getDetailAddress());
+            estatePo.setSubEstateIds(view.getSubEstateIds()==null?estatePo.getSubEstateIds():ConvertUtils.SetNull(view.getSubEstateIds()));
             estatePo.setOperationSource("EstateFrame");
-            estatePo.setFloorHeightType(view.getFloorHeightType());
+            estatePo.setFloorHeightType(view.getFloorHeightType()==null?estatePo.getFloorHeightType():ConvertUtils.SetNull(view.getFloorHeightType()));
 
             if (view.getEstateID() != null && view.getEstateID() > 0) {
                 EditEstateRequest request = new EditEstateRequest();
@@ -166,7 +176,7 @@ public class EstateFrameService {
             if (result.getResultNo() == 0) {
                 if (estatePo.getParentEstateID() != null) {
                     GetEstateByIdRequest getEstateByIdRequest = new GetEstateByIdRequest();
-                    getEstateByIdRequest.setEstateId(view.getParentEstateID());
+                    getEstateByIdRequest.setEstateId(estatePo.getParentEstateID());
                     DataResult<EstatePo> bigEstatePoDataResult = estateDubboService.getEstateById(getEstateByIdRequest);
 
                     if (bigEstatePoDataResult.getResultNo() == 0 && bigEstatePoDataResult.getResult() != null) {

@@ -70,6 +70,8 @@ $(function () {
 
             data.field["detailAddress"]=detailAddress;
             data.field["estateAlias"]=estateAlias;
+
+            checkDataFiledListNumber(data,["subEstateIds"])
             console.log("bbb",data.field)
             buttonConfirmAjax($("#manageEdit"), function (callback) {
                 ajaxDataResult($, "/estateframe/detail/edit", data.field, function (data) {

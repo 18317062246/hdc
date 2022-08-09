@@ -11,6 +11,10 @@ body {
     padding: 0px 0px !important;
 }
 
+.marginTop6{
+    margin-top: 6px;
+}
+
 .iconfont {
 	font-family: "iconfont" !important;
 	font-size: 30px;

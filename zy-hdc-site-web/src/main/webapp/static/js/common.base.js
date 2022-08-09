@@ -439,14 +439,14 @@ var bindEstate2=function(obj,isBigEstate,estates,max,type,tags) {
         if(item.estateID!=null&&item.estateID!=0){
             console.log("123",item.estateID)
             var option = new Option(item.estateName, item.estateID, false, true);
-            obj.append(option).trigger('change');
+            obj.append(option);
         }
 
         //obj.select2('val',item.estateID)
         //obj.val([item.estateID]).trigger('change');
 
     })
-
+    obj.trigger('change');
 /*    // manually trigger the `select2:select` event
     studentSelect.trigger({
         type: 'select2:select',
@@ -777,3 +777,83 @@ var checkDataFiled=function (data) {
     }
 }
 
+var checkDataFiledNumber=function (data, arr) {
+    for (var q in arr){
+        var flag=false;
+        for(var p in data.field) {
+            console.log('p:' + p);
+            console.log('q:' + arr[q]);
+            if (p == arr[q]) {
+                if (!data.field[p]) {
+                    data.field[p] = -1
+                }
+                flag = true;
+                break;
+            }
+        }
+        if(!flag){
+            data.field[arr[q]]=-1
+        }
+    }
+
+}
+
+var checkDataFiledBool=function (data,arr) {
+    for (var q in arr){
+        var flag=false;
+        for(var p in data.field) {
+            console.log('p:' + p);
+            console.log('q:' + arr[q]);
+            if (p == arr[q]) {
+                if (!data.field[p]) {
+                    data.field[p] = "off"
+                }
+                flag = true;
+                break;
+            }
+        }
+        if(!flag){
+            data.field[arr[q]]="off"
+        }
+    }
+
+}
+
+var checkDataFiledDate=function (data,arr) {
+    for (var q in arr){
+        var flag=false;
+        for(var p in data.field) {
+            console.log('p:' + p);
+            console.log('q:' + arr[q]);
+            if (p == arr[q]) {
+                if (!data.field[p]) {
+                    data.field[p] = "1900-01-01"
+                }
+                flag = true;
+                break;
+            }
+        }
+        if(!flag){
+            data.field[arr[q]]="1900-01-01"
+        }
+    }
+}
+
+var checkDataFiledListNumber=function (data,arr) {
+    for (var q in arr){
+        data.field[arr[q]]=[-1]
+    }
+}
+
+
+var setDataFiled=function (qdata,data) {
+    for (var a in data.field) {
+        console.log('这是属性名' + a); /*属性名*/
+        console.log('属性值' + data.field[a]); /*属性值*/
+        console.log('寻找',qdata.result[a])
+        if(data.field[a]!=null&&data.field[a]!==""){
+            qdata.result[a]=data.field[a]
+        }
+    }
+    return qdata;
+}

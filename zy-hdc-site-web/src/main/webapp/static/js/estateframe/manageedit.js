@@ -11,9 +11,15 @@ $(function () {
     bindRoomNoRule("roomNoRule");
     if (estateID != null) {
         queryEstateFrameDetail(estateID, function (dataEstateFrameDetail) {
-            queryCommunityDetail(dataEstateFrameDetail.result.parentEstateID, function (dataCommunityDetail) {
-                render(dataEstateFrameDetail,dataCommunityDetail);
-            })
+            if(!!dataEstateFrameDetail.result.parentEstateID){
+                queryCommunityDetail(dataEstateFrameDetail.result.parentEstateID, function (dataCommunityDetail) {
+                    render(dataEstateFrameDetail,dataCommunityDetail);
+                })
+            }
+            else{
+                render(dataEstateFrameDetail);
+            }
+
         });
     }
     else {
@@ -21,13 +27,13 @@ $(function () {
         //bindCommunity(bigestateID);
         if(bigestateID!=null){
             queryCommunityDetail(bigestateID, function (data) {
-                bindEstate2($("#estateSumo2"),true,[{"estateID":bigestateID,"estateName":data.result.estateName}]);
+                bindEstate2($("#estateSumo2"),true,[{"estateID":bigestateID,"estateName":data.result.estateName}],null,1);
                 bindBigEstateAddress($("#detailAddress"),data.result.detailAddress);
                 renderCommunityDetail(data);
             });
         }
         else{
-            bindEstate2($("#estateSumo2"),true,null);
+            bindEstate2($("#estateSumo2"),true,null,null,1);
             bindBigEstateAddress($("#detailAddress"));
         }
     }
@@ -48,9 +54,11 @@ $(function () {
             data.field["isBigEstate"]=false;
 
             var values = $('#estateSumo2').val();
-            if(values!=null){
+            if(!!values){
                 data.field["parentEstateID"]=parseInt(values);
             }
+
+
 
             if(!checkMultipleSelectRequired($(".propertyUsage"))){
                 return false;
@@ -66,6 +74,10 @@ $(function () {
                 estateAlias=estateAlias.substring(0,estateAlias.length-1)
             }
             data.field["estateAlias"]=estateAlias;
+
+            checkDataFiledNumber(data,["parentEstateID","avgPrice","floorHeightType"])
+            checkDataFiledBool(data,["cbx1","cbx2","cbx3","cbx4","cbx5"])
+            checkDataFiledDate(data,["completeYear"])
 
             console.log(data.field);
             buttonConfirmAjax($("#manageEdit"), function (callback) {
@@ -86,9 +98,15 @@ $(function () {
         else {
 
             var values = $('#estateSumo2').val();
-            queryEstateFrameDetail(values, function (data){
-                bindBigEstateAddress($("#detailAddress"),data.result.detailAddress);
-            })
+            if(!values){
+                bindBigEstateAddress($("#detailAddress"),$("#detailAddress").val(),$("#detailAddress").val());
+            }
+            else{
+                queryEstateFrameDetail(values, function (data){
+                    bindBigEstateAddress($("#detailAddress"),data.result.detailAddress,$("#detailAddress").val());
+                })
+            }
+
         }
     });
 })
@@ -163,10 +181,16 @@ var render=function (dataEstateFrameDetail,dataCommunityDetail){
     if(dataEstateFrameDetail.result.parentEstateID!=null){
         bigestateID=dataEstateFrameDetail.result.parentEstateID;
     }
-    bindEstate2($("#estateSumo2"),true,[{"estateID":bigestateID,"estateName":dataEstateFrameDetail.result.communityName}]);
+    bindEstate2($("#estateSumo2"),true,[{"estateID":bigestateID,"estateName":dataEstateFrameDetail.result.communityName}],null,1);
     //bindCommunity(bigestateID);
 
-    bindBigEstateAddress($("#detailAddress"),dataCommunityDetail.result.detailAddress,dataEstateFrameDetail.result.detailAddress);
+    if(dataCommunityDetail==null){
+        bindBigEstateAddress($("#detailAddress"),null,dataEstateFrameDetail.result.detailAddress);
+    }
+    else {
+        bindBigEstateAddress($("#detailAddress"),dataCommunityDetail.result.detailAddress,dataEstateFrameDetail.result.detailAddress);
+    }
+
     //$("#detailAddress").val(dataEstateFrameDetail.result.detailAddress);
 
     $('#cbx1').prop("checked", dataEstateFrameDetail.result.cbx1);
