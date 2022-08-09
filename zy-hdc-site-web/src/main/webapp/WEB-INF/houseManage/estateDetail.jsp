@@ -233,7 +233,7 @@
                                             </el-col>
                                             <el-col :span="5">
                                                 <el-form-item label="经度:" prop="longitudes">
-                                                    <el-input type="number" min="0" max="180" v-model="estateFrom.longitudes" placeholder="请输入内容"></el-input>
+                                                    <el-input type="number" min="0" v-model="estateFrom.longitudes" placeholder="请输入内容"></el-input>
                                                     <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取百度坐标</el-link>
                                                 </el-form-item>
                                             </el-col>
@@ -264,7 +264,7 @@
                                             </el-col>
                                             <el-col :span="5">
                                                 <el-form-item label="纬度:" prop="latitudes">
-                                                    <el-input type="number" min="0" max="90" v-model="estateFrom.latitudes" placeholder="请输入内容"></el-input>
+                                                    <el-input type="number" min="0" v-model="estateFrom.latitudes" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
@@ -868,10 +868,10 @@
                                     </el-select>
                                 </el-form-item>
                                 <el-form-item label="经度" class="longitudes_latitudes" prop="longitudes">
-                                    <el-input type="number" min="0" max="180" v-model="buildingForm.longitudes"></el-input>
+                                    <el-input type="number" min="0" v-model="buildingForm.longitudes"></el-input>
                                 </el-form-item>
                                 <el-form-item label="纬度" class="longitudes_latitudes" prop="latitudes">
-                                    <el-input type="number" min="0" max="90" v-model="buildingForm.latitudes"></el-input>
+                                    <el-input type="number" min="0" v-model="buildingForm.latitudes"></el-input>
                                 </el-form-item>
                                 <el-form-item>
                                     <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取百度坐标</el-link>
@@ -1492,14 +1492,14 @@
                 buildingCheck: {
                     latitudes: [
                         {
-                            pattern:  new RegExp(/^-?((0|[1-8]?[0-9]?)(([.][0-9]{1,10})?)|90(([.][0]{1,10})?))$/,'g'),
+                            pattern:  new RegExp(/^[+]?((0|[1-8]?[0-9]?)(([.][0-9]{1,6})?)|90(([.][0]{1,6})?))$/,'g'),
                             message: "请输入正确的纬度",
                             trigger: "blur"
                         }
                     ],
                     longitudes: [
                         {
-                            pattern: new RegExp(/^-?((0|1?[0-8]?[0-9]?)(([.][0-9]{1,10})?)|180(([.][0]{1,10})?))$/,'g'),
+                            pattern: new RegExp(/^[+]?(((\d|[1-9]\d|1[0-7]\d|0{1,3})\.\d{0,6})|(\d|[1-9]\d|1[0-7]\d|0{1,3})|180\.0{0,6}|180)$/,'g'),
                             message: "请输入正确的经度",
                             trigger: "blur"
                         }
@@ -1508,14 +1508,14 @@
                 gkxxCheck: {
                     latitudes: [
                         {
-                            pattern:  new RegExp(/^-?((0|[1-8]?[0-9]?)(([.][0-9]{1,10})?)|90(([.][0]{1,10})?))$/,'g'),
+                            pattern:  new RegExp(/^[+]?((0|[1-8]?[0-9]?)(([.][0-9]{1,6})?)|90(([.][0]{1,6})?))$/,'g'),
                             message: "请输入正确的纬度",
                             trigger: "blur"
                         }
                     ],
                     longitudes: [
                         {
-                            pattern: new RegExp(/^-?((0|1?[0-8]?[0-9]?)(([.][0-9]{1,10})?)|180(([.][0]{1,10})?))$/,'g'),
+                            pattern: new RegExp(/^[+]?(((\d|[1-9]\d|1[0-7]\d|0{1,3})\.\d{0,6})|(\d|[1-9]\d|1[0-7]\d|0{1,3})|180\.0{0,6}|180)$/,'g'),
                             message: "请输入正确的经度",
                             trigger: "blur"
                         }
@@ -2225,7 +2225,7 @@
             },
 
             updateBuilding:function (formName) {
-                this.$refs[formName].validate((valid) => {
+                this.$refs.buildingFloorForm.validate((valid) => {
                     if (valid) {
                         let datas = {
                             model: {
