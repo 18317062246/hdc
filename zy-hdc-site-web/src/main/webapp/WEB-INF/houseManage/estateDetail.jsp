@@ -115,13 +115,12 @@
                                     <el-form :model="estateFrom"
                                              :rules="gkxxCheck"
                                              hide-required-asterisk
-                                             :show-message="false"
                                              :disabled="isEstateFromGKXXDisabled"
-                                             :ref="estateFrom"
+                                             ref="estateGkxxFromRef"
                                              label-width="auto">
                                         <el-row :gutter="20">
                                             <el-col :span="5">
-                                                <el-form-item prop="architectureType">
+                                                <el-form-item prop="architectureType" :show-message="false">
                                                     <span slot="label">
                                                         建筑类型<span style="color: red;">(必填):</span>
                                                     </span>
@@ -164,7 +163,7 @@
                                         </el-row>
                                         <el-row :gutter="20">
                                             <el-col :span="5">
-                                                <el-form-item prop="propertyRightYears">
+                                                <el-form-item prop="propertyRightYears" :show-message="false">
                                                      <span slot="label">
                                                         产权年限<span style="color: red;">(必填):</span>
                                                      </span>
@@ -179,7 +178,7 @@
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
-                                                <el-form-item prop="propertyRight">
+                                                <el-form-item prop="propertyRight" :show-message="false">
                                                      <span slot="label">
                                                         产权性质<span style="color: red;">(必填):</span>
                                                      </span>
@@ -213,7 +212,7 @@
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
-                                                <el-form-item prop="greeningRate">
+                                                <el-form-item prop="greeningRate" :show-message="false">
                                                     <span slot="label">
                                                         绿化率<span style="color: red;">(必填):</span>
                                                     </span>
@@ -223,7 +222,7 @@
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
-                                                <el-form-item prop="floorRate">
+                                                <el-form-item prop="floorRate" :show-message="false">
                                                     <span slot="label">
                                                         容积率<span style="color: red;">(必填):</span>
                                                     </span>
@@ -241,7 +240,7 @@
                                         </el-row>
                                         <el-row :gutter="20">
                                             <el-col :span="5">
-                                                <el-form-item prop="propertyCompany">
+                                                <el-form-item prop="propertyCompany" :show-message="false">
                                                     <span slot="label">
                                                         物业公司<span style="color: red;">(必填):</span>
                                                     </span>
@@ -254,7 +253,7 @@
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
-                                                <el-form-item prop="propertyManagementFeeDesc">
+                                                <el-form-item prop="propertyManagementFeeDesc" :show-message="false">
                                                     <span slot="label">
                                                         管理费<span style="color: red;">(必填):</span>
                                                     </span>
@@ -283,7 +282,7 @@
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
-                                                <el-form-item prop="waterType">
+                                                <el-form-item prop="waterType" :show-message="false">
                                                     <span slot="label">
                                                         用水类型<span style="color: red;">(必填):</span>
                                                     </span>
@@ -294,7 +293,7 @@
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
-                                                <el-form-item prop="electricityType">
+                                                <el-form-item prop="electricityType" :show-message="false">
                                                     <span slot="label">
                                                         用电类型<span style="color: red;">(必填):</span>
                                                     </span>
@@ -338,7 +337,7 @@
                                         </el-row>
                                     </el-form>
                                 </el-tab-pane>
-                                <el-tab-pane label="基础设施" name="jcss">
+                                <el-tab-pane label="基础设施" name="jcss" >
                                     <el-row>
                                         <el-col :span="24" :push="20">
                                             <el-button type="danger"
@@ -350,7 +349,12 @@
                                             <el-button v-show="verifyPermissions['hdc.estate.manager.infrastructure.edit']" type="danger" size="mini" @click="editEstate(2)" v-else>编辑</el-button>
                                         </el-col>
                                     </el-row>
-                                    <el-form :model="estateFrom" :rules="estateBaseRules"  :disabled="isEstateFromJCSSDisabled" label-width="auto">
+                                    <el-form :model="estateFrom"
+                                             hide-required-asterisk
+                                             :rules="estateBaseRules"
+                                             :disabled="isEstateFromJCSSDisabled"
+                                             ref="estateBaseFromRef"
+                                             label-width="auto">
                                         <el-row :gutter="20">
                                             <el-col :span="5">
                                                 <el-form-item label="物业等级:">
@@ -365,7 +369,10 @@
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
-                                                <el-form-item label="土地用途:">
+                                                <el-form-item prop="landUsage" :show-message="false">
+                                                    <span slot="label">
+                                                        土地用途<span style="color: red;">(必填):</span>
+                                                    </span>
                                                     <el-select v-model="estateFrom.landUsage" clearable placeholder="请选择">
                                                         <el-option
                                                                 v-for="item in landUsageOptions"
@@ -410,7 +417,7 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="5">
+                                            <el-col :span="7">
                                                 <el-form-item label="空调计费方式:">
                                                     <div  style="display: flex">
                                                         <el-select v-model="estateFrom.uplinkInfo.airFeeType" clearable placeholder="请选择" style="width: 40%;margin-right: 5px">
@@ -836,7 +843,7 @@
                             </el-tabs>
                         </div>
                         <el-dialog :close-on-click-modal="false" :title="buildingForm.buildingName" :visible.sync="buildingInfoVisible">
-                            <el-form :model="buildingForm" :ref="buildingForm" :label-width="formLabelWidth" :rules="buildingCheck">
+                            <el-form :model="buildingForm" ref="buildingForm" :label-width="formLabelWidth" :rules="buildingCheck">
                                 <el-form-item label="栋座产证名" style="width: 50%">
                                     <el-input v-model="buildingForm.certName"></el-input>
                                 </el-form-item>
@@ -921,7 +928,7 @@
                         </el-dialog>
                         <el-dialog :close-on-click-modal="false" :title='buildingFloorForm.floorName + "层"' :visible.sync="buildingFloorInfoVisible">
                             <el-form :model="buildingFloorForm"
-                                     :ref="buildingFloorForm"
+                                     ref="buildingFloorForm"
                                      :label-width="formLabelWidth">
                                 <el-row type="flex">
                                     <el-col>
@@ -1053,7 +1060,7 @@
 <script>
     new Vue({
         el: '#estateDetail',
-        data() {
+        data: function () {
             return {
                 addUploadNum: 0,
                 uploadNum: 0,
@@ -1064,9 +1071,9 @@
                 uploadImageVisible: false,
                 isEstateFromGKXXDisabled: true,
                 isEstateFromJCSSDisabled: true,
-                isJJSSDisabled: true,
                 isEstateFromDTXLDisabled: true,
                 isEstateFromLPTPDisabled: true,
+                isJJSSDisabled: false,
                 isGKXXDisabled: false,
                 isDTXLDisabled: false,
                 isLPTPDisabled: false,
@@ -1096,7 +1103,7 @@
                 landUsageOptions: [],
                 airFeeTypeOptions: [],
                 airConditioningTypes: [],
-                roomNumbers:[
+                roomNumbers: [
                     {
                         value: 0,
                         label: '0室'
@@ -1138,7 +1145,7 @@
                         label: '9室'
                     }
                 ],
-                hallNumbers:[
+                hallNumbers: [
                     {
                         value: 0,
                         label: '0卫'
@@ -1180,7 +1187,7 @@
                         label: '9厅'
                     }
                 ],
-                toiletNumbers:[
+                toiletNumbers: [
                     {
                         value: 0,
                         label: '0卫'
@@ -1222,7 +1229,7 @@
                         label: '9卫'
                     }
                 ],
-                balconyNumbers:[
+                balconyNumbers: [
                     {
                         value: 0,
                         label: '0阳台'
@@ -1292,7 +1299,7 @@
                         label: '是'
                     }
                 ],
-                heatingTypes:[],
+                heatingTypes: [],
                 estateImgTypeOptions: [],
                 stairTypes: [],
                 estateSchools: [],
@@ -1397,7 +1404,7 @@
                     schoolName: '',
                 },
                 buildingForm: {
-                    architecturalStructure:'',
+                    architecturalStructure: '',
                     architectureType: '',
                     basementFloor: '',
                     buildingArea: '',
@@ -1413,7 +1420,7 @@
                     certNameFirstPY: '',
                     completeYear: '',
                     dataSource: '',
-                    denyAdd:'',
+                    denyAdd: '',
                     denyDelete: '',
                     denyUpdate: '',
                     denyUpdateFloor: '',
@@ -1476,58 +1483,78 @@
                 srcList: [],
                 estateImageCheck: {
                     imgSubType: [
-                        { required: true, message: '小区图类型为必填项', trigger: 'change' }
+                        {required: true, message: '小区图类型为必填项', trigger: 'change'}
                     ],
                     houseTypeName: [
-                        { required: true, message: '户型名为必填项', trigger: 'blur' }
+                        {required: true, message: '户型名为必填项', trigger: 'blur'}
                     ]
                 },
                 buildingCheck: {
                     latitudes: [
-                        { pattern: /^90$|^(\d|[1-8]\d)(\.\d+)*$/, message: "输入的值不允许大于90", trigger: "blur" }
+                        {
+                            pattern:  new RegExp(/^-?((0|[1-8]?[0-9]?)(([.][0-9]{1,10})?)|90(([.][0]{1,10})?))$/,'g'),
+                            message: "请输入正确的纬度",
+                            trigger: "blur"
+                        }
                     ],
                     longitudes: [
-                        { pattern: /^180$|^(\d|[1-8]\d)(\.\d+)*$/, message: "输入的值不允许大于180", trigger: "blur" }
+                        {
+                            pattern: new RegExp(/^-?((0|1?[0-8]?[0-9]?)(([.][0-9]{1,10})?)|180(([.][0]{1,10})?))$/,'g'),
+                            message: "请输入正确的经度",
+                            trigger: "blur"
+                        }
                     ]
                 },
                 gkxxCheck: {
                     latitudes: [
-                        { pattern: /^90$|^(\d|[1-8]\d)(\.\d+)*$/, message: "输入的值不允许大于90", trigger: "blur" }
+                        {
+                            pattern:  new RegExp(/^-?((0|[1-8]?[0-9]?)(([.][0-9]{1,10})?)|90(([.][0]{1,10})?))$/,'g'),
+                            message: "请输入正确的纬度",
+                            trigger: "blur"
+                        }
                     ],
                     longitudes: [
-                        { pattern: /^180$|^(\d|[1-8]\d)(\.\d+)*$/, message: "输入的值不允许大于180", trigger: "blur" }
+                        {
+                            pattern: new RegExp(/^-?((0|1?[0-8]?[0-9]?)(([.][0-9]{1,10})?)|180(([.][0]{1,10})?))$/,'g'),
+                            message: "请输入正确的经度",
+                            trigger: "blur"
+                        }
                     ],
                     architectureType: [
-                        { required: true,  message: '建筑类型为必填项', trigger: 'change' }
+                        {required: true, message: '建筑类型为必填项', trigger: 'change'}
                     ],
                     propertyRightYears: [
-                        { required: true, message: '产权年限为必填项', trigger: 'change' }
+                        {required: true, message: '产权年限为必填项', trigger: 'change'}
                     ],
                     propertyRight: [
-                        { required: true, message: '产权性质为必填项', trigger: 'change' }
+                        {required: true, message: '产权性质为必填项', trigger: 'change'}
                     ],
                     greeningRate: [
-                        { required: true, message: '绿化率为必填项', trigger: 'blur' }
+                        {required: true, message: '绿化率为必填项', trigger: 'blur'}
                     ],
                     floorRate: [
-                        { required: true, message: '容积率为必填项', trigger: 'blur' }
+                        {required: true, message: '容积率为必填项', trigger: 'blur'}
                     ],
                     propertyCompany: [
-                        { required: true, message: '物业公司为必填项', trigger: 'blur' }
+                        {required: true, message: '物业公司为必填项', trigger: 'blur'}
                     ],
                     propertyManagementFeeDesc: [
-                        { required: true, message: '管理费为必填项', trigger: 'blur' }
+                        {required: true, message: '管理费为必填项', trigger: 'blur'}
                     ],
                     waterType: [
-                        { required: true, message: '用水类型为必填项', trigger: 'change' }
+                        {required: true, message: '用水类型为必填项', trigger: 'change'}
                     ],
                     electricityType: [
-                        { required: true, message: '用电类型为必填项', trigger: 'change' }
+                        {required: true, message: '用电类型为必填项', trigger: 'change'}
                     ]
                 },
+
                 estateBaseRules: {
                     elevatorNumber: [
-                        { pattern:/^[+]{0,1}(\d+)$/, message: "电梯数量不可为负数", trigger: "blur" }
+                        {pattern: /^[+]{0,1}(\d+)$/, message: "电梯数量不可为负数", trigger: "blur"}
+                    ],
+                    landUsage: [
+                        {required: true, message: '土地用途为必填项', trigger: 'change'}
                     ]
                 },
             }
@@ -1610,7 +1637,7 @@
                 }
             },
             saveEstateGKXX(model) {
-                this.$refs[model].validate((valid) => {
+                this.$refs.estateGkxxFromRef.validate((valid) => {
                     if (valid) {
                         this.isGKXXDisabled = true;
                         let datas = {
@@ -1648,35 +1675,42 @@
                 });
             },
             saveEstateJJSS(model) {
-                this.isJJSSDisabled = true;
-                let datas = {
-                    model
-                }
-                this.isJJSSDisabled = false;
-                this.isEstateFromJCSSDisabled = true;
-                const url = '/estatemanage/editEstate';
-                axios.post(url, datas).then(
-                    response => {
-                        let data = response.data;
-                        if (data.resultNo == 0) {
-
-                            this.$message({
-                                message: '保存成功!',
-                                type: 'success',
-                                duration: 800,
-                                onClose:()=> {
-                                    this.getEstateById();
-                                }
-                            });
-                        } else {
-                            this.$message.error(data.message);
+                this.$refs.estateBaseFromRef.validate((valid) => {
+                    if (valid) {
+                        this.isJJSSDisabled = true;
+                        let datas = {
+                            model
                         }
+                        this.isJJSSDisabled = false;
+                        this.isEstateFromJCSSDisabled = true;
+                        const url = '/estatemanage/editEstate';
+                        axios.post(url, datas).then(
+                            response => {
+                                let data = response.data;
+                                if (data.resultNo == 0) {
+
+                                    this.$message({
+                                        message: '保存成功!',
+                                        type: 'success',
+                                        duration: 800,
+                                        onClose:()=> {
+                                            this.getEstateById();
+                                        }
+                                    });
+                                } else {
+                                    this.$message.error(data.message);
+                                }
+                            }
+                        ).catch(
+                            response => {
+                                this.$message.error('请求失败');
+                            }
+                        )
+                    } else {
+                        console.log('error submit!!');
+                        return false;
                     }
-                ).catch(
-                    response => {
-                        this.$message.error('请求失败');
-                    }
-                );
+                })
             },
             saveEstateDTXL(model) {
                 this.isDTXLDisabled = true;
