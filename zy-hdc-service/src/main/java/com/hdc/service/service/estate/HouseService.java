@@ -2,6 +2,7 @@ package com.hdc.service.service.estate;
 
 import com.alibaba.druid.support.json.JSONUtils;
 import com.github.pagehelper.PageInfo;
+import com.hdc.entity.constants.StringConstants;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.service.dao.estate.BuildingFloorDao;
@@ -118,7 +119,7 @@ public class HouseService {
 
         //检验房名称在所属栋座范围内是否唯一
         List<String> nos = new ArrayList<>();
-        List<Integer> cheWei = enumItems.stream().filter(x -> x.getItemName().equals("车位")).map(y -> y.getItemID()).collect(Collectors.toList());
+        List<Integer> cheWei = enumItems.stream().filter(x -> x.getItemName().equals(StringConstants.CHE_WEI)).map(y -> y.getItemID()).collect(Collectors.toList());
         if (!CollectionUtils.isEmpty(cheWei)
                 && cheWei.get(0).equals(building.getBuildingType())) {
             if ( request.getModel().getRoomNoFrom() == null || request.getModel().getRoomNoTo() == null) {
@@ -286,7 +287,7 @@ public class HouseService {
 
 
         //车位验证
-        List<EnumItemPo> filterCheWeiEnum = listEnumItem.stream().filter(x -> x.getItemName().equals("车位")).collect(Collectors.toList())
+        List<EnumItemPo> filterCheWeiEnum = listEnumItem.stream().filter(x -> x.getItemName().equals(StringConstants.CHE_WEI)).collect(Collectors.toList())
                 .stream().filter(y -> y.getItemID().equals(building.getBuildingType())).collect(Collectors.toList());
         if (CollectionUtils.isEmpty(filterCheWeiEnum)) {
             if (buildingFloorDao.getByBuildingIdCount(building.getBuildingID()) == 0) {
@@ -309,7 +310,7 @@ public class HouseService {
         dto.setEstateID(estate.getEstateID());
         dto.setBuildingID(building.getBuildingID());
         //房号规则验证
-        List<EnumItemPo> filterEnum = listEnumItem.stream().filter(x -> x.getItemName().equals("住宅")).collect(Collectors.toList())
+        List<EnumItemPo> filterEnum = listEnumItem.stream().filter(x -> x.getItemName().equals(StringConstants.ZHU_ZHAI)).collect(Collectors.toList())
                 .stream().filter(y -> y.getItemID().equals(building.getBuildingType())).collect(Collectors.toList());
 
         if (!CollectionUtils.isEmpty(filterEnum)) {
@@ -419,7 +420,7 @@ public class HouseService {
         }
 
         //车位验证
-        List<EnumItemPo> filterCheWeiEnum = listEnumItem.stream().filter(x -> x.getItemName().equals("车位")).collect(Collectors.toList())
+        List<EnumItemPo> filterCheWeiEnum = listEnumItem.stream().filter(x -> x.getItemName().equals(StringConstants.CHE_WEI)).collect(Collectors.toList())
                 .stream().filter(y -> y.getItemID().equals(building.getBuildingType())).collect(Collectors.toList());
         if (CollectionUtils.isEmpty(filterCheWeiEnum)) {
             if (buildingFloorDao.getByBuildingIdCount(building.getBuildingID()) == 0) {
@@ -449,7 +450,7 @@ public class HouseService {
             throw new RuntimeException(ResultCode.HouseInRecycle.getCode().toString());
         }
         //房号规则验证
-        List<EnumItemPo> filterEnum = listEnumItem.stream().filter(x -> x.getItemName().equals("住宅")).collect(Collectors.toList())
+        List<EnumItemPo> filterEnum = listEnumItem.stream().filter(x -> x.getItemName().equals(StringConstants.ZHU_ZHAI)).collect(Collectors.toList())
                 .stream().filter(y -> y.getItemID().equals(building.getBuildingType())).collect(Collectors.toList());
 
 
@@ -959,7 +960,7 @@ public class HouseService {
         enumItemCriteria.setEnumName(HDCEnumConstants.BUILDING_TYPE);
         List<EnumItemPo> listEnumItem = enumItemDao.searchByCriteria(enumItemCriteria);
         //车位验证
-        List<EnumItemPo> filterCheWeiEnum = listEnumItem.stream().filter(x -> x.getItemName().equals("车位")).collect(Collectors.toList())
+        List<EnumItemPo> filterCheWeiEnum = listEnumItem.stream().filter(x -> x.getItemName().equals(StringConstants.CHE_WEI)).collect(Collectors.toList())
                 .stream().filter(y -> y.getItemID().equals(building.getBuildingType())).collect(Collectors.toList());
         if (CollectionUtils.isEmpty(filterCheWeiEnum)) {
             if (buildingFloorDao.getByBuildingIdCount(building.getBuildingID()) == 0) {

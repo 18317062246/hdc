@@ -8,6 +8,7 @@ import com.hdc.apidubbo.dto.response.HdcApiDataResult;
 import com.hdc.apidubbo.dto.response.HdcEstateImgResponse;
 import com.hdc.apidubbo.dto.response.HdcHouseTypeImgThirdResponse;
 import com.hdc.entity.constants.HDCEnumConstants;
+import com.hdc.entity.constants.StringConstants;
 import com.hdc.entity.enums.FunctionModuleEnum;
 import com.hdc.entity.enums.OperationItemEnum;
 import com.hdc.entity.enums.OpertionTypeEnum;
@@ -116,7 +117,7 @@ public class HdcService {
             }
 
             //房号规则验证
-            List<EnumItemPo> enumItemPos = listEnumItem.stream().filter(x -> x.getItemName().equals("住宅")).collect(Collectors.toList());
+            List<EnumItemPo> enumItemPos = listEnumItem.stream().filter(x -> x.getItemName().equals(StringConstants.ZHU_ZHAI)).collect(Collectors.toList());
             if (!CollectionUtils.isEmpty(enumItemPos)) {
                 if (enumItemPos.get(0).getItemID().equals(building.getBuildingType())) {
 
