@@ -135,6 +135,7 @@
                         <!-- 下方表格 -->
                         <div class="app-main-middle">
                             <el-table
+                                    v-loading="loadingSerch"
                                     :data="RecycleTableData"
                                     stripe
                                     style="width: 100%"
@@ -247,6 +248,7 @@
                 loading3:false,
                 loading4:false,
                 menus: [],
+                loadingSerch:true,
             }
         },
         mounted() {
@@ -265,12 +267,12 @@
                     setTimeout(() => {
 
                         let datas = {
-                            estateNameMatch: query.trim(),
+                            estateName: query.trim(),
                             pageIndex: 1,
                             pageSize: 20
                         }
                         // 发ajax请求，用以获取数据
-                        const url = '/recyclebin/searchRecycleBins';
+                        const url = '/estatemanage/searchEstate';
                         axios.post(url, datas).then(
                             response => {
                                 const data = response.data;
@@ -301,7 +303,7 @@
 
                         let datas = {
                             estateNameMatch: this.estateNameMatch,
-                            buildingNameMatch:query.trim(),
+                            buildingName:query.trim(),
                             pageIndex: 1,
                             pageSize: 20
                         }
@@ -365,6 +367,7 @@
                 }
             },
             searchBtn(){
+                this.loadingSerch = true;
                 let datas = {
                     pageIndex: 1,
                     pageSize: 20,
@@ -401,12 +404,15 @@
                         } else {
                             this.$message.error(r.message);
                         }
+                        this.loadingSerch = false;
                     }
                 ).catch(
                     response => {
+                        this.loadingSerch = false;
                         alert('请求失败');
                     },
                 );
+
             },
             // 重置
             resetRecycleLogForm() {
@@ -463,6 +469,7 @@
             },
             //请求列表数据接口
             searchRecycleBinApi() {
+                this.loadingSerch = true;
                 let datas = {
                     pageIndex: this.currentPage,
                     pageSize: this.pageSize
@@ -499,12 +506,16 @@
                         } else {
                             this.$message.error(r.message);
                         }
+                        this.loadingSerch = false;
                     }
                 ).catch(
                     response => {
+                        this.loadingSerch = false;
                         alert('请求失败');
                     },
+
                 );
+
             },
             // size-change	pageSize 改变时会触发	每页条数size
             handleSizeChange: function (size) {
@@ -520,40 +531,62 @@
                 this.searchRecycleBinApi();
             },
             handleClick(row) {
-                let data = {};
-                data.houseIdList = [];
-                data.houseIdList.push(row.houseID);
-                axios.post('/recyclebin/batchRestoreHouse', data).then(
-                    response => {
-                        this.$message({
-                            message: '恢复成功！',
-                            type: 'success'
-                        });
-                        this.searchRecycleBinApi();
-                    }
-                ).catch(
-                    response => {
-                        this.$message.error('请求失败');
-                    },
-                );
+                this.$confirm('确定恢复该房源?', '提示', {
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
+                }).then(() => {
+                    let data = {};
+                    data.houseIdList = [];
+                    data.houseIdList.push(row.houseID);
+                    axios.post('/recyclebin/batchRestoreHouse', data).then(
+                        response => {
+                            this.$message({
+                                message: '恢复成功！',
+                                type: 'success'
+                            });
+                            this.searchRecycleBinApi();
+                        }
+                    ).catch(
+                        response => {
+                            this.$message.error('请求失败');
+                        },
+                    );
+                }).catch(() => {
+                    this.$message({
+                        type: 'info',
+                        message: '已取消删除'
+                    });
+                });
             },
             del(dataRow){
-                let data = {};
-                data.houseIdList = [];
-                data.houseIdList.push(dataRow.houseID);
-                axios.post('/recyclebin/batchDeleteHouse', data).then(
-                    response => {
-                        this.$message({
-                            message: '删除成功！',
-                            type: 'success'
-                        });
-                        this.searchRecycleBinApi();
-                    }
-                ).catch(
-                    response => {
-                        this.$message.error('请求失败');
-                    },
-                );
+                this.$confirm('此操作将删除该数据, 是否继续?', '提示', {
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
+                }).then(() => {
+                     let data = {};
+                    data.houseIdList = [];
+                    data.houseIdList.push(dataRow.houseID);
+                    axios.post('/recyclebin/batchDeleteHouse', data).then(
+                        response => {
+                            this.$message({
+                                message: '删除成功！',
+                                type: 'success'
+                            });
+                            this.searchRecycleBinApi();
+                        }
+                    ).catch(
+                        response => {
+                            this.$message.error('请求失败');
+                        },
+                    );
+                }).catch(() => {
+                    this.$message({
+                        type: 'info',
+                        message: '已取消删除'
+                    });
+                });
             },
             hoverEven(data) {
                 this.pickedIndex = data;
