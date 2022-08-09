@@ -307,12 +307,21 @@
                     districtName: [
                         { required: true, message: '请输入行政区名称', trigger: 'blur' }
                     ],
-                    longitudes: [
-                        { required: true, message: '请输入行政区经度', trigger: 'blur' }
-                    ],
                     latitudes: [
                         { required: true, message: '请输入行政区纬度', trigger: 'blur' },
-                        { pattern: /^90$|^(\d|[1-8]\d)(\.\d+)*$/, message: "输入的值不允许大于90", trigger: "blur" }
+                        {
+                            pattern:  new RegExp(/^[+]?((0|[1-8]?[0-9]?)(([.][0-9]{1,6})?)|90(([.][0]{1,6})?))$/,'g'),
+                            message: "请输入正确的纬度",
+                            trigger: "blur"
+                        }
+                    ],
+                    longitudes: [
+                        { required: true, message: '请输入行政区经度', trigger: 'blur' },
+                        {
+                            pattern: new RegExp(/^[+]?(((\d|[1-9]\d|1[0-7]\d|0{1,3})\.\d{0,6})|(\d|[1-9]\d|1[0-7]\d|0{1,3})|180\.0{0,6}|180)$/,'g'),
+                            message: "请输入正确的经度",
+                            trigger: "blur"
+                        }
                     ],
                     sequence: [
                         { required: true, message: '请输入显示排序', trigger: 'blur' }
@@ -333,12 +342,21 @@
                     officeDistrictName: [
                         { required: true, message: '请输入写字楼战区', trigger: 'blur' }
                     ],
-                    longitudes: [
-                        { required: true, message: '请输入写字楼战区经度', trigger: 'blur' }
-                    ],
                     latitudes: [
                         { required: true, message: '请输入写字楼战区纬度', trigger: 'blur' },
-                        { pattern: /^90$|^(\d|[1-8]\d)(\.\d+)*$/, message: "输入的值不允许大于90", trigger: "blur" }
+                        {
+                            pattern:  new RegExp(/^[+]?((0|[1-8]?[0-9]?)(([.][0-9]{1,6})?)|90(([.][0]{1,6})?))$/,'g'),
+                            message: "请输入正确的纬度",
+                            trigger: "blur"
+                        }
+                    ],
+                    longitudes: [
+                        { required: true, message: '请输入写字楼战区经度', trigger: 'blur' },
+                        {
+                            pattern: new RegExp(/^[+]?(((\d|[1-9]\d|1[0-7]\d|0{1,3})\.\d{0,6})|(\d|[1-9]\d|1[0-7]\d|0{1,3})|180\.0{0,6}|180)$/,'g'),
+                            message: "请输入正确的经度",
+                            trigger: "blur"
+                        }
                     ],
                     sequence: [
                         { required: true, message: '请输入显示排序', trigger: 'blur' }
@@ -348,12 +366,21 @@
                     shopDistrictName: [
                         { required: true, message: '请输入工商铺战区', trigger: 'blur' }
                     ],
-                    longitudes: [
-                        { required: true, message: '请输入工商铺战区经度', trigger: 'blur' }
-                    ],
                     latitudes: [
                         { required: true, message: '请输入工商铺战区纬度', trigger: 'blur' },
-                        { pattern: /^90$|^(\d|[1-8]\d)(\.\d+)*$/, message: "输入的值不允许大于90", trigger: "blur" }
+                        {
+                            pattern:  new RegExp(/^[+]?((0|[1-8]?[0-9]?)(([.][0-9]{1,6})?)|90(([.][0]{1,6})?))$/,'g'),
+                            message: "请输入正确的纬度",
+                            trigger: "blur"
+                        }
+                    ],
+                    longitudes: [
+                        { required: true, message: '请输入工商铺战区经度', trigger: 'blur' },
+                        {
+                            pattern: new RegExp(/^[+]?(((\d|[1-9]\d|1[0-7]\d|0{1,3})\.\d{0,6})|(\d|[1-9]\d|1[0-7]\d|0{1,3})|180\.0{0,6}|180)$/,'g'),
+                            message: "请输入正确的经度",
+                            trigger: "blur"
+                        }
                     ],
                     sequence: [
                         { required: true, message: '请输入显示排序', trigger: 'blur' }
@@ -396,12 +423,21 @@
                     districtID: [
                         { required: true, message: '请输入行政区名称', trigger: 'change' }
                     ],
-                    longitudes: [
-                        { required: true, message: '请输入行政区经度', trigger: 'blur' }
-                    ],
                     latitudes: [
                         { required: true, message: '请输入行政区纬度', trigger: 'blur' },
-                        { pattern: /^90$|^(\d|[1-8]\d)(\.\d+)*$/, message: "输入的值不允许大于90", trigger: "blur" }
+                        {
+                            pattern:  new RegExp(/^[+]?((0|[1-8]?[0-9]?)(([.][0-9]{1,6})?)|90(([.][0]{1,6})?))$/,'g'),
+                            message: "请输入正确的纬度",
+                            trigger: "blur"
+                        }
+                    ],
+                    longitudes: [
+                        { required: true, message: '请输入行政区经度', trigger: 'blur' },
+                        {
+                            pattern: new RegExp(/^[+]?(((\d|[1-9]\d|1[0-7]\d|0{1,3})\.\d{0,6})|(\d|[1-9]\d|1[0-7]\d|0{1,3})|180\.0{0,6}|180)$/,'g'),
+                            message: "请输入正确的经度",
+                            trigger: "blur"
+                        }
                     ],
                     gscopeName: [
                         { required: true, message: '请输入版块名称', trigger: 'blur' }
@@ -431,12 +467,21 @@
                     gscopeID: [
                         { required: true, message: '请输入板块名称', trigger: 'change' }
                     ],
-                    longitudes: [
-                        { required: true, message: '请输入经度', trigger: 'blur' }
-                    ],
                     latitudes: [
                         { required: true, message: '请输入纬度', trigger: 'blur' },
-                        { pattern: /^90$|^(\d|[1-8]\d)(\.\d+)*$/, message: "输入的值不允许大于90", trigger: "blur" }
+                        {
+                            pattern:  new RegExp(/^[+]?((0|[1-8]?[0-9]?)(([.][0-9]{1,6})?)|90(([.][0]{1,6})?))$/,'g'),
+                            message: "请输入正确的纬度",
+                            trigger: "blur"
+                        }
+                    ],
+                    longitudes: [
+                        { required: true, message: '请输入经度', trigger: 'blur' },
+                        {
+                            pattern: new RegExp(/^[+]?(((\d|[1-9]\d|1[0-7]\d|0{1,3})\.\d{0,6})|(\d|[1-9]\d|1[0-7]\d|0{1,3})|180\.0{0,6}|180)$/,'g'),
+                            message: "请输入正确的经度",
+                            trigger: "blur"
+                        }
                     ],
                     sequence: [
                         { required: true, message: '请输入显示排序', trigger: 'blur' }
@@ -452,12 +497,21 @@
                     gscopeID: [
                         { required: true, message: '请输入板块名称', trigger: 'change' }
                     ],
-                    longitudes: [
-                        { required: true, message: '请输入经度', trigger: 'blur' }
-                    ],
                     latitudes: [
                         { required: true, message: '请输入纬度', trigger: 'blur' },
-                        { pattern: /^90$|^(\d|[1-8]\d)(\.\d+)*$/, message: "输入的值不允许大于90", trigger: "blur" }
+                        {
+                            pattern:  new RegExp(/^[+]?((0|[1-8]?[0-9]?)(([.][0-9]{1,6})?)|90(([.][0]{1,6})?))$/,'g'),
+                            message: "请输入正确的纬度",
+                            trigger: "blur"
+                        }
+                    ],
+                    longitudes: [
+                        { required: true, message: '请输入经度', trigger: 'blur' },
+                        {
+                            pattern: new RegExp(/^[+]?(((\d|[1-9]\d|1[0-7]\d|0{1,3})\.\d{0,6})|(\d|[1-9]\d|1[0-7]\d|0{1,3})|180\.0{0,6}|180)$/,'g'),
+                            message: "请输入正确的经度",
+                            trigger: "blur"
+                        }
                     ],
                     storeAddress: [
                         { required: true, message: '请输入门店地址', trigger: 'blur' }

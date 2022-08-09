@@ -3,6 +3,7 @@ package com.hdc.service.dao.estate;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.hdc.entity.constants.StringConstants;
 import com.hdc.entity.dto.request.estate.GetEstateImgReguest;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.utils.AuthUserUtils;
@@ -364,7 +365,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         enumItemCriteria.setEnumName(HDCEnumConstants.BUILDING_TYPE);
         List<EnumItemPo> listEnumItem = enumItemMapper.searchByCriteria(enumItemCriteria);
         List<EnumItemPo> enumItems = listEnumItem.stream()
-                .filter((x) -> x.getItemName().equals("住宅"))
+                .filter((x) -> x.getItemName().equals(StringConstants.ZHU_ZHAI))
                 .collect(Collectors.toList());
         if (CollectionUtils.isEmpty(enumItems)) {
             return null;
@@ -375,7 +376,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         //成功导入的楼盘数据
         HashMap<String, Integer> estatesDic = new HashMap<>();
         HashMap<Long, Integer> buildingFloor = new HashMap<>();
-        List<Long> houseIdList = houseMapper.getBatchId("House", estatePos.size());
+        List<Long> houseIdList = houseMapper.getBatchId(StringConstants.HOUSE, estatePos.size());
         List<BuildingPo> importBuildings = new ArrayList<>();
         List<ORMBuildingID> importORMBuildings = new ArrayList<>();
         List<HousePo> importHouses = new ArrayList<>();
@@ -409,7 +410,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
                 building = buildingFilter.get(0);
             }
             if (building == null) {
-                buildingId = buildingMapper.getBuildingId("Building");
+                buildingId = buildingMapper.getBuildingId(StringConstants.BUILDING);
                 building = new BuildingPo();
                 building.setBuildingID(buildingId);
                 building.setEstateID(estate.getEstateID());

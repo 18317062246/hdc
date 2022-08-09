@@ -3,6 +3,7 @@ package com.hdc.test.controller;
 import com.hdc.apidubbo.entity.Constants;
 import com.hdc.dubbo.impl.baseinfo.IThirdBusinessDubboService;
 import com.hdc.dubbo.impl.estate.IEstateDubboService;
+import com.hdc.entity.constants.StringConstants;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.estate.AddEstateRequest;
 import com.hdc.entity.dto.response.aplus.AplusDataResult;
@@ -61,7 +62,7 @@ public class EstateController {
         po1.setItemNo("10");
         po1.setIsShow(true);
         po1.setItemID(203);
-        po1.setItemName("住宅");
+        po1.setItemName(StringConstants.ZHU_ZHAI);
         po1.setEnumDescription("物业用途");
         po1.setEnumName("PropertyUsage");
         enumItemPos.add(po1);

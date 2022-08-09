@@ -93,6 +93,16 @@ public class SchoolService {
             Row row = sheet.getRow(i);
             //获得单元格
             for (int j = 0; j < row.getLastCellNum(); j++) {
+                // 经度
+                double longitudes = row.getCell(7).getNumericCellValue();
+                // 纬度
+                double latitudes = row.getCell(8).getNumericCellValue();
+                if (longitudes > 180 || longitudes < 0) {
+                    return DataResult.Fail(-1,"请输入正确的经度（0-180）！",false);
+                }
+                if (latitudes > 90 || latitudes < 0) {
+                    return DataResult.Fail(-1,"请输入正确的纬度（0-90）！",false);
+                }
                 Cell cell = row.getCell(j);
                 if(cell == null){
                     if(rowsList.contains(j)){
@@ -105,6 +115,7 @@ public class SchoolService {
                 }
             }
         }
+
         //循环行插入
         for (int i = 1; i <= sheet.getLastRowNum(); i++) {
             excelRowToSchool(sheet.getRow(i));

@@ -2,6 +2,7 @@ package com.hdc.service.service.estate;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.constants.HDCEnumConstants;
+import com.hdc.entity.constants.StringConstants;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.estate.*;
 import com.hdc.entity.dto.request.file.ImportEstateReguest;
@@ -354,7 +355,7 @@ public class EstateService {
         Integer buildingTypeItemId = 0;
         if (!CollectionUtils.isEmpty(listEnumItem)) {
             List<Integer> enumItems = listEnumItem.stream()
-                    .filter((x) -> x.getItemName().equals("住宅"))
+                    .filter((x) -> x.getItemName().equals(StringConstants.ZHU_ZHAI))
                     .map((y) -> y.getItemID())
                     .collect(Collectors.toList());
             if (!CollectionUtils.isEmpty(enumItems)) {
