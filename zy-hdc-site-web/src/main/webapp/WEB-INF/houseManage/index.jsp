@@ -126,7 +126,7 @@
                         </div>
                         <!-- 下方表格 -->
                         <div class="app-main-middle">
-                            <el-table :data="estateTableData" stripe style="width: 100%" size="mini">
+                            <el-table :data="estateTableData" stripe style="width: 100%" size="mini" v-loading="serchLoading">
                                 <el-table-column prop="estateName" label="楼盘名称">
                                     <template slot-scope="scope">
                                         <el-button type="text" size="mini" @click="getEstateById(scope.row.estateID, 0)">
@@ -252,6 +252,7 @@
                 districtOptions: [],
                 gScopeOptions: [],
                 estateImgTypeOptions: [],
+                serchLoading: true,
             }
         },
 
@@ -475,6 +476,7 @@
                 this.searchEstateApi();
             },
             searchEstateApi() {
+                this.serchLoading = true;
                 let datas = {
                     cityId: this.cityValue,
                     districtID: this.districtID,
@@ -498,9 +500,11 @@
                         } else {
                             this.$message.error(data.message);
                         }
+                        this.serchLoading = false;
                     }
                 ).catch(
                     response => {
+                        this.serchLoading = false;
                         this.$message.error('请求失败');
                     },
                 );
