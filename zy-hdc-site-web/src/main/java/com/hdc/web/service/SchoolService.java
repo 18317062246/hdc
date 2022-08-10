@@ -93,24 +93,27 @@ public class SchoolService {
             Row row = sheet.getRow(i);
             //获得单元格
             for (int j = 0; j < row.getLastCellNum(); j++) {
-                // 经度
-                double longitudes = row.getCell(7).getNumericCellValue();
-                // 纬度
-                double latitudes = row.getCell(8).getNumericCellValue();
-                if (longitudes > 180 || longitudes < 0) {
-                    return DataResult.Fail(-1,"请输入正确的经度（0-180）！",false);
-                }
-                if (latitudes > 90 || latitudes < 0) {
-                    return DataResult.Fail(-1,"请输入正确的纬度（0-90）！",false);
-                }
                 Cell cell = row.getCell(j);
-                if(cell == null){
+                if (cell == null) {
                     if(rowsList.contains(j)){
-                        i++;
-                        j++;
+                        i++;j++;
                         return DataResult.Fail(-1,"第"+ i +"行"+ j +"列为必填项不得为空！",false);
                     }
-                }else{
+                } else {
+                    if (j == 7) {
+                        // 经度
+                        double longitudes = cell.getNumericCellValue();
+                        if (longitudes > 180 || longitudes < 0) {
+                            return DataResult.Fail(-1,"请输入正确的经度（0-180）！",false);
+                        }
+                    }
+                    if (j == 8) {
+                        // 纬度
+                        double latitudes = cell.getNumericCellValue();
+                        if (latitudes > 90 || latitudes < 0) {
+                            return DataResult.Fail(-1,"请输入正确的纬度（0-90）！",false);
+                        }
+                    }
                     cell.setCellType(1);
                 }
             }
