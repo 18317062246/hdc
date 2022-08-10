@@ -489,8 +489,7 @@
                     }
                 ).catch(
                     response => {
-                        let data = response.data;
-                        this.$message.error(data.message);
+                        this.$message.error('导入失败');
                     },
                 )
             },

@@ -50,9 +50,9 @@
 <%--                                <el-tab-pane label="门店" name="store">--%>
 <%--                                    <jsp:include page="../dictionaryManage/store.jsp"/>--%>
 <%--                                </el-tab-pane>--%>
-                                <el-tab-pane label="楼盘基本信息" name="baseinfo">
-                                    <jsp:include page="../dictionaryManage/baseInfo.jsp"/>
-                                </el-tab-pane>
+<%--                                <el-tab-pane label="楼盘基本信息" name="baseinfo">--%>
+<%--                                    <jsp:include page="../dictionaryManage/baseInfo.jsp"/>--%>
+<%--                                </el-tab-pane>--%>
                             </el-tabs>
                         </div>
                     </div>
