@@ -538,7 +538,7 @@ public class BuildingService {
         }
         Calendar c = Calendar.getInstance();//获取⼀个⽇历实例
         c.set(request.getCompleteYear(), 0, 1);//设定⽇历的⽇期
-        Integer result =buildingDao.updateCompleteYearByBuildingIds(request.getBuildingIds(),c.getTime());
+        Integer result =buildingDao.updateCompleteYearByBuildingIds(request.getBuildingIds(),c.getTime(),request.getDenyAdd(),request.getDenyDelete());
         return result > 0;
     }
 

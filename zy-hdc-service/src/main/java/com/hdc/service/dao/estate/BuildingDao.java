@@ -214,8 +214,8 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
     /**
      * 批量更新竣工年份
      */
-    public Integer updateCompleteYearByBuildingIds(List<Long> ids, Date completeYear) {
-        return buildingMapper.updateCompleteYearByBuildingIds(ids, completeYear);
+    public Integer updateCompleteYearByBuildingIds(List<Long> ids, Date completeYear,Boolean denyAdd,Boolean denyDelete) {
+        return buildingMapper.updateCompleteYearByBuildingIds(ids, completeYear,denyAdd,denyDelete);
     }
 
     /**

@@ -575,7 +575,7 @@
         <include refid="spParams" />
     </update>
     <update id="updateCompleteYearByBuildingIds"  >
-        UPDATE [EST_Building]  SET [UpdateTime] = GETDATE(), [CompleteYear] = #{completeYear}
+        UPDATE [EST_Building]  SET [UpdateTime] = GETDATE(), [CompleteYear] = #{completeYear}, [DenyAdd] = #{denyAdd}, [DenyDelete] = #{denyDelete}
         WHERE  [BuildingID] IN
         <foreach collection="ids" item="item" index="index" open="(" close=")" separator=",">
             #{item}

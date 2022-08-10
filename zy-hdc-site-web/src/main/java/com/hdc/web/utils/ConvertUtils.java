@@ -549,7 +549,9 @@ public class ConvertUtils {
 
     public static List<Integer> SetNull(List<Integer> arr){
         if(arr.size()==1&& arr.get(0) ==-1){
-            return null;
+            List<Integer> r=new ArrayList<>();
+            r.add(-1);
+            return r;
         }
         else{
             return arr;

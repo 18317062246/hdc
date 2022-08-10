@@ -847,13 +847,12 @@ var checkDataFiledListNumber=function (data,arr) {
 
 
 var setDataFiled=function (qdata,data) {
+    console.log("hahaahha1",qdata.result);
+    console.log("hahaahha2",data.field);
     for (var a in data.field) {
-        console.log('这是属性名' + a); /*属性名*/
-        console.log('属性值' + data.field[a]); /*属性值*/
-        console.log('寻找',qdata.result[a])
-        if(data.field[a]!=null&&data.field[a]!==""){
-            qdata.result[a]=data.field[a]
-        }
+        console.log('这是属性名' + a+'属性值' + data.field[a]+'寻找',qdata.result[a]); /*属性名*/
+        qdata.result[a]=data.field[a]
     }
+    console.log("hahaahha3",qdata.result);
     return qdata;
 }

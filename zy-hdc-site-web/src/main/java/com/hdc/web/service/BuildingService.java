@@ -120,25 +120,32 @@ public class BuildingService {
 
 
                 buildingPo.setBuildingName(view.getBuildingName()==null?buildingPo.getBuildingName():view.getBuildingName());
-                buildingPo.setCertName(view.getCertName()==null?buildingPo.getBuildingName():view.getBuildingName());
-                buildingPo.setStartFloor(view.getStartFloor()==null?buildingPo.getStartFloor():view.getStartFloor());
-                buildingPo.setTotalFloors(view.getTotalFloors()==null?buildingPo.getTotalFloors():view.getTotalFloors());
-                buildingPo.setCompleteYear(view.getCompleteYear()==null?buildingPo.getCompleteYear():view.getCompleteYear());
-                buildingPo.setRoomNoRule(view.getRoomNoRule()==null?buildingPo.getRoomNoRule():view.getRoomNoRule());
+                buildingPo.setCertName(view.getCertName()==null?buildingPo.getCertName():view.getCertName());
+                buildingPo.setStartFloor(view.getStartFloor()==null?buildingPo.getStartFloor():ConvertUtils.SetNull(view.getStartFloor()));
+                buildingPo.setTotalFloors(view.getTotalFloors()==null?buildingPo.getTotalFloors():ConvertUtils.SetNull(view.getTotalFloors()));
+                buildingPo.setCompleteYear(view.getCompleteYear()==null?buildingPo.getCompleteYear():ConvertUtils.SetNull(view.getCompleteYear()));
+                buildingPo.setRoomNoRule(view.getRoomNoRule()==null?buildingPo.getRoomNoRule():ConvertUtils.SetNull(view.getRoomNoRule()));
                 buildingPo.setDenyAdd(view.getCbxDenyAdd()==null?buildingPo.getDenyAdd():ConvertUtils.StringToBool(view.getCbxDenyAdd()));
                 buildingPo.setDenyDelete(view.getCbxDenyDelete()==null?buildingPo.getDenyDelete():ConvertUtils.StringToBool(view.getCbxDenyDelete()));
                 buildingPo.setBuildingID(view.getBuildingID()==null?buildingPo.getBuildingID():view.getBuildingID());
                 buildingPo.setEstateID(view.getEstateID()==null?buildingPo.getEstateID():view.getEstateID());
-                buildingPo.setStairType(view.getStairType()==null?buildingPo.getStairType():view.getStairType());
-                buildingPo.setBuildingType(view.getBuildingType()==null?buildingPo.getBuildingType():Integer.parseInt(view.getBuildingType()));
+                buildingPo.setStairType(view.getStairType()==null?buildingPo.getStairType():ConvertUtils.SetNull(view.getStairType()));
+                buildingPo.setBuildingType(view.getBuildingType()==null?buildingPo.getBuildingType():ConvertUtils.SetNull(Integer.parseInt(view.getBuildingType())));
                 BuildingUplinkInfoPo buildingUplinkInfoPo = buildingPo.getUplinkInfo();
                 if(buildingUplinkInfoPo!=null){
                     buildingUplinkInfoPo.setAddress(view.getAddress()==null?buildingUplinkInfoPo.getAddress():view.getAddress());
                 }
+                else{
+                    if(view.getAddress()!=null){
+                        buildingUplinkInfoPo=new BuildingUplinkInfoPo();
+                        buildingUplinkInfoPo.setAddress(view.getAddress());
+                    }
+                }
+
                 buildingPo.setUplinkInfo(buildingUplinkInfoPo);
-                buildingPo.setElevatorNumber(view.getElevatorNumber()==null?buildingPo.getElevatorNumber():view.getElevatorNumber());
-                buildingPo.setElevatorRoomNumber(view.getElevatorRoomNumber()==null?buildingPo.getElevatorRoomNumber():view.getElevatorRoomNumber());
-                buildingPo.setBuildingType(view.getBuildingType()==null?buildingPo.getBuildingType():Integer.parseInt(view.getBuildingType()));
+                buildingPo.setElevatorNumber(view.getElevatorNumber()==null?buildingPo.getElevatorNumber():ConvertUtils.SetNull(view.getElevatorNumber()));
+                buildingPo.setElevatorRoomNumber(view.getElevatorRoomNumber()==null?buildingPo.getElevatorRoomNumber():ConvertUtils.SetNull(view.getElevatorRoomNumber()));
+                buildingPo.setBuildingType(view.getBuildingType()==null?buildingPo.getBuildingType():ConvertUtils.SetNull(Integer.parseInt(view.getBuildingType())));
                 editBuildingRequest.setModel(buildingPo);
                 result = buildingDubboService.editBuilding(editBuildingRequest);
             } else {

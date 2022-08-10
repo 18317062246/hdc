@@ -87,7 +87,7 @@ public interface BuildingMapper {
     /**
      * 修改栋座竣工年份
      */
-    Integer updateCompleteYearByBuildingIds(@Param("ids") List<Long> ids, @Param("completeYear") Date completeYear);
+    Integer updateCompleteYearByBuildingIds(@Param("ids") List<Long> ids, @Param("completeYear") Date completeYear,@Param("denyAdd")Boolean denyAdd,@Param("denyDelete")Boolean denyDelete);
 
 
 

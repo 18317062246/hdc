@@ -81,22 +81,49 @@ $(function () {
         layui.use('form', function () {
             var $ = layui.jquery,
                 form = layui.form;
+            form.on("submit(batchEditBuildingSave)", function (data) {
+
+                console.log(444,data.field)
+
+                cbxButtonAjax(null, checked, function (item) {
+                    return parseInt(item.attr("buildingID"));
+                }, function (ids, callback) {
+
+                    ajaxDataResult($, "/building/completeyear/update", {
+                        "buildingIds": ids,
+                        "completeYear":data.field["batchEditBuildingCompleteYear"],
+                        "denyAdd":data.field["cbxDenyAdd"]=='on'?true:false,
+                        "denyDelete":data.field["cbxDenyDelete"]=='on'?true:false}, function (data) {
+                        callback();
+                        queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                        layer.close(index);
+                    })
+                })
+            })
+
             form.render('checkbox');
         })
 
-        $("body").off("click", "#batchEditBuildingSave");
+
+
+/*        $("body").off("click", "#batchEditBuildingSave");
         $("body").on("click", "#batchEditBuildingSave", function (){
             console.log(checked)
             cbxButtonAjax(e.target, checked, function (item) {
                 return parseInt(item.attr("buildingID"));
             }, function (ids, callback) {
-                ajaxDataResult($, "/building/completeyear/update", {"buildingIds": ids,"completeYear":$('#batchEditBuildingCompleteYear').val()}, function (data) {
+
+                ajaxDataResult($, "/building/completeyear/update", {
+                    "buildingIds": ids,
+                    "completeYear":$('#batchEditBuildingCompleteYear').val(),
+                    "denyAdd":$("#cbxDenyAdd").val()=='on'?true:false,
+                    "denyDelete":$("#cbxDenyDelete").val()=='on'?true:false}, function (data) {
                     callback();
                     queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
                     layer.close(index);
                 })
             })
-        })
+        })*/
     })
 
 
@@ -942,6 +969,7 @@ $(function () {
                         buttonConfirmAjax($("#roomSave"), function (callback) {
                             queryRoomDetail(roomCode, function (qdata) {
                                 qdata=setDataFiled(qdata,data);
+                                console.log(135,qdata)
                                 ajaxDataResult($, "/house/detail/edit", qdata.result, function (data) {
                                     callback(data);
                                     queryRoomInfoList(null, null, renderRoom);
@@ -1072,12 +1100,18 @@ $(function () {
                         data.field["houseId"] = roomCode;
                         data.field["roomSingle"] =  data.field["radioCarport"];
                         buttonConfirmAjax($("#carportSave"), function (callback) {
-                            ajaxDataResult($, "/house/detail/edit", data.field, function (data) {
-                                callback(data);
-                                queryCarportInfoList(null, null, renderCarport);
-                                layer.close(index);
-                            })
+                            queryCarportDetail(roomCode, function (qdata) {
+                                qdata=setDataFiled(qdata,data);
+                                console.log(135,qdata)
+                                ajaxDataResult($, "/house/detail/edit", data.field, function (data) {
+                                    callback(data);
+                                    queryCarportInfoList(null, null, renderCarport);
+                                    layer.close(index);
+                                },false)
+                            });
                         })
+
+
 
                         return false;
                     })
@@ -1303,7 +1337,9 @@ $(function () {
                 data.field["estateID"] = estateID;
                 console.log(data.field)
 
-
+                checkDataFiledNumber(data,["elevatorNumber","elevatorRoomNumber"])
+                checkDataFiledDate(data,["completeYear"])
+                checkDataFiledBool(data,["cbxDenyAdd","cbxDenyDelete"])
                 buttonConfirmAjax($("#editEstateFrameBuildingDetail"), function (callback) {
                     var list = [];
                     list.push(data.field);
@@ -1312,7 +1348,7 @@ $(function () {
                         callback(data);
                         queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
                         layer.close(index);
-                    },false)
+                    })
 /*                    queryEstateFrameBuildingDetail(buildingID, function (estateFrameBuildingDetail) {
                         console.log("aaaa"+estateFrameBuildingDetail.result.buildingType+"bbbb"+estateFrameBuildingDetail.result.stairType)
                         //data.field["buildingType"]=estateFrameBuildingDetail.result.buildingType;
@@ -1523,12 +1559,8 @@ $(function () {
                     buttonConfirmAjax($("#editBuildingFloorDetail"), function (callback) {
                         queryBuildingFloorDetail(floorID, function (qdata) {
                             for (var a in data.field) {
-                                console.log('这是属性名' + a); /*属性名*/
-                                console.log('属性值' + data.field[a]); /*属性值*/
-                                console.log('寻找',qdata.result[a])
-                                if(data.field[a]!=null&&data.field[a]!==""){
-                                    qdata.result[a]=data.field[a]
-                                }
+                                console.log('这是属性名' + a+' 属性值' + data.field[a]+' 寻找',qdata.result[a]); /*属性名*/
+                                qdata.result[a]=data.field[a]
                             };
 
                             ajaxDataResult($, "/floor/detail/edit",{"model":qdata.result} , function (data) {
@@ -1537,8 +1569,6 @@ $(function () {
                                 layer.close(index);
                             })
                         });
-
-
                     })
 
                     return false;
@@ -1642,7 +1672,7 @@ $(function () {
 
                 form.on("submit(editBuildingFloorDetail)", function (data) {
 
-
+                    console.log(111111,data)
                     cbxButtonAjax(e.target, checked, function (item) {
                         return item.attr("floorID");
                     }, function (ids, callback) {

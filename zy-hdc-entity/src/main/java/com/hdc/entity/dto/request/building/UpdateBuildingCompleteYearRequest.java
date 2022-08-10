@@ -21,4 +21,14 @@ public class UpdateBuildingCompleteYearRequest implements Serializable {
      * 竣工年份
      **/
     public Integer completeYear;
+
+    /**
+     * 禁止新增
+     */
+    public Boolean denyAdd;
+
+    /**
+     * 禁止删除
+     */
+    public Boolean denyDelete;
 }
