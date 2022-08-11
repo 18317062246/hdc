@@ -2225,7 +2225,7 @@
             },
 
             updateBuilding:function (formName) {
-                this.$refs.buildingFloorForm.validate((valid) => {
+                this.$refs.buildingForm.validate((valid) => {
                     if (valid) {
                         let datas = {
                             model: {
