@@ -191,8 +191,10 @@ public class EstateService {
         }
         
         String logDetail = "";
+        // 改为StringBuilder 避免String字符串频繁拼接浪费内存空间
+        StringBuilder logDetailBuilder = new StringBuilder(400);
         if (!oldEstate.getEstateName().equals(estate.getEstateName())) {
-            logDetail += String.format("%s-%s更名为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), estate.getEstateName());
+            logDetailBuilder.append(String.format("%s-%s更名为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), estate.getEstateName()));
         }
         if (oldEstate.getDistrictID() != estate.getDistrictID()) {
             DistrictPo newdistrict = districtDao.getById(estate.getDistrictID());
@@ -200,7 +202,7 @@ public class EstateService {
                 throw new RuntimeException(ResultCode.DistrictNotFound.getCode().toString());
             }
             String districtName = district != null ? district.getDistrictName() : "";
-            logDetail += String.format("%s-%s城区名称由%s变更为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), districtName, newdistrict.getDistrictName());
+            logDetailBuilder.append(String.format("%s-%s城区名称由%s变更为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), districtName, newdistrict.getDistrictName()));
         }
         if (oldEstate.getBusinessDistrictID() != estate.getBusinessDistrictID()) {
             BusinessDistrictPo newdistrict=null;
@@ -211,7 +213,7 @@ public class EstateService {
                 }
             }
             String districtName = businessDistrictPo != null ? businessDistrictPo.getBusinessDistrictName() : "";
-            logDetail += String.format("%s-%s业务城区名称由%s变更为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), districtName,newdistrict==null?"": newdistrict.getBusinessDistrictName());
+            logDetailBuilder.append(String.format("%s-%s业务城区名称由%s变更为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), districtName,newdistrict==null?"": newdistrict.getBusinessDistrictName()));
         }
         if (oldEstate.getZoneID() != estate.getZoneID()) {
             BusinessZonePo newzone=null;
@@ -223,7 +225,7 @@ public class EstateService {
             }
 
             String zoneName = zone != null ? zone.getZoneName() : "";
-            logDetail += String.format("%s-%s地理片区由%s变更为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), zoneName,newzone==null?"": newzone.getZoneName());
+            logDetailBuilder.append(String.format("%s-%s地理片区由%s变更为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), zoneName,newzone==null?"": newzone.getZoneName()));
         }
         if (oldEstate.getGscopeID() != estate.getGscopeID()) {
             GscopePo newgscope = gscopeDao.getById(estate.getGscopeID());
@@ -231,7 +233,7 @@ public class EstateService {
                 throw new RuntimeException(ResultCode.GscopeNotFound.getCode().toString());
             }
             String gscopeName = gscope != null ? gscope.getGscopeName() : "";
-            logDetail += String.format("%s-%s板块由%s变更为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), gscopeName, newgscope.getGscopeName());
+            logDetailBuilder.append(String.format("%s-%s板块由%s变更为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), gscopeName, newgscope.getGscopeName()));
         }
 
         // 清洗后锁定【楼盘编号】楼盘名称  例：清洗后锁定BJ01010联合大厦
@@ -252,6 +254,7 @@ public class EstateService {
             Throwable throwable = new Throwable(ex.getMessage());
             throw new RuntimeException(throwable);
         }
+        logDetail = logDetailBuilder.toString();
         if (!StringUtils.isEmpty(logDetail)) {
             operationLogService.insert("EstateFrame".equals(request.getModel().getOperationSource()) ? FunctionModuleEnum.EstateFrame : FunctionModuleEnum.EstateManager
                     , OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Change, logDetail);
