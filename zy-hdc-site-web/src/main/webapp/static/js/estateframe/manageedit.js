@@ -148,6 +148,10 @@ var render=function (dataEstateFrameDetail,dataCommunityDetail){
     $(document).attr("title",dataEstateFrameDetail.result.estateName+$(document).attr("title"));
 
 
+    if(dataEstateFrameDetail.result.lockFlag==null){
+        $('#cbx1').attr("disabled","true")
+    }
+
     var estateAliaslist= dataEstateFrameDetail.result.estateAlias.split(',');
     $(estateAliaslist).each(function (index,item) {
         if (index > 0) {

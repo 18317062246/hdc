@@ -182,7 +182,7 @@
 
                                     <div class="CheckBox">
                                         <div class="CheckBox-one">
-                                            <input id="cbx1" name="cbx1" type="checkbox" name="" title="清洗后锁定" lay-skin="primary">
+                                            <input id="cbx1" name="cbx1"  type="checkbox" name="" title="清洗后锁定" lay-skin="primary">
                                         </div>
 
                                         <div class="CheckBox-two">
