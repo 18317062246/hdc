@@ -669,3 +669,18 @@ ALTER TABLE [dbo].[EST_BuildingFloor] ADD AirFeeType INT NULL
 --删除表约束，执行修改字段类型，表约束可能会变动，具体看执行库表信息
 ALTER TABLE [dbo].[EDU_School] DROP CONSTRAINT DF__EDU_Schoo__Enrol__666B225D
 ALTER TABLE [dbo].[EDU_School] ALTER COLUMN EnrollmentScore NVARCHAR(100) NULL
+
+
+
+
+
+--栋座楼层自增长
+DECLARE @TempSeqStart BIGINT
+set @TempSeqStart=(SELECT MAX([FloorID]) FROM [dbo].[EST_BuildingFloor])+1
+exec('CREATE SEQUENCE [dbo].[Seq_BuildingFloorID]  AS [bigint]
+   START WITH ' + @TempSeqStart +
+'  INCREMENT BY 1
+MINVALUE 1
+MAXVALUE 9223372036854775807
+CACHE
+;')
