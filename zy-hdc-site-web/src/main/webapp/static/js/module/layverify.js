@@ -3,7 +3,10 @@ var layverify={
         $(obj).css("display","none");
         $(obj).find('input').each(function (index,item) {
             console.log("bbb",$(item).attr("lay-verify"))
-            $(item).attr("lay-verify",$(item).attr("lay-verify")+"close");
+            if($(item).attr("lay-verify")!=null){
+                $(item).attr("lay-verify",$(item).attr("lay-verify")+"close");
+            }
+
         })
     },
 
@@ -11,7 +14,10 @@ var layverify={
 
         $(obj).find('input').each(function (index,item) {
             console.log("ccc",$(item).attr("lay-verify"))
-            $(item).attr("lay-verify",$(item).attr("lay-verify").replace("close", ""));
+            if($(item).attr("lay-verify")!=null){
+                $(item).attr("lay-verify",$(item).attr("lay-verify").replace("close", ""));
+            }
+
         })
         $(obj).css("display","block");
     },

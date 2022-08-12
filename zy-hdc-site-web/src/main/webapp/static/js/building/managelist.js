@@ -1253,9 +1253,6 @@ $(function () {
         layui.use('form', function () {
             var form = layui.form;
             var $ = layui.jquery;
-
-
-
             form.on("submit(saveAddBuildingHtml)", function (data) {
                 console.log(data.field)
                 var arr = Object.entries(data.field).reduce(function (acc, [key, val]) {
@@ -1276,16 +1273,58 @@ $(function () {
                         field.push(obj);
                     }
                 }
+                var flag=false;
+                for (var i = 0; i < field.length; i++){
+
+                    if(field[i]["buildingType"]!="车位"){
+                        flag=true;
+                    }
+                }
+                console.log("flag",flag)
                 console.log(field)
-                buttonConfirmAjax($("#saveAddBuildingHtml"), function (callback) {
-                    ajaxDataResult($, "/building/detail/edit", field, function (data) {
-                        callback(data);
-                        queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
-                        layer.close(index);
+
+                if(flag==false){
+                    buttonConfirmAjax($("#saveAddBuildingHtml"), function (callback) {
+                        ajaxDataResult($, "/building/detail/edit", field, function (data) {
+                            callback(data);
+                            queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                            layer.close(index);
+                            layer.close(index2);
+                        })
                     })
-                })
+                }
+                else{
+                    var index2 = layer.open({
+                        title: "请选择推送给该栋楼层的属性",
+                        type: 1,
+                        skin: 'layui-layer-addBuildingUpdateFloorHtml', //样式类名
+                        anim: 2,
+                        scrollbar: false,
+                        area: ['382px', '225px'],
+                        content: $(".addBuildingUpdateFloorTmpl").html(),
+                        shade: [0.8, '#393D49']
+                    });
+
+                    bindSelectPropertyUsage("propertyUsage");
+
+                    form.on("submit(submitAddBuilding)", function (data) {
+
+                        buttonConfirmAjax($("#saveAddBuildingHtml"), function (callback) {
+                            ajaxDataResult($, "/building/detail/edit", field, function (data) {
+                                callback(data);
+                                queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                                layer.close(index);
+                                layer.close(index2);
+                            })
+                        })
+                        return false;
+                    })
+                    form.render('select');
+                }
                 return false;
             })
+
+
 
             form.render('select'); //刷新select选择框渲染
             form.render('radio');
@@ -2029,28 +2068,19 @@ var addBuildingHtmlPic = function () {
                 $(this).parent().parent().parent().css("height","140px")
                 console.log("ddd",$(this).parent().parent().next().html())
                 layverify.displayblock2($(this).parent().parent().next());
-
-                //$(this).parent().parent().next().css("display","block")
                 layverify.displaynone2($(this).parent().parent().next().next())
                 layverify.displaynone2($(this).parent().parent().next().next().next())
                 layverify.displaynone2($(this).parent().parent().next().next().next().next())
-                /*$(this).parent().parent().next().next().css("display","none")
-                $(this).parent().parent().next().next().next().css("display","none")
-                $(this).parent().parent().next().next().next().next().css("display","none")*/
                 layverify.addVerifyRequired();
             }
             else{
                 $(this).parent().parent().parent().css("height","238px")
                 layverify.displaynone2($(this).parent().parent().next())
-                //$(this).parent().parent().next().css("display","none")
                 console.log("aaaaaaa1",$(this).parent().parent().next())
                 console.log("aaaaaaa2",$(this).parent().parent().next().next())
                 layverify.displayblock2($(this).parent().parent().next().next());
                 layverify.displayblock2($(this).parent().parent().next().next().next());
                 layverify.displayblock2($(this).parent().parent().next().next().next().next());
-                /*$(this).parent().parent().next().next().css("display","block")
-                $(this).parent().parent().next().next().next().css("display","block")
-                $(this).parent().parent().next().next().next().next().css("display","block")*/
             }
 
         });
