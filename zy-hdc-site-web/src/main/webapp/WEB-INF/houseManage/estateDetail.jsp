@@ -553,7 +553,7 @@
                                     <iframe :src="'https://wap.centanet.com/cd/map/?lat=' + estateFrom.latitudes + '&lng=' + estateFrom.longitudes + '&third=true'" width="800" height="500"></iframe>
                                 </el-tab-pane>
                                 <el-tab-pane label="学校信息" name="school">
-                                    <user-list v-if="activeName === 'school'" />
+                                   <%-- <user-list v-if="activeName === 'school'" />--%>
                                     <el-button v-show="verifyPermissions['hdc.estate.manager.info-school.edit']"
                                                type="danger"
                                                size="mini"

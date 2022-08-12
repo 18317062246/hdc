@@ -21,6 +21,8 @@ public class EstateFrameDetailView {
 
     private Integer parentEstateID;
 
+    private Boolean lockFlag;
+
     /**
      * 楼盘别名
      */

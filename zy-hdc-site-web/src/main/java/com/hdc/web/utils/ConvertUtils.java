@@ -331,6 +331,8 @@ public class ConvertUtils {
             view.setShopZoneID(model.getShopZoneID());
             view.setParentEstateID(model.getParentEstateID());
 
+            view.setLockFlag(model.getLockFlag());
+
             return view;
         };
         return DataResultObjectToPagingResult(dataResult, callbackFunction);
