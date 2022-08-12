@@ -659,18 +659,21 @@ $(function () {
             })
 
             //搜索房间
+            $(".tableList").off("click", "#tableContentSearch");
             $(".tableList").on("click", "#tableContentSearch", function () {
                 buildingIDRoom = $(this).attr("buildingID");
                 queryRoomInfoList(null, null, renderRoom);
             })
 
             //搜索车位
+            $(".tableList").off("click", "#tableContentSearchCarport");
             $(".tableList").on("click", "#tableContentSearchCarport", function () {
                 buildingIDRoom = $(this).attr("buildingID");
                 queryCarportInfoList(null, null, renderCarport);
             })
 
             //导出房间
+            $(".tableList").off("click", ".exportRoom");
             $(".tableList").on("click", ".exportRoom", function (e) {
                 buildingIDRoom = $(this).attr("buildingID");
                 buttonAjax(e.target, function (callback) {
@@ -1189,10 +1192,12 @@ $(function () {
             layer.close(index);
         })
 
+        $(".popHeader").off("click", "#addBuildingHtmlPic");
         $(".popHeader").on("click", "#addBuildingHtmlPic", function () {
             addBuildingHtmlPic();
         })
 
+        $(".addBuildingHtmlContent").off("click", ".jianhao");
         $(".addBuildingHtmlContent").on("click", ".jianhao", function () {
             $(this).parent().parent().remove();
         })
@@ -1495,6 +1500,7 @@ $(function () {
         }
 
         //编辑楼层
+        $(".tableList").off("click", ".tableEdit1");
         $(".tableList").on("click", ".tableEdit1", function () {
 
             var renderBuildingFloorDetail = function (data) {
@@ -1584,7 +1590,8 @@ $(function () {
         })
 
         //新增楼层
-        $(".addFloor").click(function (e) {
+        $("body").off("click", ".addFloor");
+        $("body").on("click", ".addFloor",function (e) {
             var index = layer.open({
                 title: "新增楼层",
                 type: 1,
@@ -1641,7 +1648,8 @@ $(function () {
         })
 
         //批量编辑楼层
-        $(".batchEdit").click(function (e) {
+        $("body").off("click", ".batchEdit");
+        $("body").on("click", ".batchEdit",function (e) {
             var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseBuildingFloor");
             if(checked==null||checked.length<1){
                 layer.msg("请选择数据(最少勾选一条数据)！")
@@ -1735,7 +1743,8 @@ $(function () {
         })
 
         //批量删除楼层
-        $("#batchDelBuildingFloor").click(function (e) {
+        $("body").off("click", "#batchDelBuildingFloor");
+        $("body").on("click", "#batchDelBuildingFloor",function (e) {
             var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseBuildingFloor");
             cbxButtonAjax(e.target, checked, function (item) {
                 return item.attr("floorID");
@@ -1748,6 +1757,7 @@ $(function () {
         })
 
         //删除楼层
+        $(".tableList").off("click", "#delBuildingFloor");
         $(".tableList").on("click", "#delBuildingFloor", function (e) {
             var floorID = $(this).attr("floorID");
             var ids = [];
