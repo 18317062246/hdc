@@ -237,6 +237,29 @@ var getSumoSelectValues=function (obj){
     return arr;
 }
 
+var bindPortConfiguration=function () {
+    var request = {enumName: "PortConfiguration", isShow: true};
+    ajaxPagingResult($, "/dictionary/enumitem/list", request, function (data) {
+        $('#portConfigurationHtml').empty();
+        if (data.data.length > 0) {
+            $("#portConfigurationTmpl").tmpl(data.data).appendTo("#portConfigurationHtml");
+        }
+    })
+}
+
+var getPortConfiguration=function (submitData) {
+    var list=[]
+    var request = {enumName: "PortConfiguration", isShow: true};
+    ajaxPagingResult($, "/dictionary/enumitem/list", request, function (data) {
+        $(data.data).each(function (i, e) {
+            var key="portConfiguration"+e.enumItemID;
+            console.log(111,submitData.field[key]);
+            list.push({"id":e.enumItemID,"value":submitData.field[key]})
+        });
+    },false)
+    return list;
+}
+
 var bindPropertyUsage=function (obj) {
     var request = {enumName: "PropertyUsage", isShow: true};
     ajaxPagingResult($, "/dictionary/enumitem/list", request, function (data) {

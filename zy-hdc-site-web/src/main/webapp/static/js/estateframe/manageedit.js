@@ -9,6 +9,8 @@ $(function () {
     var estateID = getQueryString("estateID");
     var bigestateID = getQueryString("bigestateID");
     bindRoomNoRule("roomNoRule");
+
+    bindPortConfiguration();
     if (estateID != null) {
         queryEstateFrameDetail(estateID, function (dataEstateFrameDetail) {
             if(!!dataEstateFrameDetail.result.parentEstateID){
@@ -81,6 +83,9 @@ $(function () {
             checkDataFiledDate(data,["completeYear"])
 
             console.log(data.field);
+            var list= getPortConfiguration(data)
+            data.field['portConfigurationlist']=list;
+            console.log(list)
             buttonConfirmAjax($("#manageEdit"), function (callback) {
                 ajaxDataResult($, "/estateframe/detail/edit", data.field, function (data) {
                     callback(data);
@@ -93,7 +98,6 @@ $(function () {
     });
 
     $("#estateSumo2").on("change", function(e) {
-        alert(isFirstChange)
         if(isFirstChange===true){
             isFirstChange=false;
         }
