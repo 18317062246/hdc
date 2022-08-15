@@ -636,8 +636,8 @@
 
                                     <div class="contentTop-three">
                                         <div class="layui-inline">
-                                            <p>楼梯类型</p>
-                                            <select class="" name="selectStairType[{{= id}}]" id="selectStairType[{{= id}}]"   >
+                                            <div style="display: flex;"><p>楼梯类型</p><p class="required-fields">（必填）</p></div>
+                                            <select class="" lay-verify="required" name="selectStairType[{{= id}}]" id="selectStairType[{{= id}}]"   >
                                                 <option value="">楼梯类型</option>
                                             </select>
                                         </div>
