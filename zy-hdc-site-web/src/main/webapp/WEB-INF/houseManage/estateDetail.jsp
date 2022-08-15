@@ -139,9 +139,9 @@
                                                     <el-select v-model="estateFrom.architecturalStructure" clearable placeholder="请选择">
                                                         <el-option
                                                                 v-for="item in architecturalStructures"
-                                                                :key="item.value"
-                                                                :label="item.label"
-                                                                :value="item.value">
+                                                                :key="item.itemID"
+                                                                :label="item.itemName"
+                                                                :value="item.itemID">
                                                         </el-option>
                                                     </el-select>
                                                 </el-form-item>
@@ -1271,24 +1271,7 @@
                         label: '9阳台'
                     }
                 ],
-                architecturalStructures: [
-                    {
-                        value: 0,
-                        label: '框架结构'
-                    },
-                    {
-                        value: 1,
-                        label: '钢混结构'
-                    },
-                    {
-                        value: 2,
-                        label: '砖混结构'
-                    },
-                    {
-                        value: 3,
-                        label: '框剪结构'
-                    }
-                ],
+                architecturalStructures: [],
                 isRegisterCompanyOptions: [
                     {
                         value: false,
@@ -1567,6 +1550,10 @@
                 // ArchitectureType	建筑类型
                 searchEnumItemByEnumName('ArchitectureType').then(res=>{
                     this.architectureTypes =res
+                });
+                // ArchitecturalStructure	建筑结构
+                searchEnumItemByEnumName('ArchitecturalStructure').then(res=>{
+                    this.architecturalStructures =res
                 });
                 // StairType	楼梯类型
                 searchEnumItemByEnumName('StairType').then(res=>{
