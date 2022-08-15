@@ -684,3 +684,165 @@ MINVALUE 1
 MAXVALUE 9223372036854775807
 CACHE
 ;')
+
+--取消自增长
+
+EXEC sp_rename 'EST_BuildingFloor','EST_BuildingFloorTemp'
+
+CREATE TABLE [dbo].[EST_BuildingFloor](
+    [FloorID] bigint NOT NULL,
+    [BuildingID] [bigint] NOT NULL,
+    [FloorName] [nvarchar](20) NULL,
+    [MappingFloorID] [bigint] NOT NULL,
+    [PropertyUsage] [int] NULL,
+    [RoomNoRule] [int] NULL,
+    [PropertyRightYears] [int] NULL,
+    [ElectricityType] [nvarchar](10) NULL,
+    [WaterType] [nvarchar](10) NULL,
+    [PropertyManagementFeeDesc] [nvarchar](50) NULL,
+    [ElevatorNumber] [int] NULL,
+    [ElevatorRoomNumber] [int] NULL,
+    [FloorHight] [decimal](18, 2) NULL DEFAULT ((0)),
+    [FloorArea] [decimal](18, 2) NULL DEFAULT ((0)),
+    [AirConditioningOpenTime] [nvarchar](100) NULL,
+    [AirFeeDesc] [nvarchar](100) NULL,
+    [FloorDESC] [nvarchar](100) NULL,
+    [IsOnlyRent] [bit] NULL DEFAULT ((0)),
+    [NoPublic] [bit] NULL DEFAULT ((0)),
+    [IsDelete] [bit] NULL DEFAULT ((0)),
+    [CreateUserNo] [varchar](50) NULL,
+    [CreateUserName] [nvarchar](50) NULL,
+    [CreateTime] [datetime] NULL,
+    [UpdateUserNo] [varchar](50) NULL,
+    [UpdateUserName] [nvarchar](50) NULL,
+    [UpdateTime] [datetime] NULL,
+    [EstateBusinessType] [int] NOT NULL DEFAULT ((0)),
+    [AirFeeType] [int] NULL,
+    CONSTRAINT [PK_EST_BuildingFloor] PRIMARY KEY CLUSTERED
+(
+[FloorID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+    ) ON [PRIMARY]
+
+    GO
+
+    SET ANSI_PADDING OFF
+    GO
+
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'栋座ID' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'BuildingID'
+    GO
+
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'楼层名称' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'FloorName'
+    GO
+
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'MappingFloorID' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'MappingFloorID'
+    GO
+
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'物业用途' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'PropertyUsage'
+    GO
+
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'房号规则' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'RoomNoRule'
+    GO
+
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'产权年限' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'PropertyRightYears'
+    GO
+
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'用电类型' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'ElectricityType'
+    GO
+
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'用水类型' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'WaterType'
+    GO
+
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'物业管理费' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'PropertyManagementFeeDesc'
+    GO
+
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'梯数' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'ElevatorNumber'
+    GO
+
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'梯户数' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'ElevatorRoomNumber'
+    GO
+
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'层高' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'FloorHight'
+    GO
+
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'楼层面积' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'FloorArea'
+    GO
+
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'空调开放时间' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'AirConditioningOpenTime'
+    GO
+
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'空调费' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'AirFeeDesc'
+    GO
+
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'楼层描述' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'FloorDESC'
+    GO
+
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'只租不售' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'IsOnlyRent'
+    GO
+
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'禁止放盘' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_BuildingFloor', @level2type=N'COLUMN',@level2name=N'NoPublic'
+    GO
+
+
+    insert into [dbo].[EST_BuildingFloor] ([FloorID]
+    ,[BuildingID]
+    ,[FloorName]
+    ,[MappingFloorID]
+    ,[PropertyUsage]
+    ,[RoomNoRule]
+    ,[PropertyRightYears]
+    ,[ElectricityType]
+    ,[WaterType]
+    ,[PropertyManagementFeeDesc]
+    ,[ElevatorNumber]
+    ,[ElevatorRoomNumber]
+    ,[FloorHight]
+    ,[FloorArea]
+    ,[AirConditioningOpenTime]
+    ,[AirFeeDesc]
+    ,[FloorDESC]
+    ,[IsOnlyRent]
+    ,[NoPublic]
+    ,[IsDelete]
+    ,[CreateUserNo]
+    ,[CreateUserName]
+    ,[CreateTime]
+    ,[UpdateUserNo]
+    ,[UpdateUserName]
+    ,[UpdateTime]
+    ,[EstateBusinessType]
+    ,[AirFeeType])
+
+select  [FloorID]
+        ,[BuildingID]
+        ,[FloorName]
+        ,[MappingFloorID]
+        ,[PropertyUsage]
+        ,[RoomNoRule]
+        ,[PropertyRightYears]
+        ,[ElectricityType]
+        ,[WaterType]
+        ,[PropertyManagementFeeDesc]
+        ,[ElevatorNumber]
+        ,[ElevatorRoomNumber]
+        ,[FloorHight]
+        ,[FloorArea]
+        ,[AirConditioningOpenTime]
+        ,[AirFeeDesc]
+        ,[FloorDESC]
+        ,[IsOnlyRent]
+        ,[NoPublic]
+        ,[IsDelete]
+        ,[CreateUserNo]
+        ,[CreateUserName]
+        ,[CreateTime]
+        ,[UpdateUserNo]
+        ,[UpdateUserName]
+        ,[UpdateTime]
+        ,[EstateBusinessType]
+        ,[AirFeeType] from [dbo].[EST_BuildingFloorTemp]
+
+drop table  [dbo].[EST_BuildingFloorTemp]
+
+ALTER PROC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
+ALTER PROC [dbo].[SP_HDC_BATCHADD_BuildingFloor]
