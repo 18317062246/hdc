@@ -305,7 +305,14 @@
                                             </el-col>
                                             <el-col :span="5">
                                                 <el-form-item label="燃气:">
-                                                    <el-input v-model="estateFrom.gasType" placeholder="请输入内容"></el-input>
+                                                    <el-select v-model="estateFrom.gasType" clearable placeholder="请选择">
+                                                        <el-option
+                                                                v-for="item in gasTypes"
+                                                                :key="item.itemID"
+                                                                :label="item.itemName"
+                                                                :value="item.itemName">
+                                                        </el-option>
+                                                    </el-select>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
@@ -397,12 +404,26 @@
                                         <el-row :gutter="20">
                                             <el-col :span="5">
                                                 <el-form-item label="网络:">
-                                                    <el-input v-model="estateFrom.uplinkInfo.network" placeholder="请输入内容"></el-input>
+                                                    <el-select v-model="estateFrom.uplinkInfo.network" clearable placeholder="请选择">
+                                                        <el-option
+                                                                v-for="item in networks"
+                                                                :key="item.itemID"
+                                                                :label="item.itemName"
+                                                                :value="item.itemName">
+                                                        </el-option>
+                                                    </el-select>
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
                                                 <el-form-item label="外墙:">
-                                                    <el-input v-model="estateFrom.uplinkInfo.wallOut" placeholder="请输入内容"></el-input>
+                                                    <el-select v-model="estateFrom.uplinkInfo.wallOut" clearable placeholder="请选择">
+                                                        <el-option
+                                                                v-for="item in wallOuts"
+                                                                :key="item.itemID"
+                                                                :label="item.itemName"
+                                                                :value="item.itemName">
+                                                        </el-option>
+                                                    </el-select>
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="5">
@@ -1284,6 +1305,9 @@
                 ],
                 heatingTypes: [],
                 estateImgTypeOptions: [],
+                networks: [],
+                wallOuts: [],
+                gasTypes: [],
                 stairTypes: [],
                 estateSchools: [],
                 propertyRights: [],
@@ -1562,6 +1586,10 @@
                 // HeatingType	供暖类型
                 searchEnumItemByEnumName('HeatingType').then(res=>{
                     this.heatingTypes =res
+                });
+                // GasType	燃气
+                searchEnumItemByEnumName('GasType').then(res=>{
+                    this.gasTypes =res
                 });
                 // PropertyRight 产权性质
                 searchEnumItemByEnumName('PropertyRight').then(res=>{
@@ -2572,6 +2600,14 @@
                         // AirFeeType 空调计费方式
                         searchEnumItemByEnumName('AirFeeType').then(res=>{
                             this.airFeeTypeOptions =res
+                        });
+                        // Network	网络
+                        searchEnumItemByEnumName('Network').then(res=>{
+                            this.networks =res
+                        });
+                        // WallOut	外墙:
+                        searchEnumItemByEnumName('WallOut').then(res=>{
+                            this.wallOuts =res
                         });
                         break;
                     case 'school':
