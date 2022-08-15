@@ -1558,7 +1558,7 @@
 
                 estateBaseRules: {
                     elevatorNumber: [
-                        {pattern: /^[+]{0,1}(\d+)$/, message: "电梯数量不可为负数", trigger: "blur"}
+                        {pattern: /^[+]{0,1}(\d+)$/, message: "电梯数量只能为正整数", trigger: "blur"}
                     ],
                     landUsage: [
                         {required: true, message: '土地用途为必填项', trigger: 'change'}
