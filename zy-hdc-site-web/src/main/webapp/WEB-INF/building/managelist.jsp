@@ -674,6 +674,24 @@
 
 
                     </script>
+<script type="text/x-jquery-tmpl" class="addBuildingUpdateFloorTmpl">
+                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;">
+
+                                    <div class="addBuildingUpdateFloorDiv">
+                                        <div class="layui-inline propertyUsageNameDiv">
+                                            <p>物业用途</p>
+                                        </div>
+                                        <div class="layui-inline">
+                                            <select class="" name="propertyUsage" lay-verify="required"  id="selectPropertyUsage"  lay-filter="selectPropertyUsage">
+                                                    <option value="">物业用途</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                <div class="addBuildingUpdateFloorSubmit">
+                                    <div name="submitAddBuilding" id="submitAddBuilding" lay-submit lay-filter="submitAddBuilding">保存</div>
+                                </div>
+                            </form>
+</script>
 
 <%--批量新增栋座--%>
 <script type="text/x-jquery-tmpl" class="batchAddBuildingHtmlContentTmpl">
@@ -946,7 +964,7 @@
                                             </div>
                                             <div class="input-single bjlc">
                                             <select class="" name="propertyUsage" lay-verify="required"  id="selectPropertyUsage"  lay-filter="selectPropertyUsage">
-                                                    <option value="">物业类型</option>
+                                                    <option value="">物业用途</option>
                                             </select>
                                             </div>
                                              <div style="display: flex;">

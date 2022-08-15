@@ -33,6 +33,7 @@ $(function () {
             });
         }
         else{
+            isFirstChange=false;
             bindEstate2($("#estateSumo2"),true,null,null,1);
             bindBigEstateAddress($("#detailAddress"));
         }
@@ -92,6 +93,7 @@ $(function () {
     });
 
     $("#estateSumo2").on("change", function(e) {
+        alert(isFirstChange)
         if(isFirstChange===true){
             isFirstChange=false;
         }

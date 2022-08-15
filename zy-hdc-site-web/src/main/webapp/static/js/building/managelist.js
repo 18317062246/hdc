@@ -659,18 +659,21 @@ $(function () {
             })
 
             //搜索房间
+            $(".tableList").off("click", "#tableContentSearch");
             $(".tableList").on("click", "#tableContentSearch", function () {
                 buildingIDRoom = $(this).attr("buildingID");
                 queryRoomInfoList(null, null, renderRoom);
             })
 
             //搜索车位
+            $(".tableList").off("click", "#tableContentSearchCarport");
             $(".tableList").on("click", "#tableContentSearchCarport", function () {
                 buildingIDRoom = $(this).attr("buildingID");
                 queryCarportInfoList(null, null, renderCarport);
             })
 
             //导出房间
+            $(".tableList").off("click", ".exportRoom");
             $(".tableList").on("click", ".exportRoom", function (e) {
                 buildingIDRoom = $(this).attr("buildingID");
                 buttonAjax(e.target, function (callback) {
@@ -1189,10 +1192,12 @@ $(function () {
             layer.close(index);
         })
 
+        $(".popHeader").off("click", "#addBuildingHtmlPic");
         $(".popHeader").on("click", "#addBuildingHtmlPic", function () {
             addBuildingHtmlPic();
         })
 
+        $(".addBuildingHtmlContent").off("click", ".jianhao");
         $(".addBuildingHtmlContent").on("click", ".jianhao", function () {
             $(this).parent().parent().remove();
         })
@@ -1248,9 +1253,6 @@ $(function () {
         layui.use('form', function () {
             var form = layui.form;
             var $ = layui.jquery;
-
-
-
             form.on("submit(saveAddBuildingHtml)", function (data) {
                 console.log(data.field)
                 var arr = Object.entries(data.field).reduce(function (acc, [key, val]) {
@@ -1271,16 +1273,58 @@ $(function () {
                         field.push(obj);
                     }
                 }
+                var flag=false;
+                for (var i = 0; i < field.length; i++){
+
+                    if(field[i]["buildingType"]!="车位"){
+                        flag=true;
+                    }
+                }
+                console.log("flag",flag)
                 console.log(field)
-                buttonConfirmAjax($("#saveAddBuildingHtml"), function (callback) {
-                    ajaxDataResult($, "/building/detail/edit", field, function (data) {
-                        callback(data);
-                        queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
-                        layer.close(index);
+
+                if(flag==false){
+                    buttonConfirmAjax($("#saveAddBuildingHtml"), function (callback) {
+                        ajaxDataResult($, "/building/detail/edit", field, function (data) {
+                            callback(data);
+                            queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                            layer.close(index);
+                            layer.close(index2);
+                        })
                     })
-                })
+                }
+                else{
+                    var index2 = layer.open({
+                        title: "请选择推送给该栋楼层的属性",
+                        type: 1,
+                        skin: 'layui-layer-addBuildingUpdateFloorHtml', //样式类名
+                        anim: 2,
+                        scrollbar: false,
+                        area: ['382px', '225px'],
+                        content: $(".addBuildingUpdateFloorTmpl").html(),
+                        shade: [0.8, '#393D49']
+                    });
+
+                    bindSelectPropertyUsage("propertyUsage");
+
+                    form.on("submit(submitAddBuilding)", function (data) {
+
+                        buttonConfirmAjax($("#saveAddBuildingHtml"), function (callback) {
+                            ajaxDataResult($, "/building/detail/edit", field, function (data) {
+                                callback(data);
+                                queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                                layer.close(index);
+                                layer.close(index2);
+                            })
+                        })
+                        return false;
+                    })
+                    form.render('select');
+                }
                 return false;
             })
+
+
 
             form.render('select'); //刷新select选择框渲染
             form.render('radio');
@@ -1495,6 +1539,7 @@ $(function () {
         }
 
         //编辑楼层
+        $(".tableList").off("click", ".tableEdit1");
         $(".tableList").on("click", ".tableEdit1", function () {
 
             var renderBuildingFloorDetail = function (data) {
@@ -1584,7 +1629,8 @@ $(function () {
         })
 
         //新增楼层
-        $(".addFloor").click(function (e) {
+        $("body").off("click", ".addFloor");
+        $("body").on("click", ".addFloor",function (e) {
             var index = layer.open({
                 title: "新增楼层",
                 type: 1,
@@ -1641,7 +1687,8 @@ $(function () {
         })
 
         //批量编辑楼层
-        $(".batchEdit").click(function (e) {
+        $("body").off("click", ".batchEdit");
+        $("body").on("click", ".batchEdit",function (e) {
             var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseBuildingFloor");
             if(checked==null||checked.length<1){
                 layer.msg("请选择数据(最少勾选一条数据)！")
@@ -1735,7 +1782,8 @@ $(function () {
         })
 
         //批量删除楼层
-        $("#batchDelBuildingFloor").click(function (e) {
+        $("body").off("click", "#batchDelBuildingFloor");
+        $("body").on("click", "#batchDelBuildingFloor",function (e) {
             var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseBuildingFloor");
             cbxButtonAjax(e.target, checked, function (item) {
                 return item.attr("floorID");
@@ -1748,6 +1796,7 @@ $(function () {
         })
 
         //删除楼层
+        $(".tableList").off("click", "#delBuildingFloor");
         $(".tableList").on("click", "#delBuildingFloor", function (e) {
             var floorID = $(this).attr("floorID");
             var ids = [];
@@ -2019,28 +2068,19 @@ var addBuildingHtmlPic = function () {
                 $(this).parent().parent().parent().css("height","140px")
                 console.log("ddd",$(this).parent().parent().next().html())
                 layverify.displayblock2($(this).parent().parent().next());
-
-                //$(this).parent().parent().next().css("display","block")
                 layverify.displaynone2($(this).parent().parent().next().next())
                 layverify.displaynone2($(this).parent().parent().next().next().next())
                 layverify.displaynone2($(this).parent().parent().next().next().next().next())
-                /*$(this).parent().parent().next().next().css("display","none")
-                $(this).parent().parent().next().next().next().css("display","none")
-                $(this).parent().parent().next().next().next().next().css("display","none")*/
                 layverify.addVerifyRequired();
             }
             else{
                 $(this).parent().parent().parent().css("height","238px")
                 layverify.displaynone2($(this).parent().parent().next())
-                //$(this).parent().parent().next().css("display","none")
                 console.log("aaaaaaa1",$(this).parent().parent().next())
                 console.log("aaaaaaa2",$(this).parent().parent().next().next())
                 layverify.displayblock2($(this).parent().parent().next().next());
                 layverify.displayblock2($(this).parent().parent().next().next().next());
                 layverify.displayblock2($(this).parent().parent().next().next().next().next());
-                /*$(this).parent().parent().next().next().css("display","block")
-                $(this).parent().parent().next().next().next().css("display","block")
-                $(this).parent().parent().next().next().next().next().css("display","block")*/
             }
 
         });
