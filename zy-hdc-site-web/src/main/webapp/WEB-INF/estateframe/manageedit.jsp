@@ -289,7 +289,7 @@
 <script type="text/x-jquery-tmpl" id="portConfigurationTmpl">
                                 <div class="layui-inline marginRight">
                                     <p>{{= enumItemName}}</p>
-                                    <input id="portConfiguration{{= enumItemID}}" name="portConfiguration{{= enumItemID}}" type="text" placeholder="" class="layui-input inputWidth"/>
+                                    <input id="portConfiguration{{= enumItemID}}" value="{{= value}}" name="portConfiguration{{= enumItemID}}" type="text" placeholder="" class="layui-input inputWidth"/>
                                 </div>
 </script>
 </html>
