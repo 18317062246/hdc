@@ -637,16 +637,19 @@ public class ConvertUtils {
 
     public static List<EstatePeerCompanyEstatePo> toEstatePeerCompanyEstatePos(List<EnumItemPo> enumItemPosPortConfiguration, List<EnumItemPo> enumItemPosPeerCompanyEstate, List<EstateFrameDetailView.portConfiguration> portConfigurationlist, String estateExpert) {
         List<EstatePeerCompanyEstatePo> estatePeerCompanyEstatePos = new ArrayList<>();
-        ObjectMapper objectMapper = new ObjectMapper();
-        for (EstateFrameDetailView.portConfiguration portConfiguration : portConfigurationlist){
-            EnumItemPo enumItemPo=  enumItemPosPortConfiguration.stream().filter(t-> t.getItemID().equals(portConfiguration.getId())).findFirst().orElse(null);
-            if(enumItemPo!=null){
-                EstatePeerCompanyEstatePo estatePo1 = new EstatePeerCompanyEstatePo();
-                estatePo1.setEnumItemID(enumItemPo.getItemID());
-                estatePo1.setPeerEstate(portConfiguration.getValue());
-                estatePeerCompanyEstatePos.add(estatePo1);
+
+        if(portConfigurationlist!=null){
+            for (EstateFrameDetailView.portConfiguration portConfiguration : portConfigurationlist){
+                EnumItemPo enumItemPo=  enumItemPosPortConfiguration.stream().filter(t-> t.getItemID().equals(portConfiguration.getId())).findFirst().orElse(null);
+                if(enumItemPo!=null){
+                    EstatePeerCompanyEstatePo estatePo1 = new EstatePeerCompanyEstatePo();
+                    estatePo1.setEnumItemID(enumItemPo.getItemID());
+                    estatePo1.setPeerEstate(portConfiguration.getValue());
+                    estatePeerCompanyEstatePos.add(estatePo1);
+                }
             }
         }
+
 /*        if(sinaName!=null){
             EnumItemPo enumItemPo=  enumItemPosPortConfiguration.stream().filter(t-> Objects.equals(t.getItemName(), "新浪")).findFirst().orElse(null);
             if(enumItemPo!=null){

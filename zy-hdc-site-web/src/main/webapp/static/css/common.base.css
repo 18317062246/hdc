@@ -203,6 +203,10 @@ body{
     color:red !important;
 }
 
+.flexStyle{
+    display: flex;
+}
+
 .search-middle{
     background-color: #EE6B6B !important;
     width: 56px !important;

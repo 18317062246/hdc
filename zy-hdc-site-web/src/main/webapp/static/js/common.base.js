@@ -874,7 +874,9 @@ var checkDataFiledDate=function (data,arr) {
 
 var checkDataFiledListNumber=function (data,arr) {
     for (var q in arr){
-        data.field[arr[q]]=[-1]
+        if(!data.field[arr[q]]){
+            data.field[arr[q]]=[-1]
+        }
     }
 }
 

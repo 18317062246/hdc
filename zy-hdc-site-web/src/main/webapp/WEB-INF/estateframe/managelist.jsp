@@ -16,7 +16,7 @@
         <el-container>
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
-                <div class="layui-body layui-form" style="left: 0px">
+                <div class="layui-form">
 
 
                     <div class="font-one">楼盘框架</div>
@@ -220,22 +220,22 @@
 
 <!-- 转移区域 -->
 <script type="text/x-jquery-tmpl" class="transferHtml">
-                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: 35px auto;">
-                                <div style="width: 445px;margin: 0 auto">
-                                    <div style="margin-top: 5px">选中的楼盘转移到</div>
-                                    <div style="display: flex;margin-top: 5px">
-                                        <p style="height: 28px;line-height: 28px; ">请选择</p>
-                                        <div class="layui-inline selects-div-slarge" style="margin-left: 5px" >
+                            <form class="layui-form layui-form-pane" action="" class="transferHtmlForm">
+                                <div class="transferTop">
+                                    <div class="transferTop-div">选中的楼盘转移到</div>
+                                    <div class="transferTop-div">
+                                        <p class="transferTop-p">请选择</p>
+                                        <div class="layui-inline selects-div-slarge"  >
                                             <select class="selects" name="selectSingleGscope" id="selectSingleGscope" lay-verify="required" lay-filter="selectSingleGscope">
                                                 <option value="">板块</option>
                                             </select>
                                         </div>
                                     </div>
-                                    <div style="margin-top: 5px;color: #EE6B6B;">
+                                    <div class="transferTop-div required-fields">
                                         注意：只能够在所属的当前行政区下变更
                                     </div>
                                 </div>
-                                <div  style="display: flex;margin: 20px auto; width: 192px;">
+                                <div  class="transferDown">
                                     <div id="closeBtn" class="closeBtnLarge">取消</div>
                                     <div id="saveBtn"  class="saveBtnLarge" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
                                 </div>

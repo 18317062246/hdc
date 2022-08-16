@@ -15,7 +15,7 @@
         <el-container>
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
-                <div class="layui-body layui-form" style="left: 0px">
+                <div class="layui-form">
 
 
                     <div class="font-one">大盘管理</div>
@@ -102,9 +102,7 @@
                         </div>
                         <table class="layui-table" lay-even lay-skin="nob">
                             <colgroup>
-                                <col width="150">
-                                <col width="200">
-                                <col>
+                                <col width="10">
                             </colgroup>
                             <thead>
                             <tr>

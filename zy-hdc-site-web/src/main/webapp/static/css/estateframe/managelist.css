@@ -358,3 +358,29 @@ body {
     margin-top: 20px;
     margin-left: 500px;
 }
+
+.transferHtmlForm{
+    width: 100%;margin: 35px auto;
+}
+
+.transferTop{
+    width: 445px;margin: 20px auto
+}
+
+.transferDown{
+    display: flex;margin: 25px auto; width: 192px;
+}
+
+/*
+.transferTop div{
+    display: flex;
+    margin-top: 5px
+}*/
+
+.transferTop-div{
+    display: flex;margin-top: 5px
+}
+
+.transferTop-p{
+    height: 28px;line-height: 28px;margin-right:5px
+}

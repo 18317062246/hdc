@@ -340,3 +340,17 @@ body {
     border-radius: 6px;
 }
 
+.divBody{
+    width: 100%;
+}
+
+.widthLeft{
+    width: 120px;
+}
+.widthRight{
+    width: 145px;
+}
+
+.plusLeft{
+    margin-right: 40px;
+}

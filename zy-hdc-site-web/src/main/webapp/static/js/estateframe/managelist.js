@@ -97,7 +97,7 @@ var transfer=function (e) {
         skin: 'layui-layer-transferHtml', //样式类名
         anim: 2,
         scrollbar: false,
-        area: ['600px', '285px'],
+        area: ['600px', '245px'],
         content: $(".transferHtml").html(),
         shade: [0.8, '#393D49'],
     });
