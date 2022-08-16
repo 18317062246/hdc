@@ -2066,23 +2066,19 @@ var addBuildingHtmlPic = function () {
         form.on("radio(buildingType["+radioIndex+"])", function (data) {
             if(data.value=="车位"){
                 $(this).parent().parent().parent().css("height","140px")
-                console.log("ddd",$(this).parent().parent().next().html())
                 layverify.displayblock2($(this).parent().parent().next());
                 layverify.displaynone2($(this).parent().parent().next().next())
                 layverify.displaynone2($(this).parent().parent().next().next().next())
                 layverify.displaynone2($(this).parent().parent().next().next().next().next())
-                layverify.addVerifyRequired();
             }
             else{
                 $(this).parent().parent().parent().css("height","238px")
                 layverify.displaynone2($(this).parent().parent().next())
-                console.log("aaaaaaa1",$(this).parent().parent().next())
-                console.log("aaaaaaa2",$(this).parent().parent().next().next())
                 layverify.displayblock2($(this).parent().parent().next().next());
                 layverify.displayblock2($(this).parent().parent().next().next().next());
                 layverify.displayblock2($(this).parent().parent().next().next().next().next());
             }
-
+            form.render('select');
         });
 
         form.render('select'); //刷新select选择框渲染

@@ -12,6 +12,18 @@ var layverify={
             }
 
         })
+
+        $(obj).find('select').each(function (index,item) {
+            var layVerify=$(item).attr("lay-verify");
+            console.log("bbb",layVerify)
+            if(layVerify!=null){
+                if(layVerify!=='requiredclose'){
+                    $(item).attr("lay-verify",layVerify+"close");
+                }
+
+            }
+
+        })
     },
 
     displayblock2:function (obj) {
@@ -23,6 +35,14 @@ var layverify={
                 $(item).attr("lay-verify",layVerify.replace("close", ""));
             }
 
+        })
+
+        $(obj).find('select').each(function (index,item) {
+            var layVerify=$(item).attr("lay-verify");
+            console.log("ccc",layVerify)
+            if(layVerify!=null){
+                $(item).attr("lay-verify",layVerify.replace("close", ""));
+            }
         })
         $(obj).css("display","block");
     },
