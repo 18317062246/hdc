@@ -40,4 +40,9 @@ public interface IHdcDubboService {
      * 根据楼盘id获取小区图 栋座图
      */
    // HdcApiDataResult<List<HdcEstateImgResponse>> getEstateImg(HdcGetEstateImgReguest request);
+
+    /**
+     * 根据房间标识修改 栋座 楼梯类型 楼层 用电、用水类型
+     **/
+    HdcApiDataResult<Boolean> updateBuildingAndFloorByHouseAPlusId(UpdateBuildingAndFloorByHouseAPlusIdRequest request);
 }

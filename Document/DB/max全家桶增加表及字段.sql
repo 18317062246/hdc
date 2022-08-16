@@ -846,3 +846,7 @@ drop table  [dbo].[EST_BuildingFloorTemp]
 
 ALTER PROC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
 ALTER PROC [dbo].[SP_HDC_BATCHADD_BuildingFloor]
+
+alter table [dbo].[EST_House] alter column [FloorID]  bigint   null;
+
+ALTER TABLE [dbo].[EST_House] ADD  DEFAULT ((0)) FOR [FloorID]

@@ -668,4 +668,7 @@
         </foreach>
         </if>
     </insert>
+    <update id="updateBuildingStairTypeForHouseId" parameterType="com.hdc.entity.po.house.UpdateBuildingAndFloorByHouseAPlusIdPo">
+        update [dbo].[EST_Building] SET StairType=#{stairType} WHERE BuildingID=#{buildingID}
+    </update>
 </mapper>

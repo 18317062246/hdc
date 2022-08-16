@@ -4,6 +4,7 @@ import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
+import com.hdc.entity.po.house.UpdateBuildingAndFloorByHouseAPlusIdPo;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.po.building.*;
 import com.hdc.entity.po.criteria.BuildingByEstatePeerCompanyCriteria;
@@ -35,7 +36,7 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
     @Override
     public BuildingPo insert(BuildingPo t) {
         t.setCreateTime(new Date());
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
         t.setCreateUserName(authorizedUserPo.getUserName());
         t.setCreateUserNo(authorizedUserPo.getUserNo());
         t.setUpdateUserName(authorizedUserPo.getUserName());
@@ -53,7 +54,7 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
 
     @Override
     public Integer updateById(BuildingPo t) {
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
         t.setUpdateUserName(authorizedUserPo.getUserName());
         t.setUpdateUserNo(authorizedUserPo.getUserNo());
         t.setUpdateTime(new Date());
@@ -62,11 +63,9 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
 
     @Override
     public BuildingPo getById(Long buildingId) {
-        BuildingPo po= buildingMapper.getById(buildingId);
-        if(po!=null)
-        {
-            if(po.getRoomNumber()==null)
-            {
+        BuildingPo po = buildingMapper.getById(buildingId);
+        if (po != null) {
+            if (po.getRoomNumber() == null) {
                 po.setRoomNumber(0);
             }
         }
@@ -109,7 +108,7 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
      * 删除栋座
      */
     public Integer deleteBuilding(List<Long> list) {
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
         return buildingMapper.deleteBuilding(list, authorizedUserPo.getUserName(), authorizedUserPo.getUserNo());
     }
 
@@ -214,8 +213,8 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
     /**
      * 批量更新竣工年份
      */
-    public Integer updateCompleteYearByBuildingIds(List<Long> ids, Date completeYear,Boolean denyAdd,Boolean denyDelete) {
-        return buildingMapper.updateCompleteYearByBuildingIds(ids, completeYear,denyAdd,denyDelete);
+    public Integer updateCompleteYearByBuildingIds(List<Long> ids, Date completeYear, Boolean denyAdd, Boolean denyDelete) {
+        return buildingMapper.updateCompleteYearByBuildingIds(ids, completeYear, denyAdd, denyDelete);
     }
 
     /**
@@ -248,4 +247,11 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
         return true;
     }
 
+
+    /**
+     * 根据房间标识修改 栋座 楼梯类型 楼层 用电、用水类型
+     **/
+    public Integer updateBuildingStairTypeForHouseId(UpdateBuildingAndFloorByHouseAPlusIdPo po) {
+        return buildingMapper.updateBuildingStairTypeForHouseId(po);
+    }
 }

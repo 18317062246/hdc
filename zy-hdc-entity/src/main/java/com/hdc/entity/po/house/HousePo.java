@@ -269,5 +269,5 @@ public class HousePo implements Serializable {
     /**
      * 楼层ID
      **/
-    public Integer floorID;
+    public Long floorID;
 }
