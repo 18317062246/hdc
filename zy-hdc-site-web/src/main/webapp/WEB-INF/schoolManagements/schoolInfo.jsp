@@ -139,13 +139,13 @@
                                     <el-input v-model="schoolAddress" placeholder="请输入内容" size="mini"></el-input>
                                 </div>
                                 <div class="els sub">
-                                    <p style="font-size: 12px;">经纬度<span style="color: red;">(必填)</span></p>
+                                    <p style="font-size: 12px;">纬度<span style="color: red;">(必填)</span></p>
                                     <el-input type="number" placeholder="请输入内容" v-model="latitudes" size="mini">
                                         <template slot="append"><a href="http://api.map.baidu.com/lbsapi/getpoint/index.html" target="_blank">获取经纬度</a></template>
                                     </el-input>
                                 </div>
                                 <div class="els sub">
-                                    <p style="font-size: 12px;">经纬度<span style="color: red;">(必填)</span></p>
+                                    <p style="font-size: 12px;">经度<span style="color: red;">(必填)</span></p>
                                     <el-input type="number" placeholder="请输入内容" v-model="longitudes" size="mini">
                                         <template slot="append"><a href="http://api.map.baidu.com/lbsapi/getpoint/index.html" target="_blank">获取经纬度</a></template>
                                     </el-input>
@@ -584,6 +584,18 @@
                 }
                 if(this.featureLabel.indexOf('九年一贯') != -1 && this.featureLabel.indexOf('十二年一贯') != -1){
                     this.$message.error('九年/十二年只能二选一');
+                    return
+                }
+
+                let isLatitudes = new RegExp(/^[+]?((0|[1-8]?[0-9]?)(([.][0-9]{1,6})?)|90(([.][0]{1,6})?))$/,'g');
+                if (!isLatitudes.test(this.latitudes)) {
+                    this.$message.error('请输入正确的纬度');
+                    return
+                }
+
+                let isLongitudes = new RegExp(/^[+]?(((\d|[1-9]\d|1[0-7]\d|0{1,3})\.\d{0,6})|(\d|[1-9]\d|1[0-7]\d|0{1,3})|180\.0{0,6}|180)$/,'g');
+                if (!isLongitudes.test(this.longitudes)) {
+                    this.$message.error('请输入正确的经度');
                     return
                 }
 
