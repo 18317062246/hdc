@@ -2,9 +2,13 @@ var layverify={
     displaynone2:function (obj) {
         $(obj).css("display","none");
         $(obj).find('input').each(function (index,item) {
-            console.log("bbb",$(item).attr("lay-verify"))
-            if($(item).attr("lay-verify")!=null){
-                $(item).attr("lay-verify",$(item).attr("lay-verify")+"close");
+            var layVerify=$(item).attr("lay-verify");
+            console.log("bbb",layVerify)
+            if(layVerify!=null){
+                if(layVerify!=='requiredclose'){
+                    $(item).attr("lay-verify",layVerify+"close");
+                }
+
             }
 
         })
@@ -13,9 +17,10 @@ var layverify={
     displayblock2:function (obj) {
 
         $(obj).find('input').each(function (index,item) {
-            console.log("ccc",$(item).attr("lay-verify"))
-            if($(item).attr("lay-verify")!=null){
-                $(item).attr("lay-verify",$(item).attr("lay-verify").replace("close", ""));
+            var layVerify=$(item).attr("lay-verify");
+            console.log("ccc",layVerify)
+            if(layVerify!=null){
+                $(item).attr("lay-verify",layVerify.replace("close", ""));
             }
 
         })
