@@ -17,7 +17,7 @@ public class BuildingFloorPo implements Serializable {
     /**
      * 栋座楼层ID
      **/
-    public Integer floorID;
+    public Long floorID;
     /**
      * 栋座ID
      **/

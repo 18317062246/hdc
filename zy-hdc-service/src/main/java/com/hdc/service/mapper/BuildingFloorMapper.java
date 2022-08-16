@@ -2,6 +2,7 @@ package com.hdc.service.mapper;
 
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.GenerateBuildingFloorPo;
+import com.hdc.entity.po.house.UpdateBuildingAndFloorByHouseAPlusIdPo;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
 
@@ -12,7 +13,7 @@ import java.util.List;
  * */
 @Repository
 public interface BuildingFloorMapper {
-    Integer insert(BuildingFloorPo t);
+    Long insert(BuildingFloorPo t);
 
     Integer updateById(BuildingFloorPo t);
     Integer updateBatchById(BuildingFloorPo t);
@@ -33,4 +34,6 @@ public interface BuildingFloorMapper {
     List<Integer> batchAdd(GenerateBuildingFloorPo po);
 
     Integer batchAddByBuildingId(@Param("buildingID") Long buildingID);
+
+    Integer  updateBuildingFloorElectricityAndWaterTypeForHouseId(UpdateBuildingAndFloorByHouseAPlusIdPo po);
 }

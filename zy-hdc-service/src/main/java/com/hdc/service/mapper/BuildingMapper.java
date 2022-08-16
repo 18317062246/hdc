@@ -5,6 +5,7 @@ import com.hdc.entity.po.building.*;
 import com.hdc.entity.po.criteria.BuildingByEstatePeerCompanyCriteria;
 import com.hdc.entity.po.criteria.BuildingCriteria;
 import com.hdc.entity.po.enumItem.EnumItemPo;
+import com.hdc.entity.po.house.UpdateBuildingAndFloorByHouseAPlusIdPo;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
 
@@ -127,4 +128,7 @@ public interface BuildingMapper {
      * 批量插入栋座信息
      */
     Integer batchInsert(@Param("buildings") List<BuildingPo> buildings, @Param("ormBuildings") List<ORMBuildingID> buildingIDS);
+
+
+    Integer  updateBuildingStairTypeForHouseId(UpdateBuildingAndFloorByHouseAPlusIdPo po);
 }

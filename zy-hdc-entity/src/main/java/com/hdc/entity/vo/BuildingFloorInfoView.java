@@ -8,13 +8,13 @@ import java.io.Serializable;
 @Data
 @NoArgsConstructor
 public class BuildingFloorInfoView implements Serializable {
-    public BuildingFloorInfoView(Integer _floorID, String _floor,String _propertyUsage){
+    public BuildingFloorInfoView(Long _floorID, String _floor,String _propertyUsage){
         floor=_floor;
         propertyUsage=_propertyUsage;
         floorID=_floorID;
     }
 
-    private Integer floorID;
+    private Long floorID;
 
     private String floor;
 

@@ -2,6 +2,7 @@ package com.hdc.service.dao.estate;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
+import com.hdc.entity.po.house.UpdateBuildingAndFloorByHouseAPlusIdPo;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.GenerateBuildingFloorPo;
@@ -22,38 +23,39 @@ public class BuildingFloorDao implements IBaseDao<BuildingFloorPo, Integer> {
 
     @Override
     public BuildingFloorPo insert(BuildingFloorPo t) {
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
         t.setUpdateUserNo(authorizedUserPo.getUserNo());
         t.setUpdateUserName(authorizedUserPo.getUserName());
-        Integer id = buildingFloorMapper.insert(t);
+        Long id = buildingFloorMapper.insert(t);
         t.setFloorID(id);
         return t;
     }
 
     public List<Integer> batchAdd(GenerateBuildingFloorPo t) {
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
         t.setUpdateUserNo(authorizedUserPo.getUserNo());
         t.setUpdateUserName(authorizedUserPo.getUserName());
         return buildingFloorMapper.batchAdd(t);
     }
+
     @Override
     public Integer markForDelete(Integer integer) {
         return null;
     }
 
     public Integer deleteForIds(List<Integer> integer) {
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
         return buildingFloorMapper.deleteForIds(integer, authorizedUserPo.getUserNo(), authorizedUserPo.getUserName());
     }
 
     public Integer deleteForBuildingId(Long integer) {
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
         return buildingFloorMapper.deleteForBuildingId(integer, authorizedUserPo.getUserNo(), authorizedUserPo.getUserName());
     }
 
     @Override
     public Integer updateById(BuildingFloorPo t) {
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
         t.setUpdateUserNo(authorizedUserPo.getUserNo());
         t.setUpdateUserName(authorizedUserPo.getUserName());
         return buildingFloorMapper.updateById(t);
@@ -62,9 +64,9 @@ public class BuildingFloorDao implements IBaseDao<BuildingFloorPo, Integer> {
     @Override
     public BuildingFloorPo getById(Integer integer) {
 
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
-        String name=authorizedUserPo.getUserNo();
-        String names=authorizedUserPo.getUserName();
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
+        String name = authorizedUserPo.getUserNo();
+        String names = authorizedUserPo.getUserName();
         return buildingFloorMapper.getById(integer);
     }
 
@@ -83,10 +85,15 @@ public class BuildingFloorDao implements IBaseDao<BuildingFloorPo, Integer> {
     public BuildingFloorPo getBuildingFloorByFloorName(Long buildingID, String floorName) {
         return buildingFloorMapper.getBuildingFloorByFloorName(buildingID, floorName);
     }
+
     public Integer updateBatchById(BuildingFloorPo t) {
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
         t.setUpdateUserNo(authorizedUserPo.getUserNo());
         t.setUpdateUserName(authorizedUserPo.getUserName());
         return buildingFloorMapper.updateBatchById(t);
+    }
+
+    public Integer updateBuildingFloorElectricityAndWaterTypeForHouseId(UpdateBuildingAndFloorByHouseAPlusIdPo po) {
+        return buildingFloorMapper.updateBuildingFloorElectricityAndWaterTypeForHouseId(po);
     }
 }

@@ -105,7 +105,7 @@
         </if>
         @EstateBusinessType=#{estateBusinessType}
     </sql>
-    <select id="insert" parameterType="com.hdc.entity.po.building.BuildingFloorPo" resultType="java.lang.Integer">
+    <select id="insert" parameterType="com.hdc.entity.po.building.BuildingFloorPo" resultType="java.lang.Long">
         EXEC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
         @OperationType = 'ADD',
         @FloorName=#{floorName},
@@ -188,4 +188,7 @@
         EXEC [dbo].[SP_HDC_BATCHADD_BuildingFloor]
         @BuildingID = #{buildingID}
     </select>
+    <update id="updateBuildingFloorElectricityAndWaterTypeForHouseId" parameterType="com.hdc.entity.po.house.UpdateBuildingAndFloorByHouseAPlusIdPo">
+        UPDATE [dbo].[EST_BuildingFloor] SET ElectricityType=#{electricityType},WaterType=#{waterType} WHERE FloorID=#{floorID}
+    </update>
 </mapper>

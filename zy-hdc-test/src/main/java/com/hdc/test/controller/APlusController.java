@@ -1,6 +1,7 @@
 package com.hdc.test.controller;
 
 import com.hdc.apidubbo.dto.request.HdcHouseTypeImgReguest;
+import com.hdc.apidubbo.dto.request.UpdateBuildingAndFloorByHouseAPlusIdRequest;
 import com.hdc.apidubbo.dto.response.HdcApiDataResult;
 import com.hdc.apidubbo.dto.response.HdcHouseTypeImgThirdResponse;
 import com.hdc.apidubbo.entity.Constants;
@@ -20,6 +21,16 @@ public class APlusController {
     @DubboReference(interfaceClass = IHdcDubboService.class, registry = Constants.DUBBO_HDC)
     private IHdcDubboService iHdcDubboService;
 
+    @RequestMapping("/updateBulideing")
+    public void updateBulideing() {
+        UpdateBuildingAndFloorByHouseAPlusIdRequest request = new UpdateBuildingAndFloorByHouseAPlusIdRequest();
+        request.setHouseAPlusId("182A5E52-9D3A-416C-8A14-63EE4D01894A");
+        request.setStairType("电梯");
+        request.setElectricityType("商电");
+        request.setWaterType("民水");
+        HdcApiDataResult<Boolean> result = iHdcDubboService.updateBuildingAndFloorByHouseAPlusId(request);
+        System.out.println("返回结果：" + result.getResultNo() + result.getResult());
+    }
 
     @RequestMapping("/houseTypeImg")
     public void houseTypeImg() {

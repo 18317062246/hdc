@@ -22,13 +22,11 @@ import com.hdc.entity.po.enumItem.ORMEnumItemIDPo;
 import com.hdc.entity.po.estate.EstateImgPo;
 import com.hdc.entity.po.estate.EstateMappingPlusIDPo;
 import com.hdc.entity.po.estate.EstatePo;
-import com.hdc.entity.po.house.BatchUpdateHousePo;
-import com.hdc.entity.po.house.HousePo;
-import com.hdc.entity.po.house.HouseTypeImgPo;
-import com.hdc.entity.po.house.ORMHouseIDPo;
+import com.hdc.entity.po.house.*;
 import com.hdc.service.dao.baseInfo.EnumItemDao;
 import com.hdc.service.dao.baseInfo.RecycleBinDao;
 import com.hdc.service.dao.estate.BuildingDao;
+import com.hdc.service.dao.estate.BuildingFloorDao;
 import com.hdc.service.dao.estate.EstateDao;
 import com.hdc.service.dao.estate.HouseDao;
 import com.hdc.service.service.baseInfo.OperationLogService;
@@ -59,6 +57,8 @@ public class HdcService {
     @Autowired
     private BuildingDao buildingDao;
     @Autowired
+    private BuildingFloorDao buildingFloorDao;
+    @Autowired
     private EstateDao estateDao;
     @Autowired
     private RecycleBinDao recycleBinDao;
@@ -79,8 +79,8 @@ public class HdcService {
             if (request.getModel() == null || StringUtils.isEmpty(request.getBuildingKeyId()) || StringUtils.isEmpty(request.getModel().getRoomNo())) {
                 return HdcApiDataResult.Fail(0x00000001, "房间请求参数错误!", "00000000-0000-0000-0000-000000000000");
             }
-            LoginUserRpcDto loginUserRpcDto= authUserUtils.getAplusUserInfo(request.getAToken());
-            if (loginUserRpcDto==null) {
+            LoginUserRpcDto loginUserRpcDto = authUserUtils.getAplusUserInfo(request.getAToken());
+            if (loginUserRpcDto == null) {
                 return HdcApiDataResult.Fail(0x00000001, "A+ Token 无效!", "00000000-0000-0000-0000-000000000000");
             }
             HousePo dto = new HousePo();
@@ -161,7 +161,7 @@ public class HdcService {
             //写日志
             String logDetail = String.format("A+ 新增%s-%s-%s房间%s。", estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), dto.getRoomNo());
             if (result.getHouseID() != null && result.getHouseID() > 0) {
-                operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Add,loginUserRpcDto.getEmployeeName(), logDetail);
+                operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Add, loginUserRpcDto.getEmployeeName(), logDetail);
 
                 ORMHouseIDPo houseKeyId = houseDao.getORMHouseAPlusID(result.getHouseID());
                 if (houseKeyId != null) {
@@ -183,8 +183,8 @@ public class HdcService {
             if (StringUtils.isEmpty(request.getAToken())) {
                 return HdcApiDataResult.Fail(0x00000001, "A+ Token不能为空!", false);
             }
-            LoginUserRpcDto loginUserRpcDto= authUserUtils.getAplusUserInfo(request.getAToken());
-            if (loginUserRpcDto==null) {
+            LoginUserRpcDto loginUserRpcDto = authUserUtils.getAplusUserInfo(request.getAToken());
+            if (loginUserRpcDto == null) {
                 return HdcApiDataResult.Fail(0x00000001, "A+ Token 无效!", false);
             }
             if (CollectionUtils.isEmpty(request.getHouseKeyIds())) {
@@ -236,8 +236,8 @@ public class HdcService {
             if (StringUtils.isEmpty(request.getAToken())) {
                 return HdcApiDataResult.Fail(0x00000001, "A+ Token不能为空!", false);
             }
-            LoginUserRpcDto loginUserRpcDto= authUserUtils.getAplusUserInfo(request.getAToken());
-            if (loginUserRpcDto==null) {
+            LoginUserRpcDto loginUserRpcDto = authUserUtils.getAplusUserInfo(request.getAToken());
+            if (loginUserRpcDto == null) {
                 return HdcApiDataResult.Fail(0x00000001, "A+ Token 无效!", false);
             }
             if (StringUtils.isEmpty(request.getHouseKeyId()) || StringUtils.isEmpty(request.getDirectionKeyId())) {
@@ -298,8 +298,8 @@ public class HdcService {
             if (StringUtils.isEmpty(request.getAToken())) {
                 return HdcApiDataResult.Fail(0x00000001, "A+ Token不能为空!", false);
             }
-            LoginUserRpcDto loginUserRpcDto= authUserUtils.getAplusUserInfo(request.getAToken());
-            if (loginUserRpcDto==null) {
+            LoginUserRpcDto loginUserRpcDto = authUserUtils.getAplusUserInfo(request.getAToken());
+            if (loginUserRpcDto == null) {
                 return HdcApiDataResult.Fail(0x00000001, "A+ Token 无效!", false);
             }
             if (StringUtils.isEmpty(request.getHouseKeyId()) || request.getBuildingArea() == null) {
@@ -394,5 +394,55 @@ public class HdcService {
             log.error(ex.getMessage() + "Json:" + JSONObject.toJSONString(request));
             return HdcApiDataResult.Fail(HdcResultCode.Fail.getCode(), ex.getMessage(), null);
         }
+    }
+
+    /**
+     * 根据房间标识修改 栋座 楼梯类型 楼层 用电、用水类型
+     **/
+    public HdcApiDataResult<Boolean> updateBuildingAndFloorByHouseAPlusId(UpdateBuildingAndFloorByHouseAPlusIdRequest request) {
+        ORMHouseIDPo ormHouseId = houseDao.getOrmHouseId(request.getHouseAPlusId());
+        if (ormHouseId == null) {
+            return HdcApiDataResult.Fail(0x00000014, "找不到A+中对应的房间！", false);
+        }
+        HousePo housePo = houseDao.getById(ormHouseId.getHouseID());
+        if (housePo == null) {
+            return HdcApiDataResult.Fail(0x00000014, "找不到A+中对应的房间！", false);
+        }
+        if (StringUtils.isEmpty(request.getStairType())) {
+            request.setStairType(null);
+        }
+        if (StringUtils.isEmpty(request.getElectricityType())) {
+            request.setElectricityType(null);
+        }
+        if (StringUtils.isEmpty(request.getWaterType())) {
+            request.setWaterType(null);
+        }
+        UpdateBuildingAndFloorByHouseAPlusIdPo po = new UpdateBuildingAndFloorByHouseAPlusIdPo();
+        BeanUtils.copyProperties(request, po);
+        po.setFloorID(housePo.getFloorID());
+        po.setBuildingID(housePo.getBuildingID());
+        if (po.getFloorID() != null && po.getFloorID() > 0
+                && !StringUtils.isEmpty(po.getElectricityType())
+                && !StringUtils.isEmpty(po.getWaterType())) {
+            buildingFloorDao.updateBuildingFloorElectricityAndWaterTypeForHouseId(po);
+        }
+        if (po.getBuildingID() != null && po.getBuildingID() > 0) {
+            if (!StringUtils.isEmpty(request.getStairType())) {
+                EnumItemCriteria enumItemCriteria = new EnumItemCriteria();
+                enumItemCriteria.setEnumName(HDCEnumConstants.STAIR_TYPE);
+                List<EnumItemPo> listEnumItem = enumItemDao.searchByCriteria(enumItemCriteria);
+                List<Integer> enumItems = listEnumItem.stream()
+                        .filter((x) -> x.getItemName().equals(request.getStairType()))
+                        .map((y) -> y.getItemID())
+                        .collect(Collectors.toList());
+                if (!CollectionUtils.isEmpty(enumItems)) {
+                    po.setStairType(enumItems.get(0));
+                }
+            }
+            if (po.getStairType() != null && po.getStairType() > 0) {
+                buildingDao.updateBuildingStairTypeForHouseId(po);
+            }
+        }
+        return HdcApiDataResult.Success(true);
     }
 }
