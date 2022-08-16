@@ -166,16 +166,22 @@
                                 </div>
                                 <div class="els sub">
                                     <p style="font-size: 12px;">入学积分</p>
-                                    <el-input type="textarea"
-                                              autosize
-                                              v-model="enrollmentScore" placeholder="请输入内容" size="mini">
-                                        <el-select v-model="enrollmentYear" slot="prepend" placeholder="2020" size="mini">
-                                            <el-option label="2020" value="2020"></el-option>
-                                            <el-option label="2021" value="2021"></el-option>
-                                            <el-option label="2022" value="2022"></el-option>
-                                            <el-option label="2023" value="2023"></el-option>
+                                    <div style="display: flex">
+                                        <el-select v-model="enrollmentYear" placeholder="请选择" size="mini">
+                                            <el-option
+                                                    v-for="item in enrollmentYears"
+                                                    :key="item"
+                                                    :label="item"
+                                                    :value="item">
+                                            </el-option>
                                         </el-select>
-                                    </el-input>
+                                        <el-input type="textarea" style="margin-left: 10px"
+                                                  autosize
+                                                  v-model="enrollmentScore"
+                                                  placeholder="请输入内容"
+                                                  size="mini">
+                                        </el-input>
+                                    </div>
                                 </div>
                                 <div class="els sub">
                                     <p style="font-size: 12px;">排序分</p>
@@ -342,6 +348,7 @@
             return {
                 cityID:'${cityID}',
                 districts:[],
+                enrollmentYears:[],
                 gscopes:[],
                 propertys:[],
                 schoolGrades:[],
@@ -381,12 +388,23 @@
             this.initSelect3();
             this.initSelect4();
             this.initSelect5();
+            this.initEnrollmentYears();
             getNavigationForAPlus().then(res=>{
                 this.menus =res
             });
         },
 
         methods: {
+            initEnrollmentYears() {
+                const timeOne = new Date()
+                const yearReduce = timeOne.getFullYear() - 1
+                const year = timeOne.getFullYear()
+                const yearAdd = timeOne.getFullYear() + 1
+                this.enrollmentYears.push(yearReduce)
+                this.enrollmentYears.push(year)
+                this.enrollmentYears.push(yearAdd)
+            },
+
             initSelect1(){
                 // 发ajax请求，用以获取数据
                 const url = '/dictionarymanage/district/getAllDistrict';

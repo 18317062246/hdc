@@ -89,8 +89,6 @@
                                     <el-input v-model="schoolShortName" placeholder="请输入内容" size="mini"></el-input>
                                 </div>
                             </div>
-
-
                             <div style="width: 100%;">
                                 <div class="els sub">
                                     <p style="font-size: 12px;">行政区<span style="color: red;">(必填)</span></p>
@@ -157,7 +155,7 @@
                                 </div>
                             </div>
 
-                            <div style="width: 100%;">
+                            <div style="width: 100%; display: flex">
                                 <div class="els sub">
                                     <p style="font-size: 12px;">学校类型<span style="color: red;">(必填)</span></p>
                                     <el-select v-model="schoolType" placeholder="请选择" size="mini">
@@ -171,16 +169,22 @@
                                 </div>
                                 <div class="els sub">
                                     <p style="font-size: 12px;">入学积分</p>
-                                    <el-input type="textarea"
-                                              autosize
-                                              v-model="enrollmentScore" placeholder="请输入内容" size="mini">
-                                    <el-select v-model="enrollmentYear" slot="prepend" placeholder="" size="mini">
-                                        <el-option label="2020" value="2020"></el-option>
-                                        <el-option label="2021" value="2021"></el-option>
-                                        <el-option label="2022" value="2022"></el-option>
-                                        <el-option label="2023" value="2023"></el-option>
-                                    </el-select>
-                                    </el-input>
+                                    <div style="display: flex">
+                                        <el-select v-model="enrollmentYear" placeholder="请选择" size="mini">
+                                            <el-option
+                                                    v-for="item in enrollmentYears"
+                                                    :key="item"
+                                                    :label="item"
+                                                    :value="item">
+                                            </el-option>
+                                        </el-select>
+                                        <el-input type="textarea" style="margin-left: 10px"
+                                                  autosize
+                                                  v-model="enrollmentScore"
+                                                  placeholder="请输入内容"
+                                                  size="mini">
+                                        </el-input>
+                                    </div>
                                 </div>
                                 <div class="els sub">
                                     <p style="font-size: 12px;">排序分</p>
@@ -371,6 +375,7 @@
                 districts:[],
                 gscopes:[],
                 propertys:[],
+                enrollmentYears:[],
                 schoolGrades:[],
                 schoolTypes:[],
                 schoolName:'${data.schoolName}',
@@ -410,6 +415,7 @@
             this.initSelect3();
             this.initSelect4();
             this.initSelect5();
+            this.initEnrollmentYears();
             this.featureLabel = dataSplit();
             this.getEstate();
             // this.remoteEstateMethod('#');
@@ -468,6 +474,15 @@
                 } else {
                     this.estateOptions = [];
                 }
+            },
+            initEnrollmentYears() {
+                const timeOne = new Date()
+                const yearReduce = timeOne.getFullYear() - 1
+                const year = timeOne.getFullYear()
+                const yearAdd = timeOne.getFullYear() + 1
+                this.enrollmentYears.push(yearReduce)
+                this.enrollmentYears.push(year)
+                this.enrollmentYears.push(yearAdd)
             },
             initSelect1(){
                 // 发ajax请求，用以获取数据
