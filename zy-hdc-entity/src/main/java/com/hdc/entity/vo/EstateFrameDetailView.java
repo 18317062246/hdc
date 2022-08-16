@@ -169,4 +169,12 @@ public class EstateFrameDetailView {
     public String shopZoneName;
 
     private Integer floorHeightType;
+
+    private List<portConfiguration> portConfigurationlist;
+
+    @Data
+    public static class portConfiguration{
+        private Integer id;
+        private String value;
+    }
 }

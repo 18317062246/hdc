@@ -317,7 +317,7 @@ body {
     margin-top: 8px !important;
     margin-right: 12px !important;
 }
-.saveBtn {
+/*.saveBtn {
     display: block;
     width: 92px;
     height: 40px;
@@ -330,8 +330,8 @@ body {
     margin: 0 auto;
     margin-top: 20px;
     cursor: pointer;
-}
-.saveBtn2 {
+}*/
+.saveBtn {
     display: block;
     width: 92px;
     height: 40px;
@@ -417,15 +417,16 @@ body {
     display: flex;
     width: 103px;
 }
-.main-content-two {
-    width: calc(105% - 81px);
-    height: 180px;
+.main-content-down {
+    width: auto;
+    height: 100%;
     background-color: #fff;
     border-radius: 6px;
     margin-top: 10px;
     margin-left: 10px;
+    margin-right: 10px;
 }
-.main-content-two span {
+.main-content-down span {
     display: inline-block;
     font-size: 14px;
     color: #333333;
@@ -433,17 +434,17 @@ body {
     margin-top: 20px;
     margin-left: 20px;
 }
-.main-content-two hr {
+.main-content-down hr {
     margin-left: 20px;
     margin-right: 20px;
     color: #E0E0E0;
 }
-.main-content-two input {
+.main-content-down input {
     border-radius: 6px;
     margin-top: 6px;
     margin-left: 3px;
 }
-.main-content-two p {
+.main-content-down p {
     margin-left: 3px;
 }
 .searchVillage {

@@ -99,13 +99,13 @@ public class EstateFrameService {
         SearchEnumItemRequest searchEnumItemRequest=new SearchEnumItemRequest();
         searchEnumItemRequest.setIsShow(true);
         searchEnumItemRequest.setEnumName("PortConfiguration");
-        PagingResult<EnumItemPo> pcEnumItemPosDataResult= dictionaryService.queryEnumItemPosNew(searchEnumItemRequest);
+        PagingResult<EnumItemPo> portConfigurationEnumItemPosDataResult= dictionaryService.queryEnumItemPosNew(searchEnumItemRequest);
 
         SearchEnumItemRequest searchEnumItemRequest2=new SearchEnumItemRequest();
         searchEnumItemRequest2.setIsShow(true);
         searchEnumItemRequest2.setEnumName("PeerCompanyEstate");
-        PagingResult<EnumItemPo> pcEnumItemPosDataResult2= dictionaryService.queryEnumItemPosNew(searchEnumItemRequest2);
-        if(puEnumItemPosDataResult.getResultNo()==0&&pcEnumItemPosDataResult.getResultNo()==0&&pcEnumItemPosDataResult2.getResultNo()==0) {
+        PagingResult<EnumItemPo> peerCompanyEstateEnumItemPosDataResult= dictionaryService.queryEnumItemPosNew(searchEnumItemRequest2);
+        if(puEnumItemPosDataResult.getResultNo()==0&&portConfigurationEnumItemPosDataResult.getResultNo()==0&&peerCompanyEstateEnumItemPosDataResult.getResultNo()==0) {
             EstatePo estatePo = new EstatePo();
             if (view.getEstateID() != null && view.getEstateID() > 0) {
                 DataResult<EstatePo> estatePoDataResult = new DataResult<>();
@@ -156,8 +156,8 @@ public class EstateFrameService {
             estatePo.setShowInWeb(view.getCbx5()==null?estatePo.getShowInWeb():ConvertUtils.StringToBool(view.getCbx5()));
             //estatePo.setNoPublic(view.getCbx6()==null?estatePo.getNoPublic():ConvertUtils.StringToBool(view.getCbx6()));
 
-            List<EstatePeerCompanyEstatePo> estatePeerCompanyEstatePos= ConvertUtils.toEstatePeerCompanyEstatePos(pcEnumItemPosDataResult.getData(), pcEnumItemPosDataResult2.getData(), view.getSinaName(), view.getSofangName(), view.getAnjukeName(), view.getEstateExpert());
-            estatePo.setEstatePeerCompanyEstates((view.getSinaName()==null&&view.getSofangName()==null&&view.getAnjukeName()==null&&view.getEstateExpert()==null)?estatePo.getEstatePeerCompanyEstates():estatePeerCompanyEstatePos);
+            List<EstatePeerCompanyEstatePo> estatePeerCompanyEstatePos= ConvertUtils.toEstatePeerCompanyEstatePos(portConfigurationEnumItemPosDataResult.getData(), peerCompanyEstateEnumItemPosDataResult.getData(), view.getPortConfigurationlist(), view.getEstateExpert());
+            estatePo.setEstatePeerCompanyEstates((view.getPortConfigurationlist()==null)?estatePo.getEstatePeerCompanyEstates():estatePeerCompanyEstatePos);
             estatePo.setEstateBusinessType(0);
             estatePo.setDetailAddress(view.getDetailAddress()==null?estatePo.getDetailAddress():view.getDetailAddress());
             estatePo.setSubEstateIds(view.getSubEstateIds()==null?estatePo.getSubEstateIds():ConvertUtils.SetNull(view.getSubEstateIds()));

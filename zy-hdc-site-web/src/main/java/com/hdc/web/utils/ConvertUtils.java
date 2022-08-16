@@ -314,13 +314,30 @@ public class ConvertUtils {
             view.setCbx4(BoolToCheckBoxString(model.getIsOnlyRent()) );
             view.setCbx5(BoolToCheckBoxString(model.getShowInWeb()) );
             view.setCbx6(BoolToCheckBoxString(model.getNoPublic()) );
-            view.setSinaName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"新浪"));
+/*            view.setSinaName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"新浪"));
             view.setSofangName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"搜房"));
-            view.setAnjukeName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"安居客"));
+            view.setAnjukeName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"安居客"));*/
+
+            List<EstateFrameDetailView.portConfiguration> portConfigurationlist=new ArrayList<>();
+            String estateExpert="";
+            if(model.getEstatePeerCompanyEstates()!=null){
+                for (EstatePeerCompanyEstatePo estatePeerCompanyEstatePo : model.getEstatePeerCompanyEstates()){
+                    if("链家".equals(estatePeerCompanyEstatePo.getItemName())){
+                        estateExpert=estatePeerCompanyEstatePo.getPeerEstate();
+                    }
+                    else {
+                        EstateFrameDetailView.portConfiguration portConfiguration=new EstateFrameDetailView.portConfiguration();
+                        portConfiguration.setId(estatePeerCompanyEstatePo.getEnumItemID());
+                        portConfiguration.setValue(estatePeerCompanyEstatePo.getPeerEstate());
+                        portConfigurationlist.add(portConfiguration);
+                    }
+                }
+            }
+            view.setPortConfigurationlist(portConfigurationlist);
             view.setWebEstateName(model.getEstateWebName());
             view.setRoomNoRule(model.getRoomNoRule());
             view.setAvgPrice(model.getAvgPrice());
-            view.setEstateExpert(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"链家"));
+            view.setEstateExpert(estateExpert);
             view.setSubEstateIds(model.getSubEstateInfo()==null?null:model.getSubEstateInfo().stream().map(t->t.estateID).collect(Collectors.toList()));
             view.setSubEstateInfo(model.getSubEstateInfo());
             view.setFloorHeightType(model.getFloorHeightType());
@@ -618,11 +635,20 @@ public class ConvertUtils {
     }
 
 
-    public static List<EstatePeerCompanyEstatePo> toEstatePeerCompanyEstatePos(List<EnumItemPo> enumItemPos,List<EnumItemPo> enumItemPos2,  String sinaName, String sofangName, String anjukeName,String estateExpert) {
+    public static List<EstatePeerCompanyEstatePo> toEstatePeerCompanyEstatePos(List<EnumItemPo> enumItemPosPortConfiguration, List<EnumItemPo> enumItemPosPeerCompanyEstate, List<EstateFrameDetailView.portConfiguration> portConfigurationlist, String estateExpert) {
         List<EstatePeerCompanyEstatePo> estatePeerCompanyEstatePos = new ArrayList<>();
         ObjectMapper objectMapper = new ObjectMapper();
-        if(sinaName!=null){
-            EnumItemPo enumItemPo=  enumItemPos.stream().filter(t-> Objects.equals(t.getItemName(), "新浪")).findFirst().orElse(null);
+        for (EstateFrameDetailView.portConfiguration portConfiguration : portConfigurationlist){
+            EnumItemPo enumItemPo=  enumItemPosPortConfiguration.stream().filter(t-> t.getItemID().equals(portConfiguration.getId())).findFirst().orElse(null);
+            if(enumItemPo!=null){
+                EstatePeerCompanyEstatePo estatePo1 = new EstatePeerCompanyEstatePo();
+                estatePo1.setEnumItemID(enumItemPo.getItemID());
+                estatePo1.setPeerEstate(portConfiguration.getValue());
+                estatePeerCompanyEstatePos.add(estatePo1);
+            }
+        }
+/*        if(sinaName!=null){
+            EnumItemPo enumItemPo=  enumItemPosPortConfiguration.stream().filter(t-> Objects.equals(t.getItemName(), "新浪")).findFirst().orElse(null);
             if(enumItemPo!=null){
                 EstatePeerCompanyEstatePo estatePo1 = new EstatePeerCompanyEstatePo();
                 estatePo1.setEnumItemID(enumItemPo.getItemID());
@@ -633,7 +659,7 @@ public class ConvertUtils {
         }
 
         if(sofangName!=null){
-            EnumItemPo enumItemPo=  enumItemPos.stream().filter(t-> Objects.equals(t.getItemName(), "搜房")).findFirst().orElse(null);
+            EnumItemPo enumItemPo=  enumItemPosPortConfiguration.stream().filter(t-> Objects.equals(t.getItemName(), "搜房")).findFirst().orElse(null);
             if(enumItemPo!=null) {
                 EstatePeerCompanyEstatePo estatePo2 = new EstatePeerCompanyEstatePo();
                 estatePo2.setEnumItemID(enumItemPo.getItemID());
@@ -643,17 +669,17 @@ public class ConvertUtils {
         }
 
         if(anjukeName!=null){
-            EnumItemPo enumItemPo=  enumItemPos.stream().filter(t-> Objects.equals(t.getItemName(), "安居客")).findFirst().orElse(null);
+            EnumItemPo enumItemPo=  enumItemPosPortConfiguration.stream().filter(t-> Objects.equals(t.getItemName(), "安居客")).findFirst().orElse(null);
             if(enumItemPo!=null) {
                 EstatePeerCompanyEstatePo estatePo3 = new EstatePeerCompanyEstatePo();
                 estatePo3.setEnumItemID(enumItemPo.getItemID());
                 estatePo3.setPeerEstate(anjukeName);
                 estatePeerCompanyEstatePos.add(estatePo3);
             }
-        }
+        }*/
 
         if(estateExpert!=null){
-            EnumItemPo enumItemPo=  enumItemPos2.stream().filter(t-> Objects.equals(t.getItemName(), "链家")).findFirst().orElse(null);
+            EnumItemPo enumItemPo=  enumItemPosPeerCompanyEstate.stream().filter(t-> Objects.equals(t.getItemName(), "链家")).findFirst().orElse(null);
             if(enumItemPo!=null) {
                 EstatePeerCompanyEstatePo estatePo4 = new EstatePeerCompanyEstatePo();
                 estatePo4.setEnumItemID(enumItemPo.getItemID());

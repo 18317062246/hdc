@@ -210,12 +210,12 @@
                             </div>
                         </div>
 
-                        <div class="main-content-two">
+                        <div class="main-content-down">
                             <span>端口房源对应名称</span>
                             <a class="searchVillage" href="/hdc/estateframe/village/search" target="_blank">查询磐石小区</a>
                             <hr>
-                            <div class="layui-inline marginLeftTop">
-                                <div class="layui-inline marginRight">
+                            <div id="portConfigurationHtml" class="layui-inline marginLeftTop">
+<%--                                <div class="layui-inline marginRight">
                                     <p>新浪</p>
                                     <input id="sinaName" name="sinaName" type="text" placeholder="" class="layui-input inputWidth"/>
                                 </div>
@@ -226,9 +226,9 @@
                                 <div class="layui-inline marginRight">
                                     <p>安居客</p>
                                     <input id="anjukeName" name="anjukeName" type="text" placeholder="" class="layui-input inputWidth"/>
-                                </div>
+                                </div>--%>
                             </div>
-                            <div class="saveBtn2" name="manageEdit" id="manageEdit" lay-submit lay-filter="manageEdit">保存</div>
+                            <div class="saveBtn" name="manageEdit" id="manageEdit" lay-submit lay-filter="manageEdit">保存</div>
                         </div>
 
                     </form>
@@ -284,5 +284,12 @@
                                         </div>
                                         <div class="plus" onclick="reduceEstateAlias(this)" >-</div>
                                     </div>
+</script>
+
+<script type="text/x-jquery-tmpl" id="portConfigurationTmpl">
+                                <div class="layui-inline marginRight">
+                                    <p>{{= enumItemName}}</p>
+                                    <input id="portConfiguration{{= enumItemID}}" value="{{= value}}" name="portConfiguration{{= enumItemID}}" type="text" placeholder="" class="layui-input inputWidth"/>
+                                </div>
 </script>
 </html>

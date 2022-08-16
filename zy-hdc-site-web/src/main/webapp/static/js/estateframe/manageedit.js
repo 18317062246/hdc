@@ -9,6 +9,8 @@ $(function () {
     var estateID = getQueryString("estateID");
     var bigestateID = getQueryString("bigestateID");
     bindRoomNoRule("roomNoRule");
+
+
     if (estateID != null) {
         queryEstateFrameDetail(estateID, function (dataEstateFrameDetail) {
             if(!!dataEstateFrameDetail.result.parentEstateID){
@@ -23,6 +25,7 @@ $(function () {
         });
     }
     else {
+        bindPortConfiguration('#portConfigurationTmpl','#portConfigurationHtml');
         locationSelect.bindCity(false);
         //bindCommunity(bigestateID);
         if(bigestateID!=null){
@@ -81,6 +84,9 @@ $(function () {
             checkDataFiledDate(data,["completeYear"])
 
             console.log(data.field);
+            var list= getPortConfiguration(data)
+            data.field['portConfigurationlist']=list;
+            console.log(list)
             buttonConfirmAjax($("#manageEdit"), function (callback) {
                 ajaxDataResult($, "/estateframe/detail/edit", data.field, function (data) {
                     callback(data);
@@ -93,7 +99,6 @@ $(function () {
     });
 
     $("#estateSumo2").on("change", function(e) {
-        alert(isFirstChange)
         if(isFirstChange===true){
             isFirstChange=false;
         }
@@ -149,7 +154,7 @@ var renderCommunityDetail = function (data) {
 var render=function (dataEstateFrameDetail,dataCommunityDetail){
     $(document).attr("title",dataEstateFrameDetail.result.estateName+$(document).attr("title"));
 
-
+    bindPortConfiguration('#portConfigurationTmpl','#portConfigurationHtml',dataEstateFrameDetail.result.portConfigurationlist);
     if(dataEstateFrameDetail.result.lockFlag==null){
         $('#cbx1').attr("disabled","true")
     }
