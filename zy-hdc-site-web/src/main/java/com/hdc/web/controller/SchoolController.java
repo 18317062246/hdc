@@ -188,7 +188,17 @@ public class SchoolController {
     @ApiOperation(value = "更新学校信息页面")
     @GetMapping("editSchool")
     public String editSchool(Model output,GetSchoolByIdRequest request) {
-        output.addAttribute("data",schoolDubboService.getSchoolById(request).getResult());
+        SchoolPo schoolPo = schoolDubboService.getSchoolById(request).getResult();
+        //学校属性
+        Integer schoolProperty = schoolPo.getSchoolProperty() == null ? 0 : schoolPo.getSchoolProperty();
+        schoolPo.setSchoolProperty(schoolProperty);
+        //学校类型
+        Integer schoolType = schoolPo.getSchoolType() == null ? 0 : schoolPo.getSchoolType();
+        schoolPo.setSchoolType(schoolType);
+        //学校等级
+        Integer schoolGrade = schoolPo.getSchoolGrade() == null ? 0 : schoolPo.getSchoolGrade();
+        schoolPo.setSchoolGrade(schoolGrade);
+        output.addAttribute("data", schoolPo);
         GetSchoolImageBySchoolIdRequest getSchoolImageBySchoolIdRequest = new GetSchoolImageBySchoolIdRequest();
         getSchoolImageBySchoolIdRequest.setSchoolID(request.getSchoolId());
         output.addAttribute("imgs",schoolDubboService.getSchoolImageBySchoolId(getSchoolImageBySchoolIdRequest).getResult());
