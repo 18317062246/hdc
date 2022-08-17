@@ -38,7 +38,7 @@
                                         <div class="flexStyle"><p class="lableTop">详细地址：</p><p class="lableTop required-fields">（必填）</p></div>
 <%--                                        <input id="detailAddress" name="detailAddress" type="text" placeholder="" lay-verify="required"
                                                class="layui-input block-input"/>--%>
-                                        <div style="margin-top: 6px !important;">
+                                        <div class="selectMargin">
                                         <select lay-ignore class="detailAddress" id="detailAddress" name="detailAddress" >
                                             <option></option>
                                         </select>
@@ -120,7 +120,7 @@
                                     </div>
                                     <div class="layui-inline estateAliasHtml">
                                         <p class="lableTop">楼盘别名：</p>
-                                        <div style="margin-right: 40px;">
+                                        <div class="plusLeft">
                                         <input   name="estateAlias" type="text" placeholder=""
                                                class="layui-input block-input estateAlias"/>
                                         </div>
@@ -130,7 +130,7 @@
                                         <p class="lableTop">大盘：</p>
 <%--                                        <select lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
                                         </select>--%>
-                                        <div style="margin-top: 6px !important;">
+                                        <div class="selectMargin">
                                         <select lay-ignore class="estateSumo2" id="estateSumo2" name="estateSumo2" >
                                             <option></option>
                                         </select>
@@ -278,7 +278,7 @@
 <script type="text/x-jquery-tmpl" id="estateAliasTmpl">
                                     <div class="layui-inline">
                                         <p id="lableTop">楼盘别名：</p>
-                                        <div style="margin-right: 40px;">
+                                        <div class="plusLeft">
                                             <input type="text" name="estateAlias"   placeholder=""
                                                    class="estateAlias layui-input block-input"/>
                                         </div>

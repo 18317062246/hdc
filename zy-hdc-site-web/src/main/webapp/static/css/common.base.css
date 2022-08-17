@@ -355,3 +355,7 @@ input[type="text"] {
     right: 0px;
     cursor: pointer
 }
+
+.plusLeft{
+    margin-right: 40px;
+}
