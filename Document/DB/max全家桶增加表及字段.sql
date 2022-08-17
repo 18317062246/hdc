@@ -850,3 +850,17 @@ ALTER PROC [dbo].[SP_HDC_BATCHADD_BuildingFloor]
 alter table [dbo].[EST_House] alter column [FloorID]  bigint   null;
 
 ALTER TABLE [dbo].[EST_House] ADD  DEFAULT ((0)) FOR [FloorID]
+
+
+--EstateBusinessType varchar(20)
+
+alter table [dbo].[EST_Building] alter column EstateBusinessType  varchar(20)  not null;
+
+alter table [dbo].[EST_Estate] alter column EstateBusinessType  varchar(20)  not null;
+
+alter table [dbo].[EST_BuildingFloor] alter column EstateBusinessType  varchar(20)  not null;
+
+ALTER PROC [dbo].[SP_HDC_BATCHADD_BuildingFloor]
+ALTER PROC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
+ALTER PROC [dbo].[SP_HDC_EDIT_EST_Building]
+ALTER PROC [dbo].[SP_HDC_EDIT_EST_Estate]
