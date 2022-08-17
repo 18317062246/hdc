@@ -918,3 +918,8 @@ fetch next from normal_cursor into @BuildingID
 end
 CLOSE normal_cursor;
 deallocate normal_cursor;   --释放游标
+
+
+UPDATE [dbo].[EST_Estate]  SET EstateBusinessType='' WHERE LEN(EstateBusinessType)<2
+
+UPDATE [dbo].[EST_Building]  SET EstateBusinessType='' WHERE LEN(EstateBusinessType)<2
