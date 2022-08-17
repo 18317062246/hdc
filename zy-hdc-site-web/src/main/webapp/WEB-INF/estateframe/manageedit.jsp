@@ -25,20 +25,20 @@
                             <div class="layui-field-box">
                                 <div class="layui-form block">
                                     <div class="layui-inline">
-                                        <div style="display: flex;"><p class="lableTop">楼盘名称：</p><p class="lableTop required-fields">（必填）</p></div>
+                                        <div class="flexStyle"><p class="lableTop">楼盘名称：</p><p class="lableTop required-fields">（必填）</p></div>
                                         <input id="estateName" lay-verify="required"  name="estateName" type="text" placeholder=""
                                                class="layui-input block-input"/>
                                     </div>
                                     <div class="layui-inline">
-                                        <div style="display: flex;"><p class="lableTop">官网名称：</p><p class="lableTop required-fields" >（必填）</p></div>
+                                        <div class="flexStyle"><p class="lableTop">官网名称：</p><p class="lableTop required-fields" >（必填）</p></div>
                                         <input id="webEstateName" name="webEstateName" type="text" placeholder="" lay-verify="required"
                                                class="layui-input block-input"/>
                                     </div>
                                     <div class="layui-inline">
-                                        <div style="display: flex;"><p class="lableTop">详细地址：</p><p class="lableTop required-fields">（必填）</p></div>
+                                        <div class="flexStyle"><p class="lableTop">详细地址：</p><p class="lableTop required-fields">（必填）</p></div>
 <%--                                        <input id="detailAddress" name="detailAddress" type="text" placeholder="" lay-verify="required"
                                                class="layui-input block-input"/>--%>
-                                        <div style="margin-top: 6px !important;">
+                                        <div class="selectMargin">
                                         <select lay-ignore class="detailAddress" id="detailAddress" name="detailAddress" >
                                             <option></option>
                                         </select>
@@ -55,27 +55,27 @@
                                     </div>--%>
                                     <div class="selectStyle">
                                         <div class="layui-inline marginRight">
-                                            <div style="display: flex;"><p class="lableTop">城市：</p><p class="lableTop required-fields">（必填）</p></div>
+                                            <div class="flexStyle"><p class="lableTop">城市：</p><p class="lableTop required-fields">（必填）</p></div>
                                             <select class="selects" name="cityID" id="cityID" lay-verify="required"  lay-filter="cityID">
                                                 <option value="">城市</option>
                                             </select>
 
-                                            <div style="display: flex;"><p class="lableTop">行政区：</p><p class="lableTop required-fields">（必填）</p></div>
+                                            <div class="flexStyle"><p class="lableTop">行政区：</p><p class="lableTop required-fields">（必填）</p></div>
                                             <select class="selects" name="districtID" lay-verify="required"   id="districtID"
                                                     lay-filter="districtID">
                                                 <option value="">行政区</option>
                                             </select>
-                                            <div style="display: flex;"><p class="lableTop">住宅战区：</p><p class="lableTop required-fields">（必填）</p></div>
+                                            <div class="flexStyle"><p class="lableTop">住宅战区：</p><p class="lableTop required-fields">（必填）</p></div>
                                             <select class="selects" name="webDistrictID" lay-verify="required"   id="webDistrictID"
                                                     lay-filter="webDistrictID">
                                                 <option value="">住宅战区</option>
                                             </select>
-                                            <div style="display: flex;"><p class="lableTop">工商铺战区：</p><p class="lableTop required-fields">（必填）</p></div>
+                                            <div class="flexStyle"><p class="lableTop">工商铺战区：</p><p class="lableTop required-fields">（必填）</p></div>
                                             <select class="selects" name="shopDistrictID" lay-verify="required"   id="shopDistrictID"
                                                     lay-filter="shopDistrictID">
                                                 <option value="">工商铺战区</option>
                                             </select>
-                                            <div style="display: flex;"><p class="lableTop">写字楼战区：</p><p class="lableTop required-fields">（必填）</p></div>
+                                            <div class="flexStyle"><p class="lableTop">写字楼战区：</p><p class="lableTop required-fields">（必填）</p></div>
                                             <select class="selects" name="officeDistrictID" lay-verify="required"   id="officeDistrictID"
                                                     lay-filter="officeDistrictID">
                                                 <option value="">写字楼战区</option>
@@ -90,20 +90,20 @@
                                             <input id="landNumber" name="landNumber" type="text" placeholder=""
                                                    class="layui-input block-input"/>
 
-                                            <div style="display: flex;"><p class="lableTop">板块：</p><p class="lableTop required-fields">（必填）</p></div>
+                                            <div class="flexStyle"><p class="lableTop">板块：</p><p class="lableTop required-fields">（必填）</p></div>
                                             <select class="selects" name="gscopeID" id="gscopeID" lay-verify="required"   lay-filter="gscopeID">
                                                 <option value="">板块</option>
                                             </select>
 
-                                            <div style="display: flex;"><p class="lableTop">住宅片区：</p><p class="lableTop required-fields">（必填）</p></div>
+                                            <div class="flexStyle"><p class="lableTop">住宅片区：</p><p class="lableTop required-fields">（必填）</p></div>
                                             <select class="selects" name="zoneID" id="zoneID" lay-verify="required"    lay-filter="zoneID">
                                                 <option value="">住宅片区</option>
                                             </select>
-                                            <div style="display: flex;"><p class="lableTop">工商铺片区：</p><p class="lableTop required-fields">（必填）</p></div>
+                                            <div class="flexStyle"><p class="lableTop">工商铺片区：</p><p class="lableTop required-fields">（必填）</p></div>
                                             <select class="selects" name="shopZoneID" id="shopZoneID"   lay-verify="required"  lay-filter="shopZoneID">
                                                 <option value="">工商铺片区</option>
                                             </select>
-                                            <div style="display: flex;"><p class="lableTop">写字楼片区：</p><p class="lableTop required-fields">（必填）</p></div>
+                                            <div class="flexStyle"><p class="lableTop">写字楼片区：</p><p class="lableTop required-fields">（必填）</p></div>
                                             <select class="selects" name="officeZoneID" id="officeZoneID"  lay-verify="required"   lay-filter="officeZoneID">
                                                 <option value="">写字楼片区</option>
                                             </select>
@@ -120,7 +120,7 @@
                                     </div>
                                     <div class="layui-inline estateAliasHtml">
                                         <p class="lableTop">楼盘别名：</p>
-                                        <div style="margin-right: 40px;">
+                                        <div class="plusLeft">
                                         <input   name="estateAlias" type="text" placeholder=""
                                                class="layui-input block-input estateAlias"/>
                                         </div>
@@ -130,7 +130,7 @@
                                         <p class="lableTop">大盘：</p>
 <%--                                        <select lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
                                         </select>--%>
-                                        <div style="margin-top: 6px !important;">
+                                        <div class="selectMargin">
                                         <select lay-ignore class="estateSumo2" id="estateSumo2" name="estateSumo2" >
                                             <option></option>
                                         </select>
@@ -140,12 +140,12 @@
 
                                     <div class="selectStyle-two inputMarginTop">
                                         <div class="layui-inline marginRight sumoPropertyUsageDiv">
-                                            <div style="display: flex;">
+                                            <div class="flexStyle">
                                             <p class="lableTop">物业用途：</p><p class="lableTop required-fields">（必填）</p>
                                             </div>
                                             <select lay-ignore multiple="multiple" cname="物业用途"   placeholder="请选择" class=" propertyUsage">
                                             </select>
-                                            <div style="display: flex;">
+                                            <div class="flexStyle">
                                             <p class="lableTop">房号规则：</p><p class="lableTop required-fields">（必填）</p>
                                             </div>
                                             <div class="selects-div-large">
@@ -154,7 +154,7 @@
                                                 <option value="">房号规则</option>
                                             </select>
                                             </div>
-                                            <div style="display: flex;">
+                                            <div class="flexStyle">
                                                 <p class="lableTop">竣工年代：</p>
                                             </div>
                                             <input type="text" name="completeYear" id="completeYear" placeholder=""
@@ -278,7 +278,7 @@
 <script type="text/x-jquery-tmpl" id="estateAliasTmpl">
                                     <div class="layui-inline">
                                         <p id="lableTop">楼盘别名：</p>
-                                        <div style="margin-right: 40px;">
+                                        <div class="plusLeft">
                                             <input type="text" name="estateAlias"   placeholder=""
                                                    class="estateAlias layui-input block-input"/>
                                         </div>
