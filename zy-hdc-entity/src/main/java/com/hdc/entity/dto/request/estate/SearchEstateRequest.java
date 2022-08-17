@@ -112,10 +112,6 @@ public class SearchEstateRequest extends BaseSearch {
      **/
     public Byte marketLevel;
     /**
-     * 楼盘业务类型1：住宅，2：写字楼，3：商铺
-     **/
-    public Integer estateBusinessType;
-    /**
      * 是否是大盘
      **/
     public Boolean isBigEstate = false;

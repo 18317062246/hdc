@@ -850,3 +850,71 @@ ALTER PROC [dbo].[SP_HDC_BATCHADD_BuildingFloor]
 alter table [dbo].[EST_House] alter column [FloorID]  bigint   null;
 
 ALTER TABLE [dbo].[EST_House] ADD  DEFAULT ((0)) FOR [FloorID]
+
+
+--EstateBusinessType varchar(20)
+
+alter table [dbo].[EST_Building] alter column EstateBusinessType  varchar(20)  not null;
+alter table [dbo].[EST_Estate] alter column EstateBusinessType  varchar(20)  not null;
+
+ALTER PROC [dbo].[SP_HDC_BATCHADD_BuildingFloor]
+ALTER PROC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
+ALTER PROC [dbo].[SP_HDC_EDIT_EST_Building]
+ALTER PROC [dbo].[SP_HDC_EDIT_EST_Estate]
+ALTER VIEW [dbo].[V_HDC_EST_Building]
+ALTER VIEW [dbo].[V_HDC_EST_Estate]
+
+
+--初始化
+DECLARE normal_cursor CURSOR
+	FOR SELECT distinct [BuildingID] from  [dbo].[EST_Building];
+
+declare @BuildingID BIGINT
+OPEN normal_cursor;--打开游标
+
+FETCH NEXT FROM normal_cursor INTO @BuildingID;--通过FETCH操作抓取数据存储到变量中
+while @@FETCH_STATUS = 0    --返回被 FETCH语句执行的最后游标的状态--
+begin
+        PRINT @BuildingID --打印FETCH得到的元组
+	--更新EST_Building EstateBusinessType
+		declare @BuildingEstateBusinessType varchar(20)
+		set @BuildingEstateBusinessType=stuff((select distinct ','+Convert(varchar,EstateBusinessType) from [dbo].[EST_BuildingFloor] where IsDelete=0 and BuildingID=@BuildingID and EstateBusinessType<>0
+        for xml path('')),1,1,'')
+
+		declare @BuildingOldEstateBusinessType varchar(20)
+		set @BuildingOldEstateBusinessType=(select EstateBusinessType from [dbo].[EST_Building] where BuildingID=@BuildingID)
+		IF(@BuildingOldEstateBusinessType<>@BuildingEstateBusinessType)
+BEGIN
+UPDATE [dbo].[EST_Building] SET EstateBusinessType=@BuildingEstateBusinessType,[UpdateTime]=GETDATE() WHERE BuildingID=@BuildingID
+END
+		--更新[dbo].[EST_Estate] EstateBusinessType
+		declare @EstateEstateBusinessType varchar(20)
+		set @EstateEstateBusinessType=stuff((select distinct ','+Convert(varchar,eb.EstateBusinessType)
+										from  [dbo].[EST_BuildingFloor] eb
+											where eb.[BuildingID] in
+											(
+											select [BuildingID] from [dbo].[EST_Building]  where [EstateID]  in
+											(
+											   select [EstateID] from [dbo].[EST_Building] where [BuildingID]=@BuildingID
+											)
+											and IsDelete=0
+											)
+											and eb.IsDelete=0 AND  eb.EstateBusinessType<>0
+										   for xml path('')),1,1,'')
+
+		declare @EstateOldEstateBusinessType varchar(20)
+		set @EstateOldEstateBusinessType=(select top 1 [EstateBusinessType] from [dbo].[EST_Estate]  where [EstateID]  in
+											(
+											   select [EstateID] from [dbo].[EST_Building] where [BuildingID]=@BuildingID
+											) )
+       IF(@EstateOldEstateBusinessType<>@EstateEstateBusinessType)
+BEGIN
+UPDATE  [dbo].[EST_Estate] SET EstateBusinessType=@BuildingEstateBusinessType,[UpdateTime]=GETDATE() WHERE [EstateID]  in
+    (
+    select [EstateID] from [dbo].[EST_Building] where [BuildingID]=@BuildingID
+    )
+END
+fetch next from normal_cursor into @BuildingID
+end
+CLOSE normal_cursor;
+deallocate normal_cursor;   --释放游标

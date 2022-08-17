@@ -164,8 +164,4 @@ public class GenerateBuildingPo implements Serializable {
      * 禁止修改
      **/
     public Boolean denyUpdateFloor;
-    /**
-     * 楼盘业务类型1：住宅，2：写字楼，3：商铺
-     **/
-    public Integer estateBusinessType;
 }
