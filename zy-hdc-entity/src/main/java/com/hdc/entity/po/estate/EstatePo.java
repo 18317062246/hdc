@@ -601,10 +601,6 @@ public class EstatePo implements Serializable {
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date proxyEndTime;
-    /**
-     * 楼盘业务类型1：住宅，2：写字楼，3：商铺
-     **/
-    public Integer estateBusinessType;
 
     /**
      * 销售公司

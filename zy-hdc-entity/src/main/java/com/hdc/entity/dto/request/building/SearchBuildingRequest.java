@@ -32,10 +32,6 @@ public class SearchBuildingRequest extends BaseSearch implements Serializable {
      **/
     public List<Long> includedBuildingId;
     /**
-     * 楼盘业务类型1：住宅，2：写字楼，3：商铺
-     **/
-    public Integer estateBusinessType;
-    /**
      * 物业用途
      **/
     public List<Integer> propertyUsages;

@@ -167,7 +167,6 @@ public class BuildingService {
                     buildingPo.setCompleteYear(view.getCompleteYear());
                     buildingPo.setElevatorNumber(view.getElevatorNumber());
                     buildingPo.setElevatorRoomNumber(view.getElevatorRoomNumber());
-                    buildingPo.setEstateBusinessType(view.getEstateBusinessType());
                     BuildingUplinkInfoPo buildingUplinkInfoPo = new BuildingUplinkInfoPo();
                     buildingUplinkInfoPo.setAddress(view.getAddress());
                     buildingPo.setUplinkInfo(buildingUplinkInfoPo);

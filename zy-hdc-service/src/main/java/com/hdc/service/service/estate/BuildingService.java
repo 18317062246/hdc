@@ -77,10 +77,9 @@ public class BuildingService {
         if(building.getRoomNoRule()==null ||building.getRoomNoRule()==0) {
             building.setRoomNoRule(estatePo.getRoomNoRule());
         }
-        if(building.getEstateBusinessType()==null)
-        {
-            building.setEstateBusinessType(estatePo.getEstateBusinessType());
-        }
+//        if(building.getEstateBusinessType()==null) {
+//            building.setEstateBusinessType(estatePo.getEstateBusinessType());
+//        }
         BuildingPo result = buildingDao.insert(building);
         if (building.getUplinkInfo() != null) {
             building.getUplinkInfo().setBuildingID(result.getBuildingID());
@@ -142,15 +141,15 @@ public class BuildingService {
             houseDao.lockHouseByBuildingId(building.getBuildingID());
         }
         building.setEstateID(oldBuilding.getEstateID());
-        if(building.getEstateBusinessType()==null){
-            building.setEstateBusinessType(oldBuilding.getEstateBusinessType());
-        }
-        if(building.getEstateBusinessType()==null){
-            building.setEstateBusinessType(estate.getEstateBusinessType());
-        }
-        if(building.getEstateBusinessType()==null) {
-            building.setEstateBusinessType(0);
-        }
+//        if(building.getEstateBusinessType()==null){
+//            building.setEstateBusinessType(oldBuilding.getEstateBusinessType());
+//        }
+//        if(building.getEstateBusinessType()==null){
+//            building.setEstateBusinessType(estate.getEstateBusinessType());
+//        }
+//        if(building.getEstateBusinessType()==null) {
+//            building.setEstateBusinessType(0);
+//        }
         Integer result = buildingDao.updateById(building);
         if (result > -1) {
             if (building.getUplinkInfo() != null) {
@@ -222,10 +221,10 @@ public class BuildingService {
         List<String> names = new ArrayList<>();
         request.getBuildings().forEach((x) -> {
             names.add(x.getBuildingName());
-            if(x.getEstateBusinessType()==null)
-            {
-                x.setEstateBusinessType(estate.getEstateBusinessType());
-            }
+//            if(x.getEstateBusinessType()==null)
+//            {
+//                x.setEstateBusinessType(estate.getEstateBusinessType());
+//            }
             if(CollectionUtils.isEmpty(x.getPropertyUsages())) {
                 x.setPropertyUsages(estate.getPropertyUsages());
             }
@@ -300,9 +299,9 @@ public class BuildingService {
         if( request.getModel().getRoomNoRule()==null || request.getModel().getRoomNoRule()==0) {
             request.getModel().setRoomNoRule(estate.getRoomNoRule());
         }
-        if( request.getModel().getEstateBusinessType()==null) {
-            request.getModel().setEstateBusinessType(estate.getEstateBusinessType());
-        }
+//        if( request.getModel().getEstateBusinessType()==null) {
+//            request.getModel().setEstateBusinessType(estate.getEstateBusinessType());
+//        }
         List<Long> result = buildingDao.batchGenerateBuilding(request.getModel());
         if (result.size() > 0) {
             List<String> logList = new ArrayList<>();

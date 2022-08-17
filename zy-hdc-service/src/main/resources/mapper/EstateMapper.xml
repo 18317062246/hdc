@@ -108,7 +108,6 @@
       ,E.[ProxyEndTime]
       ,E.[ElectricityType]
       ,E.[WaterType]
-      ,E.[EstateBusinessType]
       ,E.[SaleCompany]
       ,E.[PropertyManagementFeeDesc]
       ,E.[ParentEstateID]
@@ -415,9 +414,6 @@
         <if test="waterType!=null">
       @WaterType=#{waterType},
         </if>
-        <if test="estateBusinessType!=null">
-      @EstateBusinessType=#{estateBusinessType},
-        </if>
         <if test="saleCompany!=null">
       @SaleCompany=#{saleCompany},
         </if>
@@ -553,12 +549,6 @@
         </if>
         <if test="isPublic!=null  and isPublic==true">
             AND IsPublic =  #{isPublic}
-        </if>
-        <if test="estateBusinessType!=null  and estateBusinessType!=0">
-            AND EstateBusinessType =#{estateBusinessType}
-        </if>
-        <if test="marketLevel!=null  and marketLevel!=0">
-            AND EstateBusinessType = #{marketLevel}
         </if>
         <if test="lineID!=null  and lineID!=0">
             AND EstateID IN (

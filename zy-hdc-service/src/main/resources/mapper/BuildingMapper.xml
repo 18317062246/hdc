@@ -52,8 +52,6 @@
       ,B.BuildingNameFirstPY
       ,B.CertNameFirstPY
       ,B.PropertyManagementFeeDesc
-      ,B.EstateBusinessType
-      ,B.EstateBusinessTypeStr
       ,B.PropertyUsagesStr
       ,B.AirConditioningOpenTimeStr
       ,B.AirFeeDescStr
@@ -68,9 +66,6 @@
         WHERE  [IsDelete] = 0 AND [IsRecycleBin] = 0
         <if test="buildingName!=null and buildingName!=''">
             AND BuildingName LIKE '%' + #{buildingName} + '%'
-        </if>
-        <if test="estateBusinessType!=null">
-            AND EstateBusinessType=#{estateBusinessType}
         </if>
         <if test="estateID!=null and estateID>0">
             AND  EstateID = #{estateID}
@@ -206,9 +201,6 @@
         <if test="propertyManagementFeeDesc!=null">
         @PropertyManagementFeeDesc= #{propertyManagementFeeDesc},
         </if>
-        <if test="estateBusinessType!=null">
-        @EstateBusinessType=#{estateBusinessType},
-        </if>
         <if test="updateUserName!=null">
             @UserName = #{updateUserName},
         </if>
@@ -336,9 +328,6 @@
         </if>
         <if test="denyUpdateFloor!=null">
         @DenyUpdateFloor = #{denyUpdateFloor},
-        </if>
-        <if test="estateBusinessType!=null">
-        @EstateBusinessType= #{estateBusinessType},
         </if>
         @SchoolIds = @SchoolIds
     </select>

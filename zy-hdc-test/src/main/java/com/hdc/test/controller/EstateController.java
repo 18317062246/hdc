@@ -67,7 +67,6 @@ public class EstateController {
         po1.setEnumName("PropertyUsage");
         enumItemPos.add(po1);
         po.setPropertyUsages(enumItemPos);
-        po.setEstateBusinessType(0);
         po.setDistrictID(75576);
         po.setEstateAlias(name);
        // po.setEstateID(22323);
