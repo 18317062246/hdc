@@ -158,7 +158,6 @@ public class EstateFrameService {
 
             List<EstatePeerCompanyEstatePo> estatePeerCompanyEstatePos= ConvertUtils.toEstatePeerCompanyEstatePos(portConfigurationEnumItemPosDataResult.getData(), peerCompanyEstateEnumItemPosDataResult.getData(), view.getPortConfigurationlist(), view.getEstateExpert());
             estatePo.setEstatePeerCompanyEstates((view.getPortConfigurationlist()==null)?estatePo.getEstatePeerCompanyEstates():estatePeerCompanyEstatePos);
-            estatePo.setEstateBusinessType(0);
             estatePo.setDetailAddress(view.getDetailAddress()==null?estatePo.getDetailAddress():view.getDetailAddress());
             estatePo.setSubEstateIds(view.getSubEstateIds()==null?estatePo.getSubEstateIds():ConvertUtils.SetNull(view.getSubEstateIds()));
             estatePo.setOperationSource("EstateFrame");

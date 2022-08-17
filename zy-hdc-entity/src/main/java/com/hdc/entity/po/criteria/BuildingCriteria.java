@@ -31,11 +31,6 @@ public class BuildingCriteria extends BaseCriteria implements Serializable {
      * 栋座id集合
      **/
     public List<Long> includedBuildingId;
-
-    /**
-     *  楼盘商业类型(1:住宅,2:商业:3写字楼) 
-     **/
-    public Integer estateBusinessType;
     /**
      * 物业用途
      **/

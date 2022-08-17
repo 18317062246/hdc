@@ -114,10 +114,6 @@ public class EstateCriteria extends  BaseCriteria implements Serializable {
      * 市场级别
      **/
     public Byte marketLevel;
-    /**
-     * 楼盘业务类型1：住宅，2：写字楼，3：商铺
-     **/
-    public Byte estateBusinessType;
 
     /**
      * 是否是大盘

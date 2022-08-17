@@ -307,10 +307,6 @@ public class BuildingPo implements Serializable {
     /**
      * 楼盘业务类型1：住宅，2：写字楼，3：商铺
      **/
-    public Integer estateBusinessType;
-    /**
-     * 楼盘业务类型1：住宅，2：写字楼，3：商铺
-     **/
     public String estateBusinessTypeStr;
 
     /**

@@ -99,8 +99,7 @@ public class EstateService {
                 || request.getModel().getBusinessDistrictID() == 0 ||request.getModel().getShopDistrictID() == 0 ||
                 request.getModel().getShopZoneID() == 0 ||request.getModel().getOfficeDistrictID() == 0 ||
                 request.getModel().getOfficeZoneID() == 0 ||
-                request.getModel().getCityID() == 0 ||
-                request.getModel().getEstateBusinessType() == null) {
+                request.getModel().getCityID() == 0) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         EstatePo estate = request.getModel();
