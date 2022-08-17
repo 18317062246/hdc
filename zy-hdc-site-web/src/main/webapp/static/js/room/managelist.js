@@ -3,6 +3,13 @@ var pageSize=10000;
 var tempTotalCount = -1;
 
 $(function () {
+
+    var width=$(document).width()-$('.el-aside').width()-parseInt($('.main-middle').css('margin-left').replace('px',''))-parseInt($('.main-middle').css('margin-right').replace('px',''));
+
+
+    $('.tableList').css("width",width+"px");
+    $('.tableList').css("overflow-x","auto");
+
     verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
     layui.use(['laypage', 'layer'], function() {
         var laypage = layui.laypage,

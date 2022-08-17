@@ -15,7 +15,7 @@
         <el-container>
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
-                <div class="layui-body" style="left: 0px">
+                <div >
 
                         <div class="BuildingP">
                             <p>框架列表</p>
@@ -41,7 +41,7 @@
                             </div>
 
                             <div class="tableList layui-form">
-                                <table class="layui-table" lay-even lay-skin="nob">
+                                <table class="layui-table tableRoom" lay-even lay-skin="nob">
                                     <colgroup>
                                         <col width="10">
                                         <col width="55">
@@ -108,7 +108,7 @@
 
 <%--上传户型图--%>
 <script type="text/x-jquery-tmpl" class="layoutPicUploadHtml">
-    <form class="layui-form layui-form-pane" action="" style="width: 100%;margin:35px auto;width: 431px;">
+    <form class="layui-form layui-form-pane layoutPicUploadHtmlForm" action="" >
         <div >
             <div id="layoutPicUploadBuildingName"></div>
             <div id="uploadPic" >上传图片</div>

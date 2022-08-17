@@ -893,3 +893,11 @@ img:not([src]) {
 .layui-form-select {
     width: 160px !important;
 }
+
+.layoutPicUploadHtmlForm{
+    margin:35px auto;width: 431px;
+}
+
+.tableRoom{
+    width: max-content;
+}
