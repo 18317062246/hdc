@@ -876,42 +876,42 @@ FETCH NEXT FROM normal_cursor INTO @BuildingID;--通过FETCH操作抓取数据�
 while @@FETCH_STATUS = 0    --返回被 FETCH语句执行的最后游标的状态--
 begin
         PRINT @BuildingID --打印FETCH得到的元组
-	--更新EST_Building EstateBusinessType
+--更新EST_Building EstateBusinessType
 		declare @BuildingEstateBusinessType varchar(20)
-		set @BuildingEstateBusinessType=stuff((select distinct ','+Convert(varchar,EstateBusinessType) from [dbo].[EST_BuildingFloor] where IsDelete=0 and BuildingID=@BuildingID and EstateBusinessType<>0
-        for xml path('')),1,1,'')
+		set @BuildingEstateBusinessType=ISNULL(stuff((select distinct ','+Convert(varchar,EstateBusinessType) from [dbo].[EST_BuildingFloor]  WITH(NOLOCK)  where IsDelete=0 and BuildingID=@BuildingID and EstateBusinessType<>0
+        for xml path('')),1,1,'')   ,'')
 
 		declare @BuildingOldEstateBusinessType varchar(20)
-		set @BuildingOldEstateBusinessType=(select EstateBusinessType from [dbo].[EST_Building] where BuildingID=@BuildingID)
+		set @BuildingOldEstateBusinessType=ISNULL((select Convert(varchar,EstateBusinessType)  from [dbo].[EST_Building] WITH(NOLOCK) where BuildingID=@BuildingID),'')
 		IF(@BuildingOldEstateBusinessType<>@BuildingEstateBusinessType)
 BEGIN
 UPDATE [dbo].[EST_Building] SET EstateBusinessType=@BuildingEstateBusinessType,[UpdateTime]=GETDATE() WHERE BuildingID=@BuildingID
 END
 		--更新[dbo].[EST_Estate] EstateBusinessType
 		declare @EstateEstateBusinessType varchar(20)
-		set @EstateEstateBusinessType=stuff((select distinct ','+Convert(varchar,eb.EstateBusinessType)
+		set @EstateEstateBusinessType=ISNULL(stuff((select distinct ','+Convert(varchar,eb.EstateBusinessType)
 										from  [dbo].[EST_BuildingFloor] eb
 											where eb.[BuildingID] in
 											(
-											select [BuildingID] from [dbo].[EST_Building]  where [EstateID]  in
+											select [BuildingID] from [dbo].[EST_Building] WITH(NOLOCK)  where [EstateID]  in
 											(
-											   select [EstateID] from [dbo].[EST_Building] where [BuildingID]=@BuildingID
+											   select [EstateID] from [dbo].[EST_Building] WITH(NOLOCK) where [BuildingID]=@BuildingID
 											)
 											and IsDelete=0
 											)
-											and eb.IsDelete=0 AND  eb.EstateBusinessType<>0
-										   for xml path('')),1,1,'')
+											and eb.IsDelete=0 AND eb.EstateBusinessType<>0
+										   for xml path('')),1,1,'')  ,'')
 
 		declare @EstateOldEstateBusinessType varchar(20)
-		set @EstateOldEstateBusinessType=(select top 1 [EstateBusinessType] from [dbo].[EST_Estate]  where [EstateID]  in
+		set @EstateOldEstateBusinessType=ISNULL((select top 1 Convert(varchar,EstateBusinessType) from [dbo].[EST_Estate] WITH(NOLOCK)  where [EstateID]  in
 											(
-											   select [EstateID] from [dbo].[EST_Building] where [BuildingID]=@BuildingID
-											) )
+											   select [EstateID] from [dbo].[EST_Building]  WITH(NOLOCK) where [BuildingID]=@BuildingID
+											) ),'')
        IF(@EstateOldEstateBusinessType<>@EstateEstateBusinessType)
 BEGIN
-UPDATE  [dbo].[EST_Estate] SET EstateBusinessType=@BuildingEstateBusinessType,[UpdateTime]=GETDATE() WHERE [EstateID]  in
+UPDATE  [dbo].[EST_Estate] SET EstateBusinessType=@EstateEstateBusinessType,[UpdateTime]=GETDATE() WHERE [EstateID]  in
     (
-    select [EstateID] from [dbo].[EST_Building] where [BuildingID]=@BuildingID
+    select [EstateID] from [dbo].[EST_Building] WITH(NOLOCK) where [BuildingID]=@BuildingID
     )
 END
 fetch next from normal_cursor into @BuildingID
