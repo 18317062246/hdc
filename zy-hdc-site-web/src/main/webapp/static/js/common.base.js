@@ -375,6 +375,43 @@ var bindEstateName=function(obj,isBigEstate,estates,max,type,tags) {
         placeholder: '请输入楼盘名称',
         allowClear: true,
         tags: tags==null?false:true,
+/*        createTag: function (params) {
+            /!*            // Don't offset to create a tag if there is no @ symbol
+                        if (params.term.indexOf('@') === -1) {
+                            // Return null to disable tag creation
+                            return null;
+                        }*!/
+
+            var flag = false;
+            ajaxPagingResult($, "/estateframe/info/list", {
+                "pageIndex": 1,
+                "pageSize": 1,
+                "isBigEstate": isBigEstate == null ? false : isBigEstate,
+                "estateName": params.term
+            }, function (data) {
+                if (data.data.length > 0) {
+                    flag = true;
+                }
+            }, false)
+
+            if (flag) {
+                return {
+                    id: params.term,
+                    text: params.term
+                }
+            }
+            else{
+                return null;
+            }
+        },*/
+
+        insertTag: function (data, tag) {
+
+            if(data.length>0){
+                data.unshift(tag);
+            }
+
+        },
         ajax: {
             async:true,
             url: '/estateframe/info/list',
