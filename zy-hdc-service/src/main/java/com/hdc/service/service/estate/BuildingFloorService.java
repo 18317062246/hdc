@@ -19,6 +19,7 @@ import org.springframework.util.CollectionUtils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 /**
@@ -154,7 +155,17 @@ public class BuildingFloorService {
         Integer totalFloors=building==null?0:building.getTotalFloors();
         List<BuildingFloorPo> buildingFloorPos= buildingFloorDao.getByBuildingId(request.getModel().getBuildingID());
         Integer buildingFloorPosCount=buildingFloorPos==null?0:buildingFloorPos.size();
-        if(buildingFloorPosCount+(request.getModel().getTotalFloors()-request.getModel().getStartFloor()+1)>totalFloors) {
+
+
+        int num=0;
+        for(int i=request.getModel().getStartFloor();i<=request.getModel().getTotalFloors();i++){
+            String finalI = String.valueOf(i);
+            BuildingFloorPo buildingFloorPo=buildingFloorPos==null?null: buildingFloorPos.stream().filter(t-> Objects.equals(t.getFloorName(), finalI)).findFirst().orElse(null);
+            if(buildingFloorPo==null){
+                num++;
+            }
+        }
+        if(num+buildingFloorPosCount>totalFloors) {
             throw new RuntimeException(ResultCode.BuildingFloorTotalFloorsLimit.getCode().toString());
         }
 

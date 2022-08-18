@@ -1,6 +1,7 @@
 
 $(function () {
-
+    window.onresize = resetWidth;
+    resetWidth();
     bindEstateName($("#communityName"),false,null,null,1,true);
     bindSchoolName($("#schoolName"))
     verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
@@ -89,6 +90,11 @@ $(function () {
     });
 })
 
+function resetWidth() {
+    var width=$(window).width()-$('.el-aside').width()-parseInt($('.main-bottom').css('margin-left').replace('px',''))-parseInt($('.main-bottom').css('margin-right').replace('px',''));
+    $('.estateframeTableDiv').css("width",width+"px");
+    $('.estateframeTableDiv').css("overflow-x","auto");
+}
 
 var transfer=function (e) {
     var index = layer.open({
@@ -156,7 +162,7 @@ var renderEstateFrameInfoList=function (data) {
             , first: '首页'
             , prev: '上一页'
             , next: '下一页'
-            , limits:[20, 30, 40, 50]
+            , limits:[10,20, 30, 40, 50]
             , layout:['count','limit','prev', 'page', 'next','skip']
             , jump: function (obj, first) {
                 jumpEstateFrameInfoList(obj,first,data);
@@ -248,6 +254,7 @@ var jumpEstateFrameInfoList=function (obj, first, data) {
         }
         jumpcheck(first, data,queryEstateFrameInfoList,renderEstateFrameInfoList);
     });
+    resetWidth();
 }
 
 

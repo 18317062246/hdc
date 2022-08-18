@@ -1,5 +1,7 @@
 
 $(function () {
+	window.onresize = resetWidth;
+	resetWidth();
     verifypermissions.verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限");
     verifypermissions.verifyButtonPermission("hdc.estate-big.manager.add");
     verifypermissions.verifyButtonPermission("hdc.estate-big.manager.delete");
@@ -96,7 +98,11 @@ $(function () {
 
 
 
-
+function resetWidth() {
+	var width=$(window).width()-$('.el-aside').width()-parseInt($('.main-bottom').css('margin-left').replace('px',''))-parseInt($('.main-bottom').css('margin-right').replace('px',''));
+	$('.bigestateTableDiv').css("width",width+"px");
+	$('.bigestateTableDiv').css("overflow-x","auto");
+}
 
 var renderCommunityInfoList=function (data) {
 	var laypage = layui.laypage;
@@ -110,13 +116,14 @@ var renderCommunityInfoList=function (data) {
 			, first: '首页'
 			, prev: '上一页'
 			, next: '下一页'
-			, limits:[20, 30, 40, 50]
+			, limits:[10,20, 30, 40, 50]
 			, layout:['count','limit','prev', 'page', 'next','skip']
 			, jump: function (obj, first) {
 				jumpCommunityInfoList(obj,first,data);
 			}
 		});
 	});
+	resetWidth();
 }
 
 

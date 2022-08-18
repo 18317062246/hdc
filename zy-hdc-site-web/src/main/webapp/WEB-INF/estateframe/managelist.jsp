@@ -111,33 +111,36 @@
                             <%--                <a href="/estateframe/manage/edit"  target="_blank"><div  class="search-long">新增一手框架</div></a>--%>
                             <div id="addBtn" url="/hdc/estateframe/manage/edit" class="search-long">新增二手框架</div>
                         </div>
-                        <table class="layui-table" lay-even="" lay-skin="nob">
-                            <thead>
-                            <tr>
-                                <th>楼盘名称</th>
-                                <th>城市</th>
-                                <th>行政区</th>
-                                <th>板块</th>
-                                <th>住宅战区</th>
-                                <th>住宅片区</th>
-                                <th>工商铺战区</th>
-                                <th>工商铺片区</th>
-                                <th>写字楼战区</th>
-                                <th>写字楼片区</th>
-                                <th>地址</th>
-                                <th>物业用途</th>
-                                <th>栋座数</th>
-                                <th>房间数</th>
-                                <th>锁定</th>
-                                <th>楼盘图/户型图</th>
-                                <th>竣工年代</th>
-                                <th>新增时间</th>
-                                <th>操作</th>
-                            </tr>
-                            </thead>
-                            <tbody id="tdEstateFrameInfo">
-                            </tbody>
-                        </table>
+                        <div class="estateframeTableDiv">
+                            <table class="layui-table estateframeTable" lay-even="" lay-skin="nob">
+                                <thead>
+                                <tr>
+                                    <th>楼盘名称</th>
+                                    <th>城市</th>
+                                    <th>行政区</th>
+                                    <th>板块</th>
+                                    <th>住宅战区</th>
+                                    <th>住宅片区</th>
+                                    <th>工商铺战区</th>
+                                    <th>工商铺片区</th>
+                                    <th>写字楼战区</th>
+                                    <th>写字楼片区</th>
+                                    <th>地址</th>
+                                    <th>物业用途</th>
+                                    <th>栋座数</th>
+                                    <th>房间数</th>
+                                    <th>锁定</th>
+                                    <th>楼盘图/户型图</th>
+                                    <th>竣工年代</th>
+                                    <th>新增时间</th>
+                                    <th>操作</th>
+                                </tr>
+                                </thead>
+                                <tbody id="tdEstateFrameInfo">
+                                </tbody>
+                            </table>
+                        </div>
+
                     </div>
                     <!-- 分页 -->
                     <div class="laypage">

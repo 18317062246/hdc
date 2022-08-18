@@ -519,6 +519,9 @@ public class BuildingService {
         Calendar c = Calendar.getInstance();//获取⼀个⽇历实例
         c.set(request.getCompleteYear(), 0, 1);//设定⽇历的⽇期
         Integer result =buildingDao.updateCompleteYearByBuildingIds(request.getBuildingIds(),c.getTime(),request.getDenyAdd(),request.getDenyDelete());
+        String logDetail= String.format("栋座ID%s,修改栋座竣工年份为%s。", request.getBuildingIds().toString(),request.getCompleteYear() );
+        operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logDetail);
+
         return result > 0;
     }
 

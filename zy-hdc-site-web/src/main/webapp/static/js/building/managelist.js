@@ -1078,7 +1078,7 @@ $(function () {
                     skin: 'layui-layer-demo', //样式类名
                     anim: 2,
                     scrollbar: false,
-                    area: ['600px', '385px'],
+                    area: ['600px', '240px'],
                     content: $(".addCarportHtml").html()
                 });
 
