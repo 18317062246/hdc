@@ -543,6 +543,8 @@
                                                 {{scope.row.elevatorNumber}} 梯 {{scope.row.elevatorRoomNumber}} 户
                                             </template>
                                         </el-table-column>
+                                        <el-table-column prop="denyAdd" label="禁增" :formatter="denyAddFormat"></el-table-column>
+                                        <el-table-column prop="denyDelete" label="禁删" :formatter="denyDeleteFormat"></el-table-column>
                                         <el-table-column prop="completeYear" label="竣工年代"></el-table-column>
                                         <el-table-column prop="stairTypeName" label="楼梯类型"></el-table-column>
                                         <el-table-column prop="airConditioningOpenTimeStr" label="空调开放时间"></el-table-column>
@@ -3010,7 +3012,14 @@
                         this.$message.error('请求失败');
                     }
                 );
-            }
+            },
+            // 禁增 禁删数据初始化
+            denyAddFormat(row) {
+                return row.denyAdd == true ? "是" : "否";
+            },
+            denyDeleteFormat(row) {
+                return row.denyDelete == true ? "是" : "否";
+            },
         },
     })
 </script>
