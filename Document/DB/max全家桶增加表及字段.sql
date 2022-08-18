@@ -923,3 +923,9 @@ deallocate normal_cursor;   --释放游标
 UPDATE [dbo].[EST_Estate]  SET EstateBusinessType='' WHERE LEN(EstateBusinessType)<2
 
 UPDATE [dbo].[EST_Building]  SET EstateBusinessType='' WHERE LEN(EstateBusinessType)<2
+
+
+
+ALTER VIEW [dbo].[V_APlus_Est_Building]
+
+ALTER VIEW [dbo].[V_Aplus_EST_Estate]
