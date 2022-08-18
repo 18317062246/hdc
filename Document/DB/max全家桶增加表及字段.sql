@@ -854,8 +854,8 @@ ALTER TABLE [dbo].[EST_House] ADD  DEFAULT ((0)) FOR [FloorID]
 
 --EstateBusinessType varchar(20)
 
-alter table [dbo].[EST_Building] alter column EstateBusinessType  varchar(20)  not null;
-alter table [dbo].[EST_Estate] alter column EstateBusinessType  varchar(20)  not null;
+alter table [dbo].[EST_Building] alter column EstateBusinessType  varchar(20)   null;
+alter table [dbo].[EST_Estate] alter column EstateBusinessType  varchar(20)   null;
 
 ALTER PROC [dbo].[SP_HDC_BATCHADD_BuildingFloor]
 ALTER PROC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
