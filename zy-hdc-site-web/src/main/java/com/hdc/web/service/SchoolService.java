@@ -7,7 +7,6 @@ import com.hdc.dubbo.impl.baseinfo.IDistrictDubboService;
 import com.hdc.dubbo.impl.baseinfo.IEnumItemDubboService;
 import com.hdc.dubbo.impl.baseinfo.IGscopeDubboService;
 import com.hdc.dubbo.impl.baseinfo.ISchoolDubboService;
-import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.district.GetAllDistrictRequest;
 import com.hdc.entity.dto.request.enumItem.SearchEnumItemRequest;
@@ -20,7 +19,6 @@ import com.hdc.entity.po.school.SchoolAdmissionsPo;
 import com.hdc.entity.po.school.SchoolPo;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.web.config.AppConfig;
-import com.hdc.web.utils.RestTemplateUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.dubbo.config.annotation.DubboReference;
 import org.apache.poi.ss.usermodel.Cell;
@@ -34,7 +32,6 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.math.BigDecimal;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -58,7 +55,8 @@ public class SchoolService {
 
     @Autowired
     private AppConfig appConfig;
-    private int[] rows = {0,2,3,4,5,6,7,8,9,12};
+    // 必输项
+    private int[] rows = {0,2,3,4,5,6,7,8,9,12,23};
     private List<DistrictPo> districtList = null;
     private List<EnumItemPo> schoolTypeList = null;
     private List<EnumItemPo> schoolGradeList = null;
@@ -118,7 +116,6 @@ public class SchoolService {
                 }
             }
         }
-
         //循环行插入
         for (int i = 1; i <= sheet.getLastRowNum(); i++) {
             excelRowToSchool(sheet.getRow(i));
@@ -165,7 +162,7 @@ public class SchoolService {
         CheckSchoolNameRequest checkSchoolNameRequest = new CheckSchoolNameRequest();
         checkSchoolNameRequest.setSchoolName(schoolPo.getSchoolName());
         checkSchoolNameRequest.setDistrictId(schoolPo.getDistrictID());
-        DataResult<Boolean> result1 = this.checkSchoolName(checkSchoolNameRequest);
+        DataResult<Boolean> result1 = checkSchoolName(checkSchoolNameRequest);
         if (!result1.getResult()) {
             //########添加########
             //封装学校请求参数添加
@@ -201,7 +198,7 @@ public class SchoolService {
                 addEstateSchoolRequest.setEstateIds(estates);
                 schoolDubboService.addEstateSchool(addEstateSchoolRequest);
             }
-        }else{
+        }else {
             //########修改########
             //获取主键schoolID
             SearchSchoolRequest searchSchoolRequest = new SearchSchoolRequest();
