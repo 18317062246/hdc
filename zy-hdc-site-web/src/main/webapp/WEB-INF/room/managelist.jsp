@@ -116,7 +116,7 @@
         <div class="divPic">
             <img class="layui-upload-img" id="imgPic"/>
         </div>
-        <div class="layoutPicUploadDiv3">
+        <div class="layoutPicUploadDiv">
             <input id="roomNumber" name="roomNumber" type="text" placeholder="" class="layui-input inputWidthSmall"/>
             <p class="square">室</p>
             <input id="hallNumber" name="hallNumber" type="text" placeholder="" class="layui-input inputWidthSmall"/>
@@ -130,7 +130,7 @@
         <input id="shareArea" name="shareArea" type="text" placeholder="分摊面积" class="layui-input inputWidthLarge"/>
         <input id="buildingArea" name="buildingArea" type="text" placeholder="建筑面积" class="layui-input inputWidthLarge"/>
         <input id="actualArea" name="actualArea" type="text" placeholder="实用面积" class="layui-input inputWidthLarge"/>
-        <div style="text-align:center; margin:30px auto;display: flex;width: 208px;">
+        <div class="picUploadSubmitDiv">
              <div  id="btnlayoutPicUploadClose" name="btnlayoutPicUploadClose" class="btnlayoutPicUploadClose" >取 消 </div>
              <div class="btnlayoutPicUploadEdit" lay-submit_ext=""  lay-submit name="btnlayoutPicUploadEdit" id="btnlayoutPicUploadEdit" lay-filter="btnlayoutPicUploadEdit" >提 交 </div>
         </div>
@@ -140,18 +140,18 @@
 
 <!-- 户型图关联 -->
 <script type="text/x-jquery-tmpl" class="layoutPicHtml" >
-            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
+            <form class="layui-form layui-form-pane bindimageForm" action="" >
                 <div class="selectBox">
                     <div class="layui-form-item">
                         <label class="layui-form-label borderNone">户型类别</label>
-                        <div class="layui-input-block" style="left:-26px">
+                        <div class="layui-input-block selectHousemodeltypeDiv" >
                             <select name="selectHousemodeltype" id="selectHousemodeltype" lay-verify="required" lay-filter="selectHousemodeltype">
                             </select>
                         </div>
                     </div>
-                    <div class="layui-form-item" style="margin-left: -49px;">
+                    <div class="layui-form-item selectRoomTypePackage">
                         <label class="layui-form-label borderNone">房型</label>
-                        <div class="layui-input-block" style="left:-37px">
+                        <div class="layui-input-block selectRoomTypeDiv">
                             <select name="selectRoomType" id="selectRoomType" lay-verify="required"  lay-filter="selectRoomType">
                                         <option value="-1">全部</option>
                                         <option value="1">一室</option>
@@ -176,7 +176,7 @@
                     </div>
 
 
-                    <div style="clear: both"></div>
+                    <div class="clearStyle"></div>
                     <div class="layoutBtns">
                         <div class="layoutPicCancel">取消</div>
                         <div class="layoutPicSave" id="layoutPicSave" name="layoutPicSave"   lay-submit lay-filter="layoutPicSave">保存</div>
@@ -188,13 +188,13 @@
 
 <!-- 批量编辑 -->
 <script type="text/x-jquery-tmpl" class="batchEditHtml" >
-            <form action="" class="layui-form layui-form-pane" style="width: 96%; margin: auto; margin-top: 30px;" screen-scroll-box="">
+            <form action="" class="layui-form layui-form-pane batchEditForm"  screen-scroll-box="">
                 <table border="0" cellspacing="0" cellpadding="0" class="tb_addSchool">
                     <tr>
                         <td>
 
                             <div class="layui-form-item">
-                                <label class="layui-form-label" style="display:flex">建筑面积<p class="required-fields">（必填）</p></label>
+                                <label class="layui-form-label flexStyle" >建筑面积<p class="required-fields">（必填）</p></label>
                                 <div class="layui-input-block">
                                     <input type="text" id="buildingArea" name="buildingArea" maxlength="10" value="" lay-verify="number" placeholder="请输入面积(m²)..." autocomplete="off" class="layui-input">
                                 </div>
@@ -202,7 +202,7 @@
                         </td>
                         <td>
                             <div class="layui-form-item">
-                                <label class="layui-form-label" style="display:flex">实用面积<p class="required-fields">（必填）</p></label>
+                                <label class="layui-form-label flexStyle" >实用面积<p class="required-fields">（必填）</p></label>
                                 <div class="layui-input-block">
                                     <input type="text" id="actualArea" name="actualArea" maxlength="10" value="" lay-verify="number" placeholder="请输入面积(m²)..." autocomplete="off" class="layui-input">
                                 </div>
@@ -213,7 +213,7 @@
 
                     </tr>
                 </table>
-                <div style="text-align:center; margin:30px auto;">
+                <div class="batchEditSubmitDiv" >
                     <button class="layoutPicCancel  btnClose"  >取 消 </button>
                     <button class="layoutPicSave" lay-submit_ext=""  lay-submit name="batchedit" id="batchedit" lay-filter="batchedit" >提 交 </button>
                 </div>
@@ -221,12 +221,12 @@
         </script>
 <script id="tmplImage" type="text/x-jquery-tmpl">
 
-                        <div class="layoutCard-one" style="border:2px solid white" houseTypeImgID="{{= houseTypeImgID}}" id="layoutCard-one">
+                        <div class="layoutCard-one tmplImageDiv"  houseTypeImgID="{{= houseTypeImgID}}" id="layoutCard-one">
                             <div class="layoutCardImg">
                                 <img  src="{{= imageUrl}}">
                                 <p class="layoutFont">房型：{{= roomNumber}}</p>
                             </div>
-                            <img path="{{= imageUrl}}" class="imgBig" style="cursor: pointer;width: 25px;height: 25px;background-color: thistle;position: fixed;margin-top: -140px;margin-left: 5px;" src="/static/img/look.png"/>
+                            <img path="{{= imageUrl}}" class="imgBig" src="/static/img/look.png"/>
                         </div>
 
 </script>
