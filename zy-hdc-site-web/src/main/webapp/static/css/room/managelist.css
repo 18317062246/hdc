@@ -843,7 +843,7 @@ body {
 }
 
 .imgBig{
-    cursor: pointer;width: 25px;height: 25px;background-color: thistle;position: fixed;margin-top: -140px;margin-left: 5px;
+    cursor: pointer;width: 25px;height: 25px;background-color: thistle;position: absolute;margin-top: -140px;margin-left: 5px;
 }
 
 .batchEditSubmitDiv{
