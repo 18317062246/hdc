@@ -811,9 +811,44 @@ body {
     overflow-x: hidden !important;
 }
 
-.layoutPicUploadDiv3{
+.layoutPicUploadDiv{
     display: flex;
     margin-top: 10px;
+}
+
+.selectHousemodeltypeDiv{
+    left:-26px !important;
+}
+
+.selectRoomTypePackage{
+    margin-left: -49px;
+}
+.selectRoomTypeDiv{
+    left:-37px !important;
+}
+
+.batchEditForm{
+    width: 96%; margin: auto; margin-top: 30px;
+}
+
+.bindimageForm{
+    width: 100%;margin: auto;margin-top: 35px;
+}
+
+.tmplImageDiv{
+    border:2px solid white
+}
+
+.imgBig{
+    cursor: pointer;width: 25px;height: 25px;background-color: thistle;position: fixed;margin-top: -140px;margin-left: 5px;
+}
+
+.batchEditSubmitDiv{
+    text-align:center; margin:30px auto;
+}
+
+.picUploadSubmitDiv{
+    text-align:center; margin:30px auto;display: flex;width: 208px;
 }
 
 .divPic {

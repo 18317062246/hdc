@@ -207,6 +207,10 @@ body{
     display: flex;
 }
 
+.clearStyle{
+    clear: both
+}
+
 .search-middle{
     background-color: #EE6B6B !important;
     width: 56px !important;
