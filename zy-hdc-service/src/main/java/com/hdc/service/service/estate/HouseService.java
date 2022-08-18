@@ -390,8 +390,8 @@ public class HouseService {
         Integer result = houseDao.updateById(dto);
 
         // 记录操作日志
-        if (!StringUtils.isEmpty(logDetail) && result > 0) {
-            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Change, logDetail);
+        if ( result > 0) {
+            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Change,  String.format("编辑房间信息%s。房间ID%s。", logDetail,dto.getHouseID()));
         }
         return result > 0;
     }
