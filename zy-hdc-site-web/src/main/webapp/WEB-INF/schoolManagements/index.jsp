@@ -53,11 +53,12 @@
                         </div>
                         <!-- CURD BTNS-->
                         <div class="app-main-btns app-main-head" style="margin-top: 10px;">
-                            <el-button type="danger" size="mini" @click="addSchool" plain>新增学校</el-button>
-                            <el-button type="danger" size="mini" @click="editSchool" plain>编辑</el-button>
-                            <el-button type="danger" size="mini" @click="del" plain>删除</el-button>
-                            <el-button type="danger" size="mini" @click="downLoadTemplate" plain>下载模板</el-button>
+                            <el-button v-show="verifyPermissions['hdc.school.manager.edit']" type="danger" size="mini" @click="addSchool" plain>新增学校</el-button>
+                            <el-button v-show="verifyPermissions['hdc.school.manager.edit']" type="danger" size="mini" @click="editSchool" plain>编辑</el-button>
+                            <el-button v-show="verifyPermissions['hdc.school.manager.edit']" type="danger" size="mini" @click="del" plain>删除</el-button>
+                            <el-button v-show="verifyPermissions['hdc.school.manager.edit']" type="danger" size="mini" @click="downLoadTemplate" plain>下载模板</el-button>
                             <el-upload
+                                    v-show="verifyPermissions['hdc.school.manager.edit']"
                                     class="upload-demo"
                                     action
                                     :multiple="false"
@@ -68,7 +69,7 @@
                                     style="display: inline-block;">
                                 <el-button type="danger" size="mini" plain>导入</el-button>
                             </el-upload>
-                            <el-button type="danger" size="mini" @click="output" plain>导出</el-button>
+                            <el-button v-show="verifyPermissions['hdc.school.manager.edit']" type="danger" size="mini" @click="output" plain>导出</el-button>
                         </div>
                         <!-- 下方表格 -->
                         <div class="app-main-middle">
@@ -174,7 +175,7 @@
                 schoolID:'',//
                 admissionID:'',
                 fileList:[],
-
+                verifyPermissions: ${verifyPermissions},
             }
         },
         mounted() {

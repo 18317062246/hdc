@@ -1,8 +1,11 @@
 package com.hdc.web.controller;
 
+import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageInfo;
+import com.hdc.dubbo.impl.baseinfo.IAuthorizedUserDubboService;
 import com.hdc.dubbo.impl.baseinfo.IRecycleBinDubboService;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.authorizedUser.VerifyPermissionsRequest;
 import com.hdc.entity.dto.request.recycleBin.BatchDeleteHouseRequest;
 import com.hdc.entity.dto.request.recycleBin.BatchRestoreHouseRequest;
 import com.hdc.entity.dto.request.recycleBin.SearchRecycleBinRequest;
@@ -13,15 +16,28 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Arrays;
+import java.util.HashMap;
+
 @Controller
 @RequestMapping("recyclebin")
 public class RecycleController {
-    
+
+    @DubboReference(interfaceClass = IAuthorizedUserDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IAuthorizedUserDubboService authorizedUserDubboService;
+
     @DubboReference(interfaceClass = IRecycleBinDubboService.class, registry = ConstantUtils.DUBBO_HDC)
     private IRecycleBinDubboService recycleBinDubboService;
     
     @GetMapping("index")
     public String recycleBin(Model model){
+        VerifyPermissionsRequest verifyPermissionsRequest = new VerifyPermissionsRequest();
+        String codes = "hdc.recycle-bin.house.recovery,hdc.recycle-bin.house.delete";
+        verifyPermissionsRequest.setCodes(Arrays.asList(codes.split(",")));
+        DataResult<HashMap<String, Boolean>> dataResult = authorizedUserDubboService.verifyPermissions(verifyPermissionsRequest);
+        if (dataResult.getResultNo() == 0) {
+            model.addAttribute("verifyPermissions", JSON.toJSON(dataResult.getResult()));
+        }
         model.addAttribute("urlRouteName","RecycleBin");
         model.addAttribute("Title","回收站");
         return "recycleManage/Recycle";

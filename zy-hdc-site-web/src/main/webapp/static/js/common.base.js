@@ -23,6 +23,8 @@ var tempTotalCount = -1;
 var deleteflag=false;
 
 
+
+
 var jumpcheck = function (first, data,querycallback,rendercallback) {
     console.log("数量对比 " + (tempTotalCount - data.totalCount));
     if ((tempTotalCount - data.totalCount) == 0) {

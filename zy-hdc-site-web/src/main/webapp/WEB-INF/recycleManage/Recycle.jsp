@@ -130,8 +130,8 @@
                                 </el-col>
                             </el-row>
                         </div>
-                        <el-button type="danger" size="mini" @click="batchRestore">恢复房源</el-button>
-                        <el-button type="danger" size="mini" @click="batchDelete">删除房源</el-button>
+                        <el-button v-show="verifyPermissions['hdc.recycle-bin.house.recovery']" type="danger" size="mini" @click="batchRestore">恢复房源</el-button>
+                        <el-button v-show="verifyPermissions['hdc.recycle-bin.house.delete']" type="danger" size="mini" @click="batchDelete">删除房源</el-button>
                         <!-- 下方表格 -->
                         <div class="app-main-middle">
                             <el-table
@@ -157,8 +157,10 @@
                                 <el-table-column prop="updateUserName" label="删除人	"></el-table-column>
                                 <el-table-column prop="createTime" label="操作">
                                     <template slot-scope="scope">
-                                        <el-button @click="handleClick(scope.row)" type="text" size="mini">恢复</el-button>
-                                        <el-button @click="del(scope.row)" type="text" size="mini">删除</el-button>
+                                        <el-button v-show="verifyPermissions['hdc.recycle-bin.house.recovery']"
+                                                   @click="handleClick(scope.row)" type="text" size="mini">恢复</el-button>
+                                        <el-button v-show="verifyPermissions['hdc.recycle-bin.house.delete']"
+                                                   @click="del(scope.row)" type="text" size="mini">删除</el-button>
                                     </template>
                                 </el-table-column>
                                 <el-table-column prop="aplusId" label="aplusId" v-if="false"></el-table-column>
@@ -249,6 +251,7 @@
                 loading4:false,
                 menus: [],
                 loadingSerch:true,
+                verifyPermissions: ${verifyPermissions},
             }
         },
         mounted() {
