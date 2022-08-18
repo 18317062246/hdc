@@ -3,12 +3,8 @@ var pageSize=10000;
 var tempTotalCount = -1;
 
 $(function () {
-
-    var width=$(document).width()-$('.el-aside').width()-parseInt($('.main-middle').css('margin-left').replace('px',''))-parseInt($('.main-middle').css('margin-right').replace('px',''));
-
-
-    $('.tableList').css("width",width+"px");
-    $('.tableList').css("overflow-x","auto");
+    window.onresize = resetWidth;
+    resetWidth();
 
     verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
     layui.use(['laypage', 'layer'], function() {
@@ -445,11 +441,17 @@ $(function () {
     });
 })
 
+function resetWidth() {
+    var width=$(window).width()-$('.el-aside').width()-parseInt($('.main-middle').css('margin-left').replace('px',''))-parseInt($('.main-middle').css('margin-right').replace('px',''));
+    $('.tableList').css("width",width+"px");
+    $('.tableList').css("overflow-x","auto");
+}
+
 var bindHouseTypeImageGroup=function(){
     var estateID = getQueryString("estateID");
     ajaxPagingResult($,"/house/housetype/image/group/list", {"estateId":estateID},function (data) {
         var selectHousemodeltype =$("select[name='selectHousemodeltype']")[0];
-        $(selectHousemodeltype).html("<option value='-1'>-全部-</opton>");
+        $(selectHousemodeltype).html("<option value='-1'>全部</opton>");
         $(data.data).each(function (i, e) {
             $(selectHousemodeltype).append("<option value='" + e.houseTypeName + "'>" +e.houseTypeName + "</option>");
         });

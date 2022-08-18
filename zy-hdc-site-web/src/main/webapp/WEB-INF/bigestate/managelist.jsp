@@ -100,7 +100,9 @@
                             <%--<div id="main-bottom-btns-export" class="search-middle">导出</div>--%>
                             <div id="main-bottom-btns-del" class="search-middle hdcestate-bigmanagerdelete">删除</div>
                         </div>
-                        <table class="layui-table" lay-even lay-skin="nob">
+                        <div class="bigestateTableDiv">
+
+                        <table class="layui-table bigestateTable" lay-even lay-skin="nob">
                             <colgroup>
                                 <col width="10">
                             </colgroup>
@@ -131,6 +133,7 @@
 
                             </tbody>
                         </table>
+                        </div>
                     </div>
 
                     <!-- 分页 -->

@@ -17,7 +17,7 @@
         <el-container>
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
-                <div class="layui-body" style="left: 0px">
+                <div class="bodyDiv" >
                     <div class="BuildingP">
                         <div id="font-one">栋座</div>
                     </div>

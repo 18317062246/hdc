@@ -9,6 +9,10 @@
     display: flex;
 }
 
+.bigestateTable{
+    width: max-content;
+}
+
 .selects-div-middle{
     width: 130px;
 }

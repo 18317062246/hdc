@@ -15,7 +15,7 @@
         <el-container>
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
-                <div >
+                <div class="bodyDiv">
 
                         <div class="BuildingP">
                             <p>框架列表</p>

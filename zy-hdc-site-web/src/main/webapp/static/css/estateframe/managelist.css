@@ -359,6 +359,10 @@ body {
     margin-left: 500px;
 }
 
+.estateframeTable{
+    width: max-content;
+}
+
 .transferHtmlForm{
     width: 100%;margin: 35px auto;
 }

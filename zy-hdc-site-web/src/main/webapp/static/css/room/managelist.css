@@ -830,6 +830,9 @@ body {
 .batchEditForm{
     width: 96%; margin: auto; margin-top: 30px;
 }
+.bodyDiv{
+    width: 100% ;
+}
 
 .bindimageForm{
     width: 100%;margin: auto;margin-top: 35px;
@@ -935,4 +938,5 @@ img:not([src]) {
 
 .tableRoom{
     width: max-content;
+    min-width: 100%;
 }
