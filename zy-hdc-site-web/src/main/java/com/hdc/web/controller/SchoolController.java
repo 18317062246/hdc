@@ -3,8 +3,10 @@ package com.hdc.web.controller;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.github.pagehelper.PageInfo;
+import com.hdc.dubbo.impl.baseinfo.IAuthorizedUserDubboService;
 import com.hdc.dubbo.impl.baseinfo.ISchoolDubboService;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.authorizedUser.VerifyPermissionsRequest;
 import com.hdc.entity.dto.request.school.*;
 import com.hdc.entity.po.estate.EstateSchoolPo;
 import com.hdc.entity.po.school.SchoolAdmissionsPo;
@@ -31,7 +33,9 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.*;
 import java.net.URLEncoder;
 import java.text.SimpleDateFormat;
+import java.util.Arrays;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -44,6 +48,9 @@ import java.util.List;
 @RequestMapping("school")
 public class SchoolController {
 
+    @DubboReference(interfaceClass = IAuthorizedUserDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IAuthorizedUserDubboService authorizedUserDubboService;
+
     @DubboReference(interfaceClass = ISchoolDubboService.class, registry = ConstantUtils.DUBBO_HDC)
     private ISchoolDubboService schoolDubboService;
 
@@ -55,8 +62,14 @@ public class SchoolController {
 
     @GetMapping("index")
     public String recycleBin(Model model){
+        VerifyPermissionsRequest verifyPermissionsRequest = new VerifyPermissionsRequest();
+        String codes = "hdc.school.manager.edit";
+        verifyPermissionsRequest.setCodes(Arrays.asList(codes.split(",")));
+        DataResult<HashMap<String, Boolean>> dataResult = authorizedUserDubboService.verifyPermissions(verifyPermissionsRequest);
+        if (dataResult.getResultNo() == 0) {
+            model.addAttribute("verifyPermissions", JSON.toJSON(dataResult.getResult()));
+        }
         return "schoolManagements/index";
-
     }
 
     @GetMapping("schooladmissionsEdit")
