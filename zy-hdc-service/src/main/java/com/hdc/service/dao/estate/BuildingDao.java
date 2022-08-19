@@ -123,8 +123,13 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
      * 批量添加栋座
      */
     @Transactional
-    public Boolean batchInsertBuilding(List<BuildingPo> list) {
+    public Boolean batchInsertBuilding(List<BuildingPo> list, int propertyUsage) {
+        EnumItemPo itemPo = new EnumItemPo();
+        itemPo.setItemID(propertyUsage);
+        List<EnumItemPo> propertyUsages = new ArrayList<>();
+        propertyUsages.add(itemPo);
         for (BuildingPo po : list) {
+            po.setPropertyUsages(propertyUsages);
             BuildingPo po1 = insert(po);
             po.setBuildingID(po1.getBuildingID());
         }

@@ -20,6 +20,7 @@ import com.hdc.service.dao.estate.BuildingUplinkInfoDao;
 import com.hdc.service.dao.estate.EstateDao;
 import com.hdc.service.dao.estate.HouseDao;
 import com.hdc.service.service.baseInfo.OperationLogService;
+import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -193,7 +194,7 @@ public class BuildingService {
         if (request.getBuildings() == null || request.getBuildings().size() == 0) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
-        if (request.getBuildings().get(0).getEstateID() == null) {
+        if (request.getBuildings().get(0).getEstateID() == null || ObjectUtils.isEmpty(request.getPropertyUsage())) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
         Integer estateId = request.getBuildings().get(0).getEstateID();
@@ -221,7 +222,8 @@ public class BuildingService {
                 throw new RuntimeException(ResultCode.BuildingExists.getCode().toString());
             }
         });
-        Boolean result = buildingDao.batchInsertBuilding(request.getBuildings());
+
+        Boolean result = buildingDao.batchInsertBuilding(request.getBuildings(), request.getPropertyUsage());
         if (result) {
             for (BuildingPo building:request.getBuildings()) {
                 if (building.getUplinkInfo() != null) {

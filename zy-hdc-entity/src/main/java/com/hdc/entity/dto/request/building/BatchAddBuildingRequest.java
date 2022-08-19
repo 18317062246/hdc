@@ -18,4 +18,10 @@ public class BatchAddBuildingRequest implements Serializable {
      */
     @ApiModelProperty(value = "栋座请求信息", required = true)
     public List<BuildingPo> buildings;
+
+    /**
+     * 物业用途
+     **/
+    @ApiModelProperty(value = "物业用途", required = true)
+    public Integer propertyUsage;
 }
