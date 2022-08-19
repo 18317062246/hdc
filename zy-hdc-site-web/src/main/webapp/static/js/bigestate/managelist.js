@@ -1,7 +1,7 @@
 
 $(function () {
-	window.onresize = resetWidth;
-	resetWidth();
+/*	window.onresize = resetWidth;
+	resetWidth();*/
     verifypermissions.verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限");
     verifypermissions.verifyButtonPermission("hdc.estate-big.manager.add");
     verifypermissions.verifyButtonPermission("hdc.estate-big.manager.delete");
@@ -123,7 +123,7 @@ var renderCommunityInfoList=function (data) {
 			}
 		});
 	});
-	resetWidth();
+	//resetWidth();
 }
 
 

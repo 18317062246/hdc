@@ -271,6 +271,11 @@ th{
     margin-top: 20px;
     background-color: #fff;
     overflow: hidden;
+    display: grid;
+}
+
+.bigestateTableDiv{
+    overflow-x: auto;
 }
 
 body{

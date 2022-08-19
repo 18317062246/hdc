@@ -1308,7 +1308,7 @@ $(function () {
                     bindSelectPropertyUsage("propertyUsage");
 
                     form.on("submit(submitAddBuilding)", function (data) {
-                        console.log(data.filed)
+                        console.log(data.field)
                         buttonConfirmAjax($("#saveAddBuildingHtml"), function (callback) {
                             ajaxDataResult($, "/building/detail/edit", field, function (data) {
                                 callback(data);

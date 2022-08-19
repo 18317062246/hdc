@@ -364,7 +364,7 @@ input[type="text"] {
     margin-right: 40px;
 }
 
-table td{
+table td,th{
     white-space: nowrap;
 }
 
