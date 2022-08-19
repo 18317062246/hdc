@@ -166,7 +166,7 @@ public class SchoolService {
         DataResult<GscopePo> gScope = gscopeDubboService.getGscopeById(getGscopeByIdRequest);
         GscopePo gscopePo = gScope.getResult();
         if (!Objects.equals(gscopePo.getDistrictID(),schoolPo.getDistrictID())) {
-            throw new RuntimeException(ResultCode.GscopeNotFound.getCode().toString());
+            throw new RuntimeException(ResultCode.ImpGScopeNotFound.getCode().toString());
         }
         CheckSchoolNameRequest checkSchoolNameRequest = new CheckSchoolNameRequest();
         checkSchoolNameRequest.setSchoolName(schoolPo.getSchoolName());

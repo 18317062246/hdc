@@ -488,10 +488,10 @@
                                 type: 'success'
                             });
                             this.searchSchoolApi();
-                            this.schoolLoading = false;
                         }else{
                             this.$message.error(data.message);
                         }
+                        this.schoolLoading = false;
                     }
                 ).catch(
                     response => {

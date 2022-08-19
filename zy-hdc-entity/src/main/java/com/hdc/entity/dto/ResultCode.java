@@ -222,6 +222,7 @@ public enum ResultCode  implements Serializable {
      **/
     GscopeNotFound(0x00000801, "板块未找到"),
 
+    ImpGScopeNotFound(0x00122801, "导入失败，行政区对应板块未找到！"),
     /**
      * 板块名已存在
      **/
