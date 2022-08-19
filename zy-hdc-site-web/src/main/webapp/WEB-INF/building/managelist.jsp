@@ -267,7 +267,7 @@
 
 <!-- 房间列表 -->
 <script type="text/x-jquery-tmpl" id="tableListtwoTmpl">
-                            <tr class='trRoom'><td colspan='11' class='tdRoom' id='tdRoom'>
+                            <tr class='trRoom'><td colspan='12' class='tdRoom' id='tdRoom'>
                                 <div class="tableContent">
                                     <!-- <p>房间信息</p> -->
                                     <div class="main-bottom-btns-two">
