@@ -348,7 +348,7 @@ public class SchoolController {
     public void getApplicationTemplate(HttpServletRequest req, HttpServletResponse res) {
         try {
             //获取要下载的模板名称
-            String fileName = "schoolTemplate.xlsx";
+            String fileName = "schoolTemplate.xlsm";
             //设置要下载的文件的名称
             res.setHeader("Content-disposition", "attachment;fileName=" + fileName);
             //通知客服文件的MIME类型

@@ -173,29 +173,29 @@ public enum ResultCode  implements Serializable {
     EnumItemIdListEmpty(0x00000504, "枚举项名称列表为空"),
 
     /**
-     * 地理片区未找到
+     * 住宅片区未找到
      **/
-    BusinessZoneNotFound(0x00000601, "地理片区未找到"),
+    BusinessZoneNotFound(0x00000601, "住宅片区未找到"),
 
     /**
-     * 地理片区名已存在
+     * 住宅片区名已存在
      **/
-    BusinessZoneExists(0x00000602, "地理片区名已存在"),
+    BusinessZoneExists(0x00000602, "住宅片区名已存在"),
 
     /**
-     * 地理片区已过期
+     * 住宅片区已过期
      **/
-    BusinessZoneOutofDate(0x00000603, "地理片区已过期"),
+    BusinessZoneOutofDate(0x00000603, "住宅片区已过期"),
 
     /**
-     * 地理片区列表为空
+     * 住宅片区列表为空
      **/
-    BusinessZoneIdListEmpty(0x00000604, "地理片区列表为空"),
+    BusinessZoneIdListEmpty(0x00000604, "住宅片区列表为空"),
 
     /**
-     * 地理片区不允许删除
+     * 住宅片区不允许删除
      **/
-    BusinessZoneNotDelete(0x00000605, "要删除的地理片区中还有对应{0}，无法删除"),
+    BusinessZoneNotDelete(0x00000605, "要删除的住宅片区中还有对应{0}，无法删除"),
 
     /**
      * 枚举未找到

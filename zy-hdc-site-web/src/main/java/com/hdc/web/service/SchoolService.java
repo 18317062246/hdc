@@ -8,8 +8,10 @@ import com.hdc.dubbo.impl.baseinfo.IEnumItemDubboService;
 import com.hdc.dubbo.impl.baseinfo.IGscopeDubboService;
 import com.hdc.dubbo.impl.baseinfo.ISchoolDubboService;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.district.GetAllDistrictRequest;
 import com.hdc.entity.dto.request.enumItem.SearchEnumItemRequest;
+import com.hdc.entity.dto.request.gscope.GetGscopeByIdRequest;
 import com.hdc.entity.dto.request.gscope.SearchGscopeRequest;
 import com.hdc.entity.dto.request.school.*;
 import com.hdc.entity.po.baseInfo.DistrictPo;
@@ -141,8 +143,8 @@ public class SchoolService {
         schoolPo.setDistrictID(this.districtList.stream().filter(obj -> obj.getDistrictName().equals(row.getCell(4).getStringCellValue())).findAny().orElse(null).getDistrictID());
         schoolPo.setGscopeID(this.gscopeList.stream().filter(obj -> obj.getGscopeName().equals(row.getCell(5).getStringCellValue())).findAny().orElse(null).getGscopeID());
         schoolPo.setSchoolType(this.schoolTypeList.stream().filter(obj -> obj.getItemName().equals(row.getCell(6).getStringCellValue())).findAny().orElse(null).getItemID());
-        schoolPo.setLatitudes(Float.parseFloat(row.getCell(7).getStringCellValue()));
-        schoolPo.setLongitudes(Float.parseFloat(row.getCell(8).getStringCellValue()));
+        schoolPo.setLongitudes(Float.parseFloat(row.getCell(7).getStringCellValue()));
+        schoolPo.setLatitudes(Float.parseFloat(row.getCell(8).getStringCellValue()));
         schoolPo.setSchoolProperty(this.schooPropertysList.stream().filter(obj -> obj.getItemName().equals(row.getCell(9).getStringCellValue())).findAny().orElse(null).getItemID());
         schoolPo.setSequence(row.getCell(10) == null || "".equals(row.getCell(10).getStringCellValue())? null :Integer.parseInt(row.getCell(10).getStringCellValue()));
         schoolPo.setRecommendLabel(row.getCell(11) == null ? null : row.getCell(11).getStringCellValue());
@@ -159,6 +161,13 @@ public class SchoolService {
         schoolPo.setTrafficInfo(row.getCell(21) == null ? null :row.getCell(21).getStringCellValue());
         schoolPo.setEnrollmentTel(row.getCell(22) == null ? null :row.getCell(22).getStringCellValue());
         schoolPo.setCityID(appConfig.getCityInfoId());
+        GetGscopeByIdRequest getGscopeByIdRequest = new GetGscopeByIdRequest();
+        getGscopeByIdRequest.setGscopeId(schoolPo.getGscopeID());
+        DataResult<GscopePo> gScope = gscopeDubboService.getGscopeById(getGscopeByIdRequest);
+        GscopePo gscopePo = gScope.getResult();
+        if (!Objects.equals(gscopePo.getDistrictID(),schoolPo.getDistrictID())) {
+            throw new RuntimeException(ResultCode.GscopeNotFound.getCode().toString());
+        }
         CheckSchoolNameRequest checkSchoolNameRequest = new CheckSchoolNameRequest();
         checkSchoolNameRequest.setSchoolName(schoolPo.getSchoolName());
         checkSchoolNameRequest.setDistrictId(schoolPo.getDistrictID());

@@ -209,7 +209,7 @@
             },
             beforeUpload(file) {
                 const fileSuffix = file.name.substring(file.name.lastIndexOf(".") + 1);
-                const whiteList = ["xls","xlsx"];
+                const whiteList = ["xls","xlsx","xlsm"];
                 if (whiteList.indexOf(fileSuffix) === -1) {
                     this.$message({
                         message: '只能上传xls或xlsx文件',
