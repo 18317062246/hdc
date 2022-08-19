@@ -363,3 +363,11 @@ input[type="text"] {
 .plusLeft{
     margin-right: 40px;
 }
+
+table td{
+    white-space: nowrap;
+}
+
+table{
+    min-width: 100%;
+}

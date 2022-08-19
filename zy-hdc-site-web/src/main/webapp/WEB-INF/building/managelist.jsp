@@ -287,7 +287,7 @@
                                         <div buildingid={{= buildingid}} id="tableContentSearch">搜索</div>
                                     </div>
                                 </div>
-                                <table class="layui-table" lay-even lay-skin="nob">
+                                <table class="layui-table secondTable" lay-even lay-skin="nob">
                                     <colgroup>
                                         <col width="10">
                                         <col width="130">
@@ -366,7 +366,7 @@
                                         <div buildingid={{= buildingid}} id="tableContentSearchCarport">搜索</div>
                                     </div>
                                 </div>
-                                <table class="layui-table" lay-even lay-skin="nob">
+                                <table class="layui-table secondTable" lay-even lay-skin="nob">
                                     <colgroup>
                                         <col width="10">
                                         <col width="130">

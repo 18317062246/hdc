@@ -1516,3 +1516,7 @@ body {
 .bodyDiv{
     width: 100% ;
 }
+
+.secondTable{
+    min-width: auto;
+}
