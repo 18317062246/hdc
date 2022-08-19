@@ -51,7 +51,6 @@
                             <el-button type="danger" size="mini" @click="searchBtn">搜索</el-button>
                             <el-button type="primary" size="mini" @click="resetSchoolForm">重置</el-button>
                         </div>
-                        <!-- CURD BTNS-->
                         <div class="app-main-btns app-main-head" style="margin-top: 10px;">
                             <el-button v-show="verifyPermissions['hdc.school.manager.edit']" type="danger" size="mini" @click="addSchool" plain>新增学校</el-button>
                             <el-button v-show="verifyPermissions['hdc.school.manager.edit']" type="danger" size="mini" @click="editSchool" plain>编辑</el-button>
@@ -75,6 +74,7 @@
                         <div class="app-main-middle">
                             <el-table :data="logTableData" stripe style="width: 100%" size="mini"
                                       @selection-change="handleSelectionChange"
+                                      v-loading="schoolLoading"
                                       ref="registTable">
                                 <el-table-column type="selection" width="55" align="center"> </el-table-column>
                                 <el-table-column prop="schoolID" label="schoolID" v-if="false"></el-table-column>
@@ -176,6 +176,7 @@
                 admissionID:'',
                 fileList:[],
                 verifyPermissions: ${verifyPermissions},
+                schoolLoading: true,
             }
         },
         mounted() {
@@ -263,6 +264,7 @@
             },
             //请求列表数据接口
             searchSchoolApi() {
+                this.schoolLoading = true;
                 let datas = {
                     pageIndex: this.currentPage,
                     pageSize: this.pageSize,
@@ -274,7 +276,6 @@
                 if(this.select == '2' ){
                     datas.districtNameMatch = this.keyword;
                 }
-
                 // 发ajax请求，用以获取数据
                 const url = '/school/searchSchool';
                 axios.post(url, datas).then(
@@ -287,9 +288,11 @@
                         }else{
                             this.$message.error(data.message);
                         }
+                        this.schoolLoading = false;
                     }
                 ).catch(
                     response => {
+                        this.schoolLoading = false;
                         this.$message.error('接口请求失败');
                     },
                 );
@@ -342,7 +345,7 @@
                     window.location.href = menuUrl
                 }
             },
-            newPage(data){
+            newPage(data) {
                 this.zsjzDialogTitle = data.schoolName;
                 let datas = {"schoolID":data.schoolID}
                 // 发ajax请求，用以获取数据
@@ -470,6 +473,7 @@
                 window.location.href="/school/addSchool"
             },
             httpImageRequest1(param) {
+                this.schoolLoading = true;
                 this.uploadFile(param)
             },
             uploadFile(data) {
@@ -484,12 +488,14 @@
                                 type: 'success'
                             });
                             this.searchSchoolApi();
+                            this.schoolLoading = false;
                         }else{
                             this.$message.error(data.message);
                         }
                     }
                 ).catch(
                     response => {
+                        this.schoolLoading = false;
                         this.$message.error('导入失败');
                     },
                 )
@@ -516,7 +522,6 @@
                         this.schoolTypes =  resultArry.filter(item => {
                             return item.itemName === '幼儿园' || item.itemName === '小学'|| item.itemName === '初中'
                         })
-
                     }
                 ).catch(
                     response => {
