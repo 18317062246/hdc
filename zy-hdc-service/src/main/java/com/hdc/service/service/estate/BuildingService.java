@@ -222,8 +222,8 @@ public class BuildingService {
                 throw new RuntimeException(ResultCode.BuildingExists.getCode().toString());
             }
         });
-
-        Boolean result = buildingDao.batchInsertBuilding(request.getBuildings(), request.getPropertyUsage());
+        int propertyUsage = request.getPropertyUsage() == null ? -999 :request.getPropertyUsage();
+        Boolean result = buildingDao.batchInsertBuilding(request.getBuildings(), propertyUsage);
         if (result) {
             for (BuildingPo building:request.getBuildings()) {
                 if (building.getUplinkInfo() != null) {

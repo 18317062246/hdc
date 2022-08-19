@@ -125,10 +125,12 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
      */
     @Transactional
     public Boolean batchInsertBuilding(List<BuildingPo> list, int propertyUsage) {
-        EnumItemPo itemPo = new EnumItemPo();
-        itemPo.setItemID(propertyUsage);
         List<EnumItemPo> propertyUsages = new ArrayList<>();
-        propertyUsages.add(itemPo);
+        if (propertyUsage != -999) {
+            EnumItemPo itemPo = new EnumItemPo();
+            itemPo.setItemID(propertyUsage);
+            propertyUsages.add(itemPo);
+        }
         for (BuildingPo po : list) {
             if (!CollectionUtils.isEmpty(propertyUsages)) {
                 po.setPropertyUsages(propertyUsages);
