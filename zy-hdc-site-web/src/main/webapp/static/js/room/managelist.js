@@ -363,7 +363,7 @@ $(function () {
     //放大户型图
     $("body").on("click", ".imgBig", function (event) {
         event.stopPropagation();
-        var index = layer.open({
+/*        var index = layer.open({
             title: "查看户型图",
             type: 1,
             skin: 'layui-layer-demo', //样式类名
@@ -373,7 +373,11 @@ $(function () {
             content: $(".layoutPicViewHtml").html()
         });
         var path= $(this).attr("path");
-        $('#imgPicView').attr('src', path);
+        $('#imgPicView').attr('src', path);*/
+        var path= $(this).attr("path");
+        layer.photos({
+            photos: { "data": [{"src": path}]}
+        });
     })
     //点击户型图
     $("body").on("click", ".layoutCard-one", function () {
