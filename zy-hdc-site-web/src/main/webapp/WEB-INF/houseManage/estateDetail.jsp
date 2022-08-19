@@ -63,7 +63,7 @@
                                     <div>官网名称：{{ estateFrom.estateWebName }}</div>
                                     <div>板块：{{ estateFrom.gscopeName }}</div>
                                     <div>宗地号：{{ estateFrom.landNumber }}</div>
-                                    <div>竣工年代：{{ estateFrom.completedYear }}</div>
+                                    <div>竣工年代：{{ estateFrom.completedYearStr }}</div>
                                 </div>
                                 <div class="middle-three">
                                     <div>官网城区：{{ estateFrom.districtName}}</div>
@@ -1354,6 +1354,7 @@
                     roomNoRule: '',
                     landNumber: '',
                     completedYear: '',
+                    completedYearStr: '',
                     propertyUsagesStr: '',
                     avgPrice: '',
                     showInWeb: '',
