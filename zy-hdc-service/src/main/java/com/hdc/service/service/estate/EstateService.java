@@ -1,5 +1,7 @@
 package com.hdc.service.service.estate;
 
+import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.date.DateUtil;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.constants.HDCEnumConstants;
 import com.hdc.entity.constants.StringConstants;
@@ -36,10 +38,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.UUID;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -379,6 +378,17 @@ public class EstateService {
                     break;
                 }
             }
+
+        }
+
+        // AMAX-1468 竣工年份处理 筛选 、转成字符串、 去重、排序 并用“、”拼接
+        if(CollectionUtil.isNotEmpty(bulidings)){
+            String completedYearStr =  bulidings.stream().filter(building-> building.getCompleteYear() !=null)
+                    .map(building-> DateUtil.format(building.getCompleteYear(),"yyyy"))
+                    .distinct()
+                    .sorted(Comparator.comparing(Integer::new))
+                    .collect(Collectors.joining("、"));
+            estate.setCompletedYearStr(completedYearStr);
         }
         //工商铺附加信息
         estate.setUplinkInfo(estateUplinkInfoDao.getByEstateId(estate.getEstateID()));
