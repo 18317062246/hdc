@@ -100,6 +100,9 @@ public class BuildingService {
         BatchAddBuildingRequest batchAddBuildingRequest = new BatchAddBuildingRequest();
         List<BuildingPo> buildings = new ArrayList<>();
         Boolean isEdit = false;
+        if(views.size()<1){
+            return DataResult.Fail(-1,"新增栋座数量不能为0");
+        }
         for (EstateFrameBuildingDetailView view : views) {
             if (view.getBuildingID() != null && view.getBuildingID() > 0) {
                 isEdit = true;
@@ -182,6 +185,7 @@ public class BuildingService {
 
         if (isEdit == false) {
             batchAddBuildingRequest.setBuildings(buildings);
+            batchAddBuildingRequest.setPropertyUsage(views.get(0).getPropertyUsage()==null?null:Integer.parseInt(views.get(0).getPropertyUsage()));
             result =buildingDubboService.batchAddBuilding(batchAddBuildingRequest);
         }
 

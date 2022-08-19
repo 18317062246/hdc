@@ -1309,6 +1309,12 @@ $(function () {
 
                     form.on("submit(submitAddBuilding)", function (data) {
                         console.log(data.field)
+                        if(data.field["propertyUsage"]!=null){
+                            $(field).each(function (index,item) {
+                                item["propertyUsage"]=data.field["propertyUsage"]
+                            })
+
+                        }
                         buttonConfirmAjax($("#saveAddBuildingHtml"), function (callback) {
                             ajaxDataResult($, "/building/detail/edit", field, function (data) {
                                 callback(data);
