@@ -194,7 +194,7 @@ public class BuildingService {
         if (request.getBuildings() == null || request.getBuildings().size() == 0) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
-        if (request.getBuildings().get(0).getEstateID() == null || ObjectUtils.isEmpty(request.getPropertyUsage())) {
+        if (request.getBuildings().get(0).getEstateID() == null) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
         Integer estateId = request.getBuildings().get(0).getEstateID();

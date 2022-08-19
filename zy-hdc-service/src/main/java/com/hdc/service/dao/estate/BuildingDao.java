@@ -15,6 +15,7 @@ import com.hdc.service.mapper.BuildingFloorMapper;
 import com.hdc.service.mapper.BuildingMapper;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
 import java.util.ArrayList;
@@ -129,7 +130,9 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
         List<EnumItemPo> propertyUsages = new ArrayList<>();
         propertyUsages.add(itemPo);
         for (BuildingPo po : list) {
-            po.setPropertyUsages(propertyUsages);
+            if (!CollectionUtils.isEmpty(propertyUsages)) {
+                po.setPropertyUsages(propertyUsages);
+            }
             BuildingPo po1 = insert(po);
             po.setBuildingID(po1.getBuildingID());
         }
