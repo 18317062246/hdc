@@ -5,13 +5,13 @@
     <!-- 各种表单选择框 -->
     <div class="app-main-head">
         <el-button type="danger" size="mini" @click="addStoreFormVisible()">新增门店</el-button>
-        <div style="float: right;">
-            <el-select v-model="storeSelectQ" size="mini" style="width: 120px">
+        <div class="head-div">
+            <el-select v-model="storeSelectQ" size="mini" class="head-div-select">
                 <el-option label="门店" value="md"></el-option>
                 <el-option label="板块" value="bk"></el-option>
                 <el-option label="行政区" value="xzq"></el-option>
             </el-select>
-            <el-input v-model="inputStoreContent" placeholder="请输入内容" size="mini" style="width: 240px"></el-input>
+            <el-input v-model="inputStoreContent" placeholder="请输入内容" size="mini" class="head-div-input"></el-input>
             <el-button type="danger" size="mini" @click="storeSearch">搜索</el-button>
         </div>
     </div>

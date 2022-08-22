@@ -5,13 +5,16 @@
 <div>
     <!-- 各种表单选择框 -->
     <div class="app-main-head">
-        <el-button v-show="verifyPermissions['hdc.sys-dictionary.region.edit']" type="danger" size="mini" @click="addRegionsFormVisible">新增</el-button>
-        <div style="float: right;">
-            <el-select v-model="regionsSelectQ" size="mini" style="width: 120px">
+        <el-button v-show="verifyPermissions['hdc.sys-dictionary.region.edit']"
+                   type="danger"
+                   size="mini"
+                   @click="addRegionsFormVisible">新增</el-button>
+        <div class="head-div">
+            <el-select v-model="regionsSelectQ" size="mini" class="head-div-select">
                 <el-option label="住宅片区" value="dlPq"></el-option>
                 <el-option label="住宅战区" value="xzq"></el-option>
             </el-select>
-            <el-input v-model="inputRegionsContent" placeholder="请输入内容" size="mini" style="width: 240px"></el-input>
+            <el-input v-model="inputRegionsContent" placeholder="请输入内容" size="mini" class="head-div-input"></el-input>
             <el-button type="danger" size="mini" @click="regionsSearch">搜索</el-button>
         </div>
     </div>

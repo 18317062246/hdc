@@ -30,6 +30,18 @@
 	padding: 10px;
 	border-radius: 4px;
 }
+.head-div {
+	display: flex;
+	justify-content: flex-end;
+}
+.head-div-select {
+	width: 120px;
+	margin-right:10px;
+}
+.head-div-input {
+	width: 240px;
+	margin-right:10px;
+}
 
 ul {
 	padding: 0;
