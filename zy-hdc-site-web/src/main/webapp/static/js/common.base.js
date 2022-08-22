@@ -930,3 +930,9 @@ var setDataFiled=function (qdata,data) {
     console.log("hahaahha3",qdata.result);
     return qdata;
 }
+
+
+var verifyLayerMsg=function (msg){
+    layer.msg(msg, { icon: 2 });
+    return false;
+}
