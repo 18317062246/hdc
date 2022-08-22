@@ -6,12 +6,12 @@
     <!-- 各种表单选择框 -->
     <div class="app-main-head">
         <el-button v-show="verifyPermissions['hdc.sys-dictionary.geographical-plate.edit']" type="danger" size="mini" @click="addBlockFormVisible">新增</el-button>
-        <div style="float: right;">
-            <el-select v-model="blockSelectQ" size="mini" style="width: 120px">
+        <div class="head-div">
+            <el-select v-model="blockSelectQ" size="mini" class="head-div-select">
                 <el-option label="版块" value="bk"></el-option>
                 <el-option label="行政区" value="xzq"></el-option>
             </el-select>
-            <el-input v-model="inputBlockContent" placeholder="请输入内容" size="mini" style="width: 240px"></el-input>
+            <el-input v-model="inputBlockContent" placeholder="请输入内容" size="mini" class="head-div-input"></el-input>
             <el-button type="danger" size="mini" @click="blockSearch">搜索</el-button>
         </div>
     </div>

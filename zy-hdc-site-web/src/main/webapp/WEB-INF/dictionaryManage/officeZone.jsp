@@ -9,12 +9,12 @@
                    type="danger"
                    size="mini"
                    @click="addOfficeZoneFormVisible">新增</el-button>
-        <div style="float: right;">
-            <el-select v-model="officeZoneSelectQ" size="mini" style="width: 120px">
+        <div class="head-div">
+            <el-select v-model="officeZoneSelectQ" size="mini" class="head-div-select">
                 <el-option label="写字楼片区" value="xzlPq"></el-option>
                 <el-option label="写字楼战区" value="xzlZq"></el-option>
             </el-select>
-            <el-input v-model="inputOfficeZoneContent" placeholder="请输入内容" size="mini" style="width: 240px"></el-input>
+            <el-input v-model="inputOfficeZoneContent" placeholder="请输入内容" size="mini" class="head-div-input"></el-input>
             <el-button type="danger" size="mini" @click="officeZoneSearch">搜索</el-button>
         </div>
     </div>
