@@ -48,6 +48,7 @@ public class APermissionService {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
         AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
+        log.info("获取当前用户信息：{}", JSON.toJSON(userPo));
         if (!serviceAppConfig.verifyPermission) {
             return true;
         } else if (StringUtils.isEmpty(userPo.getUserKeyId())) {
