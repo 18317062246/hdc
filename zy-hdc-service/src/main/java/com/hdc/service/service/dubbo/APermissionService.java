@@ -1,5 +1,6 @@
 package com.hdc.service.service.dubbo;
 
+import com.alibaba.fastjson.JSON;
 import com.centaline.aplus.common.constant.DubboRegistry;
 import com.centaline.aplus.securitycenter.SecurityCenterDataResult;
 import com.centaline.aplus.securitycenter.permission.dto.CheckPermissionResultDto;
@@ -11,6 +12,7 @@ import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.config.ServiceAppConfig;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,6 +29,7 @@ import java.util.List;
  * http://centa-space.centaline.com.cn/login?redirect=%2Fhome
  * */
 @Service
+@Slf4j
 public class APermissionService {
 
     @Autowired
@@ -57,6 +60,7 @@ public class APermissionService {
         var1.setRoleKeyId(userPo.getRoleKeyId());
         var1.setPermissionCodes(codes);
         var1.setCorporationKeyId(userPo.getCorporationKeyId());
+        log.info("获取权限verifyPermissions接口参数：{}", JSON.toJSON(var1));
         SecurityCenterDataResult<List<CheckPermissionResultDto>> result = permissionService.verifyPermissions(var1);
         if (result == null || result.getFlag() == false || CollectionUtils.isEmpty(result.getData())) {
             return false;
