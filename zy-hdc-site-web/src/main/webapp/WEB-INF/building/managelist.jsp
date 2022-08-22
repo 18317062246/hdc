@@ -767,7 +767,7 @@
             </div>
         </div>
     </div>
-        <div class="twoBtn">
+        <div class="batchAddBuildingTwoBtn">
             <div id="cancelBatchAddBuildingHtml" class="cancelAdd">取消</div>
             <div name="saveBatchAddBuildingHtml" class="saveAdd" id="saveBatchAddBuildingHtml" lay-submit lay-filter="saveBatchAddBuildingHtml">保存</div>
         </div>

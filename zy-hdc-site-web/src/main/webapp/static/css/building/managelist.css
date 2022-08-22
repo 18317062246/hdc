@@ -855,6 +855,13 @@ body {
 .opacity {
     opacity: 0;
 }
+
+.batchAddBuildingTwoBtn{
+    display: flex;
+    margin: 20px auto;
+    width: 223px;
+}
+
 .twoBtn {
     display: flex;
     margin-left: 300px;
