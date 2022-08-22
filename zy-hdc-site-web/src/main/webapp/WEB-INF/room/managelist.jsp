@@ -223,7 +223,7 @@
 
                         <div class="layoutCard-one tmplImageDiv"  houseTypeImgID="{{= houseTypeImgID}}" id="layoutCard-one">
                             <div class="layoutCardImg">
-                                <img  src="{{= imageUrl}}">
+                                <div class="imgDiv"><img  src="{{= imageUrl}}"></div>
                                 <p class="layoutFont">房型：{{= roomNumber}}</p>
                             </div>
                             <img path="{{= imageUrl}}" class="imgBig" src="/static/img/look.png"/>
