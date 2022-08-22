@@ -696,7 +696,7 @@
 <%--批量新增栋座--%>
 <script type="text/x-jquery-tmpl" class="batchAddBuildingHtmlContentTmpl">
 <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
-    <div class="contentTop">
+    <div class="batchAddBuildingContentTop">
         <div class="contentTop-one">
             <div class="layui-form-item">
                 <label class="layui-form-label borderNone">栋座类型</label>
