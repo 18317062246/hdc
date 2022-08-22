@@ -850,6 +850,10 @@ body {
     text-align:center; margin:30px auto;
 }
 
+table td,th{
+    white-space: nowrap
+}
+
 .picUploadSubmitDiv{
     text-align:center; margin:30px auto;display: flex;width: 208px;
 }

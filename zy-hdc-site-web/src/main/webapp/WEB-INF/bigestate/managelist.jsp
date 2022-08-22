@@ -108,7 +108,7 @@
                             </colgroup>
                             <thead>
                             <tr>
-                                <th class="checkTh"><input type="checkbox" name="" class="cbxChooseAll" lay-skin="primary" lay-filter="cbxChooseAll"></th>
+                                <th class="checkFirst"><input type="checkbox" name="" class="cbxChooseAll" lay-skin="primary" lay-filter="cbxChooseAll"></th>
                                 <th>大盘名称</th>
                                 <th>城市</th>
                                 <th>行政区</th>
@@ -190,7 +190,7 @@
 <script type="text/x-jquery-tmpl" id="tdCommunityInfoTmpl" length="18">
 
                 <tr>
-                    <td>
+                    <td class="checkFirst">
                         <input type="checkbox" name="cbxChoose" lay-skin="primary" estateid="{{= estateID}}" class="cbxChoose" " lay-filter="cbxChoose">
                         <div class="layui-unselect layui-form-checkbox"   lay-skin="primary">
                             <i class="layui-icon layui-icon-ok"></i>

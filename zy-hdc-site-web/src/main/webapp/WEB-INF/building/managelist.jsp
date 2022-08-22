@@ -66,7 +66,7 @@
                                 </colgroup>
                                 <thead>
                                 <tr>
-                                    <th class="checkTh">
+                                    <th class="checkFirst">
                                         <input type="checkbox" name="" class="cbxChooseAllEstateFrameBuilding" lay-skin="primary"
                                                lay-filter="cbxChooseAllEstateFrameBuilding">
                                     </th>
