@@ -228,7 +228,7 @@
                                     <input id="anjukeName" name="anjukeName" type="text" placeholder="" class="layui-input inputWidth"/>
                                 </div>--%>
                             </div>
-                            <div class="saveBtn" name="manageEdit" id="manageEdit" lay-submit lay-filter="manageEdit">保存</div>
+                            <div class="saveBtnLarge" name="manageEdit" id="manageEdit" lay-submit lay-filter="manageEdit">保存</div>
                         </div>
 
                     </form>

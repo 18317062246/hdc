@@ -316,20 +316,7 @@ body {
     margin: 0 45%;
     cursor: pointer;
 }
-.saveBtn2 {
-    display: block;
-    width: 92px;
-    height: 40px;
-    background: #EE6B6B;
-    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
-    border-radius: 5px;
-    color: #fff;
-    text-align: center;
-    line-height: 40px;
-    margin: 0 auto;
-    margin-top: 10px;
-    cursor: pointer;
-}
+
 #selectShow {
     display: block;
     width: 510px;
