@@ -1503,6 +1503,10 @@ body {
     margin-bottom: 20px !important;
 }
 
+table td,th{
+    white-space: nowrap
+}
+
 .select2-dropdown{
     z-index: 2147483647 !important;
 }

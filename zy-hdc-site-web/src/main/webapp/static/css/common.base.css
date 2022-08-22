@@ -287,8 +287,8 @@ body ,tr ,div ,span, td ,th, a {
     background-color: #409EFF !important;
 }
 
-.checkTh {
-    width:  3% !important;
+.checkFirst {
+    width:  30px !important;
 }
 
 .CaptionCont{
@@ -365,7 +365,8 @@ input[type="text"] {
 }
 
 table td,th{
-    white-space: nowrap;
+    /*white-space: nowrap;*/
+    width: 70px;
 }
 
 table{

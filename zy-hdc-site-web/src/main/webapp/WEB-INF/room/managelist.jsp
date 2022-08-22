@@ -234,7 +234,7 @@
 
 <script id="tmpl1" type="text/x-jquery-tmpl">
     <tr>
-        <td><input type="checkbox" lay-skin="primary" name="rowCheckRoom" lay-filter="rowCheckRoom"/></td>
+        <td class="checkFirst"><input type="checkbox" lay-skin="primary" name="rowCheckRoom" lay-filter="rowCheckRoom"/></td>
     　　 <td>{{= floor}}</td>
     　　 {{tmpl($data) '#tmpl2'}}
     </tr>
@@ -247,7 +247,7 @@
 
 <script id="tmpl3" type="text/x-jquery-tmpl">
     <tr>
-        <th><input type="checkbox" lay-skin="primary" name="allCheckRoom" lay-filter="allCheckRoom"/></th>
+        <th class="checkFirst"><input type="checkbox" lay-skin="primary" name="allCheckRoom" lay-filter="allCheckRoom"/></th>
         <th>楼层</th>
     　　 {{tmpl($data) '#tmpl4'}}
     </tr>
