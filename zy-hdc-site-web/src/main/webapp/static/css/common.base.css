@@ -283,6 +283,32 @@ body ,tr ,div ,span, td ,th, a {
 .checkFirst {
     width:  30px !important;
 }
+.cancelAdd {
+    width: 92px;
+    height: 40px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    color: #EE6B6B;
+    line-height: 40px;
+    text-align: center;
+    margin-right: 20px;
+    cursor: pointer;
+}
+
+.submitAdd {
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    text-align: center;
+    line-height: 40px;
+    cursor: pointer;
+    color: #fff;
+}
 
 .saveBtnLarge {
     border: 1px solid #EE6B6B;

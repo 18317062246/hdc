@@ -887,7 +887,7 @@ img:not([src]) {
     display: flex;
     cursor: pointer;
     margin: 15px auto;
-    width: 220px;
+    width: 208px;
 }
 .layoutPicCancel {
     width: 92px;

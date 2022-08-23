@@ -131,8 +131,8 @@
         <input id="buildingArea" name="buildingArea" type="text" placeholder="建筑面积" class="layui-input inputWidthLarge"/>
         <input id="actualArea" name="actualArea" type="text" placeholder="实用面积" class="layui-input inputWidthLarge"/>
         <div class="picUploadSubmitDiv">
-             <div  id="btnlayoutPicUploadClose" name="btnlayoutPicUploadClose" class="btnlayoutPicUploadClose" >取 消 </div>
-             <div class="btnlayoutPicUploadEdit" lay-submit_ext=""  lay-submit name="btnlayoutPicUploadEdit" id="btnlayoutPicUploadEdit" lay-filter="btnlayoutPicUploadEdit" >提 交 </div>
+             <div  id="btnlayoutPicUploadClose" name="btnlayoutPicUploadClose" class="cancelAdd" >取 消 </div>
+             <div class="submitAdd" lay-submit_ext=""  lay-submit name="btnlayoutPicUploadEdit" id="btnlayoutPicUploadEdit" lay-filter="btnlayoutPicUploadEdit" >提 交 </div>
         </div>
     </form>
 
@@ -178,8 +178,8 @@
 
                     <div class="clearStyle"></div>
                     <div class="layoutBtns">
-                        <div class="layoutPicCancel">取消</div>
-                        <div class="layoutPicSave" id="layoutPicSave" name="layoutPicSave"   lay-submit lay-filter="layoutPicSave">保存</div>
+                        <div id="layoutPicCancel" class="cancelAdd">取消</div>
+                        <div class="submitAdd" id="layoutPicSave" name="layoutPicSave"   lay-submit lay-filter="layoutPicSave">保存</div>
                     </div>
 
                 </div>
@@ -214,8 +214,8 @@
                     </tr>
                 </table>
                 <div class="batchEditSubmitDiv" >
-                    <button class="layoutPicCancel  btnClose"  >取 消 </button>
-                    <button class="layoutPicSave" lay-submit_ext=""  lay-submit name="batchedit" id="batchedit" lay-filter="batchedit" >提 交 </button>
+                    <button id="btnClose" class="cancelAdd"  >取 消 </button>
+                    <button class="submitAdd" lay-submit_ext=""  lay-submit name="batchedit" id="batchedit" lay-filter="batchedit" >提 交 </button>
                 </div>
             </form>
         </script>

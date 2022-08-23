@@ -932,7 +932,7 @@
                                 </div>
 
                                 <div class="popEditBtns">
-                                    <div class="editFloorCancelDiv cancelAdd" >取消</div>
+                                    <div class="cancelAdd" >取消</div>
                                     <%--<div class="popSave">保存</div>--%>
                                 </div>
                             </form>

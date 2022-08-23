@@ -56,7 +56,7 @@ $(function () {
         });
         bindHouseTypeImageGroup();
         //取消添加地理片区
-        $(".layoutPicCancel").click(function() {
+        $("#layoutPicCancel").click(function() {
             layer.close(index);
         })
         queryHouseTypeImageList(null, null, renderHouseTypeImageList);
@@ -116,7 +116,7 @@ $(function () {
                 content: $(".layoutPicUploadHtml").html()
             });
 
-            $(".btnlayoutPicUploadClose").click(function() {
+            $("#btnlayoutPicUploadClose").click(function() {
                 layer.close(indexSelectUpload);
             })
 
@@ -200,14 +200,14 @@ $(function () {
             skin: 'layui-layer-demo', //样式类名
             anim: 2,
             scrollbar: false,
-            area: ['810px', '300px'],
+            area: ['810px', '230px'],
             content: $(".batchEditHtml").html()
         });
 
 
 
         //取消添加地理片区
-        $(".btnClose").click(function() {
+        $("#btnClose").click(function() {
             layer.close(index);
             return false;
         })
@@ -341,19 +341,12 @@ $(function () {
 
     //显示户型图
     $("body").on("click", ".viewImage", function () {
-        var index = layer.open({
-            title: "查看户型图",
-            type: 1,
-            skin: 'layui-layer-demo', //样式类名
-            anim: 2,
-            scrollbar: false,
-            area: ['710px', '630px'],
-            content: $(".layoutPicViewHtml").html()
-        });
-
         queryRoomHouseTypeImg($(this).attr('roomCode'),function (data) {
             if(data.result.length>0){
-                $('#imgPicView').attr('src', data.result[0].imgPath);
+                var path= data.result[0].imgPath;
+                layer.photos({
+                    photos: { "data": [{"src": path}]}
+                });
             }
             console.log(data)
         })
