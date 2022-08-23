@@ -657,23 +657,34 @@
                                                 </el-radio-group>
                                         </el-col>
                                         <el-col :span="8" :push="3">
-                                            <el-button v-show="verifyPermissions['hdc.estate.manager.images.edit']" v-if="this.uploadImageType !='' " type="danger" size="mini" @click="downLoadZip">下载</el-button>
+                                            <el-button v-show="verifyPermissions['hdc.estate.manager.images.edit']"
+                                                       type="danger"
+                                                       size="mini"
+                                                       @click="downLoadZip">下载</el-button>
                                             <div style="display: inline-block;">
                                                 <el-upload
+                                                        :disabled="isAddLPTPDisabled"
                                                         v-show="verifyPermissions['hdc.estate.manager.images.edit']"
                                                         action
                                                         class="upload-file"
                                                         multiple
                                                         ref="uploadImage"
                                                         accept="image/jpeg,image/jpg,image/png"
-                                                        :http-request="this.uploadImageType == 1 ? httpImageRequest : httpEstateImageRequest"
+                                                        :http-request="uploadImageType == 1 ? httpImageRequest : httpEstateImageRequest"
                                                         :on-change="handFileChange"
                                                         :file-list="imageFileList"
                                                         :show-file-list="false">
-                                                    <el-button v-if="this.uploadImageType !='' " type="danger" size="mini" @click="addUploadImage">新增</el-button>
+                                                    <el-button type="danger"
+                                                               :disabled="isAddLPTPDisabled"
+                                                               size="mini"
+                                                               @click="addUploadImage">新增</el-button>
                                                 </el-upload>
                                             </div>
-                                            <el-button v-show="verifyPermissions['hdc.estate.manager.images.edit']" v-if="this.uploadImageType !='' " type="danger" size="mini" @click="editEstate(4)">编辑</el-button>
+                                            <el-button v-show="verifyPermissions['hdc.estate.manager.images.edit']"
+                                                       type="danger"
+                                                       size="mini"
+                                                       :disabled="isEditLPTPDisabled"
+                                                       @click="editEstate(4)">编辑</el-button>
                                         </el-col>
                                     </el-row>
                                     <el-form :disabled="isEstateFromLPTPDisabled">
@@ -814,10 +825,12 @@
                                         </el-row>
                                     </el-form>
                                     <div style="text-align: center;margin-top: 50px">
-                                        <el-button @click="cancelEditEstate(4)" v-if="!isEstateFromLPTPDisabled">取消</el-button>
+                                        <el-button @click="cancelEditEstate(4)"
+                                                   v-if="!cancelLPTPButton">取消</el-button>
                                         <el-button type="danger"
                                                    v-if="!isEstateFromLPTPDisabled"
-                                                   @click="updateEstateImages(estateImages)" :disabled="isLPTPDisabled">保存</el-button>
+                                                   @click="updateEstateImages(estateImages)"
+                                                   :disabled="isLPTPDisabled">保存</el-button>
                                     </div>
                                 </el-tab-pane>
                                 <el-tab-pane label="楼书" name="ls">
@@ -1085,6 +1098,8 @@
         el: '#estateDetail',
         data: function () {
             return {
+                isEditLPTPDisabled: false,
+                isAddLPTPDisabled: false,
                 addUploadNum: 0,
                 uploadNum: 0,
                 imageFileList: [],
@@ -1096,6 +1111,7 @@
                 isEstateFromJCSSDisabled: true,
                 isEstateFromDTXLDisabled: true,
                 isEstateFromLPTPDisabled: true,
+                cancelLPTPButton:true,
                 isJJSSDisabled: false,
                 isGKXXDisabled: false,
                 isDTXLDisabled: false,
@@ -1627,6 +1643,8 @@
                         this.isEstateFromDTXLDisabled = true
                         break;
                     case 4:
+                        this.cancelLPTPButton = true
+                        this.isAddLPTPDisabled = false
                         this.isEstateFromLPTPDisabled = true
                         break
                     case 5:
@@ -1646,6 +1664,8 @@
                         this.isEstateFromDTXLDisabled = false
                         break;
                     case 4:
+                        this.isAddLPTPDisabled = true
+                        this.cancelLPTPButton = false
                         this.isEstateFromLPTPDisabled = false
                         break
                     case 5:
@@ -2126,6 +2146,9 @@
                     type: 'warning'
                 }).then(() => {
                     this.isEstateFromLPTPDisabled = true;
+                    this.cancelLPTPButton = true;
+                    this.isEditLPTPDisabled = false;
+                    this.isAddLPTPDisabled = false;
                     const url = this.uploadImageType == 1 ? '/estatemanage/addHouseTypeImg' : '/estatemanage/addEstateImg';
                     axios.post(url, datas).then(
                         response => {
@@ -2225,6 +2248,7 @@
                     }
                     this.addUploadNum = 0;
                     this.isEstateFromLPTPDisabled = false;
+                    this.isEditLPTPDisabled = true;
                 }
             },
 
