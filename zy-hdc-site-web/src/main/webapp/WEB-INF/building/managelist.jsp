@@ -338,9 +338,9 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="TwoBtn2" style="margin: 20px auto; width: 200px;">
-                                    <div class="cancelBatchEditBuildingSave">取消</div>
-                                    <div id="batchEditBuildingSave"  class="batchEditBuildingSave" name="batchEditBuildingSave"  lay-submit lay-filter="batchEditBuildingSave" >保存</div>
+                                <div class="batchEditBuildingTwoBtn">
+                                    <div id="cancelBatchEditBuildingSave" class="cancelAdd">取消</div>
+                                    <div id="batchEditBuildingSave"  class="submitAdd" name="batchEditBuildingSave"  lay-submit lay-filter="batchEditBuildingSave" >保存</div>
                                 </div>
                             </form>
 </script>
@@ -352,7 +352,7 @@
                                     <!-- <p>房间信息</p> -->
                                     <div class="main-bottom-btns-two">
                                         <form class="layui-form" action="">
-                                            <div class="addaddCrport" id="addaddCrport" name="addaddCrport">新增车位</div>
+                                            <div class="addCarport" id="addCarport" name="addCarport">新增车位</div>
                                         </form>
                                         <a href="/hdc/house/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
 <%--                                        <div buildingid={{= buildingid}} class="importRoom" name="importRoom" id="main-bottom-btns-edit">导入</div>
@@ -505,8 +505,8 @@
                                 </div>
 
                                 <div class="roomBtns">
-                                    <div class="roomCancel">取消</div>
-                                    <div id="roomSave"  class="roomSave" name="roomSave"  lay-submit lay-filter="roomSave">保存</div>
+                                    <div id="roomCancel" class="cancelAdd">取消</div>
+                                    <div id="roomSave"  class="submitAdd" name="roomSave"  lay-submit lay-filter="roomSave">保存</div>
                                 </div>
                             </form>
 
@@ -558,9 +558,9 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="TwoBtn2" style="margin-left:195px !important">
-                                    <div class="carportCancel">取消</div>
-                                    <div id="carportSave"  class="carportSave" name="carportSave"  lay-submit lay-filter="carportSave" >保存</div>
+                                <div class="addCarportTwoBtn">
+                                    <div id="carportCancel" class="cancelAdd">取消</div>
+                                    <div id="carportSave"  class="submitAdd" name="carportSave"  lay-submit lay-filter="carportSave" >保存</div>
                                 </div>
                             </form>
 
@@ -584,7 +584,7 @@
                                 </div>
                                 <div class="twoBtn">
                                     <div id="cancel" class="cancelAdd">取消</div>
-                                    <div name="saveAddBuildingHtml" id="saveAddBuildingHtml" lay-submit lay-filter="saveAddBuildingHtml">保存</div>
+                                    <div name="saveAddBuildingHtml" class="submitAdd" id="saveAddBuildingHtml" lay-submit lay-filter="saveAddBuildingHtml">保存</div>
                                 </div>
                             </form>
 
@@ -828,7 +828,7 @@
                                         </div>
                                         <div class="layui-inline" style="    left: 42px;">
                                             <p style="visibility:hidden">梯户数</p>
-                                            <input type="text" placeholder="" style="width: 122px !important;" name="elevatorRoomNumber" id="elevatorRoomNumber"  class="layui-input inputWidth" />
+                                            <input type="text" placeholder="" style="width: 122px !important;margin-left: 14px !important;" name="elevatorRoomNumber" id="elevatorRoomNumber"  class="layui-input inputWidth" />
                                             <p style="margin-left:0px !important;" class="square2">户</p>
                                         </div>
                                     </div>
@@ -853,9 +853,9 @@
                                         <input style="width:340px !important;"  type="text" placeholder="" id="address" name="address" class="layui-input inputSize-two" />
                                     </div>
                                 </div>
-                                <div class="TwoBtn-three">
+                                <div class="editBuildingTwoBtn">
                                     <div id="cancel" class="cancelAdd">取消</div>
-                                    <div id="editEstateFrameBuildingDetail" name="editEstateFrameBuildingDetail" lay-submit lay-filter="editEstateFrameBuildingDetail">保存</div>
+                                    <div id="editEstateFrameBuildingDetail" name="editEstateFrameBuildingDetail" class="submitAdd"  lay-submit lay-filter="editEstateFrameBuildingDetail">保存</div>
                                 </div>
                             </form>
 
@@ -883,9 +883,9 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="TwoBtn-three">
+                                <div class="editBuildingTwoBtn">
                                     <div id="cancel" class="cancelAdd">取消</div>
-                                    <div id="editEstateFrameBuildingDetail" name="editEstateFrameBuildingDetail" lay-submit lay-filter="editEstateFrameBuildingDetail">保存</div>
+                                    <div id="editEstateFrameBuildingDetail" name="editEstateFrameBuildingDetail" class="submitAdd" lay-submit lay-filter="editEstateFrameBuildingDetail">保存</div>
                                 </div>
                             </form>
 
@@ -987,9 +987,9 @@
                                                 </select>
                                             </div>
                                 </div>
-                                <div class="TwoBtn" style="margin-top: 65px;">
+                                <div class="tableEditTwoBtn" >
                                     <div id="cancel" class="cancelAdd">取消</div>
-                                    <div  name="editBuildingFloorDetail" id="editBuildingFloorDetail" lay-submit lay-filter="editBuildingFloorDetail">保存</div>
+                                    <div  name="editBuildingFloorDetail" id="editBuildingFloorDetail" class="submitAdd" lay-submit lay-filter="editBuildingFloorDetail">保存</div>
                                 </div>
                             </form>
 
@@ -1073,9 +1073,9 @@
                                     </div>
 
                                 </div>
-                                <div class="TwoBtn">
+                                <div class="addEstateTwoBtn">
                                     <div id="cancel" class="cancelAdd">取消</div>
-                                    <div name="addBuildingFloorDetail" id="addBuildingFloorDetail" lay-submit
+                                    <div name="addBuildingFloorDetail" id="addBuildingFloorDetail" class="submitAdd" lay-submit
                                          lay-filter="addBuildingFloorDetail">保存
                                     </div>
                                 </div>
@@ -1162,7 +1162,7 @@
 
 <script type="text/x-jquery-tmpl" id="tdEstateFrameBuildingInfoTmpl" length="11">
                     <tr buildingid="{{= buildingID}}" buildingName="{{= buildingName}}">
-                        <td>
+                        <td class="checkFirst">
                                     <input type="checkbox" name="cbxChooseEstateFrameBuilding" lay-skin="primary" buildingName="{{= buildingName}}" buildingid="{{= buildingID}}" class="cbxChooseEstateFrameBuilding" " lay-filter="cbxChooseEstateFrameBuilding">
                                     <div class="layui-unselect layui-form-checkbox"   lay-skin="primary">
                                         <i class="layui-icon layui-icon-ok"></i>

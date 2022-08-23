@@ -371,7 +371,6 @@ body {
     background: #EE6B6B;
     box-shadow: 0 2px 4px 0 rgba(238,107,107,0.25);
     border-radius: 6px;
-    font-weight: bold;
     color: #fff;
     text-align: center;
     line-height: 26px;
@@ -588,52 +587,9 @@ body {
     text-align: center;
 }
 
-.carportCancel {
-    color: #EE6B6B;
-    width: 92px;
-    height: 40px;
-    background: #FFFFFF;
-    border: 1px solid #EE6B6B;
-    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
-    border-radius: 5px;
-    line-height: 40px;
-    text-align: center;
-    margin-right: 15px;
-}
-.carportSave {
-    width: 92px;
-    height: 40px;
-    background: #EE6B6B !important;
-    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
-    border-radius: 5px;
-    color: #fff !important;
-    line-height: 40px;
-    text-align: center;
-}
 
-.batchEditBuildingSave {
-    width: 92px;
-    height: 40px;
-    background: #EE6B6B !important;
-    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
-    border-radius: 5px;
-    color: #fff !important;
-    line-height: 40px;
-    text-align: center;
-}
 
-.cancelBatchEditBuildingSave {
-    color: #EE6B6B;
-    width: 92px;
-    height: 40px;
-    background: #FFFFFF;
-    border: 1px solid #EE6B6B;
-    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
-    border-radius: 5px;
-    line-height: 40px;
-    text-align: center;
-    margin-right: 15px;
-}
+
 
 .addBuildingHtml {
     display: none;
@@ -656,38 +612,19 @@ body {
 }
 .roomBtns {
     display: flex;
-    margin-top: 13px;
-    margin-left: 190px;
+    margin-top: 30px;
+    margin-left: 195px;
 }
 
 
-.roomCancel {
-    width: 92px;
-    height: 40px;
-    background: #FFFFFF;
-    border: 1px solid #EE6B6B;
-    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
-    border-radius: 5px;
-    line-height: 40px;
-    text-align: center;
-    color: #EE6B6B;
-    cursor: pointer;
+
+.addCarportTwoBtn{
+    margin-left: 200px;
+    display: flex;
+    margin-top: 15px;
 }
 
-#roomSave {
-    width: 92px;
-    height: 40px;
-    background: #EE6B6B;
-    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
-    border-radius: 5px;
-    line-height: 40px;
-    text-align: center;
-    color: #fff;
-    margin-left: 20px;
-    cursor: pointer;
-
-}
-.addaddCrport {
+.addCarport {
     width: 80px;
     height: 26px;
     background: #FFFFFF;
@@ -868,33 +805,13 @@ body {
     margin-top: 20px;
     margin-bottom: 40px;
 }
-.TwoBtn-three {
+.editBuildingTwoBtn {
     display: flex;
-    margin-top: 20px;
-    margin-left: 90px;
+    margin-top: 40px;
+    margin-left: 80px;
 }
-.TwoBtn-three div {
-    width: 92px;
-    height: 40px;
-    background: #FFFFFF;
-    border: 1px solid #EE6B6B;
-    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
-    border-radius: 5px;
-    text-align: center;
-    line-height: 40px;
-    margin-right: 15px;
-    cursor: pointer;
-}
-.TwoBtn-three #cancel {
-    color: #EE6B6B;
-    border: 1px solid #EE6B6B;
 
-}
-.TwoBtn-three #save {
-    background-color: #EE6B6B;
-    color: #fff;
 
-}
 .batchEditHtml {
     display: none;
 }
@@ -1184,7 +1101,13 @@ body {
     margin-left: 150px;
     margin-top: 15px;
 }
-.TwoBtn div {
+
+.batchEditBuildingTwoBtn{
+    margin: 45px auto;
+    width: 206px;
+    display: flex;
+}
+/*.TwoBtn div {
     width: 92px;
     height: 40px;
     background: #FFFFFF;
@@ -1195,12 +1118,8 @@ body {
     line-height: 40px;
     margin-right: 15px;
     cursor: pointer;
-}
-#cancel {
-    cursor: pointer;
-    color: #EE6B6B;
-    border: 1px solid #EE6B6B;
-}
+}*/
+
 
 .saveAdd{
     width: 92px;
@@ -1216,19 +1135,7 @@ body {
     color: #fff;
 }
 
-#saveAddBuildingHtml{
-    width: 92px;
-    height: 40px;
-    background: #EE6B6B;
-    border: 1px solid #EE6B6B;
-    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
-    border-radius: 5px;
-    text-align: center;
-    line-height: 40px;
-    margin-right: 15px;
-    cursor: pointer;
-    color: #fff;
-}
+
 
 #submitAddBuilding{
     width: 92px;
@@ -1272,35 +1179,35 @@ body {
     color: #fff;
 }
 
-#editBuildingFloorDetail{
-    width: 92px;
-    height: 40px;
-    background: #EE6B6B;
-    border: 1px solid #EE6B6B;
-    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
-    border-radius: 5px;
-    text-align: center;
-    line-height: 40px;
-    margin-right: 15px;
-    cursor: pointer;
-    color: #fff;
+
+
+.addEstateTwoBtn{
+    display: flex;
+    margin-left: 60px;
+    margin-top: 32px;
 }
 
-#addBuildingFloorDetail{
-    width: 92px;
-    height: 40px;
-    background: #EE6B6B;
-    border: 1px solid #EE6B6B;
-    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
-    border-radius: 5px;
-    text-align: center;
-    line-height: 40px;
-    margin-right: 15px;
-    cursor: pointer;
-    color: #fff;
+.tableEditTwoBtn{
+    display: flex;
+    margin-left: 65px;
+    margin-top: 65px;
 }
 
-#editEstateFrameBuildingDetail {
+.cancelAdd {
+    width: 92px;
+    height: 40px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    color: #EE6B6B;
+    line-height: 40px;
+    text-align: center;
+    margin-right: 20px;
+    cursor: pointer;
+}
+
+.submitAdd {
     width: 92px;
     height: 40px;
     background: #EE6B6B;
@@ -1309,7 +1216,6 @@ body {
     border-radius: 5px;
     text-align: center;
     line-height: 40px;
-    margin-right: 15px;
     cursor: pointer;
     color: #fff;
 }
@@ -1403,9 +1309,10 @@ body {
 }
 .popEditBtns {
     display: flex;
-/*    margin-left: 350px;*/
-    margin-top: 20px;
-    cursor: pointer;
+    width: 114px;
+    margin: 20px auto;
+
+
 }
 .tableEdit {
     cursor: pointer;
@@ -1413,18 +1320,7 @@ body {
 .tableEdit1 {
     cursor: pointer;
 }
-.cancelAdd {
-    width: 92px;
-    height: 40px;
-    background: #FFFFFF;
-    border: 1px solid #EE6B6B;
-    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
-    border-radius: 5px;
-    color: #EE6B6B;
-    line-height: 40px;
-    text-align: center;
-    margin-right: 20px;
-}
+
 .popSave {
     width: 92px;
     height: 40px;
@@ -1488,7 +1384,7 @@ body {
 
 .bjdz  .layui-form-select{
     width: 160px !important;
-    margin-left: 21px;
+    margin-left: 18px;
     margin-top: 3px;
 }
 

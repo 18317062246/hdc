@@ -250,15 +250,7 @@ body {
     border-radius: 8px;
     margin-left: 9px;
 }
-.reset {
-    width: 70px;
-    height: 26px;
-    background-color: #519DA6;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    margin-left: 9px;
-}
+
 .selects {
     width: 180px;
     height: 25px;
@@ -308,17 +300,7 @@ body {
     font-size: 12px;
     cursor: pointer;
 }
-.main-bottom .main-bottom-btns div {
-    width: 56px;
-    height: 26px;
-    margin-left: 10px;
-    background: #FFFFFF;
-    border: 1px solid #E0E0E0;
-    border-radius: 6px;
-    color: #333;
-    text-align: center;
-    line-height: 26px;
-}
+
 #addFramework {
     width: 104px;
     height: 26px;

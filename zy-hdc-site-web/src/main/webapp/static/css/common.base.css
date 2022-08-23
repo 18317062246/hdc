@@ -92,21 +92,7 @@ body{
     margin-right: 20px;
 }
 
-.saveBtnLarge {
-    border: 1px solid #EE6B6B;
-    display: block;
-    width: 92px;
-    height: 40px;
-    background: #EE6B6B;
-    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
-    border-radius: 5px;
-    color: #fff;
-    text-align: center;
-    line-height: 40px;
-    margin: 0 auto;
-    margin-top: 10px;
-    cursor: pointer;
-}
+
 
 .layui-form-select dl dd.layui-this{
     background-color: #F5F7FA;
@@ -221,6 +207,8 @@ body{
     line-height: 28px !important;
     border: none !important;
     text-align: center;
+    margin-left: 10px !important;
+    cursor: pointer;
 }
 
 .search-long {
@@ -232,6 +220,8 @@ body{
     color: white !important;
     line-height: 28px !important;
     text-align: center;
+    margin-left: 10px !important;
+    cursor: pointer;
 }
 
 .main-bottom .main-bottom-btns {
@@ -255,6 +245,9 @@ th{
     font-size: 12px !important;
     color: white !important;
     line-height: 28px !important;
+    border: none;
+    margin-left: 10px;
+    cursor: pointer;
 }
 
 
@@ -292,6 +285,7 @@ body ,tr ,div ,span, td ,th, a {
 }
 
 .saveBtnLarge {
+    border: 1px solid #EE6B6B;
     display: block;
     width: 92px;
     height: 40px;

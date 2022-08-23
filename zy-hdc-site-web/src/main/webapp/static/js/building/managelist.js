@@ -74,7 +74,7 @@ $(function () {
             shade: [0.8, '#393D49']
         });
         bindDate("#batchEditBuildingCompleteYear",null,"year");
-        $(".cancelBatchEditBuildingSave").click(function () {
+        $("#cancelBatchEditBuildingSave").click(function () {
             layer.close(index);
         })
 
@@ -857,7 +857,7 @@ $(function () {
                 bindSelectDirection("direction");
 
                 //取消添加地理片区
-                $(".roomCancel").click(function () {
+                $("#roomCancel").click(function () {
                     layer.close(index);
                 })
 
@@ -951,7 +951,7 @@ $(function () {
 
 
                 //取消添加地理片区
-                $(".roomCancel").click(function () {
+                $("#roomCancel").click(function () {
                     layer.close(index);
                 })
 
@@ -991,8 +991,8 @@ $(function () {
 
 
             //新增车位
-            $(".tableList").off("click", ".addaddCrport");
-            $(".tableList").on("click", ".addaddCrport", function () {
+            $(".tableList").off("click", ".addCarport");
+            $(".tableList").on("click", ".addCarport", function () {
                 var obj = $(this).parents("tr:eq(0)").prev();
                 var buildingID = $(obj).attr("buildingid");
                 var index = layer.open({
@@ -1006,7 +1006,7 @@ $(function () {
                 });
 
                 //取消添加地理片区
-                $(".carportCancel").click(function () {
+                $("#carportCancel").click(function () {
                     layer.close(index);
                 })
 
@@ -1085,7 +1085,7 @@ $(function () {
                 $(".contentTop-one2").css("visibility","hidden")
 
                 //取消添加地理片区
-                $(".carportCancel").click(function () {
+                $("#carportCancel").click(function () {
                     layer.close(index);
                 })
 
@@ -1321,7 +1321,7 @@ $(function () {
                                 queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
                                 layer.close(index);
                                 layer.close(index2);
-                            })
+                            },false)
                         })
                         return false;
                     })

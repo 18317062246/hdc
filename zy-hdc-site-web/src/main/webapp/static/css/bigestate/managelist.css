@@ -222,15 +222,7 @@ th{
     margin-right: 30px;
 }
 
-.reset {
-    width: 70px;
-    height: 26px;
-    background-color: #519DA6;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    margin-left: 9px;
-}
+
 .selects {
     width: 180px;
     height: 25px;
@@ -282,26 +274,7 @@ body{
 
 }
 
-.main-bottom .main-bottom-btns {
-    display: flex;
-    flex-direction: row;
-    margin-top: 7px;
-    margin-left: 0px;
-    font-size: 12px;
-    cursor: pointer;
-}
-.main-bottom .main-bottom-btns div {
-    width: 56px;
-    height: 26px;
-    margin-left: 10px;
-    background: #FFFFFF;
-    border: 1px solid #E0E0E0;
-    border-radius: 6px;
-    color: #333;
-    text-align: center;
-    line-height: 26px;
-    
-}
+
 #main-bottom-btns-add {
     width: 80px;
     border: 1px solid #EE6B6B;
@@ -318,16 +291,7 @@ body{
     border-radius: 6px;
     margin-left: 10px;*/
 }
-#main-bottom-btns-del {
-    border: 1px solid;
-    border-radius: 6px;
-/*    height: 26px;
-    background: #F3F3F3;
-    color: #E0E0E0;
-    border: 1px solid #E0E0E0;
-    border-radius: 6px;
-    margin-left: 10px;*/
-}
+
 .laypage {
     width: 1400px;
     height: 93px;
