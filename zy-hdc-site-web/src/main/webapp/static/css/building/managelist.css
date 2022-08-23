@@ -732,6 +732,14 @@ body {
     border-radius: 6px;
     margin: 10px 10px 14px 14px;
 }
+
+.batchAddBuildingContentTop {
+    width: 721px;
+    height: 238px;
+    background: #F3F3F3;
+    border-radius: 6px;
+    margin: 10px 10px 14px 14px;
+}
 .contentBottom {
     width: 750px;
     height: 238px;
@@ -847,6 +855,13 @@ body {
 .opacity {
     opacity: 0;
 }
+
+.batchAddBuildingTwoBtn{
+    display: flex;
+    margin: 20px auto;
+    width: 223px;
+}
+
 .twoBtn {
     display: flex;
     margin-left: 300px;

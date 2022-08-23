@@ -166,7 +166,7 @@
                                 </div>
 
                             </div>
-                            <div class="saveBtn2" name="manageEdit" id="manageEdit" lay-submit lay-filter="manageEdit">保存</div>
+                            <div class="saveBtnLarge" name="manageEdit" id="manageEdit" lay-submit lay-filter="manageEdit">保存</div>
 
 
                         </div>

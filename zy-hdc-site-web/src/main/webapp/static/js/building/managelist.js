@@ -1211,7 +1211,7 @@ $(function () {
                 skin: 'layui-layer-batchAddBuildingHtmlContent', //样式类名
                 anim: 2,
                 scrollbar: false,
-                area: ['786px', '463px'],
+                area: ['748px', '463px'],
                 content: $(".batchAddBuildingHtmlContentTmpl").html(),
                 shade: [0.8, '#393D49']
             });

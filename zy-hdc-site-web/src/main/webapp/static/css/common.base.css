@@ -291,6 +291,21 @@ body ,tr ,div ,span, td ,th, a {
     width:  30px !important;
 }
 
+.saveBtnLarge {
+    display: block;
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    color: #fff;
+    text-align: center;
+    line-height: 40px;
+    margin: 0 auto;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
 .CaptionCont{
     border: 1px solid #E0E0E0 !important;
     border-radius: 6px !important;

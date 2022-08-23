@@ -696,7 +696,7 @@
 <%--批量新增栋座--%>
 <script type="text/x-jquery-tmpl" class="batchAddBuildingHtmlContentTmpl">
 <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
-    <div class="contentTop">
+    <div class="batchAddBuildingContentTop">
         <div class="contentTop-one">
             <div class="layui-form-item">
                 <label class="layui-form-label borderNone">栋座类型</label>
@@ -767,7 +767,7 @@
             </div>
         </div>
     </div>
-        <div class="twoBtn">
+        <div class="batchAddBuildingTwoBtn">
             <div id="cancelBatchAddBuildingHtml" class="cancelAdd">取消</div>
             <div name="saveBatchAddBuildingHtml" class="saveAdd" id="saveBatchAddBuildingHtml" lay-submit lay-filter="saveBatchAddBuildingHtml">保存</div>
         </div>
