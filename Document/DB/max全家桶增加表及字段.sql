@@ -929,3 +929,8 @@ UPDATE [dbo].[EST_Building]  SET EstateBusinessType='' WHERE LEN(EstateBusinessT
 ALTER VIEW [dbo].[V_APlus_Est_Building]
 
 ALTER VIEW [dbo].[V_Aplus_EST_Estate]
+
+
+alter table [dbo].[LOG_InterfaceVisit] add  CreateUserName  varchar(20)   null;
+
+alter table [dbo].[LOG_InterfaceVisit] add  CreateUserNo  varchar(20)   null;
