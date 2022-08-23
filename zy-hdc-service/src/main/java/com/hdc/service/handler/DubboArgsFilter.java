@@ -6,6 +6,7 @@ import com.alibaba.dubbo.common.Constants;
 import com.alibaba.fastjson.JSON;
 import com.hdc.config.JwtInitProperties;
 import com.hdc.entity.dto.ResultCode;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.entity.po.baseInfo.ErrorLogPo;
 import com.hdc.entity.po.baseInfo.InterfaceVisitPo;
 import com.hdc.service.config.ServiceAppConfig;
@@ -33,6 +34,7 @@ public class DubboArgsFilter implements Filter {
     private static volatile JwtInitProperties jwtInitProperties;
     private static volatile ServiceAppConfig serviceAppConfig;
     private static volatile ErrorLogService errorLogService;
+    private static volatile AuthUserUtils authUserUtils;
 
 
     private static Object object = new Object();
@@ -57,6 +59,13 @@ public class DubboArgsFilter implements Filter {
             synchronized (object) {
                 if (errorLogService == null) {
                     errorLogService = (ErrorLogService) SpringUtil.getBean(ErrorLogService.class);
+                }
+            }
+        }
+        if (authUserUtils == null) {
+            synchronized (object) {
+                if (authUserUtils == null) {
+                    authUserUtils = (AuthUserUtils) SpringUtil.getBean(AuthUserUtils.class);
                 }
             }
         }
@@ -105,6 +114,11 @@ public class DubboArgsFilter implements Filter {
             visitPo.setMethodName(methodName);
             try {
                 visitPo.setRequest(JSON.toJSONString(invocation.getArguments()));
+                AuthorizedUserPo userInfo = authUserUtils.getCurrentUserInfo();
+                if(userInfo!=null) {
+                    visitPo.setCreateUserNo(userInfo.getUserNo());
+                    visitPo.setCreateUserName(userInfo.getUserName());
+                }
                 if (result.getValue() == null) {
                     visitPo.setMessage(result.getException().toString());
                     visitPo.setStatus("500");

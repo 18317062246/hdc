@@ -19,4 +19,6 @@ public class InterfaceVisitPo  implements Serializable {
     public String  clientIP;
     public String  machineName;
     public String  cityCode;
+    public String  createUserNo;
+    public String  createUserName;
 }

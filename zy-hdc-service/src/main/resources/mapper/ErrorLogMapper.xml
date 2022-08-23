@@ -33,7 +33,10 @@
             ,[CreateTime]
             ,[ClientIP]
             ,[MachineName]
-            ,[CityCode])
+            ,[CityCode]
+            ,[CreateUserNo]
+            ,[CreateUserName]
+            )
         VALUES
             (#{fullName}
                 ,#{request}
@@ -44,6 +47,9 @@
                 , getdate()
                 ,#{clientIP}
                 ,#{machineName}
-                ,#{cityCode})
+                ,#{cityCode}
+                ,#{createUserNo}
+                ,#{createUserName}
+                )
     </insert>
 </mapper>
