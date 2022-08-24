@@ -14,13 +14,14 @@ import com.hdc.entity.po.building.IsInheritUpdateBuildingPo;
 import com.hdc.entity.po.criteria.BuildingByEstatePeerCompanyCriteria;
 import com.hdc.entity.po.criteria.BuildingCriteria;
 import com.hdc.entity.po.estate.EstatePo;
+import com.hdc.service.dao.baseInfo.EnumItemDao;
 import com.hdc.service.dao.baseInfo.SchoolDao;
 import com.hdc.service.dao.estate.BuildingDao;
 import com.hdc.service.dao.estate.BuildingUplinkInfoDao;
 import com.hdc.service.dao.estate.EstateDao;
 import com.hdc.service.dao.estate.HouseDao;
 import com.hdc.service.service.baseInfo.OperationLogService;
-import org.apache.commons.lang3.ObjectUtils;
+import com.hdc.service.utils.CompareUtils.CompareUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,6 +50,10 @@ public class BuildingService {
     private HouseDao houseDao;
     @Autowired
     private OperationLogService operationLogService;
+    @Autowired
+    private EnumItemDao enumItemDao;
+    @Autowired
+    private CompareUtils<BuildingPo> compareUtils;
 
     /**
      * 栋座列表分页查询
@@ -149,10 +154,25 @@ public class BuildingService {
                     buildingUplinkInfoDao.insert(building.getUplinkInfo());
                 }
             }
-            String logDetail = String.format("%s-%s栋座由%s变更为%s。", estate.getEstateCode(), estate.getEstateName(), oldBuilding.getBuildingName(), building.getBuildingName());
+            StringBuilder logDetailBuilder = new StringBuilder(400);
+            logDetailBuilder.append(String.format("%s-%s栋座信息变更为。", estate.getEstateCode(), estate.getEstateName()));
+            this.getChangeLog(building,oldBuilding,logDetailBuilder);
+            String logDetail = logDetailBuilder.toString();
             operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logDetail);
         }
         return result > -1;
+    }
+    /*
+     * @Author huzq
+     * @Description  数据对比，组装变更记录
+     * @Date 14:58 2022/8/23
+     * @Param [newEstate, oldEstate, logDetailBuilder]
+     * @return void
+     **/
+    private void getChangeLog(BuildingPo building,BuildingPo oldBuilding,StringBuilder logDetailBuilder){
+        // 进行数据比较
+        String result = compareUtils.compare(oldBuilding, building);
+        logDetailBuilder.append(result);
     }
 
     /**

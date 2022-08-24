@@ -126,4 +126,12 @@
         @RelationItemIDs = @IDs
       ]]>
     </update>
+
+    <select id="batchGetByName"  resultType="com.hdc.entity.po.enumItem.EnumItemPo">
+        <include refid="selectFromEnumItem"/>
+         WHERE E.IsDelete = 0AND E.EnumName IN
+        <foreach collection="itemNames" item="item" index="index" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+    </select>
 </mapper>

@@ -1,6 +1,7 @@
 package com.hdc.entity.po.estate;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.Compare;
 import com.hdc.entity.constants.JwtConstants;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import lombok.Data;
@@ -161,6 +162,7 @@ public class EstatePo implements Serializable {
     /**
      * 产权性质
      **/
+    @Compare(value = "产权性质",enumName = "PropertyRight")
     public Integer propertyRight;
 
     /**
@@ -184,6 +186,7 @@ public class EstatePo implements Serializable {
     /**
      * 建筑类型
      **/
+    @Compare(value = "建筑类型" ,enumName ="ArchitectureType")
     public Integer architectureType;
     /**
      * 供暖类型
@@ -234,6 +237,7 @@ public class EstatePo implements Serializable {
     /**
      * 物业公司
      **/
+    @Compare(value = "物业公司")
     public String propertyCompany;
 
     /**
@@ -294,11 +298,13 @@ public class EstatePo implements Serializable {
     /**
      * 绿化率
      **/
+    @Compare(value = "绿化率")
     public BigDecimal greeningRate;
 
     /**
      * 容积率
      **/
+    @Compare(value = "容积率")
     public BigDecimal floorRate;
 
     /**
@@ -323,6 +329,7 @@ public class EstatePo implements Serializable {
     /**
      * 土地用途
      **/
+    @Compare(value = "土地用途",enumName = "LandUsage")
     public Integer landUsage;
 
     /**
@@ -340,6 +347,7 @@ public class EstatePo implements Serializable {
     /**
      * 产权年限
      **/
+    @Compare("产权年限")
     public Integer propertyRightYears;
 
     /**
@@ -356,12 +364,14 @@ public class EstatePo implements Serializable {
     /**
      * 经度
      **/
+    @Compare(value = "经度")
     public Float longitudes = 0f;
 
 
     /**
      * 纬度
      **/
+    @Compare(value = "纬度")
     public Float latitudes = 0f;
 
     /**
@@ -527,11 +537,13 @@ public class EstatePo implements Serializable {
     /**
      * 用电类型
      **/
+    @Compare(value ="用电类型" )
     public String electricityType;
 
     /**
      * 用水类型
      **/
+    @Compare(value ="用水类型" )
     public String waterType;
 
     /**
@@ -613,6 +625,7 @@ public class EstatePo implements Serializable {
     /**
      * 管理费（文本）
      **/
+    @Compare(value = "管理费")
     public String propertyManagementFeeDesc;
     /**
      * 父楼盘ID

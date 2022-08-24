@@ -1,5 +1,6 @@
 package com.hdc.service.dao.baseInfo;
 
+import cn.hutool.core.collection.CollectionUtil;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.utils.AuthUserUtils;
@@ -20,6 +21,7 @@ import javax.annotation.Resource;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Slf4j
 @Component
@@ -164,5 +166,24 @@ public class EnumItemDao implements IBaseDao<EnumItemPo, Integer> {
     public int updateEnumItemRelationList(Integer id, List<Integer> relationIdList)
     {
         return enumItemMapper.updateEnumItemRelationList(id,relationIdList);
+    }
+    
+    
+    /*
+     * @Author huzq
+     * @Description  根据enumName批量查询
+     * @Date 10:56 2022/8/24
+     * @Param [itemNameList]
+     * @return java.util.Map<java.lang.String,java.lang.String>
+     **/
+    public Map<String,String> batchGetByName(List<String> enumNameList){
+        List<EnumItemPo> enumItemPos = enumItemMapper.batchGetByName(enumNameList);
+        Map<String,String> enumMap= new HashMap<>();
+        if(CollectionUtil.isNotEmpty(enumItemPos)){
+            for (EnumItemPo enumItemPo : enumItemPos) {
+                enumMap.put(enumItemPo.getEnumName()+enumItemPo.getItemID(),enumItemPo.getItemName());
+            }
+        }
+        return enumMap;
     }
 }

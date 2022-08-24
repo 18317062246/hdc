@@ -1,6 +1,7 @@
 package com.hdc.entity.po.building;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.Compare;
 import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -25,6 +26,7 @@ public class BuildingFloorPo implements Serializable {
     /**
      * 楼层名称
      **/
+    @Compare("楼层名称")
     public String floorName;
     /**
      * MappingFloorID
@@ -50,14 +52,17 @@ public class BuildingFloorPo implements Serializable {
     /**
      * 产权年限
      **/
+    @Compare("产权年限")
     public Integer propertyRightYears;
     /**
      * 用电类型
      **/
+    @Compare("用电类型")
     public String electricityType;
     /**
      * 用水类型
      **/
+    @Compare("用水类型")
     public String waterType;
     /**
      * 物业管理费
