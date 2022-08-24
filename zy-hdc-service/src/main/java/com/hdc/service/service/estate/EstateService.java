@@ -292,9 +292,9 @@ public class EstateService {
             List<EstateStationPo> estateStationPos = estateDao.getEstateStationByEstateId(estate.getEstateID());
             List<Integer> collect = estateStationPos.stream().map(EstateStationPo::getStationID).collect(Collectors.toList());
             if(!CollectionUtil.isEqualList(collect,stationIds)){
-               String stationLog=  String.format("楼盘%s--%s修改地铁线路。修改%s为%s",estate.getEstateCode(), estate.getEstateName(),collect.toString(),stationIds.toString());
+               String stationLog=  String.format("楼盘%s--%s修改地铁线路。修改%s为%s",estate.getEstateCode(), estate.getEstateName(),CollectionUtil.isNotEmpty(collect)? collect.toString():"",stationIds.toString());
                 operationLogService.insert("EstateFrame".equals(request.getModel().getOperationSource()) ? FunctionModuleEnum.EstateFrame : FunctionModuleEnum.EstateManager
-                        , OperationItemEnum.Station, OpertionTypeEnum.Add, stationLog);
+                        , OperationItemEnum.Station, OpertionTypeEnum.Edit, stationLog);
             }
         }
 
