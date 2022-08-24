@@ -286,6 +286,18 @@ public class EstateService {
             operationLogService.insert("EstateFrame".equals(request.getModel().getOperationSource()) ? FunctionModuleEnum.EstateFrame : FunctionModuleEnum.EstateManager
                     , OperationItemEnum.Estate, OpertionTypeEnum.Add, logUplinkInfoDetail);
         }
+        // 记录地铁站点变更信息
+        List<Integer> stationIds = estate.getStationIds();
+        if(CollectionUtil.isNotEmpty(stationIds)){
+            List<EstateStationPo> estateStationPos = estateDao.getEstateStationByEstateId(estate.getEstateID());
+            List<Integer> collect = estateStationPos.stream().map(EstateStationPo::getStationID).collect(Collectors.toList());
+            if(!CollectionUtil.isEqualList(collect,stationIds)){
+               String stationLog=  String.format("楼盘%s--%s修改地铁线路。修改%s为%s",estate.getEstateCode(), estate.getEstateName(),collect.toString(),stationIds.toString());
+                operationLogService.insert("EstateFrame".equals(request.getModel().getOperationSource()) ? FunctionModuleEnum.EstateFrame : FunctionModuleEnum.EstateManager
+                        , OperationItemEnum.Station, OpertionTypeEnum.Add, stationLog);
+            }
+        }
+
         return result > 0;
     }
 
