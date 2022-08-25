@@ -180,10 +180,10 @@
 
 <!-- 转移栋座 -->
 <script type="text/x-jquery-tmpl" class="transferBuildingHtml">
-                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: 35px auto;">
-                                <div style="width: 440px;margin: 0 auto">
-                                    <div style="margin-top: 5px">选中的栋座转移到</div>
-                                    <div style="display: flex;margin-top: 5px">
+                            <form class="layui-form layui-form-pane transferHtmlForm" action="" >
+                                <div class="transferTop">
+                                    <div class="smallTop">选中的栋座转移到</div>
+                                    <div class="smallTop">
                                         <div class="layui-inline selects-div-superlarge">
 <%--                                            <select cname="栋座" lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
                                             </select>--%>
@@ -193,19 +193,19 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div  style="display: flex;margin: 20px auto; width: 192px;">
-                                    <div id="closeBtn" class="closeBtnLarge">取消</div>
-                                    <div id="saveBtn"  class="saveBtnLarge" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
+                                <div  class="transferDown">
+                                    <div id="closeBtn" class="cancelAdd">取消</div>
+                                    <div id="saveBtn"  class="submitAdd" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
                                 </div>
                             </form>
 </script>
 
 <!-- 合并栋座 -->
 <script type="text/x-jquery-tmpl" class="mergeBuildingHtml">
-                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: 35px auto;">
-                                <div style="width: 440px;margin: 0 auto">
-                                    <div style="margin-top: 5px">选中的栋座合并到</div>
-                                    <div style="display: flex;margin-top: 5px">
+                            <form class="layui-form layui-form-pane transferHtmlForm" action="" >
+                                <div class="transferTop">
+                                    <div class="smallTop">选中的栋座合并到</div>
+                                    <div class="smallTop" >
                                         <div class="layui-inline selects-div-superlarge">
 <%--                                            <select lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
                                             </select>--%>
@@ -214,9 +214,9 @@
                                         </select>
                                         </div>
                                     </div>
-                                    <div style="margin-top: 5px">栋座对应关系</div>
-                                    <div style="display: flex;margin-top: 5px">
-                                        <div class="layui-inline" style="margin-right:5px">
+                                    <div class="smallTop">栋座对应关系</div>
+                                    <div class="flexStyle smallTop">
+                                        <div class="layui-inline smallRight" >
                                             <table class="layui-table" id="tableBuildingRelationLeft">
                                                 <thead><tr><th style="display:none">隐藏</th><th>栋座</th></tr></thead>
                                                 <tbody id="tdBuildingRelationLeft">
@@ -234,9 +234,9 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div  style="display: flex;margin: 20px auto; width: 192px;">
-                                    <div id="closeBtn" class="closeBtnLarge">取消</div>
-                                    <div id="saveBtn"  class="saveBtnLarge" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
+                                <div  class="transferDown">
+                                    <div id="closeBtn" class="cancelAdd">取消</div>
+                                    <div id="saveBtn"  class="submitAdd" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
                                 </div>
                             </form>
 </script>

@@ -1834,7 +1834,7 @@ var mergebuilding=function (e) {
         skin: 'layui-layer-mergeBuildingHtml', //样式类名
         anim: 2,
         scrollbar: false,
-        area: ['600px', '485px'],
+        area: ['600px', '400px'],
         content: $(".mergeBuildingHtml").html(),
         shade: [0.8, '#393D49'],
     });
@@ -1957,7 +1957,7 @@ var transferbuilding=function (e) {
         skin: 'layui-layer-transferBuildingHtml', //样式类名
         anim: 2,
         scrollbar: false,
-        area: ['600px', '285px'],
+        area: ['600px', '240px'],
         content: $(".transferBuildingHtml").html(),
         shade: [0.8, '#393D49'],
     });

@@ -225,22 +225,22 @@
 <script type="text/x-jquery-tmpl" class="transferHtml">
                             <form class="layui-form layui-form-pane" action="" class="transferHtmlForm">
                                 <div class="transferTop">
-                                    <div class="transferTop-div">选中的楼盘转移到</div>
-                                    <div class="transferTop-div">
-                                        <p class="transferTop-p">请选择</p>
+                                    <div class="flexStyle smallTop">选中的楼盘转移到</div>
+                                    <div class="flexStyle smallTop">
+                                        <p class="pSize smallRight">请选择</p>
                                         <div class="layui-inline selects-div-slarge"  >
                                             <select class="selects" name="selectSingleGscope" id="selectSingleGscope" lay-verify="required" lay-filter="selectSingleGscope">
                                                 <option value="">板块</option>
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="transferTop-div required-fields">
+                                    <div class="smallTop required-fields">
                                         注意：只能够在所属的当前行政区下变更
                                     </div>
                                 </div>
                                 <div  class="transferDown">
-                                    <div id="closeBtn" class="closeBtnLarge">取消</div>
-                                    <div id="saveBtn"  class="saveBtnLarge" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
+                                    <div id="closeBtn" class="cancelAdd">取消</div>
+                                    <div id="saveBtn"  class="submitAdd" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
                                 </div>
                             </form>
 </script>

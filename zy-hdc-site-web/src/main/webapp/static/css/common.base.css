@@ -197,6 +197,7 @@ body{
     clear: both
 }
 
+
 .search-middle{
     background-color: #EE6B6B !important;
     width: 56px !important;
@@ -310,6 +311,18 @@ body ,tr ,div ,span, td ,th, a {
     color: #fff;
 }
 
+.transferDown{
+    display: flex;margin: 30px auto; width: 208px;
+}
+
+.transferTop{
+    width: 441px;margin: 20px auto
+}
+
+.transferHtmlForm{
+    width: 100%;margin: 35px auto;
+}
+
 .saveBtnLarge {
     border: 1px solid #EE6B6B;
     display: block;
@@ -397,6 +410,19 @@ input[type="text"] {
 
 .plusLeft{
     margin-right: 40px;
+}
+
+.smallTop{
+    margin-top: 5px;
+}
+
+.smallRight{
+    margin-right: 5px;
+}
+
+.pSize{
+    height: 28px;
+    line-height: 28px;
 }
 
 table td,th{

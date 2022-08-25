@@ -345,17 +345,10 @@ body {
     width: max-content;
 }
 
-.transferHtmlForm{
-    width: 100%;margin: 35px auto;
-}
 
-.transferTop{
-    width: 445px;margin: 20px auto
-}
 
-.transferDown{
-    display: flex;margin: 25px auto; width: 192px;
-}
+
+
 
 /*
 .transferTop div{
