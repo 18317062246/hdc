@@ -1,6 +1,7 @@
 package com.hdc.service.service.baseInfo;
 
 import com.github.pagehelper.PageInfo;
+import com.google.common.base.Joiner;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.enums.FunctionModuleEnum;
@@ -134,7 +135,12 @@ public class LineService {
 
             throw new RuntimeException(throwable);
         }
-        return lineDao.batchDeleteLine(ids);
+        Integer deleteLine = lineDao.batchDeleteLine(ids);
+
+        // 保存删除日志
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Delete, String.format("地铁路线批量删除，ID为%s。", Joiner.on(",").join(ids)));
+
+        return deleteLine;
 
     }
 

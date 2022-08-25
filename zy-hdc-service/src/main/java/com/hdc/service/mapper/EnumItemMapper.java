@@ -65,4 +65,9 @@ public interface EnumItemMapper {
      * 删除
      */
     EnumItemPo getById(Integer id);
+
+    /***
+     * 批量检查重复
+     * */
+    List<EnumItemPo> batchGetByName(@Param("itemNames") List<String> itemNames);
 }

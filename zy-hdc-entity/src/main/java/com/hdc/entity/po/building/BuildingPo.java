@@ -1,6 +1,7 @@
 package com.hdc.entity.po.building;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.Compare;
 import com.hdc.entity.constants.JwtConstants;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import lombok.Data;
@@ -30,6 +31,7 @@ public class BuildingPo implements Serializable {
     /**
      * 栋座名称
      **/
+    @Compare(value = "栋座名称")
     public String buildingName;
 
     /**
@@ -128,6 +130,7 @@ public class BuildingPo implements Serializable {
     /**
      * 楼梯类型
      **/
+    @Compare(value = "楼梯类型",enumName = "StairType")
     public Integer stairType;
 
     /**
@@ -240,6 +243,7 @@ public class BuildingPo implements Serializable {
     /**
      * 学校楼盘对应关系
      **/
+    @Compare(value = "对口学校ID")
     public List<Integer> schoolIds;
 
     /**

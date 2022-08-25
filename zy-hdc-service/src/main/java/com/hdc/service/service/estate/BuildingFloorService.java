@@ -1,7 +1,6 @@
 package com.hdc.service.service.estate;
 
 import com.hdc.entity.dto.ResultCode;
-import com.hdc.entity.dto.request.building.GetBuildingByIdRequest;
 import com.hdc.entity.dto.request.buildingFloor.*;
 import com.hdc.entity.enums.FunctionModuleEnum;
 import com.hdc.entity.enums.OperationItemEnum;
@@ -9,8 +8,8 @@ import com.hdc.entity.enums.OpertionTypeEnum;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.building.BuildingPo;
 import com.hdc.service.dao.estate.*;
-import com.hdc.service.dubbo.estate.BuildingDubboService;
 import com.hdc.service.service.baseInfo.OperationLogService;
+import com.hdc.service.utils.CompareUtils.CompareUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -38,6 +37,8 @@ public class BuildingFloorService {
 
     @Autowired
     private BuildingDao buildingDao;
+    @Autowired
+    private CompareUtils<BuildingFloorPo> compareUtils;
 
     /**
      * 获取栋座楼层列表
@@ -183,9 +184,14 @@ public class BuildingFloorService {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
         }
         try {
+            GetBuildingFloorByFloorIdRequest getRequest = new GetBuildingFloorByFloorIdRequest();
+            getRequest.setFloorId(request.getModel().getFloorID().intValue());
+            BuildingFloorPo oldBuildingFloor = this.getBuildingFloorByFloorId(getRequest);
             Integer result = buildingFloorDao.updateById(request.getModel());
+
+            String logDetail = compareUtils.compare(oldBuildingFloor, request.getModel(),null);
             operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildingFloor, OpertionTypeEnum.Edit,
-                    String.format("修改栋座楼层,栋座ID %s 开楼层ID %s 楼层名称 %s。", request.getModel().getBuildingID(), request.getModel().getFloorID(), request.getModel().getFloorName()));
+                    String.format("修改栋座楼层,栋座ID %s 楼层ID %s 楼层名称 %s。 %s", request.getModel().getBuildingID(), request.getModel().getFloorID(), request.getModel().getFloorName(),logDetail));
 
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());
