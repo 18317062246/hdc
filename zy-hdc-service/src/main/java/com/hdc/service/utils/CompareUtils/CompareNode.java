@@ -28,6 +28,11 @@ public class CompareNode {
      */
     private String fileEnumName;
 
+    /**
+     * 字段类型
+     */
+    private String filedType;
+
     public String getFieldKey() {
         return fieldKey;
     }
@@ -58,5 +63,13 @@ public class CompareNode {
 
     public void setFileEnumName(String fileEnumName) {
         this.fileEnumName = fileEnumName;
+    }
+
+    public String getFiledType() {
+        return filedType;
+    }
+
+    public void setFiledType(String filedType) {
+        this.filedType = filedType;
     }
 }
