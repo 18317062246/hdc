@@ -115,15 +115,15 @@
 <!-- 合并房间或车位 -->
 <script type="text/x-jquery-tmpl" class="mergeRoomHtml">
                             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: 35px auto;">
-                                <div style="width: 475px;margin: 0 auto">
-                                    <div style="margin-top: 5px">房间号合并</div>
-                                    <div style="display: flex;margin-top: 5px">
+                                <div class="transferTop">
+                                    <div class="smallTop">房间号合并</div>
+                                    <div class="flexStyle smallTop">
                                          <input type="text" name="mergeRoomInput1" class="mergeRoomInput" readonly  id="mergeRoomInput1"  />
                                          <div class="arrow">→</div>
                                          <input type="text" name="mergeRoomInput2"  class="mergeRoomInput"  readonly  id="mergeRoomInput2"  />
                                     </div>
-                                    <div style="margin-top: 5px">资料合并</div>
-                                    <div style="display: flex;margin-top: 5px">
+                                    <div class="smallTop">资料合并</div>
+                                    <div class="flexStyle smallTop">
                                         <div><input id="isMergeFollow"  class="cbxmergeRoom" type="checkbox" title="跟进记录" lay-skin="primary"></div>
                                         <div><input id="isMergeContact"  class="cbxmergeRoom" type="checkbox"   title="联系人信息" lay-skin="primary"></div>
                                         <div><input id="isMergeSurvey"  class="cbxmergeRoom" type="checkbox"   title="实勘" lay-skin="primary"></div>
@@ -132,16 +132,16 @@
                                         <div><input id="isMergeDeal"  class="cbxmergeRoom" type="checkbox"   title="成交记录" lay-skin="primary"></div>
 
                                     </div>
-                                    <div style="margin-top: 5px">归属人</div>
-                                    <div style="margin-top: 5px">
+                                    <div class="smallTop">归属人</div>
+                                    <div class="smallTop">
                                                 <select class="" lay-verify="required"  name="selectPropertyChiefName" id="selectPropertyChiefName" lay-filter="selectPropertyChiefName"  >
                                                     <option value="">归属人</option>
                                                 </select>
                                     </div>
                                 </div>
-                                <div  style="display: flex;margin: 20px auto; width: 192px;">
-                                    <div id="closeBtn" class="closeBtnLarge">取消</div>
-                                    <div id="saveBtn"  class="saveBtnLarge" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
+                                <div  class="transferDown">
+                                    <div id="closeBtn" class="cancelAdd">取消</div>
+                                    <div id="saveBtn"  class="submitAdd" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
                                 </div>
                             </form>
 </script>
@@ -171,9 +171,9 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div  style="display: flex;margin: 20px auto; width: 192px;">
-                                    <div id="closeBtn" class="closeBtnLarge">取消</div>
-                                    <div id="saveBtn"  class="saveBtnLarge" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
+                                <div  class="transferDown">
+                                    <div id="closeBtn" class="cancelAdd">取消</div>
+                                    <div id="saveBtn"  class="submitAdd" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
                                 </div>
                             </form>
 </script>

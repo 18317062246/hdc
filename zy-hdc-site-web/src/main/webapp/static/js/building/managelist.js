@@ -344,7 +344,7 @@ $(function () {
                     skin: 'layui-layer-mergeRoomHtml', //样式类名
                     anim: 2,
                     scrollbar: false,
-                    area: ['600px', '385px'],
+                    area: ['600px', '350px'],
                     content: $(".mergeRoomHtml").html(),
                     shade: [0.8, '#393D49'],
                 });
@@ -435,7 +435,7 @@ $(function () {
                     skin: 'layui-layer-mergeRoomHtml', //样式类名
                     anim: 2,
                     scrollbar: false,
-                    area: ['600px', '385px'],
+                    area: ['600px', '350px'],
                     content: $(".mergeRoomHtml").html(),
                     shade: [0.8, '#393D49'],
                 });
