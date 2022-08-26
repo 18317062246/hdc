@@ -4,6 +4,7 @@ import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.businessDistrict.*;
 import com.hdc.entity.po.baseInfo.BusinessDistrictPo;
+import com.hdc.entity.po.enumItem.EnumItemPo;
 
 import java.util.List;
 
@@ -46,4 +47,9 @@ public interface IBusinessDistrictDubboService {
      * 根据id查询业务行政区
      */
     DataResult<BusinessDistrictPo> getBusinessDistrictById(GetBusinessDistrictByIdRequest request);
+
+    /**
+     * 根据住宅战区id查询房源类型
+     */
+    DataResult<List<EnumItemPo>> selectDistrictTypes(GetBusinessDistrictByIdRequest request);
 }

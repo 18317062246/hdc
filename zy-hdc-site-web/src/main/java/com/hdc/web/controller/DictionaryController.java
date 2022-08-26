@@ -388,6 +388,12 @@ public class DictionaryController {
         return businessDistrictDubboService.getBusinessDistrictById(request);
     }
 
+    @PostMapping("businessDistrict/selectDistrictTypes")
+    @ResponseBody
+    public DataResult<List<EnumItemPo>> selectDistrictTypes(@RequestBody GetBusinessDistrictByIdRequest request) {
+        return businessDistrictDubboService.selectDistrictTypes(request);
+    }
+
     @PostMapping("enum/searchEnum")
     @ResponseBody
     public DataResult<List<EnumPo>> searchEnum(@RequestBody SearchEnumRequest request) {

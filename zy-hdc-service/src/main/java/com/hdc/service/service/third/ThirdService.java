@@ -194,7 +194,7 @@ public class ThirdService {
             }
             BusinessZonePo zone = businessZoneDao.getById(estate.getZoneID());
             if (zone == null) {
-                return HdcApiDataResult.Fail(0x00000001, "地理片区未找到", null);
+                return HdcApiDataResult.Fail(0x00000001, "住宅片区未找到", null);
             }
             GscopePo gscope = gscopeDao.getById(estate.getGscopeID());
             if (gscope == null) {
@@ -202,7 +202,7 @@ public class ThirdService {
             }
             EstatePo result = estateDao.insert(estate);
             if (result.getEstateID() !=null && result.getEstateID() > 0) {
-                String logDetail = String.format("从pms新增楼盘%s-%s - 城区名称: %s - 地理片区: %s - 板块:%s。",
+                String logDetail = String.format("从pms新增楼盘%s-%s - 城区名称: %s - 住宅片区: %s - 板块:%s。",
                         estate.getEstateCode(), estate.getEstateName(), district.getDistrictName(), zone.getZoneName(), estate.getGscopeName());
                 operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Add, loginUserRpcDto.getEmployeeName(), logDetail);
             }

@@ -2,13 +2,14 @@ package com.hdc.service.mapper;
 
 import com.hdc.entity.po.baseInfo.BusinessDistrictPo;
 import com.hdc.entity.po.criteria.BusinessDistrictCriteria;
+import com.hdc.entity.po.enumItem.EnumItemPo;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
 /*
- * 业务行政区
+ * 住宅战区
  * */
 @Repository
 public interface BusinessDistrictMapper {
@@ -48,4 +49,6 @@ public interface BusinessDistrictMapper {
     Integer deleteBatchUpdateBusinessDistrictDistrictType(@Param("businessDistrictId") int businessDistrictId);
 
     List<Integer> selectBusinessDistrictDistrictType(@Param("businessDistrictId") int businessDistrictId);
+
+    List<EnumItemPo> selectDistrictTypes(@Param("businessDistrictId") int businessDistrictId);
 }

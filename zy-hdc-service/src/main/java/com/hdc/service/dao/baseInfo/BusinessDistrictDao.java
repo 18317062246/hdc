@@ -4,6 +4,7 @@ import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
+import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.po.baseInfo.BusinessDistrictPo;
 import com.hdc.entity.po.criteria.BusinessDistrictCriteria;
@@ -94,5 +95,9 @@ public class BusinessDistrictDao implements IBaseDao<BusinessDistrictPo, Integer
      */
     public Integer checkName(String name, Integer id) {
         return businessDistrictMapper.checkName(name, id);
+    }
+
+    public List<EnumItemPo> selectDistrictTypes(int businessDistrictId) {
+        return businessDistrictMapper.selectDistrictTypes(businessDistrictId);
     }
 }

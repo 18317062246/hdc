@@ -6,6 +6,7 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.businessDistrict.*;
 import com.hdc.entity.po.baseInfo.BusinessDistrictPo;
+import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.service.service.baseInfo.BusinessDistrictService;
 import com.hdc.service.service.dubbo.APermissionService;
 import org.apache.dubbo.config.annotation.DubboService;
@@ -24,7 +25,7 @@ public class BusinessDistrictDubboService implements IBusinessDistrictDubboServi
     private APermissionService aPermissionService;
 
     /**
-     * 添加业务行政区
+     * 添加住宅战区
      */
     @Override
     public DataResult<Boolean> addBusinessDistrict(AddBusinessDistrictRequest request) {
@@ -36,7 +37,7 @@ public class BusinessDistrictDubboService implements IBusinessDistrictDubboServi
     }
 
     /**
-     * 更新业务行政区
+     * 更新住宅战区
      */
     @Override
     public DataResult<Boolean> updateBusinessDistrict(UpdateBusinessDistrictRequest request) {
@@ -48,7 +49,7 @@ public class BusinessDistrictDubboService implements IBusinessDistrictDubboServi
 
 
     /**
-     * 根据id更新业务行政区
+     * 根据id更新住宅战区
      */
     @Override
     public DataResult<Boolean> deleteBusinessDistrict(DeleteBusinessDistrictRequest request) {
@@ -60,7 +61,7 @@ public class BusinessDistrictDubboService implements IBusinessDistrictDubboServi
 
 
     /**
-     * 检查业务行政区名字是否存在
+     * 检查住宅战区名字是否存在
      */
     @Override
     public DataResult<Boolean> checkBusinessDistrictName(CheckBusinessDistrictNameRequest request) {
@@ -69,7 +70,7 @@ public class BusinessDistrictDubboService implements IBusinessDistrictDubboServi
 
 
     /**
-     * 获取所有业务行政区
+     * 获取所有住宅战区
      */
     @Override
     public DataResult<List<BusinessDistrictPo>> getAllBusinessDistrict(GetAllBusinessDistrictRequest request) {
@@ -78,7 +79,7 @@ public class BusinessDistrictDubboService implements IBusinessDistrictDubboServi
 
 
     /**
-     * 搜索所有业务行政区
+     * 搜索所有住宅战区
      */
     @Override
     public DataResult<PageInfo<BusinessDistrictPo>> searchBusinessDistrict(SearchBusinessDistrictRequest request) {
@@ -87,10 +88,20 @@ public class BusinessDistrictDubboService implements IBusinessDistrictDubboServi
 
 
     /**
-     * 根据id查询业务行政区
+     * 根据id查询住宅战区
      */
     @Override
     public DataResult<BusinessDistrictPo> getBusinessDistrictById(GetBusinessDistrictByIdRequest request) {
         return DataResult.Success(businessDistrictService.getBusinessDistrictById(request));
+    }
+
+    /**
+     * 根据住宅战区id查询房源类型
+     *
+     * @param request
+     */
+    @Override
+    public DataResult<List<EnumItemPo>> selectDistrictTypes(GetBusinessDistrictByIdRequest request) {
+        return DataResult.Success(businessDistrictService.selectDistrictTypes(request));
     }
 }

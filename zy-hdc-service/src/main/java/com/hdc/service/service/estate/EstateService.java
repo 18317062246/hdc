@@ -158,7 +158,7 @@ public class EstateService {
             operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Add, logUplinkInfoDetail);
         }
 
-        String logDetail = String.format("新增楼盘%s-%s - 城区名称: %s - 地理片区: %s - 板块:%s 。",
+        String logDetail = String.format("新增楼盘%s-%s - 城区名称: %s - 住宅片区: %s - 板块:%s 。",
                 estate.getEstateCode(), estate.getEstateName(), district.getDistrictName(),zone==null?"": zone.getZoneName(), estate.getGscopeName());
         operationLogService.insert("EstateFrame".equals(request.getModel().getOperationSource()) ? FunctionModuleEnum.EstateFrame : FunctionModuleEnum.EstateManager
                 , OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Add, logDetail);
@@ -226,7 +226,7 @@ public class EstateService {
             }
 
             String zoneName = zone != null ? zone.getZoneName() : "";
-            logDetailBuilder.append(String.format("%s-%s地理片区由%s变更为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), zoneName,newzone==null?"": newzone.getZoneName()));
+            logDetailBuilder.append(String.format("%s-%s住宅片区由%s变更为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), zoneName,newzone==null?"": newzone.getZoneName()));
         }
         if (!oldEstate.getGscopeID() .equals(estate.getGscopeID()) ) {
             GscopePo newgscope = gscopeDao.getById(estate.getGscopeID());
@@ -434,7 +434,7 @@ public class EstateService {
 
         List<String> logList = new ArrayList<>();
         estates.forEach((e) -> {
-            String logDetail = String.format("转移楼盘%s-%s的所属地理片区、板块由%s、%s到%s、%s。",
+            String logDetail = String.format("转移楼盘%s-%s的所属住宅片区、板块由%s、%s到%s、%s。",
                     e.getEstateCode(), e.getEstateName(), e.getZoneName(), e.getGscopeName(), e.getZoneName(), gscope.getGscopeName());
             logList.add(logDetail);
         });

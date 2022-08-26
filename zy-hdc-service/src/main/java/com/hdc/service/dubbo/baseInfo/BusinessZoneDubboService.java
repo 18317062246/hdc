@@ -21,7 +21,7 @@ public class BusinessZoneDubboService implements IBusinessZoneDubboService {
     private APermissionService aPermissionService;
 
     /**
-     * 添加地理片区
+     * 添加住宅片区
      */
     @Override
     public DataResult<Integer> addBusinessZone(AddBusinessZoneRequest request) {
@@ -33,7 +33,7 @@ public class BusinessZoneDubboService implements IBusinessZoneDubboService {
     }
 
     /**
-     * 更新地理片区
+     * 更新住宅片区
      */
     @Override
     public DataResult<Integer> updateBusinessZone(UpdateBusinessZoneRequest request) {
@@ -45,7 +45,7 @@ public class BusinessZoneDubboService implements IBusinessZoneDubboService {
     }
 
     /**
-     * 根据地理片区id删除地理片区信息
+     * 根据住宅片区id删除住宅片区信息
      */
     @Override
     public DataResult<Integer> deleteBusinessZone(DeleteBusinessZoneRequest request) {
@@ -58,7 +58,7 @@ public class BusinessZoneDubboService implements IBusinessZoneDubboService {
 
 
     /**
-     * 检查地理片区名字是否存在
+     * 检查住宅片区名字是否存在
      */
     @Override
     public DataResult<Boolean> checkBusinessZoneName(CheckBusinessZoneNameRequest request) {
@@ -66,7 +66,7 @@ public class BusinessZoneDubboService implements IBusinessZoneDubboService {
     }
 
     /**
-     * 搜索地理片区
+     * 搜索住宅片区
      */
     @Override
     public DataResult<PageInfo<BusinessZonePo>> searchBusinessZone(SearchBusinessZoneRequest request) {
@@ -74,7 +74,7 @@ public class BusinessZoneDubboService implements IBusinessZoneDubboService {
     }
 
     /**
-     * 根据城市id和片区id查询地理片区信息
+     * 根据城市id和片区id查询住宅片区信息
      */
     @Override
     public DataResult<BusinessZonePo> getBusinessZoneById(GetBusinessZoneByIdRequest request) {

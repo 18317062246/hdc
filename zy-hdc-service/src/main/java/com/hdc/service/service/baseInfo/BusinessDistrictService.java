@@ -8,6 +8,7 @@ import com.hdc.entity.enums.OperationItemEnum;
 import com.hdc.entity.enums.OpertionTypeEnum;
 import com.hdc.entity.po.baseInfo.BusinessDistrictPo;
 import com.hdc.entity.po.criteria.BusinessDistrictCriteria;
+import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.dao.baseInfo.BusinessDistrictDao;
 import org.apache.commons.lang3.StringUtils;
@@ -157,4 +158,9 @@ public class BusinessDistrictService {
         Integer count = businessDistrictDao.checkName(request.getBusinessDistrictName(), null);
         return count > 0;
     }
+
+    public List<EnumItemPo> selectDistrictTypes(GetBusinessDistrictByIdRequest request) {
+        return businessDistrictDao.selectDistrictTypes(request.getBusinessDistrictId());
+    }
+
 }

@@ -10,9 +10,11 @@ import com.hdc.utils.ConstantUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 第三方业务相关服务
@@ -60,6 +62,8 @@ public class ThirdBusinessService {
         map.put(ConstantUtils.A_TOKEN, token);
         result = restTemplateUtils.postForm(serviceAppConfig.aplusDomain + APLUS_NAVIGATION, null,
                 result.getClass(), map);
+        List<NavigationResponse> data = result.getData().stream().filter(d -> !CollectionUtils.isEmpty(d.getMenus())).collect(Collectors.toList());
+        result.setData(data);
         return result;
     }
 

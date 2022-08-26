@@ -85,7 +85,7 @@ public class OfficeDistrictDubboService implements IOfficeDistrictDubboService {
     }
 
     /**
-     * 搜索所有业务行政区
+     * 搜索所有住宅战区
      *
      * @param request
      */
