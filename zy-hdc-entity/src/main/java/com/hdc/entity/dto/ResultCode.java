@@ -313,7 +313,7 @@ public enum ResultCode  implements Serializable {
     EstateExistsHouseTypeImgs(0x00002011, "存在相同的户型名，操作失败!"),
     EstateRoomNoRuleNotExists(0x00002012, "楼盘房间规则不存在!"),
     BuildingRoomNoRuleNotExists(0x00002013, "栋座或房间规则不存在!"),
-    BuildingFloorNotExists(0x00002013, "栋座下不存在楼层!"),
+    BuildingFloorNotExists(0x00002015, "栋座下不存在楼层!"),
     BuildingFloorTotalFloorsLimit(0x00002014, "楼层数量不能大于总层数!"),
 
     /**

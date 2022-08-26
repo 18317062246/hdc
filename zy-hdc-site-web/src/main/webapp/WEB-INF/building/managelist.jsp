@@ -48,7 +48,7 @@
                                 <div class="main-bottom-btns-add">新增栋座</div>
                             </form>
 
-                            <div id="main-bottom-btns-edit" class="batchEditBuilding">批量编辑</div>
+                            <div  class="batchEditBuilding divButton-middle">批量编辑</div>
                             <div id="batchLockBuilding" >批量锁定</div>
                             <div id="batchUnLockBuilding" >批量解锁</div>
                             <div id="transferEstateBuilding" onclick="transferbuilding(this)">转移</div>
@@ -114,7 +114,7 @@
 
 <!-- 合并房间或车位 -->
 <script type="text/x-jquery-tmpl" class="mergeRoomHtml">
-                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: 35px auto;">
+                            <form class="layui-form layui-form-pane transferHtmlForm" action="">
                                 <div class="transferTop">
                                     <div class="smallTop">房间号合并</div>
                                     <div class="flexStyle smallTop">
@@ -148,10 +148,10 @@
 
 <!-- 转移房间或车位 -->
 <script type="text/x-jquery-tmpl" class="transferRoomHtml">
-                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: 35px auto;">
-                                <div style="width: 440px;margin: 0 auto">
-                                    <div style="margin-top: 5px">请选择楼盘<span style="color:red">（必填）</span></div>
-                                    <div style="display: flex;margin-top: 5px">
+                            <form class="layui-form layui-form-pane transferHtmlForm" action="" >
+                                <div class="transferTop">
+                                    <div class="smallTop">请选择楼盘<span style="color:red">（必填）</span></div>
+                                    <div class="flexStyle smallTop">
                                         <div class="layui-inline selects-div-superlarge">
 <%--                                            <select lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
                                             </select>--%>
@@ -160,8 +160,8 @@
                                         </select>
                                         </div>
                                     </div>
-                                    <div style="margin-top: 5px">请选择栋座<span style="color:red">（必填）</span></div>
-                                    <div style="display: flex;margin-top: 5px">
+                                    <div class="flexStyle smallTop">请选择栋座<span style="color:red">（必填）</span></div>
+                                    <div class="flexStyle smallTop">
                                         <div class="layui-inline selects-div-superlarge">
 <%--                                            <select cname="栋座" lay-ignore multiple="multiple" placeholder="请选择" class="buildingSumo">
                                             </select>--%>
@@ -253,7 +253,7 @@
                     <td style="display:none">{{= fromBuildingID}}</td>
                     <td>
 
-                                        <div class="layui-inline" style="width:100% !important">
+                                        <div class="width100" >
 <%--                                            <select lay-ignore cname="栋座" multiple="multiple" placeholder="请选择" class="buildingSumo">
                                             </select>--%>
                                         <select lay-ignore cname="栋座" class="buildingSumo{{= fromBuildingID}}" id="buildingSumo{{= fromBuildingID}}" name="state" >
@@ -275,14 +275,14 @@
                                         <form class="layui-form" action="">
                                             <div id="mainAddRoom" class="mainAddRoom">新增房间</div>
                                         </form>
-                                        <a href="/hdc/house/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
+                                        <a href="/hdc/house/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="divButton-middle">销控列表</div></a>
 <%--                                        <div buildingid={{= buildingid}} class="importRoom" name="importRoom" id="main-bottom-btns-edit">导入</div>
                                         <div buildingid={{= buildingid}} class="exportRoom" name="exportRoom" id="main-bottom-btns-edit">导出</div>--%>
-                                        <div id="main-bottom-btns-edit" class="transferroom">转移</div>
-                                        <div id="main-bottom-btns-del" class="mergeroom">合并</div>
-                                        <div id="btnLock" class="main-bottom-btns-edit">锁定</div>
-                                        <div id="btnUnlock"  class="main-bottom-btns-edit">解锁</div>
-                                        <div id="btnRoomDelete"  class="main-bottom-btns-edit">删除</div>
+                                        <div class="transferroom divButton-middle">转移</div>
+                                        <div class="mergeroom divButton-middle">合并</div>
+                                        <div id="btnLock" class="divButton-middle">锁定</div>
+                                        <div id="btnUnlock"  class="divButton-middle">解锁</div>
+                                        <div id="btnRoomDelete"  class="divButton-middle">删除</div>
                                         <input type="text" name="tableContentInput" id="tableContentInput"  />
                                         <div buildingid={{= buildingid}} id="tableContentSearch">搜索</div>
                                     </div>
@@ -319,7 +319,7 @@
 
 <!-- 批量编辑栋座 -->
 <script type="text/x-jquery-tmpl" class="batchEditBuildingHtml">
-                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
+                            <form class="layui-form layui-form-pane openForm" action="">
                                 <div class="BatchEditBuildingDivOne">
                                     <div class="CheckBox-one">
                                         <input type="checkbox" id="cbxDenyAdd" title="禁止新增" name="cbxDenyAdd"    lay-skin="primary" />
@@ -347,21 +347,21 @@
 
 <!-- 车位列表 -->
 <script type="text/x-jquery-tmpl" id="tableListthreeTmpl">
-                            <tr class='trRoom'><td colspan='11' class='tdRoom' id='tdRoom'>
+                            <tr class='trRoom'><td colspan='12' class='tdRoom' id='tdRoom'>
                                 <div class="tableContent">
                                     <!-- <p>房间信息</p> -->
                                     <div class="main-bottom-btns-two">
                                         <form class="layui-form" action="">
                                             <div class="addCarport" id="addCarport" name="addCarport">新增车位</div>
                                         </form>
-                                        <a href="/hdc/house/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="main-bottom-btns-edit">销控列表</div></a>
+                                        <a href="/hdc/house/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="divButton-middle">销控列表</div></a>
 <%--                                        <div buildingid={{= buildingid}} class="importRoom" name="importRoom" id="main-bottom-btns-edit">导入</div>
                                         <div buildingid={{= buildingid}} class="exportRoom" name="exportRoom" id="main-bottom-btns-edit">导出</div>--%>
-                                        <div id="main-bottom-btns-edit" class="transfercarport">转移</div>
-                                        <div id="main-bottom-btns-del" class="mergecarport">合并</div>
-                                        <div id="btnLockCarport" class="main-bottom-btns-edit">锁定</div>
-                                        <div id="btnUnlockCarport"  class="main-bottom-btns-edit">解锁</div>
-                                        <div id="btnCarportDelete"  class="main-bottom-btns-edit">删除</div>
+                                        <div  class="transfercarport divButton-middle">转移</div>
+                                        <div  class="mergecarport divButton-middle">合并</div>
+                                        <div id="btnLockCarport" class="divButton-middle">锁定</div>
+                                        <div id="btnUnlockCarport"  class="divButton-middle">解锁</div>
+                                        <div id="btnCarportDelete"  class="divButton-middle">删除</div>
                                         <input type="text" name="tableContentInputCarport" id="tableContentInputCarport"  />
                                         <div buildingid={{= buildingid}} id="tableContentSearchCarport">搜索</div>
                                     </div>
@@ -399,9 +399,9 @@
 
 <!-- 新增房间 -->
 <script type="text/x-jquery-tmpl" class="addRoomHtml">
-                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
+                            <form class="layui-form layui-form-pane" action="" >
 
-                                <div class="contentTop-one2" style="margin-left:23px !important">
+                                <div class="addRoomDiv" >
                                     <div class="layui-form-item">
                                         <input type="radio" name="roomSingle" id="roomSingle" value="roomSingle" lay-filter="roomSingle" title="生成单个" checked>
                                     </div>
@@ -484,7 +484,7 @@
                                     </div>
                                 </div>
 
-                                <div class="contentTop-three3">
+                                <div class="addRoomContentTop">
                                     <div class="CheckBox2">
                                         <div class="CheckBox-one">
                                             <input id="isLock" name="isLock" type="checkbox" name="" title="锁定" lay-skin="primary" >
@@ -516,7 +516,7 @@
 <!-- 新增车位 -->
 <script type="text/x-jquery-tmpl" class="addCarportHtml">
                             <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
-                                <div class="contentTop-one2">
+                                <div class="addCarportContentTop">
                                     <div class="layui-form-item">
                                         <input type="radio" name="radioCarport" lay-filter="radioCarport" value="roomSingle" title="生成单个" checked>
                                     </div>
