@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Field;
+import java.math.BigDecimal;
 import java.util.*;
 
 /**
@@ -107,9 +108,22 @@ public class CompareUtils<T> {
             if (Objects.nonNull(ignoreCompareFields) && ignoreCompareFields.contains(sn.getFieldKey())) {
                 continue;
             }
-            
-            String sv = Optional.ofNullable(sn.getFieldValue()).orElse("").toString();
-            String tv = Optional.ofNullable(tn.getFieldValue()).orElse("").toString();
+            // 原值
+            String sv ="";
+            // 变更后的值
+            String tv ="";
+            // BigDecimal 特殊处理避免输出科学计数法  导致转换字符串后对比结果错误
+            if(sn.getFiledType().contains("java.math.BigDecimal")){
+                // 避免输出科学计数法
+                sv =new BigDecimal(Optional.ofNullable(sn.getFieldValue()).orElse("0").toString())
+                        .stripTrailingZeros().toPlainString();
+                tv = new BigDecimal(Optional.ofNullable(tn.getFieldValue()).orElse("").toString())
+                        .stripTrailingZeros().toPlainString();
+            }else {
+                sv = Optional.ofNullable(sn.getFieldValue()).orElse("").toString();
+                tv = Optional.ofNullable(tn.getFieldValue()).orElse("").toString();
+            }
+
             // 只有两者属性值不一致时, 才显示变化情况
             if (!sv.equals(tv)) {
                 // 如果注解中配置了字典名，则需要获取对应得字典值
@@ -153,6 +167,8 @@ public class CompareUtils<T> {
                 if(StringUtils.isNotBlank(enumName) && itemNameList !=null){
                     itemNameList.add(enumName);
                 }
+                String type = field.getGenericType().toString();
+                node.setFiledType(type);
                 map.put(field.getName(), node);
             } catch (IllegalArgumentException | IllegalAccessException e) {
                 e.printStackTrace();

@@ -228,7 +228,7 @@ public class EstateService {
             String zoneName = zone != null ? zone.getZoneName() : "";
             logDetailBuilder.append(String.format("%s-%s地理片区由%s变更为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), zoneName,newzone==null?"": newzone.getZoneName()));
         }
-        if (oldEstate.getGscopeID() != estate.getGscopeID()) {
+        if (!oldEstate.getGscopeID() .equals(estate.getGscopeID()) ) {
             GscopePo newgscope = gscopeDao.getById(estate.getGscopeID());
             if (newgscope == null) {
                 throw new RuntimeException(ResultCode.GscopeNotFound.getCode().toString());
