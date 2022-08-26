@@ -244,9 +244,9 @@ public class EstateService {
         String logDetail2 = "";
         String logDetail3 = "";
 
-        if ((estate.getIsLock() != null && estate.getIsLock() != null) && (oldEstate.getIsLock() != null && !oldEstate.getIsLock())) {
+        if ((estate.getIsLock() != null && estate.getIsLock() ) && (oldEstate.getIsLock() != null && !oldEstate.getIsLock())) {
             logDetail2 = String.format("清洗后锁定%s-%s。", estate.getEstateCode(), estate.getEstateName());
-        } else if (!(estate.getIsLock() != null && estate.getIsLock() != null) && (oldEstate.getIsLock() != null && oldEstate.getIsLock())) {
+        } else if (!(estate.getIsLock() != null && !estate.getIsLock() ) && (oldEstate.getIsLock() != null && oldEstate.getIsLock())) {
             logDetail3 = String.format("解锁%s-%s。", estate.getEstateCode(), estate.getEstateName());
         }
 
