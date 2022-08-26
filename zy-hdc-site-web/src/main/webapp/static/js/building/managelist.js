@@ -965,8 +965,8 @@ $(function () {
                 layui.use('form', function () {
                     var $ = layui.jquery,
                         form = layui.form;
-                    console.log($('.layui-layer-xgfj .contentTop-one2'))
-                    $('.layui-layer-xgfj .contentTop-one2').css("visibility","hidden");
+
+                    $('.layui-layer-xgfj .addRoomDiv').css("visibility","hidden");
                     form.on("submit(roomSave)", function (data) {
                         data.field["houseId"] = roomCode;
                         buttonConfirmAjax($("#roomSave"), function (callback) {
@@ -1082,7 +1082,7 @@ $(function () {
                     content: $(".addCarportHtml").html()
                 });
 
-                $(".contentTop-one2").css("visibility","hidden")
+                $(".addRoomDiv").css("visibility","hidden")
 
                 //取消添加地理片区
                 $("#carportCancel").click(function () {
