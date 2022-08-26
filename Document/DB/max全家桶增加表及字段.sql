@@ -934,3 +934,6 @@ ALTER VIEW [dbo].[V_Aplus_EST_Estate]
 alter table [dbo].[LOG_InterfaceVisit] add  CreateUserName  varchar(20)   null;
 
 alter table [dbo].[LOG_InterfaceVisit] add  CreateUserNo  varchar(20)   null;
+
+--楼盘表新增房源类型字段
+ALTER TABLE [dbo].[EST_Estate] ADD DistrictType INT NULL;

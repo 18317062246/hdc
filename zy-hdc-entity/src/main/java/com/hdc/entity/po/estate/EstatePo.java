@@ -761,4 +761,8 @@ public class EstatePo implements Serializable {
      **/
     public Integer floorHeightType;
 
+    /**
+     * 房源类型
+     **/
+    public Integer districtType;
 }
