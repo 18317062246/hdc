@@ -1,13 +1,11 @@
 package com.hdc.service.service.estate;
 
-import com.alibaba.druid.support.json.JSONUtils;
 import com.centaline.aplus.common.constant.DubboRegistry;
-import com.centaline.aplus.property.BaseResponse;
+import com.centaline.aplus.property.PropertyDataResult;
 import com.centaline.aplus.property.command.property.PropertyHouseMergeRpcCmd;
 import com.centaline.aplus.property.service.PropertyCommandService;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.constants.StringConstants;
-import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.service.dao.estate.BuildingFloorDao;
 import com.hdc.service.utils.AuthUserUtils;
@@ -19,7 +17,6 @@ import com.hdc.entity.enums.MarketLevelEnum;
 import com.hdc.entity.enums.OperationItemEnum;
 import com.hdc.entity.enums.OpertionTypeEnum;
 import com.hdc.entity.po.building.BuildingPo;
-import com.hdc.entity.po.building.ORMBuildingID;
 import com.hdc.entity.po.criteria.BatchTransferHouseCriteria;
 import com.hdc.entity.po.criteria.EnumItemCriteria;
 import com.hdc.entity.po.criteria.HouseCriteria;
@@ -766,7 +763,7 @@ public class HouseService {
         propertyHouseMergeRpcCmd.setToPropertyKeyId(targetHouse.getAplusID());
 //            propertyHouseMergeRpcCmd.setChiefKeyid(request.getPropertyChiefKeyId());
 //            propertyHouseMergeRpcCmd.setChiefDeptKeyid(request.getPropertyChiefDeptKeyId());
-        BaseResponse baseResponse = null;
+        PropertyDataResult baseResponse = null;
         try {
             baseResponse = propertyCommandService.mergeHouse(propertyHouseMergeRpcCmd);
         } catch (Exception ex) {
@@ -785,7 +782,20 @@ public class HouseService {
         }
         return result > -1;
     }
+       /**
+        * 获取房间号，对应A+关联号
+        */
+       public List<ORMHouseIDPo> getAPlusHouseMapping(GetAPlusHouseMappingRequest request) {
 
+           if (CollectionUtils.isEmpty(request.getHouseId())) {
+               throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
+           }
+           List<ORMHouseIDPo> list = houseDao.getORMHouseIDByKeyIds(request.getHouseId());
+           if (CollectionUtils.isEmpty(list)) {
+               throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
+           }
+           return list;
+       }
 //    /**
 //     * 获取房间对应房源归属人信息
 //     */

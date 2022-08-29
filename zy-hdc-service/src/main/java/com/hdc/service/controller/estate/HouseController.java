@@ -6,6 +6,7 @@ import com.hdc.entity.dto.request.house.*;
 import com.hdc.entity.po.estate.EstateHouseTypeImgPo;
 import com.hdc.entity.po.house.HousePo;
 import com.hdc.entity.po.house.HousePropertyChiefPo;
+import com.hdc.entity.po.house.ORMHouseIDPo;
 import com.hdc.service.service.estate.HouseService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -132,6 +133,12 @@ public class HouseController {
 //        return DataResult.Success(houseService.housePropertyChief(request));
 //    }
 
+    @ApiOperation(value = "根据房间号，获取对应A+关联号")
+    @PostMapping("getAPlusHouseMapping")
+    @ResponseBody
+    public DataResult<List<ORMHouseIDPo>> getAPlusHouseMapping(@RequestBody GetAPlusHouseMappingRequest request) {
+        return DataResult.Success(houseService.getAPlusHouseMapping(request));
+    }
 
     /**
      * 根据房间id集合设置房间锁定/解锁
