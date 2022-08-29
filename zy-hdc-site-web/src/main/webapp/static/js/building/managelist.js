@@ -7,7 +7,7 @@ var deleteflag=false;
 var bigestateID ;
 $(function () {
     verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
-    //分页初始化
+
     layui.use(['laypage', 'layer'], function () {
         var laypage = layui.laypage,
             layer = layui.layer;
