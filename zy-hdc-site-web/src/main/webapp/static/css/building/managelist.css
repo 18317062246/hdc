@@ -367,27 +367,27 @@ body {
 #tableContentSearch {
     margin-left: 5px;
     width: 88px;
-    height: 26px;
+    height: 28px;
     background: #EE6B6B;
     box-shadow: 0 2px 4px 0 rgba(238,107,107,0.25);
     border-radius: 6px;
     color: #fff;
     text-align: center;
-    line-height: 26px;
+    line-height: 28px;
     cursor: pointer;
 }
 
 #tableContentSearchCarport {
     margin-left: 5px;
     width: 88px;
-    height: 26px;
+    height: 28px;
     background: #EE6B6B;
     box-shadow: 0 2px 4px 0 rgba(238,107,107,0.25);
     border-radius: 6px;
     font-weight: bold;
     color: #fff;
     text-align: center;
-    line-height: 26px;
+    line-height: 28px;
     cursor: pointer;
 }
 
