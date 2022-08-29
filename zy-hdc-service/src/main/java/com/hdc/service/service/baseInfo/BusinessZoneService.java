@@ -75,7 +75,7 @@ public class BusinessZoneService {
             operationLogContent.append("住宅片区名称由" + businessZoneInDb.getZoneName() + "变更为" + businessZone.getZoneName());
         }
         if (businessZone.getBusinessDistrictID() != businessZoneInDb.getBusinessDistrictID()) {
-            operationLogContent.append("行政区由" + businessZoneInDb.getBusinessDistrictName() + "变更为" + businessZone.getBusinessDistrictName() + "。");
+            operationLogContent.append("住宅战区由" + businessZoneInDb.getBusinessDistrictName() + "变更为" + businessZone.getBusinessDistrictName() + "。");
         }
         if (operationLogContent.toString().length() > 0) {
             operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Change, operationLogContent.toString());
