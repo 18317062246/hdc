@@ -10,7 +10,7 @@ $(function () {
     var estateID = getQueryString("estateID");
     var bigestateID = getQueryString("bigestateID");
     bindRoomNoRule("roomNoRule");
-
+    //    bindDistrictType("districtType")
 
     if (estateID != null) {
         queryEstateFrameDetail(estateID, function (dataEstateFrameDetail) {

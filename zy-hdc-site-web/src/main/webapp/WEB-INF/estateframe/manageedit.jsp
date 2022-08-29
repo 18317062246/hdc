@@ -70,6 +70,8 @@
                                                     lay-filter="webDistrictID">
                                                 <option value="">住宅战区</option>
                                             </select>
+                                            <div style="visibility: hidden"><p class="lableTop">占位</p></div>
+                                            <div style="visibility: hidden"><select class="selects" ><option value="">占位</option></select></div>
                                             <div class="flexStyle"><p class="lableTop">工商铺战区：</p><p class="lableTop required-fields">（必填）</p></div>
                                             <select class="selects" name="shopDistrictID" lay-verify="required"   id="shopDistrictID"
                                                     lay-filter="shopDistrictID">
@@ -99,6 +101,11 @@
                                             <select class="selects" name="zoneID" id="zoneID" lay-verify="required"    lay-filter="zoneID">
                                                 <option value="">住宅片区</option>
                                             </select>
+                                            <div class="flexStyle"><p class="lableTop">房源类型：</p><p class="lableTop required-fields">（必填）</p></div>
+                                            <select class="selects" name="districtType" id="districtType" lay-verify="required"    lay-filter="districtType">
+                                                <option value="">房源类型</option>
+                                            </select>
+
                                             <div class="flexStyle"><p class="lableTop">工商铺片区：</p><p class="lableTop required-fields">（必填）</p></div>
                                             <select class="selects" name="shopZoneID" id="shopZoneID"   lay-verify="required"  lay-filter="shopZoneID">
                                                 <option value="">工商铺片区</option>
@@ -109,6 +116,9 @@
                                             </select>
 
                                         </div>
+
+
+
                                     </div>
                                 </div>
                                 <!-- 右侧的input框 -->
@@ -170,7 +180,7 @@
 
                                             <p class="lableTop">行家对应楼盘：</p>
                                             <input type="text" id="estateExpert" name="estateExpert" placeholder=""
-                                                   class="layui-input inputWidth block-input"/>
+                                                   class="layui-input block-input"/>
 
                                             <p class="lableTop">物业类型：</p>
                                             <select class="selects" name="floorHeightType"    id="floorHeightType" lay-verify=""

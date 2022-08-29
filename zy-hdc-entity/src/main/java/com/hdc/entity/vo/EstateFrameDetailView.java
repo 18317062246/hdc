@@ -172,6 +172,11 @@ public class EstateFrameDetailView {
 
     private List<portConfiguration> portConfigurationlist;
 
+    /**
+     * 房源类型
+     **/
+    private Integer districtType;
+
     @Data
     public static class portConfiguration{
         private Integer id;

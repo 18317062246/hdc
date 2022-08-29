@@ -230,6 +230,7 @@ var bindRoomNoRule=function (roomNoRuleName) {
 }
 
 
+
 var getSumoSelectValues=function (obj){
     var lis=obj.next().find("li.selected");
     var arr=[];

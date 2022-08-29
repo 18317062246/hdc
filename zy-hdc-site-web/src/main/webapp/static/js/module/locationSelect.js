@@ -9,6 +9,8 @@ var locationSelect= {
     shopZoneIDStr: "",
     officeDistrictIDStr: "",
     officeZoneIDStr: "",
+    districtTypeStr:"",
+
     tempCityID : "",
     tempDistrictID : "",
     tempWebDistrictID : "",
@@ -61,6 +63,7 @@ var locationSelect= {
         this.officeDistrictIDStr = obj.officeDistrictIDStr
         this.officeZoneIDStr = obj.officeZoneIDStr
         this.isList=obj.isList
+        this.districtTypeStr=obj.districtTypeStr
     },
 
 
@@ -75,6 +78,7 @@ var locationSelect= {
             shopZoneIDStr:"selectShopZone",
             officeDistrictIDStr:"selectOfficeDistrict",
             officeZoneIDStr:"selectOfficeZone",
+            districtTypeStr:"districtType",
             isList:true
         })
     },
@@ -89,6 +93,7 @@ var locationSelect= {
             shopZoneIDStr:"shopZoneID",
             officeDistrictIDStr:"officeDistrictID",
             officeZoneIDStr:"officeZoneID",
+            districtTypeStr:"districtType",
             isList:false
         })
     },
@@ -435,6 +440,49 @@ var locationSelect= {
         return returnIsCheck;
     },
 
+    bindDistrictType:function (isCheck, webDistrictID, value, districtTypeObj) {
+        console.log(1111)
+        var returnIsCheck = isCheck;
+        if (isCheck) {
+            console.log(2222)
+            if (this.tempWebDistrictID === webDistrictID) {
+                returnIsCheck = true;
+                console.log(3333)
+                return returnIsCheck;
+            } else {
+                returnIsCheck = false;
+                this.tempWebDistrictID = webDistrictID;
+            }
+            console.log(4444)
+            if (webDistrictID === "") {
+                this.clearSelect(this.webDistrictIDStr);
+                returnIsCheck = true;
+                return returnIsCheck;
+            }
+        }
+        console.log(5555)
+        if (webDistrictID == null || webDistrictID === "") {
+            return returnIsCheck;
+        }
+        console.log(6666,webDistrictID)
+        var request = {"businessDistrictId": webDistrictID};
+        ajaxPagingResult($, "/dictionarymanage/businessDistrict/selectDistrictTypes", request, function (data) {
+            $(districtTypeObj).html("<option value=''>房源类型</opton>");
+            console.log(7777,data)
+            $(data.result).each(function (i, e) {
+                $(districtTypeObj).append("<option value='" + e.itemID + "'>" + e.itemName + "</option>");
+            });
+            if (value != null) {
+                $(districtTypeObj).val(value);
+            }
+            layui.use('form', function () {
+                var form = layui.form;
+                form.render("select");
+            });
+        })
+        return returnIsCheck;
+    },
+
     clearSelectAll:function(){
         this.clearSelect(this.cityIDStr)
     },
@@ -524,7 +572,8 @@ var locationSelect= {
         });
 
         form.on("select("+e.webDistrictIDStr+")", function (data) {
-            e.bindBusinessZone(true, data.value, null,$("select[name='"+e.zoneIDStr+"']")[0]);
+            var isCheck=  e.bindBusinessZone(true, data.value, null,$("select[name='"+e.zoneIDStr+"']")[0]);
+            e.bindDistrictType(isCheck, data.value, null,$("select[name='"+e.districtTypeStr+"']")[0]);
         });
 
         form.on("select("+e.shopDistrictIDStr+")", function (data) {
@@ -534,6 +583,7 @@ var locationSelect= {
         form.on("select("+e.officeDistrictIDStr+")", function (data) {
             e.bindOfficeZone(true, data.value, null,$("select[name='"+e.officeZoneIDStr+"']")[0]);
         });
+
     },
 
     render:function (dataResult) {
@@ -546,6 +596,7 @@ var locationSelect= {
         locationSelect.bindOfficeDistrict(false,dataResult.cityID, dataResult.officeDistrictID, $("select[name='"+this.officeDistrictIDStr+"']")[0]);
         locationSelect.bindShopZone(false,dataResult.shopDistrictID, dataResult.shopZoneID, $("select[name='"+this.shopZoneIDStr+"']")[0]);
         locationSelect.bindOfficeZone(false, dataResult.officeDistrictID, dataResult.officeZoneID, $("select[name='"+this.officeZoneIDStr+"']")[0]);
+        locationSelect.bindDistrictType(false, dataResult.webDistrictID, dataResult.districtType, $("select[name='"+this.districtTypeStr+"']")[0]);
     }
 }
 

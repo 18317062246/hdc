@@ -314,6 +314,7 @@ public class ConvertUtils {
             view.setCbx4(BoolToCheckBoxString(model.getIsOnlyRent()) );
             view.setCbx5(BoolToCheckBoxString(model.getShowInWeb()) );
             view.setCbx6(BoolToCheckBoxString(model.getNoPublic()) );
+            view.setDistrictType(model.getDistrictType());
 /*            view.setSinaName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"新浪"));
             view.setSofangName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"搜房"));
             view.setAnjukeName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"安居客"));*/
