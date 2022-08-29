@@ -59,10 +59,10 @@ public interface IHouseDubboService {
      */
     DataResult<Boolean> mergeHouse(MergeHouseRequest request);
 
-    /**
-     * 获取房间对应房源归属人信息
-     */
-    DataResult<List<HousePropertyChiefPo>> housePropertyChief(HousePropertyChiefRequest request);
+//    /**
+//     * 获取房间对应房源归属人信息
+//     */
+//    DataResult<List<HousePropertyChiefPo>> housePropertyChief(HousePropertyChiefRequest request);
 
 
     /**

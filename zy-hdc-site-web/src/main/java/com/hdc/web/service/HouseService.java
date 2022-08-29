@@ -178,11 +178,11 @@ public class HouseService {
         return result;
     }
 
-    public DataResult<List<HousePropertyChiefPo>> housePropertyChief( HousePropertyChiefRequest request){
-        DataResult<List<HousePropertyChiefPo>> result = new DataResult<>();
-        result= houseDubboService.housePropertyChief(request);
-        return result;
-    }
+//    public DataResult<List<HousePropertyChiefPo>> housePropertyChief( HousePropertyChiefRequest request){
+//        DataResult<List<HousePropertyChiefPo>> result = new DataResult<>();
+//        result= houseDubboService.housePropertyChief(request);
+//        return result;
+//    }
 
     public DataResult<Boolean> mergeHouse(@RequestBody MergeHouseRequest request){
         DataResult<Boolean> result = new DataResult<>();

@@ -1,5 +1,6 @@
 package com.hdc.test.controller;
 
+import com.alibaba.fastjson.JSON;
 import com.hdc.apidubbo.entity.Constants;
 import com.hdc.dubbo.impl.baseinfo.IThirdBusinessDubboService;
 import com.hdc.dubbo.impl.estate.IEstateDubboService;
@@ -7,6 +8,7 @@ import com.hdc.dubbo.impl.estate.IHouseDubboService;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.estate.AddEstateRequest;
 import com.hdc.entity.dto.request.house.AddHouseRequest;
+import com.hdc.entity.dto.request.house.MergeHouseRequest;
 import com.hdc.entity.dto.response.aplus.AplusDataResult;
 import com.hdc.entity.dto.response.aplus.NavigationResponse;
 import com.hdc.entity.po.enumItem.EnumItemPo;
@@ -43,4 +45,13 @@ public class HouseController {
         DataResult<Boolean>  result1=iHouseDubboService.addHouse(request);
         System.out.println("返回结果：" + result1.getResultNo() + result1.getResult());
     }
+
+    @RequestMapping("/mergeHouse")
+    public void mergeHouse() {
+        MergeHouseRequest request = JSON.parseObject("{\"isMergeContact\":true,\"isMergeDeal\":true,\"isMergeEntrust\":true,\"isMergeFollow\":true,\"isMergeKey\":true,\"isMergeSurvey\":true,\"originBuildingId\":16,\"originHouseId\":789,\"propertyChiefDeptKeyId\":\"08020110-0005-5b5f-85dd-20fe51058a92\",\"propertyChiefKeyId\":\"5dfeba73-2291-4ed7-a98b-2937bd83d1ca\",\"targetHouseId\":786}",
+                MergeHouseRequest.class);
+        DataResult<Boolean> result1 = iHouseDubboService.mergeHouse(request);
+        System.out.println("返回结果：" + result1.getResultNo() + result1.getResult());
+    }
+
 }

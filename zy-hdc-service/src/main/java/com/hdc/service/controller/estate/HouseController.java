@@ -122,15 +122,15 @@ public class HouseController {
         return DataResult.Success(houseService.mergeHouse(request));
     }
 
-    /**
-     * 获取房间对应房源归属人信息
-     */
-    @ApiOperation(value = "获取房间对应房源归属人信息")
-    @PostMapping("housePropertyChief")
-    @ResponseBody
-    public DataResult<List<HousePropertyChiefPo>> housePropertyChief(@RequestBody HousePropertyChiefRequest request) {
-        return DataResult.Success(houseService.housePropertyChief(request));
-    }
+//    /**
+//     * 获取房间对应房源归属人信息
+//     */
+//    @ApiOperation(value = "获取房间对应房源归属人信息")
+//    @PostMapping("housePropertyChief")
+//    @ResponseBody
+//    public DataResult<List<HousePropertyChiefPo>> housePropertyChief(@RequestBody HousePropertyChiefRequest request) {
+//        return DataResult.Success(houseService.housePropertyChief(request));
+//    }
 
 
     /**
