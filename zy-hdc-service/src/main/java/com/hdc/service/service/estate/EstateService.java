@@ -214,7 +214,7 @@ public class EstateService {
                 }
             }
             String districtName = businessDistrictPo != null ? businessDistrictPo.getBusinessDistrictName() : "";
-            logDetailBuilder.append(String.format("%s-%s业务城区名称由%s变更为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), districtName,newdistrict==null?"": newdistrict.getBusinessDistrictName()));
+            logDetailBuilder.append(String.format("%s-%s住宅城区名称由%s变更为%s。", oldEstate.getEstateCode(), oldEstate.getEstateName(), districtName,newdistrict==null?"": newdistrict.getBusinessDistrictName()));
         }
         if (!oldEstate.getZoneID() .equals(estate.getZoneID())) {
             BusinessZonePo newzone=null;
