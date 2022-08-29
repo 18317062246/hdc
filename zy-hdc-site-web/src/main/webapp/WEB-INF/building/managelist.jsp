@@ -132,12 +132,12 @@
                                         <div><input id="isMergeDeal"  class="cbxmergeRoom" type="checkbox"   title="成交记录" lay-skin="primary"></div>
 
                                     </div>
-                                    <div class="smallTop">归属人</div>
+<%--                                    <div class="smallTop">归属人</div>
                                     <div class="smallTop">
                                                 <select class="" lay-verify="required"  name="selectPropertyChiefName" id="selectPropertyChiefName" lay-filter="selectPropertyChiefName"  >
                                                     <option value="">归属人</option>
                                                 </select>
-                                    </div>
+                                    </div>--%>
                                 </div>
                                 <div  class="transferDown">
                                     <div id="closeBtn" class="cancelAdd">取消</div>

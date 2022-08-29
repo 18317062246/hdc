@@ -9,6 +9,7 @@ import com.hdc.entity.dto.request.estateFrame.QueryRoomGroupByFloorListRequest;
 import com.hdc.entity.dto.request.house.*;
 import com.hdc.entity.po.estate.EstateHouseTypeImgPo;
 import com.hdc.entity.po.house.HousePropertyChiefPo;
+import com.hdc.entity.po.house.ORMHouseIDPo;
 import com.hdc.entity.vo.*;
 import com.hdc.web.service.HouseService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -72,12 +73,18 @@ public class HouseController {
     }
 
 
-    @PostMapping("/propertychief")
+/*    @PostMapping("/propertychief")
     @ResponseBody
     public DataResult<List<HousePropertyChiefPo>> housePropertyChief(@RequestBody HousePropertyChiefRequest request) {
-/*        List<HousePropertyChiefPo> a= (List<HousePropertyChiefPo>) JSONObject.parse("[{\"HouseKeyId\":\"edf2ed1e-1841-42f0-9d2c-0d5cac6143a2\",\"PropertyNo\":\"287772\",\"PropertyChiefKeyId\":\"5dfeba73-2291-4ed7-a98b-2937bd83d1ca\",\"PropertyChiefName\":\"西区事业部公共池1\",\"PropertyChiefDeptKeyId\":\"08020110-0005-5b5f-85dd-20fe51058a92\",\"PropertyChiefDept\":\"西区事业部\"},{\"HouseKeyId\":\"f8b72f5d-d8c8-46ce-80b5-7b6fd49a0bf4\",\"PropertyNo\":\"287771\",\"PropertyChiefKeyId\":\"5dfeba73-2291-4ed7-a98b-2937bd83d1ca\",\"PropertyChiefName\":\"西区事业部公共池\",\"PropertyChiefDeptKeyId\":\"08020110-0005-5b5f-85dd-20fe51058a93\",\"PropertyChiefDept\":\"西区事业部\"}]");
-        return DataResult.Success(a);*/
+*//*        List<HousePropertyChiefPo> a= (List<HousePropertyChiefPo>) JSONObject.parse("[{\"HouseKeyId\":\"edf2ed1e-1841-42f0-9d2c-0d5cac6143a2\",\"PropertyNo\":\"287772\",\"PropertyChiefKeyId\":\"5dfeba73-2291-4ed7-a98b-2937bd83d1ca\",\"PropertyChiefName\":\"西区事业部公共池1\",\"PropertyChiefDeptKeyId\":\"08020110-0005-5b5f-85dd-20fe51058a92\",\"PropertyChiefDept\":\"西区事业部\"},{\"HouseKeyId\":\"f8b72f5d-d8c8-46ce-80b5-7b6fd49a0bf4\",\"PropertyNo\":\"287771\",\"PropertyChiefKeyId\":\"5dfeba73-2291-4ed7-a98b-2937bd83d1ca\",\"PropertyChiefName\":\"西区事业部公共池\",\"PropertyChiefDeptKeyId\":\"08020110-0005-5b5f-85dd-20fe51058a93\",\"PropertyChiefDept\":\"西区事业部\"}]");
+        return DataResult.Success(a);*//*
         return houseService.housePropertyChief(request);
+    }*/
+
+    @PostMapping("/getAPlusHouseMapping")
+    @ResponseBody
+    public DataResult<List<ORMHouseIDPo>> getAPlusHouseMapping(@RequestBody GetAPlusHouseMappingRequest request) {
+        return houseService.getAPlusHouseMapping(request);
     }
 
     @PostMapping("/merge")
