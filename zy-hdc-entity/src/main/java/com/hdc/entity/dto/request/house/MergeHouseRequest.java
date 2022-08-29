@@ -36,10 +36,10 @@ public class MergeHouseRequest implements Serializable {
      **/
     public Boolean isMergeContact;
 
-    /**
-     * 是否合并业主查看日志
-     **/
-    public Boolean isMergeLog;
+//    /**
+//     * 是否合并业主查看日志
+//     **/
+//    public Boolean isMergeLog;
     /**
      * 实勘
      **/
@@ -59,13 +59,13 @@ public class MergeHouseRequest implements Serializable {
 
 
 
-    /**
-     * 归属人KeyId
-     **/
-    public String propertyChiefKeyId;
-
-    /**
-     * 归属人部门KeyId
-     **/
-    public String propertyChiefDeptKeyId;
+//    /**
+//     * 归属人KeyId
+//     **/
+//    public String propertyChiefKeyId;
+//
+//    /**
+//     * 归属人部门KeyId
+//     **/
+//    public String propertyChiefDeptKeyId;
 }

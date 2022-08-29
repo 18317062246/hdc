@@ -13,11 +13,11 @@ public class ServiceAppConfig {
     public Boolean verifyPermission;
 
 
-    /**
-     * A+接口
-     */
-    @Value("${hdc.server.api.aPlusApi}")
-    public String URL_APlusApi;
+//    /**
+//     * A+接口
+//     */
+//    @Value("${hdc.server.api.aPlusApi}")
+//    public String URL_APlusApi;
 
     /**
      * A+ 地址

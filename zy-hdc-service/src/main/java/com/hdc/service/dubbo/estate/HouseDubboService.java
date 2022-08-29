@@ -98,13 +98,13 @@ public class HouseDubboService implements IHouseDubboService {
         return DataResult.Success(houseService.mergeHouse(request));
     }
 
-    /**
-     * 获取房间对应房源归属人信息
-     */
-    @Override
-    public DataResult<List<HousePropertyChiefPo>> housePropertyChief(HousePropertyChiefRequest request) {
-        return DataResult.Success(houseService.housePropertyChief(request));
-    }
+//    /**
+//     * 获取房间对应房源归属人信息
+//     */
+//    @Override
+//    public DataResult<List<HousePropertyChiefPo>> housePropertyChief(HousePropertyChiefRequest request) {
+//        return DataResult.Success(houseService.housePropertyChief(request));
+//    }
 
 
     /**

@@ -1,6 +1,10 @@
 package com.hdc.service.service.estate;
 
 import com.alibaba.druid.support.json.JSONUtils;
+import com.centaline.aplus.common.constant.DubboRegistry;
+import com.centaline.aplus.property.BaseResponse;
+import com.centaline.aplus.property.command.property.PropertyHouseMergeRpcCmd;
+import com.centaline.aplus.property.service.PropertyCommandService;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.constants.StringConstants;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
@@ -34,6 +38,7 @@ import com.hdc.service.service.baseInfo.OperationLogService;
 import com.hdc.service.utils.RestTemplateUtils;
 import com.hdc.utils.DataValidationUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -74,6 +79,9 @@ public class HouseService {
     @Autowired
     private RestTemplateUtils restTemplateUtils;
 
+    //A+ 房间接口
+    @DubboReference(interfaceClass = PropertyCommandService.class, registry = DubboRegistry.property)
+    private PropertyCommandService propertyCommandService;
     /**
      * 房间列表分页查询
      */
@@ -704,7 +712,6 @@ public class HouseService {
     public Boolean mergeHouse(MergeHouseRequest request) {
 
         if (request.getOriginBuildingId() == null || request.getOriginHouseId() == null || request.getTargetHouseId() == null
-                || request.getPropertyChiefDeptKeyId() == null || request.getPropertyChiefKeyId() == null
                 || request.getOriginBuildingId() == 0 || request.getOriginHouseId() == 0
                 || request.getTargetHouseId() == 0) {
             throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
@@ -731,66 +738,85 @@ public class HouseService {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
 
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
         Integer result = houseDao.mergeHouse(request.getOriginHouseId(), originBuilding.getBuildingID(), originBuilding.getEstateID());
-        String url = serviceAppConfig.URL_APlusApi + "house-merge";
-        ORMBuildingID ob = buildingDao.getOrmBuildingIdById(originBuilding.getBuildingID());
-        ORMHouseIDPo oh = houseDao.getORMHouseAPlusID(originHouse.getHouseID());
-        ORMHouseIDPo th = houseDao.getORMHouseAPlusID(targetHouse.getHouseID());
-        StringBuilder sbParameters = new StringBuilder();
-        sbParameters.append("{");
-        sbParameters.append(String.format("OriginBuildingKeyId: '%s',", ob.getAPlusID()));
-        sbParameters.append(String.format("OriginHouseKeyId: '%s',", oh.getAPlusID()));
-        sbParameters.append(String.format("TargetHouseKeyId: '%s',", th.getAPlusID()));
-        sbParameters.append(String.format("IsMergeFollow: '%s',", request.getIsMergeFollow() == null ? false : request.getIsMergeFollow()));
-        sbParameters.append(String.format("IsMergeContact: '%s',", request.getIsMergeContact() == null ? false : request.getIsMergeContact()));
-        sbParameters.append(String.format("IsMergeLog: '%s',", request.getIsMergeLog() == null ? false : request.getIsMergeLog()));
-        sbParameters.append(String.format("PropertyChiefKeyId: '%s',", request.getPropertyChiefKeyId()));
-        sbParameters.append(String.format("PropertyChiefDeptKeyId: '%s',", request.getPropertyChiefDeptKeyId()));
-        sbParameters.append(String.format("EmployeeNo: '%s'", authorizedUserPo.getUserNo()));
-        sbParameters.append("}");
-        String parameters = sbParameters.toString();
-        String d = restTemplateUtils.postReturnString(url, parameters);
 
-        String logDetail = String.format("合并%s-%s-%s房间%s到%s。",
-                estate.getEstateCode(), estate.getEstateName(), originBuilding.getBuildingName(), originHouse.getRoomNo(), targetHouse.getRoomNo());
+        PropertyHouseMergeRpcCmd propertyHouseMergeRpcCmd = new PropertyHouseMergeRpcCmd();
+        //合并内容 0 跟进 1 联系人 2 实勘 3 委托 4 钥匙 5 成交记录
+        List<Integer> houseMergeContents = new ArrayList<Integer>();
+        if (request.isMergeFollow) {
+            houseMergeContents.add(0);
+        }
+        if (request.isMergeContact) {
+            houseMergeContents.add(1);
+        }
+        if (request.isMergeSurvey) {
+            houseMergeContents.add(2);
+        }
+        if (request.isMergeEntrust) {
+            houseMergeContents.add(3);
+        }
+        if (request.isMergeKey) {
+            houseMergeContents.add(4);
+        }
+        if (request.isMergeDeal) {
+            houseMergeContents.add(5);
+        }
+        propertyHouseMergeRpcCmd.setMergeContents(houseMergeContents);
+        propertyHouseMergeRpcCmd.setFromPropertyKeyId(originHouse.getAplusID());
+        propertyHouseMergeRpcCmd.setToPropertyKeyId(targetHouse.getAplusID());
+//            propertyHouseMergeRpcCmd.setChiefKeyid(request.getPropertyChiefKeyId());
+//            propertyHouseMergeRpcCmd.setChiefDeptKeyid(request.getPropertyChiefDeptKeyId());
+        BaseResponse baseResponse = null;
+        try {
+            baseResponse = propertyCommandService.mergeHouse(propertyHouseMergeRpcCmd);
+        } catch (Exception ex) {
+            Throwable throwable = new Throwable(ex.getMessage());
+            throw new RuntimeException(throwable);
+        }
+        if (baseResponse.getFlag() == false) {
+            Throwable throwable = new Throwable("合并房间失败," + baseResponse.getErrorMessage());
+            throw new RuntimeException(throwable);
+        }
+        result = baseResponse.getFlag() ? 1 : -2;
         if (result > -1) {
+            String logDetail = String.format("合并%s-%s-%s房间%s到%s。",
+                    estate.getEstateCode(), estate.getEstateName(), originBuilding.getBuildingName(), originHouse.getRoomNo(), targetHouse.getRoomNo());
             operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Merge, logDetail);
         }
         return result > -1;
     }
 
-    /**
-     * 获取房间对应房源归属人信息
-     */
-    public List<HousePropertyChiefPo> housePropertyChief(HousePropertyChiefRequest request) {
-
-        if (CollectionUtils.isEmpty(request.getHouseIds())) {
-            throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
-        }
-        List<ORMHouseIDPo> list = houseDao.getORMHouseIDByKeyIds(request.getHouseIds());
-        if (CollectionUtils.isEmpty(list)) {
-            throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
-        }
-        List<String> houseKeyIds = list.stream().map(x -> x.getAPlusID()).collect(Collectors.toList());
-
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
-        String url = serviceAppConfig.URL_APlusApi + "property-chiefs";
-        StringBuilder sbParameters = new StringBuilder();
-        sbParameters.append("{ 'HouseKeyIds': ");
-        sbParameters.append(JSONUtils.toJSONString(houseKeyIds));
-        sbParameters.append(",");
-        sbParameters.append("'EmployeeNo':");
-        sbParameters.append("'" + authorizedUserPo.getUserNo() + "'");
-        sbParameters.append("}");
-        String parameters = sbParameters.toString();
-        HousePropertyChiefResultPo listHousePropertyChief = restTemplateUtils.postReturnStringEntity(url, parameters, HousePropertyChiefResultPo.class);
-        if (listHousePropertyChief != null && listHousePropertyChief.getFlag() && !CollectionUtils.isEmpty(listHousePropertyChief.getResult())) {
-            return listHousePropertyChief.getResult();
-        } else {
-            throw new RuntimeException(ResultCode.HouseORMNotFound.getCode().toString());
-        }
-    }
+//    /**
+//     * 获取房间对应房源归属人信息
+//     */
+//    public List<HousePropertyChiefPo> housePropertyChief(HousePropertyChiefRequest request) {
+//
+//        if (CollectionUtils.isEmpty(request.getHouseIds())) {
+//            throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
+//        }
+//        List<ORMHouseIDPo> list = houseDao.getORMHouseIDByKeyIds(request.getHouseIds());
+//        if (CollectionUtils.isEmpty(list)) {
+//            throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
+//        }
+//        List<String> houseKeyIds = list.stream().map(x -> x.getAPlusID()).collect(Collectors.toList());
+//
+//        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+//          String url = serviceAppConfig.URL_APlusApi + "property-chiefs";
+//        StringBuilder sbParameters = new StringBuilder();
+//        sbParameters.append("{ 'HouseKeyIds': ");
+//        sbParameters.append(JSONUtils.toJSONString(houseKeyIds));
+//        sbParameters.append(",");
+//        sbParameters.append("'EmployeeNo':");
+//        sbParameters.append("'" + authorizedUserPo.getUserNo() + "'");
+//        sbParameters.append("}");
+//        String parameters = sbParameters.toString();
+//        HousePropertyChiefResultPo listHousePropertyChief = restTemplateUtils.postReturnStringEntity(url, parameters, HousePropertyChiefResultPo.class);
+//        if (listHousePropertyChief != null && listHousePropertyChief.getFlag() && !CollectionUtils.isEmpty(listHousePropertyChief.getResult())) {
+//            return listHousePropertyChief.getResult();
+//        } else {
+//            throw new RuntimeException(ResultCode.HouseORMNotFound.getCode().toString());
+//        }
+//    }
 
 
     /**
