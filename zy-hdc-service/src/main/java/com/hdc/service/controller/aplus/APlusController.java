@@ -23,10 +23,10 @@ public class APlusController {
     @Autowired
     private APlusService aPlusService;
 
-    @ApiOperation(value = "批量恢复房源接口")
-    @PostMapping("batchRecoverHouse")
-    @ResponseBody
-    public DataResult<String> batchRecoverHouse(BatchRecoverHouseRequest request) {
-        return DataResult.Success(aPlusService.batchRecoverHouse(request));
-    }
+//    @ApiOperation(value = "批量恢复房源接口")
+//    @PostMapping("batchRecoverHouse")
+//    @ResponseBody
+//    public DataResult<String> batchRecoverHouse(BatchRecoverHouseRequest request) {
+//        return DataResult.Success(aPlusService.batchRecoverHouse(request));
+//    }
 }

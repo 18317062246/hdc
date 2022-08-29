@@ -19,11 +19,11 @@ import java.util.ArrayList;
  * */
 @Service
 public class APlusService {
-    @Autowired
-    private ServiceAppConfig serviceAppConfig;
-
-    @Autowired
-    private RestTemplateUtils restTemplateUtils;
+//    @Autowired
+//    private ServiceAppConfig serviceAppConfig;
+//
+//    @Autowired
+//    private RestTemplateUtils restTemplateUtils;
 
 //    /**
 //     * A+用户权限验证
@@ -115,38 +115,38 @@ public class APlusService {
 //        throw new RuntimeException(ResultCode.APlusServiceError.getCode().toString());
 //    }
 
-    /**
-     * 批量恢复房源接口
-     */
-    public String batchRecoverHouse(BatchRecoverHouseRequest request) {
-        if (StringUtils.isEmpty(request.getEmployeeNo()) || CollectionUtils.isEmpty(request.getAplusIds())) {
-            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
-        }
-        BatchRecoverHousePoRequest po = new BatchRecoverHousePoRequest();
-        po.setKeyIds(new ArrayList<>());
-        request.getAplusIds().forEach(x -> {
-            BatchRecoverHouseItemPoRequest itemPoRequest = new BatchRecoverHouseItemPoRequest();
-            itemPoRequest.setHouseKeyId(x);
-            po.getKeyIds().add(itemPoRequest);
-        });
-        po.setEmployeeNo(request.getEmployeeNo());
-        //po.setCorporationKeyId(serviceAppConfig.cityCorporationKeyId);
-
-        String result = restTemplateUtils.postReturnString(serviceAppConfig.URL_APlusApi + "batch-recoverhouse", JSONObject.toJSONString(po));
-        if (!StringUtils.isEmpty(result)) {
-            try {
-                AplusApiResultPo<String> te = JSON.parseObject(result, new AplusApiResultPo<String>().getClass());
-                if (te.getFlag()) {
-                    return te.getResult();
-                } else {
-                    Throwable throwable = new Throwable(te.getErrorMsg());
-                    throw new RuntimeException(throwable);
-                }
-            } catch (Exception ex) {
-                Throwable throwable = new Throwable(ex.getMessage());
-                throw new RuntimeException(throwable);
-            }
-        }
-        throw new RuntimeException(ResultCode.APlusServiceError.getCode().toString());
-    }
+//    /**
+//     * 批量恢复房源接口
+//     */
+//    public String batchRecoverHouse(BatchRecoverHouseRequest request) {
+//        if (StringUtils.isEmpty(request.getEmployeeNo()) || CollectionUtils.isEmpty(request.getAplusIds())) {
+//            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+//        }
+//        BatchRecoverHousePoRequest po = new BatchRecoverHousePoRequest();
+//        po.setKeyIds(new ArrayList<>());
+//        request.getAplusIds().forEach(x -> {
+//            BatchRecoverHouseItemPoRequest itemPoRequest = new BatchRecoverHouseItemPoRequest();
+//            itemPoRequest.setHouseKeyId(x);
+//            po.getKeyIds().add(itemPoRequest);
+//        });
+//        po.setEmployeeNo(request.getEmployeeNo());
+//        //po.setCorporationKeyId(serviceAppConfig.cityCorporationKeyId);
+//
+//        String result = restTemplateUtils.postReturnString(serviceAppConfig.URL_APlusApi + "batch-recoverhouse", JSONObject.toJSONString(po));
+//        if (!StringUtils.isEmpty(result)) {
+//            try {
+//                AplusApiResultPo<String> te = JSON.parseObject(result, new AplusApiResultPo<String>().getClass());
+//                if (te.getFlag()) {
+//                    return te.getResult();
+//                } else {
+//                    Throwable throwable = new Throwable(te.getErrorMsg());
+//                    throw new RuntimeException(throwable);
+//                }
+//            } catch (Exception ex) {
+//                Throwable throwable = new Throwable(ex.getMessage());
+//                throw new RuntimeException(throwable);
+//            }
+//        }
+//        throw new RuntimeException(ResultCode.APlusServiceError.getCode().toString());
+//    }
 }

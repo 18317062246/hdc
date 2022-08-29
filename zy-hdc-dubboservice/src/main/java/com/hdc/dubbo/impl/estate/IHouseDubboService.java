@@ -6,6 +6,7 @@ import com.hdc.entity.dto.request.house.*;
 import com.hdc.entity.po.estate.EstateHouseTypeImgPo;
 import com.hdc.entity.po.house.HousePo;
 import com.hdc.entity.po.house.HousePropertyChiefPo;
+import com.hdc.entity.po.house.ORMHouseIDPo;
 
 import java.util.List;
 
@@ -59,12 +60,14 @@ public interface IHouseDubboService {
      */
     DataResult<Boolean> mergeHouse(MergeHouseRequest request);
 
-    /**
-     * 获取房间对应房源归属人信息
-     */
-    DataResult<List<HousePropertyChiefPo>> housePropertyChief(HousePropertyChiefRequest request);
-
-
+//    /**
+//     * 获取房间对应房源归属人信息
+//     */
+//    DataResult<List<HousePropertyChiefPo>> housePropertyChief(HousePropertyChiefRequest request);
+   /**
+    * 根据房间号获取对应的A+房间信息
+    */
+    DataResult<List<ORMHouseIDPo>> getAPlusHouseMapping(GetAPlusHouseMappingRequest request);
     /**
      * 根据房间id集合设置房间锁定/解锁
      */

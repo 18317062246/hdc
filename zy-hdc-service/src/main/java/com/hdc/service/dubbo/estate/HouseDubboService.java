@@ -7,6 +7,7 @@ import com.hdc.entity.dto.request.house.*;
 import com.hdc.entity.po.estate.EstateHouseTypeImgPo;
 import com.hdc.entity.po.house.HousePo;
 import com.hdc.entity.po.house.HousePropertyChiefPo;
+import com.hdc.entity.po.house.ORMHouseIDPo;
 import com.hdc.service.service.estate.HouseService;
 import io.swagger.annotations.ApiOperation;
 import org.apache.dubbo.config.annotation.DubboService;
@@ -75,6 +76,13 @@ public class HouseDubboService implements IHouseDubboService {
     }
 
     /**
+     * 根据房间号，获取对应A+关联号
+     */
+    @Override
+    public DataResult<List<ORMHouseIDPo>> getAPlusHouseMapping(GetAPlusHouseMappingRequest request) {
+        return DataResult.Success(houseService.getAPlusHouseMapping(request));
+    }
+    /**
      * 删除房间
      */
     @Override
@@ -98,13 +106,13 @@ public class HouseDubboService implements IHouseDubboService {
         return DataResult.Success(houseService.mergeHouse(request));
     }
 
-    /**
-     * 获取房间对应房源归属人信息
-     */
-    @Override
-    public DataResult<List<HousePropertyChiefPo>> housePropertyChief(HousePropertyChiefRequest request) {
-        return DataResult.Success(houseService.housePropertyChief(request));
-    }
+//    /**
+//     * 获取房间对应房源归属人信息
+//     */
+//    @Override
+//    public DataResult<List<HousePropertyChiefPo>> housePropertyChief(HousePropertyChiefRequest request) {
+//        return DataResult.Success(houseService.housePropertyChief(request));
+//    }
 
 
     /**
