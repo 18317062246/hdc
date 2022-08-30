@@ -23,9 +23,6 @@ public class BigEstateController {
 
 
 
-    @Autowired
-    private BigEstateService communityService;
-
 
     /**
      * 大盘列表

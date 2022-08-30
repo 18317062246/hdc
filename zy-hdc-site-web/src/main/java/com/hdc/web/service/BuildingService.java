@@ -86,20 +86,21 @@ public class BuildingService {
         return result;
     }
 
-    public PagingResult<EstateFrameBuildingInfoView> queryEstateFrameBuildingInfoList(SearchBuildingRequest request){
-        if(request!=null&&request.getPageSize()==0){
+    public PagingResult<EstateFrameBuildingInfoView> queryEstateFrameBuildingInfoList(SearchBuildingRequest request) {
+        //特殊处理一页0条的情况
+        if (request != null && request.getPageSize() == 0) {
             return PagingResult.Success(new ArrayList<>());
         }
         DataResult<PageInfo<BuildingPo>> result = new DataResult<>();
-        result= buildingDubboService.searchBuilding(request);
-        return ConvertUtils.BuildingPosToEstateFrameBuildingInfoViews(result) ;
+        result = buildingDubboService.searchBuilding(request);
+        return ConvertUtils.BuildingPosToEstateFrameBuildingInfoViews(result);
     }
 
     public DataResult<Boolean> editEstateFrameBuildingDetail(List<EstateFrameBuildingDetailView> views) {
         DataResult<Boolean> result = new DataResult<>();
         BatchAddBuildingRequest batchAddBuildingRequest = new BatchAddBuildingRequest();
         List<BuildingPo> buildings = new ArrayList<>();
-        Boolean isEdit = false;
+        boolean isEdit = false;
         if(views.size()<1){
             return DataResult.Fail(-1,"新增栋座数量不能为0");
         }
@@ -151,8 +152,8 @@ public class BuildingService {
                 buildingPo.setBuildingType(view.getBuildingType()==null?buildingPo.getBuildingType():ConvertUtils.SetNull(Integer.parseInt(view.getBuildingType())));
                 editBuildingRequest.setModel(buildingPo);
                 result = buildingDubboService.editBuilding(editBuildingRequest);
-            } else {
-
+            }
+            else {
                 SearchEnumItemRequest searchEnumItemRequest =new SearchEnumItemRequest();
                 searchEnumItemRequest.setEnumName("BuildingType");
                 PagingResult<EnumItemPo> puEnumItemPosDataResult= dictionaryService.queryEnumItemPosNew(searchEnumItemRequest);
@@ -183,7 +184,7 @@ public class BuildingService {
             }
         }
 
-        if (isEdit == false) {
+        if (!isEdit) {
             batchAddBuildingRequest.setBuildings(buildings);
             batchAddBuildingRequest.setPropertyUsage(views.get(0).getPropertyUsage()==null?null:Integer.parseInt(views.get(0).getPropertyUsage()));
             result =buildingDubboService.batchAddBuilding(batchAddBuildingRequest);
