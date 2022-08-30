@@ -759,8 +759,8 @@ public class HouseService {
             houseMergeContents.add(5);
         }
         propertyHouseMergeRpcCmd.setMergeContents(houseMergeContents);
-        propertyHouseMergeRpcCmd.setFromPropertyKeyId(originHouse.getAplusID());
-        propertyHouseMergeRpcCmd.setToPropertyKeyId(targetHouse.getAplusID());
+        propertyHouseMergeRpcCmd.setFromHouseKeyId(originHouse.getAplusID());
+        propertyHouseMergeRpcCmd.setToHouseKeyId(targetHouse.getAplusID());
 //            propertyHouseMergeRpcCmd.setChiefKeyid(request.getPropertyChiefKeyId());
 //            propertyHouseMergeRpcCmd.setChiefDeptKeyid(request.getPropertyChiefDeptKeyId());
         PropertyDataResult baseResponse = null;
