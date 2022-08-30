@@ -24,31 +24,55 @@ public class BuildingController {
     private BuildingService buildingService;
 
 
-
+    /**
+     * 楼盘框架栋座列表
+     * @param output
+     * @return
+     */
     @RequestMapping("/manage/list")
     public String buildingmanagelist(Model output) {
         output.addAttribute("Title","楼盘框架栋座列表");
         return "building/managelist";
     }
 
+    /**
+     * 批量锁定栋座
+     * @param request
+     * @return
+     */
     @PostMapping("/batchlock")
     @ResponseBody
     public DataResult<Boolean> batchSetLockBuilding(@RequestBody BatchSetLockBuildingRequest request) {
         return buildingService.batchSetLockBuilding(request);
     }
 
+    /**
+     * 批量生成栋座
+     * @param request
+     * @return
+     */
     @PostMapping("/batchGenerate")
     @ResponseBody
     public DataResult<Boolean> batchGenerateBuilding(@RequestBody BatchGenerateBuildingRequest request) {
         return buildingService.batchGenerateBuilding(request);
     }
 
+    /**
+     * 批量转移栋座
+     * @param request
+     * @return
+     */
     @PostMapping("/transfer")
     @ResponseBody
     public DataResult<Boolean> batchTransferBuilding(@RequestBody BatchTransferBuildingRequest request) {
         return buildingService.batchTransferBuilding(request);
     }
 
+    /**
+     * 栋座列表
+     * @param request
+     * @return
+     */
     @PostMapping("/info/list")
     @ResponseBody
     public PagingResult<EstateFrameBuildingInfoView> queryEstateFrameBuildingInfoList(@RequestBody SearchBuildingRequest request) {
@@ -56,6 +80,11 @@ public class BuildingController {
         return pagingResult;
     }
 
+    /**
+     * 新增编辑栋座
+     * @param views
+     * @return
+     */
     @PostMapping("/detail/edit")
     @ResponseBody
     public DataResult<Boolean> editEstateFrameBuildingDetail(@RequestBody List<EstateFrameBuildingDetailView> views) {
@@ -63,6 +92,11 @@ public class BuildingController {
         return dataResult;
     }
 
+    /**
+     * 栋座详情
+     * @param request
+     * @return
+     */
     @PostMapping("/detail")
     @ResponseBody
     public DataResult<EstateFrameBuildingDetailView> queryEstateFrameBuildingDetail(@RequestBody GetBuildingByIdRequest request) {
@@ -70,6 +104,11 @@ public class BuildingController {
         return dataResult;
     }
 
+    /**
+     * 删除栋座
+     * @param request
+     * @return
+     */
     @PostMapping("/delete")
     @ResponseBody
     public DataResult<Boolean> deleteEstateFrameBuilding(@RequestBody DeleteBuildingRequest request) {
@@ -77,12 +116,22 @@ public class BuildingController {
         return dataResult;
     }
 
+    /**
+     * 合并栋座
+     * @param request
+     * @return
+     */
     @PostMapping("/merge")
     @ResponseBody
     public DataResult<Boolean> batchMergeBuilding(@RequestBody BatchMergeBuildingRequest request) {
         return buildingService.batchMergeBuilding(request);
     }
 
+    /**
+     * 批量修改栋座
+     * @param request
+     * @return
+     */
     @PostMapping("/completeyear/update")
     @ResponseBody
     public DataResult<Boolean> updateBuildingCompleteYear(@RequestBody UpdateBuildingCompleteYearRequest request) {

@@ -27,6 +27,11 @@ public class BigEstateController {
     private BigEstateService communityService;
 
 
+    /**
+     * 大盘列表
+     * @param output
+     * @return
+     */
     @RequestMapping("/manage/list")
     public String managelist(Model output) {
         output.addAttribute("Title","大盘列表");
@@ -34,6 +39,12 @@ public class BigEstateController {
     }
 
 
+    /**
+     * 新增编辑大盘
+     * @param output
+     * @param estateID
+     * @return
+     */
     @RequestMapping("/manage/edit")
     public String manageEdit(Model output,Integer estateID) {
         output.addAttribute("Title",estateID==null?"大盘新增":"大盘编辑");

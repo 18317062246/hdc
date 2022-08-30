@@ -4,6 +4,7 @@ import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageInfo;
 import com.hdc.dubbo.impl.baseinfo.*;
 import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.dto.request.authorizedUser.VerifyPermissionsRequest;
 import com.hdc.entity.dto.request.businessDistrict.*;
 import com.hdc.entity.dto.request.businessZone.*;
@@ -20,10 +21,13 @@ import com.hdc.entity.dto.request.store.*;
 import com.hdc.entity.po.baseInfo.*;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.enumItem.EnumPo;
+import com.hdc.entity.vo.*;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.web.config.AppConfig;
 import com.hdc.web.config.WebPageConfig;
+import com.hdc.web.service.DictionaryService;
 import org.apache.dubbo.config.annotation.DubboReference;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -34,8 +38,11 @@ import java.util.HashMap;
 import java.util.List;
 
 @Controller
-@RequestMapping("dictionarymanage")
+@RequestMapping(value={"dictionary", "dictionarymanage"})
 public class DictionaryController {
+
+    @Autowired
+    private DictionaryService dictionaryService;
 
     @DubboReference(interfaceClass = IDistrictDubboService.class, registry = ConstantUtils.DUBBO_HDC)
     private IDistrictDubboService districtDubboService;
@@ -596,4 +603,75 @@ public class DictionaryController {
         return shopZoneDubboService.updateShopZone(request);
     }
 
+    /**
+     * 城市
+     * @return
+     */
+    @PostMapping("/city/list")
+    @ResponseBody
+    public PagingResult<CityView> queryCityList(){
+        PagingResult<CityView> cities= dictionaryService.queryCities();
+        return cities;
+    }
+
+    /**
+     * 行政区
+     * @param request
+     * @return
+     */
+    @PostMapping("/district/list")
+    @ResponseBody
+    public PagingResult<DistrictView> queryDistrictList(@RequestBody SearchDistrictRequest request){
+        PagingResult<DistrictView> districts= dictionaryService.queryDistricts(request);
+        return districts;
+    }
+
+    /**
+     * 板块
+     * @param request
+     * @return
+     */
+    @PostMapping("/gscope/list")
+    @ResponseBody
+    public PagingResult<GscopeView> queryGscopeList(@RequestBody SearchGscopeRequest request){
+        PagingResult<GscopeView> gscopes= dictionaryService.queryGscopes(request);
+        return gscopes;
+    }
+
+    /**
+     * 住宅战区
+     * @param request
+     * @return
+     */
+    @PostMapping("/webDistrict/list")
+    @ResponseBody
+    public PagingResult<DistrictView> queryWebDistrictList(@RequestBody SearchBusinessDistrictRequest request){
+        PagingResult<DistrictView> districts= dictionaryService.queryWebDistricts(request);
+        return districts;
+    }
+
+    /**
+     * 住宅片区
+     * @param
+     * @return
+     */
+    @PostMapping("/businessZone/list")
+    @ResponseBody
+    public PagingResult<BusinessZoneView> queryBusinessZoneList(@RequestBody SearchBusinessZoneRequest request){
+        PagingResult<BusinessZoneView> businessZones= dictionaryService.queryBusinessZones(request);
+        return businessZones;
+    }
+
+
+    /**
+     * 字典列表
+     * @param request
+     * @return
+     */
+    @PostMapping("/enumitem/list")
+    @ResponseBody
+    public PagingResult<EnumItemView> queryPropertyUsageList(@RequestBody SearchEnumItemRequest request){
+        PagingResult<EnumItemView> pagingResults= dictionaryService.queryEnumItems(request);
+        return pagingResults;
+    }
 }

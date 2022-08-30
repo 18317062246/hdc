@@ -65,6 +65,11 @@ public class CommonController {
         return imageService.uploadImg(file);
     }
 
+    /**
+     * 搜索安居客小区
+     * @param searchCommunityRequest
+     * @return
+     */
     @PostMapping("/common/searchanjkcommunity")
     @ResponseBody
     public PagingResult<SearchCommunityResponse.Communities> searchAnjkCommunity(@RequestBody SearchCommunityRequest searchCommunityRequest) {
