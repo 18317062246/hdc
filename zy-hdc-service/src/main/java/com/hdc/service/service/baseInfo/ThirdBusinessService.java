@@ -63,8 +63,6 @@ public class ThirdBusinessService {
         map.put(ConstantUtils.A_TOKEN, token);
         result = restTemplateUtils.postForm(serviceAppConfig.aplusDomain + APLUS_NAVIGATION, null,
                 result.getClass(), map);
-        List<NavigationResponse> data = JSON.parseArray(JSON.toJSONString(result.getData()), NavigationResponse.class);
-        result.setData(data.stream().filter(d -> !CollectionUtils.isEmpty(d.getMenus()) ).collect(Collectors.toList()));
         return result;
     }
 
