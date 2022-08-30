@@ -6,6 +6,9 @@ import com.hdc.apidubbo.dto.response.HdcApiDataResult;
 import com.hdc.apidubbo.dto.response.HdcHouseTypeImgThirdResponse;
 import com.hdc.apidubbo.entity.Constants;
 import com.hdc.apidubbo.impl.IHdcDubboService;
+import com.hdc.dubbo.impl.baseinfo.IThirdBusinessDubboService;
+import com.hdc.entity.dto.response.aplus.AplusDataResult;
+import com.hdc.entity.dto.response.aplus.NavigationResponse;
 import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,6 +23,14 @@ import java.util.List;
 public class APlusController {
     @DubboReference(interfaceClass = IHdcDubboService.class, registry = Constants.DUBBO_HDC)
     private IHdcDubboService iHdcDubboService;
+    @DubboReference(interfaceClass = IThirdBusinessDubboService.class, registry = Constants.DUBBO_HDC)
+    private IThirdBusinessDubboService iThirdBusinessDubboService;
+    @RequestMapping("/navigation")
+    public void navigation() {
+
+        AplusDataResult<List<NavigationResponse>> result = iThirdBusinessDubboService.getNavigationForAplus();
+        System.out.println("返回结果：" + result.getCode());
+    }
 
     @RequestMapping("/updateBulideing")
     public void updateBulideing() {
