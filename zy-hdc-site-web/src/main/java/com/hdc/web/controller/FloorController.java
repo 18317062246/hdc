@@ -21,6 +21,11 @@ public class FloorController {
     private FloorService floorService;
 
 
+    /**
+     * 楼层列表
+     * @param request
+     * @return
+     */
     @PostMapping("/info/list")
     @ResponseBody
     public PagingResult<BuildingFloorInfoView> queryBuildingFloorInfoList(@RequestBody GetBuildingFloorByBuildingIdRequest request) {
@@ -29,6 +34,11 @@ public class FloorController {
     }
 
 
+    /**
+     * 楼层详情
+     * @param request
+     * @return
+     */
     @PostMapping("/detail")
     @ResponseBody
     public DataResult<BuildingFloorPo> queryBuildingFloorDetail(@RequestBody GetBuildingFloorByFloorIdRequest request) {
@@ -36,6 +46,11 @@ public class FloorController {
         return dataResult;
     }
 
+    /**
+     * 新增编辑楼层
+     * @param view
+     * @return
+     */
     @PostMapping("/detail/edit")
     @ResponseBody
     public DataResult<Boolean> editBuildingFloorDetail(@RequestBody AddBuildingFloorRequest view) {
@@ -43,6 +58,11 @@ public class FloorController {
         return dataResult;
     }
 
+    /**
+     * 批量编辑楼层
+     * @param request
+     * @return
+     */
     @PostMapping("/detail/batch/edit")
     @ResponseBody
     public DataResult<Boolean> batchEditBuildingFloorDetail(@RequestBody BatchAddOrUpdateBuildingFloorRequest request) {
@@ -50,6 +70,11 @@ public class FloorController {
         return dataResult;
     }
 
+    /**
+     * 删除楼层
+     * @param request
+     * @return
+     */
     @PostMapping("/delete")
     @ResponseBody
     public DataResult<Boolean> deleteBuildingFloor(@RequestBody DeleteBuildingFloorRequest request) {
@@ -57,6 +82,11 @@ public class FloorController {
         return dataResult;
     }
 
+    /**
+     * 批量生成楼层
+     * @param request
+     * @return
+     */
     @PostMapping("/batchgenerate")
     @ResponseBody
     public DataResult<Boolean> batchGenerateBuildingFloor(@RequestBody BatchGenerateBuildingFloorRequest request) {

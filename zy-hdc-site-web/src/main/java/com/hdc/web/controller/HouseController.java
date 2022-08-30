@@ -30,12 +30,22 @@ public class HouseController {
     private HouseService houseService;
 
 
+    /**
+     * 转移房间
+     * @param request
+     * @return
+     */
     @PostMapping("/transfer")
     @ResponseBody
     public DataResult<Boolean> batchTransferHouse(@RequestBody BatchTransferHouseRequest request) {
         return houseService.batchTransferHouse(request);
     }
 
+    /**
+     * 房间列表
+     * @param request
+     * @return
+     */
     @PostMapping("/info/list")
     @ResponseBody
     public PagingResult<RoomInfoView> queryRoomInfoList(@RequestBody SearchHouseRequest request) {
@@ -43,6 +53,11 @@ public class HouseController {
         return pagingResult;
     }
 
+    /**
+     * 房间详情
+     * @param request
+     * @return
+     */
     @PostMapping("/detail")
     @ResponseBody
     public DataResult<RoomDetailView> queryRoomDetail(@RequestBody GetHouseByIdRequest request) {
@@ -50,6 +65,11 @@ public class HouseController {
         return dataResult;
     }
 
+    /**
+     * 新增编辑房间
+     * @param view
+     * @return
+     */
     @PostMapping("/detail/edit")
     @ResponseBody
     public DataResult<Boolean> editRoomDetail(@RequestBody RoomDetailView view) {
@@ -57,6 +77,11 @@ public class HouseController {
         return dataResult;
     }
 
+    /**
+     * 批量锁定房间
+     * @param request
+     * @return
+     */
     @PostMapping("/batchSetLockHouse")
     @ResponseBody
     public DataResult<Boolean> batchSetLockHouse(@RequestBody BatchSetLockHouseRequest request){
@@ -65,6 +90,11 @@ public class HouseController {
     }
 
 
+    /**
+     * 删除房间
+     * @param request
+     * @return
+     */
     @PostMapping("/delete")
     @ResponseBody
     public DataResult<Boolean> deleteRoom(@RequestBody DeleteHouseRequest request) {
@@ -81,12 +111,22 @@ public class HouseController {
         return houseService.housePropertyChief(request);
     }*/
 
+    /**
+     * 房间对应A+详情
+     * @param request
+     * @return
+     */
     @PostMapping("/getAPlusHouseMapping")
     @ResponseBody
     public DataResult<List<ORMHouseIDPo>> getAPlusHouseMapping(@RequestBody GetAPlusHouseMappingRequest request) {
         return houseService.getAPlusHouseMapping(request);
     }
 
+    /**
+     * 合并房间
+     * @param request
+     * @return
+     */
     @PostMapping("/merge")
     @ResponseBody
     public DataResult<Boolean> mergeHouse(@RequestBody MergeHouseRequest request) {
@@ -94,13 +134,22 @@ public class HouseController {
     }
 
 
-
+    /**
+     * 销控列表
+     * @param output
+     * @return
+     */
     @RequestMapping("/manage/list")
     public String buildingroommanagelist(Model output) {
         output.addAttribute("Title","销控列表");
         return "room/managelist";
     }
 
+    /**
+     * 房间按楼层分组列表
+     * @param request
+     * @return
+     */
     @PostMapping("/groupbyfloor/list")
     @ResponseBody
     public PagingResult<RoomGroupByFloorView> queryRoomGroupByFloorList(@RequestBody QueryRoomGroupByFloorListRequest request){
@@ -108,6 +157,11 @@ public class HouseController {
         return pagingResult;
     }
 
+    /**
+     * 房间绑定户型图
+     * @param request
+     * @return
+     */
     @PostMapping("/housetype/bindimage")
     @ResponseBody
     public DataResult<Boolean> bindHouseTypeImage(@RequestBody BindHouseTypeImageRequest request) {
@@ -115,6 +169,11 @@ public class HouseController {
         return dataResult;
     }
 
+    /**
+     * 批量修改房间
+     * @param request
+     * @return
+     */
     @PostMapping("/batch/edit")
     @ResponseBody
     public DataResult<Boolean> batchEditRoomDetail(@RequestBody BatchUpdateHouseRequest request) {
@@ -122,6 +181,11 @@ public class HouseController {
         return dataResult;
     }
 
+    /**
+     * 房间户型图列表
+     * @param request
+     * @return
+     */
     @PostMapping("/housetype/image/list")
     @ResponseBody
     public PagingResult<HouseTypeImgView> queryHouseTypeImageList(@RequestBody QueryHouseTypeImageListRequest request){
@@ -129,6 +193,11 @@ public class HouseController {
         return pagingResults;
     }
 
+    /**
+     * 户型类别列表
+     * @param request
+     * @return
+     */
     @PostMapping("/housetype/image/group/list")
     @ResponseBody
     public PagingResult<HouseTypeImageGroupView> queryHouseTypeImageGroupList(@RequestBody QueryHouseTypeImageListRequest request){
@@ -136,6 +205,11 @@ public class HouseController {
         return pagingResults;
     }
 
+    /**
+     * 户型图
+     * @param request
+     * @return
+     */
     @PostMapping("/housetypeimg")
     @ResponseBody
     public DataResult<List<EstateHouseTypeImgPo>> getHouseTypeImgById(@RequestBody GetHouseTypeImgByIdRequest request) {
