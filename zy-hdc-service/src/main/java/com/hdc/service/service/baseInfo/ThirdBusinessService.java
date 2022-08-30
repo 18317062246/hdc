@@ -1,5 +1,6 @@
 package com.hdc.service.service.baseInfo;
 
+import com.alibaba.fastjson.JSON;
 import com.hdc.entity.dto.response.aplus.AplusDataResult;
 import com.hdc.entity.dto.response.aplus.NavigationResponse;
 import com.hdc.service.config.ServiceAppConfig;
@@ -62,8 +63,8 @@ public class ThirdBusinessService {
         map.put(ConstantUtils.A_TOKEN, token);
         result = restTemplateUtils.postForm(serviceAppConfig.aplusDomain + APLUS_NAVIGATION, null,
                 result.getClass(), map);
-        List<NavigationResponse> data = result.getData().stream().filter(d -> !CollectionUtils.isEmpty(d.getMenus())).collect(Collectors.toList());
-        result.setData(data);
+        List<NavigationResponse> data = JSON.parseArray(JSON.toJSONString(result.getData()), NavigationResponse.class);
+        result.setData(data.stream().filter(d -> !CollectionUtils.isEmpty(d.getMenus()) ).collect(Collectors.toList()));
         return result;
     }
 

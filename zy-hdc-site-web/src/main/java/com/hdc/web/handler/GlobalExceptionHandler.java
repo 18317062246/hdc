@@ -31,6 +31,9 @@ public class GlobalExceptionHandler {
         if (ex instanceof RuntimeException) {
             log.info("RuntimeException" + ex.getMessage());
             log.info("错误代码：" + response.getStatus());
+            if (ex.getCause() != null) {
+                return DataResult.Fail(Integer.parseInt(ex.getMessage()), ex.getCause().getMessage(), null);
+            }
             ResultCode resultCode = ResultCode.getMsgByCode(Integer.parseInt(ex.getMessage()));
             return DataResult.Fail(resultCode, null);
         }
