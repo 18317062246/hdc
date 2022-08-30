@@ -602,7 +602,7 @@
                                             <input type="radio" name="buildingType[{{= id}}]" lay-filter="buildingType[{{= id}}]" value="车位" title="车位">--%>
 
                                             {{each(i,buildingType) data}} <input type="radio" name="buildingType[{{= id}}]" {{if i==0}}checked{{/if}} lay-filter="buildingType[{{= id}}]" value="{{= buildingType.enumItemName}}" title="{{= buildingType.enumItemName}}"> {{/each}}
-                                            <input type="radio" name="buildingType[{{= id}}]" lay-filter="buildingType[{{= id}}]" value="车位" title="车位">
+                                            <input type="radio" name="buildingType[{{= id}}]" lay-filter="buildingType[{{= id}}]" value="{{= carportTitle}}" title="{{= carportTitle}}">
                                         </div>
 
                                         <div class="jianhao">

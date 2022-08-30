@@ -1279,6 +1279,10 @@ $(function () {
                     if(field[i]["buildingType"]!="车位"){
                         flag=true;
                     }
+                    if(field[i]["buildingType"]=="无车位"){
+                        layer.msg("栋座类型缺少车位")
+                        return
+                    }
                 }
                 console.log("flag",flag)
                 console.log(field)
@@ -1321,7 +1325,7 @@ $(function () {
                                 queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
                                 layer.close(index);
                                 layer.close(index2);
-                            },false)
+                            })
                         })
                         return false;
                     })
@@ -2029,12 +2033,18 @@ var addBuildingHtmlPic = function () {
         var addBuildingHtmlContentTopTmpl = $($("#addBuildingHtmlContentTopTmpl").html());*/
 
     queryBuildingType(function (data) {
+        var flag=false
         var obj={"id": radioIndex,"data": data.data};
         $(data.data).each(function (i, e) {
             if(e.enumItemName=="车位"){
                 data.data.splice(i,1)
+                flag=true
+                obj["carportTitle"]=e.enumItemName
             }
         });
+        if(!flag){
+            obj["carportTitle"]="无车位"
+        }
         console.log(123,obj)
         addBuildingHtmlContent.append($("#addBuildingHtmlContentTopTmpl").tmpl(obj));
     },false)
