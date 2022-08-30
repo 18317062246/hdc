@@ -50,14 +50,8 @@ public class HouseController {
 
     @RequestMapping("/mergeHouse")
     public void mergeHouse() {
-        GetAPlusHouseMappingRequest request = new GetAPlusHouseMappingRequest();
-        List<Long> tem = new ArrayList<>();
-        tem.add(17l);
-        tem.add(18l);
-        String ss = JSON.toJSONString(tem);
-        request.setHouseId(tem);
-        DataResult<List<ORMHouseIDPo>> resulst = iHouseDubboService.getAPlusHouseMapping(request);
-        MergeHouseRequest request1 = JSON.parseObject("{\"isMergeContact\":true,\"isMergeDeal\":true,\"isMergeEntrust\":true,\"isMergeFollow\":true,\"isMergeKey\":true,\"isMergeSurvey\":true,\"originBuildingId\":16,\"originHouseId\":789,\"propertyChiefDeptKeyId\":\"08020110-0005-5b5f-85dd-20fe51058a92\",\"propertyChiefKeyId\":\"5dfeba73-2291-4ed7-a98b-2937bd83d1ca\",\"targetHouseId\":786}",
+
+        MergeHouseRequest request1 = JSON.parseObject("{\"isMergeContact\":true,\"isMergeDeal\":false,\"isMergeEntrust\":false,\"isMergeFollow\":false,\"isMergeKey\":false,\"isMergeSurvey\":false,\"originBuildingId\":68831,\"originHouseId\":3968741,\"targetHouseId\":3968760}",
                 MergeHouseRequest.class);
         DataResult<Boolean> result1 = iHouseDubboService.mergeHouse(request1);
         System.out.println("返回结果：" + result1.getResultNo() + result1.getResult());

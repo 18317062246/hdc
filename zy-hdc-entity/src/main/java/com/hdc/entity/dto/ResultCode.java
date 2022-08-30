@@ -496,6 +496,7 @@ public enum ResultCode  implements Serializable {
     HouseFloorNotFound(0x00005018, "当前楼层未维护!"),
     HouseFloorDenyAdd(0x00005019, "栋座锁定，禁止新增!"),
     HouseFloorDenyDelete(0x00005020, "栋座锁定，禁止删除!"),
+    HouseMerageError(0x00005021, "A+房间合并失败，%s!"),
 
     /**
      * 用户名未找到

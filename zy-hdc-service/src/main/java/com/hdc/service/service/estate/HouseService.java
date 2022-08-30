@@ -767,12 +767,12 @@ public class HouseService {
         try {
             baseResponse = propertyCommandService.mergeHouse(propertyHouseMergeRpcCmd);
         } catch (Exception ex) {
-            Throwable throwable = new Throwable(ex.getMessage());
-            throw new RuntimeException(throwable);
+            Throwable throwable = new Throwable(String.format(ResultCode.HouseMerageError.getMessage(),ex.getMessage()));
+            throw new RuntimeException(ResultCode.HouseMerageError.getCode().toString(), throwable);
         }
         if (baseResponse.getFlag() == false) {
-            Throwable throwable = new Throwable("合并房间失败," + baseResponse.getErrorMessage());
-            throw new RuntimeException(throwable);
+            Throwable throwable = new Throwable(String.format(ResultCode.HouseMerageError.getMessage(),baseResponse.getErrorMessage()));
+            throw new RuntimeException(ResultCode.HouseMerageError.getCode().toString(), throwable);
         }
         result = baseResponse.getFlag() ? 1 : -2;
         if (result > -1) {
