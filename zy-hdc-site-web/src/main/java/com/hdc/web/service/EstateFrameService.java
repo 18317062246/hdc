@@ -162,7 +162,7 @@ public class EstateFrameService {
             estatePo.setSubEstateIds(view.getSubEstateIds()==null?estatePo.getSubEstateIds():ConvertUtils.SetNull(view.getSubEstateIds()));
             estatePo.setOperationSource("EstateFrame");
             estatePo.setFloorHeightType(view.getFloorHeightType()==null?estatePo.getFloorHeightType():ConvertUtils.SetNull(view.getFloorHeightType()));
-            estatePo.setDistrictType(view.getDistrictType());
+            estatePo.setDistrictType(view.getDistrictType()==null?estatePo.getDistrictType():view.getDistrictType());
 
             if (view.getEstateID() != null && view.getEstateID() > 0) {
                 EditEstateRequest request = new EditEstateRequest();

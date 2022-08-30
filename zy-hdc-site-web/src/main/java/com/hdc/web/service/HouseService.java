@@ -184,6 +184,10 @@ public class HouseService {
 //        return result;
 //    }
 
+    public DataResult<List<ORMHouseIDPo>> getAPlusHouseMapping(GetAPlusHouseMappingRequest request) {
+        return houseDubboService.getAPlusHouseMapping(request);
+    }
+
     public DataResult<Boolean> mergeHouse(@RequestBody MergeHouseRequest request){
         DataResult<Boolean> result = new DataResult<>();
         result= houseDubboService.mergeHouse(request);
