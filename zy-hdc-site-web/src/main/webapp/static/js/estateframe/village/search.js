@@ -37,7 +37,7 @@ var render=function (data) {
 
 
 var searchAnjkCommunity= function (data, first, callback) {
-    if(first==true){
+    if(first===true){
         callback(data);
     }
     else{
@@ -45,7 +45,7 @@ var searchAnjkCommunity= function (data, first, callback) {
         var $ = layui.jquery;
         var name = $("#name").val();
         ajaxPagingResult($, "/common/searchanjkcommunity", {
-            "name": name==""?null:name
+            "name": name===""?null:name
         }, function (data) {
             callback(data);
         })
@@ -69,10 +69,10 @@ var jump=function (obj,first,data) {
 
 var check=function (first,data) {
     console.log("数量对比 " + (tempTotalCount - data.totalCount));
-    if ((tempTotalCount - data.totalCount) == 0) {
+    if ((tempTotalCount - data.totalCount) === 0) {
         console.log("数量无变化 " + tempTotalCount + " " + data.totalCount);
     } else {
-        if (first != true) {
+        if (first !== true) {
             console.log("数量有变化 " + tempTotalCount + " " + data.totalCount);
             searchAnjkCommunity(null,null, render);
         } else {
