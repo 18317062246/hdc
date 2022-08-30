@@ -5,6 +5,7 @@ import com.hdc.dubbo.impl.estate.IBuildingDubboService;
 import com.hdc.dubbo.impl.estate.IBuildingFloorDubboService;
 import com.hdc.dubbo.impl.estate.IEstateDubboService;
 import com.hdc.dubbo.impl.estate.IHouseDubboService;
+import com.hdc.entity.constants.StringConstants;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.dto.request.building.*;
@@ -155,11 +156,11 @@ public class BuildingService {
             }
             else {
                 SearchEnumItemRequest searchEnumItemRequest =new SearchEnumItemRequest();
-                searchEnumItemRequest.setEnumName("BuildingType");
+                searchEnumItemRequest.setEnumName(StringConstants.BuildingType);
                 PagingResult<EnumItemPo> puEnumItemPosDataResult= dictionaryService.queryEnumItemPosNew(searchEnumItemRequest);
                 if(puEnumItemPosDataResult.getResultNo()==0){
                     BuildingPo buildingPo = new BuildingPo();
-                    buildingPo.setBuildingName(view.getBuildingType()!=null&& Objects.equals(view.getBuildingType(), "车位") ?view.getBuildingCarportName(): view.getBuildingName());
+                    buildingPo.setBuildingName(view.getBuildingType()!=null&& Objects.equals(view.getBuildingType(), StringConstants.CHE_WEI) ?view.getBuildingCarportName(): view.getBuildingName());
                     buildingPo.setCertName(view.getCertName());
                     buildingPo.setStartFloor(view.getStartFloor());
                     buildingPo.setTotalFloors(view.getTotalFloors());
@@ -175,10 +176,7 @@ public class BuildingService {
                     buildingUplinkInfoPo.setAddress(view.getAddress());
                     buildingPo.setUplinkInfo(buildingUplinkInfoPo);
                     buildingPo.setStairType(view.getSelectStairType());
-                    EnumItemPo puEnumItemPoDataResult= puEnumItemPosDataResult.getData().stream().filter(t-> Objects.equals(t.getItemName(), view.getBuildingType())).findFirst().orElse(null);
-                    if(puEnumItemPoDataResult!=null){
-                        buildingPo.setBuildingType(puEnumItemPoDataResult.getItemID());
-                    }
+                    puEnumItemPosDataResult.getData().stream().filter(t -> Objects.equals(t.getItemName(), view.getBuildingType())).findFirst().ifPresent(puEnumItemPoDataResult -> buildingPo.setBuildingType(puEnumItemPoDataResult.getItemID()));
                     buildings.add(buildingPo);
                 }
                 else{
@@ -198,25 +196,26 @@ public class BuildingService {
         return result;
     }
 
-    public DataResult<EstateFrameBuildingDetailView> queryEstateFrameBuildingDetail(GetBuildingByIdRequest request){
+    public DataResult<EstateFrameBuildingDetailView> queryEstateFrameBuildingDetail(GetBuildingByIdRequest request) {
 
         DataResult<BuildingPo> result = new DataResult<>();
         result = buildingDubboService.getBuildingById(request);
-        DataResult<EstateFrameBuildingDetailView> estateFrameBuildingDetailViewDataResult= ConvertUtils.BuildingPoToEstateFrameBuildingDetailView(result) ;
+        DataResult<EstateFrameBuildingDetailView> estateFrameBuildingDetailViewDataResult = ConvertUtils.BuildingPoToEstateFrameBuildingDetailView(result);
 
-        if(estateFrameBuildingDetailViewDataResult.getResultNo()==0){
-            if(estateFrameBuildingDetailViewDataResult.getResult()!=null){
-                GetEstateByIdRequest getEstateByIdRequest=new GetEstateByIdRequest();
-                getEstateByIdRequest.setEstateId(estateFrameBuildingDetailViewDataResult.getResult().getEstateID());
-                DataResult<EstateFrameDetailView> estateFrameDetailViewDataResult=  estateFrameService.queryEstateFrameDetail(getEstateByIdRequest);
-                if(estateFrameDetailViewDataResult.getResultNo()==0){
-                    if(estateFrameDetailViewDataResult.getResult()!=null){
-                        estateFrameBuildingDetailViewDataResult.getResult().setEstateName(estateFrameDetailViewDataResult.getResult().getEstateName());
-                        estateFrameBuildingDetailViewDataResult.getResult().setDistrictName(estateFrameDetailViewDataResult.getResult().getDistrictName());
-                        estateFrameBuildingDetailViewDataResult.getResult().setZoneName(estateFrameDetailViewDataResult.getResult().getZoneName());
-                    }
-                }
+        if (estateFrameBuildingDetailViewDataResult.getResultNo() == 0 && estateFrameBuildingDetailViewDataResult.getResult() != null) {
+            GetEstateByIdRequest getEstateByIdRequest = new GetEstateByIdRequest();
+            getEstateByIdRequest.setEstateId(estateFrameBuildingDetailViewDataResult.getResult().getEstateID());
+            DataResult<EstateFrameDetailView> estateFrameDetailViewDataResult = estateFrameService.queryEstateFrameDetail(getEstateByIdRequest);
+            if (estateFrameDetailViewDataResult.getResultNo() == 0 && estateFrameDetailViewDataResult.getResult() != null) {
+                estateFrameBuildingDetailViewDataResult.getResult().setEstateName(estateFrameDetailViewDataResult.getResult().getEstateName());
+                estateFrameBuildingDetailViewDataResult.getResult().setDistrictName(estateFrameDetailViewDataResult.getResult().getDistrictName());
+                estateFrameBuildingDetailViewDataResult.getResult().setZoneName(estateFrameDetailViewDataResult.getResult().getZoneName());
             }
+            else{
+                estateFrameBuildingDetailViewDataResult.setResultNo(estateFrameDetailViewDataResult.getResultNo());
+                estateFrameBuildingDetailViewDataResult.setMessage(estateFrameDetailViewDataResult.getMessage());
+            }
+
         }
         return estateFrameBuildingDetailViewDataResult;
     }

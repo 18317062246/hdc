@@ -5,6 +5,7 @@ import com.hdc.dubbo.impl.estate.IBuildingDubboService;
 import com.hdc.dubbo.impl.estate.IBuildingFloorDubboService;
 import com.hdc.dubbo.impl.estate.IEstateDubboService;
 import com.hdc.dubbo.impl.estate.IHouseDubboService;
+import com.hdc.entity.constants.StringConstants;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.dto.request.building.*;
@@ -98,22 +99,8 @@ public class HouseService {
 
     public DataResult<Boolean> editRoomDetail(RoomDetailView view){
         DataResult<Boolean> result = new DataResult<>();
-        if(Objects.equals(view.getRoomSingle(), "roomSingle")){
+        if(Objects.equals(view.getRoomSingle(), StringConstants.roomSingle)){
             HousePo housePo=new HousePo();
-
-/*            if(view.getHouseId()!=null&& view.getHouseId()>0){
-                DataResult<HousePo> housePoDataResult = new DataResult<>();
-                GetHouseByIdRequest getHouseByIdRequest=new GetHouseByIdRequest();
-                getHouseByIdRequest.setHouseId(view.getHouseId());
-                housePoDataResult= houseDubboService.getHouseById(getHouseByIdRequest);
-                if(housePoDataResult.getResultNo()==0){
-                    housePo=housePoDataResult.getResult();
-                }
-                else{
-                    return DataResult.Fail(housePoDataResult.getResultNo(),housePoDataResult.getMessage(),false);
-                }
-            }*/
-
 
             housePo.setFloor(view.getFloor());
             housePo.setRoomNumber(view.getRoomNumber());
@@ -178,11 +165,6 @@ public class HouseService {
         return result;
     }
 
-//    public DataResult<List<HousePropertyChiefPo>> housePropertyChief( HousePropertyChiefRequest request){
-//        DataResult<List<HousePropertyChiefPo>> result = new DataResult<>();
-//        result= houseDubboService.housePropertyChief(request);
-//        return result;
-//    }
 
     public DataResult<List<ORMHouseIDPo>> getAPlusHouseMapping(GetAPlusHouseMappingRequest request) {
         return houseDubboService.getAPlusHouseMapping(request);

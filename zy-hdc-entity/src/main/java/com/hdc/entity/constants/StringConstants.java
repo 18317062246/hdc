@@ -23,5 +23,33 @@ public class StringConstants implements Serializable {
      * */
     public static final String BUILDING = "Building";
 
+    /**
+     * BuildingType
+     */
+    public static final String BuildingType="BuildingType";
 
+    /**
+     * PropertyUsage
+     */
+    public static final String PropertyUsage="PropertyUsage";
+
+    /**
+     * roomSingle
+     */
+    public static final String roomSingle="roomSingle";
+
+    /**
+     * PortConfiguration
+     */
+    public static final String PortConfiguration="PortConfiguration";
+
+    /**
+     * PeerCompanyEstate
+     */
+    public static final String PeerCompanyEstate="PeerCompanyEstate";
+
+    /**
+     * EstateFrame
+     */
+    public static final String EstateFrame="EstateFrame";
 }

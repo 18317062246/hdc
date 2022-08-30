@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.pagehelper.PageInfo;
 import com.hdc.dubbo.impl.baseinfo.*;
 import com.hdc.entity.constants.HdcServiceUrls;
+import com.hdc.entity.constants.StringConstants;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.dto.request.businessDistrict.*;
@@ -201,7 +202,7 @@ public class DictionaryService {
         List<EnumItemPo> enumItemPos=new ArrayList<>();
         SearchEnumItemRequest searchEnumItemRequest =new SearchEnumItemRequest();
         searchEnumItemRequest.setIsShow(true);
-        searchEnumItemRequest.setEnumName("PropertyUsage");
+        searchEnumItemRequest.setEnumName(StringConstants.PropertyUsage);
         DataResult<List<EnumItemPo>> enumItemPosDataResult= queryEnumItemPos(searchEnumItemRequest);
         if(enumItemPosDataResult.getResultNo()==0){
             ObjectMapper objectMapper = new ObjectMapper();
@@ -209,10 +210,7 @@ public class DictionaryService {
 
             for (LinkedHashMap linkedHashMap :linkedHashMaps){
                 EnumItemPo enumItemPo= objectMapper.convertValue(linkedHashMap,EnumItemPo.class);
-                String propertyUsage= propertyUsages.stream().filter(t-> Objects.equals(t, enumItemPo.getItemID().toString())).findFirst().orElse(null);
-                if(propertyUsage!=null){
-                    enumItemPos.add(enumItemPo);
-                }
+                propertyUsages.stream().filter(t -> Objects.equals(t, enumItemPo.getItemID().toString())).findFirst().ifPresent(propertyUsage -> enumItemPos.add(enumItemPo));
             }
             return DataResult.Success(enumItemPos);
         }

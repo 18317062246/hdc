@@ -36,10 +36,6 @@ public class CommonService {
     }
 
     public PagingResult<SearchCommunityResponse.Communities> SearchAnjkCommunity(SearchCommunityRequest searchCommunityRequest) {
-/*        RefreshTokenResponse refreshTokenResponse = getAnjkToken();
-        if (refreshTokenResponse == null || refreshTokenResponse.refresh_token == null || Objects.equals(refreshTokenResponse.refresh_token, "")) {
-            return PagingResult.Fail("token error");
-        }*/
         DataResult<String> result=getAnjkClientID();
         if(result==null||result.getResultNo()!=0||result.getResult()==null){
             return PagingResult.Fail("token error");

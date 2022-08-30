@@ -7,6 +7,7 @@ import com.hdc.dubbo.impl.estate.IBuildingFloorDubboService;
 import com.hdc.dubbo.impl.estate.IEstateDubboService;
 import com.hdc.dubbo.impl.estate.IHouseDubboService;
 import com.hdc.entity.constants.HdcServiceUrls;
+import com.hdc.entity.constants.StringConstants;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
 import com.hdc.entity.dto.request.building.*;
@@ -98,12 +99,12 @@ public class EstateFrameService {
 
         SearchEnumItemRequest searchEnumItemRequest=new SearchEnumItemRequest();
         searchEnumItemRequest.setIsShow(true);
-        searchEnumItemRequest.setEnumName("PortConfiguration");
+        searchEnumItemRequest.setEnumName(StringConstants.PortConfiguration);
         PagingResult<EnumItemPo> portConfigurationEnumItemPosDataResult= dictionaryService.queryEnumItemPosNew(searchEnumItemRequest);
 
         SearchEnumItemRequest searchEnumItemRequest2=new SearchEnumItemRequest();
         searchEnumItemRequest2.setIsShow(true);
-        searchEnumItemRequest2.setEnumName("PeerCompanyEstate");
+        searchEnumItemRequest2.setEnumName(StringConstants.PeerCompanyEstate);
         PagingResult<EnumItemPo> peerCompanyEstateEnumItemPosDataResult= dictionaryService.queryEnumItemPosNew(searchEnumItemRequest2);
         if(puEnumItemPosDataResult.getResultNo()==0&&portConfigurationEnumItemPosDataResult.getResultNo()==0&&peerCompanyEstateEnumItemPosDataResult.getResultNo()==0) {
             EstatePo estatePo = new EstatePo();
@@ -160,7 +161,7 @@ public class EstateFrameService {
             estatePo.setEstatePeerCompanyEstates((view.getPortConfigurationlist()==null)?estatePo.getEstatePeerCompanyEstates():estatePeerCompanyEstatePos);
             estatePo.setDetailAddress(view.getDetailAddress()==null?estatePo.getDetailAddress():view.getDetailAddress());
             estatePo.setSubEstateIds(view.getSubEstateIds()==null?estatePo.getSubEstateIds():ConvertUtils.SetNull(view.getSubEstateIds()));
-            estatePo.setOperationSource("EstateFrame");
+            estatePo.setOperationSource(StringConstants.EstateFrame);
             estatePo.setFloorHeightType(view.getFloorHeightType()==null?estatePo.getFloorHeightType():ConvertUtils.SetNull(view.getFloorHeightType()));
             estatePo.setDistrictType(view.getDistrictType()==null?estatePo.getDistrictType():view.getDistrictType());
 
@@ -185,7 +186,7 @@ public class EstateFrameService {
                         if (bigEstateDetailAddress == null) {
                             bigEstateDetailAddress = "";
                         }
-                        List<String> bigEstateDetailAddressList = new ArrayList(Arrays.asList(bigEstateDetailAddress.split(",")));
+                        List<String> bigEstateDetailAddressList = Arrays.asList(bigEstateDetailAddress.split(","));
                         String estateDetailAddress = estatePo.getDetailAddress();
                         String d = bigEstateDetailAddressList.stream().filter(t -> Objects.equals(t, estateDetailAddress)).findFirst().orElse(null);
                         if (d == null) {
@@ -197,8 +198,7 @@ public class EstateFrameService {
                             bigEstatePo.setDetailAddress(bigEstateDetailAddress);
                             EditEstateRequest request = new EditEstateRequest();
                             request.setModel(bigEstatePo);
-                            DataResult<Boolean> editBigEstateResult = estateDubboService.editEstate(request);
-                            return editBigEstateResult;
+                            return estateDubboService.editEstate(request);
                         }
                     }
                 }
@@ -215,7 +215,7 @@ public class EstateFrameService {
     public DataResult<Boolean> deleteCommunity(DeleteEstateRequest request){
 
         DataResult<Boolean> result = new DataResult<Boolean>();
-        request.setOperationSource("EstateFrame");
+        request.setOperationSource(StringConstants.EstateFrame);
         result=estateDubboService.deleteEstate(request);
         return result;
     }
@@ -261,7 +261,7 @@ public class EstateFrameService {
                     importEstateResultDataResult.getResult().getOperateResult().getResult()) {
                 result = DataResult.Success(true);
             } else {
-                result = DataResult.Fail(-1, "", false);
+                result = DataResult.Fail(-1, "error", false);
             }
             importEstateResultDataResult = estateDubboService.importEstate(request);
         }
