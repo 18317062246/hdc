@@ -181,6 +181,10 @@ public class BuildingService {
                     }
                     buildings.add(buildingPo);
                 }
+                else{
+                    result=DataResult.Fail(puEnumItemPosDataResult.getResultNo(),puEnumItemPosDataResult.getMessage());
+                    return result;
+                }
             }
         }
 
