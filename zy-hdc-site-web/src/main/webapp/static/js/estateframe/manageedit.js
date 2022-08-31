@@ -81,7 +81,7 @@ $(function () {
             data.field["estateAlias"]=estateAlias;
 
             checkDataFiledNumber(data,["parentEstateID","avgPrice","floorHeightType"])
-            checkDataFiledBool(data,["cbx1","cbx2","cbx3","cbx4","cbx5"])
+            checkDataFiledBool(data,["isLock","isHouseTypeImgLock","isEstateImgLock","isOnlyRent","showInWeb"])
             checkDataFiledDate(data,["completeYear"])
 
             console.log(data.field);
@@ -157,7 +157,7 @@ var render=function (dataEstateFrameDetail,dataCommunityDetail){
 
     bindPortConfiguration('#portConfigurationTmpl','#portConfigurationHtml',dataEstateFrameDetail.result.portConfigurationlist);
     if(dataEstateFrameDetail.result.lockFlag==null){
-        $('#cbx1').attr("disabled","true")
+        $('#isLock').attr("disabled","true")
     }
 
     var estateAliaslist= dataEstateFrameDetail.result.estateAlias.split(',');
@@ -205,12 +205,12 @@ var render=function (dataEstateFrameDetail,dataCommunityDetail){
 
     //$("#detailAddress").val(dataEstateFrameDetail.result.detailAddress);
 
-    $('#cbx1').prop("checked", dataEstateFrameDetail.result.cbx1);
-    $('#cbx2').prop("checked", dataEstateFrameDetail.result.cbx2);
-    $('#cbx3').prop("checked", dataEstateFrameDetail.result.cbx3);
-    $('#cbx4').prop("checked", dataEstateFrameDetail.result.cbx4);
-    $('#cbx5').prop("checked", dataEstateFrameDetail.result.cbx5);
-    $('#cbx6').prop("checked", dataEstateFrameDetail.result.cbx6);
+    $('#isLock').prop("checked", dataEstateFrameDetail.result.isLock);
+    $('#isHouseTypeImgLock').prop("checked", dataEstateFrameDetail.result.isHouseTypeImgLock);
+    $('#isEstateImgLock').prop("checked", dataEstateFrameDetail.result.isEstateImgLock);
+    $('#isOnlyRent').prop("checked", dataEstateFrameDetail.result.isOnlyRent);
+    $('#showInWeb').prop("checked", dataEstateFrameDetail.result.showInWeb);
+    //$('#cbx6').prop("checked", dataEstateFrameDetail.result.cbx6);
 
     bindFloorHeightType("floorHeightType",dataEstateFrameDetail.result.floorHeightType);
     bindPropertyUsageValue($(".propertyUsage"),dataEstateFrameDetail);

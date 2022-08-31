@@ -1,33 +1,20 @@
 package com.hdc.web.service;
 
-import com.alibaba.fastjson.JSONObject;
 import com.github.pagehelper.PageInfo;
 import com.hdc.dubbo.impl.estate.IBuildingDubboService;
 import com.hdc.dubbo.impl.estate.IBuildingFloorDubboService;
 import com.hdc.dubbo.impl.estate.IEstateDubboService;
 import com.hdc.dubbo.impl.estate.IHouseDubboService;
-import com.hdc.entity.constants.HdcServiceUrls;
 import com.hdc.entity.constants.StringConstants;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
-import com.hdc.entity.dto.request.building.*;
-import com.hdc.entity.dto.request.buildingFloor.*;
 import com.hdc.entity.dto.request.enumItem.SearchEnumItemRequest;
 import com.hdc.entity.dto.request.estate.*;
-import com.hdc.entity.dto.request.estateFrame.BindHouseTypeImageRequest;
-import com.hdc.entity.dto.request.estateFrame.QueryHouseTypeImageListRequest;
-import com.hdc.entity.dto.request.estateFrame.QueryRoomGroupByFloorListRequest;
 import com.hdc.entity.dto.request.file.ImportEstateReguest;
-import com.hdc.entity.dto.request.house.*;
 import com.hdc.entity.dto.response.clean.ImportEstateResult;
-import com.hdc.entity.po.building.BuildingFloorPo;
-import com.hdc.entity.po.building.BuildingPo;
-import com.hdc.entity.po.building.BuildingUplinkInfoPo;
 import com.hdc.entity.po.enumItem.EnumItemPo;
-import com.hdc.entity.po.estate.EstateHouseTypeImgPo;
 import com.hdc.entity.po.estate.EstatePeerCompanyEstatePo;
 import com.hdc.entity.po.estate.EstatePo;
-import com.hdc.entity.po.house.*;
 import com.hdc.entity.vo.*;
 import com.hdc.utils.ConstantUtils;
 import com.hdc.web.utils.ConvertUtils;
@@ -37,9 +24,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
-import java.math.BigDecimal;
 import java.util.*;
-import java.util.stream.Collectors;
 
 
 @Service
@@ -150,11 +135,11 @@ public class EstateFrameService {
 
             estatePo.setRoomNoRule(view.getRoomNoRule() == null ? estatePo.getRoomNoRule() : ConvertUtils.SetNull(view.getRoomNoRule()));
 
-            estatePo.setIsLock(view.getCbx1() == null ? estatePo.getIsLock() : ConvertUtils.StringToBool(view.getCbx1()));
-            estatePo.setIsHouseTypeImgLock(view.getCbx2() == null ? estatePo.getIsHouseTypeImgLock() : ConvertUtils.StringToBool(view.getCbx2()));
-            estatePo.setIsEstateImgLock(view.getCbx3() == null ? estatePo.getIsEstateImgLock() : ConvertUtils.StringToBool(view.getCbx3()));
-            estatePo.setIsOnlyRent(view.getCbx4() == null ? estatePo.getIsOnlyRent() : ConvertUtils.StringToBool(view.getCbx4()));
-            estatePo.setShowInWeb(view.getCbx5() == null ? estatePo.getShowInWeb() : ConvertUtils.StringToBool(view.getCbx5()));
+            estatePo.setIsLock(view.getIsLock() == null ? estatePo.getIsLock() : ConvertUtils.StringToBool(view.getIsLock()));
+            estatePo.setIsHouseTypeImgLock(view.getIsHouseTypeImgLock() == null ? estatePo.getIsHouseTypeImgLock() : ConvertUtils.StringToBool(view.getIsHouseTypeImgLock()));
+            estatePo.setIsEstateImgLock(view.getIsEstateImgLock() == null ? estatePo.getIsEstateImgLock() : ConvertUtils.StringToBool(view.getIsEstateImgLock()));
+            estatePo.setIsOnlyRent(view.getIsOnlyRent() == null ? estatePo.getIsOnlyRent() : ConvertUtils.StringToBool(view.getIsOnlyRent()));
+            estatePo.setShowInWeb(view.getShowInWeb() == null ? estatePo.getShowInWeb() : ConvertUtils.StringToBool(view.getShowInWeb()));
             //estatePo.setNoPublic(view.getCbx6()==null?estatePo.getNoPublic():ConvertUtils.StringToBool(view.getCbx6()));
 
             List<EstatePeerCompanyEstatePo> estatePeerCompanyEstatePos = ConvertUtils.toEstatePeerCompanyEstatePos(portConfigurationEnumItemPosDataResult.getData(), peerCompanyEstateEnumItemPosDataResult.getData(), view.getPortConfigurationlist(), view.getEstateExpert());

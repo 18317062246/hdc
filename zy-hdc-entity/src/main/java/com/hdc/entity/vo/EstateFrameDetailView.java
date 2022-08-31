@@ -119,11 +119,11 @@ public class EstateFrameDetailView {
     private String sofangName;
     private String anjukeName;
 
-    private String cbx1;
-    private String cbx2;
-    private String cbx3;
-    private String cbx4;
-    private String cbx5;
+    private String isLock;
+    private String isHouseTypeImgLock;
+    private String isEstateImgLock;
+    private String isOnlyRent;
+    private String showInWeb;
     private String cbx6;
 
     public List<Integer> subEstateIds;

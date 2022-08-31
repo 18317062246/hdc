@@ -1,8 +1,6 @@
 package com.hdc.web.utils;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.PagingResult;
@@ -16,9 +14,7 @@ import com.hdc.entity.po.estate.EstatePo;
 import com.hdc.entity.po.house.HousePo;
 import com.hdc.entity.po.house.HouseTypeImgPo;
 import com.hdc.entity.vo.*;
-import org.apache.poi.ss.formula.functions.T;
 
-import javax.xml.crypto.Data;
 import java.math.BigDecimal;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -308,12 +304,12 @@ public class ConvertUtils {
             view.setWebDistrictID(model.getBusinessDistrictID());
             view.setPropertyUsageObjects(model.getPropertyUsages());
             view.setParentEstateID(model.getParentEstateID());
-            view.setCbx1(BoolToCheckBoxString(model.getIsLock()) );
-            view.setCbx2(BoolToCheckBoxString(model.getIsHouseTypeImgLock()) );
-            view.setCbx3(BoolToCheckBoxString(model.getIsEstateImgLock()) );
-            view.setCbx4(BoolToCheckBoxString(model.getIsOnlyRent()) );
-            view.setCbx5(BoolToCheckBoxString(model.getShowInWeb()) );
-            view.setCbx6(BoolToCheckBoxString(model.getNoPublic()) );
+            view.setIsLock(BoolToCheckBoxString(model.getIsLock()) );
+            view.setIsHouseTypeImgLock(BoolToCheckBoxString(model.getIsHouseTypeImgLock()) );
+            view.setIsEstateImgLock(BoolToCheckBoxString(model.getIsEstateImgLock()) );
+            view.setIsOnlyRent(BoolToCheckBoxString(model.getIsOnlyRent()) );
+            view.setShowInWeb(BoolToCheckBoxString(model.getShowInWeb()) );
+            //view.setCbx6(BoolToCheckBoxString(model.getNoPublic()) );
             view.setDistrictType(model.getDistrictType());
 /*            view.setSinaName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"新浪"));
             view.setSofangName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"搜房"));
