@@ -1,18 +1,25 @@
 package com.hdc.test.controller;
 
+import com.alibaba.fastjson.JSON;
 import com.hdc.apidubbo.dto.request.HdcHouseTypeImgReguest;
 import com.hdc.apidubbo.dto.request.UpdateBuildingAndFloorByHouseAPlusIdRequest;
 import com.hdc.apidubbo.dto.response.HdcApiDataResult;
 import com.hdc.apidubbo.dto.response.HdcHouseTypeImgThirdResponse;
 import com.hdc.apidubbo.entity.Constants;
 import com.hdc.apidubbo.impl.IHdcDubboService;
+import com.hdc.dubbo.impl.baseinfo.IAuthorizedUserDubboService;
 import com.hdc.dubbo.impl.baseinfo.IThirdBusinessDubboService;
+import com.hdc.entity.dto.DataResult;
+import com.hdc.entity.dto.request.authorizedUser.VerifyPermissionsRequest;
 import com.hdc.entity.dto.response.aplus.AplusDataResult;
 import com.hdc.entity.dto.response.aplus.NavigationResponse;
+import com.hdc.utils.ConstantUtils;
 import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -21,6 +28,10 @@ import java.util.List;
 @Controller
 @RequestMapping("/APlus")
 public class APlusController {
+
+    @DubboReference(interfaceClass = IAuthorizedUserDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IAuthorizedUserDubboService authorizedUserDubboService;
+
     @DubboReference(interfaceClass = IHdcDubboService.class, registry = Constants.DUBBO_HDC)
     private IHdcDubboService iHdcDubboService;
     @DubboReference(interfaceClass = IThirdBusinessDubboService.class, registry = Constants.DUBBO_HDC)
@@ -67,4 +78,26 @@ public class APlusController {
         result = iHdcDubboService.houseTypeImg(reguest);
         System.out.println("返回结果：" + result.getResultNo() + result.getResult());
     }
+
+    @RequestMapping("/verifyPermissions")
+    public void verifyPermissions() {
+        VerifyPermissionsRequest verifyPermissionsRequest = new VerifyPermissionsRequest();
+        String codes = "hdc.store.manager.edit," +
+                "hdc.sys-dictionary.district.edit," +
+                "hdc.sys-dictionary.district-type.edit," +
+                "hdc.sys-dictionary.region.edit," +
+                "hdc.sys-dictionary.shop-district.edit," +
+                "hdc.sys-dictionary.shop-region.edit," +
+                "hdc.sys-dictionary.office-district.edit," +
+                "hdc.sys-dictionary.office-region.edit," +
+                "hdc.sys-dictionary.centa-net-district.edit," +
+                "hdc.sys-dictionary.geographical-plate.edit," +
+                "hdc.sys-dictionary.geographical-route.edit," +
+                "hdc.sys-dictionary.subway-station.edit," +
+                "hdc.sys-dictionary.estate.edit";
+        verifyPermissionsRequest.setCodes(Arrays.asList(codes.split(",")));
+        DataResult<HashMap<String, Boolean>> dataResult = authorizedUserDubboService.verifyPermissions(verifyPermissionsRequest);
+        System.out.println("返回结果：" + JSON.toJSONString(dataResult.getResult()));
+    }
+
 }

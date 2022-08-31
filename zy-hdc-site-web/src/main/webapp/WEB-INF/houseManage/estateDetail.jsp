@@ -881,7 +881,7 @@
                         <el-dialog :close-on-click-modal="false" :title="buildingForm.buildingName" :visible.sync="buildingInfoVisible">
                             <el-form :model="buildingForm" ref="buildingForm" :label-width="formLabelWidth" :rules="buildingCheck">
                                 <el-form-item label="栋座产证名" style="width: 50%">
-                                    <el-input v-model="buildingForm.certName"></el-input>
+                                    <el-input v-model="buildingForm.certName" :disabled="true"></el-input>
                                 </el-form-item>
                                 <el-form-item label="楼梯类型">
                                     <el-select v-model="buildingForm.stairType" placeholder="请选择">
