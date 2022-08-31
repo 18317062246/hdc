@@ -181,9 +181,10 @@
                                             <p class="lableTop">行家对应楼盘：</p>
                                             <input type="text" id="estateExpert" name="estateExpert" placeholder=""
                                                    class="layui-input block-input"/>
-
-                                            <p class="lableTop">物业类型：</p>
-                                            <select class="selects" name="floorHeightType"    id="floorHeightType" lay-verify=""
+                                            <div class="flexStyle">
+                                            <p class="lableTop">物业类型：</p><p class="lableTop required-fields">（必填）</p>
+                                            </div>
+                                            <select class="selects" name="floorHeightType" lay-verify="required"  id="floorHeightType" lay-verify=""
                                                     lay-filter="floorHeightType">
                                                 <option value="">物业类型</option>
                                             </select>
