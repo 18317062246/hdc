@@ -48,7 +48,6 @@ public class APermissionService {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
         AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
-        log.info("获取当前用户信息：{}", JSON.toJSON(userPo));
         if (!serviceAppConfig.verifyPermission) {
             return true;
         } else if (StringUtils.isEmpty(userPo.getUserKeyId())) {
@@ -64,6 +63,7 @@ public class APermissionService {
         log.info("获取权限verifyPermissions接口参数：{}", JSON.toJSON(var1));
         SecurityCenterDataResult<List<CheckPermissionResultDto>> result = permissionService.verifyPermissions(var1);
         if (result == null || result.getFlag() == false || CollectionUtils.isEmpty(result.getData())) {
+            log.error("verifyPermissions接口错误信息：{}", result.getErrorMessage());
             return false;
         }
         return result.getData().get(0).getIsAllowed();
@@ -94,6 +94,7 @@ public class APermissionService {
         var1.setCorporationKeyId(userPo.getCorporationKeyId());
         SecurityCenterDataResult<List<CheckPermissionResultDto>> result = permissionService.verifyPermissions(var1);
         if (result == null || result.getFlag() == false || CollectionUtils.isEmpty(result.getData())) {
+            log.error("verifyPermissions接口错误信息：{}", result.getErrorMessage());
             codes.forEach(x -> {
                 resultMap.put(x, false);
             });

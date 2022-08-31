@@ -82,8 +82,7 @@ public class APlusController {
     @RequestMapping("/verifyPermissions")
     public void verifyPermissions() {
         VerifyPermissionsRequest verifyPermissionsRequest = new VerifyPermissionsRequest();
-        String codes = "hdc.store.manager.edit," +
-                "hdc.sys-dictionary.district.edit," +
+        String codes = "hdc.sys-dictionary.district.edit," +
                 "hdc.sys-dictionary.district-type.edit," +
                 "hdc.sys-dictionary.region.edit," +
                 "hdc.sys-dictionary.shop-district.edit," +
