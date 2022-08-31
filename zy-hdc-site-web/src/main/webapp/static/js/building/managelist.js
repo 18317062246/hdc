@@ -1648,7 +1648,7 @@ $(function () {
                 anim: 2,
                 scrollbar: false,
                 area: ['460px', '460px'],
-                content: $(".addEstateHtml").html()
+                content: $(".addFloorHtml").html()
             });
             bindSelectPropertyUsage("propertyUsage");
             bindSelectEstateBusinessType("estateBusinessType");

@@ -214,6 +214,10 @@ body{
     width:154px !important;
 }
 
+.marginLeft0{
+    margin-left: 0px;
+}
+
 .search-middle{
     background-color: #EE6B6B !important;
     width: 56px !important;

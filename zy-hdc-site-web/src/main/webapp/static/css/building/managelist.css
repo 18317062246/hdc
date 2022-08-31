@@ -350,6 +350,24 @@ body {
     margin-left: 0px !important;
 }
 
+.addFloorForm{
+    margin: 10px auto;width: 334px;
+}
+
+.addFloor-Floor{
+    width:140px !important
+}
+
+.addFloorMargin{
+    margin-left: 18px;
+}
+
+.editFloor-FloorDESC{
+    width: 300px !important;
+    height: 28px !important;
+    margin-left: 20px;
+}
+
 #main-bottom-btns-del {
     width: 56px;
     height: 26px;
@@ -1091,12 +1109,36 @@ body {
     margin-top: 5px;
 }
 
+.floorListForm{
+    margin-top: 35px;
+}
+
+.editFloorForm{
+    margin-left: 60px;margin-top: 20px;
+}
+
+.inputLarge2{
+    width:340px !important;
+}
+
+.batchEditCarportBuildingForm{
+    margin-top: 35px;    margin-left: 50px;
+}
+
 .inputMiddle{
     width:166px !important;
 }
 
 .inputSmall{
     width:125px !important;
+}
+
+.inputSmall2{
+    width:122px !important;
+}
+
+.inputSmallMiddle{
+    width:160px !important;
 }
 
 .inputLarge{
@@ -1110,11 +1152,15 @@ body {
 }
 
 .square3Left{
-    left: 42px;
+    left: 42px !important;
 }
 
 .batchEditForm{
     margin-top: 35px;    margin-left: 50px;
+}
+
+.batchEditBuildingElevatorRoomNumber{
+    margin-left: 14px !important;
 }
 
 .TwoBtn {

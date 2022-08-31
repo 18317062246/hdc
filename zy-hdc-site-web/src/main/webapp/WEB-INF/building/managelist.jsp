@@ -799,11 +799,11 @@
                                         <div class="layui-inline">
                                             <p>栋座名称</p>
                                             <span>（必填）</span>
-                                            <input style="width:160px !important;" type="text" lay-verify="required"  name="buildingName" id="buildingName" placeholder=""   class="layui-input inputSize" />
+                                            <input  type="text" lay-verify="required"  name="buildingName" id="buildingName" placeholder=""   class="layui-input inputSize inputSmallMiddle" />
                                         </div>
                                         <div class="layui-inline">
                                             <p>栋座产证名</p>
-                                            <input style="width:160px !important;"  type="text" placeholder="" id="certName" name="certName" class="layui-input inputSize" />
+                                            <input  type="text" placeholder="" id="certName" name="certName" class="layui-input inputSize inputSmallMiddle" />
                                         </div>
                                     </div>
 
@@ -811,32 +811,32 @@
                                         <div class="layui-inline">
                                             <p>起始层</p>
                                             <span>（必填）</span>
-                                            <input style="width:160px !important;" lay-verify="number"   type="text" placeholder="" id="startFloor" name="startFloor" class="layui-input inputSize" />
+                                            <input  lay-verify="number"   type="text" placeholder="" id="startFloor" name="startFloor" class="layui-input inputSize inputSmallMiddle" />
                                         </div>
 
                                         <div class="layui-inline">
                                             <p>总层数</p>
                                             <span>（必填）</span>
-                                            <input style="width:160px !important;" lay-verify="number"   type="text" placeholder="" id="totalFloors" name="totalFloors" class="layui-input inputSize" />
+                                            <input  lay-verify="number"   type="text" placeholder="" id="totalFloors" name="totalFloors" class="layui-input inputSize inputSmallMiddle" />
                                         </div>
                                     </div>
                                     <div class="inputBox-two">
                                         <div class="layui-inline">
                                             <p>梯户数</p>
-                                            <input type="text" placeholder="" style="width: 122px !important;" name="elevatorNumber" id="elevatorNumber"   class="layui-input inputWidth" />
-                                            <p style="margin-left:0px !important;" class="square2">梯</p>
+                                            <input type="text" placeholder=""  name="elevatorNumber" id="elevatorNumber"   class="layui-input inputWidth inputSmall2" />
+                                            <div  class="square2 marginLeft0">梯</div>
                                         </div>
-                                        <div class="layui-inline" style="    left: 42px;">
+                                        <div class="layui-inline square3Left" >
                                             <p style="visibility:hidden">梯户数</p>
-                                            <input type="text" placeholder="" style="width: 122px !important;margin-left: 14px !important;" name="elevatorRoomNumber" id="elevatorRoomNumber"  class="layui-input inputWidth" />
-                                            <p style="margin-left:0px !important;" class="square2">户</p>
+                                            <input type="text" placeholder=""  name="elevatorRoomNumber" id="elevatorRoomNumber"  class="layui-input inputWidth inputSmall2 batchEditBuildingElevatorRoomNumber" />
+                                            <div  class="square2 marginLeft0">户</div>
                                         </div>
                                     </div>
 
                                     <div class="inputBox-three">
                                         <div class="layui-inline">
                                             <p>竣工年代</p>
-                                            <input style="width:160px !important;"  type="text" placeholder="" id="completeYear" name="completeYear" class="layui-input inputSize" />
+                                            <input   type="text" placeholder="" id="completeYear" name="completeYear" class="layui-input inputSize inputSmallMiddle" />
                                         </div>
                                         <div class="layui-inline bjdz">
                                             <p>栋座类型</p>
@@ -850,7 +850,7 @@
 
                                     <div class="buildingAdress">
                                         <p>栋座地址</p>
-                                        <input style="width:340px !important;"  type="text" placeholder="" id="address" name="address" class="layui-input inputSize-two" />
+                                        <input   type="text" placeholder="" id="address" name="address" class="layui-input inputSize-two inputLarge2" />
                                     </div>
                                 </div>
                                 <div class="editBuildingTwoBtn">
@@ -864,7 +864,7 @@
                     </script>
 <%--编辑栋座车位--%>
 <script type="text/x-jquery-tmpl" class="batchEditCarportBuildingHtml">
-                            <form class="layui-form layui-form-pane" action="" style="margin-top: 35px;    margin-left: 50px;">
+                            <form class="layui-form layui-form-pane batchEditCarportBuildingForm" action="" >
                                 <div class="CheckBox">
                                     <div class="CheckBox-one">
                                         <input type="checkbox" id="cbxDenyAdd" title="禁止新增" name="cbxDenyAdd"    lay-skin="primary" />
@@ -879,7 +879,7 @@
                                         <div class="layui-inline">
                                             <p>栋座名称</p>
                                             <span>（必填）</span>
-                                            <input style="width:335px !important;" type="text" lay-verify="required"  name="buildingName" id="buildingName" placeholder=""   class="layui-input inputSize" />
+                                            <input style="width:340px !important;" type="text" lay-verify="required"  name="buildingName" id="buildingName" placeholder=""   class="layui-input" />
                                         </div>
                                     </div>
                                 </div>
@@ -894,7 +894,7 @@
                     </script>
 <!-- 楼层列表 -->
 <script type="text/x-jquery-tmpl" class="editFloorHtml">
-                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
+                            <form class="layui-form layui-form-pane floorListForm" action="" >
                                 <div class="editBtns">
                                     <div class="addFloor">新增楼层</div>
                                     <div class="batchEdit">批量编辑</div>
@@ -943,7 +943,7 @@
 
 <!-- 编辑楼层 -->
 <script type="text/x-jquery-tmpl" class="tableEditHtml">
-                            <form class="layui-form layui-form-pane" action="" style="margin-left: 60px;margin-top: 20px;">
+                            <form class="layui-form layui-form-pane editFloorForm" action="" >
                                 <div class="CheckBox">
                                     <div class="CheckBox-one">
                                         <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary"/>
@@ -956,20 +956,20 @@
                                 <div>
                                             <div class='divSingle'>
                                             <p class="p-single">描述</p>
-                                            <input type="text"  style="width: 300px !important;" class="layui-input input-single" id="floorDESC" name="floorDESC"/>
+                                            <input type="text"   class="editFloor-FloorDESC layui-input" id="floorDESC" name="floorDESC"/>
                                             </div>
-                                            <div style="display: flex;">
+                                            <div class="flexStyle">
                                             <p  class="p-single">物业用途</p>
-                                            <p style="margin-left:0px" class="p-single required-fields">（必填）</p>
+                                            <p  class="p-single required-fields marginLeft0">（必填）</p>
                                             </div>
                                             <div class="input-single bjlc">
                                             <select class="" name="propertyUsage" lay-verify="required"  id="selectPropertyUsage"  lay-filter="selectPropertyUsage">
                                                     <option value="">物业用途</option>
                                             </select>
                                             </div>
-                                             <div style="display: flex;">
+                                             <div class="flexStyle">
                                             <p  class="p-single">房号规则</p>
-                                            <p style="margin-left:0px" class="p-single required-fields">（必填）</p>
+                                            <p  class="p-single required-fields marginLeft0">（必填）</p>
                                             </div>
                                             <div class="input-single bjlc">
                                             <select class="" name="roomNoRule" lay-verify="required"   id="roomNoRule"
@@ -977,9 +977,9 @@
                                                 <option value="">房号规则</option>
                                             </select>
                                             </div>
-                                             <div style="display: flex;">
+                                             <div class="flexStyle">
                                             <p class="p-single">划盘用途</p>
-                                            <p style="margin-left:0px" class="p-single required-fields">（必填）</p>
+                                            <p  class="p-single required-fields marginLeft0">（必填）</p>
                                             </div>
                                             <div class="input-single bjlc">
                                                 <select class="selects" name="estateBusinessType" id="selectEstateBusinessType" lay-verify="required"  lay-filter="selectEstateBusinessType">
@@ -998,8 +998,8 @@
                     </script>
 
 <!-- 新增楼层 -->
-<script type="text/x-jquery-tmpl" class="addEstateHtml">
-                            <form class="layui-form layui-form-pane" action="" style="margin: 10px auto;width: 334px;">
+<script type="text/x-jquery-tmpl" class="addFloorHtml">
+                            <form class="layui-form layui-form-pane addFloorForm" action="" >
                                 <div class="CheckBox">
                                     <div class="CheckBox-one">
                                         <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary"
@@ -1020,9 +1020,9 @@
                                                 <input type="text" placeholder="" class="layui-input inputStyle" lay-verify="number" id="floorName" name="floorName"/>
                                                 <p class="square">层</p>
                                             </div>--%>
-                                            <div style="display: flex;">
-                                                <input type="text" style="width:140px !important" placeholder="起始楼层" class="layui-input inputStyle" lay-verify="number" id="startFloor" name="startFloor"/>
-                                                <input type="text" style="width:140px !important" placeholder="结束楼层" class="layui-input inputStyle" lay-verify="number" id="totalFloors" name="totalFloors"/>
+                                            <div class="flexStyle">
+                                                <input type="text"  placeholder="起始楼层" class="addFloor-Floor layui-input" lay-verify="number" id="startFloor" name="startFloor"/>
+                                                <input type="text"  placeholder="结束楼层" class="addFloor-Floor layui-input" lay-verify="number" id="totalFloors" name="totalFloors"/>
                                             </div>
 
 
@@ -1032,9 +1032,9 @@
                                         <div class="layui-inline inputWidth">
                                             <p>物业用途</p>
                                             <span>（必填）</span>
-                                            <div class="inputBoxTwo xzlc" style="margin-left: 18px;">
+                                            <div class="inputBoxTwo xzlc addFloorMargin" >
                                                 <select class="selects" name="propertyUsage" id="selectPropertyUsage" lay-verify="required" lay-filter="selectPropertyUsage">
-                                                    <option value="">物业类型</option>
+                                                    <option value="">物业用途</option>
                                                 </select>
                                             </div>
                                         </div>
@@ -1043,7 +1043,7 @@
                                         <div class="layui-inline inputWidth">
                                             <p>划盘用途</p>
                                             <span>（必填）</span>
-                                            <div class="inputBoxTwo xzlc" style="margin-left: 18px;">
+                                            <div class="inputBoxTwo xzlc addFloorMargin" >
                                                 <select class="selects" name="estateBusinessType" id="selectEstateBusinessType" lay-verify="required" lay-filter="selectEstateBusinessType">
                                                     <option value="">划盘用途</option>
                                                 </select>
@@ -1063,7 +1063,7 @@
                                         <div class="layui-inline inputWidth fhgz">
                                             <p>房号规则</p>
                                             <span>（必填）</span>
-                                            <div class="inputBoxTwo" style="margin-left: 18px !important;">
+                                            <div class="inputBoxTwo addFloorMargin">
                                                 <select class="" name="roomNoRule" lay-verify="required"   id="roomNoRule" lay-verify=""
                                                         lay-filter="roomNoRule">
                                                     <option value="">房号规则</option>
@@ -1085,12 +1085,12 @@
 
 
 <!-- 批量编辑楼层 废弃 合并到编辑楼层 -->
-<script type="text/x-jquery-tmpl" class="batchEditTwoHtml">
+<%--<script type="text/x-jquery-tmpl" class="batchEditTwoHtml">
                             <form class="layui-form layui-form-pane" action="" style="margin-left:65px; margin-top: 20px;">
                                 <div class="CheckBox">
-<%--                                    <div class="CheckBox-one">
+&lt;%&ndash;                                    <div class="CheckBox-one">
                                         <input type="checkbox" id="noPublic" title="禁止放盘" name="noPublic" lay-filter="noPublic" lay-skin="primary" checked/>
-                                    </div>--%>
+                                    </div>&ndash;%&gt;
 
                                     <div class="CheckBox-two">
                                         <input type="checkbox" id="isOnlyRent" title="只租不售" name="isOnlyRent" lay-filter="isOnlyRent" lay-skin="primary" checked/>
@@ -1133,7 +1133,7 @@
                             </form>
 
 
-                    </script>
+                    </script>--%>
 
 
 <script type="text/x-jquery-tmpl" id="tdBuildingFloorInfoTmpl" length="8">
