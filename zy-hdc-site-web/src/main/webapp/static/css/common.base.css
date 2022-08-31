@@ -460,3 +460,7 @@ table td,th{
 table{
     min-width: 100%;
 }
+
+.divBody {
+    width: 100%;
+}

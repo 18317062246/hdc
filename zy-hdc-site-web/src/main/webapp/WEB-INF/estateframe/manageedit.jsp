@@ -15,7 +15,7 @@
         <el-container>
             <jsp:include page="../include/aside.jsp"/>
             <el-container>
-                <div class="layui-body" style="left: 0px">
+                <div class="divBody">
                     <div id="font-one">${Title}</div>
                     <form class="layui-form" action="">
                         <!-- 新增&编辑部分 -->
