@@ -647,12 +647,12 @@
                                         </div>
                                         <div class="layui-inline">
                                             <p>梯户数</p>
-                                            <input type="text" placeholder="" style="width: 125px !important;" name="elevatorNumber[{{= id}}]"   class="layui-input inputWidth" />
+                                            <input type="text" placeholder=""  name="elevatorNumber[{{= id}}]"   class="layui-input inputWidth inputSmall" />
                                             <p class="square3">梯</p>
                                         </div>
-                                        <div class="layui-inline" style="    left: 42px;">
+                                        <div class="layui-inline square3Left">
                                             <p style="visibility:hidden">梯户数</p>
-                                            <input type="text" placeholder="" style="width: 125px !important;" name="elevatorRoomNumber[{{= id}}]"   class="layui-input inputWidth" />
+                                            <input type="text" placeholder=""  name="elevatorRoomNumber[{{= id}}]"   class="layui-input inputWidth inputSmall" />
                                             <p class="square3">户</p>
                                         </div>
                                     </div>
@@ -675,7 +675,7 @@
 
                     </script>
 <script type="text/x-jquery-tmpl" class="addBuildingUpdateFloorTmpl">
-                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;">
+                            <form class="layui-form layui-form-pane" action="" >
 
                                     <div class="addBuildingUpdateFloorDiv">
                                         <div class="layui-inline propertyUsageNameDiv">
@@ -695,7 +695,7 @@
 
 <%--批量新增栋座--%>
 <script type="text/x-jquery-tmpl" class="batchAddBuildingHtmlContentTmpl">
-<form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
+<form class="layui-form layui-form-pane" action="">
     <div class="batchAddBuildingContentTop">
         <div class="contentTop-one">
             <div class="layui-form-item">
@@ -708,7 +708,7 @@
 
         <div class="contentTop-two">
             <div class="layui-inline">
-                <div style="display: flex;"><p>栋座序号</p><p class="required-fields">（必填）</p></div>
+                <div class="flexStyle"><p>栋座序号</p><p class="required-fields">（必填）</p></div>
                 <input type="text" name="buildingNamePrefix" lay-verify="required"  class="layui-input inputWidth" />
             </div>
             <div class="layui-inline">
@@ -732,11 +732,11 @@
         </div>
         <div class="contentTop-two">
             <div class="layui-inline">
-                <div style="display: flex;"><p>起始层</p><p class="required-fields">（必填）</p></div>
+                <div class="flexStyle"><p>起始层</p><p class="required-fields">（必填）</p></div>
                 <input type="text" name="startFloor" lay-verify="number"  class="layui-input inputWidth" />
             </div>
             <div class="layui-inline">
-                <div style="display: flex;"><p>总层数</p><p class="required-fields">（必填）</p></div>
+                <div class="flexStyle"><p>总层数</p><p class="required-fields">（必填）</p></div>
                 <input type="text" name="totalFloors" lay-verify="number"   placeholder="" class="layui-input inputWidth" />
             </div>
         </div>
@@ -757,12 +757,12 @@
             </div>
             <div class="layui-inline">
                 <p>梯户数</p>
-                <input type="text" placeholder="" style="width: 125px !important;" name="elevatorNumber"   class="layui-input inputWidth" />
+                <input type="text" placeholder=""  name="elevatorNumber"   class="layui-input inputWidth inputSmall" />
                 <p class="square3">梯</p>
             </div>
-            <div class="layui-inline" style="    left: 42px;">
+            <div class="layui-inline square3Left" >
                 <p style="visibility:hidden">梯户数</p>
-                <input type="text" placeholder="" style="width: 125px !important" name="elevatorRoomNumber"   class="layui-input inputWidth" />
+                <input type="text" placeholder=""  name="elevatorRoomNumber"   class="layui-input inputWidth inputSmall" />
                 <p class="square3">户</p>
             </div>
         </div>
@@ -776,7 +776,7 @@
 
 <!-- 编辑栋座非车位 -->
 <script type="text/x-jquery-tmpl" class="batchEditHtml">
-                            <form class="layui-form layui-form-pane" action="" style="margin-top: 35px;    margin-left: 50px;">
+                            <form class="layui-form layui-form-pane batchEditForm" action="">
                                 <div class="CheckBox">
                                     <div class="CheckBox-one">
                                         <input type="checkbox" id="cbxDenyAdd" title="禁止新增" name="cbxDenyAdd"    lay-skin="primary" />

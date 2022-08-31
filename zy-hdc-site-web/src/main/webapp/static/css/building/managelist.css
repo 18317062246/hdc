@@ -677,7 +677,7 @@ body {
     height: 238px;
     background: #F3F3F3;
     border-radius: 6px;
-    margin: 10px 10px 14px 14px;
+    margin: 50px 10px 14px 14px;
 }
 .contentBottom {
     width: 750px;
@@ -752,7 +752,7 @@ body {
     margin-bottom: 5px;
 }
 .contentTop-three input {
-    width: 166px !important;
+    width: 166px ;
     height: 28px !important;
     border: 1px solid #E0E0E0 !important;
     border-radius: 6px !important;
@@ -1084,7 +1084,7 @@ body {
 .inputBox input:not(.layui-unselect) {
     /*width: 254px !important;*/
     height: 26px !important;
-    background: #FFFFFF !important;
+    background: #ffffff !important;
     border: 1px solid #E0E0E0 !important;
     border-radius: 6px !important;
     margin-left: 18px !important;
@@ -1093,6 +1093,10 @@ body {
 
 .inputMiddle{
     width:166px !important;
+}
+
+.inputSmall{
+    width:125px !important;
 }
 
 .inputLarge{
@@ -1105,6 +1109,13 @@ body {
     margin-top: 5px;
 }
 
+.square3Left{
+    left: 42px;
+}
+
+.batchEditForm{
+    margin-top: 35px;    margin-left: 50px;
+}
 
 .TwoBtn {
     display: flex;
