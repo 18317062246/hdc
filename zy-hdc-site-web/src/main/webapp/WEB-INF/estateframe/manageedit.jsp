@@ -192,23 +192,23 @@
 
                                     <div class="CheckBox">
                                         <div class="CheckBox-one">
-                                            <input id="cbx1" name="cbx1"  type="checkbox" name="" title="清洗后锁定" lay-skin="primary">
+                                            <input id="isLock" name="isLock"  type="checkbox" name="" title="清洗后锁定" lay-skin="primary">
                                         </div>
 
                                         <div class="CheckBox-two">
-                                            <input id="cbx2" name="cbx2" type="checkbox" name="" title="户型图锁定" lay-skin="primary">
+                                            <input id="isHouseTypeImgLock" name="isHouseTypeImgLock" type="checkbox" name="" title="户型图锁定" lay-skin="primary">
                                         </div>
 
                                         <div class="CheckBox-three">
-                                            <input id="cbx3" name="cbx3" type="checkbox" name="" title="小区图锁定" lay-skin="primary">
+                                            <input id="isEstateImgLock" name="isEstateImgLock" type="checkbox" name="" title="小区图锁定" lay-skin="primary">
                                         </div>
                                     </div>
                                     <div class="CheckBox">
                                         <div class="CheckBox-four">
-                                            <input id="cbx4" name="cbx4" type="checkbox" name="" title="只租不售" lay-skin="primary">
+                                            <input id="isOnlyRent" name="isOnlyRent" type="checkbox" name="" title="只租不售" lay-skin="primary">
                                         </div>
                                         <div class="CheckBox-five">
-                                            <input id="cbx5" name="cbx5" type="checkbox" name="" title="官网显示" lay-skin="primary">
+                                            <input id="showInWeb" name="showInWeb" type="checkbox" name="" title="官网显示" lay-skin="primary">
                                         </div>
 
 <%--                                        <div class="CheckBox-five">
