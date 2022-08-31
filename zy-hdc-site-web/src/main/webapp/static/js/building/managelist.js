@@ -1075,7 +1075,7 @@ $(function () {
                 var index = layer.open({
                     title: "修改车位",
                     type: 1,
-                    skin: 'layui-layer-demo', //样式类名
+                    skin: 'layui-layer-xgcw', //样式类名
                     anim: 2,
                     scrollbar: false,
                     area: ['600px', '240px'],
@@ -1098,7 +1098,7 @@ $(function () {
                 layui.use('form', function () {
                     var $ = layui.jquery,
                         form = layui.form;
-
+                    $('.layui-layer-xgcw .addCarportContentTop').css("visibility","hidden");
                     form.on("submit(carportSave)", function (data) {
                         data.field["houseId"] = roomCode;
                         data.field["roomSingle"] =  data.field["radioCarport"];

@@ -150,7 +150,7 @@
 <script type="text/x-jquery-tmpl" class="transferRoomHtml">
                             <form class="layui-form layui-form-pane transferHtmlForm" action="" >
                                 <div class="transferTop">
-                                    <div class="smallTop">请选择楼盘<span style="color:red">（必填）</span></div>
+                                    <div class="smallTop">请选择楼盘<span class="required-fields">（必填）</span></div>
                                     <div class="flexStyle smallTop">
                                         <div class="layui-inline selects-div-superlarge">
 <%--                                            <select lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
@@ -160,7 +160,7 @@
                                         </select>
                                         </div>
                                     </div>
-                                    <div class="flexStyle smallTop">请选择栋座<span style="color:red">（必填）</span></div>
+                                    <div class="flexStyle smallTop">请选择栋座<span class="required-fields">（必填）</span></div>
                                     <div class="flexStyle smallTop">
                                         <div class="layui-inline selects-div-superlarge">
 <%--                                            <select cname="栋座" lay-ignore multiple="multiple" placeholder="请选择" class="buildingSumo">
@@ -331,10 +331,10 @@
                                 </div>
                                 <div class="inputBox">
                                     <div class="inputBox-one2 ">
-                                        <div class="layui-inline inputWidth" style="margin: 0 auto;">
+                                        <div class="layui-inline inputWidth marginMiddle">
                                             <p>竣工年代</p>
                                             <span class="required-fields">（必填）</span>
-                                            <input type="text" placeholder="" lay-verify="required"  class="batchEditBuildingCompleteYear" name="batchEditBuildingCompleteYear" id="batchEditBuildingCompleteYear"  class="layui-input inputWidth" />
+                                            <input type="text" placeholder="" lay-verify="required"  class="batchEditBuildingCompleteYear inputLarge" name="batchEditBuildingCompleteYear" id="batchEditBuildingCompleteYear"  class="layui-input inputWidth" />
                                         </div>
                                     </div>
                                 </div>
@@ -416,7 +416,7 @@
                                             <div class="layui-inline inputWidth divSingle">
                                                 <p>房间号</p>
                                                 <span>（必填）</span>
-                                                <input style="width:166px !important;" type="text" lay-verify="required" name="roomNo" id="roomNo" placeholder="" class="layui-input inputWidth inputSingleRequiredVerify" />
+                                                <input style="" type="text" lay-verify="required" name="roomNo" id="roomNo" placeholder="" class="layui-input inputWidth inputSingleRequiredVerify" />
                                             </div>
                                             <div class="layui-inline inputWidth divSingle">
                                                 <p>楼层</p>
@@ -762,7 +762,7 @@
             </div>
             <div class="layui-inline" style="    left: 42px;">
                 <p style="visibility:hidden">梯户数</p>
-                <input type="text" placeholder="" style="width: 128px !important;margin-left: -4px;" name="elevatorRoomNumber"   class="layui-input inputWidth" />
+                <input type="text" placeholder="" style="width: 125px !important" name="elevatorRoomNumber"   class="layui-input inputWidth" />
                 <p class="square3">户</p>
             </div>
         </div>
@@ -1054,7 +1054,7 @@
                                         <div class="layui-inline inputWidth">
                                             <p>层高</p>
                                             <div class="inputBoxTwo">
-                                                <input type="text" placeholder="住宅"  class="layui-input inputStyle" id="floorHight" name="floorHight"/>
+                                                <input type="text" placeholder="住宅"  class="layui-input inputStyle inputLarge" id="floorHight" name="floorHight"/>
                                                 <p class="square">米</p>
                                             </div>
                                         </div>

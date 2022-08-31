@@ -189,6 +189,11 @@ body{
     color:red !important;
 }
 
+.marginMiddle{
+    margin-left:  auto;
+    margin-right: auto;
+}
+
 .flexStyle{
     display: flex;
 }

@@ -958,6 +958,8 @@ body {
     width: 166px !important;
 }
 
+
+
 .fhgz .layui-form-select{
     width: 300px !important;
 }
@@ -1015,7 +1017,7 @@ body {
     margin-top: 4px;
     position: absolute;
     top: 35%;
-    left: 100%;
+    left: 124px;
 }
 
 .square2{
@@ -1080,8 +1082,7 @@ body {
     border: 1px solid #E0E0E0;
 }
 .inputBox input:not(.layui-unselect) {
-    /*width: 338px !important;*/
-    width: 254px !important;
+    /*width: 254px !important;*/
     height: 26px !important;
     background: #FFFFFF !important;
     border: 1px solid #E0E0E0 !important;
@@ -1090,7 +1091,19 @@ body {
     margin-top: 5px;
 }
 
+.inputMiddle{
+    width:166px !important;
+}
 
+.inputLarge{
+    width: 254px !important;
+    height: 26px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
+    margin-left: 18px !important;
+    margin-top: 5px;
+}
 
 
 .TwoBtn {
