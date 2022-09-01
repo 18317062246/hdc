@@ -46,9 +46,9 @@ public class APlusController {
     @RequestMapping("/updateBulideing")
     public void updateBulideing() {
         UpdateBuildingAndFloorByHouseAPlusIdRequest request = new UpdateBuildingAndFloorByHouseAPlusIdRequest();
-        request.setHouseAPlusId("182A5E52-9D3A-416C-8A14-63EE4D01894A");
+        request.setHouseAPlusId("DE50B721-9AC8-4BA3-A58E-23AD356FFC2F");
         request.setStairType("电梯");
-        request.setElectricityType("商电");
+        request.setElectricityType("民电");
         request.setWaterType("民水");
         HdcApiDataResult<Boolean> result = iHdcDubboService.updateBuildingAndFloorByHouseAPlusId(request);
         System.out.println("返回结果：" + result.getResultNo() + result.getResult());
