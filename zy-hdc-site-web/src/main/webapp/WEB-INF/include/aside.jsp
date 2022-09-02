@@ -24,6 +24,7 @@
                 </template>
                 <template v-else>
                     <el-tooltip class="item" effect="light" :content="item.navigationName" placement="right">
+                        <div class="el-icon-collection" style="font-size: 18px !important"></div>
                         <div class="menu-title">{{item.navigationName}}</div>
                     </el-tooltip>
                 </template>
