@@ -127,6 +127,7 @@ public class EstatePo implements Serializable {
     /**
      * 楼盘名称
      **/
+    @Compare(value = "楼盘名称")
     public String estateName;
 
     /**
@@ -191,6 +192,7 @@ public class EstatePo implements Serializable {
     /**
      * 供暖类型
      **/
+    @Compare(value = "供暖类型",enumName = "HeatingType")
     public Integer heatingType;
 
     /**
@@ -208,11 +210,13 @@ public class EstatePo implements Serializable {
     /**
      * 建筑面积
      **/
+    @Compare("建筑面积")
     public BigDecimal buildingArea;
 
     /**
      * 产证地址
      **/
+    @Compare("产证地址")
     public String certAddress;
 
     /**
@@ -228,6 +232,7 @@ public class EstatePo implements Serializable {
     /**
      * 房企名称
      **/
+    @Compare("developer")
     public String developer;
     /**
      * 其他房企名称名称
@@ -243,6 +248,7 @@ public class EstatePo implements Serializable {
     /**
      * 物业电话
      **/
+    @Compare("物业电话")
     public String propertyCompanyTel;
 
     /**
@@ -283,11 +289,13 @@ public class EstatePo implements Serializable {
     /**
      * 停车位
      **/
+    @Compare("车位数量")
     public String parkingSpace;
 
     /**
      * 停车费
      **/
+    @Compare("停车费")
     public BigDecimal parkingFee;
 
     /**
@@ -342,6 +350,7 @@ public class EstatePo implements Serializable {
     /**
      * 占地面积
      **/
+    @Compare("占地面积")
     public BigDecimal coverArea;
 
     /**
@@ -576,6 +585,7 @@ public class EstatePo implements Serializable {
     /**
      * 建筑结构
      **/
+    @Compare(value = "建筑结构",enumName = "ArchitecturalStructure")
     public Integer architecturalStructure;
 
 
@@ -638,6 +648,7 @@ public class EstatePo implements Serializable {
     /**
      * 燃气类型
      **/
+    @Compare(value ="燃气类型" ,enumName = "GasType")
     public String gasType;
     /**
      * 创建用户
@@ -685,6 +696,7 @@ public class EstatePo implements Serializable {
     /**
      * 楼盘介绍
      **/
+    @Compare("备注")
     public String estateDESC;
 
     /**
@@ -705,6 +717,7 @@ public class EstatePo implements Serializable {
     /**
      * 楼盘特色
      **/
+    @Compare("楼盘概况")
     public String estateFeature;
 
     /**
@@ -754,6 +767,7 @@ public class EstatePo implements Serializable {
     /**
      * 电梯数量
      **/
+    @Compare("电梯数量")
     public String elevatorNumber;
 
     /**

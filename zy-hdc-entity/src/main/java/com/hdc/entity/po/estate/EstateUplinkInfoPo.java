@@ -1,5 +1,6 @@
 package com.hdc.entity.po.estate;
 
+import com.hdc.entity.constants.Compare;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -26,18 +27,22 @@ public class EstateUplinkInfoPo implements Serializable {
     /**
      * 物业等级
      **/
+    @Compare(value = "物业等级",enumName = "PropertyLevel")
     public Integer propertyLevel;
     /**
      * 商业总层
      **/
+    @Compare("商业总层")
     public Integer businessFloorAll;
     /**
      * 标准层高
      **/
+    @Compare("标准层高")
     public BigDecimal floorHight;
     /**
      * 标准层面积OLUMN
      **/
+    @Compare("标准层面积")
     public BigDecimal floorArea;
     /**
      * 实用率
@@ -50,10 +55,12 @@ public class EstateUplinkInfoPo implements Serializable {
     /**
      * 外墙
      **/
+    @Compare(value = "外墙",enumName = "WallOut")
     public String wallOut;
     /**
      * 电梯品牌
      **/
+    @Compare("电梯品牌")
     public String elevatorBrand;
 
     /**
@@ -67,10 +74,12 @@ public class EstateUplinkInfoPo implements Serializable {
     /**
      * 网络
      **/
+    @Compare("网络")
     public String network;
     /**
      * 可注册公司
      **/
+    @Compare("可注册公司")
     public Boolean isRegisterCompany= false;
     /**
      * 知名公司
@@ -88,14 +97,17 @@ public class EstateUplinkInfoPo implements Serializable {
     /**
      * 空调类型
      **/
+    @Compare(value = "空调类型",enumName = "AirConditioningType")
     public Integer airConditioningType;
 
     /**
      * 空调计费方式
      **/
+    @Compare(value = "空调计费方式",enumName = "AirFeeType")
     public Integer airFeeType;
     /**
      * 空调开放时间
      **/
+    @Compare("空调开放时间")
     public String airConditioningOpenTime;
 }
