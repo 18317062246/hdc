@@ -4,6 +4,7 @@
 <head>
     <jsp:include page="../include/headNew.jsp"/>
     <jsp:include page="../include/common.jsp"/>
+    <jsp:include page="../include/estateframe/managelist.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/css/estateframe/managelist.css" />
     <script type="text/javascript" src="/static/js/estateframe/managelist.js"></script>
 
@@ -156,92 +157,9 @@
 </div>
 
 </body>
-<script>
-    new Vue({
-        el: '#estateFrame',
-        data() {
-            return {
-                pickedIndex: 2,
-                menus: [],
-            }
-        },
 
-        mounted() {
-            getNavigationForAPlus().then(res=>{
-                this.menus =res
-            });
-        },
-        methods: {
-            hoverEven(data) {
-                this.pickedIndex = data;
-                console.log(data)
-            },
-            userLogout() {
-                userLogout();
-            },
-            jumpUrl(navigationName, domainName, menuUrl) {
-                if(navigationName != '楼盘字典') {
-                    // 跳转
-                    window.location.href = domainName+menuUrl
-                } else {
-                    // 跳转
-                    window.location.href = menuUrl
-                }
-            },
-        },
-    })
-</script>
-
-<script type="text/x-jquery-tmpl" id="tdEstateFrameInfoTmpl" length="19">
-            <tr>
-                <td><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">{{= estateName}}</a></td>
-                <td>{{= cityName}}</td>
-                    <td>{{= districtName}}</td>
-                    <td>{{= gscopeName}}</td>
-                    <td>{{= businessDistrictName}}</td>
-                    <td>{{= businessZoneName}}</td>
-
-                    <td>{{= shopDistrictName}}</td>
-                    <td>{{= shopZoneName}}</td>
-                    <td>{{= officeDistrictName}}</td>
-                    <td>{{= officeZoneName}}</td>
-                <td>{{= detailAddress}}</td>
-                <td>{{= propertyUsage}}</td>
-                <td><a  class='edit' target=”_blank” href="/hdc/building/manage/list?estateID={{= estateID}}">{{= buildingNum}}</a></td>
-                <td>{{= roomNum}}</td>
-                <td>{{= isLock}}</td>
-                <td>{{= imgNum}}/{{= houseTypeImgNum}}</td>
-                <td>{{= completeYear}}</td>
-                <td>{{= createTime}}</td>
-                <td  class="nowarp">
-<%--                    <div><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">编辑</a></div>--%>
-                    <div><a target="_blank" class="edit" estateID="{{= estateID}}" gscopeID="{{= gscopeID}}" businessDistrictID="{{= businessDistrictID}}" districtID="{{= districtID}}" onclick="transfer(this)">转移区域</a></div>
-                    <div onclick="deleteEstateFrame(this)" estateID="{{= estateID}}" class="edit">删除</div>
-                </td>
-            </tr>
-</script>
-
-<!-- 转移区域 -->
-<script type="text/x-jquery-tmpl" class="transferHtml">
-                            <form class="layui-form layui-form-pane" action="" class="transferHtmlForm">
-                                <div class="transferTop">
-                                    <div class="flexStyle smallTop">选中的楼盘转移到</div>
-                                    <div class="flexStyle smallTop">
-                                        <p class="pSize smallRight">请选择</p>
-                                        <div class="layui-inline selects-div-slarge"  >
-                                            <select class="selects" name="selectSingleGscope" id="selectSingleGscope" lay-verify="required" lay-filter="selectSingleGscope">
-                                                <option value="">板块</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="smallTop required-fields">
-                                        注意：只能够在所属的当前行政区下变更
-                                    </div>
-                                </div>
-                                <div  class="transferDown">
-                                    <div id="closeBtn" class="cancelAdd">取消</div>
-                                    <div id="saveBtn"  class="submitAdd" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
-                                </div>
-                            </form>
-</script>
+<jsp:include page="../include/vue.jsp">
+    <jsp:param  name="el" value="estateFrame"/>
+    <jsp:param  name="pickedIndex" value="2"/>
+</jsp:include>
 </html>

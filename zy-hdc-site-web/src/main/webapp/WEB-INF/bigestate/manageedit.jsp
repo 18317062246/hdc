@@ -4,6 +4,7 @@
 <head>
     <jsp:include page="../include/headNew.jsp"/>
     <jsp:include page="../include/common.jsp"/>
+    <jsp:include page="../include/estateframe/manageedit.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/css/bigestate/manageedit.css"/>
     <script type="text/javascript" src="/static/js/bigestate/manageedit.js"></script>
 
@@ -180,61 +181,10 @@
     </el-container>
 </div>
 </body>
-<script>
-    new Vue({
-        el: '#bigEstateEdit',
-        data() {
-            return {
-                pickedIndex: 0,
-                menus: [],
-            }
-        },
 
-        mounted() {
-            getNavigationForAPlus().then(res=>{
-                this.menus =res
-            });
-        },
-        methods: {
-            hoverEven(data) {
-                this.pickedIndex = data;
-                console.log(data)
-            },
-            userLogout() {
-                userLogout();
-            },
-            jumpUrl(navigationName, domainName, menuUrl) {
-                if(navigationName != '楼盘字典') {
-                    // 跳转
-                    window.location.href = domainName+menuUrl
-                } else {
-                    // 跳转
-                    window.location.href = menuUrl
-                }
-            },
-        },
-    })
-</script>
+<jsp:include page="../include/vue.jsp">
+    <jsp:param  name="el" value="bigEstateEdit"/>
+    <jsp:param  name="pickedIndex" value="0"/>
+</jsp:include>
 
-<script type="text/x-jquery-tmpl" id="estateAliasTmpl">
-                                    <div class="layui-inline">
-                                        <p id="lableTop">楼盘别名：</p>
-                                        <div class="plusLeft">
-                                            <input type="text" name="estateAlias"   placeholder=""
-                                                   class="estateAlias layui-input block-input"/>
-                                        </div>
-                                        <div class="plus" onclick="reduceEstateAlias(this)" >-</div>
-                                    </div>
-</script>
-
-<script type="text/x-jquery-tmpl" id="estateAddressTmpl">
-                                    <div class="layui-inline">
-                                        <div class="flexStyle"><p id="lableTop">楼盘地址：</p><p id="lableTop" class="required-fields">（必填）</p></div>
-                                        <div class="plusLeft">
-                                        <input type="text" name="detailAddress" id="detailAddress" placeholder="" lay-verify="required"
-                                                class="detailAddress layui-input block-input"/>
-                                        </div>
-                                        <div class="plus" onclick="reduceEstateAddress(this);" >-</div>
-                                    </div>
-</script>
 </html>
