@@ -122,6 +122,10 @@ public class CompareUtils<T> {
                     tv = new BigDecimal(tv).stripTrailingZeros().toPlainString();
                 }
             }
+            if(sn.getFiledType().contains("java.lang.Boolean")){
+                sv = ((Boolean)sn.getFieldValue()).booleanValue() ? "是":"否";
+                tv = ((Boolean)tn.getFieldValue()).booleanValue() ? "是":"否";
+            }
 
             // 只有两者属性值不一致时, 才显示变化情况
             if (!sv.equals(tv)) {

@@ -66,6 +66,7 @@ public class BuildingPo implements Serializable {
     /**
      * 建筑类型
      **/
+    @Compare(value = "建筑类型",enumName = "ArchitectureType")
     public Integer architectureType;
 
     /**
@@ -108,11 +109,13 @@ public class BuildingPo implements Serializable {
     /**
      * 经度
      **/
+    @Compare("经度")
     public Float longitudes = 0f;
 
     /**
      * 纬度
      **/
+    @Compare("纬度")
     public Float latitudes = 0f;
 
     /**

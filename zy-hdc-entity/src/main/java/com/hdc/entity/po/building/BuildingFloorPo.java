@@ -67,6 +67,7 @@ public class BuildingFloorPo implements Serializable {
     /**
      * 物业管理费
      **/
+    @Compare("管理费")
     public String propertyManagementFeeDesc;
     /**
      * 梯数
@@ -75,10 +76,12 @@ public class BuildingFloorPo implements Serializable {
     /**
      * 梯户数
      **/
+    @Compare("梯户数")
     public Integer elevatorRoomNumber;
     /**
      * 层高
      **/
+    @Compare("层高")
     public BigDecimal floorHight;
     /**
      * 楼层面积
@@ -87,10 +90,12 @@ public class BuildingFloorPo implements Serializable {
     /**
      * 空调开放时间
      **/
+    @Compare("空调开放时间")
     public String airConditioningOpenTime;
     /**
      * 空调费
      **/
+    @Compare("空调费")
     public String airFeeDesc;
     /**
      * 楼层描述
@@ -148,5 +153,6 @@ public class BuildingFloorPo implements Serializable {
     /**
      * 空调计费方式
      **/
+    @Compare(value = "空调计费方式",enumName = "AirFeeType")
     public Integer airFeeType;
 }
