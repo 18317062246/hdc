@@ -1,5 +1,5 @@
 #!/bin/bash
-docker build -t zy-hdc-site-web:v$version -f docker/web/Dockerfile .;
+docker build --build-arg SONAR=true -t zy-hdc-site-web:v$version -f docker/web/Dockerfile .;
 docker tag zy-hdc-site-web:v$version harbor.centaline.com.cn/house730/zy-hdc-site-web:v$version;
 docker login --username $username --password-stdin $password https://harbor.centaline.com.cn
 docker push harbor.centaline.com.cn/house730/zy-hdc-site-web:v$version;

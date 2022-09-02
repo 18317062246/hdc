@@ -408,6 +408,12 @@ public class HdcService {
         if (housePo == null) {
             return HdcApiDataResult.Fail(0x00000014, "找不到A+中对应的房间！", false);
         }
+        if (housePo.getFloorID() == null || housePo.getFloorID() ==0) {
+            return HdcApiDataResult.Fail(0x00000015, "找不到房间楼层对应关系！", false);
+        }
+        if (housePo.getBuildingID() == null || housePo.getBuildingID() ==0) {
+            return HdcApiDataResult.Fail(0x00000016, "找不到房间栋座对应关系！", false);
+        }
         if (StringUtils.isEmpty(request.getStairType())) {
             request.setStairType(null);
         }
