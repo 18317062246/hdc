@@ -105,8 +105,7 @@ public class DictionaryController {
                 "hdc.sys-dictionary.centa-net-district.edit," +
                 "hdc.sys-dictionary.geographical-plate.edit," +
                 "hdc.sys-dictionary.geographical-route.edit," +
-                "hdc.sys-dictionary.subway-station.edit," +
-                "hdc.sys-dictionary.estate.edit";
+                "hdc.sys-dictionary.subway-station.edit";
         verifyPermissionsRequest.setCodes(Arrays.asList(codes.split(",")));
         DataResult<HashMap<String, Boolean>> dataResult = authorizedUserDubboService.verifyPermissions(verifyPermissionsRequest);
         model.addAttribute("keyBoxState", webPageConfig.keyBoxState);
