@@ -4,6 +4,7 @@
 <head>
     <jsp:include page="../../include/headNew.jsp"/>
     <jsp:include page="../../include/common.jsp"/>
+    <jsp:include page="../../include/estateframe/village/search.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/css/estateframe/village/search.css" />
     <script type="text/javascript" src="/static/js/estateframe/village/search.js"></script>
 
@@ -66,51 +67,11 @@
 </div>
 
 </body>
-<script>
-    new Vue({
-        el: '#estateFrame',
-        data() {
-            return {
-                pickedIndex: 2,
-                menus: [],
-            }
-        },
 
-        mounted() {
-            getNavigationForAPlus().then(res=>{
-                this.menus =res
-            });
-        },
-        methods: {
-            hoverEven(data) {
-                this.pickedIndex = data;
-                console.log(data)
-            },
-            userLogout() {
-                userLogout();
-            },
-            jumpUrl(navigationName, domainName, menuUrl) {
-                if(navigationName != '楼盘字典') {
-                    // 跳转
-                    window.location.href = domainName+menuUrl
-                } else {
-                    // 跳转
-                    window.location.href = menuUrl
-                }
-            },
-        },
-    })
-</script>
 
-<script type="text/x-jquery-tmpl" id="tdVillageTmpl" length="5">
-            <tr>
-                <td>{{= communityId}}</td>
-                <td>{{= communityName}}</td>
-                <td>{{= address}}</td>
-                <td>{{= mianShangquanName}}</td>
-                <td>{{= mainShangquanDistrictName}}</td>
-            </tr>
-</script>
-
+<jsp:include page="../../include/vue.jsp">
+    <jsp:param  name="el" value="estateFrame"/>
+    <jsp:param  name="pickedIndex" value="2"/>
+</jsp:include>
 
 </html>

@@ -4,6 +4,7 @@
 <head>
     <jsp:include page="../include/headNew.jsp"/>
     <jsp:include page="../include/common.jsp"/>
+    <jsp:include page="../include/bigestate/managelist.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/css/bigestate/managelist.css" />
     <script type="text/javascript" src="/static/js/bigestate/managelist.js"></script>
 
@@ -151,74 +152,9 @@
 
 
 </body>
-<script>
-    new Vue({
-        el: '#bigEstate',
-        data() {
-            return {
-                pickedIndex: 0,
-                menus: [],
-            }
-        },
-
-        mounted() {
-            getNavigationForAPlus().then(res=>{
-                this.menus =res
-            });
-        },
-        methods: {
-            hoverEven(data) {
-                this.pickedIndex = data;
-                console.log(data)
-            },
-            userLogout() {
-                userLogout();
-            },
-            jumpUrl(navigationName, domainName, menuUrl) {
-                if(navigationName != '楼盘字典') {
-                    // 跳转
-                    window.location.href = domainName+menuUrl
-                } else {
-                    // 跳转
-                    window.location.href = menuUrl
-                }
-            },
-        },
-    })
-</script>
-
-<script type="text/x-jquery-tmpl" id="tdCommunityInfoTmpl" length="18">
-
-                <tr>
-                    <td class="checkFirst">
-                        <input type="checkbox" name="cbxChoose" lay-skin="primary" estateid="{{= estateID}}" class="cbxChoose" " lay-filter="cbxChoose">
-                        <div class="layui-unselect layui-form-checkbox"   lay-skin="primary">
-                            <i class="layui-icon layui-icon-ok"></i>
-                        </div>
-                    </td>
-                    <td><a target="_blank" class='edit hdcestate-bigmanageredit' href="edit?estateID={{= estateID}}">{{= estateName}}</a></td>
-                    <td>{{= cityName}}</td>
-                    <td>{{= districtName}}</td>
-                    <td>{{= gscopeName}}</td>
-                    <td>{{= businessDistrictName}}</td>
-                    <td>{{= businessZoneName}}</td>
-
-                    <td>{{= shopDistrictName}}</td>
-                    <td>{{= shopZoneName}}</td>
-                    <td>{{= officeDistrictName}}</td>
-                    <td>{{= officeZoneName}}</td>
-
-                    <td>{{= detailAddress}}</td>
-                    <td><a class='edit navhdcestateframe' target="_blank" href="/hdc/estateframe/manage/list?estateID={{= estateID}}">{{= estateNum}}</a></td>
-                    <td>{{= buildingNum}}</td>
-                    <td>{{= houseNum}}</td>
-                    <td>{{= createTime}}</td>
-                    <td>{{= updateTime}}</td>
-                    <td>{{= updateUserName}}</td>
-<%--                    <td  class="nowarp">
-                        <div><a target="_blank" class='edit' href="edit?estateID={{= estateID}}">编辑</a></div>
-                    </td>--%>
-                </tr>
-    </script>
+<jsp:include page="../include/vue.jsp">
+    <jsp:param  name="el" value="bigEstate"/>
+    <jsp:param  name="pickedIndex" value="0"/>
+</jsp:include>
 
 </html>

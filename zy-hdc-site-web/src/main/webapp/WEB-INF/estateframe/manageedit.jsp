@@ -4,6 +4,7 @@
 <head>
     <jsp:include page="../include/headNew.jsp"/>
     <jsp:include page="../include/common.jsp"/>
+    <jsp:include page="../include/estateframe/manageedit.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/css/estateframe/manageedit.css"/>
     <script type="text/javascript" src="/static/js/estateframe/manageedit.js"></script>
 
@@ -250,57 +251,9 @@
 </div>
 
 </body>
-<script>
-    new Vue({
-        el: '#estateframeEdit',
-        data() {
-            return {
-                pickedIndex: 0,
-                menus: [],
-            }
-        },
 
-        mounted() {
-            getNavigationForAPlus().then(res=>{
-                this.menus =res
-            });
-        },
-        methods: {
-            hoverEven(data) {
-                this.pickedIndex = data;
-                console.log(data)
-            },
-            userLogout() {
-                userLogout();
-            },
-            jumpUrl(navigationName, domainName, menuUrl) {
-                if(navigationName != '楼盘字典') {
-                    // 跳转
-                    window.location.href = domainName+menuUrl
-                } else {
-                    // 跳转
-                    window.location.href = menuUrl
-                }
-            },
-        },
-    })
-</script>
-
-<script type="text/x-jquery-tmpl" id="estateAliasTmpl">
-                                    <div class="layui-inline">
-                                        <p id="lableTop">楼盘别名：</p>
-                                        <div class="plusLeft">
-                                            <input type="text" name="estateAlias"   placeholder=""
-                                                   class="estateAlias layui-input block-input"/>
-                                        </div>
-                                        <div class="plus" onclick="reduceEstateAlias(this)" >-</div>
-                                    </div>
-</script>
-
-<script type="text/x-jquery-tmpl" id="portConfigurationTmpl">
-                                <div class="layui-inline marginRight">
-                                    <p>{{= enumItemName}}</p>
-                                    <input id="portConfiguration{{= enumItemID}}" value="{{= value}}" name="portConfiguration{{= enumItemID}}" type="text" placeholder="" class="layui-input inputWidth"/>
-                                </div>
-</script>
+<jsp:include page="../include/vue.jsp">
+    <jsp:param  name="el" value="estateframeEdit"/>
+    <jsp:param  name="pickedIndex" value="0"/>
+</jsp:include>
 </html>
