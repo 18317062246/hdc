@@ -41,4 +41,6 @@ public interface StationMapper {
      * 检查是否重复
      */
     Integer checkStationNameRequest(@Param("lineId") Integer lineId,@Param("stationId") Integer stationId,@Param("stationName") String stationName);
+
+    List<StationPo> getByIds(@Param("idList") List<Integer> idList);
 }
