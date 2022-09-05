@@ -7,10 +7,7 @@ import com.hdc.entity.enums.FunctionModuleEnum;
 import com.hdc.entity.enums.MarketLevelEnum;
 import com.hdc.entity.enums.OperationItemEnum;
 import com.hdc.entity.enums.OpertionTypeEnum;
-import com.hdc.entity.po.building.BatchLockBuildingPo;
-import com.hdc.entity.po.building.BuildingPo;
-import com.hdc.entity.po.building.BuildingSchoolPo;
-import com.hdc.entity.po.building.IsInheritUpdateBuildingPo;
+import com.hdc.entity.po.building.*;
 import com.hdc.entity.po.criteria.BuildingByEstatePeerCompanyCriteria;
 import com.hdc.entity.po.criteria.BuildingCriteria;
 import com.hdc.entity.po.estate.EstatePo;
@@ -144,6 +141,11 @@ public class BuildingService {
             houseDao.lockHouseByBuildingId(building.getBuildingID());
         }
         building.setEstateID(oldBuilding.getEstateID());
+        // 获取变更日志
+        StringBuilder logDetailBuilder = new StringBuilder(400);
+        logDetailBuilder.append(String.format("%s-%s栋座信息变更。", estate.getEstateCode(), estate.getEstateName()));
+        this.getChangeLog(building,oldBuilding,logDetailBuilder);
+
         Integer result = buildingDao.updateById(building);
         if (result > -1) {
             if (building.getUplinkInfo() != null) {
@@ -154,11 +156,8 @@ public class BuildingService {
                     buildingUplinkInfoDao.insert(building.getUplinkInfo());
                 }
             }
-            StringBuilder logDetailBuilder = new StringBuilder(400);
-            logDetailBuilder.append(String.format("%s-%s栋座信息变更为。", estate.getEstateCode(), estate.getEstateName()));
-            this.getChangeLog(building,oldBuilding,logDetailBuilder);
-            String logDetail = logDetailBuilder.toString();
-            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logDetail);
+
+            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logDetailBuilder.toString());
         }
         return result > -1;
     }
@@ -173,7 +172,12 @@ public class BuildingService {
         // 进行数据比较
         String result = compareUtils.compare(oldBuilding, building);
         logDetailBuilder.append(result);
+        // 栋座地址
+        BuildingUplinkInfoPo oldBuildingUplinkInfo = buildingUplinkInfoDao.getByBuildingId(building.getBuildingID());
+        String buildingUplinkInfoLog= new CompareUtils<BuildingUplinkInfoPo>().compare(oldBuildingUplinkInfo,building.getUplinkInfo());
+        logDetailBuilder.append(buildingUplinkInfoLog);
     }
+
 
     /**
      * 根据栋座id 获取栋座信息

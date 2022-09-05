@@ -37,6 +37,7 @@ public class BuildingPo implements Serializable {
     /**
      * 栋座产权名
      **/
+    @Compare("栋座产证名")
     public String certName;
 
     /**
@@ -51,6 +52,7 @@ public class BuildingPo implements Serializable {
     /**
      * 栋座类型
      **/
+    @Compare(value = "栋座类型",enumName = "BuildingType")
     public Integer buildingType;
 
     /**
@@ -89,16 +91,19 @@ public class BuildingPo implements Serializable {
     /**
      * 电梯数
      **/
+    @Compare("电梯数")
     public Integer elevatorNumber;
 
     /**
      * 电梯对应的户数
      **/
+    @Compare("电梯对应的户数")
     public Integer elevatorRoomNumber;
 
     /**
      * 总层数
      **/
+    @Compare("总层数")
     public Integer totalFloors;
 
     /**
@@ -123,6 +128,7 @@ public class BuildingPo implements Serializable {
      **/
     @DateTimeFormat(pattern = JwtConstants.DATE_YEAR_FORMAT)
     @JsonFormat(pattern = JwtConstants.DATE_YEAR_FORMAT, timezone = "Asia/Shanghai")
+    @Compare(value = "竣工年份",pattern = JwtConstants.DATE_YEAR_FORMAT)
     public Date completeYear;
 
     /**
@@ -144,6 +150,7 @@ public class BuildingPo implements Serializable {
     /**
      * 起始层
      **/
+    @Compare("起始层")
     public Integer startFloor;
 
     /**

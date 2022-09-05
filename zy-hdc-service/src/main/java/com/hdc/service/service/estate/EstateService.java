@@ -22,6 +22,7 @@ import com.hdc.entity.po.criteria.StationCriteria;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.estate.*;
 import com.hdc.entity.po.house.HouseTypeImgPo;
+import com.hdc.entity.vo.EstateFrameDetailView;
 import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.dao.baseInfo.*;
 import com.hdc.service.dao.estate.BuildingDao;
@@ -1046,6 +1047,7 @@ public class EstateService {
      * @return void
      **/
     private void getChangeLog(EstatePo newEstate,EstatePo oldEstate,StringBuilder logDetailBuilder){
+        Integer estateID = newEstate.getEstateID();
         DistrictPo district = districtDao.getById(oldEstate.getDistrictID());
         BusinessZonePo zone = zoneDao.getById(oldEstate.getZoneID());
         GscopePo gscope = gscopeDao.getById(oldEstate.getGscopeID());
@@ -1151,6 +1153,74 @@ public class EstateService {
             }
             logDetailBuilder.append(String.format("写字楼片区%s变更为%s。", oldName, newName));
         }
+        // 物业用途
+        List<EnumItemPo> oldPropertyUsages =  estateDao.getPropertyUsagesByEstateId(estateID);
+        // 转成List<String> 进行对比
+        List<String> oldPropertyUsagesStr = oldPropertyUsages.stream().map(EnumItemPo::getItemName).collect(Collectors.toList());
+
+        List<EnumItemPo> newPropertyUsages = newEstate.getPropertyUsages();
+        // 转成List<String> 进行对比
+        List<String> newPropertyUsagesStr = newPropertyUsages.stream().map(EnumItemPo::getItemName).collect(Collectors.toList());
+        if(!CollectionUtil.isEqualList(oldPropertyUsagesStr,newPropertyUsagesStr)){
+            logDetailBuilder.append(String.format("物业用途由%s变更为%s。", oldPropertyUsagesStr.toString(), newPropertyUsagesStr.toString()));
+        }
+
+        //  行家对应楼盘+端口房源
+        List<EstatePeerCompanyEstatePo> oldPeerCompanyByEstates = estateDao.getPeerCompanyByEstateId(estateID);
+        // 行家对应楼盘
+        String oldEstateExpert ="";
+        // 端口房源集合
+        List<EstatePeerCompanyEstatePo> oldPortConfigurationlist=new ArrayList<>();
+        if(CollectionUtil.isNotEmpty(oldPeerCompanyByEstates)){
+            for (EstatePeerCompanyEstatePo estatePeerCompanyEstatePo : oldPeerCompanyByEstates){
+                if("链家".equals(estatePeerCompanyEstatePo.getItemName())){
+                    oldEstateExpert=estatePeerCompanyEstatePo.getPeerEstate();
+                }
+                else {
+                    oldPortConfigurationlist.add(estatePeerCompanyEstatePo);
+                }
+            }
+        }
+
+        List<EstatePeerCompanyEstatePo> newPeerCompanyEstates = newEstate.getEstatePeerCompanyEstates();
+        // 行家对应楼盘
+        String newEstateExpert ="";
+        // 端口房源集合
+        List<EstatePeerCompanyEstatePo> newPortConfigurationlist=new ArrayList<>();
+        if(CollectionUtil.isNotEmpty(newPeerCompanyEstates)){
+            for (EstatePeerCompanyEstatePo estatePeerCompanyEstatePo : newPeerCompanyEstates){
+                if("链家".equals(estatePeerCompanyEstatePo.getItemName())){
+                    newEstateExpert=estatePeerCompanyEstatePo.getPeerEstate();
+                }
+                else {
+                    newPortConfigurationlist.add(estatePeerCompanyEstatePo);
+                }
+            }
+        }
+        // 行家对应楼盘日志
+        if(!newEstateExpert.equals(oldEstateExpert)){
+            logDetailBuilder.append(String.format("行家对应楼盘由%s变更为%s。", oldEstateExpert,newEstateExpert));
+        }
+        // 端口房源名称日志
+        if(CollectionUtil.isNotEmpty(newPortConfigurationlist)){
+            for (EstatePeerCompanyEstatePo newPortConfiguration : newPortConfigurationlist) {
+                String newPeerEstate = newPortConfiguration.getPeerEstate();
+                String oldPeerEstate = "";
+
+                if(CollectionUtil.isNotEmpty(oldPortConfigurationlist)){
+                    for (EstatePeerCompanyEstatePo oldPortConfiguration : oldPortConfigurationlist) {
+                        if(newPortConfiguration.getEnumItemID().equals(oldPortConfiguration.getEnumItemID())){
+                            oldPeerEstate =  oldPortConfiguration.getPeerEstate();
+                            continue;
+                        }
+                    }
+                }
+                if(!newPeerEstate.equals(oldPeerEstate)){
+                    logDetailBuilder.append(String.format("%s端口房源名称由%s变更为%s。", newPortConfiguration.getItemName(),oldPeerEstate,newPeerEstate));
+                }
+            }
+        }
+
 
         // 进行数据比较
         String result = compareUtils.compare(oldEstate, newEstate);
