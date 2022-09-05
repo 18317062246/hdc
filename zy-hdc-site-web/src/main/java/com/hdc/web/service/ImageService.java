@@ -7,8 +7,10 @@ import com.hdc.web.config.UploadFileConfig;
 import com.hdc.web.utils.RestTemplateUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.jasper.tagplugins.jstl.core.If;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.ObjectUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.imageio.ImageIO;
@@ -46,8 +48,11 @@ public class ImageService {
             e.printStackTrace();
         }
         if (file != null && file.getBytes().length > 0) {
-            String originalFilename = file.getOriginalFilename() == null ? "" : file.getOriginalFilename();
-            String suffix = originalFilename.substring(originalFilename.lastIndexOf(".")).toLowerCase();
+            String originalFilename = file.getOriginalFilename();
+            String suffix = "";
+            if (!ObjectUtils.isEmpty(originalFilename)) {
+                suffix = originalFilename.substring(originalFilename.lastIndexOf(".")).toLowerCase();
+            }
             String[] imgSuffix = {".jpg", ".jpeg", ".png"};
 
             if (!ArrayUtils.contains(imgSuffix, suffix)) {
@@ -58,14 +63,15 @@ public class ImageService {
                 return DataResult.Fail(ResultCode.Fail.getCode(), "图片大小不能大于" + uploadFileConfig.getImageMaxSize() / 1024 / 1024 + "M!");
             }
 
-            if (imageIO.getWidth() < uploadFileConfig.getImageMinWidth()) {
-                return DataResult.Fail(ResultCode.Fail.getCode(), "图片宽度不能小于" + uploadFileConfig.getImageMinWidth() + "px!");
-            }
+            if (!ObjectUtils.isEmpty(imageIO)) {
+                if (imageIO.getWidth() < uploadFileConfig.getImageMinWidth()) {
+                    return DataResult.Fail(ResultCode.Fail.getCode(), "图片宽度不能小于" + uploadFileConfig.getImageMinWidth() + "px!");
+                }
 
-            if (imageIO.getHeight() < uploadFileConfig.getImageMinHeight()) {
-                return DataResult.Fail(ResultCode.Fail.getCode(), "图片高度不能小于" + uploadFileConfig.getImageMinHeight() + "px!");
+                if (imageIO.getHeight() < uploadFileConfig.getImageMinHeight()) {
+                    return DataResult.Fail(ResultCode.Fail.getCode(), "图片高度不能小于" + uploadFileConfig.getImageMinHeight() + "px!");
+                }
             }
-
             String filePath = restTemplateUtils.uploadFile(uploadFileConfig.getUploadPath(), file);
             if (StringUtils.isEmpty(filePath)) {
                 return DataResult.Fail(ResultCode.Fail.getCode(), "上传异常");

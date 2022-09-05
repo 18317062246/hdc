@@ -62,7 +62,7 @@ public class APermissionService {
         var1.setCorporationKeyId(userPo.getCorporationKeyId());
         log.info("获取权限verifyPermissions接口参数：{}", JSON.toJSON(var1));
         SecurityCenterDataResult<List<CheckPermissionResultDto>> result = permissionService.verifyPermissions(var1);
-        if (result == null || result.getFlag() == false || CollectionUtils.isEmpty(result.getData())) {
+        if (result.getFlag() == false || CollectionUtils.isEmpty(result.getData())) {
             log.error("verifyPermissions接口错误信息：{}", result.getErrorMessage());
             return false;
         }
@@ -93,7 +93,7 @@ public class APermissionService {
         var1.setPermissionCodes(codes);
         var1.setCorporationKeyId(userPo.getCorporationKeyId());
         SecurityCenterDataResult<List<CheckPermissionResultDto>> result = permissionService.verifyPermissions(var1);
-        if (result == null || result.getFlag() == false || CollectionUtils.isEmpty(result.getData())) {
+        if (result.getFlag() == false || CollectionUtils.isEmpty(result.getData())) {
             log.error("verifyPermissions接口错误信息：{}", result.getErrorMessage());
             codes.forEach(x -> {
                 resultMap.put(x, false);

@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 
 /**
  * 工商铺战区Service
@@ -85,7 +86,7 @@ public class ShopDistrictService {
         ShopDistrictPo shopDistrictPo = shopDistrictDao.getById(request.getModel().getShopDistrictID());
 
         StringBuilder operationLogContent = new StringBuilder();
-        if (shopDistrictPo.getShopDistrictName() != shopDistrictInDb.getShopDistrictName()) {
+        if (!Objects.equals(shopDistrictPo.getShopDistrictName(), shopDistrictInDb.getShopDistrictName())) {
             operationLogContent.append("工商铺战区名称由" + shopDistrictInDb.getShopDistrictName() + "变更为" + shopDistrictPo.getShopDistrictName());
         }
         if (operationLogContent.toString().length() > 0) {

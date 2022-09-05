@@ -18,9 +18,9 @@ public class CaffeineCacheConfig {
         //Caffeine配置
         Caffeine<Object, Object> caffeine = Caffeine.newBuilder()
                 //最后一次写入后经过固定时间过期 10分钟
-                .expireAfterWrite(60 * 10, TimeUnit.SECONDS)
+                .expireAfterWrite(60L * 10L, TimeUnit.SECONDS)
                 //maximumSize=[long]: 缓存的最大条数
-                .maximumSize(10000);
+                .maximumSize(10000L);
         cacheManager.setCaffeine(caffeine);
         return cacheManager;
     }

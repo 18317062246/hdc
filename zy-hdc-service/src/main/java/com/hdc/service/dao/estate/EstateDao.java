@@ -313,8 +313,10 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
             if (CollectionUtils.isEmpty(building)) {
                 return "找不到栋座：" + po.getBuildingName();
             }
-            if (building.get(0).getTotalFloors().equals(po.getFloorAll())) {
-                return "栋座名称为：" + po.getBuildingName() + "总楼层为：" + building.get(0).getTotalFloors() + "导入为：" + po.getFloorAll() + "错误";
+            int totalFloors = building.get(0).getTotalFloors();
+            String floorAll = po.getFloorAll();
+            if (Objects.equals(totalFloors, floorAll)) {
+                return "栋座名称为：" + po.getBuildingName() + "总楼层为：" + totalFloors + "导入为：" + floorAll + "错误";
             }
         }
         return null;
@@ -460,7 +462,8 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
             } else {
                 buildingId = building.getBuildingID();
                 //修改栋座不一致
-                if (building.getTotalFloors() != floorAll && !buildingFloor.containsKey(building.getBuildingID())) {
+
+                if (!Objects.equals(building.getTotalFloors(), floorAll) && !buildingFloor.containsKey(building.getBuildingID())) {
                     buildingFloor.put(building.getBuildingID(), floorAll);
                 }
                 Long finalBuildingId = buildingId;

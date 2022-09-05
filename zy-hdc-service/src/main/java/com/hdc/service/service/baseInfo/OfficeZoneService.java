@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 
 /**
  * 写字楼片区Service
@@ -73,7 +74,7 @@ public class OfficeZoneService {
         OfficeZonePo officeZone = officeZoneDao.getById(request.getModel().getOfficeZoneID());
 
         StringBuilder operationLogContent = new StringBuilder();
-        if (officeZone.getOfficeZoneName() != officeZoneInDb.getOfficeZoneName()) {
+        if (!Objects.equals(officeZone.getOfficeZoneName(), officeZoneInDb.getOfficeZoneName())) {
             operationLogContent.append("写字楼片区名称由" + officeZoneInDb.getOfficeZoneName() + "变更为" + officeZone.getOfficeZoneName());
         }
         if (!officeZone.getOfficeDistrictID().equals(officeZoneInDb.getOfficeDistrictID())) {

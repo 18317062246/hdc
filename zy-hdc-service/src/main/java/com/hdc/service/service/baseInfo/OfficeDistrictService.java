@@ -18,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 
 /**
  * 写字楼战区Service
@@ -86,7 +87,7 @@ public class OfficeDistrictService {
         OfficeDistrictPo officeDistrictPo = officeDistrictDao.getById(request.getModel().getOfficeDistrictID());
 
         StringBuilder operationLogContent = new StringBuilder();
-        if (officeDistrictPo.getOfficeDistrictName() != officeDistrictInDb.getOfficeDistrictName()) {
+        if (!Objects.equals(officeDistrictPo.getOfficeDistrictName(), officeDistrictInDb.getOfficeDistrictName())) {
             operationLogContent.append("写字楼战区名称由" + officeDistrictInDb.getOfficeDistrictName() + "变更为" + officeDistrictPo.getOfficeDistrictName());
         }
         if (operationLogContent.toString().length() > 0) {

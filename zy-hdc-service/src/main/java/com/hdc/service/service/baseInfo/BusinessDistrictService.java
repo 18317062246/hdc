@@ -17,6 +17,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 
 /**
  * 住宅战区Service
@@ -86,7 +87,7 @@ public class BusinessDistrictService {
         BusinessDistrictPo businessDistrictPo = businessDistrictDao.getById(request.getModel().getBusinessDistrictID());
 
         StringBuilder operationLogContent = new StringBuilder();
-        if (businessDistrictPo.getBusinessDistrictName() != businessDistrictInDb.getBusinessDistrictName()) {
+        if (!Objects.equals(businessDistrictPo.getBusinessDistrictName(), businessDistrictInDb.getBusinessDistrictName())) {
             operationLogContent.append("住宅战区名称由" + businessDistrictInDb.getBusinessDistrictName() + "变更为" + businessDistrictPo.getBusinessDistrictName());
         }
         if (operationLogContent.toString().length() > 0) {

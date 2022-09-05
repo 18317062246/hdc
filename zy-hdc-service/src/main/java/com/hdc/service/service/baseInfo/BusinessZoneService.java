@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 
 /**
  * 住宅片区Service
@@ -71,10 +72,10 @@ public class BusinessZoneService {
         BusinessZonePo businessZone = businessZoneDao.getById(request.getModel().getZoneID());
 
         StringBuilder operationLogContent = new StringBuilder();
-        if (businessZone.getZoneName() != businessZoneInDb.getZoneName()) {
+        if (!Objects.equals(businessZone.getZoneName(), businessZoneInDb.getZoneName())) {
             operationLogContent.append("住宅片区名称由" + businessZoneInDb.getZoneName() + "变更为" + businessZone.getZoneName());
         }
-        if (businessZone.getBusinessDistrictID() != businessZoneInDb.getBusinessDistrictID()) {
+        if (!Objects.equals(businessZone.getBusinessDistrictID(), businessZoneInDb.getBusinessDistrictID())) {
             operationLogContent.append("住宅战区由" + businessZoneInDb.getBusinessDistrictName() + "变更为" + businessZone.getBusinessDistrictName() + "。");
         }
         if (operationLogContent.toString().length() > 0) {

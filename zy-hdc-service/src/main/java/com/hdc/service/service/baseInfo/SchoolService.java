@@ -21,6 +21,7 @@ import org.springframework.util.CollectionUtils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 /**
@@ -110,7 +111,7 @@ public class SchoolService {
             });
             schoolDao.addOrUpdateSchoolImage(schoolImagePos);
         }
-        if (school.schoolName != schoolInDB.schoolName && result > 0) {
+        if (!Objects.equals(school.schoolName, schoolInDB.schoolName) && result > 0) {
             operationLogService.insert(FunctionModuleEnum.SchoolManager, OperationItemEnum.School, OpertionTypeEnum.Change, String.format("学校名称由%s变更为%s。", schoolInDB.getSchoolName(), school.getSchoolName()));
         }
         return result > 0;

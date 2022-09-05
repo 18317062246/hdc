@@ -647,7 +647,7 @@ public class EstateService {
         EstateCriteria estateCriteria = new EstateCriteria();
         estateCriteria.setEstateIDs(request.getEstateIds());
         List<EstatePo> estateDbs = estateDao.searchByEstateCode(estateCriteria);
-        estateDbs = estateDbs.stream().filter((x) -> !x.getMarketLevel().equals(2)).collect(Collectors.toList());
+        estateDbs = estateDbs.stream().filter((x) -> !Objects.equals(x.getMarketLevel(),2)).collect(Collectors.toList());
         if (CollectionUtils.isEmpty(estateDbs)) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
@@ -660,7 +660,7 @@ public class EstateService {
             });
             operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Change, logs);
         }
-        return result == null ? false : true;
+        return CollectionUtils.isEmpty(result) ? false : true;
     }
 
 
