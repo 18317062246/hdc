@@ -46,7 +46,8 @@ public class ImageService {
             e.printStackTrace();
         }
         if (file != null && file.getBytes().length > 0) {
-            String suffix = file.getOriginalFilename().substring(file.getOriginalFilename().lastIndexOf(".")).toLowerCase();
+            String originalFilename = file.getOriginalFilename() == null ? "" : file.getOriginalFilename();
+            String suffix = originalFilename.substring(originalFilename.lastIndexOf(".")).toLowerCase();
             String[] imgSuffix = {".jpg", ".jpeg", ".png"};
 
             if (!ArrayUtils.contains(imgSuffix, suffix)) {

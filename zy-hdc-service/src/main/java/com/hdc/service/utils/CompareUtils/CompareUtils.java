@@ -1,6 +1,8 @@
 package com.hdc.service.utils.CompareUtils;
 import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.date.DateUtil;
 import com.hdc.entity.constants.Compare;
+import com.hdc.entity.constants.JwtConstants;
 import com.hdc.service.dao.baseInfo.EnumItemDao;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -122,7 +124,20 @@ public class CompareUtils<T> {
                     tv = new BigDecimal(tv).stripTrailingZeros().toPlainString();
                 }
             }
-
+            // Boolean类型处理
+            if(sn.getFiledType().contains("java.lang.Boolean")){
+                sv = ((Boolean)sn.getFieldValue()).booleanValue() ? "是":"否";
+                tv = ((Boolean)tn.getFieldValue()).booleanValue() ? "是":"否";
+            }
+            // Date类型处理
+            if(sn.getFiledType().contains("java.util.Date")){
+                if(StringUtils.isNotBlank(sv) && StringUtils.isNotBlank(sn.getPattern())){
+                    sv = DateUtil.format((Date)sn.getFieldValue(), JwtConstants.DATE_YEAR_FORMAT);
+                }
+                if(StringUtils.isNotBlank(tv)&& StringUtils.isNotBlank(tn.getPattern())){
+                    tv = DateUtil.format((Date)tn.getFieldValue(), JwtConstants.DATE_YEAR_FORMAT);
+                }
+            }
             // 只有两者属性值不一致时, 才显示变化情况
             if (!sv.equals(tv)) {
                 // 如果注解中配置了字典名，则需要获取对应得字典值
@@ -168,6 +183,9 @@ public class CompareUtils<T> {
                 }
                 String type = field.getGenericType().toString();
                 node.setFiledType(type);
+                // 时间格式
+                String pattern = compareAnnotation.pattern();
+                node.setPattern(pattern);
                 map.put(field.getName(), node);
             } catch (IllegalArgumentException | IllegalAccessException e) {
                 e.printStackTrace();
