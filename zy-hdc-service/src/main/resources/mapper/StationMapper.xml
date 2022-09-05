@@ -93,4 +93,13 @@
 		      @OperationType = 'DELETE',
           @StationIDs = @IDs
     </delete>
+     <!-- 根据多个id 批量获取数据  不判断删除标志 -->
+    <select id="getByIds" parameterType="List" resultType="com.hdc.entity.po.baseInfo.StationPo">
+        <include refid="selectFromStation"/>
+        WHERE S.StationID in
+        <foreach collection="idList" item="id" index="index" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+
+    </select>
 </mapper>

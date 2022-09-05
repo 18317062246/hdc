@@ -212,6 +212,38 @@ public class EstateService {
         } else if (!(estate.getIsLock() != null && !estate.getIsLock() ) && (oldEstate.getIsLock() != null && oldEstate.getIsLock())) {
             logDetail3 = String.format("解锁%s-%s。", estate.getEstateCode(), estate.getEstateName());
         }
+        // 记录地铁站点变更信息
+        List<Integer> stationIds = estate.getStationIds();
+        if(CollectionUtil.isNotEmpty(stationIds)){
+            List<EstateStationPo> estateStationPos = estateDao.getEstateStationByEstateId(estate.getEstateID());
+            List<Integer> collect = estateStationPos.stream().map(EstateStationPo::getStationID).collect(Collectors.toList());
+            // 取差集  新与旧的差集 （新增的站点）
+            List<Integer> addList = stationIds.stream().filter(item -> !collect.contains(item)).collect(Collectors.toList());
+            // // 取差集  旧与新的差集 （删除的站点）
+            List<Integer> dellist = collect.stream().filter(item -> !stationIds.contains(item)).collect(Collectors.toList());
+            StringBuilder stationLog = new StringBuilder(200);
+            //新增日志
+            if(CollectionUtil.isNotEmpty(addList)){
+                List<StationPo> addStations = stationDao.getByIds(addList);
+                addStations.forEach(addStation->{
+                    stationLog.append(String.format("新增地铁线路%s、站点%s。",addStation.getLineName(),addStation.getStationName()));
+
+                });
+            }
+            // 删除日志
+            if(CollectionUtil.isNotEmpty(dellist)){
+                List<StationPo> delStations  = stationDao.getByIds(dellist);
+                delStations.forEach(delStation->{
+                    stationLog.append(String.format("删除地铁线路%s、站点%s。",delStation.getLineName(),delStation.getStationName()));
+
+                });
+
+            }
+            if(StringUtils.isNotBlank(stationLog.toString())){
+                operationLogService.insert("EstateFrame".equals(request.getModel().getOperationSource()) ? FunctionModuleEnum.EstateFrame : FunctionModuleEnum.EstateManager
+                        , OperationItemEnum.Station, OpertionTypeEnum.Edit, String.format("楼盘%s--%s-%s",estate.getEstateCode(), estate.getEstateName(),stationLog.toString()));
+            }
+        }
 
         Integer result = 0;
         try {
@@ -238,9 +270,14 @@ public class EstateService {
             Integer infoCount = estateUplinkInfoDao.getCountByEstateId(estate.getEstateID());
             String logUplinkInfoDetail = "";
             if (infoCount > 0) {
-                result = estateUplinkInfoDao.updateById(request.getModel().getUplinkInfo());
-                logUplinkInfoDetail = String.format("修改楼盘附加工商写字楼信息%s。",
-                        estate.getEstateCode());
+                EstateUplinkInfoPo newUplinkInfo = request.getModel().getUplinkInfo();
+                EstateUplinkInfoPo oldEstateUplinkInfoPo = estateUplinkInfoDao.getByEstateId(oldEstate.getEstateID());
+
+                result = estateUplinkInfoDao.updateById(newUplinkInfo);
+                // 楼盘基础设施比较
+                String UplinkInfoResult = estateUplinkInfoPocompareUtils.compare(oldEstateUplinkInfoPo, newUplinkInfo);
+                logUplinkInfoDetail = String.format("%s修改楼盘附加工商写字楼信息。%s",
+                        estate.getEstateCode(),UplinkInfoResult);
             } else {
                 EstateUplinkInfoPo estateUplinkInfoPo = estateUplinkInfoDao.insert(request.getModel().getUplinkInfo());
                 logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息%s。",
@@ -249,17 +286,7 @@ public class EstateService {
             operationLogService.insert("EstateFrame".equals(request.getModel().getOperationSource()) ? FunctionModuleEnum.EstateFrame : FunctionModuleEnum.EstateManager
                     , OperationItemEnum.Estate, OpertionTypeEnum.Add, logUplinkInfoDetail);
         }
-        // 记录地铁站点变更信息
-        List<Integer> stationIds = estate.getStationIds();
-        if(CollectionUtil.isNotEmpty(stationIds)){
-            List<EstateStationPo> estateStationPos = estateDao.getEstateStationByEstateId(estate.getEstateID());
-            List<Integer> collect = estateStationPos.stream().map(EstateStationPo::getStationID).collect(Collectors.toList());
-            if(!CollectionUtil.isEqualList(collect,stationIds)){
-               String stationLog=  String.format("楼盘%s--%s修改地铁线路。修改%s为%s",estate.getEstateCode(), estate.getEstateName(),CollectionUtil.isNotEmpty(collect)? collect.toString():"",stationIds.toString());
-                operationLogService.insert("EstateFrame".equals(request.getModel().getOperationSource()) ? FunctionModuleEnum.EstateFrame : FunctionModuleEnum.EstateManager
-                        , OperationItemEnum.Station, OpertionTypeEnum.Edit, stationLog);
-            }
-        }
+
 
         return result > 0;
     }
@@ -1128,9 +1155,7 @@ public class EstateService {
         // 进行数据比较
         String result = compareUtils.compare(oldEstate, newEstate);
         logDetailBuilder.append(result);
-        EstateUplinkInfoPo oldEstateUplinkInfoPo = estateUplinkInfoDao.getByEstateId(oldEstate.getEstateID());
-        // 楼盘基础设施比较
-        String UplinkInfoResult = estateUplinkInfoPocompareUtils.compare(oldEstateUplinkInfoPo, newEstate.getUplinkInfo());
-        logDetailBuilder.append(UplinkInfoResult);
+
+
     }
 }

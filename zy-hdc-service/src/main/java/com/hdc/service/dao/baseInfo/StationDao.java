@@ -83,4 +83,10 @@ public class StationDao implements IBaseDao<StationPo, Integer> {
         Integer integer = stationMapper.checkStationNameRequest(request.getLineId(),request.getStationId(),request.getStationName());
         return integer == 0;
     }
+
+
+
+    public List<StationPo> getByIds(List<Integer> idList) {
+        return stationMapper.getByIds(idList);
+    }
 }
