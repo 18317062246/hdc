@@ -22,4 +22,6 @@ public @interface Compare {
     String value();
     // 配置数据中得字典类型
     String enumName() default "";
+    // 时间格式
+    String pattern() default "";
 }
