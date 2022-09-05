@@ -112,14 +112,16 @@
                                 <th class="checkFirst"><input type="checkbox" name="" class="cbxChooseAll" lay-skin="primary" lay-filter="cbxChooseAll"></th>
                                 <th>大盘名称</th>
                                 <th>城市</th>
-                                <th>行政区</th>
+                               <%-- <th>行政区</th>
                                 <th>板块</th>
                                 <th>住宅战区</th>
                                 <th>住宅片区</th>
                                 <th>工商铺战区</th>
                                 <th>工商铺片区</th>
                                 <th>写字楼战区</th>
-                                <th>写字楼片区</th>
+                                <th>写字楼片区</th>--%>
+                                <th style="width: 100px">行政区/板块</th>
+                                <th style="width: 250px">战区/片区</th>
                                 <th>大盘地址</th>
                                 <th>楼盘数</th>
                                 <th>栋座数</th>

@@ -162,4 +162,6 @@ public class CommunityInfoView {
      * 工商铺片区
      **/
     public String shopZoneName;
+
+
 }

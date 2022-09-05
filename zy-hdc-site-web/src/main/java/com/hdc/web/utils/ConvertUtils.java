@@ -161,6 +161,7 @@ public class ConvertUtils {
             view.setEstateID(model.getEstateID());
             view.setEstateName(model.getEstateName());
             view.setDistrictName(model.getDistrictName());
+
             view.setDetailAddress(model.getDetailAddress());
             view.setPropertyUsage(model.getPropertyUsagesStr());
             view.setBuildingNum(model.getBuildingNum());
@@ -189,6 +190,8 @@ public class ConvertUtils {
             view.setOfficeZoneName(model.getOfficeZoneName());
             view.setShopDistrictName(model.getShopDistrictName());
             view.setShopZoneName(model.getShopZoneName());
+
+
             return view;
         };
         PagingResult<CommunityInfoView> pagingResult = DataResultPageInfoToPagingResult(dataResult, callbackFunction);
