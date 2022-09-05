@@ -142,11 +142,13 @@ public class EstatePo implements Serializable {
     /**
      * 楼盘别名
      **/
+    @Compare("楼盘别名")
     public String estateAlias;
 
     /**
      * 产证名称
      **/
+    @Compare("楼盘产证名称")
     public String certName;
 
     /**
@@ -227,6 +229,7 @@ public class EstatePo implements Serializable {
     /**
      * 详细地址
      **/
+    @Compare("详细地址")
     public String detailAddress;
 
     /**
@@ -301,6 +304,7 @@ public class EstatePo implements Serializable {
     /**
      * 宗地号
      **/
+    @Compare("宗地号")
     public String landNumber;
 
     /**
@@ -364,6 +368,7 @@ public class EstatePo implements Serializable {
      **/
     @DateTimeFormat(pattern = JwtConstants.DATE_YEAR_FORMAT)
     @JsonFormat(pattern = JwtConstants.DATE_YEAR_FORMAT, timezone = "Asia/Shanghai")
+    @Compare(value = "竣工年代",pattern = JwtConstants.DATE_YEAR_FORMAT)
     public Date completedYear;
     /**
      * 所有栋座竣工年份集合转换的字符串  AMAX-1468
@@ -396,6 +401,7 @@ public class EstatePo implements Serializable {
     /**
      * 楼盘均价
      **/
+    @Compare("指导均价")
     public BigDecimal avgPrice;
 
     /**
@@ -436,6 +442,7 @@ public class EstatePo implements Serializable {
     /**
      * 是否户型图锁定
      **/
+    @Compare("户型图锁定")
     public Boolean isHouseTypeImgLock = false;
 
     /**
@@ -466,6 +473,7 @@ public class EstatePo implements Serializable {
     /**
      * 房号规则
      **/
+    @Compare(value = "房号规则",enumName = "RoomNoRule")
     public Integer roomNoRule;
 
     /**
@@ -496,6 +504,7 @@ public class EstatePo implements Serializable {
     /**
      * 是否官网显示
      **/
+    @Compare("官网显示")
     public Boolean showInWeb = false;
 
     /**
@@ -640,6 +649,7 @@ public class EstatePo implements Serializable {
     /**
      * 父楼盘ID
      **/
+    @Compare("大盘")
     public Integer parentEstateID;
     /**
      * 是否大楼盘
@@ -751,14 +761,17 @@ public class EstatePo implements Serializable {
     /**
      * 小区图锁定
      **/
+    @Compare("小区图锁定")
     public Boolean isEstateImgLock = false;
     /**
      * 只租不售
      **/
+    @Compare("只租不售")
     public Boolean isOnlyRent = false;
     /**
      * 官网名称
      **/
+    @Compare("官网名称")
     public String estateWebName;
     /**
      * 操作来源  楼盘框架操作传下 EstateFrame
@@ -773,6 +786,7 @@ public class EstatePo implements Serializable {
     /**
      * 物业类型
      **/
+    @Compare(value = "物业类型",enumName = "FloorHeightType")
     public Integer floorHeightType;
 
     /**

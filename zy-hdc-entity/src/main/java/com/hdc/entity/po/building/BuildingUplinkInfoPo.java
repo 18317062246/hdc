@@ -1,5 +1,6 @@
 package com.hdc.entity.po.building;
 
+import com.hdc.entity.constants.Compare;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -92,6 +93,7 @@ public class BuildingUplinkInfoPo implements Serializable {
     /**
      * 地址
      **/
+    @Compare("栋座地址")
     public String address;
     /**
      * 停车费
