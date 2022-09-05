@@ -32,6 +32,7 @@ public class CompareNode {
      * 字段类型
      */
     private String filedType;
+    private String pattern;
 
     public String getFieldKey() {
         return fieldKey;
@@ -71,5 +72,13 @@ public class CompareNode {
 
     public void setFiledType(String filedType) {
         this.filedType = filedType;
+    }
+
+    public String getPattern() {
+        return pattern;
+    }
+
+    public void setPattern(String pattern) {
+        this.pattern = pattern;
     }
 }
