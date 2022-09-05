@@ -40,12 +40,26 @@ public class GlobalExceptionHandler {
             }
             if (parseCode) {
                 if (ex.getCause() != null) {
+                    /**
+                     * 自定义异常
+                     * Throwable throwable = new Throwable("导入楼盘数据为空");
+                     * throw new RuntimeException(ResultCode.Fail.getCode().toString(), throwable);
+                     */
                     return DataResult.Fail(errCode, ex.getCause().getMessage(), null);
                 } else {
+                    /**
+                     * 通用异常
+                     * throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+                     */
                     ResultCode message = ResultCode.getMsgByCode(errCode);
                     return DataResult.Fail(message, null);
                 }
             }
+
+            /**
+             * 系统运行异常
+             *  by zero NULL 等
+             */
             return DataResult.Fail(ResultCode.Fail.getCode(), ex.getMessage(), null);
         }
         log.info("GlobalExceptionHandler" + ex.getMessage());
