@@ -19,23 +19,32 @@ public class GlobalExceptionHandler {
     public DataResult<Object> globalException(HttpServletResponse response, Exception ex) {
         if (ex instanceof RpcException) {
             //配合服务端过滤器校验
-            if(ex.getMessage().contains(ResultCode.Unauthorized.getMessage()))
-            {
+            if (ex.getMessage().contains(ResultCode.Unauthorized.getMessage())) {
                 return DataResult.Fail(ResultCode.Unauthorized.getCode(), ResultCode.Unauthorized.getMessage());
             }
-            if(ex.getMessage().contains(ResultCode.TokenIsNull.getMessage()))
-            {
+            if (ex.getMessage().contains(ResultCode.TokenIsNull.getMessage())) {
                 return DataResult.Fail(ResultCode.TokenIsNull.getCode(), ResultCode.TokenIsNull.getMessage());
             }
         }
         if (ex instanceof RuntimeException) {
             log.info("RuntimeException" + ex.getMessage());
             log.info("错误代码：" + response.getStatus());
-            ResultCode resultCode = ResultCode.getMsgByCode(Integer.parseInt(ex.getMessage()));
-            if (ex.getCause() != null) {
-                return DataResult.Fail(Integer.parseInt(ex.getMessage()), ex.getCause().getMessage(), null);
+            int errCode = 0;
+            boolean parseCode=true;
+            try {
+                errCode = Integer.parseInt(ex.getMessage());
+            } catch (Exception exception) {
+                parseCode=false;
             }
-            return DataResult.Fail(resultCode, null);
+            if (parseCode) {
+                if (ex.getCause() != null) {
+                    return DataResult.Fail(errCode, ex.getCause().getMessage(), null);
+                } else {
+                    ResultCode message = ResultCode.getMsgByCode(errCode);
+                    return DataResult.Fail(message, null);
+                }
+            }
+            return DataResult.Fail(ResultCode.Fail.getCode(), ex.getMessage(), null);
         }
         log.info("GlobalExceptionHandler" + ex.getMessage());
         log.info("错误代码：" + response.getStatus());

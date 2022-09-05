@@ -5,6 +5,7 @@ import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.po.baseInfo.ErrorLogPo;
 import com.hdc.service.service.baseInfo.ErrorLogService;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.dubbo.rpc.RpcException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -45,14 +46,24 @@ public class GlobalExceptionHandler {
             log.info(ex1.getMessage());
         }
         if (ex instanceof RuntimeException) {
-            if (ex.getCause() == null) {
-                log.info("RuntimeException" + ex.getMessage());
-                log.info("错误代码：" + response.getStatus());
-                ResultCode message = ResultCode.getMsgByCode(Integer.parseInt(ex.getMessage()));
-                return DataResult.Fail(message, null);
-            } else {
-                return DataResult.Fail(ResultCode.Fail.getCode(), ex.getCause().getMessage(), null);
+            log.info("RuntimeException" + ex.getMessage());
+            log.info("错误代码：" + response.getStatus());
+            int errCode = 0;
+            boolean parseCode=true;
+            try {
+                errCode = Integer.parseInt(ex.getMessage());
+            } catch (Exception exception) {
+                parseCode=false;
             }
+            if (parseCode) {
+                if (ex.getCause() != null) {
+                    return DataResult.Fail(errCode, ex.getCause().getMessage(), null);
+                } else {
+                    ResultCode message = ResultCode.getMsgByCode(errCode);
+                    return DataResult.Fail(message, null);
+                }
+            }
+            return DataResult.Fail(ResultCode.Fail.getCode(), ex.getMessage(), null);
         }
         log.info("GlobalExceptionHandler" + ex.getMessage());
         log.info("错误代码：" + response.getStatus());

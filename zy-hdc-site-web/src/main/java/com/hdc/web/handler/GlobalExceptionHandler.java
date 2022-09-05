@@ -31,11 +31,22 @@ public class GlobalExceptionHandler {
         if (ex instanceof RuntimeException) {
             log.info("RuntimeException" + ex.getMessage());
             log.info("错误代码：" + response.getStatus());
-            if (ex.getCause() != null) {
-                return DataResult.Fail(Integer.parseInt(ex.getMessage()), ex.getCause().getMessage(), null);
+            int errCode = 0;
+            boolean parseCode=true;
+            try {
+                errCode = Integer.parseInt(ex.getMessage());
+            } catch (Exception exception) {
+                parseCode=false;
             }
-            ResultCode resultCode = ResultCode.getMsgByCode(Integer.parseInt(ex.getMessage()));
-            return DataResult.Fail(resultCode, null);
+            if (parseCode) {
+                if (ex.getCause() != null) {
+                    return DataResult.Fail(errCode, ex.getCause().getMessage(), null);
+                } else {
+                    ResultCode message = ResultCode.getMsgByCode(errCode);
+                    return DataResult.Fail(message, null);
+                }
+            }
+            return DataResult.Fail(ResultCode.Fail.getCode(), ex.getMessage(), null);
         }
         log.info("GlobalExceptionHandler" + ex.getMessage());
         log.info("错误代码：" + response.getStatus());
