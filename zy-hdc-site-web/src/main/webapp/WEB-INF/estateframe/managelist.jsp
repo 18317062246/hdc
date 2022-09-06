@@ -116,27 +116,27 @@
                             <table class="layui-table estateframeTable" lay-even="" lay-skin="nob">
                                 <thead>
                                 <tr>
-                                    <th>楼盘名称</th>
-                                    <th>城市</th>
+                                    <th style="width: 50px;">楼盘名称</th>
+                                    <th style="width: 25px;">城市</th>
 <%--                                    <th>行政区</th>
                                     <th>板块</th>--%>
-                                    <th style="width: 100px">行政区/板块</th>
-                                    <th style="width: 250px">战区/片区</th>
+                                    <th style="width: 70px">行政区/板块</th>
+                                    <th style="width: 150px">战区/片区</th>
 <%--                                    <th>住宅战区</th>
                                     <th>住宅片区</th>
                                     <th>工商铺战区</th>
                                     <th>工商铺片区</th>--%>
 <%--                                    <th>写字楼战区</th>
                                     <th>写字楼片区</th>--%>
-                                    <th>地址</th>
-                                    <th>物业用途</th>
-                                    <th>栋座数</th>
-                                    <th>房间数</th>
-                                    <th>锁定</th>
-                                    <th>楼盘图/户型图</th>
-                                    <th>竣工年代</th>
-                                    <th>新增时间</th>
-                                    <th>操作</th>
+                                    <th style="width: 100px">楼盘地址</th>
+                                    <th style="width: 50px">物业用途</th>
+                                    <th style="width: 40px;">栋座数</th>
+                                    <th style="width: 40px;">房间数</th>
+                                    <th style="width: 25px">锁定</th>
+                                    <th style="width: 80px">楼盘图/户型图</th>
+                                    <th style="width: 50px">竣工年代</th>
+                                    <th style="width: 50px">新增时间</th>
+                                    <th style="width: 25px">操作</th>
                                 </tr>
                                 </thead>
                                 <tbody id="tdEstateFrameInfo">

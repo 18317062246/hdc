@@ -9,6 +9,10 @@ body .layui-layer-transferHtml .layui-layer-content {
     overflow: visible;
 }
 
+/*table th,table td{
+    border: 1px solid black !important;
+}*/
+
 .selects-div-small{
     width: 100px;
 }
@@ -232,9 +236,7 @@ body {
     float: right;
     margin-right: 30px;
 }
-.nowarp {
-    display: flex;
-}
+
 /*.nowarp div {
     color: #5175A6;
     font-size: 12px;
@@ -343,6 +345,7 @@ body {
 
 .estateframeTable{
     width: max-content;
+    table-layout:fixed
 }
 
 

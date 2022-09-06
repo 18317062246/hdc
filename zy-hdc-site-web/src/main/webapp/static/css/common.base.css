@@ -463,7 +463,8 @@ input[type="text"] {
 
 table td,th{
     /*white-space: nowrap;*/
-    width: 70px;
+    /*width: 70px;*/
+    text-align: center !important;
 }
 
 table{

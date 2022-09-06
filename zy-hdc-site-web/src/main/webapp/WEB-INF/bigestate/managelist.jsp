@@ -104,14 +104,12 @@
                         <div class="bigestateTableDiv">
 
                         <table class="layui-table bigestateTable" lay-even lay-skin="nob">
-                            <colgroup>
-                                <col width="10">
-                            </colgroup>
+
                             <thead>
                             <tr>
-                                <th class="checkFirst"><input type="checkbox" name="" class="cbxChooseAll" lay-skin="primary" lay-filter="cbxChooseAll"></th>
-                                <th>大盘名称</th>
-                                <th>城市</th>
+                                <th style="width: 10px !important;" class="checkFirst"><input type="checkbox" name="" class="cbxChooseAll" lay-skin="primary" lay-filter="cbxChooseAll"></th>
+                                <th style="width: 50px;">大盘名称</th>
+                                <th style="width: 25px;">城市</th>
                                <%-- <th>行政区</th>
                                 <th>板块</th>
                                 <th>住宅战区</th>
@@ -120,15 +118,15 @@
                                 <th>工商铺片区</th>
                                 <th>写字楼战区</th>
                                 <th>写字楼片区</th>--%>
-                                <th style="width: 100px">行政区/板块</th>
-                                <th style="width: 250px">战区/片区</th>
-                                <th>大盘地址</th>
-                                <th>楼盘数</th>
-                                <th>栋座数</th>
-                                <th>房间数</th>
-                                <th>登记时间</th>
-                                <th>更新时间</th>
-                                <th>更新人</th>
+                                <th style="width: 70px">行政区/板块</th>
+                                <th style="width: 200px">战区/片区</th>
+                                <th style="width: 100px">大盘地址</th>
+                                <th style="width: 40px;">楼盘数</th>
+                                <th style="width: 40px;">栋座数</th>
+                                <th style="width: 40px;">房间数</th>
+                                <th style="width: 50px;">登记时间</th>
+                                <th style="width: 50px;">更新时间</th>
+                                <th style="width: 40px;">更新人</th>
 <%--                                <th>操作</th>--%>
                             </tr>
                             </thead>
