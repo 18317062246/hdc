@@ -1,6 +1,5 @@
 package com.hdc.service.handler;
 
-
 import cn.hutool.extra.spring.SpringUtil;
 import com.alibaba.dubbo.common.Constants;
 import com.alibaba.fastjson.JSON;
@@ -13,7 +12,6 @@ import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.service.baseInfo.ErrorLogService;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.utils.ConstantUtils;
-import com.hdc.utils.SHA256Utils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.dubbo.common.extension.Activate;
@@ -29,12 +27,14 @@ import java.util.List;
 @Slf4j
 @Activate(group = {Constants.PROVIDER}, order = -30000)
 public class DubboArgsFilter implements Filter {
-    //无需验证URL
+    /**
+     * 无需验证URL
+     * */
     private static List<String> returnUrl = Arrays.asList("IAuthorizedUserDubboService.login");
-    private static volatile JwtInitProperties jwtInitProperties;
-    private static volatile ServiceAppConfig serviceAppConfig;
-    private static volatile ErrorLogService errorLogService;
-    private static volatile AuthUserUtils authUserUtils;
+    private volatile JwtInitProperties jwtInitProperties;
+    private volatile ServiceAppConfig serviceAppConfig;
+    private volatile ErrorLogService errorLogService;
+    private volatile AuthUserUtils authUserUtils;
 
 
     private static Object object = new Object();
@@ -139,8 +139,6 @@ public class DubboArgsFilter implements Filter {
                 Throwable exception = result.getException();
                 ErrorLogPo po = new ErrorLogPo();
                 po.setException(exception.getMessage());
-
-
                 StringBuilder builder = new StringBuilder();
                 for (StackTraceElement info : exception.getStackTrace()) {
                     builder.append(info.toString() + "\r\n");

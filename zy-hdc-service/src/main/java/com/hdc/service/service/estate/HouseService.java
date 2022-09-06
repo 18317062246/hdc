@@ -601,11 +601,7 @@ public class HouseService {
         if (building == null) {
             throw new RuntimeException(ResultCode.BuildingNotFound.getCode().toString());
         }
-
-/*        if(building.getDenyAdd()!=null&&building.getDenyAdd()){
-            throw new RuntimeException(ResultCode.HouseFloorDenyDelete.getCode().toString());
-        }*/
-        if (estate.getMarketLevel() != null && estate.getMarketLevel().equals(MarketLevelEnum.XinFang.getValue())) {
+        if (estate.getMarketLevel() != null && Objects.equals(estate.getMarketLevel(), MarketLevelEnum.XinFang.getValue())) {
             List<String> houseCodes = houseDao.isContractProperty(request.getIds(), null);
             if (!CollectionUtils.isEmpty(houseCodes)) {
                 Throwable throwable = new Throwable(String.format("该房间CCES已为非不可售，不能删除！房间Code:%s", StringUtils.join(houseCodes.toArray(), ",")));
@@ -620,24 +616,7 @@ public class HouseService {
             logList.add(logDetail);
         });
         Integer result = houseDao.deleteHouse(request.getIds());
-
         operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Delete, logList);
-//        List<ORMHouseIDPo> list = houseDao.getORMHouseIDByKeyIds(request.getIds());
-//        List<String> houseKeyIds = list.stream().map(x -> x.getAPlusID()).collect(Collectors.toList());
-//        if (CollectionUtils.isEmpty(houseKeyIds)) {
-//            throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
-//        }
-//        String url = serviceAppConfig.URL_APlusApi + "batch-house-remove";
-//        StringBuilder sbParameters = new StringBuilder();
-//        sbParameters.append("{ 'HouseKeyIds':");
-//        sbParameters.append(JSONUtils.toJSONString(houseKeyIds));
-//        sbParameters.append(",");
-//        sbParameters.append("'EmployeeNo':");
-//        sbParameters.append(authorizedUserPo.getUserNo());
-//        sbParameters.append("}");
-//        String parameters = sbParameters.toString();
-//
-//        String strs = restTemplateUtils.postReturnString(url, parameters);
         return result > -1;
     }
 

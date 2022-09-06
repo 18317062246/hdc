@@ -822,7 +822,7 @@ public class EstateService {
                     errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.EstateNameNotMatch);
                     ret.getErrorData().add(errorData);
                 }
-                if (estate.get(0).getMarketLevel().equals(MarketLevelEnum.XinFang.getValue())) {
+                if (Objects.equals(estate.get(0).getMarketLevel(), MarketLevelEnum.XinFang.getValue())) {
                     errorData.setImportEstateErrorType(ImportEstateErrorTypeEnum.NewPropDisableImport);
                     ret.getErrorData().add(errorData);
                 }
