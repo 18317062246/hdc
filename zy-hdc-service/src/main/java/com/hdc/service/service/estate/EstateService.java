@@ -1057,7 +1057,7 @@ public class EstateService {
             businessDistrictPo = businessDistrictDao.getById(oldEstate.getBusinessDistrictID());
         }
 
-        if (!oldEstate.getDistrictID().equals(newEstate.getDistrictID()) ) {
+        if (oldEstate.getDistrictID()!=null && !oldEstate.getDistrictID().equals(newEstate.getDistrictID()) ) {
             DistrictPo newdistrict = districtDao.getById(newEstate.getDistrictID());
             if (newdistrict == null) {
                 throw new RuntimeException(ResultCode.DistrictNotFound.getCode().toString());
@@ -1065,7 +1065,7 @@ public class EstateService {
             String districtName = district != null ? district.getDistrictName() : "";
             logDetailBuilder.append(String.format("行政区名称由%s变更为%s。", districtName, newdistrict.getDistrictName()));
         }
-        if (!oldEstate.getBusinessDistrictID().equals(newEstate.getBusinessDistrictID()) ) {
+        if (oldEstate.getBusinessDistrictID()!=null && !oldEstate.getBusinessDistrictID().equals(newEstate.getBusinessDistrictID()) ) {
             BusinessDistrictPo newdistrict=null;
             if(newEstate.getBusinessDistrictID()!=null&&newEstate.getBusinessDistrictID()!=0){
                 newdistrict = businessDistrictDao.getById(newEstate.getBusinessDistrictID());
@@ -1076,7 +1076,7 @@ public class EstateService {
             String districtName = businessDistrictPo != null ? businessDistrictPo.getBusinessDistrictName() : "";
             logDetailBuilder.append(String.format("住宅城区名称由%s变更为%s。", districtName,newdistrict==null?"": newdistrict.getBusinessDistrictName()));
         }
-        if (!oldEstate.getZoneID() .equals(newEstate.getZoneID())) {
+        if (oldEstate.getZoneID()!=null && !oldEstate.getZoneID() .equals(newEstate.getZoneID())) {
             BusinessZonePo newzone=null;
             if(newEstate.getZoneID()!=null&&newEstate.getZoneID()!=0){
                 newzone = zoneDao.getById(newEstate.getZoneID());
@@ -1088,7 +1088,7 @@ public class EstateService {
             String zoneName = zone != null ? zone.getZoneName() : "";
             logDetailBuilder.append(String.format("住宅片区由%s变更为%s。",  zoneName,newzone==null?"": newzone.getZoneName()));
         }
-        if (!oldEstate.getGscopeID() .equals(newEstate.getGscopeID()) ) {
+        if (oldEstate.getGscopeID()!=null &&  !oldEstate.getGscopeID() .equals(newEstate.getGscopeID()) ) {
             GscopePo newgscope = gscopeDao.getById(newEstate.getGscopeID());
             if (newgscope == null) {
                 throw new RuntimeException(ResultCode.GscopeNotFound.getCode().toString());
@@ -1097,7 +1097,7 @@ public class EstateService {
             logDetailBuilder.append(String.format("板块由%s变更为%s。",  gscopeName, newgscope.getGscopeName()));
         }
         // 工商铺战区
-        if (!oldEstate.getShopDistrictID() .equals(newEstate.getShopDistrictID()) ) {
+        if (oldEstate.getShopDistrictID()!=null &&  !oldEstate.getShopDistrictID().equals(newEstate.getShopDistrictID()) ) {
             String newName ="";
             String oldName ="";
             if(newEstate.getShopDistrictID() != null){
@@ -1111,7 +1111,7 @@ public class EstateService {
             logDetailBuilder.append(String.format("工商铺战区%s变更为%s。", oldName, newName));
         }
         // 工商铺片区
-        if (!oldEstate.getShopZoneID() .equals(newEstate.getShopZoneID()) ) {
+        if (oldEstate.getShopZoneID()!=null && !oldEstate.getShopZoneID() .equals(newEstate.getShopZoneID()) ) {
             String newName ="";
             String oldName ="";
             if(newEstate.getShopZoneID() != null){
@@ -1125,7 +1125,7 @@ public class EstateService {
             logDetailBuilder.append(String.format("工商铺片区%s变更为%s。", oldName, newName));
         }
         // 写字楼战区
-        if (!oldEstate.getOfficeDistrictID() .equals(newEstate.getOfficeDistrictID()) ) {
+        if (oldEstate.getOfficeDistrictID()!=null && !oldEstate.getOfficeDistrictID() .equals(newEstate.getOfficeDistrictID()) ) {
             String newName ="";
             String oldName ="";
             if(newEstate.getOfficeDistrictID() != null){
@@ -1140,7 +1140,7 @@ public class EstateService {
         }
 
         // 写字楼片区
-        if (!oldEstate.getOfficeZoneID().equals(newEstate.getOfficeZoneID()) ) {
+        if (oldEstate.getOfficeZoneID()!=null && !oldEstate.getOfficeZoneID().equals(newEstate.getOfficeZoneID()) ) {
             String newName ="";
             String oldName ="";
             if(newEstate.getOfficeZoneID() != null){
