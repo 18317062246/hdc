@@ -103,14 +103,14 @@ public class CommunityInfoView {
      * 创建日期(时间戳)
      **/
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_YMD_FORMAT)
     public Date createTime;
 
     /**
      * 更新日期(时间戳)
      **/
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
-    @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
+    @JsonFormat(pattern = JwtConstants.DATE_YMD_FORMAT)
     private Date updateTime;
 
 
