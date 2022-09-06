@@ -129,7 +129,6 @@ public class RestTemplateUtils {
      */
     public <T> T get(String url, Class<T> classType) {
         try {
-            url = url;
             ResponseEntity<T> resp = restTemplate.getForEntity(url, classType);
             return resp.getBody();
         } catch (Exception ex) {
