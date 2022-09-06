@@ -31,10 +31,10 @@ public class DubboArgsFilter implements Filter {
      * 无需验证URL
      * */
     private static List<String> returnUrl = Arrays.asList("IAuthorizedUserDubboService.login");
-    private volatile JwtInitProperties jwtInitProperties;
-    private volatile ServiceAppConfig serviceAppConfig;
-    private volatile ErrorLogService errorLogService;
-    private volatile AuthUserUtils authUserUtils;
+    private static volatile JwtInitProperties jwtInitProperties;
+    private static volatile ServiceAppConfig serviceAppConfig;
+    private static volatile ErrorLogService errorLogService;
+    private static volatile AuthUserUtils authUserUtils;
 
 
     private static Object object = new Object();
