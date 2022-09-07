@@ -87,6 +87,7 @@ $(function () {
             console.log(data.field);
             var list= getPortConfiguration(data)
             data.field['portConfigurationlist']=list;
+            data.field["operationSource"]='EstateFrame';
             console.log(list)
             buttonConfirmAjax($("#manageEdit"), function (callback) {
                 ajaxDataResult($, "/estateframe/detail/edit", data.field, function (data) {

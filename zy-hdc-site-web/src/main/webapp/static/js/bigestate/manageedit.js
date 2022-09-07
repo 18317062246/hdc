@@ -70,6 +70,7 @@ $(function () {
 
             data.field["detailAddress"]=detailAddress;
             data.field["estateAlias"]=estateAlias;
+            data.field["operationSource"]='BigEstateManager';
 
             checkDataFiledListNumber(data,["subEstateIds"])
             console.log("bbb",data.field)

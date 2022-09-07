@@ -235,7 +235,7 @@ public class EstatePo implements Serializable {
     /**
      * 房企名称
      **/
-    @Compare("developer")
+    @Compare("房企名称")
     public String developer;
     /**
      * 其他房企名称名称

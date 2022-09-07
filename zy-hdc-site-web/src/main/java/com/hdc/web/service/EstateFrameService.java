@@ -146,7 +146,7 @@ public class EstateFrameService {
             estatePo.setEstatePeerCompanyEstates((view.getPortConfigurationlist() == null) ? estatePo.getEstatePeerCompanyEstates() : estatePeerCompanyEstatePos);
             estatePo.setDetailAddress(view.getDetailAddress() == null ? estatePo.getDetailAddress() : view.getDetailAddress());
             estatePo.setSubEstateIds(view.getSubEstateIds() == null ? estatePo.getSubEstateIds() : ConvertUtils.SetNull(view.getSubEstateIds()));
-            estatePo.setOperationSource(StringConstants.EstateFrame);
+            estatePo.setOperationSource(view.getOperationSource());
             estatePo.setFloorHeightType(view.getFloorHeightType() == null ? estatePo.getFloorHeightType() : ConvertUtils.SetNull(view.getFloorHeightType()));
             estatePo.setDistrictType(view.getDistrictType() == null ? estatePo.getDistrictType() : view.getDistrictType());
 

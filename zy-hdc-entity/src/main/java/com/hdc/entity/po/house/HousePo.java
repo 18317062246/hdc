@@ -1,6 +1,7 @@
 package com.hdc.entity.po.house;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.Compare;
 import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -57,11 +58,13 @@ public class HousePo implements Serializable {
     /**
      * 房号产证名
      **/
+    @Compare("房号产证名")
     public String houseRightName;
 
     /**
      * 房间号
      **/
+    @Compare("房间号")
     public String roomNo;
 
     /**
@@ -78,11 +81,13 @@ public class HousePo implements Serializable {
     /**
      * 是否一手
      **/
+    @Compare("是否一手房源")
     public Boolean isNewHouse= false;
 
     /**
      * 是否双拼
      **/
+    @Compare("是否双拼")
     public Boolean isDuplexHouse= false;
 
     /**
@@ -103,6 +108,7 @@ public class HousePo implements Serializable {
     /**
      * 建筑面积
      **/
+    @Compare("建筑面积")
     public BigDecimal buildingArea;
 
     /**
@@ -118,6 +124,7 @@ public class HousePo implements Serializable {
     /**
      * 所在楼层
      **/
+    @Compare("楼层")
     public Integer floor;
 
     /**
@@ -131,28 +138,33 @@ public class HousePo implements Serializable {
     public String floorName;
 
     /**
-     * 朝向
+     * c
      **/
+    @Compare(value = "direction",enumName = "Direction")
     public Integer direction;
 
     /**
      * 室
      **/
+    @Compare("房型-室")
     public Integer roomNumber;
 
     /**
      * 厅
      **/
+    @Compare("房型-厅")
     public Integer hallNumber;
 
     /**
      * 卫
      **/
+    @Compare("房型-卫")
     public Integer toiletNumber;
 
     /**
      * 阳台
      **/
+    @Compare("房型-阳台")
     public Integer balconyNumber;
 
     /**
