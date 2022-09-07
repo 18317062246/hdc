@@ -35,6 +35,7 @@ public class BuildingFloorPo implements Serializable {
     /**
      * 物业用途
      **/
+    @Compare(value = "物业用途",enumName = "PropertyUsage")
     public Integer propertyUsage;
     /**
      * 物业用途
@@ -44,10 +45,12 @@ public class BuildingFloorPo implements Serializable {
     /**
      * 房号规则
      **/
+    @Compare(value = "房号规则",enumName = "RoomNoRule")
     public Integer roomNoRule;
     /**
      * 房号规则
      **/
+
     public String roomNoRuleStr;
     /**
      * 产权年限
@@ -104,10 +107,12 @@ public class BuildingFloorPo implements Serializable {
     /**
      * 只租不售
      **/
+    @Compare("只租不售")
     public Boolean isOnlyRent;
     /**
      * 禁止放盘
      **/
+    @Compare("禁止放盘")
     public Boolean noPublic;
     /**
      * 删除状态
@@ -144,6 +149,7 @@ public class BuildingFloorPo implements Serializable {
     /**
      * 楼盘业务类型1：住宅，2：写字楼，3：商铺
      **/
+    @Compare(value = "划盘用途",enumName = "EstateBusinessType")
     public Integer estateBusinessType;
     /**
      * 楼盘业务类型1：住宅，2：写字楼，3：商铺

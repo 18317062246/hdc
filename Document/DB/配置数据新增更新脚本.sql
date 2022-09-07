@@ -9,3 +9,6 @@ INSERT INTO [dbo].[CFG_EnumItem](EnumID,ItemName,ItemNo,Sequence,IsDelete,Create
 VALUES(12,'工商铺战区',300,1,0,GETDATE());
 INSERT INTO [dbo].[CFG_EnumItem](EnumID,ItemName,ItemNo,Sequence,IsDelete,CreateTime)
 VALUES(12,'工商铺片区',310,1,0,GETDATE());
+
+INSERT INTO [dbo].[CFG_EnumItem](EnumID,ItemName,ItemNo,Sequence,IsDelete,CreateTime)
+VALUES(11,'大盘管理',60,6,0,GETDATE());

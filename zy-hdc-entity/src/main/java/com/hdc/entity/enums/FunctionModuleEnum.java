@@ -24,6 +24,8 @@ public  enum FunctionModuleEnum implements Serializable {
      * 学校管理
      */
     SchoolManager("SchoolManager", "学校管理", 50),
+
+    BigEstateManager("BigEstateManager", "学校管理", 60),
     ;
 
     private Integer value;

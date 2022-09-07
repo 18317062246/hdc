@@ -176,6 +176,8 @@ public class EstateFrameDetailView {
      * 房源类型
      **/
     private Integer districtType;
+    // 功能类型
+    private String operationSource;
 
     @Data
     public static class portConfiguration{

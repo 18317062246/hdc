@@ -32,6 +32,7 @@ import com.hdc.service.dao.estate.BuildingDao;
 import com.hdc.service.dao.estate.EstateDao;
 import com.hdc.service.dao.estate.HouseDao;
 import com.hdc.service.service.baseInfo.OperationLogService;
+import com.hdc.service.utils.CompareUtils.CompareUtils;
 import com.hdc.service.utils.RestTemplateUtils;
 import com.hdc.utils.DataValidationUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -75,6 +76,8 @@ public class HouseService {
 
     @Autowired
     private RestTemplateUtils restTemplateUtils;
+    @Autowired
+    private CompareUtils<HousePo> housePoCompareUtils;
 
     //A+ 房间接口
     @DubboReference(interfaceClass = PropertyCommandService.class, registry = DubboRegistry.property)
@@ -378,18 +381,18 @@ public class HouseService {
             throw new RuntimeException(ResultCode.BuildingNotUpdate.getCode().toString());
         }
 
-        String logDetail = "";
-        if (!house.getRoomNo().equals(dto.getRoomNo())) {
-            logDetail = String.format("%s-%s-%s房间号由%s变更为%s。",
-                    estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), house.getRoomNo(), dto.getRoomNo());
-        }
+        StringBuilder logDetail = new StringBuilder(200);
+
+        String compareMsg = housePoCompareUtils.compare(dto, house);
+        logDetail.append(compareMsg);
+
         // 2、【楼盘编号】栋座单元房间号锁定\解锁
         // 例：BJ01010联合大厦01栋01单元房间0101锁定\解锁
         if (dto.getIsLock() != null && dto.getIsLock()) {
             if (dto.getIsLock() && !house.getIsLock()) {
-                logDetail += String.format("%s-%s-%s房间%s锁定。", estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), house.getRoomNo());
+                logDetail.append(String.format("%s-%s-%s房间%s锁定。", estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), house.getRoomNo())) ;
             } else if (!dto.getIsLock() && house.getIsLock()) {
-                logDetail += String.format("%s-%s-%s房间%s解锁。", estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), house.getRoomNo());
+                logDetail.append( String.format("%s-%s-%s房间%s解锁。", estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), house.getRoomNo()));
             }
         }
         Integer result = houseDao.updateById(dto);

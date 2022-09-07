@@ -20,6 +20,7 @@ import com.hdc.entity.dto.request.district.GetAllDistrictRequest;
 import com.hdc.entity.dto.request.estate.*;
 import com.hdc.entity.dto.request.line.SearchLineRequest;
 import com.hdc.entity.dto.request.school.SearchSchoolRequest;
+import com.hdc.entity.enums.FunctionModuleEnum;
 import com.hdc.entity.po.baseInfo.DistrictPo;
 import com.hdc.entity.po.baseInfo.LinePo;
 import com.hdc.entity.po.building.BuildingFloorPo;
@@ -229,6 +230,7 @@ public class EstateController {
     @PostMapping("editEstate")
     @ResponseBody
     public DataResult<Boolean> editEstate(@RequestBody EditEstateRequest request) {
+        request.getModel().setOperationSource(FunctionModuleEnum.EstateManager.getKey());
         return estateDubboService.editEstate(request);
     }
 

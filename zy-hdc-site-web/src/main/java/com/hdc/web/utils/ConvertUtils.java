@@ -645,6 +645,7 @@ public class ConvertUtils {
                     EstatePeerCompanyEstatePo estatePo1 = new EstatePeerCompanyEstatePo();
                     estatePo1.setEnumItemID(enumItemPo.getItemID());
                     estatePo1.setPeerEstate(portConfiguration.getValue());
+                    estatePo1.setItemName(enumItemPo.getItemName());
                     estatePeerCompanyEstatePos.add(estatePo1);
                 }
             }
@@ -687,6 +688,7 @@ public class ConvertUtils {
                 EstatePeerCompanyEstatePo estatePo4 = new EstatePeerCompanyEstatePo();
                 estatePo4.setEnumItemID(enumItemPo.getItemID());
                 estatePo4.setPeerEstate(estateExpert);
+                estatePo4.setItemName(enumItemPo.getItemName());
                 estatePeerCompanyEstatePos.add(estatePo4);
             }
         }
