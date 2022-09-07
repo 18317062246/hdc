@@ -35,7 +35,7 @@
                                         <input id="webEstateName" name="webEstateName" type="text" placeholder="" lay-verify="required"
                                                class="layui-input block-input"/>
                                     </div>
-                                    <div class="layui-inline">
+                                    <div class="layui-inline sumoDetailAddressDiv">
                                         <div class="flexStyle"><p class="lableTop">详细地址：</p><p class="lableTop required-fields">（必填）</p></div>
 <%--                                        <input id="detailAddress" name="detailAddress" type="text" placeholder="" lay-verify="required"
                                                class="layui-input block-input"/>--%>

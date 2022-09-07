@@ -16,6 +16,10 @@ body {
     width: 100%;
 }
 
+.sumoDetailAddressDiv .select2{
+    width: 100% !important;
+}
+
 .sumoBigEstateDiv .select2{
     width: 100% !important;
 }
