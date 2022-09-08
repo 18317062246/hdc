@@ -141,7 +141,7 @@
 </script>
 <script id="tmpl2" type="type/x-jquery-tmpl">
 
-    {{each(i,room) rooms}} <td><input column="{{= room.column}}" roomCode="{{= room.roomCode}}" class="cellCheckRoom" name="cellCheckRoom" type="checkbox" lay-skin="primary" lay-filter="cellCheckRoom"/><span class="roomSpan">{{= room.roomNo}}</span><span class="roomSpan">{{= room.buildingArea}}m²</span>{{if room.isHouseTypeImgLinked==true}}<span roomCode="{{= room.roomCode}}" class="edit viewImage ">查看户型图</span>{{/if}} </td>  {{/each}}
+    {{each(i,room) rooms}} <td><input column="{{= room.column}}" roomCode="{{= room.roomCode}}" class="cellCheckRoom" name="cellCheckRoom" type="checkbox" lay-skin="primary" lay-filter="cellCheckRoom"/><span class="roomSpan">{{= room.roomNo}}</span><span class="roomSpan">{{= room.buildingArea}}m²</span>{{if room.isHouseTypeImgLinked==true}}<span roomCode="{{= room.roomCode}}" class="edit viewImage ">查看户型图</span>{{else}}<span  class="edit viewImage " style="visibility: hidden;">查看户型图</span>{{/if}}</td>  {{/each}}
 </script>
 
 
@@ -154,5 +154,5 @@
 </script>
 <script id="tmpl4" type="type/x-jquery-tmpl">
 
-    {{each(i,room) rooms}} <th><input column="{{= room.column}}" roomCode="{{= room.roomCode}}" type="checkbox" lay-skin="primary" name="columnCheckRoom" lay-filter="columnCheckRoom"/><span class="roomSpan">房号</span><span class="roomSpan">面积</span></th>  {{/each}}
+    {{each(i,room) rooms}} <th><input column="{{= room.column}}" roomCode="{{= room.roomCode}}" type="checkbox" lay-skin="primary" name="columnCheckRoom" lay-filter="columnCheckRoom"/><span class="roomSpan">房号</span><span class="roomSpan">面积</span><span  class="edit viewImage " style="visibility: hidden;">查看户型图</span></th>  {{/each}}
 </script>

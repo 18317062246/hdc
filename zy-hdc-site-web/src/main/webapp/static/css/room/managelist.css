@@ -686,6 +686,11 @@ body {
     margin-top: -20px !important;
     margin-left: 15px;
 }
+
+.edit{
+    margin-left: 10px;
+    margin-right: 5px !important;
+}
 .addFloor {
     width: 80px;
     height: 26px;
