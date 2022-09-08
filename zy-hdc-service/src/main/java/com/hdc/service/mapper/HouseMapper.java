@@ -1,17 +1,13 @@
 package com.hdc.service.mapper;
 
-import com.hdc.apidubbo.dto.response.HdcHouseByThirdResponse;
 import com.hdc.entity.po.criteria.BatchTransferHouseCriteria;
-import com.hdc.entity.po.criteria.HouseByThirdCriteria;
 import com.hdc.entity.po.criteria.HouseCriteria;
 import com.hdc.entity.po.criteria.UniqueHouseNoCriteria;
-import com.hdc.entity.po.enumItem.ORMEnumItemIDPo;
 import com.hdc.entity.po.estate.EstateHouseTypeImgPo;
 import com.hdc.entity.po.house.*;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -110,29 +106,11 @@ public interface HouseMapper {
      ORMHouseIDPo getOrmHouseId(String keyid);
 
      /**
-      * 根据keyid 获取参数id
-      */
-     ORMEnumItemIDPo getORMEnumItemID(String keyid);
-
-     /**
       * 根据keyid集合 获取映射信息
       */
      List<ORMHouseIDPo> getORMHouseIDByKeyIds(@Param("houseIds") List<Long> list);
 
-     /**
-      * 根据keyid集合 获取映射信息
-      */
-     List<ORMHouseIDPo> getOrmHouseIds(@Param("aPlusIDs") List<String> list);
 
-     /**
-      * 根据houseid 获取keyid
-      */
-     ORMHouseIDPo getORMHouseAPlusID(Long houseId);
-
-     /**
-      * CCAI回写面积 锁定房间
-      */
-     Integer updateAreaAndLockHouse(@Param("houseID") Long houseId, @Param("buildingArea") BigDecimal buildingArea, @Param("actualArea") BigDecimal actualArea);
 
      /**
       * 批量获取houseid
@@ -144,7 +122,6 @@ public interface HouseMapper {
       */
      List<HouseTypeImgPo> getHouseTypeImgs(Long houseId);
 
-     List<HdcHouseByThirdResponse> getHousesByThird(HouseByThirdCriteria criteria);
 
 
      /**
