@@ -248,25 +248,6 @@
     </select>
 
 
-    <select id="getHousesByThird"  parameterType="com.hdc.entity.po.criteria.HouseByThirdCriteria" resultType="com.hdc.apidubbo.dto.response.HdcHouseByThirdResponse">
-        SELECT TotalCount,
-        H.HouseID,
-        H.EstateName,
-        H.HouseCode,
-        H.AplusID,
-        H.DistrictName,
-        H.ZoneName,
-        H.BuildingName,
-        H.BuildingArea,
-        H.RoomNo,
-        H.UnitName,
-        H.Floor,
-        H.TotalFloor
-        FROM [dbo].[V_HDC_EST_House]
-        <include refid="searchByThirdCriteriaWhere" />
-        ORDER BY ${orderBySQL}
-    </select>
-
     <!--根据楼盘HouseByEstateId 集合查询房间信息-->
     <select id="searchHouseByEstateId" parameterType="com.hdc.entity.po.criteria.HouseByThirdCriteria" resultType="com.hdc.entity.po.house.HousePo">
         <include refid="selectFromHouse"></include>
@@ -621,20 +602,6 @@
             </if>
     </select>
 
-    <!--根据房间映射表查询栋座信息-->
-    <select id="getOrmHouseIds"  resultType="com.hdc.entity.po.house.ORMHouseIDPo">
-     SELECT [HouseID]
-    ,[HouseCode]
-    ,[APlusID]
-    ,[CreateTime]
-    ,[UpdateTime]
-    FROM [ORM_HouseID]  WHERE [APlusID] IN
-        <if test="aPlusIDs!=null and aPlusIDs.size() >0">
-            <foreach collection="aPlusIDs" item="item" index="index"  open="(" close=")" separator=",">
-                #{item}
-            </foreach>
-        </if>
-    </select>
 
     <!--批量设置一手房源-->
     <update id="batchSetIsNewHouse" >
@@ -646,31 +613,6 @@
         </if>
     </update>
 
-    <!--根据房间映射表查询栋座信息-->
-    <select id="getORMHouseAPlusID" parameterType="java.lang.Long"  resultType="com.hdc.entity.po.house.ORMHouseIDPo">
-        SELECT [HouseID]
-                ,[HouseCode]
-                ,[APlusID]
-                ,[CreateTime]
-                ,[UpdateTime]
-        FROM [ORM_HouseID]  WHERE [HouseID] = #{value}
-    </select>
-
-    <!--获取参数对应的id-->
-    <select id="getORMEnumItemID" parameterType="java.lang.String" resultType="com.hdc.entity.po.enumItem.ORMEnumItemIDPo">
-        SELECT  [ItemID]
-                ,[APlusItemID]
-        FROM [dbo].[ORM_EnumItemID] WHERE APlusItemID = #{value}
-    </select>
-
-    <!--CCAI回写面积 锁定房间 [回写非一手房]-->
-    <update id="updateAreaAndLockHouse" >
-        UPDATE [EST_House] SET [UpdateTime] = GETDATE(),[BuildingArea] = #{buildingArea},[IsLock] = 1,[IsNewHouse] = 0
-        <if test="actualArea!=null and actualArea!=0">
-            ,ActualArea=#{actualArea}
-        </if>
-        WHERE [HouseID] =#{houseID}
-    </update>
     <select id="getUnitNamesByBuildingId" parameterType="java.lang.Long" resultType="java.lang.String">
         SELECT [UnitName]
         FROM [V_HDC_EST_House] WHERE BuildingID = #{value} GROUP BY UnitName

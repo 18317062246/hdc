@@ -3,7 +3,6 @@ package com.hdc.service.dao.estate;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
-import com.hdc.apidubbo.dto.response.HdcHouseByThirdResponse;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.po.criteria.BatchTransferHouseCriteria;
@@ -120,10 +119,6 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
         AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
         return houseMapper.deleteHouse(list, authorizedUserPo.getUserName(), authorizedUserPo.getUserNo());
     }
-    public Integer deleteHouse(List<Long> list,String userName,String userNo) {
-        return houseMapper.deleteHouse(list, userName, userNo);
-    }
-
     /**
      * 批量锁定房间
      */
@@ -194,12 +189,6 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
         return houseMapper.getOrmHouseId(keyId);
     }
 
-    /**
-     * 根据keyid 获取参数id
-     */
-    public ORMEnumItemIDPo getEunmItemId(String keyid) {
-        return houseMapper.getORMEnumItemID(keyid);
-    }
 
     /**
      * 根据keyid集合 获取映射信息
@@ -208,26 +197,7 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
         return houseMapper.getORMHouseIDByKeyIds(list);
     }
 
-    /**
-     * 根据keyid集合 获取映射信息
-     */
-    public List<ORMHouseIDPo> getOrmHouseIds(List<String> list) {
-        return houseMapper.getOrmHouseIds(list);
-    }
 
-    /**
-     * 根据houseid 获取keyid
-     */
-    public ORMHouseIDPo getORMHouseAPlusID(Long houseId) {
-        return houseMapper.getORMHouseAPlusID(houseId);
-    }
-
-    /**
-     * CCAI回写面积 锁定房间
-     */
-    public Integer updateCCAIAreaAndLockHouse(Long houseId, BigDecimal buildingArea, BigDecimal actualArea) {
-        return houseMapper.updateAreaAndLockHouse(houseId, buildingArea, actualArea);
-    }
 
     /**
      * 根据房间id获取关联户型图，返回EST_HouseTypeImg类型
@@ -236,12 +206,6 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
         return houseMapper.getHouseTypeImgs(houseId);
     }
 
-    public PageInfo<HdcHouseByThirdResponse> getHousesByThird(HouseByThirdCriteria criteria) {
-        PageHelper.startPage(criteria.getPageIndex(), criteria.getPageSize());
-        List<HdcHouseByThirdResponse> resultList = houseMapper.getHousesByThird(criteria);
-        PageInfo<HdcHouseByThirdResponse> pageResult = new PageInfo<HdcHouseByThirdResponse>(resultList);
-        return pageResult;
-    }
 
     /**
      * 获取栋座下的所有房源的单元名

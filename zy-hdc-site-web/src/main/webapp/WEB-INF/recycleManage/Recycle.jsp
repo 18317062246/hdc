@@ -18,8 +18,8 @@
                         <div class="app-main-top"><span class="header-search-left">回收站</span></div>
                         <!-- 各种表单选择框 -->
                         <div class="app-main-head">
-                            <el-row type="flex">
-                                <el-col :span="4">
+                            <el-row>
+                                <div style="display: flex;margin: 0 10px">
                                     <el-select size="mini" clearable
                                                placeholder="住宅战区"
                                                v-model="businessDistrictId"
@@ -28,12 +28,11 @@
                                                    :key="item.businessDistrictID"
                                                    :label="item.businessDistrictName"
                                                    :value="item.businessDistrictID">
-
                                         </el-option>
                                     </el-select>
-                                </el-col>
-                                <el-col :span="4">
+
                                     <el-select
+                                            style="margin: 0 10px"
                                             size="mini"
                                             v-model="zoneId"
                                             clearable
@@ -45,8 +44,7 @@
                                                 :value="obj.zoneID">
                                         </el-option>
                                     </el-select>
-                                </el-col>
-                                <el-col :span="4">
+
                                     <el-select size="mini" clearable placeholder="楼盘" v-model="marketLevel">
                                         <el-option
                                                 v-for="obj in marketLevelList"
@@ -55,17 +53,14 @@
                                                 :value="obj.value">
                                         </el-option>
                                     </el-select>
-                                </el-col>
-                                <el-col :span="6">
-                                    <div style="display: inline-block;width: 300px;">
+                                    <div style="display: inline-block;width: 300px;margin: 0 10px">
                                         <el-input placeholder="请输入房源keyId" v-model="aplusId" size="mini"></el-input>
                                     </div>
-                                </el-col>
+                                </div>
                             </el-row>
-
-                            <el-row type="flex" style="padding: 10px 0;">
-                                <el-col :span="6">
-                                    <div style="display: inline-block;">
+                            <el-row>
+                                <div style="display: flex;margin: 10px 10px 0px 10px">
+                                    <div style="display: inline-block">
                                         <el-select
                                                 size="mini"
                                                 v-model="estateNameMatch"
@@ -83,9 +78,8 @@
                                             </el-option>
                                         </el-select>
                                     </div>
-                                </el-col>
-                                <el-col :span="6">
-                                    <div style="display: inline-block;">
+
+                                    <div style="display: inline-block;;margin: 0 10px">
                                         <el-select
                                                 size="mini"
                                                 v-model="buildingNameMatch"
@@ -103,9 +97,8 @@
                                             </el-option>
                                         </el-select>
                                     </div>
-                                </el-col>
-                                <el-col :span="6">
-                                    <div style="display: inline-block;">
+
+                                    <div style="display: inline-block;margin: 0 10px">
                                         <el-select
                                                 size="mini"
                                                 v-model="roomNoMatch"
@@ -123,11 +116,10 @@
                                             </el-option>
                                         </el-select>
                                     </div>
-                                </el-col>
-                                <el-col :span="6">
+
                                     <el-button type="danger" size="mini" @click="searchBtn">搜索</el-button>
                                     <el-button type="primary" size="mini" @click="resetRecycleLogForm">重置</el-button>
-                                </el-col>
+                                </div>
                             </el-row>
                         </div>
                         <el-button v-show="verifyPermissions['hdc.recycle-bin.house.recovery']" type="danger" size="mini" @click="batchRestore">恢复房源</el-button>
