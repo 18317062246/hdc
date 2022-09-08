@@ -36,10 +36,10 @@
                 AND R.EstateName =#{estateNameMatch}
             </if>
             <if test="buildingNameMatch != null and buildingNameMatch!= ''">
-                AND R.BuildingName like concat('%',#{buildingNameMatch},'%')
+                AND R.BuildingName like concat(#{buildingNameMatch},'%')
             </if>
             <if test="roomNoMatch != null and roomNoMatch!= ''">
-                AND R.RoomNo like concat('%',#{roomNoMatch},'%')
+                AND R.RoomNo like concat(#{roomNoMatch},'%')
             </if>
             <if test="buildingID != null and buildingID > 0">
                 AND R.BuildingID = #{buildingID}

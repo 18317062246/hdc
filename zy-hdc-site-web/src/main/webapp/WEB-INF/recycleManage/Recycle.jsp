@@ -298,7 +298,7 @@
 
                         let datas = {
                             estateNameMatch: this.estateNameMatch,
-                            buildingName:query.trim(),
+                            buildingNameMatch:query.trim(),
                             pageIndex: 1,
                             pageSize: 20
                         }
