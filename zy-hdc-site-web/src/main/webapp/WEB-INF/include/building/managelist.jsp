@@ -792,11 +792,6 @@
 
                                 <div class="tableList">
                                     <table class="layui-table" lay-even="" lay-skin="nob" lay-size="sm">
-                                        <colgroup>
-                                            <col width="50">
-                                            <col width="100">
-                                            <col>
-                                        </colgroup>
                                         <thead>
                                         <tr>
                                             <th>
@@ -804,6 +799,7 @@
                                             </th>
                                             <th>楼层</th>
                                             <th>物业用途</th>
+                                            <th>划盘用途</th>
                                             <th>描述</th>
                                             <th>禁止放盘</th>
                                             <th>只租不售</th>
@@ -1035,6 +1031,7 @@
                                 </td>
                                 <td>{{= floor}}</td>
                                 <td>{{= propertyUsage}}</td>
+                                <td>{{= estateBusinessTypeStr}}</td>
                                 <td>{{= floorDESC}}</td>
                                 <td>{{= noPublic}}</td>
                                 <td>{{= isOnlyRent}}</td>

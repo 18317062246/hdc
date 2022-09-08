@@ -40,4 +40,7 @@ public class BuildingFloorInfoView implements Serializable {
      * 房号规则
      **/
     public String roomNoRule;
+
+
+    private String estateBusinessTypeStr;
 }

@@ -582,7 +582,12 @@ body {
 }
 .tableList {
     margin-top: 20px;
+    margin-left: 15px;
+    margin-right: 15px;
 }
+
+
+
 .layui-table img {
     width: 12px;
     height: 6px;

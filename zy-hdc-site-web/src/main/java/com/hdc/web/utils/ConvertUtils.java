@@ -406,6 +406,7 @@ public class ConvertUtils {
             view.setIsOnlyRent(model.getIsOnlyRent()!=null&& model.getIsOnlyRent() ? "是" : "否");
             view.setRoomNoRule(model.getRoomNoRuleStr());
             view.setFloorName(model.getFloorName());
+            view.setEstateBusinessTypeStr(model.getEstateBusinessTypeStr());
             return view;
         };
         return DataResultListToPagingResult(dataResult, callbackFunction);

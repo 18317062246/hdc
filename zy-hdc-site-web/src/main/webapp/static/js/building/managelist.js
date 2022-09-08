@@ -1611,19 +1611,21 @@ $(function () {
                     else{
                         data.field["noPublic"]=false;
                     }
-                    buttonConfirmAjax($("#editBuildingFloorDetail"), function (callback) {
-                        queryBuildingFloorDetail(floorID, function (qdata) {
-                            for (var a in data.field) {
-                                console.log('这是属性名' + a+' 属性值' + data.field[a]+' 寻找',qdata.result[a]); /*属性名*/
-                                qdata.result[a]=data.field[a]
-                            };
+                    queryBuildingFloorDetail(floorID, function (qdata) {
+                        buttonConfirmAjax($("#editBuildingFloorDetail"), function (callback) {
 
-                            ajaxDataResult($, "/floor/detail/edit",{"model":qdata.result} , function (data) {
+                            for (var a in data.field) {
+                                console.log('这是属性名' + a + ' 属性值' + data.field[a] + ' 寻找', qdata.result[a]); /*属性名*/
+                                qdata.result[a] = data.field[a]
+                            }
+                            ;
+
+                            ajaxDataResult($, "/floor/detail/edit", {"model": qdata.result}, function (data) {
                                 callback(data);
                                 queryBuildingFloorList(null, null, renderBuildingFloorList);
                                 layer.close(index);
                             })
-                        });
+                        })
                     })
 
                     return false;
