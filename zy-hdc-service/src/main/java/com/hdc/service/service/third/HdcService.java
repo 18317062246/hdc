@@ -65,7 +65,8 @@ public class HdcService {
                     return HdcApiDataResult.Fail(0x00000014, "找不到A+中对应的房源！", result);
                 }
                 temp = houseDao.getHouseTypeImgs(ormHouse.getHouseID());
-            } else if (!StringUtils.isEmpty(request.getEstateKeyId())) {
+            }
+            if (!StringUtils.isEmpty(request.getEstateKeyId()) && CollectionUtils.isEmpty(temp)) {
                 EstateMappingPlusIDPo ormestate = estateDao.getOrmEstateId(request.getEstateKeyId());
                 if (ormestate == null) {
                     return HdcApiDataResult.Fail(0x00000002, "获取楼盘对象失败!", result);
