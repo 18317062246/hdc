@@ -308,4 +308,17 @@ public class EstateController {
         return responseEntity;
     }
 
+    /*
+     * @Author huzq
+     * @Description   根据楼盘名称和 栋座名称，模糊查询
+     * @Date 17:43 2022/9/8
+     * @Param [request]
+     * @return com.github.pagehelper.PageInfo<com.hdc.entity.po.building.BuildingPo>
+     **/
+    @PostMapping("searchBuildingList")
+    @ResponseBody
+    public DataResult<PageInfo<BuildingPo>> searchBuildingList(@RequestBody SearchBuildingRequest request) {
+        return buildingDubboService.searchBuildingList(request);
+    }
+
 }

@@ -264,4 +264,14 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
     public Integer updateBuildingStairTypeForHouseId(UpdateBuildingAndFloorByHouseAPlusIdPo po) {
         return buildingMapper.updateBuildingStairTypeForHouseId(po);
     }
+
+    /**
+     * 根据楼盘名称和 栋座名称，模糊查询
+     */
+    public PageInfo<BuildingPo> searchBuildingList(BuildingCriteria search) {
+        PageHelper.startPage(search.getPageIndex(), search.getPageSize());
+        List<BuildingPo> resultList = buildingMapper.searchBuildingList(search);
+        PageInfo<BuildingPo> pageResult = new PageInfo<BuildingPo>(resultList);
+        return pageResult;
+    }
 }

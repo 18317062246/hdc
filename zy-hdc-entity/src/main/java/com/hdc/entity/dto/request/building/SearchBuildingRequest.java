@@ -35,4 +35,8 @@ public class SearchBuildingRequest extends BaseSearch implements Serializable {
      * 物业用途
      **/
     public List<Integer> propertyUsages;
+    /**
+     * 楼盘名称
+     */
+    private String estateName;
 }

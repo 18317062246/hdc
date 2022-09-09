@@ -660,4 +660,22 @@
     <update id="updateBuildingStairTypeForHouseId" parameterType="com.hdc.entity.po.house.UpdateBuildingAndFloorByHouseAPlusIdPo">
         update [dbo].[EST_Building] SET StairType=#{stairType} WHERE BuildingID=#{buildingID}
     </update>
+
+    <select id="searchBuildingList" parameterType="com.hdc.entity.po.criteria.BuildingCriteria"  resultType="com.hdc.entity.po.building.BuildingPo" >
+        SELECT
+        B.*
+        FROM [dbo].[EST_Building] B,EST_Estate E
+        WHERE
+            e.EstateID = b.EstateID
+            <if test="buildingName!=null and buildingName!=''">
+                AND B.BuildingName LIKE concat ( #{buildingName}, '%' )
+            </if>
+            <if test="estateName!=null and estateName!=''">
+                AND  E.EstateName LIKE  concat ( #{estateName}, '%' )
+            </if>
+
+        ORDER BY B.CreateTime DESC
+
+    </select>
+
 </mapper>

@@ -131,4 +131,13 @@ public interface BuildingMapper {
 
 
     Integer  updateBuildingStairTypeForHouseId(UpdateBuildingAndFloorByHouseAPlusIdPo po);
+    
+    /*
+     * @Author huzq
+     * @Description  根据楼盘名称和 栋座名称，模糊查询
+     * @Date 17:34 2022/9/8
+     * @Param [criteria]
+     * @return java.util.List<com.hdc.entity.po.building.BuildingPo>
+     **/
+    List<BuildingPo> searchBuildingList(BuildingCriteria criteria);
 }
