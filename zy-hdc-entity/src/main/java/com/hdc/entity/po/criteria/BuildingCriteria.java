@@ -37,6 +37,10 @@ public class BuildingCriteria extends BaseCriteria implements Serializable {
     public List<Integer> propertyUsages;
 
     public String orderBySQL=orderBySQL();
+    /**
+     * 楼盘名称
+     */
+    private String estateName;
     @Override
     public String orderBySQL() {
             return "[CreateTime] DESC";

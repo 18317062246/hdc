@@ -561,4 +561,17 @@ public class BuildingService {
         }
         return buildingDao.batchUpdateBuildingSchool(request.getBuildingIds(), request.getSchoolIds());
     }
+
+    /*
+     * @Author huzq
+     * @Description   根据楼盘名称和 栋座名称，模糊查询
+     * @Date 17:43 2022/9/8
+     * @Param [request]
+     * @return com.github.pagehelper.PageInfo<com.hdc.entity.po.building.BuildingPo>
+     **/
+    public PageInfo<BuildingPo> searchBuildingList(SearchBuildingRequest request) {
+        BuildingCriteria criteria=new BuildingCriteria();
+        BeanUtils.copyProperties(request,criteria);
+        return  buildingDao.searchBuildingList(criteria);
+    }
 }

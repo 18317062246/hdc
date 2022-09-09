@@ -297,18 +297,18 @@
                     setTimeout(() => {
 
                         let datas = {
-                            // estateNameMatch: this.estateNameMatch,
+                            estateName: this.estateNameMatch,
                             buildingName:query.trim(),
                             pageIndex: 1,
                             pageSize: 20
                         }
                         // 发ajax请求，用以获取数据
-                        const url = '/building/info/list';
+                        const url = '/estatemanage/searchBuildingList';
                         axios.post(url, datas).then(
                             response => {
                                 const data = response.data;
                                 if (data.resultNo == 0){
-                                    this.buildingList = this.unique(data.data, "buildingName");
+                                    this.buildingList = this.unique(data.result.list, "buildingName");
                                 } else {
                                     this.$message.error(data.message);
                                 }

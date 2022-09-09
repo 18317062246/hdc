@@ -172,4 +172,15 @@ public class BuildingDubboService implements IBuildingDubboService {
         }
         return DataResult.Success(buildingService.batchUpdateBuildingSchool(request));
     }
+    /*
+     * @Author huzq
+     * @Description   根据楼盘名称和 栋座名称，模糊查询
+     * @Date 17:43 2022/9/8
+     * @Param [request]
+     * @return com.github.pagehelper.PageInfo<com.hdc.entity.po.building.BuildingPo>
+     **/
+    @Override
+    public DataResult<PageInfo<BuildingPo>> searchBuildingList(SearchBuildingRequest request) {
+        return DataResult.Success(buildingService.searchBuildingList(request));
+    }
 }

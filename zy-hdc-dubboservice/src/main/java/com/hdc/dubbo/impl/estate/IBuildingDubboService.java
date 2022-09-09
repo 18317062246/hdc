@@ -83,4 +83,12 @@ public interface IBuildingDubboService {
      * 批量更新栋座学校
      */
     DataResult<Boolean> batchUpdateBuildingSchool(BatchUpdateBuildingSchoolRequest request);
+    /*
+     * @Author huzq
+     * @Description   根据楼盘名称和 栋座名称，模糊查询
+     * @Date 17:43 2022/9/8
+     * @Param [request]
+     * @return com.github.pagehelper.PageInfo<com.hdc.entity.po.building.BuildingPo>
+     **/
+    public DataResult<PageInfo<BuildingPo>> searchBuildingList(SearchBuildingRequest request);
 }
