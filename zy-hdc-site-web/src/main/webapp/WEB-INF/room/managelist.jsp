@@ -41,7 +41,7 @@
                                 <div class="layoutImgCancel" id="layoutImgCancel">取消户型图</div>
                             </div>
 
-                            <div class="tableList layui-form">
+                            <div class="tableList layui-form tabelDiv">
                                 <table class="layui-table tableRoom" lay-even lay-skin="nob">
                                     <colgroup>
                                         <col width="10">

@@ -583,7 +583,6 @@ body {
 .tableList {
     margin-top: 20px;
     margin-left: 15px;
-    margin-right: 15px;
 }
 
 
@@ -789,13 +788,17 @@ body {
     width: 338px !important;
 }
 
+.divAddBuildingRoomNoRule .layui-form-select{
+    width: 338px !important;
+}
+
 .contentTop-three p {
     font-size: 12px;
     color: #333;
     margin-bottom: 5px;
 }
 .contentTop-four .address {
-    width: 506px !important;
+    width: 334px !important;
     height: 26px !important;
     border: 1px solid #E0E0E0 !important;
     border-radius: 6px !important;
@@ -1444,13 +1447,22 @@ body {
     width: 254px !important;
 }
 
-.addBuildingHtmlContent .layui-form-select{
+.divAddBuildingStairType .layui-form-select{
     width: 165px !important;
 }
 
-.layui-layer-batchAddBuildingHtmlContent .layui-form-select{
+.batchAddBuildingStairType .layui-form-select{
     width: 165px !important;
 }
+
+.batchAddBuildingNamePostfix .layui-form-select{
+    width: 165px !important;
+}
+
+.batchAddBuildingRoomNoRule .layui-form-select,.batchAddBuildingRoomNoRule .layui-form-select input{
+    width: 336px !important;
+}
+
 
 .p-single{
     margin-left: 20px;

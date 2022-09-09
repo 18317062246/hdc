@@ -1218,6 +1218,7 @@ $(function () {
             $("#cancelBatchAddBuildingHtml").click(function () {
                 layer.close(indexBatchAddBuildingHtml);
             })
+            bindRoomNoRule("roomNoRule")
             bindSelectStairType("stairType");
             bindSelectBuildingNoSuffix("buildingNamePostfix");
             bindDate("#completeYear");
@@ -2051,11 +2052,11 @@ var addBuildingHtmlPic = function () {
         addBuildingHtmlContent.append($("#addBuildingHtmlContentTopTmpl").tmpl(obj));
     },false)
 
-
+    bindSelectEstateBusinessType("estateBusinessType["+radioIndex+"]")
 
     bindSelectStairType("selectStairType["+radioIndex+"]");
 
-    bindSelectEstateBusinessType("estateBusinessType["+radioIndex+"]");
+    bindRoomNoRule("roomNoRule["+radioIndex+"]");
 
     var completeYearName='completeYear['+radioIndex+']';
     bindDate("input[name='"+completeYearName+"']",function () {

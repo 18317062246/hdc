@@ -439,7 +439,7 @@ $(function () {
 })
 
 function resetWidth() {
-    var width=$(window).width()-$('.el-aside').width()-parseInt($('.main-middle').css('margin-left').replace('px',''))-parseInt($('.main-middle').css('margin-right').replace('px',''));
+    var width=$(window).width()-$('.el-aside').width()-parseInt($('.main-middle').css('margin-left').replace('px',''))-parseInt($('.main-middle').css('margin-right').replace('px',''))-parseInt($('.tableList').css('margin-right').replace('px',''))*2;
     $('.tableList').css("width",width+"px");
     $('.tableList').css("overflow-x","auto");
 }

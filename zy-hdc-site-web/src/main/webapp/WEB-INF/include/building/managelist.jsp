@@ -524,7 +524,7 @@
                                     </div>
 
                                     <div class="contentTop-three">
-                                        <div class="layui-inline">
+                                        <div class="layui-inline divAddBuildingStairType">
                                             <div style="display: flex;"><p>楼梯类型</p><p class="required-fields">（必填）</p></div>
                                             <select class="" lay-verify="required" name="selectStairType[{{= id}}]" id="selectStairType[{{= id}}]"   >
                                                 <option value="">楼梯类型</option>
@@ -555,6 +555,13 @@
                                             <p >划盘用途</p>
                                                 <select class="" name="estateBusinessType[{{= id}}]" id="estateBusinessType[{{= id}}]"  >
                                                     <option value="">划盘用途</option>
+                                                </select>
+                                        </div>
+                                        <div class="layui-inline divAddBuildingRoomNoRule">
+                                            <div style="display: flex;"><p>房号规则</p><p class="required-fields">（必填）</p></div>
+                                                <select class="" name="roomNoRule[{{= id}}]" lay-verify="required"   id="roomNoRule[{{= id}}]" lay-verify=""
+                                                        lay-filter="roomNoRule[{{= id}}]">
+                                                    <option value="">房号规则</option>
                                                 </select>
                                         </div>
                                     </div>
@@ -612,7 +619,7 @@
                 <p>&nbsp;</p>
                 <input type="text" name="buildingNoTO" lay-verify="number"  class="layui-input inputWidth" />
             </div>
-            <div class="layui-inline">
+            <div class="layui-inline batchAddBuildingNamePostfix">
                 <p>&nbsp;</p>
                 <select class="" name="buildingNamePostfix"   lay-verify="required"  id="buildingNamePostfix"   >
                     <option value="">后缀</option>
@@ -624,14 +631,27 @@
                 <div class="flexStyle"><p>起始层</p><p class="required-fields">（必填）</p></div>
                 <input type="text" name="startFloor" lay-verify="number"  class="layui-input inputWidth" />
             </div>
+
             <div class="layui-inline">
                 <div class="flexStyle"><p>总层数</p><p class="required-fields">（必填）</p></div>
                 <input type="text" name="totalFloors" lay-verify="number"   placeholder="" class="layui-input inputWidth" />
             </div>
+            <div class="layui-inline" style="visibility: hidden;">
+                <p>&nbsp;</p>
+                至
+            </div>
+            <div class="layui-inline batchAddBuildingRoomNoRule">
+                                                        <div style="display: flex;"><p>房号规则</p><p class="required-fields">（必填）</p></div>
+                                                <select class="" name="roomNoRule" lay-verify="required"   id="roomNoRule" lay-verify=""
+                                                        lay-filter="roomNoRule">
+                                                    <option value="">房号规则</option>
+                                                </select>
+            </div>
+
         </div>
 
         <div class="contentTop-three">
-            <div class="layui-inline">
+            <div class="layui-inline batchAddBuildingStairType">
                 <p>楼梯类型</p>
                 <select class="" name="stairType" id="stairType"   >
                     <option value="">楼梯类型</option>

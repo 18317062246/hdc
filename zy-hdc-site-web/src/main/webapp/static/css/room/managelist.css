@@ -687,6 +687,12 @@ body {
     margin-left: 15px;
 }
 
+.tableList {
+    margin-top: 20px;
+    margin-left: 15px;
+    margin-right: 15px;
+}
+
 .edit{
     margin-left: 10px;
     margin-right: 5px !important;
