@@ -1149,11 +1149,11 @@ public class EstateService {
             String oldName = "";
             if (newEstate.getOfficeZoneID() != null) {
                 OfficeZonePo newPo = officeZoneDao.getById(newEstate.getOfficeZoneID());
-                newName = newPo.getOfficeDistrictName();
+                newName = newPo.getOfficeZoneName();
             }
             if (oldEstate.getOfficeZoneID() != null) {
                 OfficeZonePo oldPo = officeZoneDao.getById(oldEstate.getOfficeZoneID());
-                oldName = oldPo.getOfficeDistrictName();
+                oldName = oldPo.getOfficeZoneName();
             }
             logDetailBuilder.append(String.format("写字楼片区%s变更为%s。", oldName, newName));
         }
