@@ -91,7 +91,7 @@ $(function () {
 })
 
 function resetWidth() {
-    var width=$(window).width()-$('.el-aside').width()-parseInt($('.main-bottom').css('margin-left').replace('px',''))-parseInt($('.main-bottom').css('margin-right').replace('px',''));
+    var width=$(window).width()-$('.el-aside').width()-parseInt($('.main-bottom').css('margin-left').replace('px',''))-parseInt($('.main-bottom').css('margin-right').replace('px',''))-parseInt($('.estateframeTableDiv').css('margin-left').replace('px',''))*2;
     $('.estateframeTableDiv').css("width",width+"px");
     $('.estateframeTableDiv').css("overflow-x","auto");
 }
