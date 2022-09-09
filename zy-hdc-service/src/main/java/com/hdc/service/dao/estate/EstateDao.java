@@ -211,7 +211,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
      */
     @Transactional
     public Integer batchInsertHouseTypeImg(Integer estateId, List<HouseTypeImgPo> list) {
-        List<Integer> houseTypeImgs = new ArrayList<>();
+        List<Long> houseTypeImgs = new ArrayList<>();
         if (!CollectionUtils.isEmpty(list)) {
             houseTypeImgs = list.stream().map(x -> x.getHouseTypeImgID()).collect(Collectors.toList());
         }
@@ -483,7 +483,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
                 housePo.setIsNewHouse(isNewHouse);
                 housePo.setIsDuplexHouse(false);
                 housePo.setPropertyUsage(0);
-                housePo.setHouseTypeImgID(0);
+                housePo.setHouseTypeImgID(0L);
                 housePo.setShareArea(new BigDecimal(0));
                 housePo.setBuildingArea(square);//建筑面积
                 housePo.setActualArea(insideSquare);  //实用面积

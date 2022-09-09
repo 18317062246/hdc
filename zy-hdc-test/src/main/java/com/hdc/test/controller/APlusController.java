@@ -1,6 +1,7 @@
 package com.hdc.test.controller;
 
 import com.alibaba.fastjson.JSON;
+import com.hdc.apidubbo.dto.request.HdcAddHouseTypeImgBySurveyRequest;
 import com.hdc.apidubbo.dto.request.HdcHouseTypeImgReguest;
 import com.hdc.apidubbo.dto.request.UpdateBuildingAndFloorByHouseAPlusIdRequest;
 import com.hdc.apidubbo.dto.response.HdcApiDataResult;
@@ -57,28 +58,24 @@ public class APlusController {
     @RequestMapping("/houseTypeImg")
     public void houseTypeImg() {
         HdcHouseTypeImgReguest reguest = new HdcHouseTypeImgReguest();
-        reguest.setEstateKeyId("411ACDE5-D3FC-4E22-8450-AC8D28B35700");
+        reguest.setHouseKeyId("9FDC134F-B439-4378-B726-B5284DE073E2");
         HdcApiDataResult<List<HdcHouseTypeImgThirdResponse>> result = iHdcDubboService.houseTypeImg(reguest);
 
         System.out.println("返回结果：" + result.getResultNo() + result.getResult());
-
-        reguest = new HdcHouseTypeImgReguest();
-        reguest.setEstateKeyId("258FEEAE-4727-CDEA-7A4E-08D562D8F66F");
-        result = iHdcDubboService.houseTypeImg(reguest);
-        System.out.println("返回结果：" + result.getResultNo() + result.getResult());
-
-        reguest = new HdcHouseTypeImgReguest();
-        reguest.setHouseKeyId("4B7B5C7D-C0EB-4E33-A308-5C9EB7C17F2A");
-        result = iHdcDubboService.houseTypeImg(reguest);
-
-        System.out.println("返回结果：" + result.getResultNo() + result.getResult());
-
-        reguest = new HdcHouseTypeImgReguest();
-        reguest.setHouseKeyId("1ABDD2A2-210D-C5D9-6778-08D36E41EF46");
-        result = iHdcDubboService.houseTypeImg(reguest);
+    }
+    @RequestMapping("/addHouseTypeImgBySurvey")
+    public void addHouseTypeImgBySurvey() {
+        HdcAddHouseTypeImgBySurveyRequest reguest = new HdcAddHouseTypeImgBySurveyRequest();
+        reguest.setHouseKeyId("9FDC134F-B439-4378-B726-B5284DE073E2");
+        reguest.setImgPath("http://szstatic.centaline.com.cn/Images/BuildingRoom/测试楼盘/测试楼盘-1栋1单元-1.jpg");
+        reguest.setGrade(3);
+        reguest.setAPlusHouseTypeImgKeyID("1F42B037-9408-44F3-92CB-024CD5238285");
+        reguest.setRoomNo("01D");
+        reguest.setUserName("manager");
+        reguest.setUserNo("9999");
+        HdcApiDataResult<Boolean> result = iHdcDubboService.addHouseTypeImgBySurvey(reguest);
         System.out.println("返回结果：" + result.getResultNo() + result.getResult());
     }
-
     @RequestMapping("/verifyPermissions")
     public void verifyPermissions() {
         VerifyPermissionsRequest verifyPermissionsRequest = new VerifyPermissionsRequest();

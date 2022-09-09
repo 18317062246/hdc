@@ -111,7 +111,6 @@ public interface HouseMapper {
      List<ORMHouseIDPo> getORMHouseIDByKeyIds(@Param("houseIds") List<Long> list);
 
 
-
      /**
       * 批量获取houseid
       */
@@ -123,7 +122,6 @@ public interface HouseMapper {
      List<HouseTypeImgPo> getHouseTypeImgs(Long houseId);
 
 
-
      /**
       * 获取栋座下的所有房源的单元名
       */
@@ -133,4 +131,48 @@ public interface HouseMapper {
       * 批量导入新增
       */
      Integer batchInsert(@Param("houses") List<HousePo> houses, @Param("ormHouseIds") List<ORMHouseIDPo> ormHouseIds);
+
+     /**
+      * 获取是否大于该等级的户型图
+      */
+     Integer getHouseTypeByGradeCount(@Param("grade") Integer grade, @Param("houseTypePrimary")  String houseTypePrimary);
+
+
+     /**
+      * 获取A+需要刷新户型图的房间列表
+      */
+     List<HousePo> searchAPlusEstTypeImage(@Param("buildingID") Long buildingID,
+                                           @Param("roomLength") Integer roomLength,
+                                           @Param("roomNoSub") String roomNoSub);
+
+
+     /**
+      * 获取自增ID
+      */
+     Long getSeqHouseTypeImgID();
+
+     /**
+      * 添加Aplus户型图
+      */
+     Integer addHouseTypeImageForAPlus(HouseTypeImgPo po);
+
+     /**
+      * 更新Aplus户型图
+      */
+     Integer updateHouseTypeImageForAPlus(String houseTypePrimary);
+     /**
+      * 获取A+不能更新的房间ID
+      */
+     List<Long> getAPlusNotUpdateHouse(@Param("houseIds") List<Long> houseIds);
+
+     /**
+      * 关联A+户型图
+      */
+     Integer setAPlusHouseTypeImgLink(@Param("houseIds") List<Long> houseIDs, @Param("houseTypeImgID") Long houseTypeImgID);
+
+     /**
+      * 关联APlus 户型图
+      */
+     Integer setAPlusHouseTypeImgID(@Param("houseTypeImgID") Long houseTypeImgID, @Param("aplusHouseTypeImgKeyID") String aplusHouseTypeImgKeyID,@Param("deleteHouseTypeImgIds") List<Long> deleteHouseTypeImg);
+
 }

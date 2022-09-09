@@ -6,10 +6,8 @@ import com.github.pagehelper.PageInfo;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.po.criteria.BatchTransferHouseCriteria;
-import com.hdc.entity.po.criteria.HouseByThirdCriteria;
 import com.hdc.entity.po.criteria.HouseCriteria;
 import com.hdc.entity.po.criteria.UniqueHouseNoCriteria;
-import com.hdc.entity.po.enumItem.ORMEnumItemIDPo;
 import com.hdc.entity.po.estate.EstateHouseTypeImgPo;
 import com.hdc.entity.po.house.*;
 import com.hdc.service.impl.IBaseDao;
@@ -18,7 +16,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
-import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
@@ -36,8 +33,8 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     @Override
     public HousePo insert(HousePo t) {
         t.setUpdateTime(new Date());
-        if(StringUtils.isEmpty(t.getUpdateUserName())) {
-            AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        if (StringUtils.isEmpty(t.getUpdateUserName())) {
+            AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
             //DB走下面的字段
             t.setUpdateUserName(authorizedUserPo.getUserName());
             t.setUpdateUserNo(authorizedUserPo.getUserNo());
@@ -59,7 +56,7 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     public Integer updateById(HousePo t) {
         t.setUpdateTime(new Date());
         //DB走下面的字段
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
         t.setUpdateUserName(authorizedUserPo.getUserName());
         t.setUpdateUserNo(authorizedUserPo.getUserNo());
 
@@ -106,7 +103,7 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
      * 批量生成房间
      */
     public List<Integer> batchGenerateHouse(GenerateHousePo house) {
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
         house.setUserName(authorizedUserPo.getUserName());
         house.setUserNo(authorizedUserPo.getUserNo());
         return houseMapper.batchGenerateHouse(house);
@@ -116,9 +113,10 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
      * 删除房间
      */
     public Integer deleteHouse(List<Long> list) {
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
         return houseMapper.deleteHouse(list, authorizedUserPo.getUserName(), authorizedUserPo.getUserNo());
     }
+
     /**
      * 批量锁定房间
      */
@@ -198,7 +196,6 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     }
 
 
-
     /**
      * 根据房间id获取关联户型图，返回EST_HouseTypeImg类型
      */
@@ -212,5 +209,61 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
      */
     public List<String> getUnitNamesByBuildingId(Long buildingId) {
         return houseMapper.getUnitNamesByBuildingId(buildingId);
+    }
+
+    /**
+     * 获取是否大于该等级的户型图
+     */
+    public Integer getHouseTypeByGradeCount(Integer grade, String houseTypePrimary) {
+        return houseMapper.getHouseTypeByGradeCount(grade, houseTypePrimary);
+    }
+
+    /**
+     * 获取A+需要刷新户型图的房间列表
+     */
+    public List<HousePo> searchAPlusEstTypeImage(Long buildingID,
+                                                 Integer roomLength,
+                                                 String roomNoSub) {
+        return houseMapper.searchAPlusEstTypeImage(buildingID, roomLength, roomNoSub);
+    }
+
+    /**
+     * 获取自增ID
+     */
+    public Long getSeqHouseTypeImgID() {
+        return houseMapper.getSeqHouseTypeImgID();
+    }
+
+    /**
+     * 添加Aplus户型图
+     */
+    public Integer addHouseTypeImageForAPlus(HouseTypeImgPo po) {
+        return houseMapper.addHouseTypeImageForAPlus(po);
+    }
+    /**
+     * 更新状态Aplus户型图
+     */
+    public Integer updateHouseTypeImageForAPlus(String houseTypePrimary) {
+        return houseMapper.updateHouseTypeImageForAPlus(houseTypePrimary);
+    }
+    /**
+     * 获取A+不能更新的房间ID
+     */
+    public List<Long> getAPlusNotUpdateHouse(List<Long> houseIds) {
+        return houseMapper.getAPlusNotUpdateHouse(houseIds);
+    }
+
+    /**
+     * 关联A+户型图
+     */
+    public Integer setAPlusHouseTypeImgLink(List<Long> houseIDs, Long houseTypeImgID) {
+        return houseMapper.setAPlusHouseTypeImgLink(houseIDs, houseTypeImgID);
+    }
+
+    /**
+     * 关联APlus 户型图
+     */
+    public Integer setAPlusHouseTypeImgID(Long houseTypeImgID, String aplusHouseTypeImgKeyID,List<Long> deleteHouseTypeImg) {
+        return houseMapper.setAPlusHouseTypeImgID(houseTypeImgID, aplusHouseTypeImgKeyID,deleteHouseTypeImg);
     }
 }

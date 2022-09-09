@@ -34,4 +34,12 @@ public class HdcDubboService implements IHdcDubboService {
     public HdcApiDataResult<Boolean> updateBuildingAndFloorByHouseAPlusId(UpdateBuildingAndFloorByHouseAPlusIdRequest request) {
         return hdcService.updateBuildingAndFloorByHouseAPlusId(request);
     }
+
+    /**
+     * 添加Aplus户型实勘图片，关联户型图
+     **/
+    @Override
+    public HdcApiDataResult<Boolean> addHouseTypeImgBySurvey(HdcAddHouseTypeImgBySurveyRequest request) {
+        return hdcService.addHouseTypeImgBySurvey(request);
+    }
 }

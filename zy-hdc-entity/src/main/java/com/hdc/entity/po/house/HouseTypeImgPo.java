@@ -17,7 +17,7 @@ public class HouseTypeImgPo implements Serializable {
     /**
      * 户型图id
      **/
-    public Integer houseTypeImgID;
+    public Long houseTypeImgID;
 
     /**
      * 楼盘id
@@ -28,6 +28,14 @@ public class HouseTypeImgPo implements Serializable {
      * 户型图名称
      **/
     public String houseTypeName;
+    /**
+     * 户型图实勘推送标识
+     **/
+    public String houseTypePrimary;
+    /**
+     * 实勘优先级 HdcHouseTypeImgGradeEnum
+     **/
+    public Integer grade;
 
     /**
      * 室数

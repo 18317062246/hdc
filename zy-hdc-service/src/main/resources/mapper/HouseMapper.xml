@@ -247,7 +247,12 @@
         ORDER BY ${orderBySQL}
     </select>
 
-
+    <!--查询符合A+刷新户型图的房间号-->
+    <select id="searchAPlusEstTypeImage"  resultType="com.hdc.entity.po.house.HousePo">
+        <include refid="selectFromHouse" />
+        WHERE  [IsDelete] = 0 AND [IsRecycleBin] = 0 AND [IsSpecialRoomNo]=0
+        AND   SUBSTRING(RoomNo,3,2)= #{roomNoSub} AND len(RoomNo)=#{roomLength} AND BuildingID=#{buildingID}
+    </select>
     <!--根据楼盘HouseByEstateId 集合查询房间信息-->
     <select id="searchHouseByEstateId" parameterType="com.hdc.entity.po.criteria.HouseByThirdCriteria" resultType="com.hdc.entity.po.house.HousePo">
         <include refid="selectFromHouse"></include>
@@ -513,6 +518,13 @@
         </if>
     </insert>
 
+    <!--获取是否大于该等级的户型图-->
+    <select id="getHouseTypeByGradeCount"   resultType="java.lang.Integer">
+        SELECT count(1)
+        FROM [dbo].[EST_HouseTypeImg]
+        where Grade>#{grade} and IsDelete=0
+        and  [HouseTypePrimary]=#{houseTypePrimary}
+    </select>
     <!--取消户型图关联-->
     <delete id="cancelHouseTypeImgLink" >
        DELETE FROM [ORM_House_HouseTypeImg]  WHERE HouseID IN
@@ -659,5 +671,124 @@
                 );
             </foreach>
         </if>
+    </insert>
+    <select id="getSeqHouseTypeImgID" resultType="java.lang.Long">
+        SELECT NEXT VALUE FOR dbo.Seq_HouseTypeImgID
+    </select>
+    <!--添加Aplus户型图-->
+    <insert id="addHouseTypeImageForAPlus" parameterType="com.hdc.entity.po.house.HouseTypeImgPo">
+        INSERT INTO [dbo].[EST_HouseTypeImg]
+        ([HouseTypeImgID]
+        ,[EstateID]
+        ,[HouseTypeName]
+        ,[RoomNumber]
+        ,[HallNumber]
+        ,[ToiletNumber]
+        ,[BalconyNumber]
+        ,[KitchenNumber]
+        ,[GardenNumber]
+        ,[BuildingArea]
+        ,[ActualArea]
+        ,[ShareArea]
+        ,[ImgPath]
+        ,[HouseTypeDESC]
+        ,[IsDelete]
+        ,[IsMain]
+        ,[CreateUserNo]
+        ,[CreateUserName]
+        ,[CreateTime]
+        ,[UpdateUserNo]
+        ,[UpdateUserName]
+        ,[UpdateTime]
+        ,[Grade]
+        ,[HouseTypePrimary])
+        VALUES
+         (#{houseTypeImgID}
+             ,#{estateID}
+             ,#{houseTypeName}
+             ,#{roomNumber}
+             ,#{hallNumber}
+             ,#{toiletNumber}
+             ,#{balconyNumber}
+             ,#{kitchenNumber}
+             ,#{gardenNumber}
+             ,#{buildingArea}
+             ,#{actualArea}
+             ,#{shareArea}
+             ,#{imgPath}
+             ,#{houseTypeDESC}
+             ,#{isDelete}
+             ,#{isMain}
+             ,#{userNo}
+             ,#{userName}
+             ,GETDATE()
+             ,#{userNo}
+             ,#{userName}
+             ,GETDATE()
+             ,#{grade}
+             ,#{houseTypePrimary})
+    </insert>
+    <update id="updateHouseTypeImageForAPlus" parameterType="java.lang.String">
+        UPDATE [dbo].[EST_HouseTypeImg] SET [IsDelete]=1 WHERE [HouseTypePrimary]=#{value}
+    </update>
+    <!--获取A+不能更新的房间ID-->
+    <select id="getAPlusNotUpdateHouse" resultType="java.lang.Long">
+        select [HouseID]  from [dbo].[ORM_House_HouseTypeImg] where [IsFromAplus]=0
+        AND HouseID in
+        <if test="houseIds!=null and houseIds.size() >0">
+            <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+    <!--APlus户型图关联-->
+    <insert id="setAPlusHouseTypeImgLink" >
+    DELETE FROM [ORM_House_HouseTypeImg] WHERE HouseID IN
+    <if test="houseIds!=null and houseIds.size() >0">
+        <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+    </if>;
+    <if test="houseIds!=null and houseIds.size() >0">
+        <foreach collection="houseIds" item="item" index="index"  open="" close="" separator=";">
+            INSERT INTO [ORM_House_HouseTypeImg]
+            ([HouseID]
+            ,[HouseTypeImgID]
+            ,[CreateTime]
+            ,[UpdateTime]
+            ,IsFromAplus)
+            VALUES
+            (#{item}
+            ,#{houseTypeImgID}
+            ,GETDATE()
+            ,GETDATE()
+            ,1)
+        </foreach>
+    </if>
+    UPDATE [EST_House] SET
+    UpdateTime= GETDATE()
+    ,[IsHouseTypeImgLinked] = 1
+    ,[HouseTypeImgID] = #{houseTypeImgID}
+    WHERE HouseID IN
+    <if test="houseIds!=null and houseIds.size() >0">
+        <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+    </if>;
+    </insert>
+    <!--APlusID 关联-->
+    <insert id="setAPlusHouseTypeImgID" >
+        <if test="deleteHouseTypeImgIds!=null and deleteHouseTypeImgIds.size() >0">
+            DELETE FROM [dbo].[ORM_HouseTypeImgID] WHERE [HouseTypeImgID] IN
+            <foreach collection="deleteHouseTypeImgIds" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+        INSERT INTO [dbo].[ORM_HouseTypeImgID]
+        ([HouseTypeImgID]
+            ,[AplusHouseTypeImgKeyID])
+        VALUES
+            (#{houseTypeImgID}
+            ,#{aplusHouseTypeImgKeyID});
     </insert>
 </mapper>

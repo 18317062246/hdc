@@ -98,7 +98,7 @@ public class HousePo implements Serializable {
     /**
      * 户型图id
      **/
-    public Integer houseTypeImgID;
+    public Long houseTypeImgID;
 
     /**
      * 分摊面积

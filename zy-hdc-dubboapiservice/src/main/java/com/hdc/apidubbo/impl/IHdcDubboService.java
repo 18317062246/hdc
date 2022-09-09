@@ -20,4 +20,10 @@ public interface IHdcDubboService {
      * 根据房间标识修改 栋座 楼梯类型 楼层 用电、用水类型
      **/
     HdcApiDataResult<Boolean> updateBuildingAndFloorByHouseAPlusId(UpdateBuildingAndFloorByHouseAPlusIdRequest request);
+
+    /**
+     * 添加户型实勘图片，关联户型图
+     **/
+    HdcApiDataResult<Boolean> addHouseTypeImgBySurvey(HdcAddHouseTypeImgBySurveyRequest request);
+
 }

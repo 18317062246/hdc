@@ -140,7 +140,7 @@ public interface EstateMapper {
     /**
      * 删除户型图
      */
-    Integer deleteHouseTypeImg(@Param("estateID") Integer estateID, @Param("allHouseTypeImg") List<Integer> list, @Param("userName") String userName, @Param("userNo") String userNo);
+    Integer deleteHouseTypeImg(@Param("estateID") Integer estateID, @Param("allHouseTypeImg") List<Long> list, @Param("userName") String userName, @Param("userNo") String userNo);
 
     /**
      * 获取楼盘物业用途

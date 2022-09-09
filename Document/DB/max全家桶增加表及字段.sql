@@ -937,3 +937,12 @@ alter table [dbo].[LOG_InterfaceVisit] add  CreateUserNo  varchar(20)   null;
 
 --楼盘表新增房源类型字段
 ALTER TABLE [dbo].[EST_Estate] ADD DistrictType INT NULL;
+
+ALTER TABLE [dbo].[EST_HouseTypeImg] ADD Grade  int default(0) not NULL;
+
+ALTER TABLE [dbo].[EST_HouseTypeImg] ADD    HouseTypePrimary nvarchar(30) NULL;
+
+--是否是A+推送 是的话才会修改
+ALTER TABLE [dbo].[ORM_House_HouseTypeImg] ADD IsFromAplus  bit default(0) not NULL;
+
+create index INDEX_HouseTypePrimary on [dbo].[EST_HouseTypeImg](HouseTypePrimary);
