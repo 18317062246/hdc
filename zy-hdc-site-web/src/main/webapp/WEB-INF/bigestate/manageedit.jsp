@@ -4,7 +4,7 @@
 <head>
     <jsp:include page="../include/headNew.jsp"/>
     <jsp:include page="../include/common.jsp"/>
-    <jsp:include page="../include/estateframe/manageedit.jsp"/>
+    <jsp:include page="../include/bigestate/manageedit.jsp"/>
     <link rel="stylesheet" type="text/css" href="/static/css/bigestate/manageedit.css"/>
     <script type="text/javascript" src="/static/js/bigestate/manageedit.js"></script>
 
