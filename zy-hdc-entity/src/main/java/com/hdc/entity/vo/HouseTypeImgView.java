@@ -20,7 +20,7 @@ public class HouseTypeImgView implements Serializable {
     /**
      * 户型图id
      **/
-    public Integer houseTypeImgID;
+    public Long houseTypeImgID;
     /**
      * 户型图名称
      **/
