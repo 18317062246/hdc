@@ -688,7 +688,7 @@ body {
     cursor: pointer;
 }
 .contentTop {
-    width: 758px;
+    width: auto;
     height: 238px;
     background: #F3F3F3;
     border-radius: 6px;
