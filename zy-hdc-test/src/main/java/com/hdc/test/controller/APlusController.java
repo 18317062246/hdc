@@ -19,6 +19,7 @@ import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -58,8 +59,7 @@ public class APlusController {
     @RequestMapping("/houseTypeImg")
     public void houseTypeImg() {
         HdcHouseTypeImgReguest reguest = new HdcHouseTypeImgReguest();
-        reguest.setEstateKeyId("0E5C2CE5-0381-4BCF-ABF7-CD79C138AFE5");
-        reguest.setHouseKeyId("3DF2E7D0-4B33-4432-AB0B-9BADB342A3B7");
+        reguest.setEstateKeyId("5A1623C7-5222-49A1-A852-D64D1F98982D");
         HdcApiDataResult<List<HdcHouseTypeImgThirdResponse>> result = iHdcDubboService.houseTypeImg(reguest);
 
         System.out.println("返回结果：" + result.getResultNo() + result.getResult());
@@ -68,7 +68,9 @@ public class APlusController {
     public void addHouseTypeImgBySurvey() {
         HdcAddHouseTypeImgBySurveyRequest reguest = new HdcAddHouseTypeImgBySurveyRequest();
         reguest.setHouseKeyId("9FDC134F-B439-4378-B726-B5284DE073E2");
-        reguest.setImgPath("http://szstatic.centaline.com.cn/Images/BuildingRoom/测试楼盘/测试楼盘-1栋1单元-1.jpg");
+        List<String> imgPath=new ArrayList<>();
+        imgPath.add("http://szstatic.centaline.com.cn/Images/BuildingRoom/111122.jpg");
+        reguest.setImgPathList(imgPath);
         reguest.setGrade(3);
         reguest.setAPlusHouseTypeImgKeyID("1F42B037-9408-44F3-92CB-024CD5238285");
         reguest.setRoomNo("01D");

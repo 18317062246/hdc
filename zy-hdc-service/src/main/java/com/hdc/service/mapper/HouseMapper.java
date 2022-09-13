@@ -146,15 +146,11 @@ public interface HouseMapper {
                                            @Param("roomNoSub") String roomNoSub);
 
 
-     /**
-      * 获取自增ID
-      */
-     Long getSeqHouseTypeImgID();
 
      /**
       * 添加Aplus户型图
       */
-     Integer addHouseTypeImageForAPlus(HouseTypeImgPo po);
+     Integer addHouseTypeImageForAPlus(@Param("poList") List<HouseTypeImgPo>  poList);
 
      /**
       * 更新Aplus户型图

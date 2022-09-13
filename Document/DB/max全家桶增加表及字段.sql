@@ -946,3 +946,5 @@ ALTER TABLE [dbo].[EST_HouseTypeImg] ADD    HouseTypePrimary nvarchar(30) NULL;
 ALTER TABLE [dbo].[ORM_House_HouseTypeImg] ADD IsFromAplus  bit default(0) not NULL;
 
 create index INDEX_HouseTypePrimary on [dbo].[EST_HouseTypeImg](HouseTypePrimary);
+--添加户型图多张所需ID
+ALTER PROC [dbo].[SP_GetBatchID]

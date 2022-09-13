@@ -672,61 +672,62 @@
             </foreach>
         </if>
     </insert>
-    <select id="getSeqHouseTypeImgID" resultType="java.lang.Long">
-        SELECT NEXT VALUE FOR dbo.Seq_HouseTypeImgID
-    </select>
     <!--添加Aplus户型图-->
     <insert id="addHouseTypeImageForAPlus" parameterType="com.hdc.entity.po.house.HouseTypeImgPo">
-        INSERT INTO [dbo].[EST_HouseTypeImg]
-        ([HouseTypeImgID]
-        ,[EstateID]
-        ,[HouseTypeName]
-        ,[RoomNumber]
-        ,[HallNumber]
-        ,[ToiletNumber]
-        ,[BalconyNumber]
-        ,[KitchenNumber]
-        ,[GardenNumber]
-        ,[BuildingArea]
-        ,[ActualArea]
-        ,[ShareArea]
-        ,[ImgPath]
-        ,[HouseTypeDESC]
-        ,[IsDelete]
-        ,[IsMain]
-        ,[CreateUserNo]
-        ,[CreateUserName]
-        ,[CreateTime]
-        ,[UpdateUserNo]
-        ,[UpdateUserName]
-        ,[UpdateTime]
-        ,[Grade]
-        ,[HouseTypePrimary])
-        VALUES
-         (#{houseTypeImgID}
-             ,#{estateID}
-             ,#{houseTypeName}
-             ,#{roomNumber}
-             ,#{hallNumber}
-             ,#{toiletNumber}
-             ,#{balconyNumber}
-             ,#{kitchenNumber}
-             ,#{gardenNumber}
-             ,#{buildingArea}
-             ,#{actualArea}
-             ,#{shareArea}
-             ,#{imgPath}
-             ,#{houseTypeDESC}
-             ,#{isDelete}
-             ,#{isMain}
-             ,#{userNo}
-             ,#{userName}
-             ,GETDATE()
-             ,#{userNo}
-             ,#{userName}
-             ,GETDATE()
-             ,#{grade}
-             ,#{houseTypePrimary})
+        <if test="poList!=null and poList.size() >0">
+            INSERT INTO [dbo].[EST_HouseTypeImg]
+            ([HouseTypeImgID]
+            ,[EstateID]
+            ,[HouseTypeName]
+            ,[RoomNumber]
+            ,[HallNumber]
+            ,[ToiletNumber]
+            ,[BalconyNumber]
+            ,[KitchenNumber]
+            ,[GardenNumber]
+            ,[BuildingArea]
+            ,[ActualArea]
+            ,[ShareArea]
+            ,[ImgPath]
+            ,[HouseTypeDESC]
+            ,[IsDelete]
+            ,[IsMain]
+            ,[CreateUserNo]
+            ,[CreateUserName]
+            ,[CreateTime]
+            ,[UpdateUserNo]
+            ,[UpdateUserName]
+            ,[UpdateTime]
+            ,[Grade]
+            ,[HouseTypePrimary])
+            VALUES
+            <foreach collection="poList" item="item" index="index"  open="" close="" separator=",">
+                (#{item.houseTypeImgID}
+                ,#{item.estateID}
+                ,#{item.houseTypeName}
+                ,#{item.roomNumber}
+                ,#{item.hallNumber}
+                ,#{item.toiletNumber}
+                ,#{item.balconyNumber}
+                ,#{item.kitchenNumber}
+                ,#{item.gardenNumber}
+                ,#{item.buildingArea}
+                ,#{item.actualArea}
+                ,#{item.shareArea}
+                ,#{item.imgPath}
+                ,#{item.houseTypeDESC}
+                ,#{item.isDelete}
+                ,#{item.isMain}
+                ,#{item.userNo}
+                ,#{item.userName}
+                ,GETDATE()
+                ,#{item.userNo}
+                ,#{item.userName}
+                ,GETDATE()
+                ,#{item.grade}
+                ,#{item.houseTypePrimary})
+            </foreach>
+        </if>
     </insert>
     <update id="updateHouseTypeImageForAPlus" parameterType="java.lang.String">
         UPDATE [dbo].[EST_HouseTypeImg] SET [IsDelete]=1 WHERE [HouseTypePrimary]=#{value}

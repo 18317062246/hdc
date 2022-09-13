@@ -2,6 +2,8 @@ package com.hdc.apidubbo.dto.request;
 
 import lombok.Data;
 
+import java.util.List;
+
 /**
  * 添加户型实勘图片，关联户型图
  **/
@@ -18,7 +20,7 @@ public class HdcAddHouseTypeImgBySurveyRequest {
     /**
      * 图片地址
      **/
-    public String imgPath;
+    public List<String> imgPathList;
     /**
      * 实勘等级 VR实勘 3> 摄影师实勘 2>业务员实勘 1 >租实勘 -1；
      **/

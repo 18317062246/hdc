@@ -228,17 +228,17 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     }
 
     /**
-     * 获取自增ID
+     * 批量获取houseid
      */
-    public Long getSeqHouseTypeImgID() {
-        return houseMapper.getSeqHouseTypeImgID();
+    public List<Long> getBatchId(String idType,Integer idCount){
+        return houseMapper.getBatchId(idType,idCount);
     }
 
     /**
      * 添加Aplus户型图
      */
-    public Integer addHouseTypeImageForAPlus(HouseTypeImgPo po) {
-        return houseMapper.addHouseTypeImageForAPlus(po);
+    public Integer addHouseTypeImageForAPlus(List<HouseTypeImgPo> poList) {
+        return houseMapper.addHouseTypeImageForAPlus(poList);
     }
     /**
      * 更新状态Aplus户型图

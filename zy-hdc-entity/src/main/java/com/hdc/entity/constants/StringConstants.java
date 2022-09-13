@@ -52,4 +52,8 @@ public class StringConstants implements Serializable {
      * EstateFrame
      */
     public static final String EstateFrame="EstateFrame";
+    /**
+     * HouseTypeImg
+     * */
+    public static final String HOUSE_Type_Image = "HouseTypeImg";
 }
