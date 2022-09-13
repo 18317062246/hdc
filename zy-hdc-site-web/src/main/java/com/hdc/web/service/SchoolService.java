@@ -139,13 +139,13 @@ public class SchoolService {
         schoolPo.setSchoolName(row.getCell(0).getStringCellValue());
         schoolPo.setSchoolShortName(row.getCell(1)==null ? null : row.getCell(1).getStringCellValue());
         schoolPo.setSchoolAddress(row.getCell(2).getStringCellValue());
-        schoolPo.setSchoolGrade(this.schoolGradeList.stream().filter(obj -> obj.getItemName().equals(row.getCell(3).getStringCellValue())).findAny().orElse(null).getItemID());
-        schoolPo.setDistrictID(this.districtList.stream().filter(obj -> obj.getDistrictName().equals(row.getCell(4).getStringCellValue())).findAny().orElse(null).getDistrictID());
-        schoolPo.setGscopeID(this.gscopeList.stream().filter(obj -> obj.getGscopeName().equals(row.getCell(5).getStringCellValue())).findAny().orElse(null).getGscopeID());
-        schoolPo.setSchoolType(this.schoolTypeList.stream().filter(obj -> obj.getItemName().equals(row.getCell(6).getStringCellValue())).findAny().orElse(null).getItemID());
+        schoolPo.setSchoolGrade(this.schoolGradeList.stream().filter(obj -> obj.getItemName().equals(row.getCell(3).getStringCellValue())).findAny().orElse(new EnumItemPo()).getItemID());
+        schoolPo.setDistrictID(this.districtList.stream().filter(obj -> obj.getDistrictName().equals(row.getCell(4).getStringCellValue())).findAny().orElse(new DistrictPo()).getDistrictID());
+        schoolPo.setGscopeID(this.gscopeList.stream().filter(obj -> obj.getGscopeName().equals(row.getCell(5).getStringCellValue())).findAny().orElse(new GscopePo()).getGscopeID());
+        schoolPo.setSchoolType(this.schoolTypeList.stream().filter(obj -> obj.getItemName().equals(row.getCell(6).getStringCellValue())).findAny().orElse(new EnumItemPo()).getItemID());
         schoolPo.setLongitudes(Float.parseFloat(row.getCell(7).getStringCellValue()));
         schoolPo.setLatitudes(Float.parseFloat(row.getCell(8).getStringCellValue()));
-        schoolPo.setSchoolProperty(this.schooPropertysList.stream().filter(obj -> obj.getItemName().equals(row.getCell(9).getStringCellValue())).findAny().orElse(null).getItemID());
+        schoolPo.setSchoolProperty(this.schooPropertysList.stream().filter(obj -> obj.getItemName().equals(row.getCell(9).getStringCellValue())).findAny().orElse(new EnumItemPo()).getItemID());
         schoolPo.setSequence(row.getCell(10) == null || "".equals(row.getCell(10).getStringCellValue())? null :Integer.parseInt(row.getCell(10).getStringCellValue()));
         schoolPo.setRecommendLabel(row.getCell(11) == null ? null : row.getCell(11).getStringCellValue());
         Double v = Double.parseDouble(row.getCell(12).getStringCellValue());

@@ -1218,10 +1218,30 @@ $(function () {
             $("#cancelBatchAddBuildingHtml").click(function () {
                 layer.close(indexBatchAddBuildingHtml);
             })
-            bindRoomNoRule("roomNoRule")
+
             bindSelectStairType("stairType");
             bindSelectBuildingNoSuffix("buildingNamePostfix");
-            bindDate("#completeYear");
+
+            var estateID = getQueryString("estateID");
+            var completeYear=null;
+            var roomNoRule=null;
+            if(estateID!=null&&estateID!=""&&estateID!=0){
+                queryCommunityDetail(estateID, function (data) {
+                    completeYear=data.result.completeYear;
+                    roomNoRule=data.result.roomNoRule;
+
+                    bindDate("#completeYear",function () {
+                        if(!!completeYear){
+                            $("#completeYear").val(completeYear)
+                        }
+                    });
+                    bindRoomNoRule("roomNoRule",roomNoRule)
+                });
+            }
+
+
+
+
             layui.use('form', function () {
                 var form = layui.form;
                 var $ = layui.jquery;
@@ -2056,24 +2076,27 @@ var addBuildingHtmlPic = function () {
 
     bindSelectStairType("selectStairType["+radioIndex+"]");
 
-    bindRoomNoRule("roomNoRule["+radioIndex+"]");
-
+    var estateID = getQueryString("estateID");
+    var completeYear=null;
+    var roomNoRule=null;
+    var roomNoRuleName="roomNoRule["+radioIndex+"]";
     var completeYearName='completeYear['+radioIndex+']';
-    bindDate("input[name='"+completeYearName+"']",function () {
-        var estateID = getQueryString("estateID");
-        if(estateID!=null&&estateID!=""&&estateID!=0){
-            queryCommunityDetail(estateID, function (data) {
-                console.log(333,bigestateID,$("input[id='"+completeYearName+"']"))
-                $("input[id='"+completeYearName+"']").val(data.result.completeYear)
+    if(estateID!=null&&estateID!=""&&estateID!=0){
+        queryCommunityDetail(estateID, function (data) {
+            completeYear=data.result.completeYear;
+            roomNoRule=data.result.roomNoRule;
+            bindRoomNoRule(roomNoRuleName,roomNoRule);
+
+
+            bindDate("input[name='"+completeYearName+"']",function () {
+                if(!!completeYear){
+                    $("input[id='"+completeYearName+"']").val(completeYear)
+                }
             });
-        }
-/*        if(bigestateID!=null&&bigestateID!=""&&bigestateID!=0){
-            queryCommunityDetail(bigestateID, function (data) {
-                console.log(333,bigestateID,$("input[id='"+completeYearName+"']"))
-                $("input[id='"+completeYearName+"']").val(data.result.completeYear)
-            });
-        }*/
-    });
+        });
+    }
+
+
 
 
 

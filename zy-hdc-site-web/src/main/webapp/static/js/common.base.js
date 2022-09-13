@@ -213,7 +213,7 @@ var queryBuildingType=function (callback, sync){
     },sync)
 }
 
-var bindRoomNoRule=function (roomNoRuleName) {
+var bindRoomNoRule=function (roomNoRuleName,value) {
     var request={enumName: "RoomNoRule"};
     ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
         var roomNoRule =$("select[name='"+roomNoRuleName+"']")[0];
@@ -222,6 +222,10 @@ var bindRoomNoRule=function (roomNoRuleName) {
         $(data.data).each(function (i, e) {
             $(roomNoRule).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
         });
+        if (value != null) {
+            $(roomNoRule).val(value);
+        }
+
         layui.use('form', function () {
             var form = layui.form;
             form.render("select");
@@ -765,10 +769,10 @@ var queryEstateFrameDetail=function (estateID,callback) {
     })
 }
 
-var queryCommunityDetail = function (estateID, callback) {
+var queryCommunityDetail = function (estateID, callback,sync) {
     ajaxDataResult($, "/estateframe/detail", {"estateId": estateID}, function (data) {
         callback(data);
-    })
+    },sync)
 }
 
 var winClose= function() {
