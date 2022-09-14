@@ -120,7 +120,7 @@ public class BuildingFloorService {
         if (!CollectionUtils.isEmpty(request.getFloorIds())) {
             result = buildingFloorDao.deleteForIds(request.getFloorIds());
             request.getFloorIds().forEach(x -> {
-                String logDetail = String.format("删除栋座楼层,楼层ID %s。",
+                String logDetail = String.format("删除栋座楼层:楼层ID %s。<br/>",
                         x);
                 logDeleteList.add(logDetail);
             });
@@ -129,7 +129,7 @@ public class BuildingFloorService {
         } else if (request.getBuildingID() != null && request.getBuildingID() > 0) {
             result = buildingFloorDao.deleteForBuildingId(request.getBuildingID());
             operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildingFloor, OpertionTypeEnum.Delete,
-                    String.format("删除栋座楼层,栋座ID %s。", request.getBuildingID()));
+                    String.format("删除栋座楼层:栋座ID %s。", request.getBuildingID()));
         }
         return result > -1;
     }
@@ -173,7 +173,7 @@ public class BuildingFloorService {
         buildingFloorDao.batchAdd(request.getModel());
 
         operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildingFloor, OpertionTypeEnum.Add,
-                String.format("批量新增栋座楼层,栋座ID %s 开始楼层 %s 结束楼层 %s。", request.getModel().getBuildingID(), request.getModel().getStartFloor(), request.getModel().getTotalFloors()));
+                String.format("批量新增栋座楼层:栋座ID %s 开始楼层 %s 结束楼层 %s。", request.getModel().getBuildingID(), request.getModel().getStartFloor(), request.getModel().getTotalFloors()));
         return true;
     }
     /**
@@ -191,7 +191,7 @@ public class BuildingFloorService {
 
             String logDetail = compareUtils.compare(oldBuildingFloor, request.getModel(),null);
             operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildingFloor, OpertionTypeEnum.Edit,
-                    String.format("修改栋座楼层,栋座ID %s 楼层ID %s 楼层名称 %s。 %s", request.getModel().getBuildingID(), request.getModel().getFloorID(), request.getModel().getFloorName(),logDetail));
+                    String.format("修改栋座楼层:栋座ID %s 楼层ID %s 楼层名称 %s-> %s", request.getModel().getBuildingID(), request.getModel().getFloorID(), request.getModel().getFloorName(),logDetail));
 
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());
@@ -217,7 +217,7 @@ public class BuildingFloorService {
         }
         buildingFloorDao.insert(request.getModel());
         operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildingFloor, OpertionTypeEnum.Add,
-                String.format("新增栋座楼层,栋座ID %s 楼层名称 %s。", request.getModel().getBuildingID(),  request.getModel().getFloorName()));
+                String.format("新增栋座楼层:栋座ID %s 楼层名称 %s。", request.getModel().getBuildingID(),  request.getModel().getFloorName()));
 
         return true;
     }

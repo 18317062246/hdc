@@ -52,7 +52,7 @@ public class StreetService {
             throw new RuntimeException(ResultCode.StreetNotFound.getCode().toString());
         }
         StreetPo insert = streetDao.insert(request.getModel());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Street, OpertionTypeEnum.Add, String.format("添加街道ID:%s", insert.getStreetID()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Street, OpertionTypeEnum.Add, String.format("添加街道:%s", insert.getStreetID()));
         return insert.getStreetID();
     }
 
@@ -82,7 +82,7 @@ public class StreetService {
         Integer integer = streetDao.updateById(request.getModel());
         if (!request.getModel().getStreetName().equals(streetInDb.getStreetName()))
         {
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Store, OpertionTypeEnum.Change,String.format("街道名:%s变更为%s",streetInDb.getStreetName(),request.getModel().getStreetName()));
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Store, OpertionTypeEnum.Change,String.format("街道名:%->%s",streetInDb.getStreetName(),request.getModel().getStreetName()));
         }
         return integer;
     }
@@ -92,7 +92,7 @@ public class StreetService {
      */
     public Integer deleteStreetById(DeleteStreetByIdRequest request) {
         Integer integer = streetDao.deleteStreetById(request);
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Street, OpertionTypeEnum.Delete, "删除街道ID:"+request.getStreetId());
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Street, OpertionTypeEnum.Delete, "删除街道:"+request.getStreetId());
         return integer;
     }
 

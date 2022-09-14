@@ -50,7 +50,7 @@ public class StoreService {
      */
     public Integer deleteStore(DeleteStoreRequest request) {
         Integer integer = storeDao.deleteStore(request);
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Store, OpertionTypeEnum.Delete, "添加门店ID:"+request.getStoreId());
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Store, OpertionTypeEnum.Delete, "删除门店:"+request.getStoreId());
 
         return integer;
     }
@@ -69,7 +69,7 @@ public class StoreService {
             throw new RuntimeException(ResultCode.StoreExists.getCode().toString());
         }
         StorePo insert = storeDao.insert(request.getModel());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Store, OpertionTypeEnum.Add, String.format("添加门店ID:%s", insert.getStoreID()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Store, OpertionTypeEnum.Add, String.format("添加门店:%s", request.getModel().getStoreName()));
         return insert.getStoreID();
     }
 
@@ -99,7 +99,7 @@ public class StoreService {
         Integer integer = storeDao.updateById(request.getModel());
         if (!request.getModel().getStoreName().equals(storeInDb.getStoreName()))
         {
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Store, OpertionTypeEnum.Change,String.format("门店名:%s变更为%s",storeInDb.getStoreName(),request.getModel().getStoreName()));
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Store, OpertionTypeEnum.Change,String.format("门店名:%->%s",storeInDb.getStoreName(),request.getModel().getStoreName()));
         }
         return integer;
     }

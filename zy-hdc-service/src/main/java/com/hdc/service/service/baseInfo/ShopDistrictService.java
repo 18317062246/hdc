@@ -45,7 +45,7 @@ public class ShopDistrictService {
         try {
             result = shopDistrictDao.insert(request.getModel());
             operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.ShopDistrict,
-                    OpertionTypeEnum.Add, String.format("新增工商铺战区%s。", request.getModel().getShopDistrictName()));
+                    OpertionTypeEnum.Add, String.format("新增工商铺战区:%s。", request.getModel().getShopDistrictName()));
 
 
         } catch (Exception ex) {
@@ -87,7 +87,7 @@ public class ShopDistrictService {
 
         StringBuilder operationLogContent = new StringBuilder();
         if (!Objects.equals(shopDistrictPo.getShopDistrictName(), shopDistrictInDb.getShopDistrictName())) {
-            operationLogContent.append("工商铺战区名称由" + shopDistrictInDb.getShopDistrictName() + "变更为" + shopDistrictPo.getShopDistrictName());
+            operationLogContent.append("工商铺战区名称:" + shopDistrictInDb.getShopDistrictName() + "->" + shopDistrictPo.getShopDistrictName());
         }
         if (operationLogContent.toString().length() > 0) {
             operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.ShopDistrict, OpertionTypeEnum.Change,
@@ -139,7 +139,7 @@ public class ShopDistrictService {
         }
         Integer result = shopDistrictDao.markForDelete(request.getShopDistrictId());
         operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.ShopDistrict,
-                OpertionTypeEnum.Delete, String.format("删除工商铺战区%s。", shopDistrict.getShopDistrictName()));
+                OpertionTypeEnum.Delete, String.format("删除工商铺战区:%s。", shopDistrict.getShopDistrictName()));
 
         return result>0;
     }

@@ -259,7 +259,7 @@ public class HouseService {
         }
         List<String> logList = new ArrayList<>();
         nos.forEach(x -> {
-            String logDetail = String.format("批量新增%s-%s-%s房间%s。",
+            String logDetail = String.format("增%s-%s-%s批量新房间:%s。<br/>",
                     estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), x);
             logList.add(logDetail);
         });
@@ -390,9 +390,9 @@ public class HouseService {
         // 例：BJ01010联合大厦01栋01单元房间0101锁定\解锁
         if (dto.getIsLock() != null && dto.getIsLock()) {
             if (dto.getIsLock() && !house.getIsLock()) {
-                logDetail.append(String.format("%s-%s-%s房间%s锁定。", estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), house.getRoomNo())) ;
+                logDetail.append(String.format("%s-%s-%s房间%s:锁定。", estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), house.getRoomNo())) ;
             } else if (!dto.getIsLock() && house.getIsLock()) {
-                logDetail.append( String.format("%s-%s-%s房间%s解锁。", estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), house.getRoomNo()));
+                logDetail.append( String.format("%s-%s-%s房间%s:解锁。", estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), house.getRoomNo()));
             }
         }
         Integer result = houseDao.updateById(dto);
@@ -531,7 +531,7 @@ public class HouseService {
 
         HousePo result = houseDao.insert(dto);
         //写日志
-        String logDetail = String.format("新增%s-%s-%s房间%s。", estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), dto.getRoomNo());
+        String logDetail = String.format("%s-%s-%s新增房间:%s。", estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), dto.getRoomNo());
         if (result.getHouseID() > 0) {
             operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Add, logDetail);
         }
@@ -614,7 +614,7 @@ public class HouseService {
         List<String> logList = new ArrayList<>();
         houses.forEach(x -> {
             // 删除【楼盘编号】楼盘栋座单元房间号名称   例;删除 BJ0101联合大厦01栋01单元房间0101
-            String logDetail = String.format("删除%s-%s-%s房间%s。",
+            String logDetail = String.format("%s-%s-%s删除房间:%s。<br/>",
                     estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), x.getRoomNo());
             logList.add(logDetail);
         });
@@ -758,7 +758,7 @@ public class HouseService {
         }
         result = baseResponse.getFlag() ? 1 : -2;
         if (result > -1) {
-            String logDetail = String.format("合并%s-%s-%s房间%s到%s。",
+            String logDetail = String.format("%s-%s-%s合并房间:%s->%s。",
                     estate.getEstateCode(), estate.getEstateName(), originBuilding.getBuildingName(), originHouse.getRoomNo(), targetHouse.getRoomNo());
             operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Merge, logDetail);
         }
@@ -843,7 +843,7 @@ public class HouseService {
 
         List<String> logList = new ArrayList<>();
         houses.forEach(x -> {
-            String logDetail = String.format("%s-%s-%s房号%s设置为%s。",
+            String logDetail = String.format("%s-%s-%s房号%s设置为:%s。<br/>",
                     estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), x.getRoomNo(), logDetailPart);
             logList.add(logDetail);
         });
@@ -1033,7 +1033,7 @@ public class HouseService {
         }
         List<String> logList = new ArrayList<>();
         houses.forEach(x -> {
-            String logDetail = String.format("批量设置%s-%s-%s 栋座下%s房 为一手房。",
+            String logDetail = String.format("设置%s-%s-%s 栋座下%s房为:一手房。<br/>",
                     estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), x.getRoomNo());
             logList.add(logDetail);
         });

@@ -51,7 +51,7 @@ public class DistrictService {
             throw new RuntimeException(ResultCode.DistrictExists.getCode().toString());
         }
         DistrictPo insert = districtDao.insert(request.getModel());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District, OpertionTypeEnum.Add, String.format("添加行政区ID:%s 。名称:%s", insert.getDistrictID(),insert.getDistrictName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District, OpertionTypeEnum.Add, String.format("添加行政区: %s",insert.getDistrictName()));
         return insert.getDistrictID();
     }
 
@@ -80,7 +80,7 @@ public class DistrictService {
         Integer result = districtDao.updateById(request.getModel());
         if (!request.getModel().getDistrictName().equals(districtInDb.getDistrictName()))
         {
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District, OpertionTypeEnum.Change, String.format("行政区名称由%s变更为%s。", districtInDb.getDistrictName(),request.getModel().getDistrictName()));
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District, OpertionTypeEnum.Change, String.format("行政区名称:%s->%s。", districtInDb.getDistrictName(),request.getModel().getDistrictName()));
         }
         return result;
     }
@@ -119,7 +119,7 @@ public class DistrictService {
             throw new RuntimeException(throwable);
         }
         Integer integer = districtDao.deleteDistrict(request);
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District, OpertionTypeEnum.Delete, "删除行政区："+request.getDistrictId());
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District, OpertionTypeEnum.Delete, "删除行政区:"+request.getDistrictId());
         return integer;
     }
 
