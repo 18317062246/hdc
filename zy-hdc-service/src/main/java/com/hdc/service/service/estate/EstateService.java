@@ -208,9 +208,9 @@ public class EstateService {
         String logDetail3 = "";
 
         if ((estate.getIsLock() != null && estate.getIsLock() ) && (oldEstate.getIsLock() != null && !oldEstate.getIsLock())) {
-            logDetail2 = String.format("清洗后锁定%s-%s。", estate.getEstateCode(), estate.getEstateName());
+            logDetail2 = String.format("清洗后锁定：%s->%s。", estate.getEstateCode(), estate.getEstateName());
         } else if (!(estate.getIsLock() != null && !estate.getIsLock() ) && (oldEstate.getIsLock() != null && oldEstate.getIsLock())) {
-            logDetail3 = String.format("解锁%s-%s。", estate.getEstateCode(), estate.getEstateName());
+            logDetail3 = String.format("解锁：%s->%s。", estate.getEstateCode(), estate.getEstateName());
         }
         // 记录地铁站点变更信息
         List<Integer> stationIds = estate.getStationIds();
@@ -226,14 +226,14 @@ public class EstateService {
             if(CollectionUtil.isNotEmpty(addList)){
                 List<StationPo> addStations = stationDao.getByIds(addList);
                 addStations.forEach(addStation->{
-                    stationLog.append(String.format("新增地铁线路%s、站点%s。",addStation.getLineName(),addStation.getStationName()));
+                    stationLog.append(String.format("新增地铁线路:%s、站点:%s。",addStation.getLineName(),addStation.getStationName()));
                 });
             }
             // 删除日志
             if(CollectionUtil.isNotEmpty(dellist)){
                 List<StationPo> delStations  = stationDao.getByIds(dellist);
                 delStations.forEach(delStation->{
-                    stationLog.append(String.format("删除地铁线路%s、站点%s。",delStation.getLineName(),delStation.getStationName()));
+                    stationLog.append(String.format("删除地铁线路:%s、站点:%s。",delStation.getLineName(),delStation.getStationName()));
                 });
             }
         }
@@ -268,7 +268,7 @@ public class EstateService {
         }
         if(StringUtils.isNotBlank(stationLog.toString())){
             operationLogService.insert(functionModuleEnum
-                    , OperationItemEnum.Station, OpertionTypeEnum.Edit, String.format("楼盘%s--%s-%s",estate.getEstateCode(), estate.getEstateName(),stationLog.toString()));
+                    , OperationItemEnum.Station, OpertionTypeEnum.Edit, String.format("楼盘%s--%s-%s:",estate.getEstateCode(), estate.getEstateName(),stationLog.toString()));
         }
         if (request.getModel().getUplinkInfo() != null) {
             request.getModel().getUplinkInfo().setEstateID(estate.getEstateID());
@@ -280,12 +280,12 @@ public class EstateService {
 
                 result = estateUplinkInfoDao.updateById(newUplinkInfo);
                 // 楼盘基础设施比较
-                String UplinkInfoResult = estateUplinkInfoPocompareUtils.compare(oldEstateUplinkInfoPo, newUplinkInfo);
-                logUplinkInfoDetail = String.format("%s修改楼盘附加工商写字楼信息。%s",
-                        estate.getEstateCode(),UplinkInfoResult);
+                String uplinkInfoResult = estateUplinkInfoPocompareUtils.compare(oldEstateUplinkInfoPo, newUplinkInfo);
+                logUplinkInfoDetail = String.format("%s修改楼盘附加工商写字楼信息:%s",
+                        estate.getEstateCode(),uplinkInfoResult);
             } else {
                 EstateUplinkInfoPo estateUplinkInfoPo = estateUplinkInfoDao.insert(request.getModel().getUplinkInfo());
-                logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息%s。",
+                logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息:%s。",
                         estate.getEstateCode());
             }
             operationLogService.insert(functionModuleEnum
@@ -429,7 +429,7 @@ public class EstateService {
 
         List<String> logList = new ArrayList<>();
         estates.forEach((e) -> {
-            String logDetail = String.format("转移楼盘%s-%s的所属住宅片区、板块由%s、%s到%s、%s。",
+            String logDetail = String.format("转移楼盘%s-%s的所属住宅片区、板块:%s、%s->%s、%s。<br/>",
                     e.getEstateCode(), e.getEstateName(), e.getZoneName(), e.getGscopeName(), e.getZoneName(), gscope.getGscopeName());
             logList.add(logDetail);
         });
@@ -490,7 +490,7 @@ public class EstateService {
             List<String> logList = new ArrayList<>();
             if (!CollectionUtils.isEmpty(estates)) {
                 estates.forEach((x) -> {
-                    String logDetail = String.format("删除楼盘%s-%s。", x.getEstateCode(), x.getEstateName());
+                    String logDetail = String.format("删除楼盘:%s-%s。<br/>", x.getEstateCode(), x.getEstateName());
                     logList.add(logDetail);
                 });
             }
@@ -513,7 +513,7 @@ public class EstateService {
         Integer result = estateDao.batchInsertEstateImg(request.getEstateId(), request.getImageType(), request.getEstateImgs());
         List<String> logList = new ArrayList<>();
         request.getEstateImgs().forEach(x->{
-            String logDetail = String.format("批量编辑小区图片%s-%s。", request.getEstateId(), x.getImgTitle());
+            String logDetail = String.format("批量编辑小区图片:%s-%s。<br/>", request.getEstateId(), x.getImgTitle());
             logList.add(logDetail);
 
         });
@@ -540,7 +540,7 @@ public class EstateService {
         Integer result = estateDao.batchInsertHouseTypeImg(request.getEstateId(), request.getHouseTypeImgs());
         List<String> logList = new ArrayList<>();
         request.getHouseTypeImgs().forEach(x->{
-            String logDetail = String.format("批量添加小区户型图 %s-%s。", request.getEstateId(), x.getHouseTypeName());
+            String logDetail = String.format("批量添加小区户型图: %s-%s。<br/>", request.getEstateId(), x.getHouseTypeName());
             logList.add(logDetail);
 
         });
@@ -564,7 +564,7 @@ public class EstateService {
         Integer result = estateDao.batchInsertHouseTypeImg(request.getHouseTypeImg().getEstateID(), imgPos);
 
         operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage, OpertionTypeEnum.Add,
-                String.format("添加户型图 %s-%s。", request.getHouseTypeImg().getEstateID(), request.getHouseTypeImg().getHouseTypeName()));
+                String.format("添加户型图 :%s-%s。", request.getHouseTypeImg().getEstateID(), request.getHouseTypeImg().getHouseTypeName()));
         return result > -1;
     }
 
@@ -578,7 +578,7 @@ public class EstateService {
         imgPos.add(request.getEstateImg());
         Integer result = estateDao.batchInsertEstateImg(request.getEstateImg().getEstateID(), request.estateImg.getImgType(), imgPos);
         operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage, OpertionTypeEnum.Add,
-                String.format("添加楼盘图片 %s-%s。", request.getEstateImg().getEstateID(), request.getEstateImg().getImgTitle()));
+                String.format("添加楼盘图片: %s-%s。", request.getEstateImg().getEstateID(), request.getEstateImg().getImgTitle()));
 
         return result > -1;
     }
@@ -638,7 +638,7 @@ public class EstateService {
         if (result > 0) {
             List<String> logs = new ArrayList<>();
             estateDbs.forEach((x) -> {
-                logs.add(String.format("%s-%s公共盘由%s变更为%s", x.getEstateCode(), x.getEstateName(), x.getIsPublic() ? "是" : "否", request.getIsPublic() ? "是" : "否"));
+                logs.add(String.format("%s-%s公共盘:%s->%s。<br/>", x.getEstateCode(), x.getEstateName(), x.getIsPublic() ? "是" : "否", request.getIsPublic() ? "是" : "否"));
             });
             operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Change, logs);
         }
@@ -661,7 +661,7 @@ public class EstateService {
         if (result.size() > 0) {
             List<String> logs = new ArrayList<>();
             estateDbs.forEach((x) -> {
-                logs.add(String.format("%s-%s楼盘变更为二手楼盘", x.getEstateCode(), x.getEstateName()));
+                logs.add(String.format("%s-%s：楼盘变更为二手楼盘。<br/>", x.getEstateCode(), x.getEstateName()));
             });
             operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.Estate, OpertionTypeEnum.Change, logs);
         }
@@ -878,7 +878,7 @@ public class EstateService {
             });
             //写日志
             operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.SchoolInfo,
-                    OpertionTypeEnum.Edit, String.format("编辑楼盘学校 楼盘ID %s,学校ID %s", request.getEstateId(), schoolIds.toString()));
+                    OpertionTypeEnum.Edit, String.format("编辑楼盘学校。<br/> 楼盘ID： %s。<br/>学校ID： %s", request.getEstateId(), schoolIds.toString()));
 
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());
@@ -906,7 +906,7 @@ public class EstateService {
 
             //写日志
             operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.SchoolInfo,
-                    OpertionTypeEnum.Edit, String.format("楼盘ID %s,进行了新增对口学校,学校ID %s", request.getEstateId(), schoolIds.toString()));
+                    OpertionTypeEnum.Edit, String.format("楼盘ID %s,进行了新增对口学校。<br/>学校I：D %s。<br/>", request.getEstateId(), schoolIds.toString()));
 
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());
@@ -934,7 +934,7 @@ public class EstateService {
             estateDao.editEstateSchools(request.getEstateId(), request.getSchoolIds());
             //写日志
             operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.SchoolInfo,
-                    OpertionTypeEnum.Delete, String.format("删除楼盘学校 楼盘ID %s,学校ID %s", request.getEstateId(), schoolIds.toString()));
+                    OpertionTypeEnum.Delete, String.format("删除楼盘学校 楼盘ID %s。<br/>学校ID： %s。<br/>", request.getEstateId(), schoolIds.toString()));
 
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());
@@ -1067,7 +1067,7 @@ public class EstateService {
                 throw new RuntimeException(ResultCode.DistrictNotFound.getCode().toString());
             }
             String districtName = district != null ? district.getDistrictName() : "";
-            logDetailBuilder.append(String.format("[行政区名称由%s变更为%s。]", districtName, newdistrict.getDistrictName()));
+            logDetailBuilder.append(String.format("[行政区名称由:%s->%s。]<br/>", districtName, newdistrict.getDistrictName()));
         }
         if (!comapreInteger(oldEstate.getBusinessDistrictID(), newEstate.getBusinessDistrictID())) {
             BusinessDistrictPo newdistrict = null;
@@ -1078,7 +1078,7 @@ public class EstateService {
                 }
             }
             String districtName = businessDistrictPo != null ? businessDistrictPo.getBusinessDistrictName() : "";
-            logDetailBuilder.append(String.format("[住宅城区名称由%s变更为%s。]", districtName, newdistrict == null ? "" : newdistrict.getBusinessDistrictName()));
+            logDetailBuilder.append(String.format("[住宅城区名称由:%s->%s。]<br/>", districtName, newdistrict == null ? "" : newdistrict.getBusinessDistrictName()));
         }
         if (!comapreInteger(oldEstate.getZoneID(), newEstate.getZoneID())) {
             BusinessZonePo newzone = null;
@@ -1090,7 +1090,7 @@ public class EstateService {
             }
 
             String zoneName = zone != null ? zone.getZoneName() : "";
-            logDetailBuilder.append(String.format("[住宅片区由%s变更为%s。]", zoneName, newzone == null ? "" : newzone.getZoneName()));
+            logDetailBuilder.append(String.format("[住宅片区由:%s->%s。]<br/>", zoneName, newzone == null ? "" : newzone.getZoneName()));
         }
         if (!comapreInteger(oldEstate.getGscopeID(), newEstate.getGscopeID())) {
             GscopePo newgscope = gscopeDao.getById(newEstate.getGscopeID());
@@ -1098,7 +1098,7 @@ public class EstateService {
                 throw new RuntimeException(ResultCode.GscopeNotFound.getCode().toString());
             }
             String gscopeName = gscope != null ? gscope.getGscopeName() : "";
-            logDetailBuilder.append(String.format("[板块由%s变更为%s。]", gscopeName, newgscope.getGscopeName()));
+            logDetailBuilder.append(String.format("[板块由:%s->%s。]<br/>", gscopeName, newgscope.getGscopeName()));
         }
         // 工商铺战区
         if (!comapreInteger(oldEstate.getShopDistrictID(), newEstate.getShopDistrictID())) {
@@ -1112,7 +1112,7 @@ public class EstateService {
                 ShopDistrictPo oldPo = shopDistrictDao.getById(oldEstate.getShopDistrictID());
                 oldName = oldPo.getShopDistrictName();
             }
-            logDetailBuilder.append(String.format("[工商铺战区%s变更为%s。]", oldName, newName));
+            logDetailBuilder.append(String.format("[工商铺战区:%s->%s。]<br/>", oldName, newName));
         }
         // 工商铺片区
         if (!comapreInteger(oldEstate.getShopZoneID(), newEstate.getShopZoneID())) {
@@ -1126,7 +1126,7 @@ public class EstateService {
                 ShopZonePo oldPo = shopZoneDao.getById(oldEstate.getShopZoneID());
                 oldName = oldPo.getShopZoneName();
             }
-            logDetailBuilder.append(String.format("[工商铺片区%s变更为%s。]", oldName, newName));
+            logDetailBuilder.append(String.format("[工商铺片区:%s->%s。]<br/>", oldName, newName));
         }
         // 写字楼战区
         if (!comapreInteger(oldEstate.getOfficeDistrictID(), newEstate.getOfficeDistrictID())) {
@@ -1140,7 +1140,7 @@ public class EstateService {
                 OfficeDistrictPo oldPo = officeDistrictDao.getById(oldEstate.getOfficeDistrictID());
                 oldName = oldPo.getOfficeDistrictName();
             }
-            logDetailBuilder.append(String.format("[写字楼战区%s变更为%s。]", oldName, newName));
+            logDetailBuilder.append(String.format("[写字楼战区:%s->%s。]<br/>", oldName, newName));
         }
 
         // 写字楼片区
@@ -1155,7 +1155,7 @@ public class EstateService {
                 OfficeZonePo oldPo = officeZoneDao.getById(oldEstate.getOfficeZoneID());
                 oldName = oldPo.getOfficeZoneName();
             }
-            logDetailBuilder.append(String.format("[写字楼片区%s变更为%s。]", oldName, newName));
+            logDetailBuilder.append(String.format("[写字楼片区:%s->%s。]<br/>", oldName, newName));
         }
         // 楼盘框架
         if (FunctionModuleEnum.EstateFrame.getKey().equals(newEstate.getOperationSource())) {
@@ -1171,7 +1171,7 @@ public class EstateService {
             // 转成List<String> 进行对比
             List<String> newPropertyUsagesStr = newPropertyUsages.stream().map(EnumItemPo::getItemName).collect(Collectors.toList());
             if (!CollectionUtil.isEqualList(oldPropertyUsagesStr, newPropertyUsagesStr)) {
-                logDetailBuilder.append(String.format("[物业用途由%s变更为%s。]", oldPropertyUsagesStr.toString(), newPropertyUsagesStr.toString()));
+                logDetailBuilder.append(String.format("[物业用途:%s->%s。]<br/>", oldPropertyUsagesStr.toString(), newPropertyUsagesStr.toString()));
             }
 
             //  行家对应楼盘+端口房源
@@ -1206,7 +1206,7 @@ public class EstateService {
             }
             // 行家对应楼盘日志
             if (!newEstateExpert.equals(oldEstateExpert)) {
-                logDetailBuilder.append(String.format("[行家对应楼盘由%s变更为%s。]", oldEstateExpert, newEstateExpert));
+                logDetailBuilder.append(String.format("[行家对应楼盘:%s->%s。]<br/>", oldEstateExpert, newEstateExpert));
             }
             // 端口房源名称日志
             if (CollectionUtil.isNotEmpty(newPortConfigurationlist)) {
@@ -1223,7 +1223,7 @@ public class EstateService {
                         }
                     }
                     if (!newPeerEstate.equals(oldPeerEstate)) {
-                        logDetailBuilder.append(String.format("[%s端口房源名称由%s变更为%s。]", newPortConfiguration.getItemName(), oldPeerEstate, newPeerEstate));
+                        logDetailBuilder.append(String.format("[%s端口房源名称:%s->%s。]<br/>", newPortConfiguration.getItemName(), oldPeerEstate, newPeerEstate));
                     }
                 }
             }
@@ -1238,7 +1238,7 @@ public class EstateService {
 
             List<Integer> oldSubEstateIds = subEstateList.stream().map(SimpleEstatePo::getEstateID).collect(Collectors.toList());
             if(!CollectionUtil.isEqualList(oldSubEstateIds,newSubEstateIds)){
-                logDetailBuilder.append(String.format("[关联楼盘ID由%s变更为%s。]", oldSubEstateIds.toString(), newSubEstateIds.toString()));
+                logDetailBuilder.append(String.format("[关联楼盘ID:%s->%s。]<br/>", oldSubEstateIds.toString(), newSubEstateIds.toString()));
             }
 
         }

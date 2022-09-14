@@ -70,7 +70,11 @@
                                 <el-table-column prop="moduleTypeDesc" label="功能模块"></el-table-column>
                                 <el-table-column prop="operationItemDesc" label="操作项"></el-table-column>
                                 <el-table-column prop="operationTypeDesc" label="操作类型"></el-table-column>
-                                <el-table-column prop="operationContent" label="操作日志"></el-table-column>
+                                <el-table-column  label="操作日志">
+                                    <template slot-scope="scope">
+                                        <div v-html="scope.row.operationContent"></div>
+                                    </template>
+                                </el-table-column>
                                 <el-table-column prop="createUser" label="操作人"></el-table-column>
                                 <el-table-column prop="createTime" label="操作时间"></el-table-column>
                             </el-table>

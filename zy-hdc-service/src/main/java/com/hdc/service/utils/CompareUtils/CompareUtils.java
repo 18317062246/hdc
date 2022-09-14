@@ -28,6 +28,7 @@ public class CompareUtils<T> {
     private EnumItemDao enumItemDao;
 
     private static final String COMMA = "，";
+    private static final String BR = "<br/>";
 
     /**
      * 属性比较
@@ -92,6 +93,7 @@ public class CompareUtils<T> {
                 sb.append("[" + node.getFieldName() + "：" + o + "]");
                 if (current < size) {
                     sb.append(COMMA);
+                    sb.append(BR);
                 }
             }
         }
@@ -145,7 +147,7 @@ public class CompareUtils<T> {
                     sv =   Optional.ofNullable(itemMap.get(sn.getFileEnumName()+sv)).orElse(sv).toString();
                     tv = Optional.ofNullable(itemMap.get(sn.getFileEnumName()+tv)).orElse(tv).toString();
                 }
-                sb.append(String.format("[%s：从原有%s 变更为 %s]", sn.getFieldName(), sv, tv));
+                sb.append(String.format("[%s：%s -> %s]", sn.getFieldName(), sv, tv));
                 if (current < size) {
                     sb.append(COMMA);
                 }
