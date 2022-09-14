@@ -170,5 +170,8 @@ public interface HouseMapper {
       * 关联APlus 户型图
       */
      Integer setAPlusHouseTypeImgID(@Param("houseTypeImgID") Long houseTypeImgID, @Param("aplusHouseTypeImgKeyID") String aplusHouseTypeImgKeyID,@Param("deleteHouseTypeImgIds") List<Long> deleteHouseTypeImg);
-
+     /**
+      * 关联APlus 户型图
+      */
+     Integer setAPlusHouseTypeImgIDList(@Param("addHouseTypeImg")  List<HouseTypeAPlusImgPo> addHouseTypeImg);
 }

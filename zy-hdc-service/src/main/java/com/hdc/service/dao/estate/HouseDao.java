@@ -230,8 +230,8 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     /**
      * 批量获取houseid
      */
-    public List<Long> getBatchId(String idType,Integer idCount){
-        return houseMapper.getBatchId(idType,idCount);
+    public List<Long> getBatchId(String idType, Integer idCount) {
+        return houseMapper.getBatchId(idType, idCount);
     }
 
     /**
@@ -240,12 +240,14 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     public Integer addHouseTypeImageForAPlus(List<HouseTypeImgPo> poList) {
         return houseMapper.addHouseTypeImageForAPlus(poList);
     }
+
     /**
      * 更新状态Aplus户型图
      */
     public Integer updateHouseTypeImageForAPlus(String houseTypePrimary) {
         return houseMapper.updateHouseTypeImageForAPlus(houseTypePrimary);
     }
+
     /**
      * 获取A+不能更新的房间ID
      */
@@ -263,7 +265,11 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     /**
      * 关联APlus 户型图
      */
-    public Integer setAPlusHouseTypeImgID(Long houseTypeImgID, String aplusHouseTypeImgKeyID,List<Long> deleteHouseTypeImg) {
-        return houseMapper.setAPlusHouseTypeImgID(houseTypeImgID, aplusHouseTypeImgKeyID,deleteHouseTypeImg);
+    public Integer setAPlusHouseTypeImgID(Long houseTypeImgID, String aplusHouseTypeImgKeyID, List<Long> deleteHouseTypeImg) {
+        return houseMapper.setAPlusHouseTypeImgID(houseTypeImgID, aplusHouseTypeImgKeyID, deleteHouseTypeImg);
+    }
+
+    public Integer setAPlusHouseTypeImgIDList(List<HouseTypeAPlusImgPo> addHouseTypeImg) {
+        return houseMapper.setAPlusHouseTypeImgIDList(addHouseTypeImg);
     }
 }

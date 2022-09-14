@@ -2,6 +2,7 @@ package com.hdc.test.controller;
 
 import com.alibaba.fastjson.JSON;
 import com.hdc.apidubbo.dto.request.HdcAddHouseTypeImgBySurveyRequest;
+import com.hdc.apidubbo.dto.request.HdcAddHouseTypeImgKeyPathRequest;
 import com.hdc.apidubbo.dto.request.HdcHouseTypeImgReguest;
 import com.hdc.apidubbo.dto.request.UpdateBuildingAndFloorByHouseAPlusIdRequest;
 import com.hdc.apidubbo.dto.response.HdcApiDataResult;
@@ -68,11 +69,14 @@ public class APlusController {
     public void addHouseTypeImgBySurvey() {
         HdcAddHouseTypeImgBySurveyRequest reguest = new HdcAddHouseTypeImgBySurveyRequest();
         reguest.setHouseKeyId("9FDC134F-B439-4378-B726-B5284DE073E2");
-        List<String> imgPath=new ArrayList<>();
-        imgPath.add("http://szstatic.centaline.com.cn/Images/BuildingRoom/111122.jpg");
-        reguest.setImgPathList(imgPath);
+        List<HdcAddHouseTypeImgKeyPathRequest> keyPathRequest=new ArrayList<>();
+        HdcAddHouseTypeImgKeyPathRequest pathRequest=new HdcAddHouseTypeImgKeyPathRequest();
+        pathRequest=new HdcAddHouseTypeImgKeyPathRequest();
+        pathRequest.setImgPath("http://szstatic.centaline.com.cn/Images/20180116/064238_4fb03d84-1a0f-4b9b-a48b-d9f99024158d.jpg");
+        pathRequest.setAPlusHouseTypeImgKeyID("1F42B037-9408-44F3-92CB-024CD5238288");
+        keyPathRequest.add(pathRequest);
+        reguest.setKeyPaths(keyPathRequest);
         reguest.setGrade(3);
-        reguest.setAPlusHouseTypeImgKeyID("1F42B037-9408-44F3-92CB-024CD5238285");
         reguest.setRoomNo("01D");
         reguest.setUserName("manager");
         reguest.setUserNo("9999");

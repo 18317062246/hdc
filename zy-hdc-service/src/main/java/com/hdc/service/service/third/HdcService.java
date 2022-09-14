@@ -153,17 +153,22 @@ public class HdcService {
         if (StringUtils.isEmpty(request.getHouseKeyId())) {
             return HdcApiDataResult.Fail(0x00000001, "房间标识不能为空！", false);
         }
-        if (CollectionUtils.isEmpty(request.getImgPathList())) {
+        if (CollectionUtils.isEmpty(request.getKeyPaths())) {
             return HdcApiDataResult.Fail(0x00000002, "图片地址不能为空！", false);
+        }
+        for (HdcAddHouseTypeImgKeyPathRequest pathRequest : request.getKeyPaths()) {
+            if (StringUtils.isEmpty(pathRequest.getImgPath())) {
+                return HdcApiDataResult.Fail(0x00000012, "图片地址不能为空！", false);
+            }
+            if (StringUtils.isEmpty(pathRequest.getAPlusHouseTypeImgKeyID())) {
+                return HdcApiDataResult.Fail(0x00000013, "A+图片标识不能为空！", false);
+            }
         }
         if (StringUtils.isEmpty(request.getRoomNo())) {
             return HdcApiDataResult.Fail(0x00000003, "房间号不能为空！", false);
         }
         if (request.getGrade() == null) {
             return HdcApiDataResult.Fail(0x00000004, "实勘优先级不能为空！", false);
-        }
-        if (StringUtils.isEmpty(request.getAPlusHouseTypeImgKeyID())) {
-            return HdcApiDataResult.Fail(0x00000005, "HouseTypeImgKeyID不能为空！", false);
         }
         if (StringUtils.isEmpty(request.getUserNo()) || StringUtils.isEmpty(request.getUserName())) {
             return HdcApiDataResult.Fail(0x00000006, "修改人员信息不能为空！", false);
@@ -237,16 +242,20 @@ public class HdcService {
         if (CollectionUtils.isEmpty(housePoList)) {
             return HdcApiDataResult.Fail(0x00000021, "未找到符合的房间列表！", false);
         }
-
         List<HouseTypeImgPo> poList = new ArrayList<>();
-        List<Long> houseTypeImgIdList  = houseDao.getBatchId(StringConstants.HOUSE_Type_Image, request.getImgPathList().size());
-        int index=0;
-        for (String imgPath : request.getImgPathList()) {
+        List<Long> houseTypeImgIdList = houseDao.getBatchId(StringConstants.HOUSE_Type_Image, request.getKeyPaths().size());
+        int index = 0;
+        List<HouseTypeAPlusImgPo> addHouseTypeAPlusImgList = new ArrayList<>();
+        for (HdcAddHouseTypeImgKeyPathRequest pathRequest : request.getKeyPaths()) {
             HouseTypeImgPo poTemp = new HouseTypeImgPo();
             BeanUtils.copyProperties(po, poTemp);
-            poTemp.setImgPath(imgPath);
+            poTemp.setImgPath(pathRequest.getImgPath());
             poTemp.setHouseTypeImgID(houseTypeImgIdList.get(index));
             poList.add(poTemp);
+            HouseTypeAPlusImgPo houseTypeAPlusImgPo = new HouseTypeAPlusImgPo();
+            houseTypeAPlusImgPo.setHouseTypeImgID(houseTypeImgIdList.get(index));
+            houseTypeAPlusImgPo.setAPlusHouseTypeImgKeyID(pathRequest.getAPlusHouseTypeImgKeyID());
+            addHouseTypeAPlusImgList.add(houseTypeAPlusImgPo);
             index++;
         }
 
@@ -278,8 +287,12 @@ public class HdcService {
             //添加绑定ORM_House_HouseTypeImg
             houseDao.setAPlusHouseTypeImgLink(canUpdateHouseIds, poList.get(0).getHouseTypeImgID());
             //添加ORM_HouseTypeImgID
-            houseDao.setAPlusHouseTypeImgID(poList.get(0).getHouseTypeImgID(), request.getAPlusHouseTypeImgKeyID(), deleteHouseTypeImg);
+            houseDao.setAPlusHouseTypeImgID(addHouseTypeAPlusImgList.get(0).getHouseTypeImgID(), addHouseTypeAPlusImgList.get(0).getAPlusHouseTypeImgKeyID(), deleteHouseTypeImg);
+        } else {
+            //多张直接添加
+            houseDao.setAPlusHouseTypeImgIDList(addHouseTypeAPlusImgList);
         }
+
         return HdcApiDataResult.Success(true);
     }
 }

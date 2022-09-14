@@ -2,6 +2,7 @@ package com.hdc.apidubbo.dto.request;
 
 import lombok.Data;
 
+import java.util.Dictionary;
 import java.util.List;
 
 /**
@@ -14,13 +15,9 @@ public class HdcAddHouseTypeImgBySurveyRequest {
      **/
     public String houseKeyId;
     /**
-     * A+ 户型图ID
-     **/
-    public String aPlusHouseTypeImgKeyID;
-    /**
      * 图片地址
      **/
-    public List<String> imgPathList;
+    public List<HdcAddHouseTypeImgKeyPathRequest> keyPaths;
     /**
      * 实勘等级 VR实勘 3> 摄影师实勘 2>业务员实勘 1 >租实勘 -1；
      **/

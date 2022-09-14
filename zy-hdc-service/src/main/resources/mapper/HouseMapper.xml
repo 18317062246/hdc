@@ -792,4 +792,17 @@
             (#{houseTypeImgID}
             ,#{aplusHouseTypeImgKeyID});
     </insert>
+    <insert id="setAPlusHouseTypeImgIDList" >
+        <if test="addHouseTypeImg!=null and addHouseTypeImg.size() >0">
+            INSERT INTO [dbo].[ORM_HouseTypeImgID]
+            ([HouseTypeImgID]
+            ,[AplusHouseTypeImgKeyID])
+            VALUES
+            <foreach collection="addHouseTypeImg" item="item" index="index"  open="" close="" separator=",">
+                (#{item.houseTypeImgID}
+                ,#{item.aPlusHouseTypeImgKeyID})
+            </foreach>
+        </if>
+
+    </insert>
 </mapper>
