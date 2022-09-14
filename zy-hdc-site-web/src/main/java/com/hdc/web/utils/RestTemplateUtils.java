@@ -194,7 +194,10 @@ public class RestTemplateUtils {
             throw e;
         }
         if (file.exists()) {
-            file.delete();
+            boolean deleteFlag = file.delete();
+            if(!deleteFlag){
+                log.info("文件删除失败！！！{}",file.getName());
+            }
         }
         return filePath;
     }
