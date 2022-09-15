@@ -9,3 +9,14 @@
         }
     });
 });
+
+// http request 拦截器
+axios.interceptors.request.use(
+    (config) => {
+        config.headers['X-Requested-With'] = 'XMLHttpRequest' ;
+        return config;
+    },
+    (err) => {
+        return Promise.reject(err);
+    }
+);

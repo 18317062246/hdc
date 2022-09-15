@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script type="text/javascript" src="/static/lib/jquery-1.9.0.min.js"></script>
     <script type="text/javascript" src="/static/js/common.js"></script>
-    <script type="text/javascript" src="/static/js/head.js"></script>
+
     <!-- 1. 引入vue -->
     <script src="/static/plugin/axios.min.js"></script>
     <script src="/static/plugin/vue.js"></script>
@@ -18,4 +18,5 @@
     <!-- 修改网页地址栏图标 -->
     <link rel="icon" href="/static/img/favicon.ico" mce_href="/static/img/favicon.ico" type="image/x-icon">
     <link rel="shortcut" href="/static/img/favicon.ico" mce_href="/static/img/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="/static/js/head.js"></script>
 </head>
