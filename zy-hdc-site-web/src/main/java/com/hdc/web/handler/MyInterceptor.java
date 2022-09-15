@@ -69,11 +69,12 @@ public class MyInterceptor implements HandlerInterceptor {
         if (StringUtils.isEmpty(token) && StringUtils.isEmpty(atoken)) {
             // 如果是ajax请求则返回json数据，不是则跳转到登录页面
             if(isAjaxRequest){
-                JSONObject jsonObject = new JSONObject();
+                /*JSONObject jsonObject = new JSONObject();
                 jsonObject.put("message","登录已失效，请刷新页面重新登录");
                 httpServletResponse.setCharacterEncoding("UTF-8");
                 httpServletResponse.setContentType("application/json; charset=utf-8");
-                httpServletResponse.getWriter().append(jsonObject.toJSONString());
+                httpServletResponse.getWriter().append(jsonObject.toJSONString());*/
+                throw  new RuntimeException(ResultCode.Fail.getCode().toString(),new Throwable("登录已失效，请刷新页面重新登录"));
             }else {
                 httpServletResponse.sendRedirect("/login");
             }
