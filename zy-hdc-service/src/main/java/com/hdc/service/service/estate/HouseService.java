@@ -399,7 +399,7 @@ public class HouseService {
 
         // 记录操作日志
         if ( result > 0) {
-            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Change,  String.format("编辑房间信息%s。房间ID%s。", logDetail,dto.getHouseID()));
+            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Change,  String.format("房间ID %s编辑房间信息:<br/>%s",dto.getHouseID(),logDetail));
         }
         return result > 0;
     }

@@ -191,7 +191,7 @@ public class BuildingFloorService {
 
             String logDetail = compareUtils.compare(oldBuildingFloor, request.getModel(),null);
             operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildingFloor, OpertionTypeEnum.Edit,
-                    String.format("修改栋座楼层:栋座ID %s 楼层ID %s 楼层名称 %s-> %s", request.getModel().getBuildingID(), request.getModel().getFloorID(), request.getModel().getFloorName(),logDetail));
+                    String.format("栋座ID %s 楼层ID%s 楼层名称 %s修改:<br/> %s", request.getModel().getBuildingID(), request.getModel().getFloorID(), request.getModel().getFloorName(),logDetail));
 
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());
