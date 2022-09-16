@@ -1,7 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.hdc.service.mapper.EnumItemMapper">
-
+    <resultMap id="baseResultMap" type="com.hdc.entity.po.enumItem.EnumItemPo">
+        <id property="itemID" column="ItemID" jdbcType="INTEGER"/>
+        <result property="enumID" column="EnumID" jdbcType="INTEGER"/>
+        <result property="itemName" column="ItemName" jdbcType="VARCHAR"/>
+        <result property="itemValue" column="ItemValue" jdbcType="VARCHAR"/>
+        <result property="itemNo" column="ItemNo" jdbcType="VARCHAR"/>
+        <result property="enumName" column="EnumName" jdbcType="VARCHAR"/>
+        <result property="sequence" column="Sequence" jdbcType="INTEGER"/>
+        <result property="isDelete" column="IsDelete" jdbcType="BIT"/>
+        <result property="isShow" column="IsShow" jdbcType="BIT"/>
+        <result property="enumDescription" column="EnumDescription" jdbcType="VARCHAR"/>
+        <result property="createTime" column="CreateTime" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="UpdateTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
     <sql id="searchByCriteriaWhere">
         WHERE IsDelete = 0
         <if test="enumId!=null and enumId>0">
@@ -129,9 +142,31 @@
 
     <select id="batchGetByName"  resultType="com.hdc.entity.po.enumItem.EnumItemPo">
         <include refid="selectFromEnumItem"/>
-         WHERE E.IsDelete = 0AND E.EnumName IN
+         WHERE E.IsDelete = 0 AND E.EnumName IN
         <foreach collection="itemNames" item="item" index="index" open="(" close=")" separator=",">
             #{item}
         </foreach>
     </select>
+
+
+    <select id="searchRelationByItemID" parameterType="com.hdc.entity.po.criteria.EnumItemCriteria" resultType="com.hdc.entity.po.enumItem.EnumItemPo">
+
+        SELECT E.[ItemID] ,
+               E.[EnumID] ,
+               E.[ItemName] ,
+               E.[ItemNo] ,
+               E.[EnumName] ,
+               E. [EnumDescription] ,
+               E.[ItemValue] ,
+               E.[Sequence] ,
+               E.[IsShow] ,
+               E.[IsDelete] ,
+               E.[CreateTime] ,
+               E. [UpdateTime]
+        FROM [dbo].[ORM_EnumItemRelation] O WITH(NOLOCK)
+        INNER JOIN [dbo].[V_HDC_CFG_EnumItem] E WITH(NOLOCK) ON O.RelationItemID  = E.ItemID
+        WHERE E.IsDelete = 0
+          and O.ItemID =#{enumItemId};
+    </select>
+
 </mapper>

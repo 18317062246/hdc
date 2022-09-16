@@ -45,7 +45,7 @@ public class OfficeZoneService {
 
         OfficeZonePo result = officeZoneDao.insert(request.getModel());
 
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Add, String.format("新增写字楼片区%s。", request.getModel().getOfficeZoneName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Add, String.format("新增写字楼片区:%s。", request.getModel().getOfficeZoneName()));
 
         return result.officeZoneID;
     }
@@ -75,10 +75,10 @@ public class OfficeZoneService {
 
         StringBuilder operationLogContent = new StringBuilder();
         if (!Objects.equals(officeZone.getOfficeZoneName(), officeZoneInDb.getOfficeZoneName())) {
-            operationLogContent.append("写字楼片区名称由" + officeZoneInDb.getOfficeZoneName() + "变更为" + officeZone.getOfficeZoneName());
+            operationLogContent.append("写字楼片区名称:" + officeZoneInDb.getOfficeZoneName() + "->" + officeZone.getOfficeZoneName()+ "<br/>");
         }
         if (!officeZone.getOfficeDistrictID().equals(officeZoneInDb.getOfficeDistrictID())) {
-            operationLogContent.append("写字楼战区由" + officeZoneInDb.getOfficeDistrictName() + "变更为" + officeZone.getOfficeDistrictName() + "。");
+            operationLogContent.append("写字楼战区:" + officeZoneInDb.getOfficeDistrictName() + "->" + officeZone.getOfficeDistrictName() + "。");
         }
         if (operationLogContent.toString().length() > 0) {
             operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Change, operationLogContent.toString());
@@ -137,7 +137,7 @@ public class OfficeZoneService {
             throw new RuntimeException(ResultCode.OfficeZoneNotDelete.getCode().toString(), throwable);
         }
         Integer result = officeZoneDao.markForDelete(request.getOfficeZoneID());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Delete, String.format("删除写字楼片区%s。", officeZone.getOfficeZoneName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Delete, String.format("删除写字楼片区:%s。", officeZone.getOfficeZoneName()));
 
         return result;
     }

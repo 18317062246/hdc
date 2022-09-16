@@ -43,7 +43,7 @@ public class BusinessZoneService {
 
         BusinessZonePo result = businessZoneDao.insert(request.getModel());
 
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Add, String.format("新增住宅片区%s。", request.getModel().getZoneName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Add, String.format("新增住宅片区:%s。", request.getModel().getZoneName()));
 
         return result.zoneID;
     }
@@ -73,10 +73,10 @@ public class BusinessZoneService {
 
         StringBuilder operationLogContent = new StringBuilder();
         if (!Objects.equals(businessZone.getZoneName(), businessZoneInDb.getZoneName())) {
-            operationLogContent.append("住宅片区名称由" + businessZoneInDb.getZoneName() + "变更为" + businessZone.getZoneName());
+            operationLogContent.append("住宅片区名称变更:" + businessZoneInDb.getZoneName() + "->" + businessZone.getZoneName()+"<br/>");
         }
         if (!Objects.equals(businessZone.getBusinessDistrictID(), businessZoneInDb.getBusinessDistrictID())) {
-            operationLogContent.append("住宅战区由" + businessZoneInDb.getBusinessDistrictName() + "变更为" + businessZone.getBusinessDistrictName() + "。");
+            operationLogContent.append("住宅战区:" + businessZoneInDb.getBusinessDistrictName() + "->" + businessZone.getBusinessDistrictName() + "。");
         }
         if (operationLogContent.toString().length() > 0) {
             operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Change, operationLogContent.toString());
@@ -126,7 +126,7 @@ public class BusinessZoneService {
             throw new RuntimeException(ResultCode.BusinessZoneNotDelete.getCode().toString(), throwable);
         }
         Integer result = businessZoneDao.markForDelete(request.getZoneId());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Delete, String.format("删除住宅片区%s。", businessZone.getZoneName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Delete, String.format("删除住宅片区:%s。", businessZone.getZoneName()));
 
         return result;
     }

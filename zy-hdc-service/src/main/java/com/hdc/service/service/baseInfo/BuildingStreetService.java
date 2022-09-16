@@ -74,7 +74,7 @@ public class BuildingStreetService {
             }
             //历史无数据 则全部为新增
             if (CollectionUtils.isEmpty(buildingStreetPos)) {
-                message += "新增栋座" + buildingId + "街道关联";
+                message += "新增栋座" + buildingId + "街道关联:";
                 for (BuildingStreetPo temp : requestList) {
                     BuildingStreetPo addInfo = new BuildingStreetPo();
                     BeanUtils.copyProperties(temp, addInfo);
@@ -121,21 +121,21 @@ public class BuildingStreetService {
                     }
                 }
                 if (addArr != null && addArr.size() > 0) {
-                    message += "新增栋座" + buildingId + "街道关联";
+                    message += "新增栋座" + buildingId + "街道关联:";
                     for (BuildingStreetPo temp : addArr) {
                         buildingStreetDao.insert(temp);
                         message += temp.getStreetID() + ",";
                     }
                 }
                 if (updateArr != null && updateArr.size() > 0) {
-                    message += "修改栋座" + buildingId + "街道关联";
+                    message += "修改栋座" + buildingId + "街道关联:";
                     for (BuildingStreetPo temp : updateArr) {
                         buildingStreetDao.updateById(temp);
                         message += temp.getStreetID() + ",";
                     }
                 }
                 if (deleteArr != null && deleteArr.size() > 0) {
-                    message += "删除栋座" + buildingId + "街道关联";
+                    message += "删除栋座" + buildingId + "街道关联:";
                     for (BuildingStreetPo temp : deleteArr) {
                         buildingStreetDao.markForDelete(temp.getId());
                         message += temp.getStreetID() + ",";

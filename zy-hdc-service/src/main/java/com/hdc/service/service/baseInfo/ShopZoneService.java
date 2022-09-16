@@ -43,7 +43,7 @@ public class ShopZoneService {
 
         ShopZonePo result = shopZoneDao.insert(request.getModel());
 
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Add, String.format("新增工商铺片区%s。", request.getModel().getShopZoneName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Add, String.format("新增工商铺片区:%s。", request.getModel().getShopZoneName()));
 
         return result.shopZoneID;
     }
@@ -73,10 +73,10 @@ public class ShopZoneService {
 
         StringBuilder operationLogContent = new StringBuilder();
         if (!Objects.equals(shopZone.getShopZoneName(), shopZoneInDb.getShopZoneName())) {
-            operationLogContent.append("工商铺片区名称由" + shopZoneInDb.getShopZoneName() + "变更为" + shopZone.getShopZoneName());
+            operationLogContent.append("工商铺片区名称:" + shopZoneInDb.getShopZoneName() + "->" + shopZone.getShopZoneName()+ "<br/>");
         }
         if (!shopZone.getShopDistrictID().equals(shopZoneInDb.getShopDistrictID())) {
-            operationLogContent.append("工商铺战区由" + shopZoneInDb.getShopDistrictName() + "变更为" + shopZone.getShopDistrictName() + "。");
+            operationLogContent.append("工商铺战区:" + shopZoneInDb.getShopDistrictName() + "->" + shopZone.getShopDistrictName() + "。");
         }
         if (operationLogContent.toString().length() > 0) {
             operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Change, operationLogContent.toString());
@@ -133,7 +133,7 @@ public class ShopZoneService {
             throw new RuntimeException(ResultCode.ShopZoneNotDelete.getCode().toString(), throwable);
         }
         Integer result = shopZoneDao.markForDelete(request.getShopZoneId());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Delete, String.format("删除工商铺片区%s。", shopZone.getShopZoneName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Delete, String.format("删除工商铺片区:%s。", shopZone.getShopZoneName()));
         return result;
     }
 

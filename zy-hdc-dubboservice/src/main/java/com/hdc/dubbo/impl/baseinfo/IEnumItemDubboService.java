@@ -40,4 +40,13 @@ public interface IEnumItemDubboService {
      * 枚举项关联关系修改
      */
     DataResult<Integer> updateEnumItemRelationList(UpdateEnumItemRelationListRequest request);
+
+    /*
+     * @Author huzq
+     * @Description  根据ItemId搜索下级枚举项
+     * @Date 11:17 2022/9/16
+     * @Param [request]
+     * @return com.hdc.entity.dto.DataResult<java.util.List<com.hdc.entity.po.enumItem.EnumItemPo>>
+     **/
+    public DataResult<List<EnumItemPo>> searchRelationByItemID(SearchEnumItemRequest request);
 }

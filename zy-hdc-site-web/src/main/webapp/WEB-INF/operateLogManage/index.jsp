@@ -21,7 +21,8 @@
                         <!-- 各种表单选择框 -->
                         <div class="app-main-head">
                             功能模块：
-                            <el-select size="mini" clearable placeholder="全部模块" v-model="enumId">
+                            <el-select size="mini" clearable placeholder="全部模块" v-model="enumId"
+                                       @change="getOpertionItem(enumId)">
                                 <el-option v-for="obj1 in enumIds"
                                            :value="obj1.itemID"
                                            :label="obj1.itemName"
@@ -70,7 +71,11 @@
                                 <el-table-column prop="moduleTypeDesc" label="功能模块"></el-table-column>
                                 <el-table-column prop="operationItemDesc" label="操作项"></el-table-column>
                                 <el-table-column prop="operationTypeDesc" label="操作类型"></el-table-column>
-                                <el-table-column prop="operationContent" label="操作日志"></el-table-column>
+                                <el-table-column  label="操作日志">
+                                    <template slot-scope="scope">
+                                        <div v-html="scope.row.operationContent"></div>
+                                    </template>
+                                </el-table-column>
                                 <el-table-column prop="createUser" label="操作人"></el-table-column>
                                 <el-table-column prop="createTime" label="操作时间"></el-table-column>
                             </el-table>
@@ -224,6 +229,20 @@
                 let datas1 = { "enumId": 12};
                 // 发ajax请求，用以获取数据
                 const url = '/opeartelog/enumItemList';
+                axios.post(url, datas1).then(
+                    response => {
+                        this.OpertionItemSeles = response.data.result;
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+            getOpertionItem(itemId){
+                let datas1 = { "enumItemId": itemId};
+                // 发ajax请求，用以获取数据
+                const url = '/opeartelog/searchRelationByItemID';
                 axios.post(url, datas1).then(
                     response => {
                         this.OpertionItemSeles = response.data.result;

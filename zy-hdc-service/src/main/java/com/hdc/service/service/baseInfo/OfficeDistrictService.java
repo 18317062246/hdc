@@ -48,7 +48,7 @@ public class OfficeDistrictService {
         try {
             result = officeDistrictDao.insert(request.getModel());
             operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.OfficeDistrict,
-                    OpertionTypeEnum.Add, String.format("新增写字楼战区%s。", request.getModel().getOfficeDistrictName()));
+                    OpertionTypeEnum.Add, String.format("新增写字楼战区:%s。", request.getModel().getOfficeDistrictName()));
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());
             throw new RuntimeException(throwable);
@@ -88,7 +88,7 @@ public class OfficeDistrictService {
 
         StringBuilder operationLogContent = new StringBuilder();
         if (!Objects.equals(officeDistrictPo.getOfficeDistrictName(), officeDistrictInDb.getOfficeDistrictName())) {
-            operationLogContent.append("写字楼战区名称由" + officeDistrictInDb.getOfficeDistrictName() + "变更为" + officeDistrictPo.getOfficeDistrictName());
+            operationLogContent.append("写字楼战区名称:" + officeDistrictInDb.getOfficeDistrictName() + "->" + officeDistrictPo.getOfficeDistrictName());
         }
         if (operationLogContent.toString().length() > 0) {
             operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.OfficeDistrict, OpertionTypeEnum.Change,
@@ -150,7 +150,7 @@ public class OfficeDistrictService {
         }
         Integer result = officeDistrictDao.markForDelete(request.getOfficeDistrictId());
         operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.OfficeDistrict,
-                OpertionTypeEnum.Delete, String.format("删除写字楼战区%s。", officeDistrict.getOfficeDistrictName()));
+                OpertionTypeEnum.Delete, String.format("删除写字楼战区:%s。", officeDistrict.getOfficeDistrictName()));
 
         return result>0;
     }

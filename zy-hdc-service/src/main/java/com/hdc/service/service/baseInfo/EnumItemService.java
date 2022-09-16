@@ -64,7 +64,7 @@ public class EnumItemService {
         Boolean result = enumItemDao.batchInsert(request.getList());
         List<String> operationContentList = new ArrayList<>();
         for (EnumItemPo po : request.getList()) {
-            operationContentList.add(String.format("%s新增%s。", po.getEnumDescription(), po.getItemName()));
+            operationContentList.add(String.format("%s新增:%s。", po.getEnumDescription(), po.getItemName()));
         }
         operationLogService.batchInsert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.EstateBasicInfo,
                 OpertionTypeEnum.Add, operationContentList);
@@ -104,7 +104,7 @@ public class EnumItemService {
         //删除的日志
         for (EnumItemPo po : enumList) {
             if (distinctDeleteIdList.contains(po.getItemID())) {
-                operationContentList.add(String.format("删除%s-%s。", po.getEnumDescription(), po.getItemName()));
+                operationContentList.add(String.format("删除:%s-%s。", po.getEnumDescription(), po.getItemName()));
             }
         }
         if (operationContentList.size() > 0) {
@@ -116,7 +116,7 @@ public class EnumItemService {
             for (EnumItemPo update : request.getEnumItemList()
             ) {
                 if (update.getItemID().equals(po.getItemID())) {
-                    operationContentList.add(String.format("%s-%s更名为%s。", po.getEnumDescription(), po.getItemName(), update.getItemName()));
+                    operationContentList.add(String.format("%s:%s->%s。", po.getEnumDescription(), po.getItemName(), update.getItemName()));
                 }
             }
         }
@@ -161,5 +161,16 @@ public class EnumItemService {
             throw new RuntimeException(ResultCode.EnumItemIdListEmpty.getCode().toString());
         }
         return enumItemDao.updateEnumItemRelationList(request.getId(), request.getRelationIdList());
+    }
+
+
+    /**
+     * 根据ItemId搜索下级枚举项
+     */
+    public List<EnumItemPo> searchRelationByItemID(SearchEnumItemRequest request) {
+        EnumItemCriteria criteria = new EnumItemCriteria();
+        BeanUtils.copyProperties(request, criteria);
+        List<EnumItemPo> result = enumItemDao.searchRelationByItemID(criteria);
+        return result;
     }
 }

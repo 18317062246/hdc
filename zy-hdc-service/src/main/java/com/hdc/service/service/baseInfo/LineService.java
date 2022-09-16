@@ -56,7 +56,7 @@ public class LineService {
             throw new RuntimeException(ResultCode.LineExists.getCode().toString());
         }
         LinePo result = lineDao.insert(request.getModel());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Add, String.format("添加地铁线%s。", result.getLineID()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Add, String.format("添加地铁线:%s。", result.getLineID()));
         return result.getLineID();
     }
 
@@ -83,7 +83,7 @@ public class LineService {
         Integer result = lineDao.updateById(line);
         if (!line.getLineName().equals(lineInDb.getLineName()))
         {
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Change, String.format("地铁路线名称由%s变更为%s。", lineInDb.getLineName(),line.getLineName()));
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Change, String.format("地铁路线名称:%s->%s。", lineInDb.getLineName(),line.getLineName()));
         }
         return result;
     }
@@ -138,7 +138,7 @@ public class LineService {
         Integer deleteLine = lineDao.batchDeleteLine(ids);
 
         // 保存删除日志
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Delete, String.format("地铁路线批量删除，ID为%s。", Joiner.on(",").join(ids)));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Delete, String.format("地铁路线批量删除:%s。", Joiner.on(",").join(ids)));
 
         return deleteLine;
 

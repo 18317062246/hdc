@@ -82,7 +82,7 @@ public class StationService {
         Integer integer = stationDao.updateById(request.getModel());
         if (!request.getModel().getStationName().equals(stationInDb.getStationName()))
         {
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Change,String.format("地铁站点名称%s变更为%s",stationInDb.getStationName(),request.getModel().getStationName()));
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Change,String.format("地铁站点名称:%->%s",stationInDb.getStationName(),request.getModel().getStationName()));
         }
 
         return integer;
@@ -105,7 +105,7 @@ public class StationService {
      */
     public Integer batchDeleteStation(BatchDeleteStationRequest request) {
         Integer integer = stationDao.batchDeleteStation(request);
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Delete,"删除地铁站点ID为:" + request.getStationIdList().toString());
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Delete,"删除地铁站点:" + request.getStationIdList().toString());
         return integer;
     }
 

@@ -45,4 +45,11 @@ public class OpearteLogController {
         DataResult<List<EnumItemPo>> results= enumItemDubboService.searchEnumItem(request);
         return results;
     }
+
+    @PostMapping("searchRelationByItemID")
+    @ResponseBody
+    public DataResult<List<EnumItemPo>> searchRelationByItemID(@RequestBody SearchEnumItemRequest request){
+        DataResult<List<EnumItemPo>> results= enumItemDubboService.searchRelationByItemID(request);
+        return results;
+    }
 }

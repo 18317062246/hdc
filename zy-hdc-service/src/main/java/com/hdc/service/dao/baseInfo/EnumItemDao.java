@@ -186,4 +186,12 @@ public class EnumItemDao implements IBaseDao<EnumItemPo, Integer> {
         }
         return enumMap;
     }
+
+    /**
+     * 根据ItemId搜索下级枚举项
+     */
+    public List<EnumItemPo> searchRelationByItemID(EnumItemCriteria search) {
+        List<EnumItemPo> resultList  = enumItemMapper.searchRelationByItemID(search);
+        return resultList;
+    }
 }
