@@ -162,4 +162,15 @@ public class EnumItemService {
         }
         return enumItemDao.updateEnumItemRelationList(request.getId(), request.getRelationIdList());
     }
+
+
+    /**
+     * 根据ItemId搜索下级枚举项
+     */
+    public List<EnumItemPo> searchRelationByItemID(SearchEnumItemRequest request) {
+        EnumItemCriteria criteria = new EnumItemCriteria();
+        BeanUtils.copyProperties(request, criteria);
+        List<EnumItemPo> result = enumItemDao.searchRelationByItemID(criteria);
+        return result;
+    }
 }
