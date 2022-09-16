@@ -30,6 +30,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import javax.servlet.ServletContext;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,6 +41,9 @@ public class EstateFrameController {
     @Autowired
     private EstateFrameService estateFrameService;
 
+    @Autowired
+    private ServletContext context;
+
     /**
      * 楼盘框架列表
      * @param output
@@ -47,6 +51,7 @@ public class EstateFrameController {
      */
     @RequestMapping("/manage/list")
     public String managelist(Model output) {
+        String path = context.getRealPath("/");
         output.addAttribute("Title","楼盘框架列表");
         return "estateframe/managelist";
     }
