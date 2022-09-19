@@ -556,6 +556,9 @@ ALTER TABLE [dbo].[EST_BuildingFloor] ADD EstateBusinessType [int] NOT NULL DEFA
 ALTER TABLE [dbo].[Est_EstateStatistics] ADD HouseTypeImgNum [int] NOT NULL DEFAULT ((0))
 --大楼盘子盘数量
 ALTER TABLE [dbo].[Est_EstateStatistics] ADD EstateNum [int] NOT NULL DEFAULT ((0))
+--楼书数量
+ALTER TABLE [dbo].[Est_EstateStatistics] ADD EstateFileNum [int] NOT NULL DEFAULT ((0))
+
 
 
 CREATE TABLE [dbo].[EST_EstateFile](
