@@ -94,6 +94,22 @@ var importExcel=function (obj, convert, callback) {
 }
 
 
+var bindSelectStairType=function (sname) {
+    var request={enumName: "StairType", isShow: true};
+    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
+        var selectStairType =$("select[name='"+sname+"']")[0];
+        console.log("select[name='"+sname+"']")
+        $(selectStairType).html("<option value=''>楼梯类型</opton>");
+        $(data.data).each(function (i, e) {
+            $(selectStairType).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
+        });
+        layui.use('form', function () {
+            var form = layui.form;
+            form.render("select");
+        });
+    })
+}
+
 
 var bindSelectDirection=function (name,value) {
     var request={enumName: "Direction"};
@@ -765,6 +781,12 @@ var ajaxDataResult=function($,url,data,callback,async){
 
 var queryEstateFrameDetail=function (estateID,callback) {
     ajaxDataResult($,"/estateframe/detail", {"estateId":estateID},function (data) {
+        callback(data);
+    })
+}
+
+var queryEstateFrameBuildingDetail = function (buildingID, callback) {
+    ajaxDataResult($, "/building/detail", {"buildingId": buildingID}, function (data) {
         callback(data);
     })
 }
