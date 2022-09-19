@@ -8,6 +8,7 @@ import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * 枚举
@@ -70,4 +71,10 @@ public interface EnumItemMapper {
      * 批量检查重复
      * */
     List<EnumItemPo> batchGetByName(@Param("itemNames") List<String> itemNames);
+
+    /**
+     * 根据ItemId搜索下级枚举项
+     */
+    // List<EnumItemPo> searchRelationByItemID(EnumItemCriteria criteria);
+    List<EnumItemPo> searchRelationByItemID(EnumItemCriteria criteria);
 }

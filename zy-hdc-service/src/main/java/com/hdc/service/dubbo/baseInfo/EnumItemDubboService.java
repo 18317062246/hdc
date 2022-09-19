@@ -85,4 +85,21 @@ public class EnumItemDubboService implements IEnumItemDubboService {
         }
         return DataResult.Success(enumItemService.updateEnumItemRelationList(request));
     }
+    
+    /*
+     * @Author huzq
+     * @Description  根据ItemId搜索下级枚举项
+     * @Date 11:17 2022/9/16
+     * @Param [request]
+     * @return com.hdc.entity.dto.DataResult<java.util.List<com.hdc.entity.po.enumItem.EnumItemPo>>
+     **/
+    @Override
+    public DataResult<List<EnumItemPo>> searchRelationByItemID(SearchEnumItemRequest request) {
+        if (aPermissionService.verifyPermissions("nav.hdc.sys-dictionary") == false) {
+            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        }
+
+        return DataResult.Success(enumItemService.searchRelationByItemID(request));
+    }
+
 }

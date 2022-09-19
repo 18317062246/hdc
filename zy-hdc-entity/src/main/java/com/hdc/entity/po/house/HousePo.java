@@ -138,9 +138,9 @@ public class HousePo implements Serializable {
     public String floorName;
 
     /**
-     * c
+     * 朝向
      **/
-    @Compare(value = "direction",enumName = "Direction")
+    @Compare(value = "朝向",enumName = "Direction")
     public Integer direction;
 
     /**
