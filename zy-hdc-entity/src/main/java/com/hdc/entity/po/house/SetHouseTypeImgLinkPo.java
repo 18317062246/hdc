@@ -22,7 +22,7 @@ public class SetHouseTypeImgLinkPo implements Serializable {
     /**
      * 户型图id
      **/
-    public Integer houseTypeImgID;
+    public Long houseTypeImgID;
 
     /**
      * 创建时间
