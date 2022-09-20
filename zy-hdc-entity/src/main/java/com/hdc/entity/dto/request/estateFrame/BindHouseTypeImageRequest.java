@@ -8,7 +8,7 @@ import java.util.List;
 
 @Data
 public class BindHouseTypeImageRequest implements Serializable {
-    private List<Integer> houseTypeImgIDs;
+    private List<Long> houseTypeImgIDs;
 
     private List<Long> roomCodes;
 

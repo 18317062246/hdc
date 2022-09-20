@@ -217,7 +217,7 @@ public class HouseService {
             List<SetHouseTypeImgLinkPo> setHouseTypeImgLinkPos=new ArrayList<>();
 
             for (Long roomCode :request.getRoomCodes()){
-                for (Integer houseTypeImgID  :request.getHouseTypeImgIDs()){
+                for (Long houseTypeImgID  :request.getHouseTypeImgIDs()){
                     SetHouseTypeImgLinkPo setHouseTypeImgLinkPo=new SetHouseTypeImgLinkPo();
                     setHouseTypeImgLinkPo.setHouseID(roomCode);
                     setHouseTypeImgLinkPo.setHouseTypeImgID(houseTypeImgID);
