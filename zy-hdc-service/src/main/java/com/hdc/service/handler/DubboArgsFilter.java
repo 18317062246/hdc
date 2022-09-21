@@ -123,11 +123,15 @@ public class DubboArgsFilter implements Filter {
                     visitPo.setMessage(result.getException().toString());
                     visitPo.setStatus("500");
                 } else {
-                    visitPo.setResponse(JSON.toJSONString(result.getValue()));
                     visitPo.setStatus("200");
+                    try {
+                        visitPo.setResponse(JSON.toJSONString(result.getValue()));
+                    } catch (Exception ex) {
+                        visitPo.setResponse(result.getValue().toString());
+                    }
                 }
             } catch (Exception ex) {
-                log.error(ex.getMessage());
+                log.error("visitPoInitError：" + ex.getMessage());
             }
             try {
                 errorLogService.addInterfaceVisit(visitPo);
