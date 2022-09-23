@@ -1206,6 +1206,7 @@
             addBusinessDistrictFormVisible:function () {
                 this.businessDistrictForm = {
                     businessDistrictID: '',
+                    districtTypes: [],
                     sequence: '1'
                 };
                 this.businessDistrictFormVisible = true;
