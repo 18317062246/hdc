@@ -160,8 +160,6 @@
                     officeDistrictID: '',
                     cityID: '',
                     officeDistrictName: '',
-                    longitudes: '',
-                    latitudes: '',
                     sequence: []
                 },
                 officeZoneForm: {
@@ -184,8 +182,6 @@
                     shopDistrictID: '',
                     cityID: '',
                     shopDistrictName: '',
-                    longitudes: '',
-                    latitudes: '',
                     sequence: []
                 },
                 districtForm: {
@@ -342,22 +338,6 @@
                     officeDistrictName: [
                         { required: true, message: '请输入写字楼战区', trigger: 'blur' }
                     ],
-                    latitudes: [
-                        { required: true, message: '请输入写字楼战区纬度', trigger: 'blur' },
-                        {
-                            pattern:  new RegExp(/^[+]?((0|[1-8]?[0-9]?)(([.][0-9]{1,6})?)|90(([.][0]{1,6})?))$/,'g'),
-                            message: "请输入正确的纬度",
-                            trigger: "blur"
-                        }
-                    ],
-                    longitudes: [
-                        { required: true, message: '请输入写字楼战区经度', trigger: 'blur' },
-                        {
-                            pattern: new RegExp(/^[+]?(((\d|[1-9]\d|1[0-7]\d|0{1,3})\.\d{0,6})|(\d|[1-9]\d|1[0-7]\d|0{1,3})|180\.0{0,6}|180)$/,'g'),
-                            message: "请输入正确的经度",
-                            trigger: "blur"
-                        }
-                    ],
                     sequence: [
                         { required: true, message: '请输入显示排序', trigger: 'blur' }
                     ]
@@ -365,22 +345,6 @@
                 shopDistrictCheck: {
                     shopDistrictName: [
                         { required: true, message: '请输入工商铺战区', trigger: 'blur' }
-                    ],
-                    latitudes: [
-                        { required: true, message: '请输入工商铺战区纬度', trigger: 'blur' },
-                        {
-                            pattern:  new RegExp(/^[+]?((0|[1-8]?[0-9]?)(([.][0-9]{1,6})?)|90(([.][0]{1,6})?))$/,'g'),
-                            message: "请输入正确的纬度",
-                            trigger: "blur"
-                        }
-                    ],
-                    longitudes: [
-                        { required: true, message: '请输入工商铺战区经度', trigger: 'blur' },
-                        {
-                            pattern: new RegExp(/^[+]?(((\d|[1-9]\d|1[0-7]\d|0{1,3})\.\d{0,6})|(\d|[1-9]\d|1[0-7]\d|0{1,3})|180\.0{0,6}|180)$/,'g'),
-                            message: "请输入正确的经度",
-                            trigger: "blur"
-                        }
                     ],
                     sequence: [
                         { required: true, message: '请输入显示排序', trigger: 'blur' }
@@ -1725,7 +1689,7 @@
                     type: 'warning'
                 }).then(() => {
                     let datas = {
-                        officeZoneId: officeZoneId
+                        officeZoneID: officeZoneId
                     }
                     const url = 'officeZone/deleteOfficeZone';
                     axios.post(url, datas).then(
@@ -2673,7 +2637,7 @@
                                             message: '修改成功!',
                                             duration: 800,
                                             onClose:()=>{
-                                                this.searchRegionsApi();
+                                                this.searchOfficeZoneApi();
                                             }
                                         });
                                     } else if (datas.model.officeZoneID == '' && data.resultNo == 0) {
@@ -2682,7 +2646,7 @@
                                             message: '保存成功!',
                                             duration: 800,
                                             onClose:()=>{
-                                                this.searchRegionsApi();
+                                                this.searchOfficeZoneApi();
                                             }
                                         });
                                     } else {
@@ -2775,8 +2739,6 @@
                             model: {
                                 officeDistrictID: formName.officeDistrictID,
                                 officeDistrictName: formName.officeDistrictName,
-                                latitudes: formName.latitudes,
-                                longitudes: formName.longitudes,
                                 sequence: formName.sequence,
                                 cityID: formName.cityID,
                                 updateTime: updateTime
@@ -2837,8 +2799,6 @@
                             model: {
                                 shopDistrictID: formName.shopDistrictID,
                                 shopDistrictName: formName.shopDistrictName,
-                                latitudes: formName.latitudes,
-                                longitudes: formName.longitudes,
                                 sequence: formName.sequence,
                                 cityID: formName.cityID,
                                 updateTime: updateTime
