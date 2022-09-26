@@ -131,9 +131,7 @@ public class LineService {
         List<String> checkDeleteList = lineDao.checkDelete(ids);
         if (checkDeleteList!= null && checkDeleteList.size() > 0){
             String msg = String.join(",",checkDeleteList);
-            Throwable throwable = new Throwable(String.format(ResultCode.LineNotDelete.getMessage(),msg));
-
-            throw new RuntimeException(throwable);
+            throw new RuntimeException(String.format(ResultCode.LineNotDelete.getMessage(),msg));
         }
         Integer deleteLine = lineDao.batchDeleteLine(ids);
 

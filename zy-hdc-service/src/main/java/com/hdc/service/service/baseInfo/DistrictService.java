@@ -115,8 +115,7 @@ public class DistrictService {
         List<String> list = districtDao.checkDelete(request);
         if(list != null && list.size() > 0){
             String msg = String.join(",",list);
-            Throwable throwable = new Throwable(String.format(ResultCode.DistrictNotDelete.getMessage(),msg));
-            throw new RuntimeException(throwable);
+            throw new RuntimeException(String.format(ResultCode.DistrictNotDelete.getMessage(),msg));
         }
         Integer integer = districtDao.deleteDistrict(request);
         operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District, OpertionTypeEnum.Delete, "删除行政区:"+request.getDistrictId());
