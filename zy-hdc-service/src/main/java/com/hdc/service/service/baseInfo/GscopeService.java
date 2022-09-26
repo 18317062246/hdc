@@ -39,7 +39,7 @@ public class GscopeService {
 
         GscopePo result = gscopeDao.insert(request.getModel());
 
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Gscope, OpertionTypeEnum.Add, String.format("新增板块:%s。", request.getModel().getGscopeName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Gscope, OpertionTypeEnum.Add, String.format("新增板块:%s", request.getModel().getGscopeName()));
 
         return result.getGscopeID();
     }
@@ -61,7 +61,7 @@ public class GscopeService {
             throw new RuntimeException(ResultCode.GscopeNotDelete.getCode().toString(),throwable);
         }
         Integer result = gscopeDao.markForDelete(request.getGscopeId());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Gscope, OpertionTypeEnum.Delete, String.format("删除版块:%s。", gscopePo.getGscopeName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Gscope, OpertionTypeEnum.Delete, String.format("删除版块:%s", gscopePo.getGscopeName()));
 
         return result;
     }

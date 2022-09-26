@@ -90,7 +90,7 @@ public class BuildingService {
             }
         }
 
-        String logDetail = String.format("%s-%s新增栋座:%s。", estatePo.getEstateCode(), estatePo.getEstateName(), building.getBuildingName());
+        String logDetail = String.format("%s-%s新增栋座:%s", estatePo.getEstateCode(), estatePo.getEstateName(), building.getBuildingName());
         operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Add, logDetail);
         return result.getBuildingID();
     }
@@ -262,7 +262,7 @@ public class BuildingService {
             // 【楼盘编号】楼盘名称新增栋座单元名称  例：BJ0101联合大厦新增01栋01单元。
             List<String> logList = new ArrayList<>();
             request.getBuildings().forEach((x) -> {
-                String logDetail = String.format("%s-%s新增栋座：%s。<br/>", estate.getEstateCode(), estate.getEstateName(), x.getBuildingName());
+                String logDetail = String.format("%s-%s新增栋座：%s<br/>", estate.getEstateCode(), estate.getEstateName(), x.getBuildingName());
                 logList.add(logDetail);
             });
             operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Add, logList);
@@ -313,7 +313,7 @@ public class BuildingService {
         if (result.size() > 0) {
             List<String> logList = new ArrayList<>();
             names.forEach((x) -> {
-                String logDetail = String.format("%s-%s新增栋座:%s。<br/>", estate.getEstateCode(), estate.getEstateName(), x);
+                String logDetail = String.format("%s-%s新增栋座:%s<br/>", estate.getEstateCode(), estate.getEstateName(), x);
                 logList.add(logDetail);
             });
             operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Add, logList);
@@ -350,7 +350,7 @@ public class BuildingService {
         //写日志
         List<String> logList = new ArrayList<>();
         buildings.forEach((x) -> {
-            logList.add(String.format("%s-%s删除栋座：%s。<br/>", estate.getEstateCode(), estate.getEstateName(), x.getBuildingName()));
+            logList.add(String.format("%s-%s删除栋座：%s<br/>", estate.getEstateCode(), estate.getEstateName(), x.getBuildingName()));
         });
         int result = buildingDao.deleteBuilding(request.getIds());
         operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Delete, logList);
@@ -389,7 +389,7 @@ public class BuildingService {
         //写日志
         List<String> logList = new ArrayList<>();
         buildingTransfreItems.forEach((x) -> {
-            logList.add(String.format("转移%s-%s-%s到%s-%s。<br/>", originEstate.getEstateCode(), originEstate.getEstateName(), x.getBuildingName(), targetEstate.getEstateCode(), targetEstate.getEstateName()));
+            logList.add(String.format("转移%s-%s-%s到%s-%s<br/>", originEstate.getEstateCode(), originEstate.getEstateName(), x.getBuildingName(), targetEstate.getEstateCode(), targetEstate.getEstateName()));
         });
         Integer result = buildingDao.batchTransferBuilding(request.getBuildingIds(), originEstateId, request.getTargetEstateId());
         operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Transfer, logList);
@@ -448,7 +448,7 @@ public class BuildingService {
             if (!oBuliding.getBuildingType().equals(tBuliding.getBuildingType())) {
                 throw new RuntimeException(ResultCode.BuildingMergeEqualType.getCode().toString());
             }
-            String logDetail = String.format("合并%s-%s-%s到%s-%s-%s。",
+            String logDetail = String.format("合并%s-%s-%s到%s-%s-%s",
                     originEstate.getEstateCode(), originEstate.getEstateName(), oBuliding.getBuildingName(), targetEstate.getEstateCode(), targetEstate.getEstateName(), tBuliding.getBuildingName());
             logList.add(logDetail);
         }
@@ -489,7 +489,7 @@ public class BuildingService {
             } else if (request.getDenyDelete()!=null && request.getDenyDelete()) {
                 logDetailPart += "删除";
             }
-            String logDetail = String.format("%s-%s-%s设置为:%s。", estate.getEstateCode(), estate.getEstateName(), buildings.get(i).getBuildingName(), logDetailPart);
+            String logDetail = String.format("%s-%s-%s设置为:%s", estate.getEstateCode(), estate.getEstateName(), buildings.get(i).getBuildingName(), logDetailPart);
             logList.add(logDetail);
         }
         BatchLockBuildingPo batchLockBuildingPo = new BatchLockBuildingPo();
