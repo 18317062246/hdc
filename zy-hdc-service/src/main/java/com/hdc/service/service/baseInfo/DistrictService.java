@@ -80,7 +80,7 @@ public class DistrictService {
         Integer result = districtDao.updateById(request.getModel());
         if (!request.getModel().getDistrictName().equals(districtInDb.getDistrictName()))
         {
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District, OpertionTypeEnum.Change, String.format("行政区名称:%s->%s。", districtInDb.getDistrictName(),request.getModel().getDistrictName()));
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District, OpertionTypeEnum.Change, String.format("行政区名称：%s→%s", districtInDb.getDistrictName(),request.getModel().getDistrictName()));
         }
         return result;
     }

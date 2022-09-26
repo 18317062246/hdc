@@ -69,7 +69,7 @@ public class StoreService {
             throw new RuntimeException(ResultCode.StoreExists.getCode().toString());
         }
         StorePo insert = storeDao.insert(request.getModel());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Store, OpertionTypeEnum.Add, String.format("添加门店:%s", request.getModel().getStoreName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Store, OpertionTypeEnum.Add, String.format("添加门店：%s", request.getModel().getStoreName()));
         return insert.getStoreID();
     }
 

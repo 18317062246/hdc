@@ -46,7 +46,7 @@ public class BusinessDistrictService {
         try {
             result = businessDistrictDao.insert(request.getModel());
             operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.BusinessDistrict,
-                    OpertionTypeEnum.Add, String.format("新增住宅战区:%s。", request.getModel().getBusinessDistrictName()));
+                    OpertionTypeEnum.Add, String.format("新增住宅战区：%s", request.getModel().getBusinessDistrictName()));
 
 
         } catch (Exception ex) {
@@ -147,7 +147,7 @@ public class BusinessDistrictService {
         }
         Integer result = businessDistrictDao.markForDelete(request.getBusinessDistrictId());
         operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.BusinessDistrict,
-                OpertionTypeEnum.Delete, String.format("删除住宅战区:%s。", businessDistrict.getBusinessDistrictName()));
+                OpertionTypeEnum.Delete, String.format("删除住宅战区：%s", businessDistrict.getBusinessDistrictName()));
 
         return result>0;
     }
