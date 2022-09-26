@@ -92,7 +92,6 @@ public class CompareUtils<T> {
             if (o.toString().length() > 0) {
                 sb.append( node.getFieldName() + "：" + o );
                 if (current < size) {
-                    sb.append(COMMA);
                     sb.append(BR);
                 }
             }
@@ -149,7 +148,6 @@ public class CompareUtils<T> {
                 }
                 sb.append(String.format("%s：%s -> %s", sn.getFieldName(), sv, tv));
                 if (current < size) {
-                    sb.append(COMMA);
                     sb.append(BR);
                 }
             }

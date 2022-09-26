@@ -51,7 +51,8 @@ public class StationService {
             throw new RuntimeException(ResultCode.StationExists.getCode().toString());
         }
         StationPo insert = stationDao.insert(request.getModel());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Add, String.format("添加地铁站点ID:%s", insert.getStationID()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Add,
+                String.format("添加地铁站点：%s", insert.getStationName()));
         return insert.getStationID();
 
     }
@@ -82,7 +83,7 @@ public class StationService {
         Integer integer = stationDao.updateById(request.getModel());
         if (!request.getModel().getStationName().equals(stationInDb.getStationName()))
         {
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Change,String.format("地铁站点名称:%->%s",stationInDb.getStationName(),request.getModel().getStationName()));
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Change,String.format("地铁站点名称：%s→%s",stationInDb.getStationName(),request.getModel().getStationName()));
         }
 
         return integer;

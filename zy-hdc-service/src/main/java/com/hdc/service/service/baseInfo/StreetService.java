@@ -52,7 +52,7 @@ public class StreetService {
             throw new RuntimeException(ResultCode.StreetNotFound.getCode().toString());
         }
         StreetPo insert = streetDao.insert(request.getModel());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Street, OpertionTypeEnum.Add, String.format("添加街道:%s", insert.getStreetID()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Street, OpertionTypeEnum.Add, String.format("添加街道：%s", insert.getStreetID()));
         return insert.getStreetID();
     }
 

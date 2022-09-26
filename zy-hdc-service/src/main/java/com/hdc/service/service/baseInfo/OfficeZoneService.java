@@ -45,7 +45,7 @@ public class OfficeZoneService {
 
         OfficeZonePo result = officeZoneDao.insert(request.getModel());
 
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Add, String.format("新增写字楼片区:%s。", request.getModel().getOfficeZoneName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Add, String.format("新增写字楼片区：%s", request.getModel().getOfficeZoneName()));
 
         return result.officeZoneID;
     }
@@ -137,7 +137,7 @@ public class OfficeZoneService {
             throw new RuntimeException(ResultCode.OfficeZoneNotDelete.getCode().toString(), throwable);
         }
         Integer result = officeZoneDao.markForDelete(request.getOfficeZoneID());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Delete, String.format("删除写字楼片区:%s。", officeZone.getOfficeZoneName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Delete, String.format("删除写字楼片区：%s", officeZone.getOfficeZoneName()));
 
         return result;
     }
