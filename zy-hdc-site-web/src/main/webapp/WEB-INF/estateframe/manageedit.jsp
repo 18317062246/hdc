@@ -71,8 +71,8 @@
                                                     lay-filter="webDistrictID">
                                                 <option value="">住宅战区</option>
                                             </select>
-                                            <div style="visibility: hidden"><p class="lableTop">占位</p></div>
-                                            <div style="visibility: hidden"><select class="selects" ><option value="">占位</option></select></div>
+<%--                                            <div style="visibility: hidden"><p class="lableTop">占位</p></div>
+                                            <div style="visibility: hidden"><select class="selects" ><option value="">占位</option></select></div>--%>
                                             <div class="flexStyle"><p class="lableTop">工商铺战区：</p><p class="lableTop required-fields">（必填）</p></div>
                                             <select class="selects" name="shopDistrictID" lay-verify="required"   id="shopDistrictID"
                                                     lay-filter="shopDistrictID">
@@ -102,10 +102,10 @@
                                             <select class="selects" name="zoneID" id="zoneID" lay-verify="required"    lay-filter="zoneID">
                                                 <option value="">住宅片区</option>
                                             </select>
-                                            <div class="flexStyle"><p class="lableTop">房源类型：</p><p class="lableTop required-fields">（必填）</p></div>
+<%--                                            <div class="flexStyle"><p class="lableTop">房源类型：</p><p class="lableTop required-fields">（必填）</p></div>
                                             <select class="selects" name="districtType" id="districtType" lay-verify="required"    lay-filter="districtType">
                                                 <option value="">房源类型</option>
-                                            </select>
+                                            </select>--%>
 
                                             <div class="flexStyle"><p class="lableTop">工商铺片区：</p><p class="lableTop required-fields">（必填）</p></div>
                                             <select class="selects" name="shopZoneID" id="shopZoneID"   lay-verify="required"  lay-filter="shopZoneID">
@@ -172,7 +172,7 @@
                                                    class="layui-input  block-input"/>
                                         </div>
 
-                                        <div class="layui-inline">
+                                        <div class="layui-inline marginRight">
 
                                             <p class="lableTop">指导均价：</p>
                                             <input id="avgPrice" name="avgPrice" type="text" placeholder=""
@@ -188,6 +188,21 @@
                                             <select class="selects" name="floorHeightType" lay-verify="required"  id="floorHeightType" lay-verify=""
                                                     lay-filter="floorHeightType">
                                                 <option value="">物业类型</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="layui-inline">
+
+                                            <p class="lableTop" style="visibility: hidden">占位：</p>
+                                            <input style="visibility: hidden"  type="text" class="layui-input block-input"/>
+
+                                            <p class="lableTop" style="visibility: hidden">占位：</p>
+                                            <input type="text" style="visibility: hidden" class="layui-input block-input"/>
+                                            <div class="flexStyle" >
+                                                <p class="lableTop">房源类型：</p><p class="lableTop required-fields">（必填）</p>
+                                            </div>
+                                            <select class="selects" name="districtType" id="districtType" lay-verify="required"    lay-filter="districtType">
+                                                <option value="">房源类型</option>
                                             </select>
                                         </div>
                                     </div>
