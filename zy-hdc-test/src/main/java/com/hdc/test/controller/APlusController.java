@@ -15,6 +15,7 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.authorizedUser.VerifyPermissionsRequest;
 import com.hdc.entity.dto.response.aplus.AplusDataResult;
 import com.hdc.entity.dto.response.aplus.NavigationResponse;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.utils.ConstantUtils;
 import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.stereotype.Controller;
@@ -99,6 +100,12 @@ public class APlusController {
                 "hdc.sys-dictionary.subway-station.edit";
         verifyPermissionsRequest.setCodes(Arrays.asList(codes.split(",")));
         DataResult<HashMap<String, Boolean>> dataResult = authorizedUserDubboService.verifyPermissions(verifyPermissionsRequest);
+        System.out.println("返回结果：" + JSON.toJSONString(dataResult.getResult()));
+    }
+
+    @RequestMapping("/getCurrentUser")
+    public void getCurrentUser() {
+        DataResult<AuthorizedUserPo> dataResult = authorizedUserDubboService.getCurrentUser();
         System.out.println("返回结果：" + JSON.toJSONString(dataResult.getResult()));
     }
 
