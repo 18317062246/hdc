@@ -51,7 +51,7 @@ public class DistrictService {
             throw new RuntimeException(ResultCode.DistrictExists.getCode().toString());
         }
         DistrictPo insert = districtDao.insert(request.getModel());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District, OpertionTypeEnum.Add, String.format("添加行政区: %s",insert.getDistrictName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District, OpertionTypeEnum.Add, String.format("新增行政区: %s",insert.getDistrictName()));
         return insert.getDistrictID();
     }
 

@@ -56,7 +56,7 @@ public class LineService {
             throw new RuntimeException(ResultCode.LineExists.getCode().toString());
         }
         LinePo result = lineDao.insert(request.getModel());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Add, String.format("添加地铁线：%s", result.getLineID()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Add, String.format("新增地铁线:%s", result.getLineName()));
         return result.getLineID();
     }
 

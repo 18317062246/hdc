@@ -73,10 +73,10 @@ public class BusinessZoneService {
 
         StringBuilder operationLogContent = new StringBuilder();
         if (!Objects.equals(businessZone.getZoneName(), businessZoneInDb.getZoneName())) {
-            operationLogContent.append("住宅片区名称变更:" + businessZoneInDb.getZoneName() + "->" + businessZone.getZoneName()+"<br/>");
+            operationLogContent.append("住宅片区:" + businessZoneInDb.getZoneName() + "→" + businessZone.getZoneName()+"<br/>");
         }
         if (!Objects.equals(businessZone.getBusinessDistrictID(), businessZoneInDb.getBusinessDistrictID())) {
-            operationLogContent.append("住宅战区:" + businessZoneInDb.getBusinessDistrictName() + "->" + businessZone.getBusinessDistrictName() + "。");
+            operationLogContent.append("住宅战区:" + businessZoneInDb.getBusinessDistrictName() + "→" + businessZone.getBusinessDistrictName() );
         }
         if (operationLogContent.toString().length() > 0) {
             operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Change, operationLogContent.toString());
