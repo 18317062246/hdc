@@ -76,6 +76,10 @@ public class ShopZoneService {
             operationLogContent.append("工商铺片区名称：" + shopZoneInDb.getShopZoneName() + "→" + shopZone.getShopZoneName()+ "<br/>");
         }
         if (!shopZone.getShopDistrictID().equals(shopZoneInDb.getShopDistrictID())) {
+            // 单独修改战区时加上片区名称
+            if(StringUtils.isBlank(operationLogContent.toString())){
+                operationLogContent.append("工商铺片区:" + shopZoneInDb.getShopDistrictName() +"<br/>");
+            }
             operationLogContent.append("工商铺战区：" + shopZoneInDb.getShopDistrictName() + "→" + shopZone.getShopDistrictName() );
         }
         if (operationLogContent.toString().length() > 0) {

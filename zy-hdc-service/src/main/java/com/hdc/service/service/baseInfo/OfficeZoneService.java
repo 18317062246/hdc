@@ -78,6 +78,10 @@ public class OfficeZoneService {
             operationLogContent.append("写字楼片区名称：" + officeZoneInDb.getOfficeZoneName() + "→" + officeZone.getOfficeZoneName()+ "<br/>");
         }
         if (!officeZone.getOfficeDistrictID().equals(officeZoneInDb.getOfficeDistrictID())) {
+            // 单独修改战区时加上片区名称
+            if(StringUtils.isBlank(operationLogContent.toString())){
+                operationLogContent.append("写字楼片区:" + officeZoneInDb.getOfficeDistrictName() +"<br/>");
+            }
             operationLogContent.append("写字楼战区：" + officeZoneInDb.getOfficeDistrictName() + "→" + officeZone.getOfficeDistrictName() );
         }
         if (operationLogContent.toString().length() > 0) {

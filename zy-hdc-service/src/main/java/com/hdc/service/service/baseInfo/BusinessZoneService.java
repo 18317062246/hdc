@@ -76,6 +76,10 @@ public class BusinessZoneService {
             operationLogContent.append("住宅片区:" + businessZoneInDb.getZoneName() + "→" + businessZone.getZoneName()+"<br/>");
         }
         if (!Objects.equals(businessZone.getBusinessDistrictID(), businessZoneInDb.getBusinessDistrictID())) {
+            // 单独修改战区时加上片区名称
+            if(StringUtils.isBlank(operationLogContent.toString())){
+                operationLogContent.append("住宅片区:" + businessZoneInDb.getZoneName() +"<br/>");
+            }
             operationLogContent.append("住宅战区:" + businessZoneInDb.getBusinessDistrictName() + "→" + businessZone.getBusinessDistrictName() );
         }
         if (operationLogContent.toString().length() > 0) {
