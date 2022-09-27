@@ -56,7 +56,7 @@ public class LineService {
             throw new RuntimeException(ResultCode.LineExists.getCode().toString());
         }
         LinePo result = lineDao.insert(request.getModel());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Add, String.format("添加地铁线：%s", result.getLineID()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Add, String.format("新增地铁线:%s", result.getLineName()));
         return result.getLineID();
     }
 
@@ -131,9 +131,7 @@ public class LineService {
         List<String> checkDeleteList = lineDao.checkDelete(ids);
         if (checkDeleteList!= null && checkDeleteList.size() > 0){
             String msg = String.join(",",checkDeleteList);
-            Throwable throwable = new Throwable(String.format(ResultCode.LineNotDelete.getMessage(),msg));
-
-            throw new RuntimeException(throwable);
+            throw new RuntimeException(String.format(ResultCode.LineNotDelete.getMessage(),msg));
         }
         Integer deleteLine = lineDao.batchDeleteLine(ids);
 

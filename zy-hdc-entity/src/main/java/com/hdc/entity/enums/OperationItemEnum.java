@@ -26,7 +26,7 @@ public enum OperationItemEnum  implements Serializable {
     /**
      * 地理片区
      * */
-    Zone("Zone","地理片区", 60),
+    Zone("Zone","住宅片区", 60),
     /**
      * 板块
      * */

@@ -92,7 +92,7 @@ public enum ResultCode  implements Serializable {
     /**
      * 地铁线不允许删除
      **/
-    LineNotDelete(0x00000205, "要删除的地铁线中还有对应{0}，无法删除"),
+    LineNotDelete(0x00000205, "要删除的地铁线中还有对应%s，无法删除"),
     /**
      * 地铁站未找到
      **/
@@ -195,7 +195,7 @@ public enum ResultCode  implements Serializable {
     /**
      * 住宅片区不允许删除
      **/
-    BusinessZoneNotDelete(0x00000605, "要删除的住宅片区中还有对应{0}，无法删除"),
+    BusinessZoneNotDelete(0x00000605, "要删除的住宅片区中还有对应%s，无法删除"),
 
     /**
      * 枚举未找到
@@ -241,7 +241,7 @@ public enum ResultCode  implements Serializable {
     /**
      * 板块下有{},无法删除
      **/
-    GscopeNotDelete(0x00000805, "要删除的板块下还有{0}，请转移后再执行此操作"),
+    GscopeNotDelete(0x00000805, "要删除的板块下还有%s，请转移后再执行此操作"),
 
     /**
      * 门店未找到
@@ -266,7 +266,7 @@ public enum ResultCode  implements Serializable {
     /**
      * 门店下有{},无法删除
      **/
-    StoreNotDelete(0x00000905, "要删除的门店下还有{0}，请转移后再执行此操作"),
+    StoreNotDelete(0x00000905, "要删除的门店下还有%s，请转移后再执行此操作"),
     RecycleBinIdListEmpty(0x00001004, "房源列表为空"),
 
     /**
@@ -460,9 +460,9 @@ public enum ResultCode  implements Serializable {
     HouseRuleNoAdd(0x00005007, "该栋座的房号规则不支持批量新增!"),
 
     /**
-     * 批量新增后栋座【{0}】下的房间超过最大房间数量【{1}】，不能批量新增！
+     * 批量新增后栋座【%s】下的房间超过最大房间数量【%s】，不能批量新增！
      **/
-    HouseMaxHouseCount(0x00005008, "批量新增后栋座【{0}】下的房间超过最大房间数量【{1}】，不能批量新增！"),
+    HouseMaxHouseCount(0x00005008, "批量新增后栋座【%s】下的房间超过最大房间数量【%s】，不能批量新增！"),
 
     /**
      * 房号规则必须为数字
@@ -491,7 +491,7 @@ public enum ResultCode  implements Serializable {
 
     HouseDirectionNotFound(0x00005015, "找不到A+中对应的朝向！"),
 
-    HouseIsContractProperty(0x00005016, "该房间CCES已为非不可售，不能删除！房间Code:{0}"),
+    HouseIsContractProperty(0x00005016, "该房间CCES已为非不可售，不能删除！房间Code:%s"),
     HouseRuleError(0x00005017, "未找到该房号规则!"),
     HouseFloorNotFound(0x00005018, "当前楼层未维护!"),
     HouseFloorDenyAdd(0x00005019, "栋座锁定，禁止新增!"),
@@ -597,7 +597,7 @@ public enum ResultCode  implements Serializable {
     OfficeZoneExists(0x00003602, "写字楼片区名已存在"),
     OfficeZoneOutOfDate(0x00003603, "写字楼片区已过期"),
     OfficeZoneIdListEmpty(0x00003604, "写字楼片区列表为空"),
-    OfficeZoneNotDelete(0x00003605, "要删除的写字楼片区中还有对应{0}，无法删除"),
+    OfficeZoneNotDelete(0x00003605, "要删除的写字楼片区中还有对应%s，无法删除"),
 
     /**
      * 工商铺片区相关
@@ -606,7 +606,7 @@ public enum ResultCode  implements Serializable {
     ShopZoneExists(0x00000602, "工商铺片区名已存在"),
     ShopZoneOutOfDate(0x00000603, "工商铺片区已过期"),
     ShopZoneIdListEmpty(0x00000604, "工商铺片区列表为空"),
-    ShopZoneNotDelete(0x00000605, "要删除的工商铺片区中还有对应{0}，无法删除"),
+    ShopZoneNotDelete(0x00000605, "要删除的工商铺片区中还有对应%s，无法删除"),
     ;
 
 
