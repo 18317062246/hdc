@@ -1,6 +1,7 @@
 package com.hdc.entity.po.baseInfo;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hdc.entity.constants.Compare;
 import com.hdc.entity.constants.JwtConstants;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -25,6 +26,7 @@ public class BusinessDistrictPo implements Serializable {
     /**
      * 行政区名称
      */
+    @Compare("住宅战区名称")
     public String businessDistrictName;
     /**
      * 片区名字全拼
@@ -88,5 +90,6 @@ public class BusinessDistrictPo implements Serializable {
     /**
      * 房源类型
      * */
+    @Compare(value = "房源类型",enumName = "DistrictType")
     public List<Integer> districtTypes;
 }

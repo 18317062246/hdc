@@ -111,4 +111,8 @@ public class HDCEnumConstants implements Serializable {
      * 栋座图
      * */
     public static final String BUILDING_IMG_TYPE = "BuildingImgType";
+    /**
+     * 房源类型
+     * */
+    public static final String DISTRICT_TYPE = "DistrictType";
 }

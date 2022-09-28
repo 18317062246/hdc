@@ -18,6 +18,8 @@ public interface BuildingFloorMapper {
     Integer updateById(BuildingFloorPo t);
     Integer updateBatchById(BuildingFloorPo t);
 
+    Integer updateBatchByIds(@Param("t")BuildingFloorPo t,@Param("floorIds")List<Long> floorIds);
+
     Integer deleteForIds(@Param("ids") List<Integer> floorIds, @Param("userNo") String userNo, @Param("userName") String userName);
 
     Integer deleteForBuildingId(@Param("buildingID") Long buildingID, @Param("userNo") String userNo, @Param("userName") String userName);
