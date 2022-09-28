@@ -6,10 +6,17 @@ import com.hdc.entity.dto.request.station.*;
 import com.hdc.entity.enums.FunctionModuleEnum;
 import com.hdc.entity.enums.OperationItemEnum;
 import com.hdc.entity.enums.OpertionTypeEnum;
+import com.hdc.entity.po.baseInfo.DistrictPo;
+import com.hdc.entity.po.baseInfo.GscopePo;
+import com.hdc.entity.po.baseInfo.LinePo;
 import com.hdc.entity.po.baseInfo.StationPo;
 import com.hdc.entity.po.criteria.StationCriteria;
 import com.hdc.service.config.ServiceAppConfig;
+import com.hdc.service.dao.baseInfo.DistrictDao;
+import com.hdc.service.dao.baseInfo.GscopeDao;
+import com.hdc.service.dao.baseInfo.LineDao;
 import com.hdc.service.dao.baseInfo.StationDao;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -26,6 +33,12 @@ public class StationService {
     OperationLogService operationLogService;
     @Autowired
     private ServiceAppConfig serviceAppConfig;
+    @Autowired
+    private LineDao lineDao;
+    @Autowired
+    private DistrictDao districtDao;
+    @Autowired
+    private GscopeDao gscopeDao;
     /**
      * 根据地铁站ID查找地铁站
      */
@@ -81,9 +94,30 @@ public class StationService {
             throw new RuntimeException(ResultCode.StationOutofDate.getCode().toString());
         }
         Integer integer = stationDao.updateById(request.getModel());
-        if (!request.getModel().getStationName().equals(stationInDb.getStationName()))
-        {
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Change,String.format("地铁站点名称：%s→%s",stationInDb.getStationName(),request.getModel().getStationName()));
+        StringBuilder logdetail  = new StringBuilder();
+
+        if (!request.getModel().getStationName().equals(stationInDb.getStationName())) {
+            logdetail.append(String.format("地铁站点名称：%s→%s<br/>",stationInDb.getStationName(),request.getModel().getStationName()));
+        }
+        if(!request.getModel().getLineID().equals(stationInDb.getLineID())){
+            LinePo newLine = lineDao.getById(request.getModel().getLineID());
+            LinePo oldLine = lineDao.getById(stationInDb.getLineID());
+            logdetail.append(String.format("地铁线路：%s→%s<br/>",oldLine!=null ? oldLine.getLineName():"无",newLine!=null ? newLine.getLineName():"无"));
+        }
+        if(!request.getModel().getDistrictID().equals(stationInDb.getDistrictID())){
+            DistrictPo olddistrict = districtDao.getById(stationInDb.getDistrictID());
+            DistrictPo newdistrict = districtDao.getById(request.getModel().getDistrictID());
+            logdetail.append(String.format("行政区：%s→%s<br/>",olddistrict!=null ? olddistrict.getDistrictName():"无",newdistrict!=null ? newdistrict.getDistrictName():"无"));
+        }
+        if(!request.getModel().getGscopeID().equals(stationInDb.getGscopeID())){
+            GscopePo newgscope = gscopeDao.getById(request.getModel().getGscopeID());
+            GscopePo oldgscope = gscopeDao.getById(stationInDb.getGscopeID());
+            logdetail.append(String.format("板块：%s→%s<br/>",oldgscope!=null ? oldgscope.getGscopeName():"无",newgscope!=null ? newgscope.getGscopeName():"无"));
+
+        }
+
+        if(StringUtils.isNotBlank(logdetail.toString())){
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Change,String.format("地铁站点%s信息变更：%s",stationInDb.getStationName(),logdetail.toString()));
         }
 
         return integer;
