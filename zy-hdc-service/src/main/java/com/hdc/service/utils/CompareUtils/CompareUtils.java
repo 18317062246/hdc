@@ -4,6 +4,7 @@ import cn.hutool.core.date.DateUtil;
 import com.hdc.entity.constants.Compare;
 import com.hdc.entity.constants.JwtConstants;
 import com.hdc.service.dao.baseInfo.EnumItemDao;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -195,4 +196,17 @@ public class CompareUtils<T> {
         return map;
     }
 
+    /*
+     * @Author huzq
+     * @Description  比较两个List<Integer>集合
+     * @Date 16:18 2022/9/27
+     * @Param
+     * @return
+     **/
+    public Boolean compareListInteger(List<Integer> newList ,List<Integer> oldList)  {
+        newList = Optional.ofNullable(newList).orElse(new ArrayList<>());
+        oldList = Optional.ofNullable(oldList).orElse(new ArrayList<>());
+
+        return CollectionUtils.isEqualCollection(newList,oldList);
+    }
 }

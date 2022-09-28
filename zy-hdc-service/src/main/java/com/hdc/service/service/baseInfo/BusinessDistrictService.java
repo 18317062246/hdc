@@ -1,6 +1,8 @@
 package com.hdc.service.service.baseInfo;
 
+import cn.hutool.core.collection.CollectionUtil;
 import com.github.pagehelper.PageInfo;
+import com.hdc.entity.constants.HDCEnumConstants;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.businessDistrict.*;
 import com.hdc.entity.enums.FunctionModuleEnum;
@@ -11,13 +13,14 @@ import com.hdc.entity.po.criteria.BusinessDistrictCriteria;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.service.config.ServiceAppConfig;
 import com.hdc.service.dao.baseInfo.BusinessDistrictDao;
+import com.hdc.service.dao.baseInfo.EnumItemDao;
+import com.hdc.service.utils.CompareUtils.CompareUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 /**
  * 住宅战区Service
@@ -30,6 +33,8 @@ public class BusinessDistrictService {
     private OperationLogService operationLogService;
     @Autowired
     private ServiceAppConfig serviceAppConfig;
+    @Autowired
+    private EnumItemDao enumItemDao;
 
     /**
      * 添加住宅战区
@@ -88,8 +93,40 @@ public class BusinessDistrictService {
 
         StringBuilder operationLogContent = new StringBuilder();
         if (!Objects.equals(businessDistrictPo.getBusinessDistrictName(), businessDistrictInDb.getBusinessDistrictName())) {
-            operationLogContent.append("住宅战区名称更新:" + businessDistrictInDb.getBusinessDistrictName() + "->" + businessDistrictPo.getBusinessDistrictName());
+            operationLogContent.append("住宅战区名称更新:" + businessDistrictInDb.getBusinessDistrictName() + "→" + businessDistrictPo.getBusinessDistrictName());
         }
+        // 房源类型日志
+        List<Integer> newDistrictTypes = businessDistrictPo.getDistrictTypes();
+        List<Integer> oldDistrictTypes = businessDistrictInDb.getDistrictTypes();
+        if(!new CompareUtils<List>().compareListInteger(newDistrictTypes,oldDistrictTypes)){
+            List<String> itemNameList = new ArrayList<>();
+            itemNameList.add(HDCEnumConstants.DISTRICT_TYPE);
+            Map<String,String> itemMap = new HashMap<>();
+            if(StringUtils.isBlank(operationLogContent.toString())){
+                operationLogContent.append("住宅战区:" + businessDistrictInDb.getBusinessDistrictName());
+            }
+            if(CollectionUtil.isNotEmpty(itemNameList)){
+                itemMap = enumItemDao.batchGetByName(itemNameList);
+                List<String> oldDistrictTypeNames = new ArrayList<>();
+                List<String> newDistrictTypeNames = new ArrayList<>();
+                if(CollectionUtil.isNotEmpty(oldDistrictTypes)){
+                    for (Integer oldDistrictType : oldDistrictTypes) {
+                        oldDistrictTypeNames.add(itemMap.get(HDCEnumConstants.DISTRICT_TYPE+oldDistrictType)) ;
+                    }
+
+                }
+                if(CollectionUtil.isNotEmpty(newDistrictTypes)){
+                    for (Integer newDistrictType : newDistrictTypes) {
+                        newDistrictTypeNames.add(itemMap.get(HDCEnumConstants.DISTRICT_TYPE+newDistrictType)) ;
+                    }
+                }
+                operationLogContent.append("房源类型:" +  CollectionUtil.join(oldDistrictTypeNames,"，")  + "→" + CollectionUtil.join(newDistrictTypeNames,"，") );
+            }else {
+                operationLogContent.append("房源类型ID:" +  CollectionUtil.join(oldDistrictTypes,"，")  + "→" + CollectionUtil.join(newDistrictTypes,"，") );
+            }
+        }
+
+
         if (operationLogContent.toString().length() > 0) {
             operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.BusinessDistrict, OpertionTypeEnum.Change,
                     operationLogContent.toString());
