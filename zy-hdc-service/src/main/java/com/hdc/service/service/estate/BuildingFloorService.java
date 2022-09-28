@@ -93,12 +93,19 @@ public class BuildingFloorService {
             logAddList.add(logDetail);
 
         });
-        updateList.forEach(x -> {
-            buildingFloorDao.updateBatchById(x);
-            String logDetail = String.format("修改栋座楼层%s-%s",
-                    x.getBuildingID(), x.getFloorName());
-            logEditList.add(logDetail);
-        });
+
+
+        BuildingFloorPo buildingFloorPo= updateList.stream().findFirst().orElse(null);
+        if(buildingFloorPo!=null){
+            List<Long> floorIds= updateList.stream().map(BuildingFloorPo::getFloorID).collect(Collectors.toList());
+            buildingFloorDao.updateBatchByIds(buildingFloorPo,floorIds);
+            updateList.forEach(x -> {
+                String logDetail = String.format("修改栋座楼层%s-%s",
+                        x.getBuildingID(), x.getFloorName());
+                logEditList.add(logDetail);
+            });
+        }
+
         if (logAddList.size() > 0) {
             operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildingFloor, OpertionTypeEnum.Add, logAddList);
         }

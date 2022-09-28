@@ -105,6 +105,71 @@
         </if>
         @EstateBusinessType=#{estateBusinessType}
     </sql>
+
+    <sql id="spBuildingFloorPoParams">
+        @BuildingID=#{t.buildingID},
+        <if test="t.mappingFloorID!=null">
+            @MappingFloorID=#{t.mappingFloorID},
+        </if>
+        <if test="t.propertyUsage!=null">
+            @PropertyUsage=#{t.propertyUsage},
+        </if>
+        <if test="t.roomNoRule!=null">
+            @RoomNoRule=#{t.roomNoRule},
+        </if>
+        <if test="t.propertyRightYears!=null">
+            @PropertyRightYears=#{t.propertyRightYears},
+        </if>
+        <if test="t.electricityType!=null">
+            @ElectricityType=#{t.electricityType},
+        </if>
+        <if test="t.waterType!=null">
+            @WaterType=#{t.waterType},
+        </if>
+        <if test="t.propertyManagementFeeDesc!=null">
+            @PropertyManagementFeeDesc=#{t.propertyManagementFeeDesc},
+        </if>
+        <if test="t.elevatorNumber!=null">
+            @ElevatorNumber=#{t.elevatorNumber},
+        </if>
+        <if test="t.elevatorRoomNumber!=null">
+            @ElevatorRoomNumber=#{t.elevatorRoomNumber},
+        </if>
+        <if test="t.floorHight!=null">
+            @FloorHight=#{t.floorHight},
+        </if>
+        <if test="t.floorArea!=null">
+            @FloorArea=#{t.floorArea},
+        </if>
+        <if test="t.airConditioningOpenTime!=null">
+            @AirConditioningOpenTime=#{t.airConditioningOpenTime},
+        </if>
+        <if test="t.airFeeDesc!=null">
+            @AirFeeDesc=#{t.airFeeDesc},
+        </if>
+        <if test="t.airFeeType!=null">
+            @AirFeeType=#{t.airFeeType},
+        </if>
+        <if test="t.floorDESC!=null">
+            @FloorDESC=#{t.floorDESC},
+        </if>
+        <if test="t.isOnlyRent!=null">
+            @IsOnlyRent=#{t.isOnlyRent},
+        </if>
+        <if test="t.noPublic!=null">
+            @NoPublic=#{t.noPublic},
+        </if>
+        <if test="t.isDelete!=null">
+            @IsDelete=#{t.isDelete},
+        </if>
+        <if test="t.updateUserNo!=null">
+            @UserNo=#{t.updateUserNo},
+        </if>
+        <if test="t.updateUserName!=null">
+            @UserName=#{t.updateUserName},
+        </if>
+        @EstateBusinessType=#{t.estateBusinessType}
+    </sql>
     <select id="insert" parameterType="com.hdc.entity.po.building.BuildingFloorPo" resultType="java.lang.Long">
         EXEC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
         @OperationType = 'ADD',
@@ -129,6 +194,19 @@
         @FloorIDs = @IDs,
         @FloorName=#{floorName},
         <include refid="spParams" />
+    </select>
+
+    <select id="updateBatchByIds"  resultType="java.lang.Integer">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        insert into @IDs values
+        <foreach item="item" collection="floorIds" separator=",">
+            (#{item})
+        </foreach>
+        EXEC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
+        @OperationType = 'MULTIPLEBATCHUPDATE',
+        @FloorIDs = @IDs,
+        @FloorName=#{t.floorName},
+        <include refid="spBuildingFloorPoParams" />
     </select>
 
     <delete id="deleteForIds">

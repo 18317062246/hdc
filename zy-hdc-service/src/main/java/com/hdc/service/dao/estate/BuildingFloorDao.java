@@ -11,6 +11,7 @@ import com.hdc.service.mapper.BuildingFloorMapper;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
 import java.util.List;
 
 @Component
@@ -91,6 +92,13 @@ public class BuildingFloorDao implements IBaseDao<BuildingFloorPo, Integer> {
         t.setUpdateUserNo(authorizedUserPo.getUserNo());
         t.setUpdateUserName(authorizedUserPo.getUserName());
         return buildingFloorMapper.updateBatchById(t);
+    }
+
+    public Integer updateBatchByIds(BuildingFloorPo t,List<Long> floorIds) {
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
+        t.setUpdateUserNo(authorizedUserPo.getUserNo());
+        t.setUpdateUserName(authorizedUserPo.getUserName());
+        return buildingFloorMapper.updateBatchByIds(t,floorIds);
     }
 
     public Integer updateBuildingFloorElectricityAndWaterTypeForHouseId(UpdateBuildingAndFloorByHouseAPlusIdPo po) {
