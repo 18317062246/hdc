@@ -146,7 +146,7 @@ public class CompareUtils<T> {
                     sv =   Optional.ofNullable(itemMap.get(sn.getFileEnumName()+sv)).orElse(sv).toString();
                     tv = Optional.ofNullable(itemMap.get(sn.getFileEnumName()+tv)).orElse(tv).toString();
                 }
-                sb.append(String.format("%s：%s -> %s", sn.getFieldName(), sv, tv));
+                sb.append(String.format("%s：%s → %s", sn.getFieldName(), sv, tv));
                 if (current < size) {
                     sb.append(BR);
                 }

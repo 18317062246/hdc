@@ -428,11 +428,19 @@ public class BuildingService {
         //目标栋座
         BuildingCriteria targetSearch = new BuildingCriteria();
         targetSearch.setIncludedBuildingId(request.getTargetBuildingIds());
-        List<BuildingPo> targetBuildings = buildingDao.searchBuildingByEstateId(targetSearch);
-        if (CollectionUtils.isEmpty(targetBuildings)) {
+        List<BuildingPo> searchTargetBuildings = buildingDao.searchBuildingByEstateId(targetSearch);
+        if (CollectionUtils.isEmpty(searchTargetBuildings)) {
             throw new RuntimeException(ResultCode.BuildingNotFound.getCode().toString());
         }
-
+        List<BuildingPo> targetBuildings=new ArrayList<>();
+        for (Long targerBid : request.getTargetBuildingIds())
+        {
+            Optional<BuildingPo> poTemp=searchTargetBuildings.stream().filter(x->x.getBuildingID().equals(targerBid)).findFirst();
+            if(poTemp!=null && poTemp.get()!=null)
+            {
+                targetBuildings.add(poTemp.get());
+            }
+        }
         List<BuildingPo> orderedOriginBuildings = originBuildings.stream()
                 .filter(x -> request.getOriginBuildingIds().contains(x.getBuildingID()))
                 .collect(Collectors.toList());

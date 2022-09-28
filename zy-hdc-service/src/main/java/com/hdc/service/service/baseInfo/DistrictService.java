@@ -51,7 +51,7 @@ public class DistrictService {
             throw new RuntimeException(ResultCode.DistrictExists.getCode().toString());
         }
         DistrictPo insert = districtDao.insert(request.getModel());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District, OpertionTypeEnum.Add, String.format("添加行政区: %s",insert.getDistrictName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District, OpertionTypeEnum.Add, String.format("新增行政区: %s",insert.getDistrictName()));
         return insert.getDistrictID();
     }
 
@@ -115,8 +115,7 @@ public class DistrictService {
         List<String> list = districtDao.checkDelete(request);
         if(list != null && list.size() > 0){
             String msg = String.join(",",list);
-            Throwable throwable = new Throwable(String.format(ResultCode.DistrictNotDelete.getMessage(),msg));
-            throw new RuntimeException(throwable);
+            throw new RuntimeException(String.format(ResultCode.DistrictNotDelete.getMessage(),msg));
         }
         Integer integer = districtDao.deleteDistrict(request);
         operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District, OpertionTypeEnum.Delete, "删除行政区:"+request.getDistrictId());
