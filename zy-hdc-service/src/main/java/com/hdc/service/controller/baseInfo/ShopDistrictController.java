@@ -2,11 +2,10 @@ package com.hdc.service.controller.baseInfo;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
-import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.shopDistrict.*;
 import com.hdc.entity.po.baseInfo.ShopDistrictPo;
+import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.baseInfo.ShopDistrictService;
-import com.hdc.service.service.dubbo.APermissionService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -30,37 +29,28 @@ public class ShopDistrictController {
 
     @Autowired
     private ShopDistrictService shopDistrictService;
-    @Autowired
-    private APermissionService aPermissionService;
 
     @ApiOperation(value = "添加工商铺战区")
     @PostMapping("addShopDistrict")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.shop-district.edit")
     public DataResult<Boolean> addShopDistrict(@RequestBody AddOrUpdateShopDistrictRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.shop-district.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
-
         return DataResult.Success(shopDistrictService.addShopDistrict(request));
     }
 
     @ApiOperation(value = "更新工商铺战区")
     @PostMapping("updateShopDistrict")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.shop-district.edit")
     public DataResult<Boolean> updateShopDistrict(@RequestBody AddOrUpdateShopDistrictRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.shop-district.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(shopDistrictService.updateShopDistrict(request));
     }
 
     @ApiOperation(value = "根据id更新工商铺战区")
     @PostMapping("deleteShopDistrict")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.shop-district.edit")
     public DataResult<Boolean> deleteShopDistrict(@RequestBody DeleteShopDistrictRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.shop-district.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(shopDistrictService.deleteShopDistrict(request));
     }
 

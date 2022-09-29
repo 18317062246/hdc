@@ -2,11 +2,10 @@ package com.hdc.service.controller.baseInfo;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
-import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.gscope.*;
 import com.hdc.entity.po.baseInfo.GscopePo;
+import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.baseInfo.GscopeService;
-import com.hdc.service.service.dubbo.APermissionService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -29,8 +28,6 @@ import java.util.List;
 public class GscopeController {
     @Autowired
     private GscopeService gscopeService;
-    @Autowired
-    private APermissionService aPermissionService;
 
     /**
      * 增加板块
@@ -38,10 +35,8 @@ public class GscopeController {
     @ApiOperation(value = "增加板块")
     @PostMapping("addGscope")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.geographical-plate.edit")
     public DataResult<Integer> addGscope(@RequestBody AddGscopeRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.geographical-plate.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(gscopeService.addGscope(request));
     }
 
@@ -51,11 +46,8 @@ public class GscopeController {
     @ApiOperation(value = "根据ID删除板块信息")
     @PostMapping("deleteGscopeById")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.geographical-plate.edit")
     public DataResult<Integer> deleteGscopeById(@RequestBody DeleteGscopeByIdRequest request) {
-
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.geographical-plate.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(gscopeService.deleteGscopeById(request));
     }
 
@@ -86,10 +78,8 @@ public class GscopeController {
     @ApiOperation(value = "根据城市ID和板块ID更新板块信息")
     @PostMapping("updateGscope")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.geographical-plate.edit")
     public DataResult<Integer> updateGscope(@RequestBody UpdateGscopeRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.geographical-plate.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(gscopeService.updateGscope(request));
     }
 
@@ -100,7 +90,6 @@ public class GscopeController {
     @PostMapping("checkGscopeName")
     @ResponseBody
     public DataResult<Boolean> checkGscopeName(@RequestBody CheckGscopeNameRequest request) {
-
         return DataResult.Success(gscopeService.checkGscopeName(request));
     }
 
