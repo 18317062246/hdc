@@ -17,6 +17,7 @@ import com.hdc.service.dao.baseInfo.DistrictDao;
 import com.hdc.service.dao.baseInfo.GscopeDao;
 import com.hdc.service.dao.baseInfo.LineDao;
 import com.hdc.service.dao.baseInfo.StationDao;
+import com.hdc.utils.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +25,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * 地铁站服务
@@ -102,17 +105,17 @@ public class StationService {
         if (!request.getModel().getStationName().equals(stationInDb.getStationName())) {
             logdetail.append(String.format("地铁站点名称：%s→%s<br/>",stationInDb.getStationName(),request.getModel().getStationName()));
         }
-        if(!request.getModel().getLineID().equals(stationInDb.getLineID())){
+        if(!ObjectUtils.comapreInteger(request.getModel().getLineID(),stationInDb.getLineID()) ){
             LinePo newLine = lineDao.getById(request.getModel().getLineID());
             LinePo oldLine = lineDao.getById(stationInDb.getLineID());
             logdetail.append(String.format("地铁线路：%s→%s<br/>",oldLine!=null ? oldLine.getLineName():"无",newLine!=null ? newLine.getLineName():"无"));
         }
-        if(!request.getModel().getDistrictID().equals(stationInDb.getDistrictID())){
+        if(!ObjectUtils.comapreInteger(request.getModel().getDistrictID(),stationInDb.getDistrictID()) ){
             DistrictPo olddistrict = districtDao.getById(stationInDb.getDistrictID());
             DistrictPo newdistrict = districtDao.getById(request.getModel().getDistrictID());
             logdetail.append(String.format("行政区：%s→%s<br/>",olddistrict!=null ? olddistrict.getDistrictName():"无",newdistrict!=null ? newdistrict.getDistrictName():"无"));
         }
-        if(!request.getModel().getGscopeID().equals(stationInDb.getGscopeID())){
+        if(!ObjectUtils.comapreInteger(request.getModel().getGscopeID(),stationInDb.getGscopeID())){
             GscopePo newgscope = gscopeDao.getById(request.getModel().getGscopeID());
             GscopePo oldgscope = gscopeDao.getById(stationInDb.getGscopeID());
             logdetail.append(String.format("板块：%s→%s<br/>",oldgscope!=null ? oldgscope.getGscopeName():"无",newgscope!=null ? newgscope.getGscopeName():"无"));
@@ -144,7 +147,8 @@ public class StationService {
     public Integer batchDeleteStation(BatchDeleteStationRequest request) {
         List<StationPo> stations = stationDao.getByIds(request.getStationIdList());
         Integer integer = stationDao.batchDeleteStation(request);
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Delete,"删除地铁站点:" + CollectionUtil.join(stations,","));
+        List<String> stationNameList = stations.stream().map(StationPo::getStationName).collect(Collectors.toList());
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Delete,"删除地铁站点:" + CollectionUtil.join(stationNameList,","));
         return integer;
     }
 

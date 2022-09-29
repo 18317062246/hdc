@@ -792,5 +792,6 @@ public class EstatePo implements Serializable {
     /**
      * 房源类型
      **/
+    @Compare(value = "房源类型",enumName = "DistrictType")
     public Integer districtType;
 }

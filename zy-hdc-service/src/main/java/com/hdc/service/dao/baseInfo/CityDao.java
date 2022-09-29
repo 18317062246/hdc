@@ -22,4 +22,9 @@ public class CityDao {
     public List<CityPo> getAll() {
         return cityMapper.getAll();
     }
+
+
+    public CityPo getByCityID(Integer cityID) {
+        return cityMapper.getByCityID(cityID);
+    }
 }

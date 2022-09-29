@@ -607,6 +607,7 @@ public enum ResultCode  implements Serializable {
     ShopZoneOutOfDate(0x00000603, "工商铺片区已过期"),
     ShopZoneIdListEmpty(0x00000604, "工商铺片区列表为空"),
     ShopZoneNotDelete(0x00000605, "要删除的工商铺片区中还有对应%s，无法删除"),
+    CityNotFound(0x00000606, "城市找到"),
     ;
 
 
