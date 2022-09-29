@@ -109,6 +109,14 @@ public interface EstateMapper {
      */
     List<EstatePo> searchByCriteria(EstateCriteria criteria);
 
+    List<EstatePo> searchByCriteriaByShopZoneId(EstateCriteria criteria);
+
+    List<EstatePo> searchByCriteriaByZoneId(EstateCriteria criteria);
+
+    List<EstatePo> searchByCriteriaByOfficeZoneId(EstateCriteria criteria);
+
+
+
     /**
      * 根据楼盘EstateCode 集合查询楼盘信息
      */

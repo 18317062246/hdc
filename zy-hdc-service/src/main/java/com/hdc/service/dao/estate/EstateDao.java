@@ -139,6 +139,27 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         return pageResult;
     }
 
+    public PageInfo<EstatePo> searchByCriteriaByZoneId(EstateCriteria search) {
+        PageHelper.startPage(search.getPageIndex(), search.getPageSize());
+        List<EstatePo> resultList = estateMapper.searchByCriteriaByZoneId(search);
+        PageInfo<EstatePo> pageResult = new PageInfo<EstatePo>(resultList);
+        return pageResult;
+    }
+
+    public PageInfo<EstatePo> searchByCriteriaByShopZoneId(EstateCriteria search) {
+        PageHelper.startPage(search.getPageIndex(), search.getPageSize());
+        List<EstatePo> resultList = estateMapper.searchByCriteriaByShopZoneId(search);
+        PageInfo<EstatePo> pageResult = new PageInfo<EstatePo>(resultList);
+        return pageResult;
+    }
+
+    public PageInfo<EstatePo> searchByCriteriaByOfficeZoneId(EstateCriteria search) {
+        PageHelper.startPage(search.getPageIndex(), search.getPageSize());
+        List<EstatePo> resultList = estateMapper.searchByCriteriaByOfficeZoneId(search);
+        PageInfo<EstatePo> pageResult = new PageInfo<EstatePo>(resultList);
+        return pageResult;
+    }
+
     /**
      * 根据楼盘code集合查询楼盘信息
      */

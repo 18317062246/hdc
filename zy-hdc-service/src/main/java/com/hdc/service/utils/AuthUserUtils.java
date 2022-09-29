@@ -12,6 +12,7 @@ import org.apache.dubbo.rpc.RpcContext;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.util.ObjectUtils;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
@@ -91,6 +92,9 @@ public class AuthUserUtils {
                     BeanUtils.copyProperties(loginUser,infoFromToken);
                     infoFromToken.setUserNo(loginUser.getEmployeeNo());
                     infoFromToken.setUserName(loginUser.getEmployeeName());
+                    if (!ObjectUtils.isEmpty(loginUser.getBusinessType())) {
+                        infoFromToken.setBusinessType(loginUser.getBusinessType().getCode());
+                    }
                     return infoFromToken;
                 }
             }

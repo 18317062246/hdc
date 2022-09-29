@@ -35,6 +35,7 @@ public class AuthorizedUserPo implements Serializable {
     private String roleName;
     private String departmentName;
     private String departmentNo;
+    private Integer businessType;
 
 
     /**

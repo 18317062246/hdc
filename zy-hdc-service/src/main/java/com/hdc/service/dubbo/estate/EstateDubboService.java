@@ -1,5 +1,6 @@
 package com.hdc.service.dubbo.estate;
 
+import com.centaline.aplus.securitycenter.user.dto.LoginUserRpcDto;
 import com.github.pagehelper.PageInfo;
 import com.hdc.dubbo.impl.estate.IEstateDubboService;
 import com.hdc.entity.dto.DataResult;
@@ -7,15 +8,19 @@ import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.estate.*;
 import com.hdc.entity.dto.request.file.ImportEstateReguest;
 import com.hdc.entity.dto.response.clean.ImportEstateResult;
+import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.entity.po.estate.*;
 import com.hdc.entity.po.house.HouseTypeImgPo;
+import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.dubbo.APermissionService;
 import com.hdc.service.service.estate.EstateService;
+import com.hdc.service.utils.AuthUserUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.dubbo.config.annotation.DubboService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
+import org.springframework.util.ObjectUtils;
 
 import java.util.List;
 
@@ -23,12 +28,14 @@ import java.util.List;
 @DubboService(interfaceClass = IEstateDubboService.class)
 public class EstateDubboService implements IEstateDubboService {
 
-
     @Autowired
     private EstateService estateService;
+
     @Autowired
     private APermissionService aPermissionService;
 
+    @Autowired
+    private AuthUserUtils authUserUtils;
 
     /**
      * 楼盘列表分页查询
@@ -41,6 +48,20 @@ public class EstateDubboService implements IEstateDubboService {
             }
         } else if (aPermissionService.verifyPermissions("nav.hdc.estate.manager") == false) {
             throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+        } else if (aPermissionService.verifyPermissions("hdc.estate.manager-all.view")) {
+            // 如果是全部查询所有
+            return DataResult.Success(estateService.searchEstate(request));
+        }
+        AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
+        LoginUserRpcDto loginUserRpcDto = aPermissionService.queryLoginUserInfo(userPo.getUserKeyId());
+        if (!ObjectUtils.isEmpty(loginUserRpcDto)) {
+            if (!ObjectUtils.isEmpty(loginUserRpcDto.getBusinessType()) && loginUserRpcDto.getBusinessType().getCode() == 1) {
+                return DataResult.Success(estateService.searchByCriteriaByZoneId(request));
+            } else if (!ObjectUtils.isEmpty(loginUserRpcDto.getBusinessType()) && loginUserRpcDto.getBusinessType().getCode() == 2) {
+                return DataResult.Success(estateService.searchByCriteriaByShopZoneId(request));
+            } else if (!ObjectUtils.isEmpty(loginUserRpcDto.getBusinessType()) && loginUserRpcDto.getBusinessType().getCode() == 3) {
+                return DataResult.Success(estateService.searchByCriteriaByOfficeZoneId(request));
+            }
         }
         return DataResult.Success(estateService.searchEstate(request));
     }
@@ -50,7 +71,7 @@ public class EstateDubboService implements IEstateDubboService {
      */
     @Override
     public DataResult<Boolean> addEstate(AddEstateRequest request) {
-        if (request.getModel().getIsBigEstate() != null && request.getModel().getIsBigEstate()) {
+        if (request.getModel().getIsBigEstate()) {
             if (aPermissionService.verifyPermissions("hdc.estate-big.manager.add") == false) {
                 throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
             }
@@ -65,7 +86,7 @@ public class EstateDubboService implements IEstateDubboService {
      */
     @Override
     public DataResult<Boolean> editEstate(EditEstateRequest request) {
-        if (request.getModel().getIsBigEstate() != null && request.getModel().getIsBigEstate()) {
+        if (request.getModel().getIsBigEstate()) {
             if (aPermissionService.verifyPermissions("hdc.estate-big.manager.edit") == false) {
                 throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
             }
@@ -133,10 +154,8 @@ public class EstateDubboService implements IEstateDubboService {
      * 批量添加小区 栋座图片
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.images.edit")
     public DataResult<Boolean> addEstateImg(AddEstateImgRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.images.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(estateService.addEstateImg(request));
     }
 
@@ -144,10 +163,8 @@ public class EstateDubboService implements IEstateDubboService {
      * 添加小区 图片
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.images.edit")
     public DataResult<Boolean> addSingleEstateImg(AddSingleEstateImgRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.images.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(estateService.addSingleEstateImg(request));
     }
 
@@ -155,10 +172,8 @@ public class EstateDubboService implements IEstateDubboService {
      * 替换现有户型图 图片
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.images.edit")
     public DataResult<Boolean> addHouseTypeImg(AddHouseTypeImgRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.images.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(estateService.addHouseTypeImg(request));
     }
 
@@ -166,10 +181,8 @@ public class EstateDubboService implements IEstateDubboService {
      * 添加户型图 图片
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.images.edit")
     public DataResult<Boolean> addSingleHouseTypeImg(AddSingleHouseTypeImgRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.images.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(estateService.addSingleHouseTypeImg(request));
     }
 
@@ -245,10 +258,8 @@ public class EstateDubboService implements IEstateDubboService {
      * 编辑楼盘学校列表
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.info-school.edit")
     public DataResult<Boolean> editEstateSchools(EditEstateSchoolRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-school.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(estateService.editEstateSchools(request));
     }
 
@@ -256,10 +267,8 @@ public class EstateDubboService implements IEstateDubboService {
      * 新增楼盘学校列表
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.info-school.edit")
     public DataResult<Boolean> addEstateSchools(AddEstateSchoolRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-school.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(estateService.addEstateSchools(request));
     }
 
@@ -267,10 +276,8 @@ public class EstateDubboService implements IEstateDubboService {
      * 删除楼盘学校列表
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.info-school.edit")
     public DataResult<Boolean> deleteEstateSchools(DeleteEstateSchoolRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-school.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(estateService.deleteEstateSchools(request));
     }
 
@@ -278,10 +285,8 @@ public class EstateDubboService implements IEstateDubboService {
      * 添加楼盘文书
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.info-school.edit")
     public DataResult<Boolean> addEstateFile(AddEstateFileRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.brochure.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(estateService.addEstateFile(request));
     }
 
@@ -289,10 +294,8 @@ public class EstateDubboService implements IEstateDubboService {
      * 删除楼盘文书
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.info-school.edit")
     public DataResult<Boolean> deleteEstateFile(DeleteEstateFileRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.brochure.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(estateService.deleteEstateFile(request));
     }
 
@@ -309,10 +312,8 @@ public class EstateDubboService implements IEstateDubboService {
      * 添加/修改楼盘优势
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.info-school.edit")
     public DataResult<Boolean> addOrUpdateEstateAdvantage(AddOrUpdateEstateAdvantageRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.into-advantage.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(estateService.addOrUpdateEstateAdvantage(request));
     }
 

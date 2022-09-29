@@ -103,6 +103,33 @@ public class EstateService {
         return estateDao.searchByCriteria(criteria);
     }
 
+    public PageInfo<EstatePo> searchByCriteriaByZoneId(SearchEstateRequest request) {
+        EstateCriteria criteria = new EstateCriteria();
+        BeanUtils.copyProperties(request, criteria);
+        if(criteria.getCityId()==null || criteria.getCityId()==0) {
+            criteria.setCityId(serviceAppConfig.cityId);
+        }
+        return estateDao.searchByCriteriaByZoneId(criteria);
+    }
+
+    public PageInfo<EstatePo> searchByCriteriaByShopZoneId(SearchEstateRequest request) {
+        EstateCriteria criteria = new EstateCriteria();
+        BeanUtils.copyProperties(request, criteria);
+        if(criteria.getCityId()==null || criteria.getCityId()==0) {
+            criteria.setCityId(serviceAppConfig.cityId);
+        }
+        return estateDao.searchByCriteriaByShopZoneId(criteria);
+    }
+
+    public PageInfo<EstatePo> searchByCriteriaByOfficeZoneId(SearchEstateRequest request) {
+        EstateCriteria criteria = new EstateCriteria();
+        BeanUtils.copyProperties(request, criteria);
+        if(criteria.getCityId()==null || criteria.getCityId()==0) {
+            criteria.setCityId(serviceAppConfig.cityId);
+        }
+        return estateDao.searchByCriteriaByOfficeZoneId(criteria);
+    }
+
     /**
      * 添加楼盘
      */
