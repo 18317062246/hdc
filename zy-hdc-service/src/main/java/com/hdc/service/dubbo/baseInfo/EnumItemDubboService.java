@@ -6,6 +6,7 @@ import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.enumItem.*;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.enumItem.EnumItemRelationPo;
+import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.baseInfo.EnumItemService;
 import com.hdc.service.service.dubbo.APermissionService;
 import org.apache.dubbo.config.annotation.DubboService;
@@ -26,10 +27,8 @@ public class EnumItemDubboService implements IEnumItemDubboService {
      * 批量添加枚举项
      */
     @Override
+    @VerifyAPlusPermissions(code = "nav.hdc.sys-dictionary")
     public DataResult<Boolean> batchAddEnumItem(BatchAddEnumItemRequest request) {
-        if (aPermissionService.verifyPermissions("nav.hdc.sys-dictionary") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(enumItemService.batchAddEnumItem(request));
     }
 
@@ -37,10 +36,8 @@ public class EnumItemDubboService implements IEnumItemDubboService {
      * 批量修改、删除枚举项
      */
     @Override
+    @VerifyAPlusPermissions(code = "nav.hdc.sys-dictionary")
     public DataResult<Boolean> batchDeleteAndUpdateEnumItem(BatchDeleteAndUpdateEnumItemRequest request) {
-        if (aPermissionService.verifyPermissions("nav.hdc.sys-dictionary") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(enumItemService.batchDeleteAndUpdateEnumItem(request));
     }
 
@@ -48,11 +45,8 @@ public class EnumItemDubboService implements IEnumItemDubboService {
      * 枚举项搜索
      */
     @Override
+    @VerifyAPlusPermissions(code = "nav.hdc.sys-dictionary")
     public DataResult<List<EnumItemPo>> searchEnumItem(SearchEnumItemRequest request) {
-        if (aPermissionService.verifyPermissions("nav.hdc.sys-dictionary") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
-
         return DataResult.Success(enumItemService.searchEnumItem(request));
     }
 
@@ -68,10 +62,8 @@ public class EnumItemDubboService implements IEnumItemDubboService {
      * 枚举项关联关系搜索
      */
     @Override
+    @VerifyAPlusPermissions(code = "nav.hdc.sys-dictionary")
     public DataResult<List<EnumItemRelationPo>> searchEnumItemRelationByCriteria(SearchEnumItemRelationByCriteriaRequest request) {
-        if (aPermissionService.verifyPermissions("nav.hdc.sys-dictionary") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(enumItemService.searchEnumItemRelationByCriteria(request));
     }
 
@@ -79,14 +71,12 @@ public class EnumItemDubboService implements IEnumItemDubboService {
      * 枚举项关联关系修改
      */
     @Override
+    @VerifyAPlusPermissions(code = "nav.hdc.sys-dictionary")
     public DataResult<Integer> updateEnumItemRelationList(UpdateEnumItemRelationListRequest request) {
-        if (aPermissionService.verifyPermissions("nav.hdc.sys-dictionary") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(enumItemService.updateEnumItemRelationList(request));
     }
     
-    /*
+    /**
      * @Author huzq
      * @Description  根据ItemId搜索下级枚举项
      * @Date 11:17 2022/9/16
@@ -94,11 +84,8 @@ public class EnumItemDubboService implements IEnumItemDubboService {
      * @return com.hdc.entity.dto.DataResult<java.util.List<com.hdc.entity.po.enumItem.EnumItemPo>>
      **/
     @Override
+    @VerifyAPlusPermissions(code = "nav.hdc.sys-dictionary")
     public DataResult<List<EnumItemPo>> searchRelationByItemID(SearchEnumItemRequest request) {
-        if (aPermissionService.verifyPermissions("nav.hdc.sys-dictionary") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
-
         return DataResult.Success(enumItemService.searchRelationByItemID(request));
     }
 

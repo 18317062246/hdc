@@ -6,6 +6,7 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.district.*;
 import com.hdc.entity.po.baseInfo.DistrictPo;
+import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.baseInfo.DistrictService;
 import com.hdc.service.service.dubbo.APermissionService;
 import org.apache.dubbo.config.annotation.DubboService;
@@ -35,10 +36,8 @@ public class DistrictDubboService  implements IDistrictDubboService {
      * 添加行政区
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.district-type.edit")
     public DataResult<Integer> addDistrict(AddDistrictRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.district.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(districtService.addDistrict(request));
     }
 
@@ -46,10 +45,8 @@ public class DistrictDubboService  implements IDistrictDubboService {
      * 根据ID更新行政区信息
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.district-type.edit")
     public DataResult<Integer> updateDistrict(UpdateDistrictRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.district.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(districtService.updateDistrict(request));
     }
 
@@ -73,10 +70,8 @@ public class DistrictDubboService  implements IDistrictDubboService {
      * 根据行政区ID删除行政区
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.district-type.edit")
     public DataResult<Integer> deleteDistrictById(DeleteDistrictByIdRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.district.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(districtService.deleteDistrictById(request));
     }
 

@@ -6,6 +6,7 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.businessZone.*;
 import com.hdc.entity.po.baseInfo.BusinessZonePo;
+import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.baseInfo.BusinessZoneService;
 import com.hdc.service.service.dubbo.APermissionService;
 import org.apache.dubbo.config.annotation.DubboService;
@@ -17,18 +18,13 @@ import org.springframework.stereotype.Component;
 public class BusinessZoneDubboService implements IBusinessZoneDubboService {
     @Autowired
     private BusinessZoneService businessZoneService;
-    @Autowired
-    private APermissionService aPermissionService;
 
     /**
      * 添加住宅片区
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.region.edit")
     public DataResult<Integer> addBusinessZone(AddBusinessZoneRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.centa-net-district.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
-
         return DataResult.Success(businessZoneService.addBusinessZone(request));
     }
 
@@ -36,11 +32,8 @@ public class BusinessZoneDubboService implements IBusinessZoneDubboService {
      * 更新住宅片区
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.region.edit")
     public DataResult<Integer> updateBusinessZone(UpdateBusinessZoneRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.centa-net-district.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
-
         return DataResult.Success(businessZoneService.updateBusinessZone(request));
     }
 
@@ -48,11 +41,8 @@ public class BusinessZoneDubboService implements IBusinessZoneDubboService {
      * 根据住宅片区id删除住宅片区信息
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.region.edit")
     public DataResult<Integer> deleteBusinessZone(DeleteBusinessZoneRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.centa-net-district.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
-
         return DataResult.Success(businessZoneService.deleteBusinessZone(request));
     }
 

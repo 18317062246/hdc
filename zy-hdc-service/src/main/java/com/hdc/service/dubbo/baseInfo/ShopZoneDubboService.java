@@ -17,10 +17,6 @@ import java.util.List;
 @Component
 @DubboService(interfaceClass = IShopZoneDubboService.class)
 public class ShopZoneDubboService implements IShopZoneDubboService {
-
-    @Resource
-    private APermissionService aPermissionService;
-
     @Resource
     private ShopZoneService shopZoneService;
 

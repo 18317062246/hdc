@@ -6,6 +6,7 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.store.*;
 import com.hdc.entity.po.baseInfo.StorePo;
+import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.baseInfo.StoreService;
 import com.hdc.service.service.dubbo.APermissionService;
 import org.apache.dubbo.config.annotation.DubboService;
@@ -24,10 +25,8 @@ public class StoreDubboService implements IStoreDubboService {
      * 门店搜索
      */
     @Override
+    @VerifyAPlusPermissions(code = "nav.hdc.store.manager")
     public DataResult<PageInfo<StorePo>> searchStore(SearchStoreRequest request) {
-        if (aPermissionService.verifyPermissions("nav.hdc.store.manager") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(storeService.searchStore(request));
     }
 
@@ -43,10 +42,8 @@ public class StoreDubboService implements IStoreDubboService {
      * 根据门店id删除门店信息
      */
     @Override
+    @VerifyAPlusPermissions(code = "nav.hdc.store.manager.edit")
     public DataResult<Integer> deleteStore(DeleteStoreRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.store.manager.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(storeService.deleteStore(request));
     }
 
@@ -55,10 +52,8 @@ public class StoreDubboService implements IStoreDubboService {
      * 添加门店信息
      */
     @Override
+    @VerifyAPlusPermissions(code = "nav.hdc.store.manager.edit")
     public DataResult<Integer> addStore(AddStoreRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.store.manager.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(storeService.addStore(request));
     }
 
@@ -66,10 +61,8 @@ public class StoreDubboService implements IStoreDubboService {
      * 修改门店信息
      */
     @Override
+    @VerifyAPlusPermissions(code = "nav.hdc.store.manager.edit")
     public DataResult<Integer> updateStore(UpdateStoreRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.store.manager.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(storeService.updateStore(request));
     }
 
@@ -78,10 +71,8 @@ public class StoreDubboService implements IStoreDubboService {
      * 根据id查找门店信息
      */
     @Override
+    @VerifyAPlusPermissions(code = "nav.hdc.store.manager")
     public DataResult<StorePo> getStoreById(GetStoreByIdRequest request) {
-        if (aPermissionService.verifyPermissions("nav.hdc.store.manager") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(storeService.getStoreById(request));
     }
 }
