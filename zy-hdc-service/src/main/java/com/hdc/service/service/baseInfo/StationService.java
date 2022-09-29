@@ -1,5 +1,6 @@
 package com.hdc.service.service.baseInfo;
 
+import cn.hutool.core.collection.CollectionUtil;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.station.*;
@@ -21,6 +22,8 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 /**
  * 地铁站服务
@@ -139,8 +142,9 @@ public class StationService {
      * 根据地铁站ID列表批量删除地铁站
      */
     public Integer batchDeleteStation(BatchDeleteStationRequest request) {
+        List<StationPo> stations = stationDao.getByIds(request.getStationIdList());
         Integer integer = stationDao.batchDeleteStation(request);
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Delete,"删除地铁站点:" + request.getStationIdList().toString());
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Delete,"删除地铁站点:" + CollectionUtil.join(stations,","));
         return integer;
     }
 
