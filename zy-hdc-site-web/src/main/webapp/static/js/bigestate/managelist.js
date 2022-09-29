@@ -1,5 +1,6 @@
-
+var locationSelect2 = new LocationSelect2(true);
 $(function () {
+
 /*	window.onresize = resetWidth;
 	resetWidth();*/
     verifypermissions.verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限");
@@ -7,8 +8,10 @@ $(function () {
     verifypermissions.verifyButtonPermission("hdc.estate-big.manager.delete");
 	bindEstateName($("#communityNameSelect"),true,null,null,1,true);
 	queryCommunityInfoList(null, null, renderCommunityInfoList);
-	locationSelect.listInit()
-	locationSelect.bindCity(false,440300,true);
+
+	locationSelect2.bindCity(false,440300,true);
+/*	locationSelect.listInit()
+	locationSelect.bindCity(false,440300,true);*/
 	$("#btnSearch").click(function () {
 		pageIndex = 1;
 		queryCommunityInfoList(null, null, renderCommunityInfoList);
@@ -18,7 +21,8 @@ $(function () {
 	$("#btnReset").click(function () {
 		pageIndex = 1;
 		tempTotalCount = -1;
-		locationSelect.clearSelectAll();
+		locationSelect2.clearSelectAll()
+		//locationSelect.clearSelectAll();
 		$("#communityName").val("");
 		$("#communityNameSelect").empty();
 		$("#communityNameSelect").append('<option></option>');
@@ -69,7 +73,8 @@ $(function () {
 
 	layui.use('form', function(){
 		var form = layui.form;
-		locationSelect.listen()
+		locationSelect2.listen()
+		//locationSelect.listen()
 
 		form.on("select(selectSearchStr)", function (data) {
 			var name = $(data.elem).find('option:selected').text()

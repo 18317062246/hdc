@@ -464,7 +464,7 @@
                     </script>
 
 
-<script type="text/x-jquery-tmpl" id="tdEstateFrameBuildingInfoTmpl" length="11">
+<script type="text/x-jquery-tmpl" id="tdEstateFrameBuildingInfoTmpl" length="12">
                     <tr buildingid="{{= buildingID}}" buildingName="{{= buildingName}}">
                         <td class="checkFirst">
                                     <input type="checkbox" name="cbxChooseEstateFrameBuilding" lay-skin="primary" buildingName="{{= buildingName}}" buildingid="{{= buildingID}}" class="cbxChooseEstateFrameBuilding" " lay-filter="cbxChooseEstateFrameBuilding">

@@ -1,4 +1,4 @@
-
+var locationSelect2 = new LocationSelect2(false);
 $(function () {
 
     var isFirstChange=true;
@@ -6,7 +6,7 @@ $(function () {
     bindPropertyUsage($(".propertyUsage"));
     bindFloorHeightType("floorHeightType");
     bindDate("#completeYear");
-    locationSelect.infoInit()
+    //locationSelect.infoInit()
     var estateID = getQueryString("estateID");
     var bigestateID = getQueryString("bigestateID");
     bindRoomNoRule("roomNoRule");
@@ -27,7 +27,8 @@ $(function () {
     }
     else {
         bindPortConfiguration('#portConfigurationTmpl','#portConfigurationHtml');
-        locationSelect.bindCity(false);
+        locationSelect2.bindCity(false);
+        //locationSelect.bindCity(false);
         //bindCommunity(bigestateID);
         if(bigestateID!=null){
             queryCommunityDetail(bigestateID, function (data) {
@@ -96,8 +97,8 @@ $(function () {
             })
             return false;
         })
-
-        locationSelect.listen()
+        locationSelect2.listen()
+        //locationSelect.listen()
     });
 
     $("#estateSumo2").on("change", function(e) {
@@ -147,8 +148,8 @@ var renderCommunityDetail = function (data) {
     //$("#estateAlias").val(data.result.estateAlias);
     $("#detailAddress").val(data.result.detailAddress);
     $("#landNumber").val(data.result.landNumber);
-
-    locationSelect.render(data.result)
+    locationSelect2.render(data.result)
+    //locationSelect.render(data.result)
 
     bindPropertyUsageValue($(".propertyUsage"),data);
 }
@@ -186,8 +187,8 @@ var render=function (dataEstateFrameDetail,dataCommunityDetail){
     $("#anjukeName").val(dataEstateFrameDetail.result.anjukeName);
 
     $("#completeYear").val(dataEstateFrameDetail.result.completeYear);
-
-    locationSelect.render(dataEstateFrameDetail.result)
+    locationSelect2.render(dataEstateFrameDetail.result)
+    //locationSelect.render(dataEstateFrameDetail.result)
 
 
     var bigestateID = getQueryString("bigestateID");
