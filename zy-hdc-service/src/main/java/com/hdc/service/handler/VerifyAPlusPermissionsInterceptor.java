@@ -4,21 +4,19 @@ package com.hdc.service.handler;
 import cn.hutool.extra.spring.SpringUtil;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.service.service.dubbo.APermissionService;
-import org.aopalliance.intercept.MethodInterceptor;
-import org.aopalliance.intercept.MethodInvocation;
+import org.springframework.aop.MethodBeforeAdvice;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import java.lang.reflect.Method;
 
-public class VerifyAPlusPermissionsInterceptor implements MethodInterceptor {
+public class VerifyAPlusPermissionsInterceptor implements MethodBeforeAdvice {
 
     private static volatile APermissionService aPermissionService;
     private static Object object = new Object();
 
-    @Nullable
+
     @Override
-    public Object invoke(@Nonnull MethodInvocation invocation) throws Throwable {
-        VerifyAPlusPermissions declaredMethod = invocation.getMethod().getAnnotation(VerifyAPlusPermissions.class);
+    public void before(Method method, Object[] args, Object target) throws Throwable {
+        VerifyAPlusPermissions declaredMethod = method.getAnnotation(VerifyAPlusPermissions.class);
         if (declaredMethod != null) {
             if (aPermissionService == null) {
                 synchronized (object) {
@@ -31,6 +29,5 @@ public class VerifyAPlusPermissionsInterceptor implements MethodInterceptor {
                 throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
             }
         }
-        return null;
     }
 }
