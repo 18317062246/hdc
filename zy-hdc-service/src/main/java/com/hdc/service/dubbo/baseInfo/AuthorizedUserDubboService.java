@@ -17,6 +17,7 @@ import com.hdc.utils.ConstantUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.dubbo.config.annotation.DubboService;
 import org.apache.dubbo.rpc.RpcContext;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -64,8 +65,7 @@ public class AuthorizedUserDubboService implements IAuthorizedUserDubboService {
         AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
         AuthorizedUserPo result = new AuthorizedUserPo();
         if (userPo != null) {
-            result.setUserNo(userPo.getUserNo());
-            result.setUserName(userPo.getUserName());
+            BeanUtils.copyProperties(userPo, result);
             if (StringUtils.isNotEmpty(userPo.getUserKeyId())) {
                 LoginUserRpcDto userRpcDto = aPermissionService.queryLoginUserInfo(userPo.getUserKeyId());
                 if (userRpcDto != null) {
@@ -73,6 +73,7 @@ public class AuthorizedUserDubboService implements IAuthorizedUserDubboService {
                     result.setDepartmentNo(userRpcDto.getDepartmentNo());
                     result.setRoleName(userRpcDto.getRoleName());
                     result.setEmployeeNo(userRpcDto.getEmployeeNo());
+                    result.setBusinessType(userRpcDto.getBusinessType().getCode());
                 }
             }
         }

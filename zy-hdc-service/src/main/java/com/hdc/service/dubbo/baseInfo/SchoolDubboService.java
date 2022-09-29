@@ -9,6 +9,7 @@ import com.hdc.entity.po.estate.EstateSchoolPo;
 import com.hdc.entity.po.school.SchoolAdmissionsPo;
 import com.hdc.entity.po.school.SchoolImagePo;
 import com.hdc.entity.po.school.SchoolPo;
+import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.baseInfo.SchoolService;
 import com.hdc.service.service.dubbo.APermissionService;
 import org.apache.dubbo.config.annotation.DubboService;
@@ -29,10 +30,8 @@ public class SchoolDubboService implements ISchoolDubboService {
      * 根据学校id查找学校信息
      */
     @Override
+    @VerifyAPlusPermissions(code = "nav.hdc.school.manager")
     public DataResult<SchoolPo> getSchoolById(GetSchoolByIdRequest request) {
-        if (aPermissionService.verifyPermissions("nav.hdc.school.manager") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(schoolService.getSchoolById(request));
     }
 
@@ -40,10 +39,8 @@ public class SchoolDubboService implements ISchoolDubboService {
      * 添加学校信息
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.school.manager.edit")
     public DataResult<Boolean> addSchool(AddSchoolRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.school.manager.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(schoolService.addSchool(request));
     }
 
@@ -51,10 +48,8 @@ public class SchoolDubboService implements ISchoolDubboService {
      * 更新学校信息u
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.school.manager.edit")
     public DataResult<Boolean> updateSchool(UpdateSchoolRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.school.manager.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(schoolService.updateSchool(request));
     }
 
@@ -62,10 +57,8 @@ public class SchoolDubboService implements ISchoolDubboService {
      * 搜索学校
      */
     @Override
+    @VerifyAPlusPermissions(code = "nav.hdc.school.manager")
     public DataResult<PageInfo<SchoolPo>> searchSchool(SearchSchoolRequest request) {
-        if (aPermissionService.verifyPermissions("nav.hdc.school.manager") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(schoolService.searchSchool(request));
     }
 
@@ -73,10 +66,8 @@ public class SchoolDubboService implements ISchoolDubboService {
      * 根据学校id列表批量删除学校
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.school.manager.edit")
     public DataResult<Boolean> batchDeleteSchool(BatchDeleteSchoolRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.school.manager.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(schoolService.batchDeleteSchool(request));
     }
 
@@ -101,10 +92,8 @@ public class SchoolDubboService implements ISchoolDubboService {
      * 新增或更新学校图片
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.school.manager.edit")
     public DataResult<Boolean> addOrUpdateSchoolImage(AddOrUpdateSchoolImageRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.school.manager.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(schoolService.addOrUpdateSchoolImage(request));
     }
 
@@ -138,10 +127,8 @@ public class SchoolDubboService implements ISchoolDubboService {
      * 新增招生简章
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.school.manager.edit")
     public DataResult<Boolean> addSchoolAdmissions(AddSchoolAdmissionsRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.school.manager.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(schoolService.addSchoolAdmissions(request));
     }
 
@@ -149,10 +136,8 @@ public class SchoolDubboService implements ISchoolDubboService {
      * 更新招生简章
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.school.manager.edit")
     public DataResult<Boolean> updateSchoolAdmissions(UpdateSchoolAdmissionsRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.school.manager.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(schoolService.updateSchoolAdmissions(request));
     }
 
@@ -160,10 +145,8 @@ public class SchoolDubboService implements ISchoolDubboService {
      * 根据ID删除招生简章
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.school.manager.edit")
     public DataResult<Boolean> deleteSchoolAdmissions(DeleteSchoolAdmissionsRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.school.manager.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(schoolService.deleteSchoolAdmissions(request));
     }
 

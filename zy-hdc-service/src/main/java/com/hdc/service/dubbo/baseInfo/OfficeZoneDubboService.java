@@ -18,9 +18,6 @@ import java.util.List;
 public class OfficeZoneDubboService implements IOfficeZoneDubboService {
 
     @Resource
-    private APermissionService aPermissionService;
-
-    @Resource
     private OfficeZoneService officeZoneService;
 
     /**

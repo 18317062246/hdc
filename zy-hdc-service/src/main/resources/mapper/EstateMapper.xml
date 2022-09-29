@@ -872,6 +872,38 @@
         ORDER BY ${orderBySQL}
     </select>
 
+    <select id="searchByCriteriaByZoneId"
+            parameterType="com.hdc.entity.po.criteria.EstateCriteria"
+            resultType="com.hdc.entity.po.estate.EstatePo">
+      SELECT
+      <include refid="estateColumnS" />
+      FROM [dbo].[V_HDC_EST_Estate] E
+      LEFT JOIN [dbo].[ORM_Department_Zone] A ON E.[ZoneID] = A.[ZoneID] AND A.Business_Type = 1
+      <include refid="searchByCriteriaWhere" />
+      ORDER BY ${orderBySQL}
+    </select>
+
+    <select id="searchByCriteriaByShopZoneId"
+            parameterType="com.hdc.entity.po.criteria.EstateCriteria"
+            resultType="com.hdc.entity.po.estate.EstatePo">
+      SELECT
+      <include refid="estateColumnS" />
+      FROM [dbo].[V_HDC_EST_Estate] E
+      LEFT JOIN [dbo].[ORM_Department_Zone] A ON E.[ShopZoneID] = A.[ZoneID] AND A.Business_Type = 2
+      <include refid="searchByCriteriaWhere" />
+      ORDER BY ${orderBySQL}
+    </select>
+
+    <select id="searchByCriteriaByOfficeZoneId"
+            parameterType="com.hdc.entity.po.criteria.EstateCriteria"
+            resultType="com.hdc.entity.po.estate.EstatePo">
+      SELECT
+      <include refid="estateColumnS" />
+      FROM [dbo].[V_HDC_EST_Estate] E
+      LEFT JOIN [dbo].[ORM_Department_Zone] A ON E.[OfficeZoneID] = A.[ZoneID] AND A.Business_Type = 3
+      <include refid="searchByCriteriaWhere" />
+      ORDER BY ${orderBySQL}
+    </select>
 
     <!--根据楼盘EstateCode 集合查询楼盘信息-->
     <select id="searchEstateByCode" parameterType="com.hdc.entity.po.criteria.EstateCriteria" resultType="com.hdc.entity.po.estate.EstatePo">
