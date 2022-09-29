@@ -20,8 +20,6 @@ import java.util.List;
 public class GscopeDubboService implements IGscopeDubboService {
     @Autowired
     private GscopeService gscopeService;
-    @Autowired
-    private APermissionService aPermissionService;
 
     /**
      * 增加板块
