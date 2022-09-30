@@ -31,4 +31,19 @@ public class ObjectUtils {
     public static Integer toInt(Object obj) {
         return toLong(obj).intValue();
     }
+
+    /*
+     * @Author huzq
+     * @Description  Integer 类型得数据转换为字符串进行比较  避免为null时  Integer直接equals报错
+     * @Date 14:20 2022/9/6
+     * @Param [sv--原值, tv--新值]
+     * @return java.lang.Boolean
+     **/
+    public static Boolean comapreInteger(Integer svInteger , Integer tvInteger ){
+        // 原值
+        String sv = svInteger!=null? svInteger.toString():"";
+        // 变更后的值
+        String tv = tvInteger!=null? tvInteger.toString():"";
+        return sv.equals(tv);
+    }
 }

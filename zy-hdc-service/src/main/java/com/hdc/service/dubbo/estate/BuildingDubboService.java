@@ -3,9 +3,9 @@ package com.hdc.service.dubbo.estate;
 import com.github.pagehelper.PageInfo;
 import com.hdc.dubbo.impl.estate.IBuildingDubboService;
 import com.hdc.entity.dto.DataResult;
-import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.building.*;
 import com.hdc.entity.po.building.BuildingPo;
+import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.dubbo.APermissionService;
 import com.hdc.service.service.estate.BuildingService;
 import org.apache.dubbo.config.annotation.DubboService;
@@ -32,10 +32,8 @@ public class BuildingDubboService implements IBuildingDubboService {
      * 添加栋座
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.info-building.edit")
     public DataResult<Long> addBuilding(AddBuildingRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(buildingService.addBuilding(request));
     }
 
@@ -43,10 +41,8 @@ public class BuildingDubboService implements IBuildingDubboService {
      * 编辑栋座
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.info-building.edit")
     public DataResult<Boolean> editBuilding(EditBuildingRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(buildingService.editBuilding(request));
     }
 
@@ -70,10 +66,8 @@ public class BuildingDubboService implements IBuildingDubboService {
      * 批量添加栋座
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.info-building.edit")
     public DataResult<Boolean> batchAddBuilding(BatchAddBuildingRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(buildingService.batchAddBuilding(request));
     }
 
@@ -81,10 +75,8 @@ public class BuildingDubboService implements IBuildingDubboService {
      * 批量生成栋座
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.info-building.edit")
     public DataResult<Boolean> batchGenerateBuilding(BatchGenerateBuildingRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(buildingService.batchGenerateBuilding(request));
     }
 
@@ -92,10 +84,8 @@ public class BuildingDubboService implements IBuildingDubboService {
      * 删除栋座
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.info-building.edit")
     public DataResult<Boolean> deleteBuilding(DeleteBuildingRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(buildingService.deleteBuilding(request));
     }
 
@@ -103,10 +93,8 @@ public class BuildingDubboService implements IBuildingDubboService {
      * 批量转移栋座
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.info-building.edit")
     public DataResult<Boolean> batchTransferBuilding(BatchTransferBuildingRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(buildingService.batchTransferBuilding(request));
     }
 
@@ -114,10 +102,8 @@ public class BuildingDubboService implements IBuildingDubboService {
      * 批量合并楼盘
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.info-building.edit")
     public DataResult<Boolean> batchMergeBuilding(BatchMergeBuildingRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(buildingService.batchMergeBuilding(request));
     }
 
@@ -125,10 +111,8 @@ public class BuildingDubboService implements IBuildingDubboService {
      * 批量锁定/解锁
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.info-building.edit")
     public DataResult<Boolean> batchSetLockBuilding(BatchSetLockBuildingRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(buildingService.batchSetLockBuilding(request));
     }
 
@@ -136,10 +120,8 @@ public class BuildingDubboService implements IBuildingDubboService {
      * 设置栋座继承修改
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.info-building.edit")
     public DataResult<Boolean> isInheritUpdateBuilding(IsInheritUpdateBuildingRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(buildingService.isInheritUpdateBuilding(request));
     }
 
@@ -155,10 +137,8 @@ public class BuildingDubboService implements IBuildingDubboService {
      * 修改栋座竣工年份
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.info-building.edit")
     public DataResult<Boolean> updateBuildingCompleteYear(UpdateBuildingCompleteYearRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(buildingService.updateBuildingCompleteYear(request));
     }
 
@@ -166,10 +146,8 @@ public class BuildingDubboService implements IBuildingDubboService {
      * 批量更新栋座学校
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.info-building.edit")
     public DataResult<Boolean> batchUpdateBuildingSchool(BatchUpdateBuildingSchoolRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.estate.manager.info-building.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(buildingService.batchUpdateBuildingSchool(request));
     }
     /*

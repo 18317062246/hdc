@@ -140,4 +140,17 @@
             </foreach>
           ) S WHERE S.resultcount>0
     </select>
+
+    <select id="selectByIds" resultType="com.hdc.entity.po.baseInfo.LinePo">
+        SELECT
+        <include refid="lineColumnL"></include>
+        FROM [dbo].[V_HDC_TFC_Line] L
+        <where>
+            L.IsDelete = 0
+            and L.LineID in
+            <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+                ${item}
+            </foreach>
+        </where>
+    </select>
 </mapper>

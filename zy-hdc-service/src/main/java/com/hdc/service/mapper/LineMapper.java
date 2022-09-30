@@ -56,4 +56,11 @@ public interface LineMapper {
      * 检查是否可删除
      */
     List<String> checkDelete(@Param("list")List<Integer> list);
+
+    /**
+     * 根据id批量获取
+     * @param list
+     * @return
+     */
+    List<LinePo> selectByIds(@Param("list")List<Integer> list);
 }

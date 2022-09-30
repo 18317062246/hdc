@@ -105,4 +105,8 @@ public class LineDao implements IBaseDao<LinePo, Integer> {
         PageInfo<LinePo> pageResult = new PageInfo<LinePo>(resultList);
         return  pageResult;
     }
+
+    public List<LinePo> selectByIds(List<Integer> collect){
+        return  lineMapper.selectByIds(collect);
+    }
 }

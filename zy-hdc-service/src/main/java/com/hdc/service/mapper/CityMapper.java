@@ -10,4 +10,6 @@ import java.util.List;
 public interface CityMapper {
 
     List<CityPo> getAll();
+
+    CityPo getByCityID(int cityID);
 }

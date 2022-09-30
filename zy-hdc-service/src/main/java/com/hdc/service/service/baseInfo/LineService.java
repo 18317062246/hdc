@@ -83,7 +83,7 @@ public class LineService {
         Integer result = lineDao.updateById(line);
         if (!line.getLineName().equals(lineInDb.getLineName()))
         {
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Change, String.format("地铁路线名称：%s→%s", lineInDb.getLineName(),line.getLineName()));
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Change, String.format("地铁线路名称：%s→%s", lineInDb.getLineName(),line.getLineName()));
         }
         return result;
     }
@@ -133,11 +133,13 @@ public class LineService {
             String msg = String.join(",",checkDeleteList);
             throw new RuntimeException(String.format(ResultCode.LineNotDelete.getMessage(),msg));
         }
+        // 获取删除线路的名字
+        List<LinePo> linePos = lineDao.selectByIds(ids);
+        List<String> lineNameList = linePos.stream().map(LinePo::getLineName).collect(Collectors.toList());
+
         Integer deleteLine = lineDao.batchDeleteLine(ids);
-
         // 保存删除日志
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Delete, String.format("地铁路线批量删除：%s", Joiner.on(",").join(ids)));
-
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Delete, String.format("地铁线路批量删除：%s", Joiner.on(",").join(lineNameList)));
         return deleteLine;
 
     }

@@ -18,9 +18,6 @@ import java.util.List;
 public class ShopDistrictDubboService implements IShopDistrictDubboService {
 
     @Resource
-    private APermissionService aPermissionService;
-
-    @Resource
     private ShopDistrictService shopDistrictService;
 
     /**

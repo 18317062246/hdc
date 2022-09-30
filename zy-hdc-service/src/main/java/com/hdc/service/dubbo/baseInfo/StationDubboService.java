@@ -6,6 +6,7 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.station.*;
 import com.hdc.entity.po.baseInfo.StationPo;
+import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.baseInfo.StationService;
 import com.hdc.service.service.dubbo.APermissionService;
 import org.apache.dubbo.config.annotation.DubboService;
@@ -33,10 +34,8 @@ public class StationDubboService implements IStationDubboService {
      * 添加地铁站
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.subway-station.edit")
     public DataResult<Integer> addStation(AddStationRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.subway-station.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(stationService.addStation(request));
     }
 
@@ -45,10 +44,8 @@ public class StationDubboService implements IStationDubboService {
      * 根据ID更新地铁站信息
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.subway-station.edit")
     public DataResult<Integer> updateStation(UpdateStationRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.subway-station.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(stationService.updateStation(request));
     }
 
@@ -66,10 +63,8 @@ public class StationDubboService implements IStationDubboService {
      * 根据地铁站ID列表批量删除地铁站
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.subway-station.edit")
     public DataResult<Integer> batchDeleteStation(BatchDeleteStationRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.subway-station.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(stationService.batchDeleteStation(request));
     }
 

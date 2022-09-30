@@ -114,7 +114,7 @@ public class GscopeService {
             throw new RuntimeException(ResultCode.GscopeExists.getCode().toString());
         }
         Integer integer = gscopeDao.updateById(request.getModel());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Gscope, OpertionTypeEnum.Change, String.format("板块名称：%s→%s", request.getModel().getGscopeName(), gscopeInDb.getGscopeName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Gscope, OpertionTypeEnum.Change, String.format("板块名称：%s→%s", gscopeInDb.getGscopeName(), request.getModel().getGscopeName()));
         return integer;
     }
 

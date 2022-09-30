@@ -17,8 +17,6 @@ import java.util.List;
 @DubboService(interfaceClass = IOfficeDistrictDubboService.class)
 public class OfficeDistrictDubboService implements IOfficeDistrictDubboService {
 
-    @Resource
-    private APermissionService aPermissionService;
 
     @Resource
     private OfficeDistrictService officeDistrictService;

@@ -6,6 +6,7 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.po.baseInfo.LinePo;
+import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.baseInfo.LineService;
 import com.hdc.service.service.dubbo.APermissionService;
 import com.hdc.utils.ConstantUtils;
@@ -37,10 +38,8 @@ public class LineDubboService implements ILineDubboService {
      * 添加地铁线
      **/
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.geographical-route.edit")
     public DataResult<Integer> addLine(AddLineRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.geographical-route.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(lineService.addLine(request));
     }
 
@@ -48,10 +47,8 @@ public class LineDubboService implements ILineDubboService {
      * 根据ID更新地铁线信息
      **/
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.geographical-route.edit")
     public DataResult<Integer> updateLine(UpdateLineRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.geographical-route.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(lineService.updateLine(request));
     }
 
@@ -72,10 +69,8 @@ public class LineDubboService implements ILineDubboService {
      * 根据地铁线ID列表批量删除地铁线
      **/
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.geographical-route.edit")
     public DataResult<Integer> batchDeleteLine(BatchDeleteLineRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.geographical-route.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(lineService.batchDeleteLine(request));
     }
 
