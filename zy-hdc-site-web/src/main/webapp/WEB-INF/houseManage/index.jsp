@@ -139,7 +139,7 @@
                                 <el-table-column prop="detailAddress" label="地址"></el-table-column>
                                 <el-table-column prop="propertyUsagesStr" label="物业用途"></el-table-column>
                                 <el-table-column prop="buildingNum" label="栋座数"></el-table-column>
-                                <el-table-column prop="propertyNumber" label="总户数"></el-table-column>
+                                <el-table-column prop="houseNum" label="总户数"></el-table-column>
                                 <el-table-column prop="imgNum" label="照片">
                                     <template slot-scope="scope">
                                         <el-button type="text" size="mini" @click="getEstateById(scope.row.estateID, 1)">

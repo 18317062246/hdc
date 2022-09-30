@@ -48,7 +48,7 @@
                                 <div class="middle-one">
                                     <div>楼盘产证名：{{ estateFrom.certName }}</div>
                                     <div>首字母缩写：{{ estateFrom.estateNameFirstPY }}</div>
-                                    <div>总户数：{{ estateFrom.propertyNumber }}</div>
+                                    <div>总户数：{{ estateFrom.houseNum }}</div>
                                     <div>房号规则：{{ estateFrom.roomNoRuleName }}</div>
                                     <div>行家对应：
                                         <span style="margin-right: 15px"
