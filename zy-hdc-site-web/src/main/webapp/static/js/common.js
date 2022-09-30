@@ -496,7 +496,7 @@ function loginForAPlus(loginUrl) {
             if (data.flag) {
                 // A+接口成功退出
                 console.log("退出成功")
-                // location.href = loginUrl
+                location.href = loginUrl
             } else {
                 // 本地启动开发使用
                 location.href = "/login"
