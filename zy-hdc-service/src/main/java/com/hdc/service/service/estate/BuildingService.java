@@ -143,7 +143,7 @@ public class BuildingService {
         building.setEstateID(oldBuilding.getEstateID());
         // 获取变更日志
         StringBuilder logDetailBuilder = new StringBuilder(400);
-        logDetailBuilder.append(String.format("%s-%s栋座信息变更：", estate.getEstateCode(), estate.getEstateName()));
+        logDetailBuilder.append(String.format("%s-%s-%s-栋座信息变更：", estate.getEstateCode(), estate.getEstateName(),building.getBuildingName()));
         this.getChangeLog(building,oldBuilding,logDetailBuilder);
 
         Integer result = buildingDao.updateById(building);
