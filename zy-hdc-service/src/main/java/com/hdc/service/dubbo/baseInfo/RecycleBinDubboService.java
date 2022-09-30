@@ -3,14 +3,12 @@ package com.hdc.service.dubbo.baseInfo;
 import com.github.pagehelper.PageInfo;
 import com.hdc.dubbo.impl.baseinfo.IRecycleBinDubboService;
 import com.hdc.entity.dto.DataResult;
-import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.recycleBin.BatchDeleteHouseRequest;
 import com.hdc.entity.dto.request.recycleBin.BatchRestoreHouseRequest;
 import com.hdc.entity.dto.request.recycleBin.SearchRecycleBinRequest;
 import com.hdc.entity.po.baseInfo.RecycleBinPo;
 import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.baseInfo.RecycleBinService;
-import com.hdc.service.service.dubbo.APermissionService;
 import org.apache.dubbo.config.annotation.DubboService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -22,8 +20,6 @@ import java.util.List;
 public class RecycleBinDubboService implements IRecycleBinDubboService {
     @Autowired
     private RecycleBinService recycleBinService;
-    @Autowired
-    private APermissionService aPermissionService;
 
     /**
      * 回收站搜索
@@ -51,9 +47,6 @@ public class RecycleBinDubboService implements IRecycleBinDubboService {
     @Override
     @VerifyAPlusPermissions(code = "hdc.recycle-bin.house.delete")
     public DataResult<Integer> batchDeleteHouse(BatchDeleteHouseRequest request) {
-        if (aPermissionService.verifyPermissions("") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(recycleBinService.batchDeleteHouse(request));
     }
 
