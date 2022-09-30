@@ -2,13 +2,11 @@ package com.hdc.service.dubbo.baseInfo;
 
 import com.hdc.dubbo.impl.baseinfo.IEnumItemDubboService;
 import com.hdc.entity.dto.DataResult;
-import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.enumItem.*;
 import com.hdc.entity.po.enumItem.EnumItemPo;
 import com.hdc.entity.po.enumItem.EnumItemRelationPo;
 import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.baseInfo.EnumItemService;
-import com.hdc.service.service.dubbo.APermissionService;
 import org.apache.dubbo.config.annotation.DubboService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -18,10 +16,9 @@ import java.util.List;
 @Component
 @DubboService(interfaceClass = IEnumItemDubboService.class)
 public class EnumItemDubboService implements IEnumItemDubboService {
+
     @Autowired
     private EnumItemService enumItemService;
-    @Autowired
-    private APermissionService aPermissionService;
 
     /**
      * 批量添加枚举项

@@ -6,6 +6,7 @@ import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.shopZone.*;
 import com.hdc.entity.po.baseInfo.ShopZonePo;
+import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.baseInfo.ShopZoneService;
 import com.hdc.service.service.dubbo.APermissionService;
 import org.apache.dubbo.config.annotation.DubboService;
@@ -26,6 +27,7 @@ public class ShopZoneDubboService implements IShopZoneDubboService {
      * @param request
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.shop-region.edit")
     public DataResult<Integer> addShopZone(AddOrUpdateShopZoneRequest request) {
         return DataResult.Success(shopZoneService.addShopZone(request));
     }
@@ -36,6 +38,7 @@ public class ShopZoneDubboService implements IShopZoneDubboService {
      * @param request
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.shop-region.edit")
     public DataResult<Integer> updateShopZone(AddOrUpdateShopZoneRequest request) {
         return DataResult.Success(shopZoneService.updateShopZone(request));
     }
@@ -46,6 +49,7 @@ public class ShopZoneDubboService implements IShopZoneDubboService {
      * @param request
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.shop-region.edit")
     public DataResult<Integer> deleteShopZone(DeleteShopZoneRequest request) {
         return DataResult.Success(shopZoneService.deleteShopZone(request));
     }

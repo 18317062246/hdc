@@ -5,6 +5,7 @@ import com.hdc.dubbo.impl.baseinfo.IOfficeZoneDubboService;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.officeZone.*;
 import com.hdc.entity.po.baseInfo.OfficeZonePo;
+import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.baseInfo.OfficeZoneService;
 import com.hdc.service.service.dubbo.APermissionService;
 import org.apache.dubbo.config.annotation.DubboService;
@@ -26,6 +27,7 @@ public class OfficeZoneDubboService implements IOfficeZoneDubboService {
      * @param request
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.office-region.edit")
     public DataResult<Integer> addOfficeZone(AddOrUpdateOfficeZoneRequest request) {
         return DataResult.Success(officeZoneService.addOfficeZone(request));
     }
@@ -36,6 +38,7 @@ public class OfficeZoneDubboService implements IOfficeZoneDubboService {
      * @param request
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.office-region.edit")
     public DataResult<Integer> updateOfficeZone(AddOrUpdateOfficeZoneRequest request) {
         return DataResult.Success(officeZoneService.updateOfficeZone(request));
     }
@@ -46,6 +49,7 @@ public class OfficeZoneDubboService implements IOfficeZoneDubboService {
      * @param request
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.office-region.edit")
     public DataResult<Integer> deleteOfficeZone(DeleteOfficeZoneRequest request) {
         return DataResult.Success(officeZoneService.deleteOfficeZone(request));
     }

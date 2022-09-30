@@ -23,8 +23,6 @@ public class LineDubboService implements ILineDubboService {
 
     @Autowired
     private LineService lineService;
-    @Autowired
-    private APermissionService aPermissionService;
 
     /**
      * 根据地铁线ID查找地铁线

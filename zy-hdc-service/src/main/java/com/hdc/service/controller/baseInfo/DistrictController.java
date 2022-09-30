@@ -2,11 +2,10 @@ package com.hdc.service.controller.baseInfo;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
-import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.district.*;
 import com.hdc.entity.po.baseInfo.DistrictPo;
+import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.baseInfo.DistrictService;
-import com.hdc.service.service.dubbo.APermissionService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -24,11 +23,10 @@ import java.util.List;
 @RequestMapping("district")
 @Api(tags  = "行政区")
 public class DistrictController {
+
     @Autowired
     private DistrictService districtService;
 
-    @Autowired
-    private APermissionService aPermissionService;
     @ApiOperation(value = "根据行政区ID查找行政区")
     @PostMapping("gtDistrictById")
     @ResponseBody
@@ -39,20 +37,16 @@ public class DistrictController {
     @ApiOperation(value = "添加行政区")
     @PostMapping("addDistrict")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.district-type.edit")
     public DataResult<Integer> addDistrict(@RequestBody AddDistrictRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.district.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(districtService.addDistrict(request));
     }
 
     @ApiOperation(value = "根据ID更新行政区信息")
     @PostMapping("updateDistrict")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.district-type.edit")
     public DataResult<Integer> updateDistrict(@RequestBody UpdateDistrictRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.district.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(districtService.updateDistrict(request));
     }
 
@@ -72,10 +66,8 @@ public class DistrictController {
     @ApiOperation(value = "根据行政区ID删除行政区")
     @PostMapping("deleteDistrictById")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.district-type.edit")
     public DataResult<Integer> deleteDistrictById(@RequestBody DeleteDistrictByIdRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.district.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(districtService.deleteDistrictById(request));
     }
 

@@ -48,7 +48,7 @@
                                 <div class="middle-one">
                                     <div>楼盘产证名：{{ estateFrom.certName }}</div>
                                     <div>首字母缩写：{{ estateFrom.estateNameFirstPY }}</div>
-                                    <div>总户数：{{ estateFrom.propertyNumber }}</div>
+                                    <div>总户数：{{ estateFrom.houseNum }}</div>
                                     <div>房号规则：{{ estateFrom.roomNoRuleName }}</div>
                                     <div>行家对应：
                                         <span style="margin-right: 15px"
@@ -63,7 +63,7 @@
                                     <div>官网名称：{{ estateFrom.estateWebName }}</div>
                                     <div>板块：{{ estateFrom.gscopeName }}</div>
                                     <div>宗地号：{{ estateFrom.landNumber }}</div>
-                                    <div>竣工年代：{{ estateFrom.completedYearStr }}</div>
+                                    <div>竣工年代：{{ estateFrom.completedYear }}</div>
                                 </div>
                                 <div class="middle-three">
                                     <div>官网城区：{{ estateFrom.districtName}}</div>
