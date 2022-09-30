@@ -176,6 +176,7 @@ public class BuildingPo implements Serializable {
     /**
      * 禁止新增
      **/
+    @Compare("禁止新增")
     public Boolean denyAdd = false;
 
     /**
@@ -186,6 +187,7 @@ public class BuildingPo implements Serializable {
     /**
      * 禁止删除
      **/
+    @Compare("禁止删除")
     public Boolean denyDelete = false;
 
     /**
@@ -253,7 +255,6 @@ public class BuildingPo implements Serializable {
     /**
      * 学校楼盘对应关系
      **/
-    @Compare(value = "对口学校ID")
     public List<Integer> schoolIds;
 
     /**
