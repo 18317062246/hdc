@@ -803,11 +803,11 @@
   </select>
 
   <!--查找正在使用的户型图-->
-  <select id="getInUseHouseTypeImgByEstateId" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+  <select id="getInUseHouseTypeImgByEstateId" parameterType="java.lang.Integer" resultType="java.lang.Long">
     SELECT O.HouseTypeImgID
-    FROM EST_House H WITH (NOLOCK)
-           LEFT JOIN ORM_House_HouseTypeImg O WITH (NOLOCK) ON H.HouseID = O.HouseID
-    WHERE H.IsDelete = 0 AND O.HouseTypeImgID IS NOT NULL AND H.EstateID =  #{value}
+    FROM [dbo].[EST_House] H WITH (NOLOCK)
+           LEFT JOIN [dbo].[ORM_House_HouseTypeImg] O WITH (NOLOCK) ON H.HouseID = O.HouseID
+    WHERE H.IsDelete = 0 AND O.HouseTypeImgID IS NOT NULL AND H.EstateID = #{value}
     GROUP BY O.HouseTypeImgID
   </select>
 

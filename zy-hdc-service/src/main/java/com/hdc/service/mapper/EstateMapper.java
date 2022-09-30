@@ -87,7 +87,7 @@ public interface EstateMapper {
     /**
      * 查找正在使用的户型图
      */
-    List<Integer> getInUseHouseTypeImgByEstateId(Integer estateId);
+    List<Long> getInUseHouseTypeImgByEstateId(Integer estateId);
 
     /**
      * 根据keyid 获取houseid

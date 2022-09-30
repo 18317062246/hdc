@@ -653,7 +653,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         return estateMapper.setMarketLevelToThreeByEstateId(ids);
     }
 
-    public List<Integer> getInUseHouseTypeImgByEstateId(Integer estateId) {
+    public List<Long> getInUseHouseTypeImgByEstateId(Integer estateId) {
         return estateMapper.getInUseHouseTypeImgByEstateId(estateId);
     }
 
