@@ -592,16 +592,16 @@ function LocationSelect2(isListPage) {
     }
 
     this.render= function (dataResult) {
-        this.bindCity(false, dataResult.cityID);
-        this.bindDistrict(false,dataResult.cityID, dataResult.districtID,$("select[name='"+this.districtIDStr+"']")[0]);
-        this.bindWebDistrict(false,dataResult.cityID, dataResult.webDistrictID,$("select[name='"+this.webDistrictIDStr+"']")[0]);
-        this.bindBusinessZone(false,dataResult.webDistrictID, dataResult.zoneID,$("select[name='"+this.zoneIDStr+"']")[0])
-        this.bindGscope(false,dataResult.districtID, dataResult.gscopeID,$("select[name='"+this.gscopeIDStr+"']")[0]);
-        this.bindShopDistrict(false,dataResult.cityID, dataResult.shopDistrictID,$("select[name='"+this.shopDistrictIDStr+"']")[0]);
-        this.bindOfficeDistrict(false,dataResult.cityID, dataResult.officeDistrictID, $("select[name='"+this.officeDistrictIDStr+"']")[0]);
-        this.bindShopZone(false,dataResult.shopDistrictID, dataResult.shopZoneID, $("select[name='"+this.shopZoneIDStr+"']")[0]);
-        this.bindOfficeZone(false, dataResult.officeDistrictID, dataResult.officeZoneID, $("select[name='"+this.officeZoneIDStr+"']")[0]);
-        this.bindDistrictType(false, dataResult.webDistrictID, dataResult.districtType, $("select[name='"+this.districtTypeStr+"']")[0]);
+        this.bindCity(false,dataResult==null?null: dataResult.cityID);
+        this.bindDistrict(false,dataResult==null?null:dataResult.cityID, dataResult==null?null:dataResult.districtID,$("select[name='"+this.districtIDStr+"']")[0]);
+        this.bindWebDistrict(false,dataResult==null?null:dataResult.cityID, dataResult==null?null:dataResult.webDistrictID,$("select[name='"+this.webDistrictIDStr+"']")[0]);
+        this.bindBusinessZone(false,dataResult==null?null:dataResult.webDistrictID, dataResult==null?null:dataResult.zoneID,$("select[name='"+this.zoneIDStr+"']")[0])
+        this.bindGscope(false,dataResult==null?null:dataResult.districtID, dataResult==null?null:dataResult.gscopeID,$("select[name='"+this.gscopeIDStr+"']")[0]);
+        this.bindShopDistrict(false,dataResult==null?null:dataResult.cityID, dataResult==null?null:dataResult.shopDistrictID,$("select[name='"+this.shopDistrictIDStr+"']")[0]);
+        this.bindOfficeDistrict(false,dataResult==null?null:dataResult.cityID, dataResult==null?null:dataResult.officeDistrictID, $("select[name='"+this.officeDistrictIDStr+"']")[0]);
+        this.bindShopZone(false,dataResult==null?null:dataResult.shopDistrictID, dataResult==null?null:dataResult.shopZoneID, $("select[name='"+this.shopZoneIDStr+"']")[0]);
+        this.bindOfficeZone(false, dataResult==null?null:dataResult.officeDistrictID, dataResult==null?null:dataResult.officeZoneID, $("select[name='"+this.officeZoneIDStr+"']")[0]);
+        this.bindDistrictType(false, dataResult==null?null:dataResult.webDistrictID, dataResult==null?null:dataResult.districtType, $("select[name='"+this.districtTypeStr+"']")[0]);
     }
 
     if(isListPage){
