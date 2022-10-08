@@ -120,7 +120,7 @@ a {
 .indexList_box{
 	border-radius: 2px;
 	margin-bottom: 16px;
-	margin-right: 40px;
+	margin-right: 35px;
 	background-color: #fff;
 	width: calc((100% - 160px)/5);
 }
