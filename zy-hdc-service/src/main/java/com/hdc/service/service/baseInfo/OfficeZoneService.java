@@ -132,12 +132,10 @@ public class OfficeZoneService {
         if (officeZone == null) {
             throw new RuntimeException(ResultCode.OfficeZoneNotFound.getCode().toString());
         }
-
         List<String> checkDeleteList = officeZoneDao.checkDelete(officeZone.getOfficeZoneID());
-
         if (checkDeleteList != null && checkDeleteList.size() > 0) {
             String msg = StringUtils.join(checkDeleteList, "、");
-            Throwable throwable = new Throwable(msg);
+            Throwable throwable = new Throwable(ResultCode.OfficeZoneNotDelete.getMessage().replace("{0}",msg));
             throw new RuntimeException(ResultCode.OfficeZoneNotDelete.getCode().toString(), throwable);
         }
         Integer result = officeZoneDao.markForDelete(request.getOfficeZoneID());

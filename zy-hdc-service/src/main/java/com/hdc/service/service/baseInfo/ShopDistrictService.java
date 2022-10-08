@@ -133,9 +133,7 @@ public class ShopDistrictService {
         }
         Integer checkDeleteList = shopDistrictDao.checkDelete(shopDistrict.getShopDistrictID());
         if (checkDeleteList != null && checkDeleteList > 0) {
-            String msg = StringUtils.join(checkDeleteList, "、");
-            Throwable throwable = new Throwable(msg);
-            throw new RuntimeException(ResultCode.ShopDistrictNotDelete.getCode().toString(), throwable);
+            throw new RuntimeException(ResultCode.ShopDistrictNotDelete.getCode().toString());
         }
         Integer result = shopDistrictDao.markForDelete(request.getShopDistrictId());
         operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.ShopDistrict,

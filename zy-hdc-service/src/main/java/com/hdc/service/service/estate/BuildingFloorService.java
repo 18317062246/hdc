@@ -17,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -98,12 +99,20 @@ public class BuildingFloorService {
         BuildingFloorPo buildingFloorPo= updateList.stream().findFirst().orElse(null);
         if(buildingFloorPo!=null){
             List<Long> floorIds= updateList.stream().map(BuildingFloorPo::getFloorID).collect(Collectors.toList());
-            buildingFloorDao.updateBatchByIds(buildingFloorPo,floorIds);
+            BuildingPo buildingPo = buildingDao.getById(buildingFloorPo.getBuildingID());
+            // 忽略比较的字段
+            List<String> ignoreCompareFields = Arrays.asList("floorName","propertyRightYears","electricityType","waterType","propertyManagementFeeDesc"
+                    ,"elevatorRoomNumber","floorHight","airConditioningOpenTime","airFeeDesc","airFeeType");
             updateList.forEach(x -> {
-                String logDetail = String.format("修改栋座楼层%s-%s",
-                        x.getBuildingID(), x.getFloorName());
+                BuildingFloorPo floorPo = buildingFloorDao.getById(Math.toIntExact(x.getFloorID()));
+                String compareLog = compareUtils.compare(floorPo, x,ignoreCompareFields);
+                String logDetail = String.format("修改栋座楼层%s-%s：<br/>%s",
+                        buildingPo.getBuildingName(), floorPo.getFloorName(),compareLog);
                 logEditList.add(logDetail);
             });
+
+            buildingFloorDao.updateBatchByIds(buildingFloorPo,floorIds);
+
         }
 
         if (logAddList.size() > 0) {

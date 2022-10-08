@@ -126,8 +126,8 @@ public class BusinessZoneService {
 
         if (checkDeleteList != null && checkDeleteList.size() > 0) {
             String msg = StringUtils.join(checkDeleteList, "、");
-            Throwable throwable = new Throwable(msg);
-            throw new RuntimeException(ResultCode.BusinessZoneNotDelete.getCode().toString(), throwable);
+            Throwable throwable = new Throwable(ResultCode.BusinessZoneNotDelete.getMessage().replace("{0}",msg));
+            throw new RuntimeException(ResultCode.BusinessZoneNotDelete.getCode().toString(),throwable);
         }
         Integer result = businessZoneDao.markForDelete(request.getZoneId());
         operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Delete, String.format("删除住宅片区：%s", businessZone.getZoneName()));

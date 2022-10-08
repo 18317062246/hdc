@@ -580,7 +580,7 @@ public class EstateService {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         // 查找正在使用的户型图
-        List<Integer> inUseHouseTypeImgs = estateDao.getInUseHouseTypeImgByEstateId(request.getEstateId());
+        List<Long> inUseHouseTypeImgs = estateDao.getInUseHouseTypeImgByEstateId(request.getEstateId());
         List<Long> intersect = request.getHouseTypeImgs().stream().map((x) -> x.getHouseTypeImgID()).collect(Collectors.toList());
         // 如果替换的户型图不包含所正在使用的户型图ID, 抛出户型图正在使用业务异常
         if (!intersect.containsAll(inUseHouseTypeImgs)) {

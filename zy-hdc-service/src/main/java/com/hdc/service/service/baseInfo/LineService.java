@@ -116,8 +116,7 @@ public class LineService {
      * 根据地铁线ID列表批量删除地铁线
      **/
     public Integer batchDeleteLine(BatchDeleteLineRequest request) {
-        if (request.getLineIdList().size() == 0)
-        {
+        if (request.getLineIdList().size() == 0) {
             throw new RuntimeException(ResultCode.LineIdListEmpty.getCode().toString());
         }
         List<Integer> collect = request.getLineIdList().stream().distinct().collect(Collectors.toList());
@@ -130,8 +129,7 @@ public class LineService {
         }
         List<String> checkDeleteList = lineDao.checkDelete(ids);
         if (checkDeleteList!= null && checkDeleteList.size() > 0){
-            String msg = String.join(",",checkDeleteList);
-            throw new RuntimeException(String.format(ResultCode.LineNotDelete.getMessage(),msg));
+            throw new RuntimeException(ResultCode.LineNotDelete.getCode().toString());
         }
         // 获取删除线路的名字
         List<LinePo> linePos = lineDao.selectByIds(ids);

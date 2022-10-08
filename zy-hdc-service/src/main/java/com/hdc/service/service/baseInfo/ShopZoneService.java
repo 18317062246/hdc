@@ -133,7 +133,7 @@ public class ShopZoneService {
         List<String> checkDeleteList = shopZoneDao.checkDelete(shopZone.getShopZoneID());
         if (checkDeleteList != null && checkDeleteList.size() > 0) {
             String msg = StringUtils.join(checkDeleteList, "、");
-            Throwable throwable = new Throwable(msg);
+            Throwable throwable = new Throwable(ResultCode.ShopZoneNotDelete.getMessage().replace("{0}", msg));
             throw new RuntimeException(ResultCode.ShopZoneNotDelete.getCode().toString(), throwable);
         }
         Integer result = shopZoneDao.markForDelete(request.getShopZoneId());
