@@ -1183,6 +1183,20 @@ $(function () {
                 layer.close(indexBatchAddBuildingHtml);
             })
 
+
+            var batchAddBuildingBuildingTypeHtml = $(".batchAddBuildingBuildingTypeHtml");
+            queryBuildingType(function (data) {
+                var obj={"data": data.data};
+                $(data.data).each(function (i, e) {
+                    if(e.enumItemName=="车位"){
+                        data.data.splice(i,1)
+                    }
+                });
+
+                console.log(123,obj)
+                batchAddBuildingBuildingTypeHtml.append($(".batchAddBuildingBuildingTypeTmpl").tmpl(obj));
+            },false)
+
             bindSelectStairType("stairType");
             bindSelectBuildingNoSuffix("buildingNamePostfix");
 
