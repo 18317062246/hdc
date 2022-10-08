@@ -383,7 +383,7 @@ public class HouseService {
 
         StringBuilder logDetail = new StringBuilder(200);
 
-        String compareMsg = housePoCompareUtils.compare(dto, house);
+        String compareMsg = housePoCompareUtils.compare(house, dto);
         logDetail.append(compareMsg);
 
         // 2、【楼盘编号】栋座单元房间号锁定\解锁
