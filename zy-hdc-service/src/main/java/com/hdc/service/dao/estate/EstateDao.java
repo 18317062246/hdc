@@ -742,4 +742,14 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     public List<SimpleEstatePo> getSubEstateByParentId(Integer estateId, Integer parentEstateId, Integer isBigEstate){
         return estateMapper.getSubEstateByParentId(estateId, parentEstateId, isBigEstate);
     }
+    /*
+     * @Author huzq
+     * @Description  根据id批量获取
+     * @Date 14:30 2022/10/8
+     * @Param [estateIds]
+     * @return java.util.List<com.hdc.entity.po.estate.EstatePo>
+     **/
+    public List<EstatePo> getByIds(List<Integer> estateIds) {
+        return estateMapper.getByIds(estateIds);
+    }
 }

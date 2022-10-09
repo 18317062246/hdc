@@ -1206,23 +1206,12 @@ public class EstateService {
             }
             logDetailBuilder.append(String.format("写字楼片区：%s→%s<br/>", oldName, newName));
         }
+
         // 楼盘框架
         if (FunctionModuleEnum.EstateFrame.getKey().equals(newEstate.getOperationSource())) {
-            // 物业用途
-            List<EnumItemPo> oldPropertyUsages = estateDao.getPropertyUsagesByEstateId(estateID);
-            // 避免为null 报空指针
-            oldPropertyUsages = oldPropertyUsages != null ? oldPropertyUsages : new ArrayList<EnumItemPo>();
-            // 转成List<String> 进行对比
-            List<String> oldPropertyUsagesStr = oldPropertyUsages.stream().map(EnumItemPo::getItemName).collect(Collectors.toList());
 
-            List<EnumItemPo> newPropertyUsages = newEstate.getPropertyUsages() != null ? newEstate.getPropertyUsages() : new ArrayList<EnumItemPo>();
-            ;
-            // 转成List<String> 进行对比
-            List<String> newPropertyUsagesStr = newPropertyUsages.stream().map(EnumItemPo::getItemName).collect(Collectors.toList());
-            if (!CollectionUtil.isEqualList(oldPropertyUsagesStr, newPropertyUsagesStr)) {
-                logDetailBuilder.append(String.format("物业用途：%s→%s<br/>", oldPropertyUsagesStr.toString(), newPropertyUsagesStr.toString()));
-            }
-
+            // 比较物业用途
+            this.comparePropertyUsages(estateID,newEstate,logDetailBuilder);
             //  行家对应楼盘+端口房源
             List<EstatePeerCompanyEstatePo> oldPeerCompanyByEstates = estateDao.getPeerCompanyByEstateId(estateID);
             // 行家对应楼盘
@@ -1287,13 +1276,42 @@ public class EstateService {
 
             List<Integer> oldSubEstateIds = subEstateList.stream().map(SimpleEstatePo::getEstateID).collect(Collectors.toList());
             if(!CollectionUtil.isEqualList(oldSubEstateIds,newSubEstateIds)){
-                logDetailBuilder.append(String.format("关联楼盘ID：%s→%s<br/>", oldSubEstateIds.toString(), newSubEstateIds.toString()));
+                List<EstatePo> newSubEstates = estateDao.getByIds(newSubEstateIds);
+                newSubEstates = newSubEstates !=null ?newSubEstates: new ArrayList<>();
+                logDetailBuilder.append(String.format("关联楼盘：%s→%s<br/>",
+                        subEstateList.stream().map(SimpleEstatePo::getEstateName).collect(Collectors.joining(",")),
+                        newSubEstates.stream().map(EstatePo::getEstateName).collect(Collectors.joining(",")))
+                );
             }
-
+            // 比较物业用途
+            this.comparePropertyUsages(estateID,newEstate,logDetailBuilder);
         }
         // 进行数据比较
         String result = compareUtils.compare(oldEstate, newEstate);
         logDetailBuilder.append(result);
+    }
+
+    /**
+     * 比较物业用途
+     * @param estateID
+     * @param newEstate
+     * @param logDetailBuilder
+     */
+    private  void comparePropertyUsages(Integer estateID,EstatePo newEstate,StringBuilder logDetailBuilder){
+        // 物业用途
+        List<EnumItemPo> oldPropertyUsages = estateDao.getPropertyUsagesByEstateId(estateID);
+        // 避免为null 报空指针
+        oldPropertyUsages = oldPropertyUsages != null ? oldPropertyUsages : new ArrayList<EnumItemPo>();
+        // 转成List<String> 进行对比
+        List<String> oldPropertyUsagesStr = oldPropertyUsages.stream().map(EnumItemPo::getItemName).collect(Collectors.toList());
+
+        List<EnumItemPo> newPropertyUsages = newEstate.getPropertyUsages() != null ? newEstate.getPropertyUsages() : new ArrayList<EnumItemPo>();
+        ;
+        // 转成List<String> 进行对比
+        List<String> newPropertyUsagesStr = newPropertyUsages.stream().map(EnumItemPo::getItemName).collect(Collectors.toList());
+        if (!CollectionUtil.isEqualList(oldPropertyUsagesStr, newPropertyUsagesStr)) {
+            logDetailBuilder.append(String.format("物业用途：%s→%s<br/>", oldPropertyUsagesStr.toString(), newPropertyUsagesStr.toString()));
+        }
     }
 
 

@@ -1129,4 +1129,14 @@
       AND E.EstateID = #{parentEstateId}
     </if>
   </select>
+
+
+  <!--获取单条楼盘信息-->
+  <select id="getByIds" resultType="com.hdc.entity.po.estate.EstatePo"  parameterType="java.lang.Integer">
+    <include refid="selectFromEstate"></include>
+    WHERE E.EstateID in
+    <foreach collection="estateIds" item="item" index="index" open="(" close=")" separator=",">
+      #{item}
+    </foreach>
+  </select>
 </mapper>

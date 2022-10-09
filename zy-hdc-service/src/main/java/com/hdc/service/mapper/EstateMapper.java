@@ -199,4 +199,15 @@ public interface EstateMapper {
      * 获取关联楼盘
      */
     List<SimpleEstatePo> getSubEstateByParentId(@Param("estateId") Integer estateId,@Param("parentEstateId") Integer parentEstateId, @Param("isBigEstate") Integer isBigEstate);
+    
+    /*
+     * @Author huzq
+     * @Description  根据id批量获取
+     * @Date 14:33 2022/10/8
+     * @Param [estateIds]
+     * @return java.util.List<com.hdc.entity.po.estate.EstatePo>
+     **/
+    List<EstatePo> getByIds(@Param("estateIds") List<Integer> estateIds);
+
+    
 }
