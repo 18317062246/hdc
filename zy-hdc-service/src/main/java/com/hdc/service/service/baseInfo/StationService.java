@@ -123,7 +123,7 @@ public class StationService {
         }
 
         if(StringUtils.isNotBlank(logdetail.toString())){
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Change,String.format("地铁站点%s信息变更：%s",stationInDb.getStationName(),logdetail.toString()));
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Change,String.format("地铁站点%s信息变更：<br/>%s",stationInDb.getStationName(),logdetail.toString()));
         }
 
         return integer;
