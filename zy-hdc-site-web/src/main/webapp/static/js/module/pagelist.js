@@ -5,9 +5,20 @@ function pagelist(obj) {
     this.udata=obj.data
     this.deleteflag=false;
     this.pageIndex = 1;
-    this.pageSize = 20;
+    this.pageSize = 2;
     this.tempTotalCount=-1;
     this.async=true;
+    this.verifyCallback=obj.verifyCallback;
+
+    this.queryWrap=function (deleteflag, async) {
+        if (deleteflag != null) {
+            this.deleteflag = deleteflag
+        }
+        if (async != null) {
+            this.async = async;
+        }
+        this.query(null, null, null)
+    }
 
     this.query=function(data, first, callback){
         console.log(444,this)
@@ -15,6 +26,7 @@ function pagelist(obj) {
             callback=this.render
         }
         if (first === true) {
+            console.log(4441,this)
             callback(data,this.jump);
         } else {
             console.log("first " + first);
@@ -48,6 +60,9 @@ function pagelist(obj) {
                 form.render("checkbox");
             });
             console.log(222,this)
+            if(this.verifyCallback!=null){
+                this.verifyCallback();
+            }
             this.check(first, data, this.query, this.render);
         }.bind(this));
     }.bind(this)
@@ -88,7 +103,7 @@ function pagelist(obj) {
                 , first: '首页'
                 , prev: '上一页'
                 , next: '下一页'
-                , limits: [2,20, 30, 40, 50]
+                , limits: [this.pageSize,20, 30, 40, 50]
                 , layout: ['count', 'limit', 'prev', 'page', 'next', 'skip']
                 , jump: function (obj, first) {
                     console.log(999,this)

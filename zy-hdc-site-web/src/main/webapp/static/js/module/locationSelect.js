@@ -99,12 +99,11 @@ function LocationSelect2(isListPage) {
         })
     }
 
-    this.bindCity= function (isCheck, value, isChange) {
+    this.bindCity= function (isCheck, value, isChange,callback) {
         console.log("aaa",this)
         var e=this
         var cityObj=$("select[name='"+e.cityIDStr+"']")[0]
         ajaxPagingResult($, "/dictionary/city/list", null, function (data) {
-
             $(cityObj).html("<option value=''>城市</opton>");
             $(data.data).each(function (i, e) {
                 $(cityObj).append("<option value='" + e.cityID + "'>" + e.cityName + "</option>");
@@ -128,6 +127,10 @@ function LocationSelect2(isListPage) {
                     $(cityObj).siblings("div.layui-form-select").find(select).click();//触发
                 }
             });
+            if(callback!=null){
+                callback();
+            }
+
         }.bind(this))
         return isCheck;
     }
