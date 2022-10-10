@@ -72,18 +72,24 @@ function pagelist(obj) {
         if ((this.tempTotalCount - data.totalCount) === 0) {
             console.log("数量无变化 " + this.tempTotalCount + " " + data.totalCount);
         } else {
-            if (first !== true) {//删除数量变化，可能导致页数有问题
-                console.log("数量有变化 " + this.tempTotalCount + " " + data.totalCount);
-                querycallback(null, null, rendercallback);
-            } else {
-                if (this.deleteflag === true) {
-                    this.deleteflag = false;
-                    console.log("数量有变化但第一次 是删除" + this.tempTotalCount + " " + data.totalCount);
+            var pageCount=Math.ceil(this.tempTotalCount/this.pageSize) - Math.ceil(data.totalCount/this.pageSize);
+            console.log("页数量差值",pageCount);
+            if(pageCount!==0) {
+                if (first !== true) {//删除数量变化，可能导致页数有问题
+                    console.log("数量有变化 " + this.tempTotalCount + " " + data.totalCount);
                     querycallback(null, null, rendercallback);
                 } else {
-                    console.log("数量有变化但第一次 不是删除" + this.tempTotalCount + " " + data.totalCount);
+                    if (this.deleteflag === true) {
+                        this.deleteflag = false;
+                        console.log("数量有变化但第一次 是删除" + this.tempTotalCount + " " + data.totalCount);
+                        querycallback(null, null, rendercallback);
+                    } else {
+                        console.log("数量有变化但第一次 不是删除" + this.tempTotalCount + " " + data.totalCount);
+                    }
                 }
-
+            }
+            else{
+                console.log("页数量无差值");
             }
             this.tempTotalCount = data.totalCount;
         }

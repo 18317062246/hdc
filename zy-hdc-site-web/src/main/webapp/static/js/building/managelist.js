@@ -1125,8 +1125,7 @@ $(function () {
         }, function (ids, callback) {
             ajaxDataResult($, "/building/delete", {"ids": ids}, function (data) {
                 callback();
-                pageEstateFrameBuildingInfoList.deleteflag=true;
-                pageEstateFrameBuildingInfoList.query()
+                pageEstateFrameBuildingInfoList.queryWrap(true)
                 //queryEstateFrameBuildingInfoList(null, null, queryrender);
                 console.log(11111)
             })
@@ -1289,8 +1288,7 @@ $(function () {
                     buttonConfirmAjax($("#saveAddBuildingHtml"), function (callback) {
                         ajaxDataResult($, "/building/detail/edit", field, function (data) {
                             callback(data);
-                            pageEstateFrameBuildingInfoList.async=false;
-                            pageEstateFrameBuildingInfoList.query()
+                            pageEstateFrameBuildingInfoList.queryWrap(null,false)
                             //queryEstateFrameBuildingInfoList(null, null, queryrender);
                             layer.close(index);
                             layer.close(index2);
@@ -1322,8 +1320,7 @@ $(function () {
                         buttonConfirmAjax($("#saveAddBuildingHtml"), function (callback) {
                             ajaxDataResult($, "/building/detail/edit", field, function (data) {
                                 callback(data);
-                                pageEstateFrameBuildingInfoList.async=false;
-                                pageEstateFrameBuildingInfoList.query()
+                                pageEstateFrameBuildingInfoList.queryWrap(null,false)
                                 //queryEstateFrameBuildingInfoList(null, null, queryrender);
                                 layer.close(index);
                                 layer.close(index2);
