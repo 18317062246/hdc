@@ -254,7 +254,8 @@ public class SchoolService {
             // 新增
             result = schoolDao.insertSchoolAdmissions(schoolAdmissionsPo);
             if (result > 0) {
-                operationLogService.insert(FunctionModuleEnum.SchoolManager, OperationItemEnum.SchoolInfo, OpertionTypeEnum.Add, String.format("学校%s,新增学校招生简章%s", schoolAdmissionsPo.getSchoolID(), result));
+                SchoolPo schoolPo = schoolDao.getById(schoolAdmissionsPo.getSchoolID());
+                operationLogService.insert(FunctionModuleEnum.SchoolManager, OperationItemEnum.SchoolInfo, OpertionTypeEnum.Add, String.format("学校 %s,新增学校招生简章", schoolPo.getSchoolName()));
             }
         }
         return result > 0;
@@ -273,7 +274,9 @@ public class SchoolService {
         }
         Integer result = schoolDao.updateSchoolAdmissionsById(request.getModel());
         if (result > 0) {
-            operationLogService.insert(FunctionModuleEnum.SchoolManager, OperationItemEnum.SchoolInfo, OpertionTypeEnum.Change, String.format("学校%s,修改招生简章：%s", schoolInDB.getSchoolID(), schoolInDB.getAdmissionsID()));
+            SchoolAdmissionsPo schoolAdmissionsPo = schoolDao.getSchoolAdmissionsById(request.getModel().getAdmissionsID());
+            SchoolPo schoolPo = schoolDao.getById(schoolAdmissionsPo.getSchoolID());
+            operationLogService.insert(FunctionModuleEnum.SchoolManager, OperationItemEnum.SchoolInfo, OpertionTypeEnum.Change, String.format("学校 %s,修改招生简章", schoolPo.getSchoolName()));
         }
         return result > 0;
     }
@@ -287,7 +290,9 @@ public class SchoolService {
         }
         Integer result = schoolDao.markSchoolAdmissionsForDelete(request.getAdmissionsID());
         if (result > 0) {
-            operationLogService.insert(FunctionModuleEnum.SchoolManager, OperationItemEnum.SchoolInfo, OpertionTypeEnum.Delete, String.format("删除招生简章：%s", request.getAdmissionsID()));
+            SchoolAdmissionsPo schoolAdmissionsPo = schoolDao.getSchoolAdmissionsById(request.getAdmissionsID());
+            SchoolPo schoolPo = schoolDao.getById(schoolAdmissionsPo.getSchoolID());
+            operationLogService.insert(FunctionModuleEnum.SchoolManager, OperationItemEnum.SchoolInfo, OpertionTypeEnum.Delete, String.format("学校 %s,删除招生简章", schoolPo.getSchoolName()));
         }
         return result > 0;
     }
