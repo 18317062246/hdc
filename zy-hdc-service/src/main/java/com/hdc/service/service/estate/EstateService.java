@@ -214,9 +214,9 @@ public class EstateService {
             functionModuleEnum = FunctionModuleEnum.BigEstateManager;
         }
 
-
-        String logDetail = String.format("新增楼盘：%s <br/> 城市名称: %s <br/>行政区名称: %s <br/> 住宅片区: %s <br/> 板块：%s <br/>楼盘ID：%s",
-                estate.getEstateName(), cityPo==null?"": cityPo.getCityName(),  district.getDistrictName(),zone==null?"": zone.getZoneName(), estate.getGscopeName(),result.getEstateID());
+        EstatePo estatePo = estateDao.getById(result.getEstateID());
+        String logDetail = String.format("新增楼盘：%s <br/> 城市名称: %s <br/>行政区名称: %s <br/> 住宅片区: %s <br/> 板块：%s <br/>楼盘编码：%s",
+                estate.getEstateName(), cityPo==null?"": cityPo.getCityName(),  district.getDistrictName(),zone==null?"": zone.getZoneName(), estate.getGscopeName(),estatePo.getEstateCode());
         operationLogService.insert(functionModuleEnum, OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Add, logDetail);
         return result.getEstateID() > 0;
     }
