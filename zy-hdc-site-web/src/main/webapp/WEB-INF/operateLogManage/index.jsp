@@ -157,7 +157,7 @@
         mounted() {
             this.searchOperateLogApi()
             this.initSelect1()
-            this.initSelect2()
+
             this.initSelect3()
             getNavigationForAPlus().then(res=>{
                 this.menus =res
