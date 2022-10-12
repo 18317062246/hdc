@@ -390,16 +390,16 @@ public class HouseService {
         // 例：BJ01010联合大厦01栋01单元房间0101锁定\解锁
         if (dto.getIsLock() != null && dto.getIsLock()) {
             if (dto.getIsLock() && !house.getIsLock()) {
-                logDetail.append(String.format("%s-%s-%s房间%s:锁定。", estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), house.getRoomNo())) ;
+                logDetail.append(String.format("房间%s:锁定。", house.getRoomNo())) ;
             } else if (!dto.getIsLock() && house.getIsLock()) {
-                logDetail.append( String.format("%s-%s-%s房间%s:解锁。", estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), house.getRoomNo()));
+                logDetail.append( String.format("房间%s:解锁。", house.getRoomNo()));
             }
         }
         Integer result = houseDao.updateById(dto);
 
         // 记录操作日志
         if ( result > 0) {
-            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Change,  String.format("房间ID %s编辑房间信息:<br/>%s",dto.getHouseID(),logDetail));
+            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Change,  String.format("%s-%s-%s房间 %s编辑房间信息:<br/>%s",estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), house.getRoomNo(),logDetail));
         }
         return result > 0;
     }
