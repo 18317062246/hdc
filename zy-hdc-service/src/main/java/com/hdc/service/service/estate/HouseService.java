@@ -384,7 +384,7 @@ public class HouseService {
         StringBuilder logDetail = new StringBuilder(200);
 
         String compareMsg = housePoCompareUtils.compare(house, dto);
-        logDetail.append(compareMsg);
+        logDetail.append(compareMsg+"<br/>");
 
         // 2、【楼盘编号】栋座单元房间号锁定\解锁
         // 例：BJ01010联合大厦01栋01单元房间0101锁定\解锁
