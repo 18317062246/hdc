@@ -1035,7 +1035,7 @@
                                         </el-form-item>
                                     </el-col>
                                     <el-col>
-                                        <el-form-item label="空调计费方式">
+                                        <el-form-item label="空调加班费">
                                             <div style="display: flex">
                                                 <el-select v-model="buildingFloorForm.airFeeType" clearable placeholder="请选择" style="width: 40%;margin-right: 5px">
                                                     <el-option
