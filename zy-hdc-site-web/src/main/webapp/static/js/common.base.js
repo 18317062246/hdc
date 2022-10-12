@@ -436,7 +436,7 @@ var bindEstateName=function(obj,isBigEstate,estates,max,type,tags) {
         //laceholderOption: "first",
         placeholder: '请输入楼盘名称',
         allowClear: true,
-        tags: tags==null?false:true,
+        //tags: tags==null?false:true,
 /*        createTag: function (params) {
             /!*            // Don't offset to create a tag if there is no @ symbol
                         if (params.term.indexOf('@') === -1) {
