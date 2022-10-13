@@ -388,7 +388,7 @@ public class HouseService {
 
         // 2、【楼盘编号】栋座单元房间号锁定\解锁
         // 例：BJ01010联合大厦01栋01单元房间0101锁定\解锁
-        if (dto.getIsLock() != null && dto.getIsLock()) {
+        if (dto.getIsLock() != null ) {
             if (dto.getIsLock() && !house.getIsLock()) {
                 logDetail.append(String.format("房间%s:锁定。", house.getRoomNo())) ;
             } else if (!dto.getIsLock() && house.getIsLock()) {
