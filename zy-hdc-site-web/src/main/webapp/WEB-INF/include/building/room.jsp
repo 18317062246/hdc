@@ -272,7 +272,7 @@
                                         </div>
 
                                         <div class="CheckBox-three">
-                                            <input id="isSpecialRoomNo" name="isSpecialRoomNo" type="checkbox" name="" title="特殊符号" lay-skin="primary" >
+                                            <input id="isSpecialRoomNo" name="isSpecialRoomNo" type="checkbox" name="" title="特殊房号" lay-skin="primary" >
                                         </div>
 
                                         <div class="CheckBox-four">
