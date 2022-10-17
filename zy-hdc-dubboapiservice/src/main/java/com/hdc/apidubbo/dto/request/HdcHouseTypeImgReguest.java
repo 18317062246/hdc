@@ -10,6 +10,7 @@ import java.io.Serializable;
 **/
 @Data
 public class HdcHouseTypeImgReguest implements Serializable {
+    private static final long serialVersionUID = 5573832826736049153L;
     /**
      * 楼盘keyid
      **/
