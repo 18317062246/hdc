@@ -424,8 +424,9 @@ public class ConvertUtils {
             view.setHouseRightName(model.getHouseRightName());
             view.setHouseType((model.getRoomNumber()==null?0:model.getRoomNumber())
                     +"-"+(model.getHallNumber()==null?0: model.getHallNumber())
+                    +"-"+(model.getToiletNumber()==null?0:model.getToiletNumber())
                     +"-"+(model.getBalconyNumber()==null?0:model.getBalconyNumber())
-                    +"-"+(model.getToiletNumber()==null?0:model.getToiletNumber()));
+                    );
             view.setIsLock((model.getIsLock()!=null&& model.getIsLock()) ? "是" : "否");
             view.setFloor(model.getFloor());
             view.setIsHouseTypeImgLinked(model.getIsHouseTypeImgLinked());
@@ -446,8 +447,9 @@ public class ConvertUtils {
             view.setHouseRightName(model.getHouseRightName());
             view.setHouseType((model.getRoomNumber()==null?0:model.getRoomNumber())
                     +"-"+(model.getHallNumber()==null?0: model.getHallNumber())
+                    +"-"+(model.getToiletNumber()==null?0:model.getToiletNumber())
                     +"-"+(model.getBalconyNumber()==null?0:model.getBalconyNumber())
-                    +"-"+(model.getToiletNumber()==null?0:model.getToiletNumber()));
+                    );
             view.setIsLock((model.getIsLock()!=null&& model.getIsLock()) ? "是" : "否");
             view.setFloor(model.getFloor());
             view.setIsHouseTypeImgLinked(model.getIsHouseTypeImgLinked());
