@@ -21,6 +21,7 @@ import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -76,6 +77,12 @@ public class APlusController {
         pathRequest.setAPlusHouseTypeImgKeyID("1F42B037-9408-44F3-92CB-024CD5238288");
         keyPathRequest.add(pathRequest);
         reguest.setKeyPaths(keyPathRequest);
+        reguest.setRoomNumber(7);
+        reguest.setHallNumber(6);
+        reguest.setToiletNumber(5);
+        reguest.setBalconyNumber(4);
+        reguest.setActualArea(new BigDecimal("112"));
+        reguest.setBuildingArea(new BigDecimal("222"));
         reguest.setGrade(3);
         reguest.setRoomNo("01D");
         reguest.setUserName("manager");

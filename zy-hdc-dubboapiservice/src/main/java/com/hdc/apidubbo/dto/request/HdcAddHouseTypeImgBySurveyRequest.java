@@ -2,6 +2,7 @@ package com.hdc.apidubbo.dto.request;
 
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.util.Dictionary;
 import java.util.List;
 
@@ -10,6 +11,7 @@ import java.util.List;
  **/
 @Data
 public class HdcAddHouseTypeImgBySurveyRequest {
+    private static final long serialVersionUID = 5573832826736049151L;
     /**
      * 房间 keyid
      **/
@@ -26,6 +28,36 @@ public class HdcAddHouseTypeImgBySurveyRequest {
      * 房间号
      **/
     public String roomNo;
+
+    /**
+     * 室数
+     **/
+    public Integer roomNumber;
+
+    /**
+     * 厅数
+     **/
+    public Integer hallNumber;
+
+    /**
+     * 卫数
+     **/
+    public Integer toiletNumber;
+
+    /**
+     * 阳台数
+     **/
+    public Integer balconyNumber;
+
+    /**
+     * 建筑面积
+     **/
+    public BigDecimal buildingArea;
+
+    /**
+     * 实用面积
+     **/
+    public BigDecimal actualArea;
 
     /**
      * 修改人信息

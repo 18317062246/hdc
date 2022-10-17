@@ -10,6 +10,7 @@ import java.util.Date;
  * */
 @Data
 public class HdcHouseTypeImgThirdResponse implements Serializable {
+    private static final long serialVersionUID = 5573832826736049155L;
     /**
      * 户型图id
      **/

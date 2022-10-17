@@ -7,6 +7,7 @@ import lombok.Data;
  **/
 @Data
 public class HdcAddHouseTypeImgKeyPathRequest {
+    private static final long serialVersionUID = 5573832826736049152L;
     /**
      * A+ 图片地址
      **/

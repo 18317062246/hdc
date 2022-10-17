@@ -233,7 +233,12 @@ public class HdcService {
         po.setHouseTypePrimary(String.format("%s%s%s", buildingPo.getEstateID(), buildingPo.getBuildingID(), mathRoom));
         po.setGrade(request.getGrade());
         po.setEstateID(buildingPo.getEstateID());
-
+        po.setRoomNumber(request.getRoomNumber());
+        po.setHallNumber(request.getHallNumber());
+        po.setToiletNumber(request.getToiletNumber());
+        po.setBalconyNumber(request.getBalconyNumber());
+        po.setBuildingArea(request.getBuildingArea());
+        po.setActualArea(request.getActualArea());
         Integer count = houseDao.getHouseTypeByGradeCount(po.getGrade(), po.getHouseTypePrimary());
         if (count > 0) {
             return HdcApiDataResult.Fail(0x00000015, "已拥有更高的实勘优先级户型图！", false);

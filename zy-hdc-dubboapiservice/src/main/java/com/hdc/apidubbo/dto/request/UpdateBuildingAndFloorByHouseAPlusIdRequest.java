@@ -7,6 +7,7 @@ import lombok.Data;
  **/
 @Data
 public class UpdateBuildingAndFloorByHouseAPlusIdRequest {
+    private static final long serialVersionUID = 5573832826736049154L;
     /**
      * 房间 APlusId
      **/
