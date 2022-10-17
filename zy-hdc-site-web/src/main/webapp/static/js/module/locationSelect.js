@@ -23,7 +23,7 @@ function LocationSelect2(isListPage) {
 
     this.bindSingleGscope = function (districtID, gscopeObj, value) {
         var request = {"pageIndex": 1, "pageSize": 200, "districtID": districtID};
-        ajaxPagingResult($, "/dictionary/gscope/list", request, function (data) {
+        ajaxPagingResult($, "/dictionarymanage/gscope/list", request, function (data) {
             $(gscopeObj).html("<option value=''>板块</opton>");
             console.log($(gscopeObj));
             $(data.data).each(function (i, e) {
@@ -42,7 +42,7 @@ function LocationSelect2(isListPage) {
 
     this.bindSingleBusinessZone = function (webDistrictID, zoneObj) {
         var request = {"pageIndex": 1, "pageSize": 200, "businessDistrictID": webDistrictID};
-        ajaxPagingResult($, "/dictionary/businessZone/list", request, function (data) {
+        ajaxPagingResult($, "/dictionarymanage/businessZone/list", request, function (data) {
             $(zoneObj).html("<option value=''>地理片区</opton>");
             $(data.data).each(function (i, e) {
                 $(zoneObj).append("<option value='" + e.zoneID + "'>" + e.zoneName + "</option>");
@@ -103,7 +103,7 @@ function LocationSelect2(isListPage) {
         console.log("aaa",this)
         var e=this
         var cityObj=$("select[name='"+e.cityIDStr+"']")[0]
-        ajaxPagingResult($, "/dictionary/city/list", null, function (data) {
+        ajaxPagingResult($, "/dictionarymanage/city/list", null, function (data) {
             $(cityObj).html("<option value=''>城市</opton>");
             $(data.data).each(function (i, e) {
                 $(cityObj).append("<option value='" + e.cityID + "'>" + e.cityName + "</option>");
@@ -156,7 +156,7 @@ function LocationSelect2(isListPage) {
             return;
         }
         var request = {"pageIndex": 1, "pageSize": 200, "districtID": districtID};
-        ajaxPagingResult($, "/dictionary/gscope/list", request, function (data) {
+        ajaxPagingResult($, "/dictionarymanage/gscope/list", request, function (data) {
             $(gscopeObj).html("<option value=''>板块</opton>");
             $(data.data).each(function (i, e) {
                 $(gscopeObj).append("<option value='" + e.gscopeID + "'>" + e.gscopeName + "</option>");
@@ -191,7 +191,7 @@ function LocationSelect2(isListPage) {
             return returnIsCheck;
         }
         var request = {"pageIndex": 1, "pageSize": 200, "businessDistrictID": webDistrictID};
-        ajaxPagingResult($, "/dictionary/businessZone/list", request, function (data) {
+        ajaxPagingResult($, "/dictionarymanage/businessZone/list", request, function (data) {
             $(zoneObj).html("<option value=''>住宅片区</opton>");
             $(data.data).each(function (i, e) {
                 $(zoneObj).append("<option value='" + e.zoneID + "'>" + e.zoneName + "</option>");
@@ -232,7 +232,7 @@ function LocationSelect2(isListPage) {
             return returnIsCheck;
         }
         var request = {"pageIndex": 1, "pageSize": 200, "cityID": cityID};
-        ajaxPagingResult($, "/dictionary/district/list", request, function (data) {
+        ajaxPagingResult($, "/dictionarymanage/district/list", request, function (data) {
             $(districtObj).html("<option value=''>行政区</opton>");
             $(data.data).each(function (i, e) {
                 $(districtObj).append("<option value='" + e.districtID + "'>" + e.districtName + "</option>");
@@ -425,7 +425,7 @@ function LocationSelect2(isListPage) {
         if (cityID == null || cityID === "") {
             return returnIsCheck;
         }
-        ajaxPagingResult($, "/dictionary/webDistrict/list", {
+        ajaxPagingResult($, "/dictionarymanage/webDistrict/list", {
             "pageIndex": 1,
             "pageSize": 200,
             "cityID": cityID

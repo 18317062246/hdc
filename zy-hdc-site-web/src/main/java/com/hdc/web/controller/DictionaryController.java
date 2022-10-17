@@ -38,7 +38,7 @@ import java.util.HashMap;
 import java.util.List;
 
 @Controller
-@RequestMapping(value={"dictionary", "dictionarymanage"})
+@RequestMapping(value={ "dictionarymanage"})
 public class DictionaryController {
 
     @Autowired

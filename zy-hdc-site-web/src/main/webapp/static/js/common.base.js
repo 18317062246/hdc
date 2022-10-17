@@ -135,7 +135,7 @@ var importExcel=function (obj, convert, callback) {
 
 var bindSelectStairType=function (sname) {
     var request={enumName: "StairType", isShow: true};
-    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
+    ajaxPagingResult($,"/dictionarymanage/enumitem/list",request,function (data) {
         var selectStairType =$("select[name='"+sname+"']")[0];
         console.log("select[name='"+sname+"']")
         $(selectStairType).html("<option value=''>楼梯类型</opton>");
@@ -152,7 +152,7 @@ var bindSelectStairType=function (sname) {
 
 var bindSelectDirection=function (name,value) {
     var request={enumName: "Direction"};
-    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
+    ajaxPagingResult($,"/dictionarymanage/enumitem/list",request,function (data) {
         var selectDirection =$("select[name='"+name+"']")[0];
         console.log("select[name='"+name+"']")
         $(selectDirection).html("<option value=''>朝向</opton>");
@@ -171,7 +171,7 @@ var bindSelectDirection=function (name,value) {
 
 var bindSelectBuildingNoSuffix=function (name,value) {
     var request={enumName: "BuildingNoSuffix"};
-    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
+    ajaxPagingResult($,"/dictionarymanage/enumitem/list",request,function (data) {
         var selectDirection =$("select[name='"+name+"']")[0];
         console.log("select[name='"+name+"']")
         $(selectDirection).html("<option value=''>后缀</opton>");
@@ -190,7 +190,7 @@ var bindSelectBuildingNoSuffix=function (name,value) {
 
 var bindFloorHeightType=function (name,value) {
     var request={enumName: "FloorHeightType"};
-    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
+    ajaxPagingResult($,"/dictionarymanage/enumitem/list",request,function (data) {
         var select =$("select[name='"+name+"']")[0];
         console.log("select[name='"+name+"']")
         $(select).html("<option value=''>物业类型</opton>");
@@ -209,7 +209,7 @@ var bindFloorHeightType=function (name,value) {
 
 var bindSelectPropertyUsage=function (name) {
     var request={enumName: "PropertyUsage", isShow: true};
-    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
+    ajaxPagingResult($,"/dictionarymanage/enumitem/list",request,function (data) {
         var selectPropertyUsage =$("select[name='"+name+"']")[0];
         $(selectPropertyUsage).html("<option value=''>物业用途</opton>");
         $(data.data).each(function (i, e) {
@@ -225,7 +225,7 @@ var bindSelectPropertyUsage=function (name) {
 
 var bindSelectEstateBusinessType=function (estateBusinessTypeName) {
     var request={enumName: "EstateBusinessType", isShow: true};
-    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
+    ajaxPagingResult($,"/dictionarymanage/enumitem/list",request,function (data) {
         var selectEstateBusinessType =$("select[name='"+estateBusinessTypeName+"']")[0];
         console.log("select[name='"+estateBusinessTypeName+"']")
         $(selectEstateBusinessType).html("<option value=''>划盘用途</opton>");
@@ -241,7 +241,7 @@ var bindSelectEstateBusinessType=function (estateBusinessTypeName) {
 
 var bindBuildingType=function (buildingTypeName,besides) {
     var request={enumName: "BuildingType"};
-    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
+    ajaxPagingResult($,"/dictionarymanage/enumitem/list",request,function (data) {
         var roomNoRule =$("select[name='"+buildingTypeName+"']")[0];
 
         $(roomNoRule).html("<option value=''>栋座类型</opton>");
@@ -263,14 +263,14 @@ var bindBuildingType=function (buildingTypeName,besides) {
 
 var queryBuildingType=function (callback, sync){
     var request={enumName: "BuildingType"};
-    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
+    ajaxPagingResult($,"/dictionarymanage/enumitem/list",request,function (data) {
         callback(data)
     },sync)
 }
 
 var bindRoomNoRule=function (roomNoRuleName,value) {
     var request={enumName: "RoomNoRule"};
-    ajaxPagingResult($,"/dictionary/enumitem/list",request,function (data) {
+    ajaxPagingResult($,"/dictionarymanage/enumitem/list",request,function (data) {
         var roomNoRule =$("select[name='"+roomNoRuleName+"']")[0];
 
         $(roomNoRule).html("<option value=''>房号规则</opton>");
@@ -301,7 +301,7 @@ var getSumoSelectValues=function (obj){
 
 var bindPortConfiguration=function (tmplName,HtmlName, portConfigurationlist) {
     var request = {enumName: "PortConfiguration", isShow: true};
-    ajaxPagingResult($, "/dictionary/enumitem/list", request, function (data) {
+    ajaxPagingResult($, "/dictionarymanage/enumitem/list", request, function (data) {
         $(HtmlName).empty();
         if (data.data.length > 0) {
             if (portConfigurationlist != null) {
@@ -322,7 +322,7 @@ var bindPortConfiguration=function (tmplName,HtmlName, portConfigurationlist) {
 var getPortConfiguration=function (submitData) {
     var list=[]
     var request = {enumName: "PortConfiguration", isShow: true};
-    ajaxPagingResult($, "/dictionary/enumitem/list", request, function (data) {
+    ajaxPagingResult($, "/dictionarymanage/enumitem/list", request, function (data) {
         $(data.data).each(function (i, e) {
             var key="portConfiguration"+e.enumItemID;
             console.log(111,submitData.field[key]);
@@ -334,7 +334,7 @@ var getPortConfiguration=function (submitData) {
 
 var bindPropertyUsage=function (obj) {
     var request = {enumName: "PropertyUsage", isShow: true};
-    ajaxPagingResult($, "/dictionary/enumitem/list", request, function (data) {
+    ajaxPagingResult($, "/dictionarymanage/enumitem/list", request, function (data) {
         var propertyUsage = obj;
         $(data.data).each(function (i, e) {
             $(propertyUsage).append("<option value='" + e.enumItemID + "'>" + e.enumItemName + "</option>");

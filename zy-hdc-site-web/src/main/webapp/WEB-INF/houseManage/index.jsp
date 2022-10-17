@@ -434,7 +434,7 @@
             searchCityList() {
                 let datas = {
                 }
-                const url = '/dictionary/city/list';
+                const url = '/dictionarymanage/city/list';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data;
@@ -451,7 +451,7 @@
                     enumName: "PropertyUsage",
                     isShow: true
                 }
-                const url = '/dictionary/enumitem/list';
+                const url = '/dictionarymanage/enumitem/list';
                 axios.post(url, datas).then(
                     response => {
                         const result = response.data;

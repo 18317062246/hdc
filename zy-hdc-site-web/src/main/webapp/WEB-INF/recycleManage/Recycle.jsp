@@ -448,7 +448,7 @@
             initSelect2() {
                 let datas1 = { "pageIndex": 0,"pageSize":1000,"businessDistrictID":this.businessDistrictId};
                 // 发ajax请求，用以获取数据
-                const url = '/dictionary/businessZone/list';
+                const url = '/dictionarymanage/businessZone/list';
                 axios.post(url, datas1).then(
                     response => {
                         const r = response.data;
