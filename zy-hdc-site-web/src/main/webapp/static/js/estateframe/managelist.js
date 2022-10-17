@@ -1,13 +1,16 @@
-
+var locationSelect2 = new LocationSelect2(true);
 $(function () {
+
     window.onresize = resetWidth;
     resetWidth();
     bindEstateName($("#communityName"),false,null,null,1,true);
     bindSchoolName($("#schoolName"))
     verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
     var estateID = getQueryString("estateID");
-    locationSelect.listInit()
-    locationSelect.bindCity(false,440300,true);
+
+    locationSelect2.bindCity(false,440300,true);
+/*    locationSelect.listInit()
+    locationSelect.bindCity(false,440300,true);*/
     bindSelectPropertyUsage("selectPropertyUsage");
     queryEstateFrameInfoList(null, null, renderEstateFrameInfoList);
     $("#btnSearch").click(function () {
@@ -27,7 +30,8 @@ $(function () {
     $("#btnReset").click(function () {
         $("#selectLock").val("");
         $("#selectPropertyUsage").val("");
-        locationSelect.clearSelectAll();
+        locationSelect2.clearSelectAll();
+        //locationSelect.clearSelectAll();
         $("#communityName").empty();
         $("#communityName").append('<option></option>');
         queryEstateFrameInfoList(null, null, renderEstateFrameInfoList);
@@ -86,7 +90,8 @@ $(function () {
 
     layui.use('form', function(){
         var form = layui.form;
-        locationSelect.listen()
+        locationSelect2.listen()
+        //locationSelect.listen()
     });
 })
 
@@ -116,7 +121,8 @@ var transfer=function (e) {
     var estateID = $(e).attr("estateID");
     var gscopeID = $(e).attr("gscopeID");
 
-    locationSelect.bindSingleGscope(districtID,$('#selectSingleGscope'),gscopeID)
+    locationSelect2.bindSingleGscope(districtID,$('#selectSingleGscope'),gscopeID)
+    //locationSelect.bindSingleGscope(districtID,$('#selectSingleGscope'),gscopeID)
     //locationSelect.bindSingleBusinessZone(businessDistrictID,$('#selectSingleZone'))
     layui.use('form', function () {
         var form = layui.form;

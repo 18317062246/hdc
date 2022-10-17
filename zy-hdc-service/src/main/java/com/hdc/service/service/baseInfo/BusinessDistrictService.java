@@ -174,13 +174,9 @@ public class BusinessDistrictService {
         if (businessDistrict == null) {
             throw new RuntimeException(ResultCode.BusinessDistrictNotFound.getCode().toString());
         }
-
         Integer checkDeleteList = businessDistrictDao.checkDelete(businessDistrict.getBusinessDistrictID());
-
         if (checkDeleteList != null && checkDeleteList > 0) {
-            String msg = StringUtils.join(checkDeleteList, "、");
-            Throwable throwable = new Throwable(msg);
-            throw new RuntimeException(ResultCode.BusinessDistrictNotDelete.getCode().toString(), throwable);
+            throw new RuntimeException(ResultCode.BusinessDistrictNotDelete.getCode().toString());
         }
         Integer result = businessDistrictDao.markForDelete(request.getBusinessDistrictId());
         operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.BusinessDistrict,

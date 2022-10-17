@@ -140,13 +140,9 @@ public class OfficeDistrictService {
         if (officeDistrict == null) {
             throw new RuntimeException(ResultCode.OfficeDistrictNotFound.getCode().toString());
         }
-
         Integer checkDeleteList = officeDistrictDao.checkDelete(officeDistrict.getOfficeDistrictID());
-
         if (checkDeleteList != null && checkDeleteList > 0) {
-            String msg = StringUtils.join(checkDeleteList, "、");
-            Throwable throwable = new Throwable(msg);
-            throw new RuntimeException(ResultCode.OfficeDistrictNotDelete.getCode().toString(), throwable);
+            throw new RuntimeException(ResultCode.OfficeDistrictNotDelete.getCode().toString());
         }
         Integer result = officeDistrictDao.markForDelete(request.getOfficeDistrictId());
         operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.OfficeDistrict,

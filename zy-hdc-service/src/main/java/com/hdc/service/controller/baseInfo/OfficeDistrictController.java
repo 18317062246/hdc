@@ -2,9 +2,9 @@ package com.hdc.service.controller.baseInfo;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
-import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.officeDistrict.*;
 import com.hdc.entity.po.baseInfo.OfficeDistrictPo;
+import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.baseInfo.OfficeDistrictService;
 import com.hdc.service.service.dubbo.APermissionService;
 import io.swagger.annotations.Api;
@@ -35,31 +35,24 @@ public class OfficeDistrictController {
     @ApiOperation(value = "添加写字楼战区")
     @PostMapping("addOfficeDistrict")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.office-district.edit")
     public DataResult<Boolean> addOfficeDistrict(@RequestBody AddOrUpdateOfficeDistrictRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.office-district.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
-
         return DataResult.Success(officeDistrictService.addOfficeDistrict(request));
     }
 
     @ApiOperation(value = "更新写字楼战区")
     @PostMapping("updateOfficeDistrict")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.office-district.edit")
     public DataResult<Boolean> updateOfficeDistrict(@RequestBody AddOrUpdateOfficeDistrictRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.office-district.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(officeDistrictService.updateOfficeDistrict(request));
     }
 
     @ApiOperation(value = "根据id更新写字楼战区")
     @PostMapping("deleteOfficeDistrict")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.office-district.edit")
     public DataResult<Boolean> deleteOfficeDistrict(@RequestBody DeleteOfficeDistrictRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.office-district.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(officeDistrictService.deleteOfficeDistrict(request));
     }
 

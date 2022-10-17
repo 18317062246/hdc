@@ -1,5 +1,6 @@
 package com.hdc.service.service.estate;
 
+import cn.hutool.core.collection.CollectionUtil;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.building.*;
@@ -11,6 +12,7 @@ import com.hdc.entity.po.building.*;
 import com.hdc.entity.po.criteria.BuildingByEstatePeerCompanyCriteria;
 import com.hdc.entity.po.criteria.BuildingCriteria;
 import com.hdc.entity.po.estate.EstatePo;
+import com.hdc.entity.po.school.SchoolPo;
 import com.hdc.service.dao.baseInfo.EnumItemDao;
 import com.hdc.service.dao.baseInfo.SchoolDao;
 import com.hdc.service.dao.estate.BuildingDao;
@@ -143,7 +145,7 @@ public class BuildingService {
         building.setEstateID(oldBuilding.getEstateID());
         // 获取变更日志
         StringBuilder logDetailBuilder = new StringBuilder(400);
-        logDetailBuilder.append(String.format("%s-%s栋座信息变更：", estate.getEstateCode(), estate.getEstateName()));
+        logDetailBuilder.append(String.format("楼盘编码：%s-楼盘名称：%s-栋座名称：%s-栋座信息变更：<br/>", estate.getEstateCode(), estate.getEstateName(),oldBuilding.getBuildingName()));
         this.getChangeLog(building,oldBuilding,logDetailBuilder);
 
         Integer result = buildingDao.updateById(building);
@@ -176,6 +178,30 @@ public class BuildingService {
         BuildingUplinkInfoPo oldBuildingUplinkInfo = buildingUplinkInfoDao.getByBuildingId(building.getBuildingID());
         String buildingUplinkInfoLog= new CompareUtils<BuildingUplinkInfoPo>().compare(oldBuildingUplinkInfo,building.getUplinkInfo());
         logDetailBuilder.append(buildingUplinkInfoLog);
+        // 对口学校ID
+        List<BuildingSchoolPo> buildingSchools = schoolDao.getEstateSchoolByBuildingId(building.getBuildingID());
+        List<Integer> oldSchoolIds = null;
+        List<String>  oldSchoolNames = null;
+        if(CollectionUtil.isNotEmpty(buildingSchools) ){
+            oldSchoolIds = buildingSchools.stream().map(BuildingSchoolPo::getSchoolID).collect(Collectors.toList());
+            oldSchoolNames = buildingSchools.stream().map(BuildingSchoolPo::getSchoolName).collect(Collectors.toList());
+        }
+        List<Integer> newSchoolIds = building.getSchoolIds();
+        Boolean SchoolIdsChangeFlag  = new CompareUtils<List>().compareListInteger(newSchoolIds, oldSchoolIds);
+
+        if(!SchoolIdsChangeFlag){
+            List<String>  newSchoolNames = null;
+            if(CollectionUtil.isNotEmpty(newSchoolIds)){
+                List<SchoolPo> schoolPos = schoolDao.searchByIds(newSchoolIds);
+                if(CollectionUtil.isNotEmpty(schoolPos)){
+                    newSchoolNames = schoolPos.stream().map(SchoolPo::getSchoolName).collect(Collectors.toList());
+                }
+            }
+            newSchoolNames = Optional.ofNullable(newSchoolNames).orElse(new ArrayList<>());
+            oldSchoolNames = Optional.ofNullable(oldSchoolNames).orElse(new ArrayList<>());
+            logDetailBuilder.append(String.format("对口学校：%s → %s",CollectionUtil.join(oldSchoolNames,"，"),CollectionUtil.join(newSchoolNames,"，")));
+        }
+
     }
 
 

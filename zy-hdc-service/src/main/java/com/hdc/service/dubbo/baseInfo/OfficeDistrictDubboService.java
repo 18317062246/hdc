@@ -5,6 +5,7 @@ import com.hdc.dubbo.impl.baseinfo.IOfficeDistrictDubboService;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.officeDistrict.*;
 import com.hdc.entity.po.baseInfo.OfficeDistrictPo;
+import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.baseInfo.OfficeDistrictService;
 import com.hdc.service.service.dubbo.APermissionService;
 import org.apache.dubbo.config.annotation.DubboService;
@@ -28,6 +29,7 @@ public class OfficeDistrictDubboService implements IOfficeDistrictDubboService {
      * @param request
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.office-district.edit")
     public DataResult<Boolean> addOfficeDistrict(AddOrUpdateOfficeDistrictRequest request) {
         return DataResult.Success(officeDistrictService.addOfficeDistrict(request));
     }
@@ -38,6 +40,7 @@ public class OfficeDistrictDubboService implements IOfficeDistrictDubboService {
      * @param request
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.office-district.edit")
     public DataResult<Boolean> updateOfficeDistrict(AddOrUpdateOfficeDistrictRequest request) {
         return DataResult.Success(officeDistrictService.updateOfficeDistrict(request));
     }
@@ -48,6 +51,7 @@ public class OfficeDistrictDubboService implements IOfficeDistrictDubboService {
      * @param request
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.office-district.edit")
     public DataResult<Boolean> deleteOfficeDistrict(DeleteOfficeDistrictRequest request) {
         return DataResult.Success(officeDistrictService.deleteOfficeDistrict(request));
     }

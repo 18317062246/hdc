@@ -1,11 +1,10 @@
 package com.hdc.service.controller.baseInfo;
 
 import com.hdc.entity.dto.DataResult;
-import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.line.*;
 import com.hdc.entity.po.baseInfo.LinePo;
+import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.baseInfo.LineService;
-import com.hdc.service.service.dubbo.APermissionService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -29,8 +28,6 @@ public class LineController {
 
     @Autowired
     private LineService lineService;
-    @Autowired
-    private APermissionService aPermissionService;
 
     /**
      * 根据地铁线ID查找地铁线
@@ -48,10 +45,8 @@ public class LineController {
     @ApiOperation(value = "添加地铁线")
     @PostMapping("addLine")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.geographical-route.edit")
     public DataResult<Integer> addLine(@RequestBody AddLineRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.geographical-route.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(lineService.addLine(request));
     }
 
@@ -61,10 +56,8 @@ public class LineController {
     @ApiOperation(value = "根据ID更新地铁线信息")
     @PostMapping("updateLine")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.geographical-route.edit")
     public DataResult<Integer> updateLine(@RequestBody UpdateLineRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.geographical-route.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(lineService.updateLine(request));
     }
 
@@ -84,10 +77,8 @@ public class LineController {
     @ApiOperation(value = "根据地铁线ID列表批量删除地铁线")
     @PostMapping("batchDeleteLine")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.geographical-route.edit")
     public DataResult<Integer> batchDeleteLine(@RequestBody BatchDeleteLineRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.sys-dictionary.geographical-route.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(lineService.batchDeleteLine(request));
     }
 

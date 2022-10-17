@@ -251,15 +251,21 @@
 </script>
 
 <%--批量新增栋座--%>
+<script type="text/x-jquery-tmpl" class="batchAddBuildingBuildingTypeTmpl">
+    {{each(i,buildingType) data}} <input type="radio" name="buildingType" {{if i==0}}checked{{/if}} lay-filter="buildingType" value="{{= buildingType.enumItemID}}" title="{{= buildingType.enumItemName}}"> {{/each}}
+</script>
 <script type="text/x-jquery-tmpl" class="batchAddBuildingHtmlContentTmpl">
 <form class="layui-form layui-form-pane" action="">
     <div class="batchAddBuildingContentTop">
         <div class="contentTop-one">
             <div class="layui-form-item">
                 <label class="layui-form-label borderNone">栋座类型</label>
-                <input type="radio" name="buildingType" lay-filter="buildingType" value="214" title="住宅" checked>
-                <input type="radio" name="buildingType" lay-filter="buildingType" value="212" title="写字楼">
-                <input type="radio" name="buildingType" lay-filter="buildingType" value="261" title="商铺">
+                <div class='flexStyle batchAddBuildingBuildingTypeHtml'>
+<%--                    <input type="radio" name="buildingType" lay-filter="buildingType" value="214" title="住宅" checked>
+                    <input type="radio" name="buildingType" lay-filter="buildingType" value="212" title="写字楼">
+                    <input type="radio" name="buildingType" lay-filter="buildingType" value="261" title="商铺">--%>
+                </div>
+
             </div>
         </div>
 
@@ -464,7 +470,7 @@
                     </script>
 
 
-<script type="text/x-jquery-tmpl" id="tdEstateFrameBuildingInfoTmpl" length="11">
+<script type="text/x-jquery-tmpl" id="tdEstateFrameBuildingInfoTmpl" length="12">
                     <tr buildingid="{{= buildingID}}" buildingName="{{= buildingName}}">
                         <td class="checkFirst">
                                     <input type="checkbox" name="cbxChooseEstateFrameBuilding" lay-skin="primary" buildingName="{{= buildingName}}" buildingid="{{= buildingID}}" class="cbxChooseEstateFrameBuilding" " lay-filter="cbxChooseEstateFrameBuilding">

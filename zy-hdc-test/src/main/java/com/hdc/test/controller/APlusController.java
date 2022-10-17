@@ -43,7 +43,6 @@ public class APlusController {
     private IThirdBusinessDubboService iThirdBusinessDubboService;
     @RequestMapping("/navigation")
     public void navigation() {
-
         AplusDataResult<List<NavigationResponse>> result = iThirdBusinessDubboService.getNavigationForAplus();
         System.out.println("返回结果：" + result.getCode());
     }
@@ -116,4 +115,9 @@ public class APlusController {
         System.out.println("返回结果：" + JSON.toJSONString(dataResult.getResult()));
     }
 
+    @RequestMapping("/loginForAplus")
+    public void loginForAplus() {
+        AplusDataResult<Boolean> result = iThirdBusinessDubboService.loginForAplus();
+        System.out.println("返回结果：" + JSON.toJSONString(result));
+    }
 }

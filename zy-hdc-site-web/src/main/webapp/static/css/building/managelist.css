@@ -1357,7 +1357,8 @@ body {
 }
 .nowarp {
     display: flex;
-    width: 110px !important;
+    width: 53px !important;
+    margin: 0 auto;
 }
 .nowarp div {
     margin-right: 20px;

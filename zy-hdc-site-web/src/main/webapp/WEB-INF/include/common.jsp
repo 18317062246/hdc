@@ -19,6 +19,7 @@
     <script type="text/javascript" src="/static/js/common.base.js"></script>
     <link rel="stylesheet" type="text/css" href="/static/css/common.base.css" />
     <script type="text/javascript" src="/static/js/module/locationSelect.js"></script>
+    <script type="text/javascript" src="/static/js/module/pagelist.js"></script>
     <script type="text/javascript" src="/static/js/module/layverify.js"></script>
     <script type="text/javascript" src="/static/js/module/verifypermissions.js"></script>
     <link href="/static/lib/sumoselect/sumoselect.min.css" rel="stylesheet" />

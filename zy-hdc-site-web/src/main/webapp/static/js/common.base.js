@@ -48,6 +48,45 @@ var jumpcheck = function (first, data,querycallback,rendercallback) {
     }
 }
 
+/*var queryrender= function (data,jumpCallback) {
+    var laypage = layui.laypage;
+    layui.use(['laypage'], function () {
+        laypage.render({
+            elem: 'page' //注意，这里的 test1 是 ID，不用加 # 号
+            , count: data.totalCount //数据总数，从服务端得到
+            , limit: pageSize
+            , last: '末页'
+            , curr: pageIndex
+            , first: '首页'
+            , prev: '上一页'
+            , next: '下一页'
+            , limits:[10,20, 30, 40, 50]
+            , layout:['count','limit','prev', 'page', 'next','skip']
+            , jump: function (obj, first) {
+                jumpCallback(obj, first, data);
+            }
+        });
+    });
+}
+
+var jump=function (obj, first, data) {
+    pageIndex = obj.curr;
+    pageSize = obj.limit
+    query(data, first, function (data) {
+        $(tdHtmlName).empty();
+        if (data.data.length > 0) {
+            $(tdTmplName).tmpl(data.data).appendTo(tdHtmlName);
+        } else {
+            var notHtml = "<tr><td align='center' colspan=" + ($(tdTmplName).attr("length")) + ">暂无数据</td></tr>";
+            $(notHtml).appendTo(tdHtmlName);
+        }
+        layui.use('form', function () {
+            var form = layui.form;
+            form.render("checkbox");
+        });
+        jumpcheck(first, data,query,queryrender);
+    });
+}*/
 
 var importExcel=function (obj, convert, callback) {
     var files = obj.pushFile()
@@ -397,7 +436,7 @@ var bindEstateName=function(obj,isBigEstate,estates,max,type,tags) {
         //laceholderOption: "first",
         placeholder: '请输入楼盘名称',
         allowClear: true,
-        tags: tags==null?false:true,
+        //tags: tags==null?false:true,
 /*        createTag: function (params) {
             /!*            // Don't offset to create a tag if there is no @ symbol
                         if (params.term.indexOf('@') === -1) {

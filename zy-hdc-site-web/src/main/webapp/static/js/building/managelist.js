@@ -1,10 +1,19 @@
-var isFirstRoomList = true;
+
 var pageIndex = 1;
 var pageSize = 20;
 var tempTotalCount = -1;
 var radioIndex = 0
 var deleteflag=false;
 var bigestateID ;
+
+var pageEstateFrameBuildingInfoList=new pagelist({
+    "tdHtmlName": "#tdEstateFrameBuildingInfo",
+    "tdTmplName": "#tdEstateFrameBuildingInfoTmpl",
+    "url": "/building/info/list",
+    "data": {
+        "estateID": getQueryString("estateID")
+    }
+});
 $(function () {
     verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
 
@@ -27,7 +36,8 @@ $(function () {
         renderEstateFrameDetail(data);
     });
 
-    queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+    pageEstateFrameBuildingInfoList.query()
+    //queryEstateFrameBuildingInfoList(null, null, queryrender);
 
     //批量锁定栋座
     $("body").on("click", "#batchLockBuilding", function (e) {
@@ -36,7 +46,8 @@ $(function () {
             return parseInt(item.attr("buildingID"));
         }, function (ids, callback) {
             ajaxDataResult($, "/building/batchlock", {"buildingIds": ids,"denyAdd": true,"denyDelete": true}, function (data) {
-                queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                pageEstateFrameBuildingInfoList.query()
+                //queryEstateFrameBuildingInfoList(null, null, queryrender);
                 callback();
             })
         })
@@ -49,7 +60,8 @@ $(function () {
             return parseInt(item.attr("buildingID"));
         }, function (ids, callback) {
             ajaxDataResult($, "/building/batchlock", {"buildingIds": ids,"denyAdd": false,"denyDelete": false}, function (data) {
-                queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                pageEstateFrameBuildingInfoList.query()
+                //queryEstateFrameBuildingInfoList(null, null, queryrender);
                 callback();
             })
         })
@@ -97,7 +109,8 @@ $(function () {
                         "denyAdd":data.field["cbxDenyAdd"]=='on'?true:false,
                         "denyDelete":data.field["cbxDenyDelete"]=='on'?true:false}, function (data) {
                         callback();
-                        queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                        pageEstateFrameBuildingInfoList.query()
+                        // queryEstateFrameBuildingInfoList(null, null, queryrender);
                         layer.close(index);
                     })
                 })
@@ -1112,7 +1125,8 @@ $(function () {
         }, function (ids, callback) {
             ajaxDataResult($, "/building/delete", {"ids": ids}, function (data) {
                 callback();
-                queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                pageEstateFrameBuildingInfoList.queryWrap(true)
+                //queryEstateFrameBuildingInfoList(null, null, queryrender);
                 console.log(11111)
             })
         })
@@ -1168,6 +1182,20 @@ $(function () {
                 layer.close(indexBatchAddBuildingHtml);
             })
 
+
+            var batchAddBuildingBuildingTypeHtml = $(".batchAddBuildingBuildingTypeHtml");
+            queryBuildingType(function (data) {
+                var obj={"data": data.data};
+                $(data.data).each(function (i, e) {
+                    if(e.enumItemName=="车位"){
+                        data.data.splice(i,1)
+                    }
+                });
+
+                console.log(123,obj)
+                batchAddBuildingBuildingTypeHtml.append($(".batchAddBuildingBuildingTypeTmpl").tmpl(obj));
+            },false)
+
             bindSelectStairType("stairType");
             bindSelectBuildingNoSuffix("buildingNamePostfix");
 
@@ -1206,7 +1234,8 @@ $(function () {
                             "model": data.field
                         }, function (data) {
                             callback(data);
-                            queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                            pageEstateFrameBuildingInfoList.query()
+                            //queryEstateFrameBuildingInfoList(null, null, queryrender);
                             layer.close(indexBatchAddBuildingHtml);
                         })
                     })
@@ -1259,7 +1288,8 @@ $(function () {
                     buttonConfirmAjax($("#saveAddBuildingHtml"), function (callback) {
                         ajaxDataResult($, "/building/detail/edit", field, function (data) {
                             callback(data);
-                            queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                            pageEstateFrameBuildingInfoList.queryWrap(null,false)
+                            //queryEstateFrameBuildingInfoList(null, null, queryrender);
                             layer.close(index);
                             layer.close(index2);
                         })
@@ -1290,7 +1320,8 @@ $(function () {
                         buttonConfirmAjax($("#saveAddBuildingHtml"), function (callback) {
                             ajaxDataResult($, "/building/detail/edit", field, function (data) {
                                 callback(data);
-                                queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                                pageEstateFrameBuildingInfoList.queryWrap(null,false)
+                                //queryEstateFrameBuildingInfoList(null, null, queryrender);
                                 layer.close(index);
                                 layer.close(index2);
                             })
@@ -1367,7 +1398,12 @@ $(function () {
 
                     ajaxDataResult($, "/building/detail/edit", list, function (data) {
                         callback(data);
-                        queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+
+
+                        pageEstateFrameBuildingInfoList.query()
+
+                        //queryEstateFrameBuildingInfoList(null,null,pagelist.render)
+                        //queryEstateFrameBuildingInfoList(null, null, queryrender);
                         layer.close(index);
                     })
 
@@ -1886,7 +1922,8 @@ var mergebuilding=function (e) {
             console.log(request)
             ajaxDataResult($,"/building/merge",request,function (data) {
                 callback();
-                queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                pageEstateFrameBuildingInfoList.query()
+                //queryEstateFrameBuildingInfoList(null, null, queryrender);
                 layer.close(index);
             })
         })
@@ -1937,7 +1974,8 @@ var transferbuilding=function (e) {
                 "targetEstateId": parseInt(values)
             },function (data) {
                 callback();
-                queryEstateFrameBuildingInfoList(null, null, renderEstateFrameBuildingInfoList);
+                pageEstateFrameBuildingInfoList.query()
+                //queryEstateFrameBuildingInfoList(null, null, queryrender);
                 layer.close(index);
             })
         })
@@ -2065,11 +2103,11 @@ var renderEstateFrameDetail = function (data) {
 //楼盘框架详情
 
 
-//栋座列表
+/*//栋座列表
 var queryEstateFrameBuildingInfoList = function (data, first, callback) {
     var estateID = getQueryString("estateID");
     if (first == true) {
-        callback(data);
+        callback(data,jump);
     } else {
         console.log("first " + first);
         var $ = layui.jquery;
@@ -2078,46 +2116,15 @@ var queryEstateFrameBuildingInfoList = function (data, first, callback) {
             "pageSize": pageSize,
             "estateID": estateID
         }, function (data) {
-            callback(data);
+            callback(data,jump);
         })
     }
 }
-var renderEstateFrameBuildingInfoList = function (data) {
-    var laypage = layui.laypage;
-    layui.use(['laypage'], function () {
-        laypage.render({
-            elem: 'page' //注意，这里的 test1 是 ID，不用加 # 号
-            , count: data.totalCount //数据总数，从服务端得到
-            , limit: pageSize
-            , last: '末页'
-            , curr: pageIndex
-            , first: '首页'
-            , prev: '上一页'
-            , next: '下一页'
-            , limits:[20, 30, 40, 50]
-            , layout:['count','limit','prev', 'page', 'next','skip']
-            , jump: function (obj, first) {
-                jumpEstateFrameBuildingInfoList(obj, first, data);
-            }
-        });
-    });
-}
-var jumpEstateFrameBuildingInfoList = function (obj, first, data) {
-    pageIndex = obj.curr;
-    pageSize = obj.limit
-    queryEstateFrameBuildingInfoList(data, first, function (data) {
-        if (data.data.length > 0) {
-            $("#tdEstateFrameBuildingInfo").empty();
-            $("#tdEstateFrameBuildingInfoTmpl").tmpl(data.data).appendTo("#tdEstateFrameBuildingInfo");
-        } else {
-            var notHtml = "<tr><td align='center' colspan=" + ($("#tdEstateFrameBuildingInfoTmpl").attr("length")) + ">暂无数据</td></tr>";
-            $(notHtml).appendTo("#tdEstateFrameBuildingInfo");
-        }
-        layui.use('form', function () {
-            var form = layui.form;
-            form.render("checkbox");
-        });
-        jumpcheck(first, data,queryEstateFrameBuildingInfoList,renderEstateFrameBuildingInfoList);
-    });
-}
+
+var tdHtmlName="#tdEstateFrameBuildingInfo"
+var tdTmplName="#tdEstateFrameBuildingInfoTmpl"
+var query=queryEstateFrameBuildingInfoList;*/
+
+
+
 //栋座列表

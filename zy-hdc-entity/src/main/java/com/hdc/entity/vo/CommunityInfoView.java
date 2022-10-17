@@ -61,9 +61,7 @@ public class CommunityInfoView {
      * 是否锁定
      **/
     public String isLock;
-    /**
-     * 总户数
-     */
+
     private Integer propertyNumber;
 
 
@@ -89,8 +87,8 @@ public class CommunityInfoView {
     private Integer estateNum;
 
     /**
-     * 房间数量
-     **/
+     * 总户数
+     */
     private Integer houseNum;
 
     public Integer districtID;

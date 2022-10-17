@@ -2,11 +2,10 @@ package com.hdc.service.controller.baseInfo;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
-import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.store.*;
 import com.hdc.entity.po.baseInfo.StorePo;
+import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.baseInfo.StoreService;
-import com.hdc.service.service.dubbo.APermissionService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -28,8 +27,6 @@ public class StoreController {
 
     @Autowired
     private StoreService storeService;
-    @Autowired
-    private APermissionService aPermissionService;
 
     /**
      * 门店搜索
@@ -37,10 +34,8 @@ public class StoreController {
     @ApiOperation(value = "门店搜索")
     @PostMapping("searchStore")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "nav.hdc.store.manager")
     public DataResult<PageInfo<StorePo>> searchStore(@RequestBody SearchStoreRequest request) {
-        if (aPermissionService.verifyPermissions("nav.hdc.store.manager") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(storeService.searchStore(request));
     }
 
@@ -60,10 +55,8 @@ public class StoreController {
     @ApiOperation(value = "根据门店id删除门店信息")
     @PostMapping("deleteStore")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "nav.hdc.store.manager.edit")
     public DataResult<Integer> deleteStore(@RequestBody DeleteStoreRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.store.manager.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(storeService.deleteStore(request));
     }
 
@@ -74,10 +67,8 @@ public class StoreController {
     @ApiOperation(value = "添加门店信息")
     @PostMapping("addStore")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "nav.hdc.store.manager.edit")
     public DataResult<Integer> addStore(@RequestBody AddStoreRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.store.manager.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(storeService.addStore(request));
     }
 
@@ -87,10 +78,8 @@ public class StoreController {
     @ApiOperation(value = "修改门店信息")
     @PostMapping("updateStore")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "nav.hdc.store.manager.edit")
     public DataResult<Integer> updateStore(@RequestBody UpdateStoreRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.store.manager.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(storeService.updateStore(request));
     }
 
@@ -101,10 +90,8 @@ public class StoreController {
     @ApiOperation(value = "根据id查找门店信息")
     @PostMapping("getStoreById")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "nav.hdc.store.manager")
     public DataResult<StorePo> getStoreById(@RequestBody GetStoreByIdRequest request) {
-        if (aPermissionService.verifyPermissions("nav.hdc.store.manager") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(storeService.getStoreById(request));
     }
 }

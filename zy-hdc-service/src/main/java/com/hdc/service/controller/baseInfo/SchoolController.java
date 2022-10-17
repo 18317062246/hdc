@@ -2,12 +2,12 @@ package com.hdc.service.controller.baseInfo;
 
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.DataResult;
-import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.school.*;
 import com.hdc.entity.po.estate.EstateSchoolPo;
 import com.hdc.entity.po.school.SchoolPo;
 import com.hdc.entity.po.school.SchoolAdmissionsPo;
 import com.hdc.entity.po.school.SchoolImagePo;
+import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.baseInfo.SchoolService;
 import com.hdc.service.service.dubbo.APermissionService;
 import io.swagger.annotations.Api;
@@ -41,11 +41,8 @@ public class SchoolController {
     @ApiOperation(value = "根据学校id查找学校信息")
     @PostMapping("getSchoolById")
     @ResponseBody
-    public DataResult<SchoolPo> getSchoolById(@RequestBody GetSchoolByIdRequest request)
-    {
-        if (aPermissionService.verifyPermissions("nav.hdc.school.manager") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
+    @VerifyAPlusPermissions(code = "nav.hdc.school.manager")
+    public DataResult<SchoolPo> getSchoolById(@RequestBody GetSchoolByIdRequest request) {
         return DataResult.Success(schoolService.getSchoolById(request));
     }
 
@@ -55,10 +52,8 @@ public class SchoolController {
     @ApiOperation(value = "添加学校信息")
     @PostMapping("addSchool")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.school.manager.edit")
     public DataResult<Boolean> addSchool(@RequestBody AddSchoolRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.school.manager.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(schoolService.addSchool(request));
     }
 
@@ -68,10 +63,8 @@ public class SchoolController {
     @ApiOperation(value = "更新学校信息u")
     @PostMapping("updateSchool")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.school.manager.edit")
     public DataResult<Boolean> updateSchool(@RequestBody UpdateSchoolRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.school.manager.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(schoolService.updateSchool(request));
     }
 
@@ -81,10 +74,8 @@ public class SchoolController {
     @ApiOperation(value = "搜索学校")
     @PostMapping("searchSchool")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.school.manager")
     public DataResult<PageInfo<SchoolPo>> searchSchool(@RequestBody SearchSchoolRequest request) {
-        if (aPermissionService.verifyPermissions("nav.hdc.school.manager") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(schoolService.searchSchool(request));
     }
 
@@ -94,10 +85,8 @@ public class SchoolController {
     @ApiOperation(value = "根据学校id列表批量删除学校")
     @PostMapping("batchDeleteSchool")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.school.manager.edit")
     public DataResult<Boolean> batchDeleteSchool(@RequestBody BatchDeleteSchoolRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.school.manager.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(schoolService.batchDeleteSchool(request));
     }
 
@@ -128,10 +117,8 @@ public class SchoolController {
     @ApiOperation(value = "新增或更新学校图片")
     @PostMapping("addOrUpdateSchoolImage")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.school.manager.edit")
     public DataResult<Boolean> addOrUpdateSchoolImage(@RequestBody AddOrUpdateSchoolImageRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.school.manager.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(schoolService.addOrUpdateSchoolImage(request));
     }
 
@@ -172,10 +159,8 @@ public class SchoolController {
     @ApiOperation(value = "新增招生简章")
     @PostMapping("addSchoolAdmissions")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.school.manager.edit")
     public DataResult<Boolean> addSchoolAdmissions(@RequestBody AddSchoolAdmissionsRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.school.manager.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(schoolService.addSchoolAdmissions(request));
     }
 
@@ -185,11 +170,8 @@ public class SchoolController {
     @ApiOperation(value = "更新招生简章")
     @PostMapping("updateSchoolAdmissions")
     @ResponseBody
-    public DataResult<Boolean> updateSchoolAdmissions(@RequestBody UpdateSchoolAdmissionsRequest request)
-    {
-        if (aPermissionService.verifyPermissions("hdc.school.manager.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
+    @VerifyAPlusPermissions(code = "hdc.school.manager.edit")
+    public DataResult<Boolean> updateSchoolAdmissions(@RequestBody UpdateSchoolAdmissionsRequest request) {
         return DataResult.Success(schoolService.updateSchoolAdmissions(request));
     }
 
@@ -199,10 +181,8 @@ public class SchoolController {
     @ApiOperation(value = "根据ID删除招生简章")
     @PostMapping("deleteSchoolAdmissions")
     @ResponseBody
+    @VerifyAPlusPermissions(code = "hdc.school.manager.edit")
     public DataResult<Boolean> deleteSchoolAdmissions(@RequestBody DeleteSchoolAdmissionsRequest request) {
-        if (aPermissionService.verifyPermissions("hdc.school.manager.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         return DataResult.Success(schoolService.deleteSchoolAdmissions(request));
     }
 

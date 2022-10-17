@@ -1,17 +1,17 @@
-
+var locationSelect2 = new LocationSelect2(false);
 $(function () {
     verifypermissions.verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限");
     bindPropertyUsage($(".propertyUsage"));
     bindDate("#completeYear");
-    locationSelect.infoInit()
+    //locationSelect.infoInit()
     var estateID = getQueryString("estateID");
     if (estateID != null) {
         queryCommunityDetail(estateID, function (data) {
             renderCommunityDetail(data);
         });
     } else {
-
-        locationSelect.bindCity(false);
+        locationSelect2.bindCity(false);
+        //locationSelect.bindCity(false);
         //bindEstate($(".estateSumo"),false,null,100);
         bindEstate2($(".estateSumo2"),false,null,100,1);
     }
@@ -81,8 +81,8 @@ $(function () {
             })
             return false;
         })
-
-        locationSelect.listen()
+        locationSelect2.listen()
+        //locationSelect.listen()
     });
 })
 var plusEstateAlias=function () {
@@ -135,7 +135,8 @@ var renderCommunityDetail = function (data) {
     $("#completeYear").val(data.result.completeYear);
 
     $("#landNumber").val(data.result.landNumber);
-    locationSelect.render(data.result)
+    locationSelect2.render(data.result)
+    //locationSelect.render(data.result)
 
     bindPropertyUsageValue($(".propertyUsage"),data);
     //bindEstate($(".estateSumo"),false, data.result.subEstateIds,100);

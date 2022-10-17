@@ -21,9 +21,6 @@ public class DistrictDubboService  implements IDistrictDubboService {
     @Autowired
     private DistrictService districtService;
 
-    @Autowired
-    private APermissionService aPermissionService;
-
     /**
      * 根据行政区ID查找行政区
      */

@@ -5,6 +5,7 @@ import com.hdc.dubbo.impl.baseinfo.IShopDistrictDubboService;
 import com.hdc.entity.dto.DataResult;
 import com.hdc.entity.dto.request.shopDistrict.*;
 import com.hdc.entity.po.baseInfo.ShopDistrictPo;
+import com.hdc.service.handler.VerifyAPlusPermissions;
 import com.hdc.service.service.baseInfo.ShopDistrictService;
 import com.hdc.service.service.dubbo.APermissionService;
 import org.apache.dubbo.config.annotation.DubboService;
@@ -26,6 +27,7 @@ public class ShopDistrictDubboService implements IShopDistrictDubboService {
      * @param request
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.shop-district.edit")
     public DataResult<Boolean> addShopDistrict(AddOrUpdateShopDistrictRequest request) {
         return DataResult.Success(shopDistrictService.addShopDistrict(request));
     }
@@ -36,6 +38,7 @@ public class ShopDistrictDubboService implements IShopDistrictDubboService {
      * @param request
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.shop-district.edit")
     public DataResult<Boolean> updateShopDistrict(AddOrUpdateShopDistrictRequest request) {
         return DataResult.Success(shopDistrictService.updateShopDistrict(request));
     }
@@ -46,6 +49,7 @@ public class ShopDistrictDubboService implements IShopDistrictDubboService {
      * @param request
      */
     @Override
+    @VerifyAPlusPermissions(code = "hdc.sys-dictionary.shop-district.edit")
     public DataResult<Boolean> deleteShopDistrict(DeleteShopDistrictRequest request) {
         return DataResult.Success(shopDistrictService.deleteShopDistrict(request));
     }
