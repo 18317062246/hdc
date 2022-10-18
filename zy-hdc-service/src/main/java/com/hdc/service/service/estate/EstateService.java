@@ -304,15 +304,15 @@ public class EstateService {
         }
         if (!StringUtils.isEmpty(logDetail2)) {
             operationLogService.insert(functionModuleEnum
-                    , OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Lock, logDetail2);
+                    , OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Change, logDetail2);
         }
         if (!StringUtils.isEmpty(logDetail3)) {
             operationLogService.insert(functionModuleEnum
-                    , OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Unlock, logDetail3);
+                    , OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Change, logDetail3);
         }
         if(StringUtils.isNotBlank(stationLog.toString())){
             operationLogService.insert(functionModuleEnum
-                    , OperationItemEnum.Station, OpertionTypeEnum.Edit, String.format("楼盘%s--%s-%s:",estate.getEstateCode(), estate.getEstateName(),stationLog.toString()));
+                    , OperationItemEnum.Station, OpertionTypeEnum.Change, String.format("楼盘%s--%s-%s:",estate.getEstateCode(), estate.getEstateName(),stationLog.toString()));
         }
         if (request.getModel().getUplinkInfo() != null) {
             request.getModel().getUplinkInfo().setEstateID(estate.getEstateID());
@@ -484,7 +484,7 @@ public class EstateService {
         });
         Integer result = estateDao.transferEstate(request.getIds(), request.getGscopeID());
         if (result > 0) {
-            operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Estate, OpertionTypeEnum.Transfer, logList);
+            operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Estate, OpertionTypeEnum.Change, logList);
 
         }
         return result > 0;
@@ -900,7 +900,7 @@ public class EstateService {
             List<String> logDetail = estateDao.importEstate(request.getEstatePos());
             //写日志
             if (logDetail.size() > 0) {
-                operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImportInfo, OpertionTypeEnum.Import, logDetail);
+                operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImportInfo, OpertionTypeEnum.Change, logDetail);
             }
         }
         result.setResult(true);
@@ -927,7 +927,7 @@ public class EstateService {
             });
             //写日志
             operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.SchoolInfo,
-                    OpertionTypeEnum.Edit, String.format("编辑楼盘学校。<br/> 楼盘ID： %s<br/>学校ID： %s", request.getEstateId(), schoolIds.toString()));
+                    OpertionTypeEnum.Change, String.format("编辑楼盘学校。<br/> 楼盘ID： %s<br/>学校ID： %s", request.getEstateId(), schoolIds.toString()));
 
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());
@@ -955,7 +955,7 @@ public class EstateService {
 
             //写日志
             operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.SchoolInfo,
-                    OpertionTypeEnum.Edit, String.format("楼盘ID %s,进行了新增对口学校。<br/>学校I：D %s<br/>", request.getEstateId(), schoolIds.toString()));
+                    OpertionTypeEnum.Change, String.format("楼盘ID %s,进行了新增对口学校。<br/>学校I：D %s<br/>", request.getEstateId(), schoolIds.toString()));
 
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());
@@ -1077,7 +1077,7 @@ public class EstateService {
 
         } else {
             result = estateDao.addEstateAdvantage(request.getEstateId(), request.getEstateAdvantage());
-            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateAdvantage, OpertionTypeEnum.Edit, String.format("修改楼盘优势 %s", request.getEstateId()));
+            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateAdvantage, OpertionTypeEnum.Change, String.format("修改楼盘优势 %s", request.getEstateId()));
         }
         return result > 0;
     }

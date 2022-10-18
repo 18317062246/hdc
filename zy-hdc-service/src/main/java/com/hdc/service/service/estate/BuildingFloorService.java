@@ -119,7 +119,7 @@ public class BuildingFloorService {
             operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildingFloor, OpertionTypeEnum.Add, logAddList);
         }
         if (logEditList.size() > 0) {
-            operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildingFloor, OpertionTypeEnum.Edit, logEditList);
+            operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildingFloor, OpertionTypeEnum.Change, logEditList);
         }
         return true;
     }
@@ -206,7 +206,7 @@ public class BuildingFloorService {
             Integer result = buildingFloorDao.updateById(request.getModel());
 
             String logDetail = compareUtils.compare(oldBuildingFloor, request.getModel(),null);
-            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildingFloor, OpertionTypeEnum.Edit,
+            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildingFloor, OpertionTypeEnum.Change,
                     String.format("栋座ID %s 楼层ID%s 楼层名称 %s修改:<br/> %s", request.getModel().getBuildingID(), request.getModel().getFloorID(), request.getModel().getFloorName(),logDetail));
 
         } catch (Exception ex) {

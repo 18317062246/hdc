@@ -418,7 +418,7 @@ public class BuildingService {
             logList.add(String.format("转移%s-%s-%s到%s-%s<br/>", originEstate.getEstateCode(), originEstate.getEstateName(), x.getBuildingName(), targetEstate.getEstateCode(), targetEstate.getEstateName()));
         });
         Integer result = buildingDao.batchTransferBuilding(request.getBuildingIds(), originEstateId, request.getTargetEstateId());
-        operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Transfer, logList);
+        operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logList);
         return result > -1;
     }
 
@@ -487,7 +487,7 @@ public class BuildingService {
             logList.add(logDetail);
         }
         Integer result = buildingDao.batchMergeBuilding(request.getOriginBuildingIds(), request.getTargetBuildingIds(), request.getOriginEstateId(), request.getTargetEstateId());
-        operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Merge, logList);
+        operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logList);
         return true;
     }
 
@@ -533,9 +533,9 @@ public class BuildingService {
 
         Integer result = buildingDao.batchSetLockBuilding(batchLockBuildingPo);
         if (isBan) {
-            operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Lock, logList);
+            operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logList);
         } else {
-            operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Unlock, logList);
+            operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logList);
         }
         return result > -1;
     }
