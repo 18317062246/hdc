@@ -951,3 +951,6 @@ ALTER TABLE [dbo].[ORM_House_HouseTypeImg] ADD IsFromAplus  bit default(0) not N
 create index INDEX_HouseTypePrimary on [dbo].[EST_HouseTypeImg](HouseTypePrimary);
 --添加户型图多张所需ID
 ALTER PROC [dbo].[SP_GetBatchID]
+
+--板块增加地图坐标围栏
+ALTER TABLE [dbo].[GEO_Gscope] ADD [MapPoints] [nvarchar](max) NULL

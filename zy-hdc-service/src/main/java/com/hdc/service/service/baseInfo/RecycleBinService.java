@@ -58,7 +58,7 @@ public class RecycleBinService {
             throw new RuntimeException(ResultCode.RecycleBinIdListEmpty.getCode().toString());
         }
         Integer integer = recycleBinDao.batchRestoreHouse(request.getHouseIdList().stream().distinct().collect(Collectors.toList()));
-        operationLogService.insert(FunctionModuleEnum.RecycleBin, OperationItemEnum.RecoveryEstate, OpertionTypeEnum.Recovery, "恢复ID:"+request.getHouseIdList());
+        operationLogService.insert(FunctionModuleEnum.RecycleBin, OperationItemEnum.RecoveryEstate, OpertionTypeEnum.Change, "恢复ID:"+request.getHouseIdList());
         return integer;
     }
 
