@@ -423,9 +423,9 @@ public class HouseService {
             throw new RuntimeException(ResultCode.BuildingNotFound.getCode().toString());
         }
 
-/*        if(building.getDenyAdd()!=null&&building.getDenyAdd()){
+        if(building.getDenyAdd()!=null&&building.getDenyAdd()){
             throw new RuntimeException(ResultCode.HouseFloorDenyAdd.getCode().toString());
-        }*/
+        }
 
         //车位验证
         List<EnumItemPo> filterCheWeiEnum = listEnumItem.stream().filter(x -> x.getItemName().equals(StringConstants.CHE_WEI)).collect(Collectors.toList())
@@ -604,6 +604,11 @@ public class HouseService {
         if (building == null) {
             throw new RuntimeException(ResultCode.BuildingNotFound.getCode().toString());
         }
+
+        if(building.getDenyDelete()!=null&&building.getDenyDelete()){
+            throw new RuntimeException(ResultCode.HouseFloorDenyDelete.getCode().toString());
+        }
+
         if (estate.getMarketLevel() != null && Objects.equals(estate.getMarketLevel(), MarketLevelEnum.XinFang.getValue())) {
             List<String> houseCodes = houseDao.isContractProperty(request.getIds(), null);
             if (!CollectionUtils.isEmpty(houseCodes)) {
