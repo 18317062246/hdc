@@ -6,9 +6,12 @@ import com.hdc.entity.dto.request.gscope.*;
 import com.hdc.entity.enums.FunctionModuleEnum;
 import com.hdc.entity.enums.OperationItemEnum;
 import com.hdc.entity.enums.OpertionTypeEnum;
+import com.hdc.entity.po.baseInfo.DistrictPo;
 import com.hdc.entity.po.baseInfo.GscopePo;
 import com.hdc.entity.po.criteria.GscopeCriteria;
+import com.hdc.service.dao.baseInfo.DistrictDao;
 import com.hdc.service.dao.baseInfo.GscopeDao;
+import com.hdc.utils.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,6 +28,8 @@ public class GscopeService {
     GscopeDao gscopeDao;
     @Autowired
     OperationLogService operationLogService;
+    @Autowired
+    private DistrictDao districtDao;
     /**
      * 增加板块
      */
@@ -114,7 +119,21 @@ public class GscopeService {
             throw new RuntimeException(ResultCode.GscopeExists.getCode().toString());
         }
         Integer integer = gscopeDao.updateById(request.getModel());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Gscope, OpertionTypeEnum.Change, String.format("板块名称：%s→%s", gscopeInDb.getGscopeName(), request.getModel().getGscopeName()));
+        StringBuilder logDetailBuilder = new StringBuilder();
+        if(!gscopeInDb.getGscopeName().equals(request.getModel().getGscopeName())){
+            logDetailBuilder.append(String.format("板块名称：%s→%s<br/>", gscopeInDb.getGscopeName(), request.getModel().getGscopeName()));
+        }
+
+        if (!ObjectUtils.comapreInteger(gscopeInDb.getDistrictID(), request.getModel().getDistrictID())) {
+            DistrictPo district = districtDao.getById(gscopeInDb.getDistrictID());
+            DistrictPo newdistrict = districtDao.getById(request.getModel().getDistrictID());
+            if (newdistrict == null) {
+                throw new RuntimeException(ResultCode.DistrictNotFound.getCode().toString());
+            }
+            String districtName = district != null ? district.getDistrictName() : "";
+            logDetailBuilder.append(String.format("行政区名称：%s→%s<br/>", districtName, newdistrict.getDistrictName()));
+        }
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Gscope, OpertionTypeEnum.Change, String.format("板块 %s<br/>%s", gscopeInDb.getGscopeName(),logDetailBuilder.toString()));
         return integer;
     }
 
