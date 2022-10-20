@@ -137,7 +137,7 @@ public class LineService {
 
         Integer deleteLine = lineDao.batchDeleteLine(ids);
         // 保存删除日志
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Delete, String.format("地铁线路批量删除：%s", Joiner.on(",").join(lineNameList)));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Delete, String.format("地铁线路删除：%s", Joiner.on(",").join(lineNameList)));
         return deleteLine;
 
     }
