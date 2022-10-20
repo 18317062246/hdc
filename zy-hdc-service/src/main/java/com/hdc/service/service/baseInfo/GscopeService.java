@@ -133,7 +133,7 @@ public class GscopeService {
             String districtName = district != null ? district.getDistrictName() : "";
             logDetailBuilder.append(String.format("行政区名称：%s→%s<br/>", districtName, newdistrict.getDistrictName()));
         }
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Gscope, OpertionTypeEnum.Change, String.format("板块 %s<br/>%s", gscopeInDb.getGscopeName(),logDetailBuilder.toString()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Gscope, OpertionTypeEnum.Change, String.format("板块%s信息变更<br/>%s", gscopeInDb.getGscopeName(),logDetailBuilder.toString()));
         return integer;
     }
 
