@@ -148,7 +148,6 @@ public class HdcService {
     /**
      * 添加户型实勘图片，关联户型图
      **/
-    @Transactional
     public HdcApiDataResult<Boolean> addHouseTypeImgBySurvey(HdcAddHouseTypeImgBySurveyRequest request) {
         if (StringUtils.isEmpty(request.getHouseKeyId())) {
             return HdcApiDataResult.Fail(0x00000001, "房间标识不能为空！", false);

@@ -65,7 +65,6 @@ public class BuildingFloorService {
     /**
      * 增加楼层动作信息
      */
-    @Transactional
     public Boolean batchAddOrUpdateBuildingFloor(BatchAddOrUpdateBuildingFloorRequest request) {
         if (CollectionUtils.isEmpty(request.getModels())) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());

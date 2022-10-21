@@ -230,7 +230,6 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     /**
      * 替换现有户型图
      */
-    @Transactional
     public Integer batchInsertHouseTypeImg(Integer estateId, List<HouseTypeImgPo> list) {
         List<Long> houseTypeImgs = new ArrayList<>();
         if (!CollectionUtils.isEmpty(list)) {
@@ -346,7 +345,6 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     /**
      * 导入楼盘数据
      */
-    @Transactional
     public List<String> importEstate(List<ImportEstatePo> estatePos) {
         if (CollectionUtils.isEmpty(estatePos)) {
             Throwable throwable = new Throwable("导入楼盘数据为空");

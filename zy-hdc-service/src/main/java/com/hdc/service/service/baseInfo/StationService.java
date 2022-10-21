@@ -59,7 +59,6 @@ public class StationService {
     /**
      * 添加地铁站
      */
-    @Transactional
     public Integer addStation(AddStationRequest request) {
         CheckStationNameRequest checkStationNameRequest = new CheckStationNameRequest();
         checkStationNameRequest.setLineId(request.getModel().getLineID());

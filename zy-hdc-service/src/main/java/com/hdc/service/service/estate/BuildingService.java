@@ -239,7 +239,6 @@ public class BuildingService {
     /**
      * 批量添加栋座
      */
-    @Transactional
     public Boolean batchAddBuilding(BatchAddBuildingRequest request) {
         if (request.getBuildings() == null || request.getBuildings().size() == 0) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());

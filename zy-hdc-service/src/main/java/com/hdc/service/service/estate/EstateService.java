@@ -135,7 +135,6 @@ public class EstateService {
     /**
      * 添加楼盘
      */
-    @Transactional
     public Boolean addEstate(AddEstateRequest request) {
         if (request.getModel() == null || request.getModel().getDistrictID() == 0
                 || request.getModel().getGscopeID() == 0 || request.getModel().getZoneID() == 0

@@ -100,7 +100,6 @@ public class SchoolDao implements IBaseDao<SchoolPo, Integer> {
         return schoolMapper.searchAllByIds(ids);
     }
 
-    @Transactional
     public Boolean addOrUpdateSchoolImage(List<SchoolImagePo> schoolImages) {
         if (CollectionUtils.isEmpty(schoolImages)) {
             return false;

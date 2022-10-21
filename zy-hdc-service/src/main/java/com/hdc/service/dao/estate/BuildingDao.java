@@ -123,7 +123,6 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
     /**
      * 批量添加栋座
      */
-    @Transactional
     public Boolean batchInsertBuilding(List<BuildingPo> list, int propertyUsage) {
         List<EnumItemPo> propertyUsages = new ArrayList<>();
         if (propertyUsage != -999) {
@@ -230,7 +229,6 @@ public class BuildingDao implements IBaseDao<BuildingPo, Long> {
     /**
      * 批量修改栋座学校关联
      */
-    @Transactional
     public Boolean batchUpdateBuildingSchool(List<Long> buildingIds, List<Integer> schoolIds) {
         if (schoolIds == null || schoolIds.size() == 0 || buildingIds == null || buildingIds.size() == 0) {
             return false;
