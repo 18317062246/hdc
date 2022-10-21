@@ -217,7 +217,8 @@
                     latitudes: '',
                     showInWeb: false,
                     showInWebString: '',
-                    sequence: []
+                    sequence: [],
+                    mapPoints: ''
                 },
                 baseInfoForms: [
                     {

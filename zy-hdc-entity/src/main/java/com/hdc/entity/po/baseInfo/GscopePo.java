@@ -72,4 +72,5 @@ public class GscopePo implements Serializable {
     public String userName;
     public String fullPY;
     public String firstPY;
+    public String mapPoints;
 }

@@ -83,6 +83,12 @@
                     {{blockForm.showInWebString}}
                 </el-descriptions-item>
             </el-descriptions>
+            <el-descriptions :column="1" size="mini" border>
+                <el-descriptions-item>
+                    <template slot="label">地图坐标围栏</template>
+                    <el-input type="textarea" v-model="blockForm.mapPoints" disabled></el-input>
+                </el-descriptions-item>
+            </el-descriptions>
         </el-form>
     </el-dialog>
 

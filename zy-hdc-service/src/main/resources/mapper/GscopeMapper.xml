@@ -15,6 +15,7 @@
       ,G.[IsDelete]
       ,G.[CreateTime]
       ,G.[UpdateTime]
+      ,G.[MapPoints]
     </sql>
     <sql id="selectFromGscope">
         SELECT
