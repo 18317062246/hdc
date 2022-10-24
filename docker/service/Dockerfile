@@ -14,9 +14,6 @@ RUN curl -SL ${INSTALL_URL} -o pinpoint-agent.tar.gz \
         && sed -i 's/profiler.collector.ip=127.0.0.1/profiler.collector.ip=10.69.1.126/g' /pinpoint-agent/profiles/release/pinpoint-env.config \
         && sed -i 's/profiler.sampling.rate=20/profiler.sampling.rate=${SAMPLING_RATE}/g' /pinpoint-agent/profiles/release/pinpoint-env.config
 
-RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
-RUN sed -i "s|DEFAULT@SECLEVEL=2|DEFAULT@SECLEVEL=1|g" /etc/ssl/openssl.cnf
-RUN sed -i 's/TLSv1.2/TLSv1.0/g' /etc/ssl/openssl.cnf
 
 ENV appId ""
 ENV APOLLO_META ""
