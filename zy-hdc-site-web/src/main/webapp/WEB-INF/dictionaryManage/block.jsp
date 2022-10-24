@@ -85,7 +85,7 @@
             </el-descriptions>
             <el-descriptions :column="1" size="mini" border>
                 <el-descriptions-item>
-                    <template slot="label">地图坐标围栏</template>
+                    <template slot="label">地图围栏坐标</template>
                     <el-input type="textarea" v-model="blockForm.mapPoints" disabled></el-input>
                 </el-descriptions-item>
             </el-descriptions>
