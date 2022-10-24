@@ -14,6 +14,7 @@ RUN curl -SL ${INSTALL_URL} -o pinpoint-agent.tar.gz \
         && sed -i 's/profiler.collector.ip=127.0.0.1/profiler.collector.ip=10.69.1.126/g' /pinpoint-agent/profiles/release/pinpoint-env.config \
         && sed -i 's/profiler.sampling.rate=20/profiler.sampling.rate=${SAMPLING_RATE}/g' /pinpoint-agent/profiles/release/pinpoint-env.config
 
+
 ENV appId ""
 ENV APOLLO_META ""
 ENV appPort 0
