@@ -131,6 +131,7 @@ public class DubboArgsFilter implements Filter {
                     }
                 }
             } catch (Exception ex) {
+                visitPo.setResponse(ex.getMessage());
                 log.error("visitPoInitError：" + ex.getMessage());
             }
             try {
