@@ -903,6 +903,23 @@
                                         </el-option>
                                     </el-select>
                                 </el-form-item>
+
+                                <el-form-item label="用水类型">
+
+                                    <el-select v-model="buildingForm.waterType" clearable placeholder="请选择">
+                                        <el-option label="民水" value="民水"></el-option>
+                                        <el-option label="商水" value="商水"></el-option>
+                                    </el-select>
+                                </el-form-item>
+
+
+                                <el-form-item label="用电类型">
+                                    <el-select v-model="buildingForm.electricityType" clearable placeholder="请选择">
+                                        <el-option label="民电" value="民电"></el-option>
+                                        <el-option label="商电" value="商电"></el-option>
+                                    </el-select>
+                                </el-form-item>
+
                                 <el-form-item label="经度" class="longitudes_latitudes" prop="longitudes">
                                     <el-input type="number" min="0" v-model="buildingForm.longitudes"></el-input>
                                 </el-form-item>

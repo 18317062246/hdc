@@ -1,5 +1,7 @@
 package com.hdc.service.service.estate;
 
+import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.util.StrUtil;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.buildingFloor.*;
 import com.hdc.entity.enums.FunctionModuleEnum;
@@ -58,8 +60,19 @@ public class BuildingFloorService {
         if (request.getFloorId() == null || request.getFloorId() == 0) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
+        BuildingFloorPo buildingFloorPo = buildingFloorDao.getById(request.getFloorId());
+        // 楼层有就用楼层得  楼层没有用栋座的
+        if(buildingFloorPo !=null){
+            BuildingPo buildingPo = buildingDao.getById(buildingFloorPo.getBuildingID());
+            if(StrUtil.isBlank(buildingFloorPo.getElectricityType()) && StrUtil.isNotBlank(buildingPo.getElectricityType())){
+                buildingFloorPo.setElectricityType(buildingPo.getElectricityType());
+            }
+            if(StrUtil.isBlank(buildingFloorPo.getWaterType()) && StrUtil.isNotBlank(buildingPo.getWaterType())){
+                buildingFloorPo.setWaterType(buildingPo.getWaterType());
+            }
 
-        return buildingFloorDao.getById(request.getFloorId());
+        }
+        return buildingFloorPo;
     }
 
     /**

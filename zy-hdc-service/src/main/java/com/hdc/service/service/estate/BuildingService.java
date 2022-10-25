@@ -1,6 +1,7 @@
 package com.hdc.service.service.estate;
 
 import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.util.StrUtil;
 import com.github.pagehelper.PageInfo;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.dto.request.building.*;
@@ -223,6 +224,15 @@ public class BuildingService {
         List<Integer> schoolIds = buildingSchools.stream().map(BuildingSchoolPo::getSchoolID).collect(Collectors.toList());
         building.setSchoolIds(schoolIds);
         building.setUplinkInfo(buildingUplinkInfoDao.getByBuildingId(request.getBuildingId()));
+        //  栋座有就用栋座得  栋座没有用楼盘的
+        EstatePo estatePo = estateDao.getById(building.getEstateID());
+        if(StrUtil.isBlank(building.getElectricityType()) && StrUtil.isNotBlank(estatePo.getElectricityType())){
+            building.setElectricityType(estatePo.getElectricityType());
+        }
+        if(StrUtil.isBlank(building.getWaterType()) && StrUtil.isNotBlank(estatePo.getWaterType())){
+            building.setWaterType(estatePo.getWaterType());
+        }
+
         return building;
     }
 
