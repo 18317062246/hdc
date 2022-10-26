@@ -164,12 +164,14 @@ public class BuildingService {
                     buildingPo.setCertName(view.getCertName());
                     buildingPo.setStartFloor(view.getStartFloor());
                     buildingPo.setTotalFloors(view.getTotalFloors());
-                    buildingPo.setCompleteYear(view.getCompleteYear());
+                    // 车位不需要竣工年份
+                    if(!view.getBuildingType().equals("车位")){
+                        buildingPo.setCompleteYear(view.getCompleteYear());
+                    }
                     buildingPo.setRoomNoRule(view.getRoomNoRule());
                     buildingPo.setBuildingID(view.getBuildingID());
                     buildingPo.setEstateID(view.getEstateID());
                     buildingPo.setCertName(view.getCertName());
-                    buildingPo.setCompleteYear(view.getCompleteYear());
                     buildingPo.setElevatorNumber(view.getElevatorNumber());
                     buildingPo.setElevatorRoomNumber(view.getElevatorRoomNumber());
                     BuildingUplinkInfoPo buildingUplinkInfoPo = new BuildingUplinkInfoPo();
@@ -177,6 +179,8 @@ public class BuildingService {
                     buildingPo.setUplinkInfo(buildingUplinkInfoPo);
                     buildingPo.setStairType(view.getSelectStairType());
                     puEnumItemPosDataResult.getData().stream().filter(t -> Objects.equals(t.getItemName(), view.getBuildingType())).findFirst().ifPresent(puEnumItemPoDataResult -> buildingPo.setBuildingType(puEnumItemPoDataResult.getItemID()));
+
+
                     buildings.add(buildingPo);
                 }
                 else{
