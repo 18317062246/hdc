@@ -102,23 +102,12 @@
                                                 :value="item.schoolID">
                                         </el-option>
                                     </el-select>
-                                    <el-select style="margin: 0 10px"
-                                            v-model="estateID"
-                                            clearable
-                                            filterable
-                                            remote
-                                            reserve-keyword
+                                    <el-autocomplete style="margin: 0 10px"
+                                            v-model="estateName"
                                             placeholder="请输入楼盘名称"
-                                            :remote-method="remoteEstateMethod"
-                                            :loading="loading"
+                                            :fetch-suggestions="remoteEstateMethod"
                                             size="mini">
-                                        <el-option
-                                                v-for="estate in estateOptions"
-                                                :key="estate.estateID"
-                                                :label="estate.estateName"
-                                                :value="estate.estateID">
-                                        </el-option>
-                                    </el-select>
+                                    </el-autocomplete>
                                     <el-button type="danger" size="mini" @click="searchEstateApi">搜索</el-button>
                                     <el-button type="primary" size="mini" @click="resetEstateForm">重置</el-button>
                                 </div>
@@ -223,6 +212,7 @@
         data() {
             return {
                 estateOptions: [],
+                estateName: '',
                 estateImages: [],
                 menus: [],
                 srcList: [],
@@ -269,43 +259,40 @@
         },
         methods: {
             //小区楼盘信息下拉使用，只显示20条
-            remoteEstateMethod(query) {
-                if (query !== '') {
-                    this.loading = true;
-                    setTimeout(() => {
-
-                        let datas = {
-                            estateName: query.trim(),
-                            pageIndex: this.currentPage,
-                            pageSize: 20
-                        }
-                        // 发ajax请求，用以获取数据
-                        const url = '/estatemanage/searchEstate';
-                        axios.post(url, datas).then(
-                            response => {
-                                const data = response.data;
-                                if (data.resultNo == 0){
-                                    this.estateOptions = data.result.list;
-                                } else {
-                                    this.$message.error(data.message);
-                                }
-                                this.loading = false;
+            remoteEstateMethod(queryString, cb) {
+                if (queryString !== '') {
+                    let datas = {
+                        estateName: queryString.trim(),
+                        pageIndex: this.currentPage,
+                        pageSize: 20
+                    }
+                    // 发ajax请求，用以获取数据
+                    const url = '/estatemanage/searchEstate';
+                    axios.post(url, datas).then(
+                        response => {
+                            const data = response.data;
+                            if (data.resultNo == 0) {
+                                this.estateOptions = data.result.list;
+                                let results = this.estateOptions.filter(item=>{
+                                    if (item.estateName.indexOf("1") > -1) {
+                                        item.value = item.estateName;
+                                        return item;
+                                    }
+                                });
+                                cb(results);
+                            } else {
+                                this.$message.error(data.message);
                             }
-                        ).catch(
-                            response => {
-                                this.loading = false;
-                                alert('请求失败');
-                            },
-                        );
-                    }, 200);
+                        }
+                    ).catch(
+                        response => { alert('请求失败') },
+                    );
                 } else {
                     this.estateOptions = [];
                 }
             },
             getAllLines() {
-                let datas = {
-
-                }
+                let datas = {}
                 const url = '/dictionarymanage/line/searchLine';
                 axios.post(url, datas).then(
                     response => {
@@ -468,7 +455,7 @@
                 this.districtID = '';
                 this.lineID = '';
                 this.cityValue = '';
-                this.estateID = '';
+                this.estateName = '';
                 this.marketLevel = '';
                 this.propertyUsageValue = '';
                 this.gscopeID = '';
@@ -484,7 +471,7 @@
                     gscopeID: this.gscopeID,
                     schoolID: this.schoolID,
                     propertyUsages: this.propertyUsageValue == '' ? [] : [this.propertyUsageValue],
-                    estateID: this.estateID,
+                    estateName: this.estateName,
                     marketLevel: this.marketLevel,
                     pageIndex: this.currentPage,
                     pageSize: this.pageSize
