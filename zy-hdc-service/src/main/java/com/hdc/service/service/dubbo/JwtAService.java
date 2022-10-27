@@ -1,6 +1,5 @@
 package com.hdc.service.service.dubbo;
 
-import com.centaline.aplus.common.model.LoginUser;
 import com.centaline.aplus.securitycenter.user.dto.LoginUserRpcDto;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
