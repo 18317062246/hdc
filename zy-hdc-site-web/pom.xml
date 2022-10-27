@@ -55,14 +55,6 @@
             <version>${commons-io-version}</version>
         </dependency>
 
-        <!--A+Plus安全中心-->
-        <dependency>
-            <groupId>com.centaline.aplus</groupId>
-            <artifactId>aplus-securitycenter-provider</artifactId>
-            <version>0.0.4-SNAPSHOT</version>
-        </dependency>
-        <!-- poi-->
-
         <dependency>
             <groupId>org.apache.poi</groupId>
             <artifactId>poi</artifactId>

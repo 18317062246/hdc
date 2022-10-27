@@ -63,12 +63,6 @@
 			<artifactId>commons-io</artifactId>
 			<version>${commons-io-version}</version>
 		</dependency>
-		<dependency>
-			<groupId>com.centaline.aplus</groupId>
-			<artifactId>aplus-securitycenter-provider</artifactId>
-			<version>0.0.4-SNAPSHOT</version>
-			<scope>compile</scope>
-		</dependency>
 		<!-- apache-dubbo -->
 		<dependency>
 			<groupId>org.apache.dubbo</groupId>

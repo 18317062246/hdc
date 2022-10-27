@@ -48,12 +48,6 @@
 			<version>9.0.48</version>
 			<scope>compile</scope>
 		</dependency>
-		<dependency>
-			<groupId>com.centaline.aplus</groupId>
-			<artifactId>aplus-securitycenter-common</artifactId>
-			<version>0.0.4-SNAPSHOT</version>
-			<scope>compile</scope>
-		</dependency>
 	</dependencies>
 
 	<repositories>
