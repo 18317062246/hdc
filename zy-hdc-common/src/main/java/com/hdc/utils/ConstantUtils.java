@@ -14,6 +14,10 @@ public class ConstantUtils {
 
     //dubbo 服务分组
     public final static String DUBBO_HDC = "hdc";
+    public final static String SECURITY_CENTER = "securitycenter";
+    public final static String PROPERTY = "property";
+
+
 
     public final static int BUSINESS_ZONE_NOT_DELETE = 0x00000005;
     public final static String BUSINESS_ZONE_NOT_DELETEMSG = "要删除的地理片区中还有对应{0}，无法删除";

@@ -1,7 +1,6 @@
 package com.hdc.service.service.dubbo;
 
 import com.alibaba.fastjson.JSON;
-import com.centaline.aplus.common.constant.DubboRegistry;
 import com.centaline.aplus.securitycenter.SecurityCenterDataResult;
 import com.centaline.aplus.securitycenter.permission.dto.CheckPermissionResultDto;
 import com.centaline.aplus.securitycenter.permission.query.VerifyPermissionQry;
@@ -12,9 +11,11 @@ import com.hdc.service.utils.AuthUserUtils;
 import com.hdc.entity.dto.ResultCode;
 import com.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.hdc.service.config.ServiceAppConfig;
+import com.hdc.utils.ConstantUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.dubbo.config.annotation.DubboReference;
+import org.apache.dubbo.registry.dubbo.DubboRegistry;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
@@ -38,9 +39,9 @@ public class APermissionService {
     private ServiceAppConfig serviceAppConfig;
 
 
-    @DubboReference(interfaceClass = PermissionService.class, registry = DubboRegistry.securitycenter)
+    @DubboReference(interfaceClass = PermissionService.class, registry = ConstantUtils.SECURITY_CENTER)
     private PermissionService permissionService;
-    @DubboReference(interfaceClass = UserService.class, registry = DubboRegistry.securitycenter)
+    @DubboReference(interfaceClass = UserService.class, registry = ConstantUtils.SECURITY_CENTER)
     private UserService userService;
 
     public Boolean verifyPermissions(String code) {

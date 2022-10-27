@@ -1,6 +1,5 @@
 package com.hdc.service.service.estate;
 
-import com.centaline.aplus.common.constant.DubboRegistry;
 import com.centaline.aplus.property.PropertyDataResult;
 import com.centaline.aplus.property.command.property.PropertyHouseMergeRpcCmd;
 import com.centaline.aplus.property.service.PropertyCommandService;
@@ -34,6 +33,7 @@ import com.hdc.service.dao.estate.HouseDao;
 import com.hdc.service.service.baseInfo.OperationLogService;
 import com.hdc.service.utils.CompareUtils.CompareUtils;
 import com.hdc.service.utils.RestTemplateUtils;
+import com.hdc.utils.ConstantUtils;
 import com.hdc.utils.DataValidationUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.dubbo.config.annotation.DubboReference;
@@ -80,7 +80,7 @@ public class HouseService {
     private CompareUtils<HousePo> housePoCompareUtils;
 
     //A+ 房间接口
-    @DubboReference(interfaceClass = PropertyCommandService.class, registry = DubboRegistry.property)
+    @DubboReference(interfaceClass = PropertyCommandService.class, registry = ConstantUtils.PROPERTY)
     private PropertyCommandService propertyCommandService;
     /**
      * 房间列表分页查询
