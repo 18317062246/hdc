@@ -32,8 +32,8 @@ public class ImageService {
      */
     public FileResponse uploadFile(MultipartFile file) throws IOException {
         FileResponse fileResponse = new FileResponse();
-        String filePath = restTemplateUtils.uploadFile(uploadFileConfig.getUploadPath(), file);
-        fileResponse.setFileUrl(uploadFileConfig.getFileUrl() + filePath);
+        String filePath = restTemplateUtils.uploadFile(uploadFileConfig.getUploadFilePath(), file);
+        fileResponse.setFileUrl(filePath);
         return fileResponse;
     }
 
@@ -72,7 +72,7 @@ public class ImageService {
                     return DataResult.Fail(ResultCode.Fail.getCode(), "图片高度不能小于" + uploadFileConfig.getImageMinHeight() + "px!");
                 }
             }
-            String filePath = restTemplateUtils.uploadFile(uploadFileConfig.getUploadPath(), file);
+            String filePath = restTemplateUtils.uploadFile(uploadFileConfig.getUploadImagePath(), file);
             if (StringUtils.isEmpty(filePath)) {
                 return DataResult.Fail(ResultCode.Fail.getCode(), "上传异常");
             }
