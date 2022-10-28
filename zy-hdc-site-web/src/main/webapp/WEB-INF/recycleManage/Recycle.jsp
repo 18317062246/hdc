@@ -258,34 +258,28 @@
             //楼盘下拉使用，只显示20条
             remoteEstateMethod(query) {
                 if (query !== '') {
-                    this.loading2 = true;
-                    setTimeout(() => {
-
-                        let datas = {
-                            estateName: query.trim(),
-                            pageIndex: 1,
-                            pageSize: 20
-                        }
-                        // 发ajax请求，用以获取数据
-                        const url = '/estatemanage/searchEstate';
-                        axios.post(url, datas).then(
-                            response => {
-                                const data = response.data;
-                                if (data.resultNo == 0){
-                                    this.estateList = this.unique(data.result.list, "estateName");
-                                } else {
-                                    this.$message.error(data.message);
-                                }
-                                this.loading2 = false;
+                    let datas = {
+                        estateName: query.trim(),
+                        pageIndex: 1,
+                        pageSize: 20
+                    }
+                    // 发ajax请求，用以获取数据
+                    const url = '/estatemanage/searchEstate';
+                    axios.post(url, datas).then(
+                        response => {
+                            const data = response.data;
+                            if (data.resultNo == 0){
+                                this.estateList = this.unique(data.result.list, "estateName");
+                            } else {
+                                this.$message.error(data.message);
                             }
-                        ).catch(
-                            response => {
-                                this.$message.error('请求失败');
-                                this.loading2 = false;
-                            },
+                        }
+                    ).catch(
+                        response => {
+                            this.$message.error('请求失败');
+                        },
 
-                        );
-                    }, 200);
+                    );
                 } else {
                     this.estateList = [];
                 }
@@ -294,33 +288,30 @@
             remoteBudingMethod(query) {
                 if (query !== '') {
                     this.loading3 = true;
-                    setTimeout(() => {
-
-                        let datas = {
-                            estateName: this.estateNameMatch,
-                            buildingName:query.trim(),
-                            pageIndex: 1,
-                            pageSize: 20
-                        }
-                        // 发ajax请求，用以获取数据
-                        const url = '/estatemanage/searchBuildingList';
-                        axios.post(url, datas).then(
-                            response => {
-                                const data = response.data;
-                                if (data.resultNo == 0){
-                                    this.buildingList = this.unique(data.result.list, "buildingName");
-                                } else {
-                                    this.$message.error(data.message);
-                                }
-                                this.loading3 = false;
+                    let datas = {
+                        estateName: this.estateNameMatch,
+                        buildingName:query.trim(),
+                        pageIndex: 1,
+                        pageSize: 20
+                    }
+                    // 发ajax请求，用以获取数据
+                    const url = '/estatemanage/searchBuildingList';
+                    axios.post(url, datas).then(
+                        response => {
+                            const data = response.data;
+                            if (data.resultNo == 0){
+                                this.buildingList = this.unique(data.result.list, "buildingName");
+                            } else {
+                                this.$message.error(data.message);
                             }
-                        ).catch(
-                            response => {
-                                this.$message.error('请求失败');
-                                this.loading3 = false;
-                            },
-                        );
-                    }, 200);
+                            this.loading3 = false;
+                        }
+                    ).catch(
+                        response => {
+                            this.$message.error('请求失败');
+                            this.loading3 = false;
+                        },
+                    );
                 } else {
                     this.buildingList = [];
                 }
@@ -329,34 +320,31 @@
             remoteRoomMethod(query) {
                 if (query !== '') {
                     this.loading4 = true;
-                    setTimeout(() => {
-
-                        let datas = {
-                            estateNameMatch: this.estateNameMatch,
-                            buildingNameMatch:this.buildingNameMatch,
-                            roomNoMatch:query.trim(),
-                            pageIndex: 1,
-                            pageSize: 20
-                        }
-                        // 发ajax请求，用以获取数据
-                        const url = '/recyclebin/searchRecycleBins';
-                        axios.post(url, datas).then(
-                            response => {
-                                const data = response.data;
-                                if (data.resultNo == 0){
-                                    this.rooms = this.unique(data.result.list, "roomNo");
-                                } else {
-                                    this.$message.error(data.message);
-                                }
-                                this.loading4 = false;
+                    let datas = {
+                        estateNameMatch: this.estateNameMatch,
+                        buildingNameMatch:this.buildingNameMatch,
+                        roomNoMatch:query.trim(),
+                        pageIndex: 1,
+                        pageSize: 20
+                    }
+                    // 发ajax请求，用以获取数据
+                    const url = '/recyclebin/searchRecycleBins';
+                    axios.post(url, datas).then(
+                        response => {
+                            const data = response.data;
+                            if (data.resultNo == 0){
+                                this.rooms = this.unique(data.result.list, "roomNo");
+                            } else {
+                                this.$message.error(data.message);
                             }
-                        ).catch(
-                            response => {
-                                this.$message.error('请求失败');
-                                this.loading4 = false;
-                            },
-                        );
-                    }, 200);
+                            this.loading4 = false;
+                        }
+                    ).catch(
+                        response => {
+                            this.$message.error('请求失败');
+                            this.loading4 = false;
+                        },
+                    );
                 } else {
                     this.rooms = [];
                 }

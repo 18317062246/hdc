@@ -2860,30 +2860,27 @@
             //学校信息 下拉使用，只显示20条
             remoteSchoolMethod(query) {
                 if (query !== '') {
-                    this.loading = true;
-                    setTimeout(() => {
-                        this.loading = false;
-                        let datas = {
-                            schoolNameMatch: query,
-                            pageIndex: 1,
-                            pageSize: 20
-                        }
-                        const url = '/estatemanage/searchSchool';
-                        axios.post(url, datas).then(
-                            response => {
-                                const data = response.data;
-                                if (data.resultNo == 0) {
-                                    this.estateSchools = data.result.list;
-                                } else {
-                                    this.$message.error(data.message);
-                                }
+                    let datas = {
+                        schoolNameMatch: query,
+                        pageIndex: 1,
+                        pageSize: 20
+                    }
+                    const url = '/estatemanage/searchSchool';
+                    axios.post(url, datas).then(
+                        response => {
+                            const data = response.data;
+                            if (data.resultNo == 0) {
+                                this.estateSchools = data.result.list;
+                            } else {
+                                this.$message.error(data.message);
                             }
-                        ).catch(
-                            response => {
-                                this.$message.error('请求失败');
-                            },
-                        );
-                    }, 200);
+                        }
+
+                    ).catch(
+                        response => {
+                            this.$message.error('请求失败');
+                        },
+                    );
                 } else {
                     this.estateSchools = [];
                 }

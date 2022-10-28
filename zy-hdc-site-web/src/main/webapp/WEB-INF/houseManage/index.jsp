@@ -498,32 +498,26 @@
             },
             remoteMethod(query) {
                 if (query !== '') {
-                    this.loading = true;
-                    setTimeout(() => {
-
-                        let datas = {
-                            schoolNameMatch: query,
-                            pageIndex: 1,
-                            pageSize: 20
-                        }
-                        const url = '/estatemanage/searchSchool';
-                        axios.post(url, datas).then(
-                            response => {
-                                const data = response.data;
-                                if (data.resultNo == 0){
-                                    this.schoolOptions = data.result.list;
-                                } else {
-                                    this.$message.error(data.message);
-                                }
-                                this.loading = false;
+                    let datas = {
+                        schoolNameMatch: query,
+                        pageIndex: 1,
+                        pageSize: 20
+                    }
+                    const url = '/estatemanage/searchSchool';
+                    axios.post(url, datas).then(
+                        response => {
+                            const data = response.data;
+                            if (data.resultNo == 0){
+                                this.schoolOptions = data.result.list;
+                            } else {
+                                this.$message.error(data.message);
                             }
-                        ).catch(
-                            response => {
-                                this.loading = false;
-                                this.$message.error('请求失败');
-                            },
-                        );
-                    }, 200);
+                        }
+                    ).catch(
+                        response => {
+                            this.$message.error('请求失败');
+                        },
+                    );
                 } else {
                     this.schoolOptions = [];
                 }

@@ -444,31 +444,27 @@
             //小区楼盘信息下拉使用，只显示20条
             remoteEstateMethod(query) {
                 if (query !== '') {
-                    this.loading = true;
-                    setTimeout(() => {
-                        this.loading = false;
-                        let datas = {
-                            estateName: query.trim(),
-                            pageIndex: 1,
-                            pageSize: 20
-                        }
-                        // 发ajax请求，用以获取数据
-                        const url = '/estatemanage/searchEstate';
-                        axios.post(url, datas).then(
-                            response => {
-                                const data = response.data;
-                                if (data.resultNo == 0){
-                                    this.estateOptions = data.result.list;
-                                } else {
-                                    this.$message.error(data.message);
-                                }
+                    let datas = {
+                        estateName: query.trim(),
+                        pageIndex: 1,
+                        pageSize: 20
+                    }
+                    // 发ajax请求，用以获取数据
+                    const url = '/estatemanage/searchEstate';
+                    axios.post(url, datas).then(
+                        response => {
+                            const data = response.data;
+                            if (data.resultNo == 0){
+                                this.estateOptions = data.result.list;
+                            } else {
+                                this.$message.error(data.message);
                             }
-                        ).catch(
-                            response => {
-                                this.$message.error('请求失败');
-                            },
-                        );
-                    }, 200);
+                        }
+                    ).catch(
+                        response => {
+                            this.$message.error('请求失败');
+                        },
+                    );
                 } else {
                     this.estateOptions = [];
                 }
