@@ -55,6 +55,7 @@ public class EstateDubboService implements IEstateDubboService {
         AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
         LoginUserRpcDto loginUserRpcDto = aPermissionService.queryLoginUserInfo(userPo.getUserKeyId());
         if (!ObjectUtils.isEmpty(loginUserRpcDto)) {
+            request.setDepartmentKeyId(loginUserRpcDto.getDepartmentKeyId());
             if (!ObjectUtils.isEmpty(loginUserRpcDto.getBusinessType()) && loginUserRpcDto.getBusinessType().getCode() == 1) {
                 return DataResult.Success(estateService.searchByCriteriaByZoneId(request));
             } else if (!ObjectUtils.isEmpty(loginUserRpcDto.getBusinessType()) && loginUserRpcDto.getBusinessType().getCode() == 2) {

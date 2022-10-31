@@ -470,6 +470,9 @@
     </sql>
     <sql id="searchByCriteriaWhere">
         WHERE  [IsDelete] = 0 AND [IsRecycleBin] = 0
+        <if test="departmentKeyId != null and departmentKeyId != ''">
+          AND A.[DepartmentID] = #{departmentKeyId}
+        </if>
         <if test="cityId != null and cityId >0">
         AND [CityId] = #{cityId}
          </if>

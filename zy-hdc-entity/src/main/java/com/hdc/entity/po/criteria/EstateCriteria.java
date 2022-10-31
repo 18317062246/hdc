@@ -127,6 +127,8 @@ public class EstateCriteria extends  BaseCriteria implements Serializable {
      * 业务行政区ID
      **/
     public Integer businessDistrictID;
+
+    private String departmentKeyId;
     /**
      * 物业用途
      **/
