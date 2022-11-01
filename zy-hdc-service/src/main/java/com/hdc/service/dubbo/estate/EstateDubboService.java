@@ -54,12 +54,14 @@ public class EstateDubboService implements IEstateDubboService {
         }
         AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
         if (!ObjectUtils.isEmpty(userPo)) {
-            request.setDepartmentKeyId(userPo.getDepartmentKeyId());
             if (!ObjectUtils.isEmpty(userPo.getBusinessType()) && userPo.getBusinessType() == 1) {
+                request.setDepartmentKeyId(userPo.getDepartmentKeyId());
                 return DataResult.Success(estateService.searchByCriteriaByZoneId(request));
             } else if (!ObjectUtils.isEmpty(userPo.getBusinessType()) && userPo.getBusinessType() == 2) {
+                request.setDepartmentKeyId(userPo.getDepartmentKeyId());
                 return DataResult.Success(estateService.searchByCriteriaByShopZoneId(request));
             } else if (!ObjectUtils.isEmpty(userPo.getBusinessType()) && userPo.getBusinessType() == 3) {
+                request.setDepartmentKeyId(userPo.getDepartmentKeyId());
                 return DataResult.Success(estateService.searchByCriteriaByOfficeZoneId(request));
             }
         }
