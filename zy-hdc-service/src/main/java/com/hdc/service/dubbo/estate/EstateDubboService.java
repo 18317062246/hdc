@@ -42,19 +42,24 @@ public class EstateDubboService implements IEstateDubboService {
      */
     @Override
     public DataResult<PageInfo<EstatePo>> searchEstate(SearchEstateRequest request) {
-        if (!aPermissionService.verifyPermissions("nav.hdc.estate-big.manager") ||
-                !aPermissionService.verifyPermissions("nav.hdc.estate.manager")) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        }
         if (request.getIsBigEstate() != null && request.getIsBigEstate()) {
+            // 大盘管理
+            if (!aPermissionService.verifyPermissions("nav.hdc.estate-big.manager")) {
+                throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+            }
             return DataResult.Success(estateService.searchEstate(request));
         }
-        if (aPermissionService.verifyPermissions("hdc.estate.manager-all.view")) {
-            // 如果是全部查询所有
-            return DataResult.Success(estateService.searchEstate(request));
-        }
+
         if (request.getIsEstateManage()) {
             // 楼盘管理
+            if (aPermissionService.verifyPermissions("hdc.estate.manager-all.view")) {
+                // 楼盘管理-查看-全部
+                return DataResult.Success(estateService.searchEstate(request));
+            }
+
+            if (!aPermissionService.verifyPermissions("nav.hdc.estate.manager")) {
+                throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+            }
             AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
             if (!ObjectUtils.isEmpty(userPo)) {
                 if (!ObjectUtils.isEmpty(userPo.getBusinessType()) && userPo.getBusinessType() == 1) {
@@ -67,6 +72,11 @@ public class EstateDubboService implements IEstateDubboService {
                     request.setDepartmentKeyId(userPo.getDepartmentKeyId());
                     return DataResult.Success(estateService.searchByCriteriaByOfficeZoneId(request));
                 }
+            }
+        } else {
+            // 楼盘框架
+            if (!aPermissionService.verifyPermissions("nav.hdc.estate.frame")) {
+                throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
             }
         }
         return DataResult.Success(estateService.searchEstate(request));
