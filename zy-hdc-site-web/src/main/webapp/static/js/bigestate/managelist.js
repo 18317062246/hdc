@@ -23,7 +23,7 @@ var newPagelist=function(){
 
 			var selectSearchStr=$('#selectSearchStr').val();
 			if(selectSearchStr==="estateName"){
-				communityName=$("#communityNameSelect").val();
+				communityName=v.estateName;//$("#communityNameSelect").val();
 			}
 			if(selectSearchStr==="detailAddress"){
 				detailAddress=$("#communityName").val();
@@ -62,7 +62,7 @@ $(function () {
     verifypermissions.verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限");
     verifypermissions.verifyButtonPermission("hdc.estate-big.manager.add");
     verifypermissions.verifyButtonPermission("hdc.estate-big.manager.delete");
-	bindEstateName($("#communityNameSelect"),true,null,null,1,true);
+	//bindEstateName($("#communityNameSelect"),true,null,null,1,true);
 
 
 
@@ -75,6 +75,7 @@ $(function () {
 
 
 	$("#btnSearch").click(function () {
+		console.log("hahaha",v.estateName);
 		var pageCommunityInfoList=newPagelist()
 		pageCommunityInfoList.queryWrap();
 	})
@@ -86,8 +87,9 @@ $(function () {
 		locationSelect2.clearSelectAll()
 		//locationSelect.clearSelectAll();
 		$("#communityName").val("");
-		$("#communityNameSelect").empty();
-		$("#communityNameSelect").append('<option></option>');
+		v.estateName="";
+/*		$("#communityNameSelect").empty();
+		$("#communityNameSelect").append('<option></option>');*/
 		var pageCommunityInfoList=newPagelist()
 		pageCommunityInfoList.queryWrap();
 	})

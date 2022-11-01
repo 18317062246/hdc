@@ -77,12 +77,19 @@
                         </div>
                         <div class="layui-inline selects-div">
                             <input style="display: none" type="text" placeholder="大盘名称" id="communityName" class="layui-input input-height" />
-                            <div id="communityNameDiv" >
+<%--                            <div id="communityNameDiv" >
                                 <select  lay-ignore class="communityNameSelect" id="communityNameSelect" name="communityNameSelect" >
                                     <option></option>
                                 </select>
+                            </div>--%>
+                            <div id="communityNameDiv" style="height: 54px;">
+                            <el-autocomplete style=""
+                                             v-model="estateName"
+                                             placeholder="请输入大盘名称"
+                                             :fetch-suggestions="remoteEstateMethod"
+                                             size="mini">
+                            </el-autocomplete>
                             </div>
-
                         </div>
 
                         <div class="layui-inline" >
@@ -152,9 +159,84 @@
 
 
 </body>
-<jsp:include page="../include/vue.jsp">
+<%--<jsp:include page="../include/vue.jsp">
     <jsp:param  name="el" value="bigEstate"/>
     <jsp:param  name="pickedIndex" value="0"/>
-</jsp:include>
+</jsp:include>--%>
+<script>
+    let v= new Vue({
+        el: '#bigEstate',
+        data() {
+            return {
+                pickedIndex: 0,
+                menus: [],
+                estateOptions: [],
+                estateName: '',
+                currentPage: 1,  // 当前页码
+                pageSize: 20  // 每页显示的行数
+            }
+        },
+
+        mounted() {
+            getNavigationForAPlus().then(res=>{
+                this.menus =res
+            });
+        },
+        methods: {
+            hoverEven(data) {
+                this.pickedIndex = data;
+                console.log(data)
+            },
+            userLogout() {
+                userLogout();
+            },
+            jumpUrl(navigationName, domainName, menuUrl) {
+                if(navigationName !== '楼盘字典') {
+                    // 跳转
+                    window.location.href = domainName+menuUrl
+                } else {
+                    // 跳转
+                    window.location.href = menuUrl
+                }
+            },
+            remoteEstateMethod(queryString, cb) {
+                if (queryString !== '') {
+                    let datas = {
+                        estateName: queryString.trim(),
+                        pageIndex: this.currentPage,
+                        pageSize: 20,
+                        isBigEstate:true
+                    }
+                    // 发ajax请求，用以获取数据
+                    const url = '/estatemanage/searchEstate';
+                    axios.post(url, datas).then(
+                        response => {
+                            const data = response.data;
+                            if (data.resultNo == 0) {
+                                this.estateOptions = data.result.list;
+                                let results = this.estateOptions.filter(item=>{
+                                    if (item.estateName.indexOf("1") > -1) {
+                                        item.value = item.estateName;
+                                        return item;
+                                    }
+                                });
+                                cb(results);
+                            } else {
+                                this.$message.error(data.message);
+                            }
+                        }
+                    ).catch(
+                        response => { alert('请求失败') },
+                    );
+                } else {
+                    this.estateOptions = [];
+                    cb([]);
+                }
+            }
+        },
+    })
+
+</script>
+
 
 </html>

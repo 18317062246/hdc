@@ -3,7 +3,7 @@ $(function () {
 
     window.onresize = resetWidth;
     resetWidth();
-    bindEstateName($("#communityName"),false,null,null,1,true);
+    //bindEstateName($("#communityName"),false,null,null,1,true);
     bindSchoolName($("#schoolName"))
     verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
     var estateID = getQueryString("estateID");
@@ -32,8 +32,9 @@ $(function () {
         $("#selectPropertyUsage").val("");
         locationSelect2.clearSelectAll();
         //locationSelect.clearSelectAll();
-        $("#communityName").empty();
-        $("#communityName").append('<option></option>');
+        v.estateName="";
+/*        $("#communityName").empty();
+        $("#communityName").append('<option></option>');*/
         queryEstateFrameInfoList(null, null, renderEstateFrameInfoList);
     })
 
@@ -193,7 +194,7 @@ var queryEstateFrameInfoList= function (data,first,callback) {
         gscopeID = $("#selectGscope").val();
         var businessDistrictID=$("#selectWebDistrict").val();
 
-        var communityName = $("#communityName").val();
+        var communityName = v.estateName;//$("#communityName").val();
         var propertyUsageID = $("#selectPropertyUsage").val();
 
         var propertyUsages=[];
