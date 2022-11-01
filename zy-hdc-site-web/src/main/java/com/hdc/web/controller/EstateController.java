@@ -91,6 +91,7 @@ public class EstateController {
     @PostMapping("searchEstate")
     @ResponseBody
     public DataResult<PageInfo<EstatePo>> searchEstate(@RequestBody SearchEstateRequest request) {
+        request.setIsEstateManage(true);
         return estateDubboService.searchEstate(request);
     }
 

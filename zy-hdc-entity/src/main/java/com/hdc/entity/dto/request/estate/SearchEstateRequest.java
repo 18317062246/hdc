@@ -129,4 +129,9 @@ public class SearchEstateRequest extends BaseSearch {
     public List<Integer> propertyUsages;
 
     private String departmentKeyId;
+
+    /**
+     * 是否是楼盘管理
+     **/
+    public Boolean isEstateManage = false;
 }
