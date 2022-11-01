@@ -53,13 +53,15 @@ public class EstateDubboService implements IEstateDubboService {
             return DataResult.Success(estateService.searchEstate(request));
         }
         AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
-        LoginUserRpcDto loginUserRpcDto = aPermissionService.queryLoginUserInfo(userPo.getUserKeyId());
-        if (!ObjectUtils.isEmpty(loginUserRpcDto)) {
-            if (!ObjectUtils.isEmpty(loginUserRpcDto.getBusinessType()) && loginUserRpcDto.getBusinessType().getCode() == 1) {
+        if (!ObjectUtils.isEmpty(userPo)) {
+            if (!ObjectUtils.isEmpty(userPo.getBusinessType()) && userPo.getBusinessType() == 1) {
+                request.setDepartmentKeyId(userPo.getDepartmentKeyId());
                 return DataResult.Success(estateService.searchByCriteriaByZoneId(request));
-            } else if (!ObjectUtils.isEmpty(loginUserRpcDto.getBusinessType()) && loginUserRpcDto.getBusinessType().getCode() == 2) {
+            } else if (!ObjectUtils.isEmpty(userPo.getBusinessType()) && userPo.getBusinessType() == 2) {
+                request.setDepartmentKeyId(userPo.getDepartmentKeyId());
                 return DataResult.Success(estateService.searchByCriteriaByShopZoneId(request));
-            } else if (!ObjectUtils.isEmpty(loginUserRpcDto.getBusinessType()) && loginUserRpcDto.getBusinessType().getCode() == 3) {
+            } else if (!ObjectUtils.isEmpty(userPo.getBusinessType()) && userPo.getBusinessType() == 3) {
+                request.setDepartmentKeyId(userPo.getDepartmentKeyId());
                 return DataResult.Success(estateService.searchByCriteriaByOfficeZoneId(request));
             }
         }

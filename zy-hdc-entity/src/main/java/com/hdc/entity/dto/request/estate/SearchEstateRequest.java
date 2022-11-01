@@ -127,4 +127,6 @@ public class SearchEstateRequest extends BaseSearch {
      * 物业用途
      **/
     public List<Integer> propertyUsages;
+
+    private String departmentKeyId;
 }
