@@ -274,7 +274,7 @@
                             if (data.resultNo == 0) {
                                 this.estateOptions = data.result.list;
                                 let results = this.estateOptions.filter(item=>{
-                                    if (item.estateName.indexOf("1") > -1) {
+                                    if (item.estateName.indexOf(queryString) > -1) {
                                         item.value = item.estateName;
                                         return item;
                                     }

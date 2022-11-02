@@ -61,22 +61,11 @@
                             <el-row>
                                 <div style="display: flex;margin: 10px 10px 0px 10px">
                                     <div style="display: inline-block">
-                                        <el-select
-                                                size="mini"
-                                                v-model="estateNameMatch"
-                                                filterable
-                                                remote
-                                                reserve-keyword
-                                                placeholder="请输入楼盘名称"
-                                                :remote-method="remoteEstateMethod"
-                                                :loading="loading2" clearable >
-                                            <el-option
-                                                    v-for="obj in estateList"
-                                                    :key="obj.estateName"
-                                                    :label="obj.estateName"
-                                                    :value="obj.estateName">
-                                            </el-option>
-                                        </el-select>
+                                        <el-autocomplete v-model="estateNameMatch"
+                                                         placeholder="请输入楼盘名称"
+                                                         :fetch-suggestions="remoteEstateMethod"
+                                                         size="mini">
+                                        </el-autocomplete>
                                     </div>
 
                                     <div style="display: inline-block;;margin: 0 10px">
@@ -256,10 +245,10 @@
 
         methods: {
             //楼盘下拉使用，只显示20条
-            remoteEstateMethod(query) {
-                if (query !== '') {
+            remoteEstateMethod(queryString, cb) {
+                if (queryString !== '') {
                     let datas = {
-                        estateName: query.trim(),
+                        estateName: queryString.trim(),
                         pageIndex: 1,
                         pageSize: 20
                     }
@@ -270,6 +259,13 @@
                             const data = response.data;
                             if (data.resultNo == 0){
                                 this.estateList = this.unique(data.result.list, "estateName");
+                                let results = this.estateList.filter(item=>{
+                                    if (item.estateName.indexOf(queryString) > -1) {
+                                        item.value = item.estateName;
+                                        return item;
+                                    }
+                                });
+                                cb(results);
                             } else {
                                 this.$message.error(data.message);
                             }
