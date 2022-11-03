@@ -211,7 +211,7 @@
                 if (queryString !== '') {
                     let datas = {
                         estateName: queryString.trim(),
-                        pageIndex: this.currentPage,
+                        pageIndex: 1,
                         pageSize: 20,
                         isBigEstate:false
                     }

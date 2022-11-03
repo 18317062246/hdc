@@ -530,7 +530,7 @@
                 if (query !== '') {
                     let datas = {
                         estateName: query.trim(),
-                        pageIndex: this.currentPage,
+                        pageIndex: 1,
                         pageSize: 20
                     }
                     // 发ajax请求，用以获取数据

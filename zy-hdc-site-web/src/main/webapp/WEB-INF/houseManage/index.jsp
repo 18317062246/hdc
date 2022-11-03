@@ -263,7 +263,7 @@
                 if (queryString !== '') {
                     let datas = {
                         estateName: queryString.trim(),
-                        pageIndex: this.currentPage,
+                        pageIndex: 1,
                         pageSize: 20
                     }
                     // 发ajax请求，用以获取数据
@@ -473,7 +473,7 @@
                     propertyUsages: this.propertyUsageValue == '' ? [] : [this.propertyUsageValue],
                     estateName: this.estateName,
                     marketLevel: this.marketLevel,
-                    pageIndex: this.currentPage,
+                    pageIndex: 1,
                     pageSize: this.pageSize
                 }
                 // 发ajax请求，用以获取数据
