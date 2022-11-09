@@ -61,10 +61,6 @@ var newPagelist=function(){
             }
             return request;
         }(),
-        "verifyCallback":function () {
-            verifypermissions.verifyAPermission("hdc.estate-big.manager.edit","无编辑权限");
-            verifypermissions.verifyAPermission("nav.hdc.estate.frame","无楼盘框架权限");
-        }
     });
 }
 
