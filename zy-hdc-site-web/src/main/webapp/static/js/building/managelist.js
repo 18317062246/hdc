@@ -36,7 +36,7 @@ $(function () {
         renderEstateFrameDetail(data);
     });
 
-    pageEstateFrameBuildingInfoList.query()
+    pageEstateFrameBuildingInfoList.queryWrap2()
     //queryEstateFrameBuildingInfoList(null, null, queryrender);
 
     //批量锁定栋座
@@ -46,7 +46,7 @@ $(function () {
             return parseInt(item.attr("buildingID"));
         }, function (ids, callback) {
             ajaxDataResult($, "/building/batchlock", {"buildingIds": ids,"denyAdd": true,"denyDelete": true}, function (data) {
-                pageEstateFrameBuildingInfoList.query()
+                pageEstateFrameBuildingInfoList.queryWrap2()
                 //queryEstateFrameBuildingInfoList(null, null, queryrender);
                 callback();
             })
@@ -60,7 +60,7 @@ $(function () {
             return parseInt(item.attr("buildingID"));
         }, function (ids, callback) {
             ajaxDataResult($, "/building/batchlock", {"buildingIds": ids,"denyAdd": false,"denyDelete": false}, function (data) {
-                pageEstateFrameBuildingInfoList.query()
+                pageEstateFrameBuildingInfoList.queryWrap2()
                 //queryEstateFrameBuildingInfoList(null, null, queryrender);
                 callback();
             })
@@ -109,7 +109,7 @@ $(function () {
                         "denyAdd":data.field["cbxDenyAdd"]=='on'?true:false,
                         "denyDelete":data.field["cbxDenyDelete"]=='on'?true:false}, function (data) {
                         callback();
-                        pageEstateFrameBuildingInfoList.query()
+                        pageEstateFrameBuildingInfoList.queryWrap2()
                         // queryEstateFrameBuildingInfoList(null, null, queryrender);
                         layer.close(index);
                     })
@@ -1234,7 +1234,7 @@ $(function () {
                             "model": data.field
                         }, function (data) {
                             callback(data);
-                            pageEstateFrameBuildingInfoList.query()
+                            pageEstateFrameBuildingInfoList.queryWrap2()
                             //queryEstateFrameBuildingInfoList(null, null, queryrender);
                             layer.close(indexBatchAddBuildingHtml);
                         })
@@ -1400,7 +1400,7 @@ $(function () {
                         callback(data);
 
 
-                        pageEstateFrameBuildingInfoList.query()
+                        pageEstateFrameBuildingInfoList.queryWrap2()
 
                         //queryEstateFrameBuildingInfoList(null,null,pagelist.render)
                         //queryEstateFrameBuildingInfoList(null, null, queryrender);
@@ -1922,7 +1922,7 @@ var mergebuilding=function (e) {
             console.log(request)
             ajaxDataResult($,"/building/merge",request,function (data) {
                 callback();
-                pageEstateFrameBuildingInfoList.query()
+                pageEstateFrameBuildingInfoList.queryWrap2()
                 //queryEstateFrameBuildingInfoList(null, null, queryrender);
                 layer.close(index);
             })
@@ -1974,7 +1974,7 @@ var transferbuilding=function (e) {
                 "targetEstateId": parseInt(values)
             },function (data) {
                 callback();
-                pageEstateFrameBuildingInfoList.query()
+                pageEstateFrameBuildingInfoList.queryWrap2()
                 //queryEstateFrameBuildingInfoList(null, null, queryrender);
                 layer.close(index);
             })
