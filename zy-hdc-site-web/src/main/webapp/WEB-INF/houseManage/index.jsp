@@ -473,7 +473,7 @@
                     propertyUsages: this.propertyUsageValue == '' ? [] : [this.propertyUsageValue],
                     estateName: this.estateName,
                     marketLevel: this.marketLevel,
-                    pageIndex: 1,
+                    pageIndex: this.currentPage,
                     pageSize: this.pageSize
                 }
                 // 发ajax请求，用以获取数据
