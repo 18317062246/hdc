@@ -5,7 +5,7 @@ function pagelist(obj) {
     this.udata=obj.data
     this.deleteflag=false;
     this.pageIndex = 1;
-    this.pageSize = 20;
+    this.pageSize  =!!obj.data.pageSize?obj.data.pageSize:20;
     this.tempTotalCount=-1;
     this.async=true;
     this.verifyCallback=obj.verifyCallback;
@@ -19,6 +19,12 @@ function pagelist(obj) {
         }
         if (obj.async != null) {
             this.async = obj.async;
+        }
+        if(obj.pageIndex!=null){
+            this.pageIndex = obj.pageIndex;
+        }
+        if(obj.pageSize!=null){
+            this.pageSize = obj.pageSize;
         }
         query(null, null, obj.callback)
     }
