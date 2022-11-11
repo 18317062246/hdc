@@ -8,7 +8,7 @@
           ,[CityCode]
           ,[CreateTime]
           ,[UpdateTime]
-           FROM [HDC_SZ].[dbo].[GEO_City]
+           FROM [dbo].[GEO_City]
     </select>
 
     <select id="getByCityID" resultType="com.hdc.entity.po.baseInfo.CityPo">
@@ -18,7 +18,7 @@
                 ,[CityCode]
                 ,[CreateTime]
                 ,[UpdateTime]
-        FROM [HDC_SZ].[dbo].[GEO_City]
+        FROM [dbo].[GEO_City]
         where [CityID] = #{cityID}
     </select>
 </mapper>

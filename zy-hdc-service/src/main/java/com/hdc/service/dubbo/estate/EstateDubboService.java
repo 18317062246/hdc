@@ -43,26 +43,40 @@ public class EstateDubboService implements IEstateDubboService {
     @Override
     public DataResult<PageInfo<EstatePo>> searchEstate(SearchEstateRequest request) {
         if (request.getIsBigEstate() != null && request.getIsBigEstate()) {
-            if (aPermissionService.verifyPermissions("nav.hdc.estate-big.manager") == false) {
+            // 大盘管理
+            if (!aPermissionService.verifyPermissions("nav.hdc.estate-big.manager")) {
                 throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
             }
-        } else if (aPermissionService.verifyPermissions("nav.hdc.estate.manager") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
-        } else if (aPermissionService.verifyPermissions("hdc.estate.manager-all.view")) {
-            // 如果是全部查询所有
             return DataResult.Success(estateService.searchEstate(request));
         }
-        AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
-        if (!ObjectUtils.isEmpty(userPo)) {
-            if (!ObjectUtils.isEmpty(userPo.getBusinessType()) && userPo.getBusinessType() == 1) {
-                request.setDepartmentKeyId(userPo.getDepartmentKeyId());
-                return DataResult.Success(estateService.searchByCriteriaByZoneId(request));
-            } else if (!ObjectUtils.isEmpty(userPo.getBusinessType()) && userPo.getBusinessType() == 2) {
-                request.setDepartmentKeyId(userPo.getDepartmentKeyId());
-                return DataResult.Success(estateService.searchByCriteriaByShopZoneId(request));
-            } else if (!ObjectUtils.isEmpty(userPo.getBusinessType()) && userPo.getBusinessType() == 3) {
-                request.setDepartmentKeyId(userPo.getDepartmentKeyId());
-                return DataResult.Success(estateService.searchByCriteriaByOfficeZoneId(request));
+
+        if (request.getIsEstateManage()) {
+            // 楼盘管理
+            if (aPermissionService.verifyPermissions("hdc.estate.manager-all.view")) {
+                // 楼盘管理-查看-全部
+                return DataResult.Success(estateService.searchEstate(request));
+            }
+
+            if (!aPermissionService.verifyPermissions("nav.hdc.estate.manager")) {
+                throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+            }
+            AuthorizedUserPo userPo = authUserUtils.getCurrentUserInfo();
+            if (!ObjectUtils.isEmpty(userPo)) {
+                if (!ObjectUtils.isEmpty(userPo.getBusinessType()) && userPo.getBusinessType() == 1) {
+                    request.setDepartmentKeyId(userPo.getDepartmentKeyId());
+                    return DataResult.Success(estateService.searchByCriteriaByZoneId(request));
+                } else if (!ObjectUtils.isEmpty(userPo.getBusinessType()) && userPo.getBusinessType() == 2) {
+                    request.setDepartmentKeyId(userPo.getDepartmentKeyId());
+                    return DataResult.Success(estateService.searchByCriteriaByShopZoneId(request));
+                } else if (!ObjectUtils.isEmpty(userPo.getBusinessType()) && userPo.getBusinessType() == 3) {
+                    request.setDepartmentKeyId(userPo.getDepartmentKeyId());
+                    return DataResult.Success(estateService.searchByCriteriaByOfficeZoneId(request));
+                }
+            }
+        } else {
+            // 楼盘框架
+            if (!aPermissionService.verifyPermissions("nav.hdc.estate.frame")) {
+                throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
             }
         }
         return DataResult.Success(estateService.searchEstate(request));

@@ -263,7 +263,7 @@
                 if (queryString !== '') {
                     let datas = {
                         estateName: queryString.trim(),
-                        pageIndex: this.currentPage,
+                        pageIndex: 1,
                         pageSize: 20
                     }
                     // 发ajax请求，用以获取数据
@@ -274,7 +274,7 @@
                             if (data.resultNo == 0) {
                                 this.estateOptions = data.result.list;
                                 let results = this.estateOptions.filter(item=>{
-                                    if (item.estateName.indexOf("1") > -1) {
+                                    if (item.estateName.indexOf(queryString) > -1) {
                                         item.value = item.estateName;
                                         return item;
                                     }
