@@ -471,7 +471,7 @@
                     gscopeID: this.gscopeID,
                     schoolID: this.schoolID,
                     propertyUsages: this.propertyUsageValue == '' ? [] : [this.propertyUsageValue],
-                    estateName: this.estateName,
+                    estateName: this.estateName.trim(),
                     marketLevel: this.marketLevel,
                     pageIndex: this.currentPage,
                     pageSize: this.pageSize
