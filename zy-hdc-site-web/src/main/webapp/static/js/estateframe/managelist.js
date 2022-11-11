@@ -1,8 +1,75 @@
 var locationSelect2 = new LocationSelect2(true);
+
+var newPagelist=function(obj){
+    if(obj==null){
+        obj={}
+    }
+    return new pagelist({
+        "tdHtmlName": "#tdEstateFrameInfo",
+        "tdTmplName": "#tdEstateFrameInfoTmpl",
+        "url": "/estateframe/info/list",
+        "data": function () {
+            var estateID = getQueryString("estateID");
+            var $ = layui.jquery;
+            var districtID = $("#selectDistrict").val();
+            var cityID = $("#selectCity").val();
+            var zoneID, gscopeID;
+            zoneID = $("#selectZone").val();
+            gscopeID = $("#selectGscope").val();
+            var businessDistrictID=$("#selectWebDistrict").val();
+
+            var communityName = v.estateName;//$("#communityName").val();
+            var propertyUsageID = $("#selectPropertyUsage").val();
+
+            var propertyUsages=[];
+            if(!!propertyUsageID){
+                propertyUsages.push(propertyUsageID)
+            }
+
+            var selectShopDistrict=$("#selectShopDistrict").val();
+            var selectShopZone=$("#selectShopZone").val();
+            var selectOfficeDistrict=$("#selectOfficeDistrict").val();
+            var selectOfficeZone=$("#selectOfficeZone").val();
+            var schoolID=$("#schoolName").val();
+            var request= {
+                "pageSize": obj.pageSize,
+                "districtID": districtID,
+                "businessDistrictID": businessDistrictID,
+                "zoneID": zoneID,
+                "gscopeID": gscopeID,
+                "estateName": communityName,
+                "cityId": cityID,
+                "propertyUsageID": propertyUsageID,
+                "propertyUsages": propertyUsages,
+                "parentEstateID": estateID,
+                "shopDistrictID": selectShopDistrict,
+                "shopZoneID": selectShopZone,
+                "officeDistrictID": selectOfficeDistrict,
+                "officeZoneID": selectOfficeZone,
+                "isBigEstate": false,
+                "schoolID": schoolID == null ? null : parseInt(schoolID)
+            };
+            var selectLock = $("#selectLock").val();
+            var selectLockType= $("#selectLockType").val();
+            if(!!selectLock){
+                if(selectLockType==="estateLock"){
+                    request["isLock"]=selectLock;
+                }
+                if(selectLockType==="houseTypeImgLock"){
+                    request["isHouseTypeImgLock"]=selectLock;
+                }
+            }
+            return request;
+        }()
+    });
+}
+
+
+var pageCommunityInfoList;
 $(function () {
 
-    window.onresize = resetWidth;
-    resetWidth();
+/*    window.onresize = resetWidth;
+    resetWidth();*/
     //bindEstateName($("#communityName"),false,null,null,1,true);
     bindSchoolName($("#schoolName"))
     verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
@@ -12,10 +79,13 @@ $(function () {
 /*    locationSelect.listInit()
     locationSelect.bindCity(false,440300,true);*/
     bindSelectPropertyUsage("selectPropertyUsage");
-    queryEstateFrameInfoList(null, null, renderEstateFrameInfoList);
+    pageCommunityInfoList=newPagelist()
+    pageCommunityInfoList.queryWrap2();
+
     $("#btnSearch").click(function () {
-        pageIndex = 1;
-        queryEstateFrameInfoList(null, null, renderEstateFrameInfoList);
+        pageCommunityInfoList=newPagelist(pageCommunityInfoList)
+        pageCommunityInfoList.queryWrap2();
+
     })
 
     $("#addBtn").click(function () {
@@ -35,34 +105,36 @@ $(function () {
         v.estateName="";
 /*        $("#communityName").empty();
         $("#communityName").append('<option></option>');*/
-        queryEstateFrameInfoList(null, null, renderEstateFrameInfoList);
+        pageCommunityInfoList=newPagelist()
+        pageCommunityInfoList.queryWrap();
+
     })
 
     $("#export").click(function (e) {
         buttonAjax(e.target, function (callback) {
-            var tempPageIndex=pageIndex;
-            var temPageSize=pageSize;
-            pageIndex=1;
-            pageSize=100000;
-            queryEstateFrameInfoList(null,null,function (data) {
-                pageIndex=tempPageIndex;
-                pageSize=temPageSize;
-                console.log(data.data)
-                data.data.unshift({estateID: '楼盘ID',estateName: '楼盘名称', districtName: '城区', businessZoneName: '地理片区', detailAddress: '楼盘地址'});
-                // 2. 如果需要调整顺序，请执行梳理函数
-                var data = LAY_EXCEL.filterExportData(data.data, [
-                    'estateID',
-                    'estateName',
-                    'districtName',
-                    'businessZoneName',
-                    'detailAddress',
-                ]);
+            var pageCommunityInfoListExport = newPagelist()
+            pageCommunityInfoListExport.queryWrap2({
+                "pageIndex":1,
+                "pageSize":10000,
+                "callback": function (data) {
+                    console.log(data.data)
+                    data.data.unshift({estateID: '楼盘ID',estateName: '楼盘名称', districtName: '城区', businessZoneName: '地理片区', detailAddress: '楼盘地址'});
+                    // 2. 如果需要调整顺序，请执行梳理函数
+                    var data = LAY_EXCEL.filterExportData(data.data, [
+                        'estateID',
+                        'estateName',
+                        'districtName',
+                        'businessZoneName',
+                        'detailAddress',
+                    ]);
 
-                LAY_EXCEL.exportExcel( {
-                    sheet1: data
-                }, '楼盘框架导出.xlsx', 'xlsx')
-                callback();
-            })
+                    LAY_EXCEL.exportExcel( {
+                        sheet1: data
+                    }, '楼盘框架导出.xlsx', 'xlsx')
+                    callback();
+                }
+            });
+
         })
     })
 
@@ -96,11 +168,11 @@ $(function () {
     });
 })
 
-function resetWidth() {
+/*function resetWidth() {
     var width=$(window).width()-$('.el-aside').width()-parseInt($('.main-bottom').css('margin-left').replace('px',''))-parseInt($('.main-bottom').css('margin-right').replace('px',''))-parseInt($('.estateframeTableDiv').css('margin-left').replace('px',''))*2;
     $('.estateframeTableDiv').css("width",width+"px");
     $('.estateframeTableDiv').css("overflow-x","auto");
-}
+}*/
 
 var transfer=function (e) {
     var index = layer.open({
@@ -139,7 +211,8 @@ var transfer=function (e) {
                 "zoneID": $('#selectSingleZone').val()
             },function (data) {
                 callback();
-                queryEstateFrameInfoList(null, null, renderEstateFrameInfoList);
+                pageCommunityInfoList=newPagelist()
+                pageCommunityInfoList.queryWrap();
                 layer.close(index);
             })
         })
@@ -152,117 +225,12 @@ var deleteEstateFrame=function (obj){
     buttonAjax(obj.target,  function (callback) {
         ajaxDataResult($,"/estateframe/delete",{ "ids": ids},function (data) {
             callback();
-            queryEstateFrameInfoList(null, null, renderEstateFrameInfoList);
+            pageCommunityInfoList=newPagelist(pageCommunityInfoList)
+            pageCommunityInfoList.queryWrap();
         })
     })
 }
 
-var renderEstateFrameInfoList=function (data) {
-    var laypage = layui.laypage;
-    layui.use(['laypage'], function () {
-        laypage.render({
-            elem: 'page' //注意，这里的 test1 是 ID，不用加 # 号
-            , count: data.totalCount //数据总数，从服务端得到
-            , limit: pageSize
-            , last: '末页'
-            , curr:pageIndex
-            , first: '首页'
-            , prev: '上一页'
-            , next: '下一页'
-            , limits:[10,20, 30, 40, 50]
-            , layout:['count','limit','prev', 'page', 'next','skip']
-            , jump: function (obj, first) {
-                jumpEstateFrameInfoList(obj,first,data);
-            }
-        });
-    });
-}
-
-
-var queryEstateFrameInfoList= function (data,first,callback) {
-    if(first===true){
-        callback(data);
-    }
-    else{
-        console.log("first " + first);
-        var estateID = getQueryString("estateID");
-        var $ = layui.jquery;
-        var districtID = $("#selectDistrict").val();
-        var cityID = $("#selectCity").val();
-        var zoneID, gscopeID;
-        zoneID = $("#selectZone").val();
-        gscopeID = $("#selectGscope").val();
-        var businessDistrictID=$("#selectWebDistrict").val();
-
-        var communityName = v.estateName;//$("#communityName").val();
-        var propertyUsageID = $("#selectPropertyUsage").val();
-
-        var propertyUsages=[];
-        if(!!propertyUsageID){
-            propertyUsages.push(propertyUsageID)
-        }
-
-        var selectShopDistrict=$("#selectShopDistrict").val();
-        var selectShopZone=$("#selectShopZone").val();
-        var selectOfficeDistrict=$("#selectOfficeDistrict").val();
-        var selectOfficeZone=$("#selectOfficeZone").val();
-
-        var schoolID=$("#schoolName").val();
-
-        var request= {
-            "pageIndex": pageIndex,
-            "pageSize": pageSize,
-            "districtID": districtID,
-            "businessDistrictID": businessDistrictID,
-            "zoneID": zoneID,
-            "gscopeID": gscopeID,
-            "estateName": communityName,
-            "cityId": cityID,
-            "propertyUsageID": propertyUsageID,
-            "propertyUsages": propertyUsages,
-            "parentEstateID": estateID,
-            "shopDistrictID": selectShopDistrict,
-            "shopZoneID": selectShopZone,
-            "officeDistrictID": selectOfficeDistrict,
-            "officeZoneID": selectOfficeZone,
-            "isBigEstate": false,
-            "schoolID": schoolID == null ? null : parseInt(schoolID)
-        };
-        var selectLock = $("#selectLock").val();
-        var selectLockType= $("#selectLockType").val();
-        if(!!selectLock){
-            if(selectLockType==="estateLock"){
-                request["isLock"]=selectLock;
-            }
-            if(selectLockType==="houseTypeImgLock"){
-                request["isHouseTypeImgLock"]=selectLock;
-            }
-        }
-
-
-
-        ajaxPagingResult($, "/estateframe/info/list", request, function (data) {
-            callback(data);
-        })
-    }
-}
-
-var jumpEstateFrameInfoList=function (obj, first, data) {
-    pageIndex = obj.curr;
-    pageSize = obj.limit
-    queryEstateFrameInfoList(data,first, function (data) {
-        $("#tdEstateFrameInfo").empty();
-        if (data.data.length > 0) {
-
-            $("#tdEstateFrameInfoTmpl").tmpl(data.data).appendTo("#tdEstateFrameInfo");
-        } else {
-            var notHtml = "<tr><td align='center' colspan=" + ($("#tdEstateFrameInfoTmpl").attr("length")) + ">暂无数据</td></tr>";
-            $(notHtml).appendTo("#tdEstateFrameInfo");
-        }
-        jumpcheck(first, data,queryEstateFrameInfoList,renderEstateFrameInfoList);
-    });
-    resetWidth();
-}
 
 
 

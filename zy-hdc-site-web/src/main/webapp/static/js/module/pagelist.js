@@ -5,10 +5,29 @@ function pagelist(obj) {
     this.udata=obj.data
     this.deleteflag=false;
     this.pageIndex = 1;
-    this.pageSize = 20;
+    this.pageSize  =!!obj.data.pageSize?obj.data.pageSize:20;
     this.tempTotalCount=-1;
     this.async=true;
     this.verifyCallback=obj.verifyCallback;
+
+    this.queryWrap2=function (obj) {
+        if(obj==null){
+            obj={}
+        }
+        if (obj.deleteflag != null) {
+            this.deleteflag = obj.deleteflag
+        }
+        if (obj.async != null) {
+            this.async = obj.async;
+        }
+        if(obj.pageIndex!=null){
+            this.pageIndex = obj.pageIndex;
+        }
+        if(obj.pageSize!=null){
+            this.pageSize = obj.pageSize;
+        }
+        query(null, null, obj.callback)
+    }
 
     this.queryWrap=function (deleteflag, async) {
         if (deleteflag != null) {
@@ -17,10 +36,10 @@ function pagelist(obj) {
         if (async != null) {
             this.async = async;
         }
-        this.query(null, null, null)
+        query(null, null, null)
     }
 
-    this.query=function(data, first, callback){
+    var query=function(data, first, callback){
         console.log(444,this)
         if(callback==null){
             callback=this.render
@@ -47,7 +66,7 @@ function pagelist(obj) {
         console.log(111,this)
         this.pageIndex = obj.curr;
         this.pageSize = obj.limit
-        this.query(data, first, function (data,jumpCallback) {
+        query(data, first, function (data,jumpCallback) {
             $(this.tdHtmlName).empty();
             if (data.data.length > 0) {
                 $(this.tdTmplName).tmpl(data.data).appendTo(this.tdHtmlName);
@@ -63,7 +82,7 @@ function pagelist(obj) {
             if(this.verifyCallback!=null){
                 this.verifyCallback();
             }
-            this.check(first, data, this.query, this.render);
+            this.check(first, data, query, this.render);
         }.bind(this));
     }.bind(this)
 

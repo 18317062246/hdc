@@ -1,6 +1,9 @@
 var locationSelect2 = new LocationSelect2(true);
 
-var newPagelist=function(){
+var newPagelist=function(obj){
+	if(obj==null){
+		obj={}
+	}
 	 return new pagelist({
 		"tdHtmlName": "#tdCommunityInfo",
 		"tdTmplName": "#tdCommunityInfoTmpl",
@@ -32,8 +35,7 @@ var newPagelist=function(){
 				certName=$("#communityName").val();
 			}
 			return {
-				"pageIndex": pageIndex,
-				"pageSize": pageSize,
+				"pageSize": obj.pageSize,
 				"districtID": districtID,
 				"businessDistrictID":businessDistrictID,
 				"zoneID": zoneID,
@@ -57,6 +59,7 @@ var newPagelist=function(){
 	});
 }
 
+var pageCommunityInfoList;
 $(function () {
 
     verifypermissions.verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限");
@@ -67,7 +70,7 @@ $(function () {
 
 
 	locationSelect2.bindCity(false,440300,true,function () {
-		var pageCommunityInfoList=newPagelist()
+		pageCommunityInfoList=newPagelist()
 		pageCommunityInfoList.queryWrap();
 	});
 
@@ -76,21 +79,19 @@ $(function () {
 
 	$("#btnSearch").click(function () {
 		console.log("hahaha",v.estateName);
-		var pageCommunityInfoList=newPagelist()
+		pageCommunityInfoList=newPagelist(pageCommunityInfoList)
 		pageCommunityInfoList.queryWrap();
 	})
 
 
 	$("#btnReset").click(function () {
-		pageIndex = 1;
-		tempTotalCount = -1;
 		locationSelect2.clearSelectAll()
 		//locationSelect.clearSelectAll();
 		$("#communityName").val("");
 		v.estateName="";
 /*		$("#communityNameSelect").empty();
 		$("#communityNameSelect").append('<option></option>');*/
-		var pageCommunityInfoList=newPagelist()
+		pageCommunityInfoList=newPagelist()
 		pageCommunityInfoList.queryWrap();
 	})
 
@@ -102,7 +103,7 @@ $(function () {
 			ajaxDataResult($,"/estateframe/delete",{ "ids": ids},function (data) {
 				callback();
 
-				var pageCommunityInfoList=newPagelist()
+				pageCommunityInfoList=newPagelist(pageCommunityInfoList)
 				pageCommunityInfoList.queryWrap(true);
 			})
 		})
@@ -110,26 +111,27 @@ $(function () {
 
 	$("#main-bottom-btns-export").click(function (e) {
 		buttonAjax(e.target, function (callback) {
-			var pageCommunityInfoList=newPagelist()
-			pageCommunityInfoList.pageIndex=1;
-			pageCommunityInfoList.pageSize=100000;
-			pageCommunityInfoList.query(null,null,function (data,jumpCallback) {
+			var pageCommunityInfoListExport=newPagelist()
+			pageCommunityInfoListExport.queryWrap2({
+				"pageIndex":1,
+				"pageSize":10000,
+				"callback":function (data,jumpCallback) {
+					console.log(data.data)
+					data.data.unshift({estateID: '大盘ID',estateName: '大盘名称', districtName: '城区', businessZoneName: '地理片区', detailAddress: '大盘地址'});
+					// 2. 如果需要调整顺序，请执行梳理函数
+					var data = LAY_EXCEL.filterExportData(data.data, [
+						'estateID',
+						'estateName',
+						'districtName',
+						'businessZoneName',
+						'detailAddress',
+					]);
 
-				console.log(data.data)
-				data.data.unshift({estateID: '大盘ID',estateName: '大盘名称', districtName: '城区', businessZoneName: '地理片区', detailAddress: '大盘地址'});
-				// 2. 如果需要调整顺序，请执行梳理函数
-				var data = LAY_EXCEL.filterExportData(data.data, [
-					'estateID',
-					'estateName',
-					'districtName',
-					'businessZoneName',
-					'detailAddress',
-				]);
-
-				LAY_EXCEL.exportExcel( {
-					sheet1: data
-				}, '大盘导出.xlsx', 'xlsx')
-				callback();
+					LAY_EXCEL.exportExcel( {
+						sheet1: data
+					}, '大盘导出.xlsx', 'xlsx')
+					callback();
+				}
 			})
 		})
 	})

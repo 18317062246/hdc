@@ -14,6 +14,7 @@ body .layui-layer-transferHtml .layui-layer-content {
 }*/
 
 .estateframeTableDiv{
+    overflow-x: auto;
     margin-left: 10px;
     margin-right: 10px;
 }
@@ -298,6 +299,7 @@ body {
     margin-top: 20px;
     background-color: #fff;
     overflow: hidden;
+    display: grid;
 }
 .main-bottom .main-bottom-btns {
     display: flex;
