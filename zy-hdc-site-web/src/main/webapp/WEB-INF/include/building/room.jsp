@@ -241,7 +241,7 @@
                                                 <input style="width:166px !important;;" type="text" name="actualArea" id="actualArea"  placeholder="" class="layui-input inputWidth" />
                                             </div>
                                             <div class="layui-inline inputWidth divSingle">
-                                                <p>房号产证名</p>
+                                                <p>房号产证名（多个用逗号间隔）</p>
                                                 <input style="width:166px !important;;" type="text" name="houseRightName" id="houseRightName"  placeholder="" class="layui-input inputWidth" />
                                             </div>
                                         </div>
