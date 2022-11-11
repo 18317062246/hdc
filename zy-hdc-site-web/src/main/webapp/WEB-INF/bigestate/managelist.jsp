@@ -24,7 +24,7 @@
                     <!-- 各种表单选择框 -->
                     <div class="main-top">
                         <div class="layui-inline selects-div-middle" >
-                            <select  placeholder="城市"  name="selectCity" id="selectCity" lay-verify="" lay-filter="selectCity">
+                            <select  placeholder="城市" value="${cityValue}"  name="selectCity" id="selectCity" lay-verify="" lay-filter="selectCity">
                                 <option value="">城市</option>
                             </select>
                         </div>

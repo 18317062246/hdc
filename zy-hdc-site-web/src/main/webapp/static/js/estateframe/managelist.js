@@ -75,7 +75,8 @@ $(function () {
     verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
     var estateID = getQueryString("estateID");
 
-    locationSelect2.bindCity(false,440300,true);
+    var svalue=$('#selectCity').attr("value");
+    locationSelect2.bindCity(false,svalue==null?440300:svalue,true);
 /*    locationSelect.listInit()
     locationSelect.bindCity(false,440300,true);*/
     bindSelectPropertyUsage("selectPropertyUsage");

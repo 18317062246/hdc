@@ -19,6 +19,7 @@ import com.hdc.entity.po.building.BuildingFloorPo;
 import com.hdc.entity.po.estate.EstateHouseTypeImgPo;
 import com.hdc.entity.po.house.HousePropertyChiefPo;
 import com.hdc.entity.vo.*;
+import com.hdc.web.config.AppConfig;
 import com.hdc.web.service.EstateFrameService;
 import io.swagger.annotations.ApiOperation;
 import org.omg.CORBA.Object;
@@ -30,6 +31,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import javax.annotation.Resource;
 import javax.servlet.ServletContext;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,6 +39,9 @@ import java.util.List;
 @Controller
 @RequestMapping("/estateframe")
 public class EstateFrameController {
+
+    @Resource
+    private AppConfig appConfig;
 
     @Autowired
     private EstateFrameService estateFrameService;
@@ -53,6 +58,7 @@ public class EstateFrameController {
     public String managelist(Model output) {
         String path = context.getRealPath("/");
         output.addAttribute("Title","楼盘框架列表");
+        output.addAttribute("cityValue", appConfig.getCityInfoId());
         return "estateframe/managelist";
     }
 
