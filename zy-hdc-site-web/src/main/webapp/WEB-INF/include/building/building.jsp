@@ -272,7 +272,7 @@
         <div class="contentTop-two">
             <div class="layui-inline">
                 <div class="flexStyle"><p>栋座序号</p><p class="required-fields">（必填）</p></div>
-                <input type="text" name="buildingNamePrefix" lay-verify="required"  class="layui-input inputWidth" />
+                <input type="text" name="buildingNamePrefix"   class="layui-input inputWidth" />
             </div>
             <div class="layui-inline">
                 <p>&nbsp;</p>
