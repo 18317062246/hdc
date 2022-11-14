@@ -50,6 +50,7 @@ public class BigEstateController {
     @RequestMapping("/manage/edit")
     public String manageEdit(Model output,Integer estateID) {
         output.addAttribute("Title",estateID==null?"大盘新增":"大盘编辑");
+        output.addAttribute("cityValue", appConfig.getCityInfoId());
         return "bigestate/manageedit";
     }
 

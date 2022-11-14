@@ -45,7 +45,7 @@
                                         <div class="flexStyle widthLeft">
                                             <p id="lableTop">城市：</p><p id="lableTop" class="required-fields">（必填）</p>
                                         </div>
-                                        <select class="selects" name="cityID" id="cityID" lay-verify="required"
+                                        <select class="selects" value="${cityValue}" name="cityID" id="cityID" lay-verify="required"
                                                 lay-filter="cityID">
                                             <option value="">城市</option>
                                         </select>
