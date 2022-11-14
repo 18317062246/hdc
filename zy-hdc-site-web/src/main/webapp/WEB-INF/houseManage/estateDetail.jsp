@@ -342,6 +342,20 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
+                                        <el-row>
+                                            <el-col :span="20">
+                                                <el-form-item label="周边配套:">
+                                                    <el-input
+                                                            type="textarea"
+                                                            :rows="4"
+                                                            maxlength="200"
+                                                            placeholder="请输入内容"
+                                                            show-word-limit
+                                                            v-model="estateFrom.aroundDESC">
+                                                    </el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                        </el-row>
                                     </el-form>
                                 </el-tab-pane>
                                 <el-tab-pane label="基础设施" name="jcss" >
@@ -1374,6 +1388,7 @@
                     electricityType: '',
                     gasType: '',
                     estateFeature: '',
+                    aroundDESC:'',
                     isEstateImgLock: '',
                     districtName: '',
                     gscopeName: '',
