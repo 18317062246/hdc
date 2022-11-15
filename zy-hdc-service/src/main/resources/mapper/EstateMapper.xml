@@ -881,7 +881,7 @@
       SELECT
       <include refid="estateColumnS" />
       FROM [dbo].[V_HDC_EST_Estate] E
-      INNER JOIN [dbo].[ORM_Department_Zone] A ON E.[ZoneID] = A.[ZoneID] AND A.Business_Type = 1
+      INNER JOIN [dbo].[ORM_Department_Zone] A WITH(NOLOCK) ON E.[ZoneID] = A.[ZoneID] AND A.Business_Type = 1
       <include refid="searchByCriteriaWhere" />
       ORDER BY ${orderBySQL}
     </select>
@@ -892,7 +892,7 @@
       SELECT
       <include refid="estateColumnS" />
       FROM [dbo].[V_HDC_EST_Estate] E
-      INNER JOIN [dbo].[ORM_Department_Zone] A ON E.[ShopZoneID] = A.[ZoneID] AND A.Business_Type = 2
+      INNER JOIN [dbo].[ORM_Department_Zone] A WITH(NOLOCK) ON E.[ShopZoneID] = A.[ZoneID] AND A.Business_Type = 2
       <include refid="searchByCriteriaWhere" />
       ORDER BY ${orderBySQL}
     </select>
@@ -903,7 +903,7 @@
       SELECT
       <include refid="estateColumnS" />
       FROM [dbo].[V_HDC_EST_Estate] E
-      INNER JOIN [dbo].[ORM_Department_Zone] A ON E.[OfficeZoneID] = A.[ZoneID] AND A.Business_Type = 3
+      INNER JOIN [dbo].[ORM_Department_Zone] A WITH(NOLOCK) ON E.[OfficeZoneID] = A.[ZoneID] AND A.Business_Type = 3
       <include refid="searchByCriteriaWhere" />
       ORDER BY ${orderBySQL}
     </select>
