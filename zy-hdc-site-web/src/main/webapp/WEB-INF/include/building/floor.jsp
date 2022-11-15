@@ -158,7 +158,7 @@
                                         <div class="layui-inline inputWidth">
                                             <p>层高</p>
                                             <div class="inputBoxTwo">
-                                                <input type="text" placeholder="住宅"  class="layui-input inputStyle inputLarge" id="floorHight" name="floorHight"/>
+                                                <input type="text"   class="layui-input inputStyle inputLarge" id="floorHight" name="floorHight"/>
                                                 <p class="square">米</p>
                                             </div>
                                         </div>
