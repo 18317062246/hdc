@@ -57,7 +57,7 @@
                                     <div class="selectStyle">
                                         <div class="layui-inline marginRight">
                                             <div class="flexStyle"><p class="lableTop">城市：</p><p class="lableTop required-fields">（必填）</p></div>
-                                            <select class="selects" name="cityID" id="cityID" lay-verify="required"  lay-filter="cityID">
+                                            <select class="selects" value="${cityValue}" name="cityID" id="cityID" lay-verify="required"  lay-filter="cityID">
                                                 <option value="">城市</option>
                                             </select>
 

@@ -71,6 +71,7 @@ public class EstateFrameController {
     @RequestMapping("/manage/edit")
     public String manageEdit(Model output,Integer estateID) {
         output.addAttribute("Title", estateID == null ? "楼盘框架新增" : "楼盘框架编辑");
+        output.addAttribute("cityValue", appConfig.getCityInfoId());
         return "estateframe/manageedit";
     }
 
