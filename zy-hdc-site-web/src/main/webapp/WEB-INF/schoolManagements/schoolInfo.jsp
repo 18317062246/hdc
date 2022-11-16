@@ -139,14 +139,14 @@
                                     <el-input v-model="schoolAddress" placeholder="请输入内容" size="mini"></el-input>
                                 </div>
                                 <div class="els sub">
-                                    <p style="font-size: 12px;">纬度<span style="color: red;">(必填)</span></p>
-                                    <el-input type="number" placeholder="请输入内容" v-model="latitudes" size="mini">
+                                    <p style="font-size: 12px;">经度<span style="color: red;">(必填)</span></p>
+                                    <el-input type="number" placeholder="请输入内容" v-model="longitudes" size="mini">
                                         <template slot="append"><a href="http://api.map.baidu.com/lbsapi/getpoint/index.html" target="_blank">获取经纬度</a></template>
                                     </el-input>
                                 </div>
                                 <div class="els sub">
-                                    <p style="font-size: 12px;">经度<span style="color: red;">(必填)</span></p>
-                                    <el-input type="number" placeholder="请输入内容" v-model="longitudes" size="mini">
+                                    <p style="font-size: 12px;">纬度<span style="color: red;">(必填)</span></p>
+                                    <el-input type="number" placeholder="请输入内容" v-model="latitudes" size="mini">
                                         <template slot="append"><a href="http://api.map.baidu.com/lbsapi/getpoint/index.html" target="_blank">获取经纬度</a></template>
                                     </el-input>
                                 </div>

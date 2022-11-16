@@ -81,6 +81,7 @@ public class ThirdBusinessService {
         }
         HashMap map = new HashMap();
         map.put(ConstantUtils.A_TOKEN, token);
+        map.put("appId", "516E8EAF66671FC4");
         result = restTemplateUtils.postForm(serviceAppConfig.aplusDomain + APLUS_LOGIN_OUT, null,
                 result.getClass(), map);
         return result;
