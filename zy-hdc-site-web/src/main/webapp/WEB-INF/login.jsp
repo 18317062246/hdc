@@ -14,7 +14,7 @@
     <div class="login-content">
         <div class="login">
             <div class="login-ifno">
-                <img src="/static/img/下载.png" alt="" class="info-log">
+                <img src="/static/img/max.png" alt="" class="info-log">
                 <img src="/static/img/login-text.png" alt="" class="info-img">
             </div>
             <div class="login-body">
