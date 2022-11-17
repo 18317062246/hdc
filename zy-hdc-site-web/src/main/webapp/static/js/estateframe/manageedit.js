@@ -27,7 +27,7 @@ $(function () {
     }
     else {
         bindPortConfiguration('#portConfigurationTmpl','#portConfigurationHtml');
-        var svalue=$('#selectCity').attr("value");
+        var svalue=$('#cityID').attr("value");
         locationSelect2.bindCity(false,svalue==null?440300:svalue,true);
         //locationSelect.bindCity(false);
         //bindCommunity(bigestateID);
