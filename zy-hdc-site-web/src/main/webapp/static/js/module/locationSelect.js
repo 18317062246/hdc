@@ -114,7 +114,12 @@ function LocationSelect2(isListPage) {
                     e.tempCityID = value;
                 }
                 //$(cityObj).val(value).change();
-
+            }
+            else{
+                var svalue=$(cityObj).attr("value");
+                if(svalue!=null){
+                    value=svalue;
+                }
             }
             layui.use('form', function () {
                 var form = layui.form;
@@ -122,7 +127,7 @@ function LocationSelect2(isListPage) {
                 /*            $('select[name="modules"]').next().find('.layui-select-title input').click();
                             $('select[name="modules"]').next().find('.layui-anim').children('dd[lay-value="20"]').click();*/
                 if (isChange != null) {
-                    console.log(111,isChange)
+                    console.log(111222333,value)
                     var select = 'dd[lay-value="' + value + '"]';
                     $(cityObj).siblings("div.layui-form-select").find(select).click();//触发
                 }

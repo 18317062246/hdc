@@ -68,8 +68,8 @@ $(function () {
 	//bindEstateName($("#communityNameSelect"),true,null,null,1,true);
 
 
-	var svalue=$('#selectCity').attr("value");
-	locationSelect2.bindCity(false,svalue==null?440300:svalue,true,function () {
+
+	locationSelect2.bindCity(false,null,true,function () {
 		pageCommunityInfoList=newPagelist()
 		pageCommunityInfoList.queryWrap();
 	});

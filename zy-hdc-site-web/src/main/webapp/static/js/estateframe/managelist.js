@@ -75,13 +75,14 @@ $(function () {
     verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
     var estateID = getQueryString("estateID");
 
-    var svalue=$('#selectCity').attr("value");
-    locationSelect2.bindCity(false,svalue==null?440300:svalue,true);
+    locationSelect2.bindCity(false,null,true,function () {
+        pageCommunityInfoList=newPagelist()
+        pageCommunityInfoList.queryWrap2();
+    });
 /*    locationSelect.listInit()
     locationSelect.bindCity(false,440300,true);*/
     bindSelectPropertyUsage("selectPropertyUsage");
-    pageCommunityInfoList=newPagelist()
-    pageCommunityInfoList.queryWrap2();
+
 
     $("#btnSearch").click(function () {
         pageCommunityInfoList=newPagelist(pageCommunityInfoList)
