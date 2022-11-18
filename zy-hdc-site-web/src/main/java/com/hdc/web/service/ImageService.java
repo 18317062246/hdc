@@ -33,7 +33,8 @@ public class ImageService {
     public FileResponse uploadFile(MultipartFile file) throws IOException {
         FileResponse fileResponse = new FileResponse();
         String filePath = restTemplateUtils.uploadFile(uploadFileConfig.getUploadFilePath(), file);
-        fileResponse.setFileUrl(filePath);
+        String fileUrl = uploadFileConfig.getImageUrl() + filePath;
+        fileResponse.setFileUrl(fileUrl);
         return fileResponse;
     }
 
