@@ -337,7 +337,7 @@
                                                             maxlength="200"
                                                             placeholder="请输入内容"
                                                             show-word-limit
-                                                            v-model="estateFrom.estateFeature">
+                                                            v-model="estateFrom.estateDESC">
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
