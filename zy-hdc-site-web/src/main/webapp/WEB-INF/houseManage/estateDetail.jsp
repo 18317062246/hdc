@@ -522,7 +522,7 @@
                                                             show-word-limit
                                                             maxlength="200"
                                                             placeholder="请输入内容"
-                                                            v-model="estateFrom.estateDESC">
+                                                            v-model="estateFrom.aroundFacilitie">
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
@@ -1413,6 +1413,7 @@
                     stationIds: [],
                     estateStations: [],
                     estateDESC: '',
+                    aroundFacilitie: '',
                     uplinkInfo: {
                         propertyLevel: '',
                         elevatorBrand: '',
