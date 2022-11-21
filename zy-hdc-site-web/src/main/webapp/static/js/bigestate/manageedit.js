@@ -10,8 +10,8 @@ $(function () {
             renderCommunityDetail(data);
         });
     } else {
-        var svalue=$('#selectCity').attr("value");
-        locationSelect2.bindCity(false,svalue==null?440300:svalue,true);
+
+        locationSelect2.bindCity(false,null,true);
         //locationSelect.bindCity(false);
         //bindEstate($(".estateSumo"),false,null,100);
         bindEstate2($(".estateSumo2"),false,null,100,1);
