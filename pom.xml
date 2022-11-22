@@ -11,8 +11,8 @@
         <commons-io-version>2.6</commons-io-version>
         <apollo-client-version>1.7.0</apollo-client-version>
     </properties>
-    <artifactId>zy-hdc-base</artifactId>
-    <groupId>com.hdc</groupId>
+    <artifactId>hdc-base</artifactId>
+    <groupId>com.centaline.hdc</groupId>
     <version>0.0.2-SNAPSHOT</version>
     <packaging>pom</packaging>
     <parent>
@@ -95,13 +95,13 @@
         </plugins>
     </build>
     <modules>
-        <module>zy-hdc-common</module>
-        <module>zy-hdc-entity</module>
-        <module>zy-hdc-sqlserver</module>
-        <module>zy-hdc-dubboservice</module>
-        <module>zy-hdc-dubboapiservice</module>
-        <module>zy-hdc-service</module>
-        <module>zy-hdc-site-web</module>
-        <module>zy-hdc-test</module>
+        <module>hdc-common</module>
+        <module>hdc-entity</module>
+        <module>hdc-sqlserver</module>
+        <module>hdc-dubboservice</module>
+        <module>hdc-dubboapiservice</module>
+        <module>hdc-service</module>
+        <module>hdc-site-web</module>
+        <module>hdc-test</module>
     </modules>
 </project>

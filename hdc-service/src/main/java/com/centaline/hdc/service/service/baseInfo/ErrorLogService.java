@@ -1,0 +1,63 @@
+package com.centaline.hdc.service.service.baseInfo;
+
+import com.centaline.hdc.entity.po.baseInfo.ErrorLogPo;
+import com.centaline.hdc.entity.po.baseInfo.InterfaceVisitPo;
+import com.centaline.hdc.service.config.ServiceAppConfig;
+import com.centaline.hdc.service.dao.baseInfo.ErrorLogDao;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.net.Inet4Address;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+
+
+/**
+ * 错误日志Service
+ * */
+@Service
+public class ErrorLogService {
+    @Autowired
+    private ErrorLogDao errorLogDao;
+    @Autowired
+    private ServiceAppConfig serviceAppConfig;
+
+    /**
+     * 枚举搜索
+     */
+    public Integer addErrorLog(ErrorLogPo po) {
+        String ip = "";
+        String machineName = "";
+        try {
+            InetAddress ip4 = Inet4Address.getLocalHost();
+            machineName = ip4.getHostName();
+            ip = ip4.getHostAddress();
+        } catch (UnknownHostException e) {
+
+        }
+        po.setClientIP(ip);
+        po.setMachineName(machineName);
+        po.setCityCode(serviceAppConfig.cityId.toString());
+        return errorLogDao.addErrorLog(po);
+    }
+
+    /**
+     * 添加请求日志
+     **/
+    public Integer addInterfaceVisit(InterfaceVisitPo po) {
+        String ip = "";
+        String machineName = "";
+        try {
+            InetAddress ip4 = Inet4Address.getLocalHost();
+            machineName = ip4.getHostName();
+            ip = ip4.getHostAddress();
+        } catch (UnknownHostException e) {
+
+        }
+        po.setClientIP(ip);
+        po.setMachineName(machineName);
+        po.setCityCode(serviceAppConfig.cityId.toString());
+        return errorLogDao.addInterfaceVisit(po);
+    }
+
+}

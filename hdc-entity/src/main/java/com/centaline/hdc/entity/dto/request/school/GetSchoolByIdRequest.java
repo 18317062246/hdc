@@ -1,0 +1,17 @@
+package com.centaline.hdc.entity.dto.request.school;
+
+import lombok.Data;
+
+import java.io.Serializable;
+
+/**
+*根据Id获取学校信息
+**/
+@Data
+public class GetSchoolByIdRequest implements Serializable {
+
+    /**
+     * 学校Id
+     **/
+    public Integer schoolId;
+}
