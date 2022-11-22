@@ -1,1 +1,1 @@
-demoCustomerFilter=DubboArgsFilter
+demoCustomerFilter=com.centaline.hdc.test.filter.DubboArgsFilter

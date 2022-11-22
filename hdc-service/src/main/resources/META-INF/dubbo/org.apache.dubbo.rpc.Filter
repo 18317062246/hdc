@@ -1,1 +1,1 @@
-demoProviderFilter=DubboArgsFilter
+demoProviderFilter=com.centaline.hdc.service.handler.DubboArgsFilter
