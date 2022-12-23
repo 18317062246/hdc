@@ -734,10 +734,12 @@
                 if (this.blockSelectQ == 'bk') {
                     this.gScopeNameMatch = this.inputBlockContent;
                     this.districtNameMatch = '';
+                    this.blockCurrentPage = 1;
                     this.searchBlockApi();
                 } else {
                     this.gScopeNameMatch = '';
                     this.districtNameMatch = this.inputBlockContent;
+                    this.blockCurrentPage = 1;
                     this.searchBlockApi();
                 }
             },
@@ -2906,10 +2908,12 @@
                 if (this.regionsSelectQ == 'dlPq') {
                     this.zoneNameMatch = this.inputRegionsContent;
                     this.districtNameMatch = '';
+                    this.regionsCurrentPage = 1;
                     this.searchRegionsApi();
                 } else {
                     this.districtNameMatch = this.inputRegionsContent;
                     this.zoneNameMatch = '';
+                    this.regionsCurrentPage = 1;
                     this.searchRegionsApi();
                 }
             },
@@ -2918,10 +2922,12 @@
                 if (this.officeZoneSelectQ == 'xzlPq') {
                     this.officeZoneNameMatch = this.inputOfficeZoneContent;
                     this.officeDistrictNameMatch = '';
+                    this.officeZoneCurrentPage = 1;
                     this.searchOfficeZoneApi();
                 } else {
                     this.officeDistrictNameMatch = this.inputOfficeZoneContent;
                     this.officeZoneNameMatch = '';
+                    this.officeZoneCurrentPage = 1;
                     this.searchOfficeZoneApi();
                 }
             },
@@ -2930,10 +2936,12 @@
                 if (this.shopZoneSelectQ == 'gspPq') {
                     this.shopZoneNameMatch = this.inputShopZoneContent;
                     this.shopDistrictNameMatch = '';
+                    this.shopZoneCurrentPage = 1;
                     this.searchShopZoneApi();
                 } else {
                     this.shopDistrictNameMatch = this.inputShopZoneContent;
                     this.shopZoneNameMatch = '';
+                    this.shopZoneCurrentPage = 1;
                     this.searchShopZoneApi();
                 }
             },
