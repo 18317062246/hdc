@@ -5,7 +5,6 @@ import com.centaline.hdc.entity.dto.DataResult;
 import com.centaline.hdc.entity.dto.request.enumItem.*;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
 import com.centaline.hdc.entity.po.enumItem.EnumItemRelationPo;
-import com.centaline.hdc.service.handler.VerifyAPlusPermissions;
 import com.centaline.hdc.service.service.baseInfo.EnumItemService;
 import org.apache.dubbo.config.annotation.DubboService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,7 +23,6 @@ public class EnumItemDubboService implements IEnumItemDubboService {
      * 批量添加枚举项
      */
     @Override
-    @VerifyAPlusPermissions(code = "nav.hdc.sys-dictionary")
     public DataResult<Boolean> batchAddEnumItem(BatchAddEnumItemRequest request) {
         return DataResult.Success(enumItemService.batchAddEnumItem(request));
     }
@@ -33,7 +31,6 @@ public class EnumItemDubboService implements IEnumItemDubboService {
      * 批量修改、删除枚举项
      */
     @Override
-    @VerifyAPlusPermissions(code = "nav.hdc.sys-dictionary")
     public DataResult<Boolean> batchDeleteAndUpdateEnumItem(BatchDeleteAndUpdateEnumItemRequest request) {
         return DataResult.Success(enumItemService.batchDeleteAndUpdateEnumItem(request));
     }
@@ -42,7 +39,6 @@ public class EnumItemDubboService implements IEnumItemDubboService {
      * 枚举项搜索
      */
     @Override
-    @VerifyAPlusPermissions(code = "nav.hdc.sys-dictionary")
     public DataResult<List<EnumItemPo>> searchEnumItem(SearchEnumItemRequest request) {
         return DataResult.Success(enumItemService.searchEnumItem(request));
     }
@@ -59,7 +55,6 @@ public class EnumItemDubboService implements IEnumItemDubboService {
      * 枚举项关联关系搜索
      */
     @Override
-    @VerifyAPlusPermissions(code = "nav.hdc.sys-dictionary")
     public DataResult<List<EnumItemRelationPo>> searchEnumItemRelationByCriteria(SearchEnumItemRelationByCriteriaRequest request) {
         return DataResult.Success(enumItemService.searchEnumItemRelationByCriteria(request));
     }
@@ -68,7 +63,6 @@ public class EnumItemDubboService implements IEnumItemDubboService {
      * 枚举项关联关系修改
      */
     @Override
-    @VerifyAPlusPermissions(code = "nav.hdc.sys-dictionary")
     public DataResult<Integer> updateEnumItemRelationList(UpdateEnumItemRelationListRequest request) {
         return DataResult.Success(enumItemService.updateEnumItemRelationList(request));
     }
@@ -81,7 +75,6 @@ public class EnumItemDubboService implements IEnumItemDubboService {
      * @return com.centaline.hdc.entity.dto.DataResult<java.util.List<com.centaline.hdc.entity.po.enumItem.EnumItemPo>>
      **/
     @Override
-    @VerifyAPlusPermissions(code = "nav.hdc.sys-dictionary")
     public DataResult<List<EnumItemPo>> searchRelationByItemID(SearchEnumItemRequest request) {
         return DataResult.Success(enumItemService.searchRelationByItemID(request));
     }
