@@ -686,6 +686,7 @@
                                                         accept="image/jpeg,image/jpg,image/png"
                                                         :http-request="uploadImageType == 1 ? httpImageRequest : httpEstateImageRequest"
                                                         :on-change="handFileChange"
+                                                        :before-upload="beforeImgUpload"
                                                         :file-list="imageFileList"
                                                         :show-file-list="false">
                                                     <el-button type="danger"
@@ -2929,6 +2930,13 @@
             },
             openFilePath(filePath) {
                 window.open(filePath);
+            },
+            beforeImgUpload(file) {
+                const isLt5M = file.size / 1024 / 1024 <= 5
+                if (!isLt5M) {
+                    this.$message.error('上传图片文件大小不能超过 5MB!');
+                }
+                return isLt5M
             },
             beforeFileUpload(file) {
                 const isData = this.tableEstateFileData.length == 0
