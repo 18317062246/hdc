@@ -66,7 +66,6 @@ public class SchoolDao implements IBaseDao<SchoolPo, Integer> {
         PageHelper.startPage(criteria.getPageIndex(), criteria.getPageSize());
         List<SchoolPo> resultList = schoolMapper.searchByCriteria(criteria);
         PageInfo<SchoolPo> pageResult = new PageInfo<SchoolPo>(resultList);
-        pageResult.setTotal(resultList.size());
         return pageResult;
     }
 
