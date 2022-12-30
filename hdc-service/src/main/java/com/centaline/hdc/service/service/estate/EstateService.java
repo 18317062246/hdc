@@ -5,6 +5,8 @@ import cn.hutool.core.date.DateUtil;
 import com.centaline.hdc.entity.dto.request.estate.*;
 import com.centaline.hdc.entity.enums.*;
 import com.centaline.hdc.entity.po.baseInfo.*;
+import com.centaline.hdc.entity.po.criteria.*;
+import com.centaline.hdc.entity.po.enumItem.EnumPo;
 import com.centaline.hdc.entity.po.estate.*;
 import com.centaline.hdc.service.config.ServiceAppConfig;
 import com.centaline.hdc.service.dao.baseInfo.*;
@@ -22,10 +24,6 @@ import com.centaline.hdc.entity.dto.response.clean.ImportEstateResult;
 import com.centaline.hdc.entity.dto.response.clean.OperateResult;
 import com.centaline.hdc.entity.po.building.BuildingPo;
 import com.centaline.hdc.entity.po.building.BuildingSchoolPo;
-import com.centaline.hdc.entity.po.criteria.BuildingCriteria;
-import com.centaline.hdc.entity.po.criteria.EnumItemCriteria;
-import com.centaline.hdc.entity.po.criteria.EstateCriteria;
-import com.centaline.hdc.entity.po.criteria.StationCriteria;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
 import com.centaline.hdc.entity.po.house.HouseTypeImgPo;
 import com.centaline.hdc.service.dao.baseInfo.*;
@@ -89,6 +87,8 @@ public class EstateService {
     private OfficeZoneDao officeZoneDao;
     @Autowired
     private CityDao cityDao;
+    @Autowired
+    private EnumDao enumDao;
 
 
 
@@ -558,14 +558,22 @@ public class EstateService {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         Integer result = estateDao.batchInsertEstateImg(request.getEstateId(), request.getImageType(), request.getEstateImgs());
-        List<String> logList = new ArrayList<>();
+
+        //AMAX-4367【A+MAX】楼盘字典-操作日志：编辑图片，操作类型记录不正确，现在记的是新增。2、操作日志记录，目前上传一张图片记录了多条日志。3、记录日志细分项不正确（小区图、户型图、平层图）
+        EstatePo estatePo = estateDao.getById(request.getEstateId());
+        EnumCriteria criteria=new EnumCriteria();
+        criteria.setEnumID(request.getImageType());
+        List<EnumPo> enumPos = enumDao.searchByCriteria(criteria);
+        String logDetail = String.format("批量编辑小区图片：%s-%s<br/>", estatePo.getEstateName(), enumPos.get(0).getEnumDescription());
+        operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage, OpertionTypeEnum.Change, logDetail);
+        /*List<String> logList = new ArrayList<>();
         request.getEstateImgs().forEach(x->{
             String logDetail = String.format("批量编辑小区图片：%s-%s<br/>", request.getEstateId(), x.getImgTitle());
             logList.add(logDetail);
 
         });
-        operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage, OpertionTypeEnum.Add,
-                logList);
+        operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage, OpertionTypeEnum.Change,
+                logList);*/
 
         return result > -1;
     }
@@ -624,8 +632,14 @@ public class EstateService {
         List<EstateImgPo> imgPos = estateDao.getEstateImgByEstateId(imgRequest);
         imgPos.add(request.getEstateImg());
         Integer result = estateDao.batchInsertEstateImg(request.getEstateImg().getEstateID(), request.estateImg.getImgType(), imgPos);
+
+        //AMAX-4367【A+MAX】楼盘字典-操作日志：编辑图片，操作类型记录不正确，现在记的是新增。2、操作日志记录，目前上传一张图片记录了多条日志。3、记录日志细分项不正确（小区图、户型图、平层图）
+        EstatePo estatePo = estateDao.getById(request.getEstateImg().getEstateID());
+        EnumCriteria criteria=new EnumCriteria();
+        criteria.setEnumID(request.getEstateImg().getImgType());
+        List<EnumPo> enumPos = enumDao.searchByCriteria(criteria);
         operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage, OpertionTypeEnum.Add,
-                String.format("添加楼盘图片: %s-%s", request.getEstateImg().getEstateID(), request.getEstateImg().getImgTitle()));
+                String.format("添加楼盘图片: %s-%s", estatePo.getEstateName(), enumPos.get(0).getEnumDescription()));
 
         return result > -1;
     }

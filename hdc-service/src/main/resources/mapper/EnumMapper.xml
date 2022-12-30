@@ -21,6 +21,12 @@
         <if test="isShow!=null">
          and IsShow = #{isShow}
         </if>
+        <if test="enumName!=null">
+            and EnumName = #{enumName}
+        </if>
+        <if test="enumID!=null">
+            and EnumID = #{enumID}
+        </if>
         ORDER BY ${orderBySQL}
     </select>
 </mapper>
