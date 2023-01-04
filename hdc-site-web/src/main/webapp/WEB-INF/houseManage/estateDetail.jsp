@@ -720,11 +720,11 @@
                                                                   :preview-src-list="srcList">
                                                         </el-image>
                                                     </div>
-                                                    <el-form-item v-if="item.imgType==25">
+                                                    <el-form-item v-if="item.imgType == estateImgTypeID">
                                                         <span slot="label">
                                                         <span style="color: red;">(必填):</span>
                                                         </span>
-                                                        <el-select v-if="item.imgType==25"
+                                                        <el-select v-if="item.imgType == estateImgTypeID"
                                                                    style="width: 75%;margin-top: 5px"
                                                                    v-model="item.imgSubType"
                                                                    clearable
@@ -1168,6 +1168,8 @@
                 menus: [],
                 estateImages: [],
                 architectureTypes: [], // 建筑类型
+                floorImgTypeID: '', // 楼盘图片 平层图id
+                estateImgTypeID: '', // 楼盘图片 小区图id
                 propertyLevels: [],
                 lineOptions: [],
                 stationOptions: [],
@@ -1621,7 +1623,15 @@
         },
 
         mounted() {
-            this.getEstateById()
+            this.getEstateById();
+            // 楼盘图片小区图id
+            searchEnumByEnumName('EstateImgType').then(res=>{
+                this.estateImgTypeID = res[0].enumID;
+            });
+            // 楼盘图片平层图id
+            searchEnumByEnumName('FloorImgType').then(res=>{
+                this.floorImgTypeID = res[0].enumID;
+            });
             if (this.isImage == 0) {
                 this.activeName = 'gkxx';
                 // ArchitectureType	建筑类型
@@ -1654,9 +1664,11 @@
                 getNavigationForAPlus().then(res=>{
                     this.menus =res
                 });
+
+
             } else {
                 this.activeName = 'lptp';
-                this.searchEstateImgApi(25);
+                this.searchEstateImgApi(this.estateImgTypeID);
                 this.radioEstateImage = '小区图';
                 searchEnumItemByEnumName('EstateImgType').then(res=>{
                     this.estateImgTypeOptions =res
@@ -2029,13 +2041,13 @@
             radioEstateImageChange: function (radioEstateImage) {
                 if (radioEstateImage == '小区图') {
                     this.isEstateFromLPTPDisabled = true;
-                    this.searchEstateImgApi(25);
+                    this.searchEstateImgApi(this.estateImgTypeID);
                 } else if(radioEstateImage == '户型图') {
                     this.isEstateFromLPTPDisabled = true;
                     this.searchHouseTypeImgApi();
                 } else if(radioEstateImage == '平层图') {
                     this.isEstateFromLPTPDisabled = true;
-                    this.searchEstateImgApi(39);
+                    this.searchEstateImgApi(this.floorImgTypeID);
                 }
             },
             addUploadImage() {
@@ -2158,7 +2170,7 @@
                     }
                 } else {
                     if (estateImgs.length > 0) {
-                        if (this.uploadImageType == 25) {
+                        if (this.uploadImageType == this.estateImgTypeID) {
                             for (let i=0; i < estateImgs.length; i++) {
                                 if (!estateImgs[i].imgSubType) {
                                     this.$message.error("小区图类型不能为空！");
@@ -2678,7 +2690,7 @@
                         this.searchLsApi();
                         break;
                     case 'lptp':
-                        this.searchEstateImgApi(25);
+                        this.searchEstateImgApi(this.estateImgTypeID);
                         this.radioEstateImage = '小区图';
                         searchEnumItemByEnumName('EstateImgType').then(res=>{
                             this.estateImgTypeOptions =res

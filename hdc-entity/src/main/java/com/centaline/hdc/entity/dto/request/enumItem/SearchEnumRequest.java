@@ -13,4 +13,6 @@ public class SearchEnumRequest implements Serializable {
     *是否在官网显示
     **/
     public Boolean isShow;
+    public String enumName;
+    public Integer enumID ;
 }

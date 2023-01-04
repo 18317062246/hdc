@@ -594,8 +594,11 @@ public class EstateService {
         }
         Integer result = estateDao.batchInsertHouseTypeImg(request.getEstateId(), request.getHouseTypeImgs());
         List<String> logList = new ArrayList<>();
+
+        //AMAX-4367【A+MAX】楼盘字典-操作日志：编辑图片，操作类型记录不正确，现在记的是新增。2、操作日志记录，目前上传一张图片记录了多条日志。3、记录日志细分项不正确（小区图、户型图、平层图）
+        EstatePo estatePo = estateDao.getById(request.getEstateId());
         request.getHouseTypeImgs().forEach(x->{
-            String logDetail = String.format("批量添加小区户型图: %s-%s<br/>", request.getEstateId(), x.getHouseTypeName());
+            String logDetail = String.format("批量添加小区户型图: %s-%s<br/>", estatePo.getEstateName(), x.getHouseTypeName());
             logList.add(logDetail);
 
         });
@@ -618,8 +621,10 @@ public class EstateService {
         imgPos.add(request.getHouseTypeImg());
         Integer result = estateDao.batchInsertHouseTypeImg(request.getHouseTypeImg().getEstateID(), imgPos);
 
+        //AMAX-4367【A+MAX】楼盘字典-操作日志：编辑图片，操作类型记录不正确，现在记的是新增。2、操作日志记录，目前上传一张图片记录了多条日志。3、记录日志细分项不正确（小区图、户型图、平层图）
+        EstatePo estatePo = estateDao.getById(request.getHouseTypeImg().getEstateID());
         operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage, OpertionTypeEnum.Add,
-                String.format("添加户型图 ：%s-%s", request.getHouseTypeImg().getEstateID(), request.getHouseTypeImg().getHouseTypeName()));
+                String.format("添加户型图 ：%s-%s", estatePo.getEstateName(), "户型图"));
         return result > -1;
     }
 
