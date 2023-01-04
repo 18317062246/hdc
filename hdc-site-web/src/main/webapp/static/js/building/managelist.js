@@ -621,6 +621,7 @@ $(function () {
             $(".tableList").off("click", "#tableContentSearch");
             $(".tableList").on("click", "#tableContentSearch", function () {
                 buildingIDRoom = $(this).attr("buildingID");
+                pageIndex=1;
                 queryRoomInfoList(null, null, renderRoom);
             })
 
@@ -628,6 +629,7 @@ $(function () {
             $(".tableList").off("click", "#tableContentSearchCarport");
             $(".tableList").on("click", "#tableContentSearchCarport", function () {
                 buildingIDRoom = $(this).attr("buildingID");
+                pageIndex=1;
                 queryCarportInfoList(null, null, renderCarport);
             })
 
