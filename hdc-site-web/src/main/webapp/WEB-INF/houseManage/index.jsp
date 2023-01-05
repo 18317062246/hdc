@@ -454,7 +454,7 @@
             resetEstateForm() {
                 this.districtID = '';
                 this.lineID = '';
-                this.cityValue = '';
+                this.cityValue = ${cityValue};
                 this.estateName = '';
                 this.marketLevel = '';
                 this.propertyUsageValue = '';
