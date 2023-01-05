@@ -102,13 +102,21 @@ $(function () {
     $("#btnReset").click(function () {
         $("#selectLock").val("");
         $("#selectPropertyUsage").val("");
-        locationSelect2.clearSelectAll();
+        //locationSelect2.clearSelectAll();
         //locationSelect.clearSelectAll();
         v.estateName="";
 /*        $("#communityName").empty();
         $("#communityName").append('<option></option>');*/
-        pageCommunityInfoList=newPagelist()
-        pageCommunityInfoList.queryWrap();
+/*        pageCommunityInfoList=newPagelist()
+        pageCommunityInfoList.queryWrap();*/
+
+        $("#schoolName").empty();
+        $("#schoolName").append('<option></option>');
+
+        locationSelect2.bindCity(false,null,true,function () {
+            pageCommunityInfoList=newPagelist()
+            pageCommunityInfoList.queryWrap2();
+        });
 
     })
 

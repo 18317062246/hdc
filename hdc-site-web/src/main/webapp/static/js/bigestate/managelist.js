@@ -85,14 +85,20 @@ $(function () {
 
 
 	$("#btnReset").click(function () {
-		locationSelect2.clearSelectAll()
+		//locationSelect2.clearSelectAll()
+
 		//locationSelect.clearSelectAll();
 		$("#communityName").val("");
 		v.estateName="";
 /*		$("#communityNameSelect").empty();
 		$("#communityNameSelect").append('<option></option>');*/
-		pageCommunityInfoList=newPagelist()
-		pageCommunityInfoList.queryWrap();
+/*		pageCommunityInfoList=newPagelist()
+		pageCommunityInfoList.queryWrap();*/
+
+		locationSelect2.bindCity(false,null,true,function () {
+			pageCommunityInfoList=newPagelist()
+			pageCommunityInfoList.queryWrap();
+		});
 	})
 
 	$("#main-bottom-btns-del").click(function (e) {
