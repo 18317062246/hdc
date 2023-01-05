@@ -471,6 +471,31 @@ function searchEnumItemByEnumName(enumName) {
     })
 }
 
+// 获取字典参数配置基本信息，通过enumName进行查询
+function searchEnumByEnumName(enumName) {
+    let datas = {
+        enumName: enumName
+    }
+    const url = '/dictionarymanage/enum/searchEnum';
+    return new Promise((resolve, reject)=>{
+        axios.post(url, datas).then(
+            response => {
+                const data = response.data;
+                if (data.resultNo == 0) {
+                    resolve(data.result)
+                } else {
+                    reject(data.result)
+                    this.$message.error(data.message)
+                }
+            }
+        ).catch(
+            response => {
+                this.$message.error('请求失败');
+            },
+        );
+    })
+}
+
 function userLogout() {
     let datas = {
     }
