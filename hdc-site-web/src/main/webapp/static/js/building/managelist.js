@@ -309,15 +309,18 @@ $(function () {
                 });
 
                 var ids = [];
+                var roomNos = [];
                 $.each(checked, function (i, e) {
                     var item = $(e);
                     ids.push(parseInt(item.attr("roomCode")));
+                    roomNos.push(item.attr("roomNo"));
+
                 });
                 ajaxDataResult($, "/house/getAPlusHouseMapping", {
                     "houseId": ids
                 }, function (data) {
-                    $('#mergeRoomInput1').val(ids[0]+"["+data.result[0].houseCode+"]")
-                    $('#mergeRoomInput2').val(ids[1]+"["+data.result[1].houseCode+"]")
+                    $('#mergeRoomInput1').val(roomNos[0]+"["+data.result[0].houseCode+"]")
+                    $('#mergeRoomInput2').val(roomNos[1]+"["+data.result[1].houseCode+"]")
                     console.log(data);
 
 /*                    var selectPropertyChiefNameObj=$('#selectPropertyChiefName');
@@ -332,6 +335,11 @@ $(function () {
                         var temp = $('#mergeRoomInput2').val();
                         $('#mergeRoomInput2').val($('#mergeRoomInput1').val())
                         $('#mergeRoomInput1').val(temp)
+
+                        var idstemp=ids[0];
+                        ids[0]=ids[1]
+                        ids[1]=idstemp
+                        console.log(ids)
                     })
                     layui.use('form', function () {
                         var form = layui.form;
@@ -342,7 +350,7 @@ $(function () {
                             $("#saveBtn").click(function (e) {
                             cbxButtonAjax(e, checked, function (item) {
                                 return parseInt(item.attr("roomCode"));
-                            }, function (ids, callback) {
+                            }, function (oldids, callback) {
 
                                 ajaxDataResult($, "/house/merge", {
                                     "isMergeContact": $('#isMergeContact')[0].checked,
@@ -352,10 +360,10 @@ $(function () {
                                     "isMergeKey": $('#isMergeKey')[0].checked,
                                     "isMergeSurvey": $('#isMergeSurvey')[0].checked,
                                     "originBuildingId": buildingIDRoom,
-                                    "originHouseId": $('#mergeRoomInput1').val().split('[')[0],
+                                    "originHouseId":ids[0],// $('#mergeRoomInput1').val().split('[')[0],
 /*                                    "propertyChiefDeptKeyId": $('#selectPropertyChiefName').val().split('/')[1],
                                     "propertyChiefKeyId": $('#selectPropertyChiefName').val().split('/')[0],*/
-                                    "targetHouseId":  $('#mergeRoomInput2').val().split('[')[0],
+                                    "targetHouseId":ids[1]//  $('#mergeRoomInput2').val().split('[')[0],
                                 }, function (data) {
                                     callback();
                                     queryRoomInfoList(null, null, renderRoom);
@@ -400,15 +408,17 @@ $(function () {
                 });
 
                 var ids = [];
+                var roomNos=[];
                 $.each(checked, function (i, e) {
                     var item = $(e);
                     ids.push(parseInt(item.attr("roomCode")));
+                    roomNos.push(item.attr("roomNo"));
                 });
                 ajaxDataResult($, "/house/getAPlusHouseMapping", {
                     "houseId": ids
                 }, function (data) {
-                    $('#mergeRoomInput1').val(ids[0]+"["+data.result[0].houseCode+"]")
-                    $('#mergeRoomInput2').val(ids[1]+"["+data.result[1].houseCode+"]")
+                    $('#mergeRoomInput1').val(roomNos[0]+"["+data.result[0].houseCode+"]")
+                    $('#mergeRoomInput2').val(roomNos[1]+"["+data.result[1].houseCode+"]")
                     console.log(data);
 
 /*                    var selectPropertyChiefNameObj=$('#selectPropertyChiefName');
@@ -422,6 +432,11 @@ $(function () {
                         var temp = $('#mergeRoomInput2').val();
                         $('#mergeRoomInput2').val($('#mergeRoomInput1').val())
                         $('#mergeRoomInput1').val(temp)
+
+                        var idstemp=ids[0];
+                        ids[0]=ids[1]
+                        ids[1]=idstemp
+                        console.log(ids)
                     })
 
                     layui.use('form', function () {
@@ -432,7 +447,7 @@ $(function () {
                         $("#saveBtn").click(function (e) {
                             cbxButtonAjax(e, checked, function (item) {
                                 return parseInt(item.attr("roomCode"));
-                            }, function (ids, callback) {
+                            }, function (oldids, callback) {
 
                                 ajaxDataResult($, "/house/merge", {
                                     "isMergeContact": $('#isMergeContact')[0].checked,
@@ -442,10 +457,10 @@ $(function () {
                                     "isMergeKey": $('#isMergeKey')[0].checked,
                                     "isMergeSurvey": $('#isMergeSurvey')[0].checked,
                                     "originBuildingId": buildingIDRoom,
-                                    "originHouseId": $('#mergeRoomInput1').val().split('[')[0],
+                                    "originHouseId":ids[0],// $('#mergeRoomInput1').val().split('[')[0],
 /*                                    "propertyChiefDeptKeyId": $('#selectPropertyChiefName').val().split('/')[1],
                                     "propertyChiefKeyId": $('#selectPropertyChiefName').val().split('/')[0],*/
-                                    "targetHouseId":  $('#mergeRoomInput2').val().split('[')[0],
+                                    "targetHouseId":ids[1]//  $('#mergeRoomInput2').val().split('[')[0],
                                 }, function (data) {
                                     callback();
                                     queryRoomInfoList(null, null, renderRoom);
