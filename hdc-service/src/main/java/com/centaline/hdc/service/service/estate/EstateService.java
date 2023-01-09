@@ -597,13 +597,16 @@ public class EstateService {
 
         //AMAX-4367【A+MAX】楼盘字典-操作日志：编辑图片，操作类型记录不正确，现在记的是新增。2、操作日志记录，目前上传一张图片记录了多条日志。3、记录日志细分项不正确（小区图、户型图、平层图）
         EstatePo estatePo = estateDao.getById(request.getEstateId());
-        request.getHouseTypeImgs().forEach(x->{
+        String logDetail = String.format("批量添加小区户型图: %s-%s<br/>", estatePo.getEstateName(), "户型图");
+        operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage, OpertionTypeEnum.Edit,
+                logDetail);
+       /* request.getHouseTypeImgs().forEach(x->{
             String logDetail = String.format("批量添加小区户型图: %s-%s<br/>", estatePo.getEstateName(), x.getHouseTypeName());
             logList.add(logDetail);
 
         });
         operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage, OpertionTypeEnum.Add,
-                logList);
+                logList);*/
         return result > -1;
     }
 
