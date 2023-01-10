@@ -1986,7 +1986,10 @@
                         let data = response.data;
                         if (data.resultNo == 0) {
                             this.houseTypeImgFrom.imgPath = data.result.fileUrl;
-                            this.addSingleHouseTypeImg(this.houseTypeImgFrom);
+                            this.srcList.push(this.houseTypeImgFrom.imgPath);
+                            this.estateImages.push(this.houseTypeImgFrom);
+                            this.isEstateFromLPTPDisabled = false;
+                            this.isEditLPTPDisabled = true;
                         } else {
                             this.$message.error(data.message);
                         }
@@ -2005,7 +2008,10 @@
                         let data = response.data;
                         if (data.resultNo == 0) {
                             this.estateImgFrom.imgPath = data.result.fileUrl;
-                            this.addSingleEstateImg(this.estateImgFrom);
+                            this.srcList.push(this.estateImgFrom.imgPath);
+                            this.estateImages.push(this.estateImgFrom);
+                            this.isEstateFromLPTPDisabled = false;
+                            this.isEditLPTPDisabled = true;
                         } else {
                             this.$message.error(data.message);
                         }
@@ -2077,70 +2083,7 @@
                     }
                 }
             },
-            addSingleHouseTypeImg(formName) {
-                let datas = {
-                    houseTypeImg:{
-                        estateID: formName.estateID,
-                        imgPath: formName.imgPath,
-                        houseTypeName: formName.houseTypeName,
-                        houseTypeImgID: formName.houseTypeImgID,
-                        roomNumber: formName.roomNumber,
-                        hallNumber: formName.hallNumber,
-                        toiletNumber: formName.toiletNumber,
-                        balconyNumber: formName.balconyNumber,
-                        shareArea: formName.shareArea,
-                        buildingArea: formName.buildingArea,
-                        actualArea: formName.actualArea
-                    }
-                }
-                const url = '/estatemanage/addSingleHouseTypeImg';
-                axios.post(url, datas).then(
-                    response => {
-                        const data = response.data;
-                        if (data.resultNo == 0) {
-                            console.log("=============上传保存成功===================")
-                            this.upLoadSuccess();
-                        } else {
-                            this.$message.error(data.message);
-                        }
-                    }
-                ).catch(
-                    response => {
-                        this.$message.error('请求失败');
-                    }
-                );
-            },
-            addSingleEstateImg(formName) {
-                let datas = {
-                    estateImg: {
-                        estateId: formName.estateID,
-                        imageType: formName.imgType,
-                        imgTitle: formName.imgTitle,
-                        imgPath: formName.imgPath,
-                        estateID: formName.estateID,
-                        imgType: formName.imgType,
-                        estateImgID: formName.estateImgID,
-                        imgSubType: formName.imgSubType,
-                        imgDesc: formName.imgDesc
-                    },
-                }
-                const url = '/estatemanage/addSingleEstateImg';
-                axios.post(url, datas).then(
-                    response => {
-                        const data = response.data;
-                        if (data.resultNo == 0) {
-                            console.log("=============上传保存成功===================")
-                            this.upLoadSuccess();
-                        } else {
-                            this.$message.error(data.message);
-                        }
-                    }
-                ).catch(
-                    response => {
-                        this.$message.error('请求失败');
-                    }
-                )
-            },
+
             updateEstateImages(estateImgs) {
                 let datas = {};
                 if (this.uploadImageType == 1) {
@@ -2282,20 +2225,6 @@
                         message: '已取消删除'
                     });
                 });
-            },
-            upLoadSuccess() {
-                if (this.addUploadNum == this.uploadNum) {
-                    console.log("=============uploadNum===================:"+this.uploadNum)
-                    console.log("===============addUploadNum=================:"+this.addUploadNum)
-                    if (this.uploadImageType == 1) {
-                        this.searchHouseTypeImgApi();
-                    } else {
-                        this.searchEstateImgApi(this.uploadImageType);
-                    }
-                    this.addUploadNum = 0;
-                    this.isEstateFromLPTPDisabled = false;
-                    this.isEditLPTPDisabled = true;
-                }
             },
 
             handFileChange(file, fileList) {
