@@ -26,7 +26,6 @@ import com.centaline.hdc.entity.po.building.BuildingPo;
 import com.centaline.hdc.entity.po.building.BuildingSchoolPo;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
 import com.centaline.hdc.entity.po.house.HouseTypeImgPo;
-import com.centaline.hdc.service.dao.baseInfo.*;
 import com.centaline.hdc.service.service.baseInfo.OperationLogService;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -188,7 +187,7 @@ public class EstateService {
         try {
             result = estateDao.insert(estate);
         } catch (Exception ex) {
-            Throwable throwable = new Throwable(String.format("新增楼盘异常：%s", ex.getMessage().toString()));
+            Throwable throwable = new Throwable(String.format("新增楼盘异常：%s", ex.getMessage()));
             throw new RuntimeException(throwable);
         }
         //写字楼添加附属信息
@@ -197,7 +196,7 @@ public class EstateService {
             try {
                 estateUplinkInfoDao.insert(request.getModel().getUplinkInfo());
             } catch (Exception ex) {
-                Throwable throwable = new Throwable(String.format("新增楼盘附加信息异常：%s", ex.getMessage().toString()));
+                Throwable throwable = new Throwable(String.format("新增楼盘附加信息异常：%s", ex.getMessage()));
                 throw new RuntimeException(throwable);
             }
             String logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息%s",
@@ -329,9 +328,7 @@ public class EstateService {
                 }
 
             } else {
-                EstateUplinkInfoPo estateUplinkInfoPo = estateUplinkInfoDao.insert(request.getModel().getUplinkInfo());
-                logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息：%s",
-                        estate.getEstateCode());
+                logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息：%s", estate.getEstateCode());
             }
             if(StringUtils.isNotBlank(logUplinkInfoDetail)) {
                 operationLogService.insert(functionModuleEnum
@@ -558,23 +555,14 @@ public class EstateService {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         Integer result = estateDao.batchInsertEstateImg(request.getEstateId(), request.getImageType(), request.getEstateImgs());
-
-        //AMAX-4367【A+MAX】楼盘字典-操作日志：编辑图片，操作类型记录不正确，现在记的是新增。2、操作日志记录，目前上传一张图片记录了多条日志。3、记录日志细分项不正确（小区图、户型图、平层图）
         EstatePo estatePo = estateDao.getById(request.getEstateId());
         EnumCriteria criteria=new EnumCriteria();
         criteria.setEnumID(request.getImageType());
         List<EnumPo> enumPos = enumDao.searchByCriteria(criteria);
-        String logDetail = String.format("批量编辑小区图片：%s-%s<br/>", estatePo.getEstateName(), enumPos.get(0).getEnumDescription());
-        operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage, OpertionTypeEnum.Change, logDetail);
-        /*List<String> logList = new ArrayList<>();
-        request.getEstateImgs().forEach(x->{
-            String logDetail = String.format("批量编辑小区图片：%s-%s<br/>", request.getEstateId(), x.getImgTitle());
-            logList.add(logDetail);
-
-        });
-        operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage, OpertionTypeEnum.Change,
-                logList);*/
-
+        boolean bo = request.getEstateImgs().stream().filter(e->Objects.equals(e.getEstateImgID(), 0L)).findAny().isPresent();
+        String logDetail = String.format("%s：%s-%s<br/>", bo ? "新增" : "编辑", estatePo.getEstateName(), enumPos.get(0).getEnumDescription());
+        operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage,
+                bo ? OpertionTypeEnum.Add : OpertionTypeEnum.Change, logDetail);
         return result > -1;
     }
 
@@ -592,21 +580,12 @@ public class EstateService {
         if (!intersect.containsAll(inUseHouseTypeImgs)) {
             throw new RuntimeException(ResultCode.EstateHouseTypeImgsInUse.getCode().toString());
         }
+        boolean bo = request.getHouseTypeImgs().stream().filter(h->Objects.equals(h.getHouseTypeImgID(), 0L)).findAny().isPresent();
         Integer result = estateDao.batchInsertHouseTypeImg(request.getEstateId(), request.getHouseTypeImgs());
-        List<String> logList = new ArrayList<>();
-
-        //AMAX-4367【A+MAX】楼盘字典-操作日志：编辑图片，操作类型记录不正确，现在记的是新增。2、操作日志记录，目前上传一张图片记录了多条日志。3、记录日志细分项不正确（小区图、户型图、平层图）
         EstatePo estatePo = estateDao.getById(request.getEstateId());
-        String logDetail = String.format("批量添加小区户型图: %s-%s<br/>", estatePo.getEstateName(), "户型图");
-        operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage, OpertionTypeEnum.Edit,
-                logDetail);
-       /* request.getHouseTypeImgs().forEach(x->{
-            String logDetail = String.format("批量添加小区户型图: %s-%s<br/>", estatePo.getEstateName(), x.getHouseTypeName());
-            logList.add(logDetail);
-
-        });
-        operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage, OpertionTypeEnum.Add,
-                logList);*/
+        String logDetail = String.format("%s: %s-%s<br/>", bo ? "新增" : "编辑", estatePo.getEstateName(), "户型图");
+        operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage,
+                bo ? OpertionTypeEnum.Add : OpertionTypeEnum.Change, logDetail);
         return result > -1;
     }
 
@@ -624,7 +603,6 @@ public class EstateService {
         imgPos.add(request.getHouseTypeImg());
         Integer result = estateDao.batchInsertHouseTypeImg(request.getHouseTypeImg().getEstateID(), imgPos);
 
-        //AMAX-4367【A+MAX】楼盘字典-操作日志：编辑图片，操作类型记录不正确，现在记的是新增。2、操作日志记录，目前上传一张图片记录了多条日志。3、记录日志细分项不正确（小区图、户型图、平层图）
         EstatePo estatePo = estateDao.getById(request.getHouseTypeImg().getEstateID());
         operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage, OpertionTypeEnum.Add,
                 String.format("添加户型图 ：%s-%s", estatePo.getEstateName(), "户型图"));
@@ -641,7 +619,6 @@ public class EstateService {
         imgPos.add(request.getEstateImg());
         Integer result = estateDao.batchInsertEstateImg(request.getEstateImg().getEstateID(), request.estateImg.getImgType(), imgPos);
 
-        //AMAX-4367【A+MAX】楼盘字典-操作日志：编辑图片，操作类型记录不正确，现在记的是新增。2、操作日志记录，目前上传一张图片记录了多条日志。3、记录日志细分项不正确（小区图、户型图、平层图）
         EstatePo estatePo = estateDao.getById(request.getEstateImg().getEstateID());
         EnumCriteria criteria=new EnumCriteria();
         criteria.setEnumID(request.getEstateImg().getImgType());
@@ -919,7 +896,7 @@ public class EstateService {
         {
             List<String> logDetail = estateDao.importEstate(request.getEstatePos());
             //写日志
-            if (logDetail.size() > 0) {
+            if (!logDetail.isEmpty()) {
                 operationLogService.batchInsert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImportInfo, OpertionTypeEnum.Change, logDetail);
             }
         }
@@ -1023,9 +1000,6 @@ public class EstateService {
 
         List<BuildingSchoolPo> tempSchools = schoolDao.getBuildingSchoolByEstateId(estateId);
         if (!CollectionUtils.isEmpty(tempSchools)) {
-            List<Integer> schoolIds = schools.stream()
-                    .map((x) -> x.getSchoolID())
-                    .collect(Collectors.toList());
             for (BuildingSchoolPo buildingSchoolPo : tempSchools) {
                 if (schools.stream().filter(x -> x.getSchoolID().equals(buildingSchoolPo.getSchoolID())).count() <= 0) {
                     EstateSchoolPo schoolPo = new EstateSchoolPo();
@@ -1326,7 +1300,6 @@ public class EstateService {
         List<String> oldPropertyUsagesStr = oldPropertyUsages.stream().map(EnumItemPo::getItemName).collect(Collectors.toList());
 
         List<EnumItemPo> newPropertyUsages = newEstate.getPropertyUsages() != null ? newEstate.getPropertyUsages() : new ArrayList<EnumItemPo>();
-        ;
         // 转成List<String> 进行对比
         List<String> newPropertyUsagesStr = newPropertyUsages.stream().map(EnumItemPo::getItemName).collect(Collectors.toList());
         if (!CollectionUtil.isEqualList(oldPropertyUsagesStr, newPropertyUsagesStr)) {
