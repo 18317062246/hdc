@@ -349,7 +349,7 @@
 
 <script type="text/x-jquery-tmpl" id="tdtableListtwoTmplTmpl" length="8">
                     <tr>
-                        <td><input type="checkbox" roomNo="{{= roomNo}}" roomCode="{{= roomCode}}" name="" class="cbxChooseRoom" lay-skin="primary" lay-filter="cbxChooseRoom"></td>
+                        <td><input type="checkbox" {{= checked}}   roomNo="{{= roomNo}}" roomCode="{{= roomCode}}" name="" class="cbxChooseRoom" lay-skin="primary" lay-filter="cbxChooseRoom"></td>
                         <td>{{= roomNo}}</td>
                         <td>{{= floor}}</td>
                         <td>{{= buildingArea}}</td>
@@ -367,7 +367,7 @@
 
 <script type="text/x-jquery-tmpl" id="tdtableListthreeTmplTmpl" length="8">
                     <tr>
-                        <td><input type="checkbox" roomNo="{{= roomNo}}" roomCode="{{= roomCode}}" name="" class="cbxChooseCarport" lay-skin="primary" lay-filter="cbxChooseCarport"></td>
+                        <td><input type="checkbox" {{= checked}} roomNo="{{= roomNo}}" roomCode="{{= roomCode}}" name="" class="cbxChooseCarport" lay-skin="primary" lay-filter="cbxChooseCarport"></td>
                         <td>{{= roomNo}}</td>
                         <td>{{= floor}}</td>
                         <td>{{= buildingArea}}</td>

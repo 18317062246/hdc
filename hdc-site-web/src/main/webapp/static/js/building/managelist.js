@@ -128,6 +128,8 @@ $(function () {
         var pageIndex = 1;
         var pageSize = 5;
         var tempTotalCount = -1;
+        let cbxChooseRoomArray=[]
+
 
         var queryRoomInfoList = function (data, first, callback) {
             if (first == true) {
@@ -169,14 +171,29 @@ $(function () {
             pageIndex = obj.curr;
             pageSize = obj.limit
             queryRoomInfoList(data, first, function (data) {
-                console.log(data)
                 console.log(111)
                 var obj = $(thisObj).parents("tr:eq(0)").next().find("#tdtableListtwoTmpl:eq(0)")
-                console.log($(obj).parent().parent().text())
+                //console.log($(obj).parent().parent().text())
                 $(obj).empty();
 
                 if (data.data.length > 0) {
-                    console.log(222)
+                    $.each(data.data,function(index,item1){
+                        let state=false
+                        $.each(cbxChooseRoomArray,function(index,item2){
+                            console.log(3331,item1["roomCode"])
+                            console.log(3332,item2["roomCode"])
+                            if(item1["roomCode"]===parseInt(item2["roomCode"])){
+                                item1['checked']='checked'
+                                state=true;
+                                return false
+                            }
+                        })
+                        if(state===false){
+                            item1['checked']=''
+                        }
+                    });
+
+                    console.log(data.data,222)
                     $("#tdtableListtwoTmplTmpl").tmpl(data.data).appendTo(obj);
 
                 } else {
@@ -242,6 +259,21 @@ $(function () {
                 console.log($(obj).parent().parent().text())
                 $(obj).empty();
                 if (data.data.length > 0) {
+                    $.each(data.data,function(index,item1){
+                        let state=false
+                        $.each(cbxChooseRoomArray,function(index,item2){
+                            console.log(3331,item1["roomCode"])
+                            console.log(3332,item2["roomCode"])
+                            if(item1["roomCode"]===parseInt(item2["roomCode"])){
+                                item1['checked']='checked'
+                                state=true;
+                                return false
+                            }
+                        })
+                        if(state===false){
+                            item1['checked']=''
+                        }
+                    });
                     console.log(555)
                     $("#tdtableListthreeTmplTmpl").tmpl(data.data).appendTo(obj);
 
@@ -266,7 +298,8 @@ $(function () {
         var thisNext = $(thisObj).parents("tr:eq(0)").next();
         if (thisNext.hasClass("trRoom")) {
             $(thisNext).remove();
-        } else {
+        }
+        else {
             //收起所有展开
             var lis=$("body").find(".tdRoomNum");
             $.each(lis, function (i, e) {
@@ -293,8 +326,12 @@ $(function () {
             $(".tableList").off("click", ".mergeroom");
             $(".tableList").on("click", ".mergeroom", function () {
                 var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseRoom");
-                if(checked==null||checked.length!=2){
+/*                if(checked==null||checked.length!=2){
                     layer.msg("请选择数据(只能选择两条数据)！")
+                    return;
+                }*/
+                if(cbxChooseRoomArray==null||cbxChooseRoomArray.length!==2){
+                    layer.msg("请选择数据(只能选择2条数据，现在是"+cbxChooseRoomArray.length+"条)！")
                     return;
                 }
                 var index = layer.open({
@@ -310,12 +347,16 @@ $(function () {
 
                 var ids = [];
                 var roomNos = [];
-                $.each(checked, function (i, e) {
+/*                $.each(checked, function (i, e) {
                     var item = $(e);
                     ids.push(parseInt(item.attr("roomCode")));
                     roomNos.push(item.attr("roomNo"));
-
+                });*/
+                $.each(cbxChooseRoomArray, function (i, e) {
+                    ids.push(e["roomCode"]);
+                    roomNos.push(e["roomNo"]);
                 });
+
                 ajaxDataResult($, "/house/getAPlusHouseMapping", {
                     "houseId": ids
                 }, function (data) {
@@ -347,10 +388,8 @@ $(function () {
                         form.render("select");
                         form.render("checkbox");
                         //form.on("submit(saveBtn)", function (e) {
-                            $("#saveBtn").click(function (e) {
-                            cbxButtonAjax(e, checked, function (item) {
-                                return parseInt(item.attr("roomCode"));
-                            }, function (oldids, callback) {
+                        $("#saveBtn").click(function (e) {
+                            buttonConfirmAjax(e, function (callback) {
 
                                 ajaxDataResult($, "/house/merge", {
                                     "isMergeContact": $('#isMergeContact')[0].checked,
@@ -360,12 +399,13 @@ $(function () {
                                     "isMergeKey": $('#isMergeKey')[0].checked,
                                     "isMergeSurvey": $('#isMergeSurvey')[0].checked,
                                     "originBuildingId": buildingIDRoom,
-                                    "originHouseId":ids[0],// $('#mergeRoomInput1').val().split('[')[0],
-/*                                    "propertyChiefDeptKeyId": $('#selectPropertyChiefName').val().split('/')[1],
-                                    "propertyChiefKeyId": $('#selectPropertyChiefName').val().split('/')[0],*/
-                                    "targetHouseId":ids[1]//  $('#mergeRoomInput2').val().split('[')[0],
+                                    "originHouseId": ids[0],// $('#mergeRoomInput1').val().split('[')[0],
+                                    /*                                    "propertyChiefDeptKeyId": $('#selectPropertyChiefName').val().split('/')[1],
+                                                                        "propertyChiefKeyId": $('#selectPropertyChiefName').val().split('/')[0],*/
+                                    "targetHouseId": ids[1]//  $('#mergeRoomInput2').val().split('[')[0],
                                 }, function (data) {
                                     callback();
+                                    cbxChooseRoomArray=[];
                                     queryRoomInfoList(null, null, renderRoom);
                                     layer.close(index);
                                 })
@@ -392,8 +432,12 @@ $(function () {
             $(".tableList").off("click", ".mergecarport");
             $(".tableList").on("click", ".mergecarport", function () {
                 var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseCarport");
-                if(checked==null||checked.length!=2){
+/*                if(checked==null||checked.length!=2){
                     layer.msg("请选择数据(只能选择两条数据)！")
+                    return;
+                }*/
+                if(cbxChooseRoomArray==null||cbxChooseRoomArray.length!==2){
+                    layer.msg("请选择数据(只能选择2条数据，现在是"+cbxChooseRoomArray.length+"条)！")
                     return;
                 }
                 var index = layer.open({
@@ -409,11 +453,17 @@ $(function () {
 
                 var ids = [];
                 var roomNos=[];
-                $.each(checked, function (i, e) {
+/*                $.each(checked, function (i, e) {
                     var item = $(e);
                     ids.push(parseInt(item.attr("roomCode")));
                     roomNos.push(item.attr("roomNo"));
+                });*/
+
+                $.each(cbxChooseRoomArray, function (i, e) {
+                    ids.push(e["roomCode"]);
+                    roomNos.push(e["roomNo"]);
                 });
+
                 ajaxDataResult($, "/house/getAPlusHouseMapping", {
                     "houseId": ids
                 }, function (data) {
@@ -445,9 +495,7 @@ $(function () {
                         form.render("checkbox");
                         //form.on("submit(saveBtn)", function (e) {
                         $("#saveBtn").click(function (e) {
-                            cbxButtonAjax(e, checked, function (item) {
-                                return parseInt(item.attr("roomCode"));
-                            }, function (oldids, callback) {
+                            buttonConfirmAjax(e, function (callback) {
 
                                 ajaxDataResult($, "/house/merge", {
                                     "isMergeContact": $('#isMergeContact')[0].checked,
@@ -463,7 +511,8 @@ $(function () {
                                     "targetHouseId":ids[1]//  $('#mergeRoomInput2').val().split('[')[0],
                                 }, function (data) {
                                     callback();
-                                    queryRoomInfoList(null, null, renderRoom);
+                                    cbxChooseRoomArray=[];
+                                    queryCarportInfoList(null, null, renderRoom);
                                     layer.close(index);
                                 })
                             })
@@ -635,6 +684,7 @@ $(function () {
             //搜索房间
             $(".tableList").off("click", "#tableContentSearch");
             $(".tableList").on("click", "#tableContentSearch", function () {
+                cbxChooseRoomArray=[]
                 buildingIDRoom = $(this).attr("buildingID");
                 pageIndex=1;
                 queryRoomInfoList(null, null, renderRoom);
@@ -643,6 +693,7 @@ $(function () {
             //搜索车位
             $(".tableList").off("click", "#tableContentSearchCarport");
             $(".tableList").on("click", "#tableContentSearchCarport", function () {
+                cbxChooseRoomArray=[]
                 buildingIDRoom = $(this).attr("buildingID");
                 pageIndex=1;
                 queryCarportInfoList(null, null, renderCarport);
@@ -1111,16 +1162,61 @@ $(function () {
                 var child = $(data.elem).parent().parent().parent().parent().parent().find('tbody input[type="checkbox"]');
                 child.each(function (index, item) {
                     item.checked = data.elem.checked;
+                    cbxChooseRoomArrayFunction(item)
                 });
                 form.render('checkbox');
             });
+
+            //勾选单个房间
+            form.on('checkbox(cbxChooseRoom)', function (data) {
+                cbxChooseRoomArrayFunction(data.elem)
+                form.render('checkbox');
+            });
+
+            var cbxChooseRoomArrayFunction=function(e){
+                let roomCode=$(e).attr("roomCode");
+                let roomNo=$(e).attr("roomNo");
+                if(e.checked===true){
+                    var state=true
+                    $.each(cbxChooseRoomArray,function(index,item){
+                        if(item['roomCode']===roomCode){
+                            state=false;
+                            return false;
+                        }
+                    })
+                    if(state){
+                        cbxChooseRoomArray.push({'roomCode':roomCode,'roomNo':roomNo} )
+                    }
+
+                }
+                else{
+                    console.log('bbb',cbxChooseRoomArray)
+                    console.log('ccc',cbxChooseRoomArray.length)
+                    $.each(cbxChooseRoomArray,function(index,item){
+                        console.log('aaa',item)
+                        if(item['roomCode']===roomCode){
+                            console.log('ddd',item['roomCode'])
+                            cbxChooseRoomArray.splice(index,1);
+                            return false;
+                        }
+                    })
+                }
+                console.log(cbxChooseRoomArray,e.checked)
+            }
 
             //勾选所有车位
             form.on('checkbox(cbxChooseAllCarport)', function (data) {
                 var child = $(data.elem).parent().parent().parent().parent().parent().find('tbody input[type="checkbox"]');
                 child.each(function (index, item) {
                     item.checked = data.elem.checked;
+                    cbxChooseRoomArrayFunction(item)
                 });
+                form.render('checkbox');
+            });
+
+            //勾选单个车位
+            form.on('checkbox(cbxChooseCarport)', function (data) {
+                cbxChooseRoomArrayFunction(data.elem)
                 form.render('checkbox');
             });
 
