@@ -762,7 +762,6 @@ public class HouseService {
                     estate.getEstateCode(), estate.getEstateName(), originBuilding.getBuildingName(), originHouse.getRoomNo(), targetHouse.getRoomNo());
             operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Change, logDetail);
         }
-        ccaiUpdateDao.addHouseMerge(targetHouse, originHouse, estate, originBuilding);
         return result > -1;
     }
 

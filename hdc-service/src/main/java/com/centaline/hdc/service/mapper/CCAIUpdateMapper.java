@@ -14,8 +14,4 @@ public interface CCAIUpdateMapper {
      * 批量插入
      * */
     Integer  batchInsert(List<CCAIUpdateLog> list);
-    /**
-     * 插入
-     * */
-    Integer  insert(CCAIUpdateLog info);
 }
