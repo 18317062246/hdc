@@ -92,7 +92,7 @@ public class CCAIUpdateDao {
             ccaiUpdateLog.setHouseID(house.getHouseID());
             ccaiUpdateLog.setOldValue(oldHouse.getHouseRightName());
             ccaiUpdateLog.setNewValue(house.getHouseRightName());
-            ccaiUpdateLog.setUpdateLog(String.format("【房号产证名】由{%s}改成{%s},【楼盘名】{%s},【栋座名】{%s}",
+            ccaiUpdateLog.setUpdateLog(String.format("【编辑】【房号产证名】由{%s}改成{%s},【楼盘名】{%s},【栋座名】{%s}",
                     oldHouse.getHouseRightName(), house.getHouseRightName(),estatePo.getEstateName(),buildingPo.getBuildingName()));
             ccaiUpdateLogs.add(ccaiUpdateLog);
         } else if (StringUtils.isEmpty(oldHouse.getHouseRightName()) &&  house.getRoomNo() != null && !house.getRoomNo().equals(oldHouse.getRoomNo())) {
@@ -100,7 +100,7 @@ public class CCAIUpdateDao {
             ccaiUpdateLog.setHouseID(house.getHouseID());
             ccaiUpdateLog.setOldValue(oldHouse.getRoomNo());
             ccaiUpdateLog.setNewValue(house.getRoomNo());
-            ccaiUpdateLog.setUpdateLog(String.format("【房间号】由{%s}改成{%s},【楼盘名】{%s},【栋座名】{%s}"
+            ccaiUpdateLog.setUpdateLog(String.format("【编辑】【房间号】由{%s}改成{%s},【楼盘名】{%s},【栋座名】{%s}"
                     , oldHouse.getRoomNo(), house.getRoomNo(),estatePo.getEstateName(),buildingPo.getBuildingName()));
             ccaiUpdateLogs.add(ccaiUpdateLog);
         }
