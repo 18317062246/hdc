@@ -1,62 +1,65 @@
 var locationSelect2 = new LocationSelect2(true);
 
-var newPagelist=function(obj){
-	if(obj==null){
-		obj={}
-	}
-	 return new pagelist({
-		"tdHtmlName": "#tdCommunityInfo",
-		"tdTmplName": "#tdCommunityInfoTmpl",
-		"url": "/estateframe/info/list",
-		"data": function () {
-			var districtID = $("#selectDistrict").val();
-			var cityID = $("#selectCity").val();
-			var zoneID, gscopeID;
-			zoneID = $("#selectZone").val();
-			gscopeID = $("#selectGscope").val();
-			var businessDistrictID=$("#selectWebDistrict").val();
+var newPagelist=function(obj) {
+    if (obj == null) {
+        obj = {}
+    }
+    var pl = new pagelist({
+        "pkidname": "estateID",
+        "tdHtmlName": "#tdCommunityInfo",
+        "tdTmplName": "#tdCommunityInfoTmpl",
+        "url": "/estateframe/info/list",
+        "data": function () {
+            var districtID = $("#selectDistrict").val();
+            var cityID = $("#selectCity").val();
+            var zoneID, gscopeID;
+            zoneID = $("#selectZone").val();
+            gscopeID = $("#selectGscope").val();
+            var businessDistrictID = $("#selectWebDistrict").val();
 
-			var selectShopDistrict=$("#selectShopDistrict").val();
-			var selectShopZone=$("#selectShopZone").val();
-			var selectOfficeDistrict=$("#selectOfficeDistrict").val();
-			var selectOfficeZone=$("#selectOfficeZone").val();
-			var communityName
-			var detailAddress
-			var certName
+            var selectShopDistrict = $("#selectShopDistrict").val();
+            var selectShopZone = $("#selectShopZone").val();
+            var selectOfficeDistrict = $("#selectOfficeDistrict").val();
+            var selectOfficeZone = $("#selectOfficeZone").val();
+            var communityName
+            var detailAddress
+            var certName
 
-			var selectSearchStr=$('#selectSearchStr').val();
-			if(selectSearchStr==="estateName"){
-				communityName=v.estateName;//$("#communityNameSelect").val();
-			}
-			if(selectSearchStr==="detailAddress"){
-				detailAddress=$("#communityName").val();
-			}
-			if(selectSearchStr==="certName"){
-				certName=$("#communityName").val();
-			}
-			return {
-				"pageSize": obj.pageSize,
-				"districtID": districtID,
-				"businessDistrictID":businessDistrictID,
-				"zoneID": zoneID,
-				"gscopeID": gscopeID,
-				"shopDistrictID":selectShopDistrict,
-				"shopZoneID":selectShopZone,
-				"officeDistrictID":selectOfficeDistrict,
-				"officeZoneID":selectOfficeZone,
-				"estateName": communityName,
-				"detailAddress":detailAddress,
-				"certName":certName,
-				"cityId": cityID,
+            var selectSearchStr = $('#selectSearchStr').val();
+            if (selectSearchStr === "estateName") {
+                communityName = v.estateName;//$("#communityNameSelect").val();
+            }
+            if (selectSearchStr === "detailAddress") {
+                detailAddress = $("#communityName").val();
+            }
+            if (selectSearchStr === "certName") {
+                certName = $("#communityName").val();
+            }
+            return {
+                "pageSize": obj.pageSize,
+                "districtID": districtID,
+                "businessDistrictID": businessDistrictID,
+                "zoneID": zoneID,
+                "gscopeID": gscopeID,
+                "shopDistrictID": selectShopDistrict,
+                "shopZoneID": selectShopZone,
+                "officeDistrictID": selectOfficeDistrict,
+                "officeZoneID": selectOfficeZone,
+                "estateName": communityName,
+                "detailAddress": detailAddress,
+                "certName": certName,
+                "cityId": cityID,
 
-				"isBigEstate":true
-			}
-		}(),
-		"verifyCallback":function () {
-			verifypermissions.verifyAPermission("hdc.estate-big.manager.edit","无编辑权限");
-			verifypermissions.verifyAPermission("nav.hdc.estate.frame","无楼盘框架权限");
-		}
-	});
+                "isBigEstate": true
+            }
+        }(),
+        "verifyCallback": function () {
+            verifypermissions.verifyAPermission("hdc.estate-big.manager.edit", "无编辑权限");
+            verifypermissions.verifyAPermission("nav.hdc.estate.frame", "无楼盘框架权限");
+        }
+    });
+    pl.openCheckbox(true)
+    return pl;
 }
 
 var pageCommunityInfoList;
@@ -162,13 +165,13 @@ $(function () {
 		});
 
 
-		form.on('checkbox(cbxChooseAll)', function (data) {
+/*		form.on('checkbox(cbxChooseAll)', function (data) {
 			var child = $(data.elem).parents('table').find('tbody input[type="checkbox"]');
 			child.each(function (index, item) {
 				item.checked = data.elem.checked;
 			});
 			form.render('checkbox');
-		});
+		});*/
 	});
 })
 

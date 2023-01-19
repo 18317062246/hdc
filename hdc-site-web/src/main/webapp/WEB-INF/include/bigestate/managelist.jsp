@@ -3,10 +3,10 @@
 
                 <tr>
                     <td class="checkFirst">
-                        <input type="checkbox" name="cbxChoose" lay-skin="primary" estateid="{{= estateID}}" class="cbxChoose" " lay-filter="cbxChoose">
-                        <div class="layui-unselect layui-form-checkbox"   lay-skin="primary">
+                        <input type="checkbox"  {{= checked}}  name="cbxChoose" lay-skin="primary" estateid="{{= estateID}}" class="cbxChoose" " lay-filter="cbxChoose">
+<%--                        <div class="layui-unselect layui-form-checkbox"   lay-skin="primary">
                             <i class="layui-icon layui-icon-ok"></i>
-                        </div>
+                        </div>--%>
                     </td>
                     <td><a target="_blank" class='edit hdcestate-bigmanageredit' href="edit?estateID={{= estateID}}">{{= estateName}}</a></td>
                     <td>{{= cityName}}</td>

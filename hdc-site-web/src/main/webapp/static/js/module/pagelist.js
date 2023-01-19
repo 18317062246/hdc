@@ -9,6 +9,10 @@ function pagelist(obj) {
     this.tempTotalCount=-1;
     this.async=true;
     this.verifyCallback=obj.verifyCallback;
+    this.cbxChooseAllName=!!obj.cbxChooseAllName?obj.cbxChooseAllName:'cbxChooseAll';
+    this.cbxChooseArray=[]
+    this.attrname=!!obj.attrname?obj.attrname:[]
+    this.pkidname=obj.pkidname;
 
     this.queryWrap2=function (obj) {
         if(obj==null){
@@ -69,6 +73,22 @@ function pagelist(obj) {
         query(data, first, function (data,jumpCallback) {
             $(this.tdHtmlName).empty();
             if (data.data.length > 0) {
+                $.each(data.data,function(index,item1){
+                    let state=false
+                    $.each(this.cbxChooseArray,function(index,item2){
+                        if(item1[this.pkidname]===parseInt(item2[this.pkidname])){
+                            item1['checked']='checked'
+                            console.log(4444)
+                            state=true;
+                            return false
+                        }
+                    }.bind(this))
+                    if(state===false){
+                        item1['checked']=''
+                    }
+                }.bind(this));
+
+                console.log(5555,data.data)
                 $(this.tdTmplName).tmpl(data.data).appendTo(this.tdHtmlName);
             } else {
                 var notHtml = "<tr><td align='center' colspan=" + ($(this.tdTmplName).attr("length")) + ">暂无数据</td></tr>";
@@ -136,6 +156,64 @@ function pagelist(obj) {
                 }.bind(this)
             });
         }.bind(this));
+    }.bind(this)
+
+    this.openCheckbox=function (isHold) {
+        layui.use('form', function() {
+            var form = layui.form;
+            //勾选所有
+            form.on('checkbox('+this.cbxChooseAllName+')', function (data) {
+                var child = $(data.elem).parents('table').find('tbody input[type="checkbox"]');
+                child.each(function (index, item) {
+                    item.checked = data.elem.checked;
+                    if(isHold){
+                        cbxChooseFunction(item)
+                    }
+
+                });
+                form.render('checkbox');
+            });
+
+            //勾选单个
+            form.on('checkbox(cbxChoose)', function (data) {
+                if(isHold) {
+                    cbxChooseFunction(data.elem)
+                }
+                form.render('checkbox');
+            });
+        }.bind(this))
+    }.bind(this)
+
+
+    var cbxChooseFunction=function(e){
+        let pkid=$(e).attr(this.pkidname);
+        if(e.checked===true){
+            var state=true
+            $.each(this.cbxChooseArray,function(index,item){
+                if(item[this.pkidname]===pkid){
+                    state=false;
+                    return false;
+                }
+            }.bind(this))
+            if(state){
+                var cbxChooseObject={};
+                cbxChooseObject[this.pkidname]=pkid
+                $.each(this.attrname,function (index, item) {
+                    cbxChooseObject[item]=$(e).attr(item)
+                })
+                this.cbxChooseArray.push(cbxChooseObject)
+            }
+
+        }
+        else{
+            $.each(this.cbxChooseArray,function(index,item){
+                if(item[this.pkidname]===pkid){
+                    this.cbxChooseArray.splice(index,1);
+                    return false;
+                }
+            }.bind(this))
+        }
+        console.log(this.cbxChooseArray,e.checked)
     }.bind(this)
 }
 
