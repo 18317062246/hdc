@@ -88,6 +88,8 @@ public class EstateService {
     private CityDao cityDao;
     @Autowired
     private EnumDao enumDao;
+    @Autowired
+    private CCAIUpdateDao ccaiUpdateDao;
 
 
 
@@ -336,7 +338,8 @@ public class EstateService {
             }
         }
 
-
+        //ccai日志
+        ccaiUpdateDao.addEstateChange(estate,oldEstate);
         return result > 0;
     }
 

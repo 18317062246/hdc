@@ -6,15 +6,14 @@ import com.centaline.aplus.property.service.PropertyCommandService;
 import com.centaline.hdc.entity.dto.request.house.*;
 import com.centaline.hdc.entity.po.house.*;
 import com.centaline.hdc.service.config.ServiceAppConfig;
+import com.centaline.hdc.service.dao.baseInfo.CCAIUpdateDao;
 import com.centaline.hdc.service.dao.baseInfo.EnumItemDao;
 import com.centaline.hdc.service.dao.baseInfo.RecycleBinDao;
 import com.centaline.hdc.service.dao.estate.BuildingDao;
 import com.centaline.hdc.service.dao.estate.BuildingFloorDao;
 import com.centaline.hdc.service.dao.estate.EstateDao;
 import com.centaline.hdc.service.dao.estate.HouseDao;
-import com.centaline.hdc.service.utils.AuthUserUtils;
 import com.centaline.hdc.service.utils.CompareUtils.CompareUtils;
-import com.centaline.hdc.service.utils.RestTemplateUtils;
 import com.github.pagehelper.PageInfo;
 import com.centaline.hdc.entity.constants.StringConstants;
 import com.centaline.hdc.entity.po.building.BuildingFloorPo;
@@ -42,7 +41,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
-import javax.annotation.Resource;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -71,17 +69,15 @@ public class HouseService {
 
     @Autowired
     private OperationLogService operationLogService;
-    @Resource
-    private AuthUserUtils authUserUtils;
-
-    @Autowired
-    private RestTemplateUtils restTemplateUtils;
     @Autowired
     private CompareUtils<HousePo> housePoCompareUtils;
 
     //A+ 房间接口
     @DubboReference(interfaceClass = PropertyCommandService.class, registry = ConstantUtils.PROPERTY)
     private PropertyCommandService propertyCommandService;
+    @Autowired
+    private CCAIUpdateDao ccaiUpdateDao;
+
     /**
      * 房间列表分页查询
      */
@@ -130,7 +126,7 @@ public class HouseService {
         List<Integer> cheWei = enumItems.stream().filter(x -> x.getItemName().equals(StringConstants.CHE_WEI)).map(y -> y.getItemID()).collect(Collectors.toList());
         if (!CollectionUtils.isEmpty(cheWei)
                 && cheWei.get(0).equals(building.getBuildingType())) {
-            if ( request.getModel().getRoomNoFrom() == null || request.getModel().getRoomNoTo() == null) {
+            if (request.getModel().getRoomNoFrom() == null || request.getModel().getRoomNoTo() == null) {
                 throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
             }
             Integer roomNoFrom = Integer.parseInt(dto.getRoomNoFrom());
@@ -139,12 +135,11 @@ public class HouseService {
                 throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
             } else {
                 //新增车位
-                if(dto.getNamePrefix()==null)
-                {
+                if (dto.getNamePrefix() == null) {
                     dto.setNamePrefix("");
                 }
                 for (Integer i = roomNoFrom; i <= roomNoTo; i++) {
-                    nos.add(dto.getNamePrefix()+i.toString());
+                    nos.add(dto.getNamePrefix() + i.toString());
                 }
             }
         } else {
@@ -293,7 +288,6 @@ public class HouseService {
         }
 
 
-
         //车位验证
         List<EnumItemPo> filterCheWeiEnum = listEnumItem.stream().filter(x -> x.getItemName().equals(StringConstants.CHE_WEI)).collect(Collectors.toList())
                 .stream().filter(y -> y.getItemID().equals(building.getBuildingType())).collect(Collectors.toList());
@@ -301,10 +295,10 @@ public class HouseService {
             if (buildingFloorDao.getByBuildingIdCount(building.getBuildingID()) == 0) {
                 throw new RuntimeException(ResultCode.BuildingFloorNotExists.getCode().toString());
             }
-            if(request.getModel().getFloor()!=null){
-                List<BuildingFloorPo> buildingFloorPos= buildingFloorDao.getByBuildingId(building.getBuildingID());
-                BuildingFloorPo buildingFloorPo= buildingFloorPos.stream().filter(t-> Objects.equals(t.getFloorName(), request.getModel().getFloor().toString())).findFirst().orElse(null);
-                if(buildingFloorPo==null){
+            if (request.getModel().getFloor() != null) {
+                List<BuildingFloorPo> buildingFloorPos = buildingFloorDao.getByBuildingId(building.getBuildingID());
+                BuildingFloorPo buildingFloorPo = buildingFloorPos.stream().filter(t -> Objects.equals(t.getFloorName(), request.getModel().getFloor().toString())).findFirst().orElse(null);
+                if (buildingFloorPo == null) {
                     throw new RuntimeException(ResultCode.HouseFloorNotFound.getCode().toString());
                 }
             }
@@ -326,8 +320,8 @@ public class HouseService {
             EnumItemCriteria roomNoRuleCriteria = new EnumItemCriteria();
             roomNoRuleCriteria.setEnumName(HDCEnumConstants.ROOMNO_RULE);
             List<EnumItemPo> roomNoRuleListEnumItem = enumItemDao.searchByCriteria(roomNoRuleCriteria);
-            Integer roomNoRule=building.getRoomNoRule();
-            if(dto.getFloor()!=null) {
+            Integer roomNoRule = building.getRoomNoRule();
+            if (dto.getFloor() != null) {
                 BuildingFloorPo buildingFloorPo = buildingFloorDao.getBuildingFloorByFloorName(building.getBuildingID(), dto.getFloor().toString());
                 if (buildingFloorPo != null && buildingFloorPo.getRoomNoRule() != null && buildingFloorPo.getRoomNoRule() > 0) {
                     roomNoRule = buildingFloorPo.getRoomNoRule();
@@ -377,30 +371,31 @@ public class HouseService {
 
         //该栋座已被禁止修改
         if (building.getDenyAdd() != null && building.getDenyDelete() != null &&
-                ((building.getDenyAdd()!=null && building.getDenyAdd()) ||(building.getDenyDelete()!=null&& building.getDenyDelete())) && !house.getRoomNo().equals(dto.getRoomNo())) {
+                ((building.getDenyAdd() != null && building.getDenyAdd()) || (building.getDenyDelete() != null && building.getDenyDelete())) && !house.getRoomNo().equals(dto.getRoomNo())) {
             throw new RuntimeException(ResultCode.BuildingNotUpdate.getCode().toString());
         }
 
         StringBuilder logDetail = new StringBuilder(200);
 
         String compareMsg = housePoCompareUtils.compare(house, dto);
-        logDetail.append(compareMsg+"<br/>");
+        logDetail.append(compareMsg + "<br/>");
 
         // 2、【楼盘编号】栋座单元房间号锁定\解锁
         // 例：BJ01010联合大厦01栋01单元房间0101锁定\解锁
-        if (dto.getIsLock() != null ) {
+        if (dto.getIsLock() != null) {
             if (dto.getIsLock() && !house.getIsLock()) {
-                logDetail.append(String.format("房间%s:锁定。", house.getRoomNo())) ;
+                logDetail.append(String.format("房间%s:锁定。", house.getRoomNo()));
             } else if (!dto.getIsLock() && house.getIsLock()) {
-                logDetail.append( String.format("房间%s:解锁。", house.getRoomNo()));
+                logDetail.append(String.format("房间%s:解锁。", house.getRoomNo()));
             }
         }
         Integer result = houseDao.updateById(dto);
 
         // 记录操作日志
-        if ( result > 0) {
-            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Change,  String.format("%s-%s-%s房间 %s编辑房间信息:<br/>%s",estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), house.getRoomNo(),logDetail));
+        if (result > 0) {
+            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Change, String.format("%s-%s-%s房间 %s编辑房间信息:<br/>%s", estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), house.getRoomNo(), logDetail));
         }
+        ccaiUpdateDao.addHouseChange(dto, house, estate, building);
         return result > 0;
     }
 
@@ -423,7 +418,7 @@ public class HouseService {
             throw new RuntimeException(ResultCode.BuildingNotFound.getCode().toString());
         }
 
-        if(building.getDenyAdd()!=null&&building.getDenyAdd()){
+        if (building.getDenyAdd() != null && building.getDenyAdd()) {
             throw new RuntimeException(ResultCode.HouseFloorDenyAdd.getCode().toString());
         }
 
@@ -434,10 +429,10 @@ public class HouseService {
             if (buildingFloorDao.getByBuildingIdCount(building.getBuildingID()) == 0) {
                 throw new RuntimeException(ResultCode.BuildingFloorNotExists.getCode().toString());
             }
-            if(request.getModel().getFloor()!=null){
-                List<BuildingFloorPo> buildingFloorPos= buildingFloorDao.getByBuildingId(building.getBuildingID());
-                BuildingFloorPo buildingFloorPo= buildingFloorPos.stream().filter(t-> Objects.equals(t.getFloorName(), request.getModel().getFloor().toString())).findFirst().orElse(null);
-                if(buildingFloorPo==null){
+            if (request.getModel().getFloor() != null) {
+                List<BuildingFloorPo> buildingFloorPos = buildingFloorDao.getByBuildingId(building.getBuildingID());
+                BuildingFloorPo buildingFloorPo = buildingFloorPos.stream().filter(t -> Objects.equals(t.getFloorName(), request.getModel().getFloor().toString())).findFirst().orElse(null);
+                if (buildingFloorPo == null) {
                     throw new RuntimeException(ResultCode.HouseFloorNotFound.getCode().toString());
                 }
             }
@@ -451,9 +446,9 @@ public class HouseService {
         dto.setBuildingID(building.getBuildingID());
 
         //根据栋座id和房间号 查询回收站是否存在 xupptodo
-        List<String> rooms=new ArrayList<>();
+        List<String> rooms = new ArrayList<>();
         rooms.add(dto.getRoomNo());
-        Boolean recyclees = recycleBinDao.isHouseExitsRecycle(dto.getBuildingID(),rooms);
+        Boolean recyclees = recycleBinDao.isHouseExitsRecycle(dto.getBuildingID(), rooms);
         if (recyclees) {
             throw new RuntimeException(ResultCode.HouseInRecycle.getCode().toString());
         }
@@ -464,9 +459,9 @@ public class HouseService {
 
         if (!CollectionUtils.isEmpty(filterEnum)) {
             {
-                Integer roomNoRule=building.getRoomNoRule();
-                if( dto.getFloor()!=null) {
-                    BuildingFloorPo buildingFloorPo = buildingFloorDao.getBuildingFloorByFloorName(building.getBuildingID(),  dto.getFloor().toString());
+                Integer roomNoRule = building.getRoomNoRule();
+                if (dto.getFloor() != null) {
+                    BuildingFloorPo buildingFloorPo = buildingFloorDao.getBuildingFloorByFloorName(building.getBuildingID(), dto.getFloor().toString());
                     if (buildingFloorPo != null && buildingFloorPo.getRoomNoRule() != null && buildingFloorPo.getRoomNoRule() > 0) {
                         roomNoRule = buildingFloorPo.getRoomNoRule();
                     }
@@ -605,7 +600,7 @@ public class HouseService {
             throw new RuntimeException(ResultCode.BuildingNotFound.getCode().toString());
         }
 
-        if(building.getDenyDelete()!=null&&building.getDenyDelete()){
+        if (building.getDenyDelete() != null && building.getDenyDelete()) {
             throw new RuntimeException(ResultCode.HouseFloorDenyDelete.getCode().toString());
         }
 
@@ -686,7 +681,7 @@ public class HouseService {
 
         });
         operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Change, logList);
-
+        ccaiUpdateDao.addHouseBatchTransfer(houses, targetEstate, originEstate, targetBuilding, originBuilding);
         return true;
     }
 
@@ -754,11 +749,11 @@ public class HouseService {
         try {
             baseResponse = propertyCommandService.mergeHouse(propertyHouseMergeRpcCmd);
         } catch (Exception ex) {
-            Throwable throwable = new Throwable(String.format(ResultCode.HouseMerageError.getMessage(),ex.getMessage()));
+            Throwable throwable = new Throwable(String.format(ResultCode.HouseMerageError.getMessage(), ex.getMessage()));
             throw new RuntimeException(ResultCode.HouseMerageError.getCode().toString(), throwable);
         }
         if (baseResponse.getFlag() == false) {
-            Throwable throwable = new Throwable(String.format(ResultCode.HouseMerageError.getMessage(),baseResponse.getErrorMessage()));
+            Throwable throwable = new Throwable(String.format(ResultCode.HouseMerageError.getMessage(), baseResponse.getErrorMessage()));
             throw new RuntimeException(ResultCode.HouseMerageError.getCode().toString(), throwable);
         }
         result = baseResponse.getFlag() ? 1 : -2;
@@ -769,20 +764,21 @@ public class HouseService {
         }
         return result > -1;
     }
-       /**
-        * 获取房间号，对应A+关联号
-        */
-       public List<ORMHouseIDPo> getAPlusHouseMapping(GetAPlusHouseMappingRequest request) {
 
-           if (CollectionUtils.isEmpty(request.getHouseId())) {
-               throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
-           }
-           List<ORMHouseIDPo> list = houseDao.getORMHouseIDByKeyIds(request.getHouseId());
-           if (CollectionUtils.isEmpty(list)) {
-               throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
-           }
-           return list;
-       }
+    /**
+     * 获取房间号，对应A+关联号
+     */
+    public List<ORMHouseIDPo> getAPlusHouseMapping(GetAPlusHouseMappingRequest request) {
+
+        if (CollectionUtils.isEmpty(request.getHouseId())) {
+            throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
+        }
+        List<ORMHouseIDPo> list = houseDao.getORMHouseIDByKeyIds(request.getHouseId());
+        if (CollectionUtils.isEmpty(list)) {
+            throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
+        }
+        return list;
+    }
 //    /**
 //     * 获取房间对应房源归属人信息
 //     */
@@ -852,7 +848,7 @@ public class HouseService {
                     estate.getEstateCode(), estate.getEstateName(), building.getBuildingName(), x.getRoomNo(), logDetailPart);
             logList.add(logDetail);
         });
-        if(result > -1) {
+        if (result > -1) {
             if (request.getIsLock()) {
                 operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Change, logList);
             } else {
@@ -1006,7 +1002,7 @@ public class HouseService {
         bh.setDirection(request.getDirection());
         bh.setHouseIds(request.getHouseIds());
         Integer result = houseDao.batchUpdateHouse(bh);
-        if(result > -1) {
+        if (result > -1) {
             operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Change, logList);
         }
         return result > -1;
@@ -1043,7 +1039,7 @@ public class HouseService {
             logList.add(logDetail);
         });
         Integer result = houseDao.batchSetIsNewHouse(request.getHouseIds());
-        if(result > -1) {
+        if (result > -1) {
             operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Change, logList);
         }
         return result > -1;
@@ -1053,10 +1049,9 @@ public class HouseService {
      * 根据栋座id获取单元名
      */
     public List<String> getUnitNamesByBuildingId(GetUnitNamesByBuildingIdRequest request) {
-        if (request.getBuildingId() == null || request.getBuildingId() == 0)
-        {
+        if (request.getBuildingId() == null || request.getBuildingId() == 0) {
             throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
         }
-        return  houseDao.getUnitNamesByBuildingId(request.getBuildingId());
+        return houseDao.getUnitNamesByBuildingId(request.getBuildingId());
     }
 }

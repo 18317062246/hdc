@@ -4,7 +4,7 @@ import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.StrUtil;
 import com.centaline.hdc.entity.dto.request.building.*;
 import com.centaline.hdc.entity.po.building.*;
-import com.centaline.hdc.service.dao.baseInfo.EnumItemDao;
+import com.centaline.hdc.service.dao.baseInfo.CCAIUpdateDao;
 import com.centaline.hdc.service.dao.baseInfo.SchoolDao;
 import com.centaline.hdc.service.dao.estate.BuildingDao;
 import com.centaline.hdc.service.dao.estate.BuildingUplinkInfoDao;
@@ -50,9 +50,9 @@ public class BuildingService {
     @Autowired
     private OperationLogService operationLogService;
     @Autowired
-    private EnumItemDao enumItemDao;
-    @Autowired
     private CompareUtils<BuildingPo> compareUtils;
+    @Autowired
+    private CCAIUpdateDao ccaiUpdateDao;
 
     /**
      * 栋座列表分页查询
@@ -161,6 +161,7 @@ public class BuildingService {
 
             operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logDetailBuilder.toString());
         }
+        ccaiUpdateDao.addBuildingChange(building,oldBuilding,estate);
         return result > -1;
     }
     /*
@@ -427,6 +428,7 @@ public class BuildingService {
         });
         Integer result = buildingDao.batchTransferBuilding(request.getBuildingIds(), originEstateId, request.getTargetEstateId());
         operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logList);
+        ccaiUpdateDao.addBuildingBatchTransfer(buildingTransfreItems, targetEstate, originEstate);
         return result > -1;
     }
 

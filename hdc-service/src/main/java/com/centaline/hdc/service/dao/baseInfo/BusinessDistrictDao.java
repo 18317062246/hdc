@@ -15,6 +15,7 @@ import org.springframework.stereotype.Component;
 import javax.annotation.Resource;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 
 @Component
 @DS("hdc")
@@ -61,6 +62,9 @@ public class BusinessDistrictDao implements IBaseDao<BusinessDistrictPo, Integer
     @Override
     public BusinessDistrictPo getById(Integer integer) {
         BusinessDistrictPo businessDistrictPo = businessDistrictMapper.getById(integer);
+        if (Objects.isNull(businessDistrictPo)) {
+            businessDistrictPo = new BusinessDistrictPo();
+        }
         businessDistrictPo.setDistrictTypes(businessDistrictMapper.selectBusinessDistrictDistrictType(integer));
         return businessDistrictPo;
     }
