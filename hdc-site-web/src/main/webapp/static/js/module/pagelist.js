@@ -13,6 +13,7 @@ function pagelist(obj) {
     this.cbxChooseArray=[]
     this.attrname=!!obj.attrname?obj.attrname:[]
     this.pkidname=obj.pkidname;
+    this.level=!!obj.level?obj.level:1
 
     this.queryWrap2=function (obj) {
         if(obj==null){
@@ -163,7 +164,9 @@ function pagelist(obj) {
             var form = layui.form;
             //勾选所有
             form.on('checkbox('+this.cbxChooseAllName+')', function (data) {
-                var child = $(data.elem).parents('table').find('tbody input[type="checkbox"]');
+/*                var a= $(data.elem).parent().parent().parent().next().children(":first").children(":first").find('input[type="checkbox"][level="1"]')
+                console.log('tttttttttttttt',a)*/
+                var child = $(data.elem).parents('table').find('tbody input[type="checkbox"][level="'+this.level+'"]');
                 child.each(function (index, item) {
                     item.checked = data.elem.checked;
                     if(isHold){
@@ -172,7 +175,7 @@ function pagelist(obj) {
 
                 });
                 form.render('checkbox');
-            });
+            }.bind(this));
 
             //勾选单个
             form.on('checkbox(cbxChoose)', function (data) {

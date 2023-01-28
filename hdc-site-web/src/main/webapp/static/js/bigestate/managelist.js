@@ -58,7 +58,7 @@ var newPagelist=function(obj) {
             verifypermissions.verifyAPermission("nav.hdc.estate.frame", "无楼盘框架权限");
         }
     });
-    pl.openCheckbox(true)
+    pl.openCheckbox(false)
     return pl;
 }
 

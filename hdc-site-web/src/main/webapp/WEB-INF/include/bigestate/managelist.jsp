@@ -3,7 +3,7 @@
 
                 <tr>
                     <td class="checkFirst">
-                        <input type="checkbox"  {{= checked}}  name="cbxChoose" lay-skin="primary" estateid="{{= estateID}}" class="cbxChoose" " lay-filter="cbxChoose">
+                        <input type="checkbox" level='1'  {{= checked}}  name="cbxChoose" lay-skin="primary" estateid="{{= estateID}}" class="cbxChoose" " lay-filter="cbxChoose">
 <%--                        <div class="layui-unselect layui-form-checkbox"   lay-skin="primary">
                             <i class="layui-icon layui-icon-ok"></i>
                         </div>--%>
