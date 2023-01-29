@@ -88,7 +88,7 @@ $(function () {
 
 
 	$("#btnReset").click(function () {
-		//locationSelect2.clearSelectAll()
+		locationSelect2.clearSelectAll()
 
 		//locationSelect.clearSelectAll();
 		$("#communityName").val("");

@@ -102,7 +102,7 @@ $(function () {
     $("#btnReset").click(function () {
         $("#selectLock").val("");
         $("#selectPropertyUsage").val("");
-        //locationSelect2.clearSelectAll();
+        locationSelect2.clearSelectAll();
         //locationSelect.clearSelectAll();
         v.estateName="";
 /*        $("#communityName").empty();
