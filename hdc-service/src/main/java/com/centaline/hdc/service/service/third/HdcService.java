@@ -195,7 +195,7 @@ public class HdcService {
         Optional<EnumItemPo> enumItems = listEnumItem.stream()
                 .filter((x) -> x.getItemName().equals(StringConstants.ZHU_ZHAI))
                 .findFirst();
-        if (enumItems == null || enumItems.get() == null) {
+        if (!enumItems.isPresent()) {
             return HdcApiDataResult.Fail(0x00000016, "住宅类型字典筛选错误！", false);
         }
         if (!enumItems.get().getItemID().equals(buildingPo.getBuildingType())) {
@@ -208,7 +208,7 @@ public class HdcService {
         roomNoRuleCriteria.setEnumName(HDCEnumConstants.ROOMNO_RULE);
         List<EnumItemPo> roomNoRuleListEnumItem = enumItemDao.searchByCriteria(roomNoRuleCriteria);
         Optional<EnumItemPo> roomNoRuleItems = roomNoRuleListEnumItem.stream().filter(i -> i.getItemID().equals(buildingPo.getRoomNoRule())).findFirst();
-        if (roomNoRuleItems == null || roomNoRuleItems.get() == null) {
+        if (!roomNoRuleItems.isPresent()) {
             return HdcApiDataResult.Fail(0x00000018, "栋座房号规则获取失败！", false);
         }
         EnumItemPo roomNoRuleItem = roomNoRuleItems.get();

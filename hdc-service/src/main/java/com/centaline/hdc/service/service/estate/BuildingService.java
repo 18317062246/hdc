@@ -472,8 +472,7 @@ public class BuildingService {
         for (Long targerBid : request.getTargetBuildingIds())
         {
             Optional<BuildingPo> poTemp=searchTargetBuildings.stream().filter(x->x.getBuildingID().equals(targerBid)).findFirst();
-            if(poTemp!=null && poTemp.get()!=null)
-            {
+            if(poTemp.isPresent()) {
                 targetBuildings.add(poTemp.get());
             }
         }
