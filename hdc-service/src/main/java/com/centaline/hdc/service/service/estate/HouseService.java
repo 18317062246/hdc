@@ -849,11 +849,7 @@ public class HouseService {
             logList.add(logDetail);
         });
         if (result > -1) {
-            if (request.getIsLock()) {
-                operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Change, logList);
-            } else {
-                operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Change, logList);
-            }
+            operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Change, logList);
         }
         return result > -1;
     }

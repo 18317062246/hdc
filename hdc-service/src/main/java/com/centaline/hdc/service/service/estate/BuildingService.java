@@ -542,11 +542,9 @@ public class BuildingService {
         batchLockBuildingPo.setDenyDelete(request.getDenyDelete());
 
         Integer result = buildingDao.batchSetLockBuilding(batchLockBuildingPo);
-        if (isBan) {
-            operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logList);
-        } else {
-            operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logList);
-        }
+
+        operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logList);
+
         return result > -1;
     }
 
