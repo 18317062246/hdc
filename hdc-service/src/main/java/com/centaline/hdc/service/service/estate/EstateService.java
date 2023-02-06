@@ -138,8 +138,8 @@ public class EstateService {
     public Boolean addEstate(AddEstateRequest request) {
         if (request.getModel() == null || request.getModel().getDistrictID() == 0
                 || request.getModel().getGscopeID() == 0 || request.getModel().getZoneID() == 0
-                || request.getModel().getBusinessDistrictID() == 0 ||request.getModel().getShopDistrictID() == 0 ||
-                request.getModel().getShopZoneID() == 0 ||request.getModel().getOfficeDistrictID() == 0 ||
+                || request.getModel().getBusinessDistrictID() == 0 || request.getModel().getShopDistrictID() == 0 ||
+                request.getModel().getShopZoneID() == 0 || request.getModel().getOfficeDistrictID() == 0 ||
                 request.getModel().getOfficeZoneID() == 0 ||
                 request.getModel().getCityID() == 0) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
@@ -155,8 +155,8 @@ public class EstateService {
         }
         request.getModel().setDistrictName(district.getDistrictName());
 
-        BusinessZonePo zone =null;
-        if(estate.getZoneID()!=null&&estate.getZoneID()!=0){
+        BusinessZonePo zone = null;
+        if (estate.getZoneID() != null && estate.getZoneID() != 0) {
             zone = zoneDao.getById(estate.getZoneID());
             if (zone == null) {
                 throw new RuntimeException(ResultCode.BusinessZoneNotFound.getCode().toString());
@@ -169,15 +169,15 @@ public class EstateService {
         }
         request.getModel().setGscopeName(gscope.getGscopeName());
 
-        if(estate.getBusinessDistrictID()!=null&&estate.getBusinessDistrictID()!=0){
+        if (estate.getBusinessDistrictID() != null && estate.getBusinessDistrictID() != 0) {
             BusinessDistrictPo districtPo = businessDistrictDao.getById(estate.getBusinessDistrictID());
             if (districtPo == null) {
                 throw new RuntimeException(ResultCode.BusinessDistrictNotFound.getCode().toString());
             }
             request.getModel().setBusinessDistrictName(districtPo.getBusinessDistrictName());
         }
-        CityPo cityPo =null;
-        if(estate.getCityID()!=null&&estate.getCityID()!=0){
+        CityPo cityPo = null;
+        if (estate.getCityID() != null && estate.getCityID() != 0) {
             cityPo = cityDao.getByCityID(estate.getCityID());
             if (cityPo == null) {
                 throw new RuntimeException(ResultCode.CityNotFound.getCode().toString());
@@ -193,21 +193,23 @@ public class EstateService {
             throw new RuntimeException(throwable);
         }
         //写字楼添加附属信息
-        if (request.getModel().getUplinkInfo() != null) {
-            request.getModel().getUplinkInfo().setEstateID(result.getEstateID());
-            try {
-                estateUplinkInfoDao.insert(request.getModel().getUplinkInfo());
-            } catch (Exception ex) {
-                Throwable throwable = new Throwable(String.format("新增楼盘附加信息异常：%s", ex.getMessage()));
-                throw new RuntimeException(throwable);
-            }
-            String logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息%s",
-                    estate.getEstateID());
-            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Add, logUplinkInfoDetail);
+        if (request.getModel().getUplinkInfo() == null) {
+            request.getModel().setUplinkInfo(new EstateUplinkInfoPo());
         }
+        request.getModel().getUplinkInfo().setEstateID(result.getEstateID());
+        try {
+            estateUplinkInfoDao.insert(request.getModel().getUplinkInfo());
+        } catch (Exception ex) {
+            Throwable throwable = new Throwable(String.format("新增楼盘附加信息异常：%s", ex.getMessage()));
+            throw new RuntimeException(throwable);
+        }
+        String logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息%s",
+                estate.getEstateID());
+        operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Add, logUplinkInfoDetail);
+
         // 判断功能模块
         FunctionModuleEnum functionModuleEnum = FunctionModuleEnum.EstateManager;
-        if(FunctionModuleEnum.EstateFrame.getKey().equals(request.getModel().getOperationSource())){
+        if (FunctionModuleEnum.EstateFrame.getKey().equals(request.getModel().getOperationSource())) {
             functionModuleEnum = FunctionModuleEnum.EstateFrame;
         } else if (FunctionModuleEnum.BigEstateManager.getKey().equals(request.getModel().getOperationSource())) {
             functionModuleEnum = FunctionModuleEnum.BigEstateManager;
@@ -215,7 +217,7 @@ public class EstateService {
 
         EstatePo estatePo = estateDao.getById(result.getEstateID());
         String logDetail = String.format("新增楼盘：%s <br/> 城市名称: %s <br/>行政区名称: %s <br/> 住宅片区: %s <br/> 板块：%s <br/>楼盘编码：%s",
-                estate.getEstateName(), cityPo==null?"": cityPo.getCityName(),  district.getDistrictName(),zone==null?"": zone.getZoneName(), estate.getGscopeName(),estatePo.getEstateCode());
+                estate.getEstateName(), cityPo == null ? "" : cityPo.getCityName(), district.getDistrictName(), zone == null ? "" : zone.getZoneName(), estate.getGscopeName(), estatePo.getEstateCode());
         operationLogService.insert(functionModuleEnum, OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Add, logDetail);
         return result.getEstateID() > 0;
     }
