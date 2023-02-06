@@ -240,27 +240,27 @@ public class EstateService {
             throw new RuntimeException(ResultCode.EstateExists.getCode().toString());
         }
 
-        
+
         String logDetail = "";
         // 改为StringBuilder 避免String字符串频繁拼接浪费内存空间
         StringBuilder logDetailBuilder = new StringBuilder(400);
         // 获取其他变更日志
-        this.getChangeLog(estate,oldEstate,logDetailBuilder);
+        this.getChangeLog(estate, oldEstate, logDetailBuilder);
 
         // 清洗后锁定【楼盘编号】楼盘名称  例：清洗后锁定BJ01010联合大厦
         // 解锁【楼盘编号】楼盘名称 例：解锁BJ01010联合大厦
         String logDetail2 = "";
         String logDetail3 = "";
 
-        if ((estate.getIsLock() != null && estate.getIsLock() ) && (oldEstate.getIsLock() != null && !oldEstate.getIsLock())) {
+        if ((estate.getIsLock() != null && estate.getIsLock()) && (oldEstate.getIsLock() != null && !oldEstate.getIsLock())) {
             logDetail2 = String.format("清洗后锁定：%s→%s", estate.getEstateCode(), estate.getEstateName());
-        } else if ((estate.getIsLock() != null && !estate.getIsLock() ) && (oldEstate.getIsLock() != null && oldEstate.getIsLock())) {
+        } else if ((estate.getIsLock() != null && !estate.getIsLock()) && (oldEstate.getIsLock() != null && oldEstate.getIsLock())) {
             logDetail3 = String.format("解锁：%s→%s", estate.getEstateCode(), estate.getEstateName());
         }
         // 记录地铁站点变更信息
         List<Integer> stationIds = estate.getStationIds();
         StringBuilder stationLog = new StringBuilder(200);
-        if(CollectionUtil.isNotEmpty(stationIds)){
+        if (CollectionUtil.isNotEmpty(stationIds)) {
             List<EstateStationPo> estateStationPos = estateDao.getEstateStationByEstateId(estate.getEstateID());
             List<Integer> collect = estateStationPos.stream().map(EstateStationPo::getStationID).collect(Collectors.toList());
             // 取差集  新与旧的差集 （新增的站点）
@@ -268,17 +268,17 @@ public class EstateService {
             // // 取差集  旧与新的差集 （删除的站点）
             List<Integer> dellist = collect.stream().filter(item -> !stationIds.contains(item)).collect(Collectors.toList());
             //新增日志
-            if(CollectionUtil.isNotEmpty(addList)){
+            if (CollectionUtil.isNotEmpty(addList)) {
                 List<StationPo> addStations = stationDao.getByIds(addList);
-                addStations.forEach(addStation->{
-                    stationLog.append(String.format("新增地铁线路：%s、站点：%s",addStation.getLineName(),addStation.getStationName()));
+                addStations.forEach(addStation -> {
+                    stationLog.append(String.format("新增地铁线路：%s、站点：%s", addStation.getLineName(), addStation.getStationName()));
                 });
             }
             // 删除日志
-            if(CollectionUtil.isNotEmpty(dellist)){
-                List<StationPo> delStations  = stationDao.getByIds(dellist);
-                delStations.forEach(delStation->{
-                    stationLog.append(String.format("删除地铁线路：%s、站点：%s",delStation.getLineName(),delStation.getStationName()));
+            if (CollectionUtil.isNotEmpty(dellist)) {
+                List<StationPo> delStations = stationDao.getByIds(dellist);
+                delStations.forEach(delStation -> {
+                    stationLog.append(String.format("删除地铁线路：%s、站点：%s", delStation.getLineName(), delStation.getStationName()));
                 });
             }
         }
@@ -293,7 +293,7 @@ public class EstateService {
         logDetail = logDetailBuilder.toString();
         // 判断功能模块
         FunctionModuleEnum functionModuleEnum = FunctionModuleEnum.EstateManager;
-        if(FunctionModuleEnum.EstateFrame.getKey().equals(request.getModel().getOperationSource())){
+        if (FunctionModuleEnum.EstateFrame.getKey().equals(request.getModel().getOperationSource())) {
             functionModuleEnum = FunctionModuleEnum.EstateFrame;
         } else if (FunctionModuleEnum.BigEstateManager.getKey().equals(request.getModel().getOperationSource())) {
             functionModuleEnum = FunctionModuleEnum.BigEstateManager;
@@ -301,7 +301,7 @@ public class EstateService {
         if (!StringUtils.isEmpty(logDetail)) {
             operationLogService.insert(functionModuleEnum
                     , OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Change,
-                    String.format("%s-%s信息变更:<br/>%s",oldEstate.getEstateCode(),oldEstate.getEstateName(),logDetail));
+                    String.format("%s-%s信息变更:<br/>%s", oldEstate.getEstateCode(), oldEstate.getEstateName(), logDetail));
         }
         if (!StringUtils.isEmpty(logDetail2)) {
             operationLogService.insert(functionModuleEnum
@@ -311,37 +311,38 @@ public class EstateService {
             operationLogService.insert(functionModuleEnum
                     , OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Change, logDetail3);
         }
-        if(StringUtils.isNotBlank(stationLog.toString())){
+        if (StringUtils.isNotBlank(stationLog.toString())) {
             operationLogService.insert(functionModuleEnum
-                    , OperationItemEnum.Station, OpertionTypeEnum.Change, String.format("楼盘%s--%s-%s:",estate.getEstateCode(), estate.getEstateName(),stationLog.toString()));
+                    , OperationItemEnum.Station, OpertionTypeEnum.Change, String.format("楼盘%s--%s-%s:", estate.getEstateCode(), estate.getEstateName(), stationLog.toString()));
         }
-        if (request.getModel().getUplinkInfo() != null) {
-            request.getModel().getUplinkInfo().setEstateID(estate.getEstateID());
-            Integer infoCount = estateUplinkInfoDao.getCountByEstateId(estate.getEstateID());
-            String logUplinkInfoDetail = "";
-            if (infoCount > 0) {
-                EstateUplinkInfoPo newUplinkInfo = request.getModel().getUplinkInfo();
-                EstateUplinkInfoPo oldEstateUplinkInfoPo = estateUplinkInfoDao.getByEstateId(oldEstate.getEstateID());
+        if (request.getModel().getUplinkInfo() == null) {
+            request.getModel().setUplinkInfo(new EstateUplinkInfoPo());
+        }
+        request.getModel().getUplinkInfo().setEstateID(estate.getEstateID());
+        Integer infoCount = estateUplinkInfoDao.getCountByEstateId(estate.getEstateID());
+        String logUplinkInfoDetail = "";
+        if (infoCount > 0) {
+            EstateUplinkInfoPo newUplinkInfo = request.getModel().getUplinkInfo();
+            EstateUplinkInfoPo oldEstateUplinkInfoPo = estateUplinkInfoDao.getByEstateId(oldEstate.getEstateID());
 
-                result = estateUplinkInfoDao.updateById(newUplinkInfo);
-                // 楼盘基础设施比较
-                String uplinkInfoResult = estateUplinkInfoPocompareUtils.compare(oldEstateUplinkInfoPo, newUplinkInfo);
-                if(StringUtils.isNotBlank(uplinkInfoResult)){
-                    logUplinkInfoDetail = String.format("%s修改楼盘附加工商写字楼信息：%s",
-                            estate.getEstateCode(),uplinkInfoResult);
-                }
+            result = estateUplinkInfoDao.updateById(newUplinkInfo);
+            // 楼盘基础设施比较
+            String uplinkInfoResult = estateUplinkInfoPocompareUtils.compare(oldEstateUplinkInfoPo, newUplinkInfo);
+            if (StringUtils.isNotBlank(uplinkInfoResult)) {
+                logUplinkInfoDetail = String.format("%s修改楼盘附加工商写字楼信息：%s",
+                        estate.getEstateCode(), uplinkInfoResult);
+            }
 
-            } else {
-                logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息：%s", estate.getEstateCode());
-            }
-            if(StringUtils.isNotBlank(logUplinkInfoDetail)) {
-                operationLogService.insert(functionModuleEnum
-                        , OperationItemEnum.Estate, OpertionTypeEnum.Add, logUplinkInfoDetail);
-            }
+        } else {
+            logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息：%s", estate.getEstateCode());
+        }
+        if (StringUtils.isNotBlank(logUplinkInfoDetail)) {
+            operationLogService.insert(functionModuleEnum
+                    , OperationItemEnum.Estate, OpertionTypeEnum.Add, logUplinkInfoDetail);
         }
 
         //ccai日志
-        ccaiUpdateDao.addEstateChange(estate,oldEstate);
+        ccaiUpdateDao.addEstateChange(estate, oldEstate);
         return result > 0;
     }
 
