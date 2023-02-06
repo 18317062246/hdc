@@ -55,7 +55,7 @@ public class MyFilter implements Filter {
                 listString += str;
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error(e.toString());
         }
         return listString;
     }

@@ -472,8 +472,7 @@ public class BuildingService {
         for (Long targerBid : request.getTargetBuildingIds())
         {
             Optional<BuildingPo> poTemp=searchTargetBuildings.stream().filter(x->x.getBuildingID().equals(targerBid)).findFirst();
-            if(poTemp!=null && poTemp.get()!=null)
-            {
+            if(poTemp.isPresent()) {
                 targetBuildings.add(poTemp.get());
             }
         }
@@ -542,11 +541,9 @@ public class BuildingService {
         batchLockBuildingPo.setDenyDelete(request.getDenyDelete());
 
         Integer result = buildingDao.batchSetLockBuilding(batchLockBuildingPo);
-        if (isBan) {
-            operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logList);
-        } else {
-            operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logList);
-        }
+
+        operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logList);
+
         return result > -1;
     }
 
