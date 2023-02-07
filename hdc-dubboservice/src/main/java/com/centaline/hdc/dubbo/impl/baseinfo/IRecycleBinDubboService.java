@@ -19,10 +19,6 @@ public interface IRecycleBinDubboService {
      */
     DataResult<PageInfo<RecycleBinPo>> searchRecycleBin(SearchRecycleBinRequest request);
 
-    /**
-     * 回收站搜索
-     */
-    DataResult<List<RecycleBinPo>> searchRecycleBins(SearchRecycleBinRequest request);
 
     /**
      * 批量删除房源
