@@ -25,7 +25,8 @@ public class WebSecurityConfig implements WebMvcConfigurer {
                 .excludePathPatterns("/User/Login")
                 .excludePathPatterns("/error")
                 .excludePathPatterns("/static/**")
-                .excludePathPatterns("/**/favicon.ico");
+                .excludePathPatterns("/**/favicon.ico")
+                .excludePathPatterns("/error");
     }
     @Override
     public void addViewControllers(ViewControllerRegistry reg) {
