@@ -44,19 +44,6 @@ public class RecycleBinController {
     }
 
     /**
-     * 回收站搜索
-     */
-    @ApiOperation(value = "回收站搜索")
-    @PostMapping("searchRecycleBins")
-    @ResponseBody
-    public DataResult<List<RecycleBinPo>> searchRecycleBins(@RequestBody SearchRecycleBinRequest request) {
-        List<RecycleBinPo> recycleBinPos = recycleBinService.searchRecycleBins(request);
-        DataResult<List<RecycleBinPo>> result= DataResult.Success(recycleBinPos);
-        result.total = recycleBinPos.size() > 0 ? recycleBinPos.get(0).getTotalCount() : 0;
-        return result;
-    }
-
-    /**
      * 批量删除房源
      */
     @ApiOperation(value = "批量删除房源")

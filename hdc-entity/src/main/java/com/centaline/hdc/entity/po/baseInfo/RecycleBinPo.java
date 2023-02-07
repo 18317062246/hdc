@@ -98,7 +98,7 @@ public class RecycleBinPo implements Serializable {
      **/
     public Date updateTime;
 
-    public Integer TotalCount;
+    public Integer totalCount;
 
     public void setAplusId(String id){
         this.aplusId = UUID.fromString(id);
