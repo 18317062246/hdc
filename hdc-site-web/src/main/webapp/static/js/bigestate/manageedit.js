@@ -75,11 +75,11 @@ $(function () {
 
             checkDataFiledListNumber(data,["subEstateIds"])
             console.log("bbb",data.field)
-            buttonConfirmAjax($("#manageEdit"), function (callback) {
+            buttonConfirm('修改', function (callback) {
                 ajaxDataResult($, "/estateframe/detail/edit", data.field, function (data) {
                     callback(data);
                 })
-            })
+            },true)
             return false;
         })
         locationSelect2.listen()

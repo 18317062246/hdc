@@ -91,11 +91,11 @@ $(function () {
             data.field['portConfigurationlist']=list;
             data.field["operationSource"]='EstateFrame';
             console.log(list)
-            buttonConfirmAjax($("#manageEdit"), function (callback) {
+            buttonConfirm('修改', function (callback) {
                 ajaxDataResult($, "/estateframe/detail/edit", data.field, function (data) {
                     callback(data);
                 })
-            })
+            },true)
             return false;
         })
         locationSelect2.listen()
