@@ -4,6 +4,7 @@ import cn.hutool.core.date.DateUtil;
 import com.centaline.hdc.entity.constants.Compare;
 import com.centaline.hdc.entity.constants.JwtConstants;
 import com.centaline.hdc.service.dao.baseInfo.EnumItemDao;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +24,7 @@ import java.util.*;
  * @author huzq
  * @since 2022/08/23
  */
+@Slf4j
 @Component
 public class CompareUtils<T> {
     @Autowired
@@ -190,7 +192,7 @@ public class CompareUtils<T> {
                 node.setPattern(pattern);
                 map.put(field.getName(), node);
             } catch (IllegalArgumentException | IllegalAccessException e) {
-                e.printStackTrace();
+                log.error(e.toString());
             }
         }
         return map;

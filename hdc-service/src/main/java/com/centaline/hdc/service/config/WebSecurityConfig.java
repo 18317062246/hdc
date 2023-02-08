@@ -32,7 +32,10 @@ public class WebSecurityConfig implements WebMvcConfigurer {
                 .excludePathPatterns("/webjars/**")
                 .excludePathPatterns("/swagger-resources/**")
                 .excludePathPatterns("/v2/api-docs/**")
-                .excludePathPatterns("/**/favicon.ico");
+                .excludePathPatterns("/**/favicon.ico")
+                .excludePathPatterns("/actuator/**")
+                .excludePathPatterns("/health/**")
+                .excludePathPatterns("/error");
     }
     @Override
     public void addViewControllers(ViewControllerRegistry reg) {

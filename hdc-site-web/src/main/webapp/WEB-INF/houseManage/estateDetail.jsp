@@ -101,7 +101,7 @@
                         <div class="app-main-middle">
                             <el-tabs v-model="activeName" @tab-click="handleClick">
                                 <el-tab-pane label="概况信息" name="gkxx">
-                                    <el-row>
+                                    <el-row style="margin-bottom: 10px">
                                         <el-col :span="24" :push="20">
                                             <el-button type="danger"
                                                        v-if="!isEstateFromGKXXDisabled"
@@ -119,7 +119,7 @@
                                              ref="estateGkxxFromRef"
                                              label-width="auto">
                                         <el-row :gutter="20">
-                                            <el-col :span="5">
+                                            <el-col :span="6">
                                                 <el-form-item prop="architectureType" :show-message="false">
                                                     <span slot="label">
                                                         建筑类型<span style="color: red;">(必填):</span>
@@ -134,7 +134,7 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="5">
+                                            <el-col :span="6">
                                                 <el-form-item label="建筑结构:">
                                                     <el-select v-model="estateFrom.architecturalStructure" clearable placeholder="请选择">
                                                         <el-option
@@ -146,14 +146,14 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="5">
+                                            <el-col :span="6">
                                                 <el-form-item label="建筑面积:">
                                                     <el-input type="number" min="0" v-model="estateFrom.buildingArea">
                                                         <template slot="append">平</template>
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="5">
+                                            <el-col :span="6">
                                                 <el-form-item label="占地面积:">
                                                     <el-input type="number" min="0" v-model="estateFrom.coverArea">
                                                         <template slot="append">平</template>
@@ -162,7 +162,7 @@
                                             </el-col>
                                         </el-row>
                                         <el-row :gutter="20">
-                                            <el-col :span="5">
+                                            <el-col :span="6">
                                                 <el-form-item prop="propertyRightYears" :show-message="false">
                                                      <span slot="label">
                                                         产权年限<span style="color: red;">(必填):</span>
@@ -177,7 +177,7 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="5">
+                                            <el-col :span="6">
                                                 <el-form-item prop="propertyRight" :show-message="false">
                                                      <span slot="label">
                                                         产权性质<span style="color: red;">(必填):</span>
@@ -192,12 +192,12 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="5">
+                                            <el-col :span="6">
                                                 <el-form-item label="车位数量:">
                                                     <el-input type="number" min="0" v-model="estateFrom.parkingSpace" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="5">
+                                            <el-col :span="6">
                                                 <el-form-item label="停车费:">
                                                     <el-input type="number" min="0" v-model="estateFrom.parkingFee">
                                                         <template slot="append">元/月</template>
@@ -206,12 +206,12 @@
                                             </el-col>
                                         </el-row>
                                         <el-row :gutter="20">
-                                            <el-col :span="5">
+                                            <el-col :span="6">
                                                 <el-form-item label="房企名称:">
                                                     <el-input v-model="estateFrom.developer" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="5">
+                                            <el-col :span="6">
                                                 <el-form-item prop="greeningRate" :show-message="false">
                                                     <span slot="label">
                                                         绿化率<span style="color: red;">(必填):</span>
@@ -221,7 +221,7 @@
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="5">
+                                            <el-col :span="6">
                                                 <el-form-item prop="floorRate" :show-message="false">
                                                     <span slot="label">
                                                         容积率<span style="color: red;">(必填):</span>
@@ -231,7 +231,7 @@
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="5">
+                                            <el-col :span="6">
                                                 <el-form-item label="经度:" prop="longitudes">
                                                     <el-input type="number" min="0" v-model="estateFrom.longitudes" placeholder="请输入内容"></el-input>
                                                     <el-link type="primary" target="_blank" href="http://api.map.baidu.com/lbsapi/getpoint/index.html">获取百度坐标</el-link>
@@ -239,7 +239,7 @@
                                             </el-col>
                                         </el-row>
                                         <el-row :gutter="20">
-                                            <el-col :span="5">
+                                            <el-col :span="6">
                                                 <el-form-item prop="propertyCompany" :show-message="false">
                                                     <span slot="label">
                                                         物业公司<span style="color: red;">(必填):</span>
@@ -247,12 +247,12 @@
                                                     <el-input v-model="estateFrom.propertyCompany" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="5">
+                                            <el-col :span="6">
                                                 <el-form-item label="物业电话:">
                                                     <el-input v-model="estateFrom.propertyCompanyTel" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="5">
+                                            <el-col :span="6">
                                                 <el-form-item prop="propertyManagementFeeDesc" :show-message="false">
                                                     <span slot="label">
                                                         管理费<span style="color: red;">(必填):</span>
@@ -262,14 +262,14 @@
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="5">
+                                            <el-col :span="6">
                                                 <el-form-item label="纬度:" prop="latitudes">
                                                     <el-input type="number" min="0" v-model="estateFrom.latitudes" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
                                         <el-row :gutter="20">
-                                            <el-col :span="5">
+                                            <el-col :span="6">
                                                 <el-form-item label="供暖类型:">
                                                     <el-select v-model="estateFrom.heatingType" clearable placeholder="请选择">
                                                         <el-option
@@ -281,7 +281,7 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="5">
+                                            <el-col :span="6">
                                                 <el-form-item prop="waterType" :show-message="false">
                                                     <span slot="label">
                                                         用水类型<span style="color: red;">(必填):</span>
@@ -292,7 +292,7 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="5">
+                                            <el-col :span="6">
                                                 <el-form-item prop="electricityType" :show-message="false">
                                                     <span slot="label">
                                                         用电类型<span style="color: red;">(必填):</span>
@@ -303,7 +303,7 @@
                                                     </el-select>
                                                 </el-form-item>
                                             </el-col>
-                                            <el-col :span="5">
+                                            <el-col :span="6">
                                                 <el-form-item label="燃气:">
                                                     <el-select v-model="estateFrom.gasType" clearable placeholder="请选择">
                                                         <el-option
