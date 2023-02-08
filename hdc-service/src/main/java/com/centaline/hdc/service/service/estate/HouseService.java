@@ -501,7 +501,8 @@ public class HouseService {
                 UniqueHouseNoCriteria uniqueHouseRightName = new UniqueHouseNoCriteria();
                 uniqueHouseRightName.setBuildingID(building.getBuildingID());
                 uniqueHouseRightName.setIncludedHouseRightNames(new ArrayList<>());
-                uniqueHouseRightName.getIncludedHouseRightNames().add(dto.getHouseRightName());
+                String[] houseRightNameArray= dto.getHouseRightName().split(",");
+                uniqueHouseRightName.setIncludedHouseRightNames(Arrays.asList(houseRightNameArray));
                 uniqueHouseRightName.setUnitName(dto.getUnitName());
 
                 Integer isExistsHouseRightName = houseDao.isUniqueHouseNo(uniqueHouseRightName);

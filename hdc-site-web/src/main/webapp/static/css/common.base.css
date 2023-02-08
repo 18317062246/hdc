@@ -444,6 +444,21 @@ input[type="text"] {
     cursor: pointer
 }
 
+.roomplus {
+    font-size: 20px !important;
+    border-radius: 0 6px 6px 0;
+    width: 40px;
+    height: 24px;
+    background: #F3F3F3;
+    border: 1px solid #E0E0E0;
+    text-align: center;
+    line-height: 24px;
+    position: relative;
+    top: -26px;
+    left: 181px;
+    cursor: pointer;
+}
+
 .plusLeft{
     margin-right: 40px;
 }

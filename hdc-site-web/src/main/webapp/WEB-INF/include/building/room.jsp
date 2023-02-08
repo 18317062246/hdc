@@ -242,7 +242,11 @@
                                             </div>
                                             <div class="layui-inline inputWidth divSingle">
                                                 <p>房号产证名<span class="tag">(请以英文逗号间隔房号)</span></p>
-                                                <input style="width:166px !important;;" type="text" name="houseRightName" id="houseRightName"  placeholder="" class="layui-input inputWidth" />
+                                                <div id="houseRightNameHtml">
+                                                    <input style="width:166px !important;;" type="text" name="houseRightName" id="houseRightName"  placeholder="" class="houseRightName layui-input inputWidth" />
+                                                    <div class="roomplus" onclick="plusHouseRightName();" >+</div>
+                                                </div>
+
                                             </div>
                                         </div>
                                         <div class="inputBox-three divSingle">
@@ -271,12 +275,12 @@
                                             <input id="isNewHouse" name="isNewHouse" type="checkbox" name="" title="一手房源" lay-skin="primary" >
                                         </div>
 
-                                        <div class="CheckBox-three">
+                                        <div class="CheckBox-three divSingle">
                                             <input id="isSpecialRoomNo" name="isSpecialRoomNo" type="checkbox" name="" title="特殊房号" lay-skin="primary" >
                                         </div>
 
-                                        <div class="CheckBox-four">
-                                            <input id="isDuplexHouse" name="isDuplexHouse" type="checkbox" name="" title="是否双拼" lay-skin="primary" >
+                                        <div class="CheckBox-four divSingle">
+                                            <input id="isDuplexHouse" name="isDuplexHouse" type="checkbox" name="" title="是否双拼" lay-skin="primary" lay-filter="isDuplexHouse" >
                                         </div>
                                     </div>
                                 </div>
@@ -289,6 +293,12 @@
 
 
                     </script>
+<script type="text/x-jquery-tmpl" id="houseRightNameTmpl">
+                    <div class="houseRightNameTmplContent">
+                        <input style="width:166px !important;margin-top: -20px !important;" type="text" name="houseRightName" id="houseRightName"  placeholder="" class="houseRightName layui-input inputWidth" />
+                        <div class="roomplus" onclick="reduceHouseRightName(this);" >-</div>
+                    </div>
+</script>
 
 <!-- 新增车位 -->
 <script type="text/x-jquery-tmpl" class="addCarportHtml">
