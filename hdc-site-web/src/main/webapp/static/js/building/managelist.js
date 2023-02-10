@@ -2272,9 +2272,9 @@ var addBuildingHtmlPic = function () {
 //楼盘框架详情
 var renderEstateFrameDetail = function (data) {
     $("#estateName").text(data.result.estateName);
-    $("#estateFrameDetailCertName").text(data.result.certName);
-    $("#districtName").text(data.result.businessDistrictName);
-    $("#zoneName").text(data.result.zoneName);
+    $("#estateFrameDetailCertName").text(data.result.certName==null?"":data.result.certName);
+    $("#districtName").text(data.result.businessDistrictName==null?"":data.result.businessDistrictName);
+    $("#zoneName").text(data.result.zoneName==null?"":data.result.zoneName);
     $("#estateCode").text(data.result.estateCode);
     $(document).attr("title",data.result.estateName+"楼盘框架栋座列表");
 }
