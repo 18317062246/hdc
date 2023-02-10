@@ -36,7 +36,7 @@ public class CommonService {
     public PagingResult<SearchCommunityResponse.Communities> SearchAnjkCommunity(SearchCommunityRequest searchCommunityRequest) {
         DataResult<String> result=getAnjkClientID();
         if(result==null||result.getResultNo()!=0||result.getResult()==null){
-            return PagingResult.Fail("token error");
+            return PagingResult.Fail("获取安居客token错误");
         }
 
         Long timeSign = System.currentTimeMillis();
