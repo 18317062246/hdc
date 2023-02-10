@@ -17,7 +17,7 @@
         <jsp:include page="../include/header.jsp"/>
         <el-container class="el-container">
             <jsp:include page="../include/aside.jsp"/>
-            <el-container>
+            <el-container v-loading="serchDetailLoading">
                 <el-main class="app-main">
                     <div>
                         <div class="app-main-head" style="height: 80px">
@@ -1130,6 +1130,7 @@
         el: '#estateDetail',
         data: function () {
             return {
+                serchDetailLoading: true,
                 isEditLPTPDisabled: false,
                 isAddLPTPDisabled: false,
                 addUploadNum: 0,
@@ -1665,7 +1666,6 @@
                     this.menus =res
                 });
 
-
             } else {
                 this.activeName = 'lptp';
                 this.searchEstateImgApi(this.estateImgTypeID);
@@ -1885,9 +1885,11 @@
                         } else {
                             this.$message.error(data.message);
                         }
+                        this.serchDetailLoading = false;
                     }
                 ).catch(
                     response => {
+                        this.serchDetailLoading = false;
                         this.$message.error('请求失败');
                     },
                 );
