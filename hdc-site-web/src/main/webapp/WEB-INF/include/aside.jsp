@@ -4,8 +4,8 @@
         <ul>
             <li class="el-menu-item" v-for="(item, index) in menus" :key="index">
                 <template v-if="item.menus && item.menus.length > 0">
-                    <el-popover visible-arrow="false" placement="right-start" :width="200" trigger="hover">
-                        <div class="test">
+                    <el-popover visible-arrow="false" placement="right-start" trigger="hover">
+                        <div class="test" style="min-width: 200px;max-width: 250px">
                             <ul>
                                 <li :class="{hoverStyle: pickedIndex == index}"
                                     v-for="(m, index) in item.menus"

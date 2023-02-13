@@ -93,8 +93,7 @@ li {
 	background: rgb(179,49,54);
 }
 .menuItem {
-	max-width: 60%;
-	margin: auto;
+	margin-left: 25px;
 }
 
 a {
