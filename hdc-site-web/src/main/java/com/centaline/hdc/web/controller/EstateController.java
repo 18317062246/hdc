@@ -83,7 +83,9 @@ public class EstateController {
     private IBuildingFloorDubboService buildingFloorDubboService ;
 
     @GetMapping("index")
-    public String index(Model model) {
+    public String index(HttpServletRequest request, Model model) {
+        String inCentaSpace = request.getParameter("inCentaSpace");
+        model.addAttribute("inCentaSpace", inCentaSpace);
         model.addAttribute("cityValue", appConfig.getCityInfoId());
         return "houseManage/index";
     }

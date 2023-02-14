@@ -41,7 +41,6 @@ import java.util.List;
 /**
  * @author wbfancy
  * @version 1.0
- * @description: TODO
  * @date 2022/6/9 14:02
  */
 @Controller
@@ -61,7 +60,7 @@ public class SchoolController {
     private SchoolService schoolService;
 
     @GetMapping("index")
-    public String recycleBin(Model model){
+    public String recycleBin(HttpServletRequest request, Model model){
         VerifyPermissionsRequest verifyPermissionsRequest = new VerifyPermissionsRequest();
         String codes = "hdc.school.manager.edit";
         verifyPermissionsRequest.setCodes(Arrays.asList(codes.split(",")));
@@ -69,6 +68,8 @@ public class SchoolController {
         if (dataResult.getResultNo() == 0) {
             model.addAttribute("verifyPermissions", JSON.toJSON(dataResult.getResult()));
         }
+        String inCentaSpace = request.getParameter("inCentaSpace");
+        model.addAttribute("inCentaSpace", inCentaSpace);
         return "schoolManagements/index";
     }
 
