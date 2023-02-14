@@ -330,7 +330,7 @@
                         type: 'warning'
                     });
                 }else{
-                    location.href = "/school/editSchool?schoolId=" +this.$refs.registTable.selection[0].schoolID ;
+                    window.open("/school/editSchool?schoolId=" +this.$refs.registTable.selection[0].schoolID) ;
                 }
             },
             userLogout() {
@@ -465,16 +465,16 @@
                     .catch(_ => {});
             },
             add_zsjz_btn(){
-                window.location.href="/school/schooladmissionsEdit?type=add&schoolID=" + this.schoolID
+                window.open("/school/schooladmissionsEdit?type=add&schoolID=" + this.schoolID);
             },
             subEdit(data){
-                window.location.href="/school/schooladmissionsEdit?type=edit&admissionsID=" + data + "&schoolID=" + this.schoolID;
+                window.open("/school/schooladmissionsEdit?type=edit&admissionsID=" + data + "&schoolID=" + this.schoolID);
             },
             subView(data){
-                window.location.href="/school/schooladmissionsEdit?type=view&admissionsID=" + data  + "&schoolID=" + this.schoolID;
+                window.open("/school/schooladmissionsEdit?type=view&admissionsID=" + data  + "&schoolID=" + this.schoolID);
             },
             addSchool(){
-                window.location.href="/school/addSchool"
+                window.open("/school/addSchool");
             },
             httpImageRequest1(param) {
                 this.schoolLoading = true;
