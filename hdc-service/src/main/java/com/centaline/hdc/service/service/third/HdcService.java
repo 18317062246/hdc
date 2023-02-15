@@ -289,8 +289,10 @@ public class HdcService {
                     deleteHouseTypeImg.add(va.getHouseTypeImgID());
                 }
             }
-            //添加绑定ORM_House_HouseTypeImg
-            houseDao.setAPlusHouseTypeImgLink(canUpdateHouseIds, poList.get(0).getHouseTypeImgID());
+            if (!CollectionUtils.isEmpty(canUpdateHouseIds)) {
+                //添加绑定ORM_House_HouseTypeImg
+                houseDao.setAPlusHouseTypeImgLink(canUpdateHouseIds, poList.get(0).getHouseTypeImgID());
+            }
             //添加ORM_HouseTypeImgID
             houseDao.setAPlusHouseTypeImgID(addHouseTypeAPlusImgList.get(0).getHouseTypeImgID(), addHouseTypeAPlusImgList.get(0).getAPlusHouseTypeImgKeyID(), deleteHouseTypeImg);
         } else {
