@@ -14,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -100,7 +101,12 @@ public class RestTemplateUtils {
             }
             return resp.getBody();
 
-        } catch (Exception ex) {
+        }
+        catch (HttpClientErrorException ex){
+            log.error("请求url：" + url + ",参数" + JSONObject.toJSON(data) + "异常:" + ex.getMessage());
+            throw new RuntimeException(ex.getMessage());
+        }
+        catch (Exception ex) {
             log.error("请求url：" + url + ",参数" + JSONObject.toJSON(data) + "异常:" + ex.getMessage());
             throw new RuntimeException(ResultCode.Fail.getCode().toString());
         }
