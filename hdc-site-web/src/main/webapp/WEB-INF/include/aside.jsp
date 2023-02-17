@@ -17,8 +17,8 @@
                             </ul>
                         </div>
                         <div slot="reference">
-                            <div class="el-icon-collection" style="font-size: 18px !important"></div>
-                            <div class="menu-title">{{item.navigationName}}</div>
+                            <div class="el-icon-collection" style="font-size: 18px !important" :class="{iconStyle: [...item.navigationName].length ===3}" ></div>
+                            <div class="menu-title" :class="{navigationName: [...item.navigationName].length ===3}">{{item.navigationName}}</div>
                         </div>
                     </el-popover>
                 </template>
