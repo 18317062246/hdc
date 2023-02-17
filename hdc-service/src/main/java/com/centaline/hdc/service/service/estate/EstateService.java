@@ -1155,11 +1155,11 @@ public class EstateService {
             String oldName = "";
             if (newEstate.getShopDistrictID() != null) {
                 ShopDistrictPo newPo = shopDistrictDao.getById(newEstate.getShopDistrictID());
-                newName = newPo.getShopDistrictName();
+                newName =newPo==null?"": newPo.getShopDistrictName();
             }
             if (oldEstate.getShopDistrictID() != null) {
                 ShopDistrictPo oldPo = shopDistrictDao.getById(oldEstate.getShopDistrictID());
-                oldName = oldPo.getShopDistrictName();
+                oldName =oldPo==null?"": oldPo.getShopDistrictName();
             }
             logDetailBuilder.append(String.format("工商铺战区：%s→%s<br/>", oldName, newName));
         }
@@ -1169,11 +1169,11 @@ public class EstateService {
             String oldName = "";
             if (newEstate.getShopZoneID() != null) {
                 ShopZonePo newPo = shopZoneDao.getById(newEstate.getShopZoneID());
-                newName = newPo.getShopZoneName();
+                newName =newPo==null?"": newPo.getShopZoneName();
             }
             if (oldEstate.getShopZoneID() != null) {
                 ShopZonePo oldPo = shopZoneDao.getById(oldEstate.getShopZoneID());
-                oldName = oldPo.getShopZoneName();
+                oldName =oldPo==null?"": oldPo.getShopZoneName();
             }
             logDetailBuilder.append(String.format("工商铺片区：%s→%s<br/>", oldName, newName));
         }
@@ -1183,11 +1183,11 @@ public class EstateService {
             String oldName = "";
             if (newEstate.getOfficeDistrictID() != null) {
                 OfficeDistrictPo newPo = officeDistrictDao.getById(newEstate.getOfficeDistrictID());
-                newName = newPo.getOfficeDistrictName();
+                newName =newPo==null?"": newPo.getOfficeDistrictName();
             }
             if (oldEstate.getOfficeDistrictID() != null) {
                 OfficeDistrictPo oldPo = officeDistrictDao.getById(oldEstate.getOfficeDistrictID());
-                oldName = oldPo.getOfficeDistrictName();
+                oldName =oldPo==null?"": oldPo.getOfficeDistrictName();
             }
             logDetailBuilder.append(String.format("写字楼战区：%s→%s<br/>", oldName, newName));
         }
@@ -1198,11 +1198,11 @@ public class EstateService {
             String oldName = "";
             if (newEstate.getOfficeZoneID() != null) {
                 OfficeZonePo newPo = officeZoneDao.getById(newEstate.getOfficeZoneID());
-                newName = newPo.getOfficeZoneName();
+                newName =newPo==null?"": newPo.getOfficeZoneName();
             }
             if (oldEstate.getOfficeZoneID() != null) {
                 OfficeZonePo oldPo = officeZoneDao.getById(oldEstate.getOfficeZoneID());
-                oldName = oldPo.getOfficeZoneName();
+                oldName =oldPo==null?"": oldPo.getOfficeZoneName();
             }
             logDetailBuilder.append(String.format("写字楼片区：%s→%s<br/>", oldName, newName));
         }
