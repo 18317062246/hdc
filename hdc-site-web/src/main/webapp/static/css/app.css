@@ -167,7 +167,9 @@ html, body {
 	margin: 0px;
 	background-color: #FAFAFA;
 }
-
+.iconStyle {
+	width: 32px !important;
+}
 .menu-title {
 	width: 34px;
 	white-space: normal;
@@ -176,6 +178,10 @@ html, body {
 	line-height: 16px;
 	font-weight: 700;
 }
+.navigationName {
+	width: 40px;
+}
+
 .longitudes_latitudes {
 	width: 40%;
 }

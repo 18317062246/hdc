@@ -43,7 +43,9 @@
                             </el-row>
                         </div>
                         <div class="app-main-middle">
-                            <div class="sampleImg"><img :src="estateFrom.defaultImg.imgPath"></div>
+                            <div class="sampleImg">
+                                <img :src="estateFrom.defaultImg.imgPath">
+                            </div>
                             <div class="middle-font">
                                 <div class="middle-one">
                                     <div>楼盘产证名：{{ estateFrom.certName }}</div>
@@ -1862,7 +1864,7 @@
                             //处理null
                             if (data.result.defaultImg == null) {
                                 data.result.defaultImg = {
-                                    imgPath: ''
+                                    imgPath: 'http://szamax.centaline.com.cn/static/img/no-pictures.53a45d91.png'
                                 }
                             };
                             //处理null
