@@ -65,7 +65,7 @@ public class CCAIUpdateDao {
             ccaiUpdateLog.setOldValue(oldBuilding.getCertName());
             ccaiUpdateLog.setNewValue(building.getCertName());
             ccaiUpdateLog.setUpdateLog(String.format("【编辑】【栋座产证名】由{%s}改成{%s},%s",
-                    oldBuilding.getCertName(), building.getCertName(),getEstateCertName(estatePo)));
+                    oldBuilding.getCertName(), building.getCertName(),getEstateName(estatePo)));
             ccaiUpdateLogs.add(ccaiUpdateLog);
         } else if (StringUtils.isEmpty(oldBuilding.getCertName()) && building.getBuildingName() != null && !building.getBuildingName().equals(oldBuilding.getBuildingName())) {
             CCAIUpdateLog ccaiUpdateLog = new CCAIUpdateLog();
@@ -73,7 +73,7 @@ public class CCAIUpdateDao {
             ccaiUpdateLog.setOldValue(oldBuilding.getBuildingName());
             ccaiUpdateLog.setNewValue(building.getBuildingName());
             ccaiUpdateLog.setUpdateLog(String.format("【编辑】【栋座名】由{%s}改成{%s},%s"
-                    , oldBuilding.getBuildingName(), building.getBuildingName(),getEstateCertName(estatePo)));
+                    , oldBuilding.getBuildingName(), building.getBuildingName(),getEstateName(estatePo)));
             ccaiUpdateLogs.add(ccaiUpdateLog);
         }
         batchInsert(ccaiUpdateLogs);
@@ -95,7 +95,7 @@ public class CCAIUpdateDao {
             ccaiUpdateLog.setOldValue(oldHouse.getHouseRightName());
             ccaiUpdateLog.setNewValue(house.getHouseRightName());
             ccaiUpdateLog.setUpdateLog(String.format("【编辑】【房号产证名】由{%s}改成{%s},%s,%s",
-                    oldHouse.getHouseRightName(), house.getHouseRightName(),getEstateCertName(estatePo),getBuildingCertName(buildingPo)));
+                    oldHouse.getHouseRightName(), house.getHouseRightName(),getEstateName(estatePo),getBuildingName(buildingPo)));
             ccaiUpdateLogs.add(ccaiUpdateLog);
         } else if (StringUtils.isEmpty(oldHouse.getHouseRightName()) &&  house.getRoomNo() != null && !house.getRoomNo().equals(oldHouse.getRoomNo())) {
             CCAIUpdateLog ccaiUpdateLog = new CCAIUpdateLog();
@@ -103,7 +103,7 @@ public class CCAIUpdateDao {
             ccaiUpdateLog.setOldValue(oldHouse.getRoomNo());
             ccaiUpdateLog.setNewValue(house.getRoomNo());
             ccaiUpdateLog.setUpdateLog(String.format("【编辑】【房间号】由{%s}改成{%s},%s,%s"
-                    , oldHouse.getRoomNo(), house.getRoomNo(),getEstateCertName(estatePo),getBuildingCertName(buildingPo)));
+                    , oldHouse.getRoomNo(), house.getRoomNo(),getEstateName(estatePo),getBuildingName(buildingPo)));
             ccaiUpdateLogs.add(ccaiUpdateLog);
         }
         batchInsert(ccaiUpdateLogs);
@@ -122,13 +122,7 @@ public class CCAIUpdateDao {
             ccaiUpdateLog.setBuildingID(building.getBuildingID());
             ccaiUpdateLog.setOldValue(building.getBuildingName());
             ccaiUpdateLog.setNewValue(building.getBuildingName());
-            if (!StringUtils.isEmpty(estate.getCertName())) {
-                ccaiUpdateLog.setUpdateLog(String.format("【转移】【楼盘产证名】由{%s}改成{%s}"
-                        , oldEstate.getCertName(), estate.getCertName()));
-            } else {
-                ccaiUpdateLog.setUpdateLog(String.format("【转移】【楼盘名】由{%s}改成{%s}"
-                        , oldEstate.getEstateName(), estate.getEstateName()));
-            }
+            ccaiUpdateLog.setUpdateLog(String.format("【转移】【接收方楼盘产证名】{%s}【接收方楼盘名】{%s}", estate.getCertName(), estate.getEstateName()));
             ccaiUpdateLogs.add(ccaiUpdateLog);
         }
         batchInsert(ccaiUpdateLogs);
@@ -154,17 +148,11 @@ public class CCAIUpdateDao {
             ccaiUpdateLog.setHouseID(house.getHouseID());
             ccaiUpdateLog.setOldValue(house.getRoomNo());
             ccaiUpdateLog.setNewValue(house.getRoomNo());
-            String estateName = String.format("【楼盘名】由{%s}改成{%s}", oldEstate.getEstateName(), estate.getEstateName());
-            if (!StringUtils.isEmpty(estate.getCertName())) {
-                estateName = String.format("【楼盘产证名】由{%s}改成{%s}", oldEstate.getCertName(), estate.getCertName());
-            }
-            String buildingName = String.format("【栋座名】由{%s}改成{%s}", oldBuilding.getBuildingName(), building.getBuildingName());
-            if (!StringUtils.isEmpty(building.getCertName())) {
-                buildingName = String.format("【栋座产证名】由{%s}改成{%s}", oldBuilding.getCertName(), building.getCertName());
-            }
-            ccaiUpdateLog.setUpdateLog(String.format("【转移】%s,%s"
-                    , estateName
-                    , buildingName));
+            ccaiUpdateLog.setUpdateLog(String.format("【转移】【接收方楼盘名】{%s}【接收方楼盘产证名】{%s}【接收方栋座名】{%s}【接收方栋座产证名】{%s}"
+                    , estate.getEstateName()
+                    , estate.getCertName()
+                    , building.getBuildingName()
+                    , building.getCertName()));
             ccaiUpdateLogs.add(ccaiUpdateLog);
         }
         batchInsert(ccaiUpdateLogs);
@@ -175,18 +163,35 @@ public class CCAIUpdateDao {
             return "";
         if (!StringUtils.isEmpty(estatePo.getCertName())) {
             return String.format("【楼盘产证名】{%s}", estatePo.getCertName());
-        } else {
+        }
+        return "";
+
+    }
+
+    private String getEstateName(EstatePo estatePo) {
+        if (estatePo == null)
+            return "";
+        if (!StringUtils.isEmpty(estatePo.getEstateName())) {
             return String.format("【楼盘名】{%s}", estatePo.getEstateName());
         }
+        return "";
     }
     private String getBuildingCertName(BuildingPo buildingPo) {
         if (buildingPo == null)
             return "";
         if (!StringUtils.isEmpty(buildingPo.getCertName())) {
             return String.format("【栋座产证名】{%s}", buildingPo.getCertName());
-        } else {
+        }
+
+        return "";
+    }
+    private String getBuildingName(BuildingPo buildingPo) {
+        if (buildingPo == null)
+            return "";
+        if (!StringUtils.isEmpty(buildingPo.getBuildingName())) {
             return String.format("【栋座名】{%s}", buildingPo.getBuildingName());
         }
+        return "";
     }
     /**
      * 批量插入
