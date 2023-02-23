@@ -122,7 +122,7 @@ public class CCAIUpdateDao {
             ccaiUpdateLog.setBuildingID(building.getBuildingID());
             ccaiUpdateLog.setOldValue(building.getBuildingName());
             ccaiUpdateLog.setNewValue(building.getBuildingName());
-            ccaiUpdateLog.setUpdateLog(String.format("【转移】【接收方楼盘产证名】{%s}【接收方楼盘名】{%s}", estate.getCertName(), estate.getEstateName()));
+            ccaiUpdateLog.setUpdateLog(String.format("【转移】【栋座名称】{%s}【接收方楼盘产证名】{%s}【接收方楼盘名】{%s}", building.getBuildingName(), estate.getCertName(), estate.getEstateName()));
             ccaiUpdateLogs.add(ccaiUpdateLog);
         }
         batchInsert(ccaiUpdateLogs);
@@ -148,7 +148,8 @@ public class CCAIUpdateDao {
             ccaiUpdateLog.setHouseID(house.getHouseID());
             ccaiUpdateLog.setOldValue(house.getRoomNo());
             ccaiUpdateLog.setNewValue(house.getRoomNo());
-            ccaiUpdateLog.setUpdateLog(String.format("【转移】【接收方楼盘名】{%s}【接收方楼盘产证名】{%s}【接收方栋座名】{%s}【接收方栋座产证名】{%s}"
+            ccaiUpdateLog.setUpdateLog(String.format("【转移】【房间号】{%s}【接收方楼盘名】{%s}【接收方楼盘产证名】{%s}【接收方栋座名】{%s}【接收方栋座产证名】{%s}"
+                    , house.getRoomNo()
                     , estate.getEstateName()
                     , estate.getCertName()
                     , building.getBuildingName()
