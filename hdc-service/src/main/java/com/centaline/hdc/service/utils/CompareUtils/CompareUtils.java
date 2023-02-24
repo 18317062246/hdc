@@ -130,8 +130,13 @@ public class CompareUtils<T> {
             }
             // Boolean类型处理
             if(sn.getFiledType().contains("java.lang.Boolean")){
-                sv = ((Boolean)sn.getFieldValue()).booleanValue() ? "是":"否";
-                tv = ((Boolean)tn.getFieldValue()).booleanValue() ? "是":"否";
+                if(sn.getFieldValue()!=null){
+                    sv = ((Boolean)sn.getFieldValue()).booleanValue() ? "是":"否";
+                }
+                if(tn.getFieldValue()!=null){
+                    tv = ((Boolean)tn.getFieldValue()).booleanValue() ? "是":"否";
+                }
+
             }
             // Date类型处理
             if(sn.getFiledType().contains("java.util.Date")){
