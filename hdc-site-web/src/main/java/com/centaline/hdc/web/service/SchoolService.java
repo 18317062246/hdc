@@ -34,6 +34,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.math.BigDecimal;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -143,8 +144,8 @@ public class SchoolService {
         schoolPo.setDistrictID(this.districtList.stream().filter(obj -> obj.getDistrictName().equals(row.getCell(4).getStringCellValue())).findAny().orElse(new DistrictPo()).getDistrictID());
         schoolPo.setGscopeID(this.gscopeList.stream().filter(obj -> obj.getGscopeName().equals(row.getCell(5).getStringCellValue())).findAny().orElse(new GscopePo()).getGscopeID());
         schoolPo.setSchoolType(this.schoolTypeList.stream().filter(obj -> obj.getItemName().equals(row.getCell(6).getStringCellValue())).findAny().orElse(new EnumItemPo()).getItemID());
-        schoolPo.setLongitudes(Float.parseFloat(row.getCell(7).getStringCellValue()));
-        schoolPo.setLatitudes(Float.parseFloat(row.getCell(8).getStringCellValue()));
+        schoolPo.setLongitudes(new BigDecimal(row.getCell(7).getStringCellValue()));
+        schoolPo.setLatitudes(new BigDecimal(row.getCell(8).getStringCellValue()));
         schoolPo.setSchoolProperty(this.schooPropertysList.stream().filter(obj -> obj.getItemName().equals(row.getCell(9).getStringCellValue())).findAny().orElse(new EnumItemPo()).getItemID());
         schoolPo.setSequence(row.getCell(10) == null || "".equals(row.getCell(10).getStringCellValue())? null :Integer.parseInt(row.getCell(10).getStringCellValue()));
         schoolPo.setRecommendLabel(row.getCell(11) == null ? null : row.getCell(11).getStringCellValue());

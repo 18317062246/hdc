@@ -277,8 +277,8 @@ public class SchoolController {
             row.createCell(4).setCellValue(schoolPos.get(i).getDistrictName());
             row.createCell(5).setCellValue(schoolPos.get(i).getGscopeName());
             row.createCell(6).setCellValue(schoolPos.get(i).getSchoolTypeName());
-            row.createCell(7).setCellValue(schoolPos.get(i).getLongitudes());
-            row.createCell(8).setCellValue(schoolPos.get(i).getLatitudes());
+            row.createCell(7).setCellValue(schoolPos.get(i).getLongitudes().doubleValue());
+            row.createCell(8).setCellValue(schoolPos.get(i).getLatitudes().doubleValue());
             row.createCell(9).setCellValue(schoolPos.get(i).getSchoolPropertyName());
             row.createCell(10).setCellValue(schoolPos.get(i).getSequence() == null ? "" : schoolPos.get(i).getSequence().toString());
             row.createCell(11).setCellValue(schoolPos.get(i).getRecommendLabel() == null ? "" : schoolPos.get(i).getRecommendLabel());
