@@ -379,14 +379,14 @@ public class EstatePo implements Serializable {
      * 经度
      **/
     @Compare(value = "经度")
-    public Float longitudes = 0f;
+    public BigDecimal longitudes = BigDecimal.ZERO;
 
 
     /**
      * 纬度
      **/
     @Compare(value = "纬度")
-    public Float latitudes = 0f;
+    public BigDecimal latitudes = BigDecimal.ZERO;
 
     /**
      * 栋座总数
