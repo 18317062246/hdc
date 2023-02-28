@@ -98,7 +98,9 @@ public class EstateController {
     }
 
     @GetMapping("estatedetail")
-    public String getEstateById(@RequestParam("estateId") Integer estateId, @RequestParam("isImage") Integer isImage, Model model) {
+    public String getEstateById(@RequestParam("estateId") Integer estateId,
+                                @RequestParam("isImage") Integer isImage,
+                                HttpServletRequest request, Model model) {
         VerifyPermissionsRequest verifyPermissionsRequest = new VerifyPermissionsRequest();
         String codes = "hdc.estate.manager.information.edit," +
                 "hdc.estate.manager.infrastructure.edit," +
@@ -115,6 +117,8 @@ public class EstateController {
         if (dataResult.getResultNo() == 0) {
             model.addAttribute("verifyPermissions", JSON.toJSON(dataResult.getResult()));
         }
+        String inCentaSpace = request.getParameter("inCentaSpace");
+        model.addAttribute("inCentaSpace", inCentaSpace);
         return "houseManage/estateDetail";
     }
 
@@ -252,7 +256,7 @@ public class EstateController {
     public void download(HttpServletResponse response, HttpServletRequest request,
                          @RequestParam("estateId") int estateId,
                          @RequestParam("imageType") int imageType) throws IOException {
-        List<String> imgPaths = new ArrayList<>();
+        List<String> imgPaths;
         if (imageType == 1) {
             // 户型图
             GetHouseTypeImgReguest reguest = new GetHouseTypeImgReguest();
