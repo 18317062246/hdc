@@ -638,7 +638,9 @@ body {
 .roomBtns {
     display: flex;
     margin-top: 30px;
-    margin-left: 195px;
+    margin-left: 200px;
+    bottom: 40px;
+    position: absolute;
 }
 
 
@@ -759,7 +761,7 @@ body {
 }
 
 .addRoomContentTop {
-    margin-left: 24px !important;
+    margin-left: 25px !important;
     margin-top: 5px;
 }
 .contentTop-two input {
