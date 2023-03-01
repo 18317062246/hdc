@@ -10,9 +10,14 @@
     <script type="text/javascript" charset="utf-8" src="/static/ueditor/ueditor.all.js"></script>
     <script type="text/javascript" charset="utf-8" src="/static/ueditor/lang/zh-cn/zh-cn.js"></script>
 </head>
+<style>
+    [v-cloak] {
+        display: none;
+    }
+</style>
 
 <body>
-<div id="estateDetail">
+<div id="estateDetail" v-cloak>
     <el-container>
         <c:if test="${ inCentaSpace != '1' }">
             <jsp:include page="../include/header.jsp"/>
