@@ -73,7 +73,7 @@
             <el-container>
                 <el-main class="app-main">
                     <div>
-                        <div class="app-main-top"><span class="header-search-left">新增学校</span></div>
+                        <div class="app-main-top"><span class="header-search-left">编辑学校</span></div>
                         <!-- 各种表单选择框 -->
                         <div class="app-main-head">
                             <b><span style="font-size: 14px;">基本信息</span></b>
