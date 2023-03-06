@@ -14,7 +14,7 @@ public class HdcHouseTypeImgThirdResponse implements Serializable {
     /**
      * 户型图id
      **/
-    public Integer houseTypeImgID;
+    public Long houseTypeImgID;
 
     /**
      * 楼盘id

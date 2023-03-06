@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
+import java.util.Locale;
 
 
 /**
@@ -48,6 +49,10 @@ public class ErrorLogService {
         String ip = "";
         String machineName = "";
         try {
+            if(po.getMethodName().toLowerCase(Locale.ROOT).contains("search") || po.getMethodName().toLowerCase(Locale.ROOT).contains("query"))
+            {
+                po.setResponse("查询请求不记录结果");
+            }
             InetAddress ip4 = Inet4Address.getLocalHost();
             machineName = ip4.getHostName();
             ip = ip4.getHostAddress();

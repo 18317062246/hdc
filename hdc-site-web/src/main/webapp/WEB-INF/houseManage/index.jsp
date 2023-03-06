@@ -9,9 +9,13 @@
 <body>
 <div id="estateManage">
     <el-container>
-        <jsp:include page="../include/header.jsp"/>
+        <c:if test="${ inCentaSpace != '1' }">
+            <jsp:include page="../include/header.jsp"/>
+        </c:if>
         <el-container class="el-container">
-            <jsp:include page="../include/aside.jsp"/>
+            <c:if test="${ inCentaSpace != '1' }">
+                <jsp:include page="../include/aside.jsp"/>
+            </c:if>
             <el-container>
                 <el-main class="app-main">
                     <div>

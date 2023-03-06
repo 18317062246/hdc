@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import javax.annotation.Resource;
 import javax.servlet.ServletContext;
+import javax.servlet.http.HttpServletRequest;
 
 @Controller
 @RequestMapping("/estateframe")
@@ -41,8 +42,9 @@ public class EstateFrameController {
      * @return
      */
     @RequestMapping("/manage/list")
-    public String managelist(Model output) {
-        String path = context.getRealPath("/");
+    public String managelist(HttpServletRequest request, Model output) {
+        String inCentaSpace = request.getParameter("inCentaSpace");
+        output.addAttribute("inCentaSpace", inCentaSpace);
         output.addAttribute("Title","楼盘框架列表");
         output.addAttribute("cityValue", appConfig.getCityInfoId());
         return "estateframe/managelist";

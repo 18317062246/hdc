@@ -33,7 +33,11 @@ public class RecycleBinService {
     public PageInfo<RecycleBinPo> searchRecycleBin(SearchRecycleBinRequest request) {
         RecycleBinCriteria criteria = new RecycleBinCriteria();
         BeanUtils.copyProperties(request, criteria);
-        return recycleBinDao.searchByCriteria(criteria);
+        List<RecycleBinPo> result = recycleBinDao.searchByCriterias(criteria);
+        int allCount = result.size() > 0 ? result.get(0).getTotalCount() : 0;
+        PageInfo<RecycleBinPo> resultPage = new PageInfo<>(result);
+        resultPage.setTotal(allCount);
+        return resultPage;
     }
 
     /**
@@ -58,14 +62,5 @@ public class RecycleBinService {
         Integer integer = recycleBinDao.batchRestoreHouse(request.getHouseIdList().stream().distinct().collect(Collectors.toList()));
         operationLogService.insert(FunctionModuleEnum.RecycleBin, OperationItemEnum.RecoveryEstate, OpertionTypeEnum.Change, "恢复ID:"+request.getHouseIdList());
         return integer;
-    }
-
-    /**
-     * 回收站搜索
-     */
-    public List<RecycleBinPo> searchRecycleBins(SearchRecycleBinRequest request) {
-        RecycleBinCriteria criteria = new RecycleBinCriteria();
-        BeanUtils.copyProperties(request, criteria);
-        return recycleBinDao.searchByCriterias(criteria);
     }
 }

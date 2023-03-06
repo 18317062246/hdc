@@ -14,6 +14,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.List;
 
 @Controller
@@ -27,8 +28,9 @@ public class OpearteLogController {
     private IEnumItemDubboService enumItemDubboService;
 
     @GetMapping("index")
-    public String operateLog(Model model){
-
+    public String operateLog(HttpServletRequest request, Model model){
+        String inCentaSpace = request.getParameter("inCentaSpace");
+        model.addAttribute("inCentaSpace", inCentaSpace);
         return "operateLogManage/index";
     }
 

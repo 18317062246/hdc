@@ -79,17 +79,18 @@ public class BuildingService {
         if (estatePo == null) {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
-        if(building.getRoomNoRule()==null ||building.getRoomNoRule()==0) {
+        if (building.getRoomNoRule() == null || building.getRoomNoRule() == 0) {
             building.setRoomNoRule(estatePo.getRoomNoRule());
         }
         BuildingPo result = buildingDao.insert(building);
-        if (building.getUplinkInfo() != null) {
-            building.getUplinkInfo().setBuildingID(result.getBuildingID());
-            if (buildingUplinkInfoDao.getCountByBuildingId(result.getBuildingID()) > 0) {
-                buildingUplinkInfoDao.updateById(building.getUplinkInfo());
-            } else {
-                buildingUplinkInfoDao.insert(building.getUplinkInfo());
-            }
+        if (building.getUplinkInfo() == null) {
+            building.setUplinkInfo(new BuildingUplinkInfoPo());
+        }
+        building.getUplinkInfo().setBuildingID(result.getBuildingID());
+        if (buildingUplinkInfoDao.getCountByBuildingId(result.getBuildingID()) > 0) {
+            buildingUplinkInfoDao.updateById(building.getUplinkInfo());
+        } else {
+            buildingUplinkInfoDao.insert(building.getUplinkInfo());
         }
 
         String logDetail = String.format("%s-%s新增栋座：%s", estatePo.getEstateCode(), estatePo.getEstateName(), building.getBuildingName());
@@ -150,15 +151,15 @@ public class BuildingService {
 
         Integer result = buildingDao.updateById(building);
         if (result > -1) {
-            if (building.getUplinkInfo() != null) {
-                building.getUplinkInfo().setBuildingID(building.getBuildingID());
-                if (buildingUplinkInfoDao.getCountByBuildingId(building.getBuildingID()) > 0) {
-                    buildingUplinkInfoDao.updateById(building.getUplinkInfo());
-                } else {
-                    buildingUplinkInfoDao.insert(building.getUplinkInfo());
-                }
+            if (building.getUplinkInfo() == null) {
+                building.setUplinkInfo(new BuildingUplinkInfoPo());
             }
-
+            building.getUplinkInfo().setBuildingID(building.getBuildingID());
+            if (buildingUplinkInfoDao.getCountByBuildingId(building.getBuildingID()) > 0) {
+                buildingUplinkInfoDao.updateById(building.getUplinkInfo());
+            } else {
+                buildingUplinkInfoDao.insert(building.getUplinkInfo());
+            }
             operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildUnit, OpertionTypeEnum.Change, logDetailBuilder.toString());
         }
         ccaiUpdateDao.addBuildingChange(building,oldBuilding,estate);
@@ -285,13 +286,14 @@ public class BuildingService {
         Boolean result = buildingDao.batchInsertBuilding(request.getBuildings(), propertyUsage);
         if (result) {
             for (BuildingPo building:request.getBuildings()) {
-                if (building.getUplinkInfo() != null) {
-                    building.getUplinkInfo().setBuildingID(building.getBuildingID());
-                    if (buildingUplinkInfoDao.getCountByBuildingId(building.getBuildingID()) > 0) {
-                        buildingUplinkInfoDao.updateById(building.getUplinkInfo());
-                    } else {
-                        buildingUplinkInfoDao.insert(building.getUplinkInfo());
-                    }
+                if (building.getUplinkInfo() == null) {
+                    building.setUplinkInfo(new BuildingUplinkInfoPo());
+                }
+                building.getUplinkInfo().setBuildingID(building.getBuildingID());
+                if (buildingUplinkInfoDao.getCountByBuildingId(building.getBuildingID()) > 0) {
+                    buildingUplinkInfoDao.updateById(building.getUplinkInfo());
+                } else {
+                    buildingUplinkInfoDao.insert(building.getUplinkInfo());
                 }
             }
             // 【楼盘编号】楼盘名称新增栋座单元名称  例：BJ0101联合大厦新增01栋01单元。

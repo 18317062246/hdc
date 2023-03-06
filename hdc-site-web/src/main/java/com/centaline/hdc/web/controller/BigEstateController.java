@@ -7,6 +7,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
 
 
 @Controller
@@ -23,7 +24,9 @@ public class BigEstateController {
      * @return
      */
     @RequestMapping("/manage/list")
-    public String managelist(Model output) {
+    public String managelist(HttpServletRequest request, Model output) {
+        String inCentaSpace = request.getParameter("inCentaSpace");
+        output.addAttribute("inCentaSpace", inCentaSpace);
         output.addAttribute("Title","大盘列表");
         output.addAttribute("cityValue", appConfig.getCityInfoId());
         return "bigestate/managelist";

@@ -16,6 +16,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.Arrays;
 import java.util.HashMap;
 
@@ -30,7 +31,7 @@ public class RecycleController {
     private IRecycleBinDubboService recycleBinDubboService;
     
     @GetMapping("index")
-    public String recycleBin(Model model){
+    public String recycleBin(HttpServletRequest request, Model model){
         VerifyPermissionsRequest verifyPermissionsRequest = new VerifyPermissionsRequest();
         String codes = "hdc.recycle-bin.house.recovery,hdc.recycle-bin.house.delete";
         verifyPermissionsRequest.setCodes(Arrays.asList(codes.split(",")));
@@ -38,6 +39,8 @@ public class RecycleController {
         if (dataResult.getResultNo() == 0) {
             model.addAttribute("verifyPermissions", JSON.toJSON(dataResult.getResult()));
         }
+        String inCentaSpace = request.getParameter("inCentaSpace");
+        model.addAttribute("inCentaSpace", inCentaSpace);
         model.addAttribute("urlRouteName","RecycleBin");
         model.addAttribute("Title","回收站");
         return "recycleManage/Recycle";

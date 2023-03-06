@@ -115,13 +115,13 @@ public class BuildingPo implements Serializable {
      * 经度
      **/
     @Compare("经度")
-    public Float longitudes = 0f;
+    public BigDecimal longitudes = BigDecimal.ZERO;
 
     /**
      * 纬度
      **/
     @Compare("纬度")
-    public Float latitudes = 0f;
+    public BigDecimal latitudes = BigDecimal.ZERO;
 
     /**
      * 竣工年份

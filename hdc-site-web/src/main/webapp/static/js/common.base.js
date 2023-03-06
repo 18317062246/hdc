@@ -734,7 +734,33 @@ var buttonAjax=function(target,callbackAjax){
     });
 }
 
-var buttonConfirmAjax=function(target,callbackAjax){
+var buttonConfirm=function(type,callbackAjax,isClose) {
+    layui.use('form', function () {
+        var $ = layui.jquery,
+            form = layui.form;
+        layer.confirm('确定' + type + '吗？', {
+            btn: ['确定', '取消'] //按钮
+        }, function (index) {
+            callbackAjax(function () {
+                layer.msg('成功', {icon: 1});
+                layer.close();
+                if (isClose != null) {
+                    if (isClose === true) {
+                        layer.confirm(type + '成功！是否关闭页面？', {
+                            btn: ['关闭'] //按钮
+                        }, function () {
+                            window.close();
+                        });
+                    }
+                }
+            });
+        }, function () {
+            layer.close();
+        });
+    });
+}
+
+var buttonConfirmAjax=function(target,callbackAjax,isConfirm){
     layui.use('form', function () {
         var $ = layui.jquery,
             form = layui.form;
@@ -744,11 +770,16 @@ var buttonConfirmAjax=function(target,callbackAjax){
             callbackAjax(function () {
                 layer.msg('成功', { icon: 1 });
                 layer.close();
-                /*layer.confirm('成功！是否关闭页面？', {
-                    btn: ['关闭'] //按钮
-                }, function () {
-                    window.close();
-                });*/
+                if(isConfirm!=null){
+                    if(isConfirm===true){
+                        layer.confirm('成功！是否关闭页面？', {
+                            btn: ['关闭'] //按钮
+                        }, function () {
+                            window.close();
+                        });
+                    }
+                }
+
             });
         }, function () {
             layer.close();

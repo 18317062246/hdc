@@ -877,7 +877,7 @@ $(function () {
                     skin: 'layui-layer-demo', //样式类名
                     anim: 2,
                     scrollbar: false,
-                    area: ['600px', '385px'],
+                    area: ['620px', '525px'],
                     content: $(".addRoomHtml").html()
                 });
 
@@ -888,10 +888,20 @@ $(function () {
                     layer.close(index);
                 })
 
-
+                $('.roomplus').hide();
                 layui.use('form', function () {
                     var $ = layui.jquery,
                         form = layui.form;
+
+                    form.on('checkbox(isDuplexHouse)', function (data) {
+                        if(data.elem.checked===true){
+                            $('.roomplus').show();
+                        }
+                        else{
+                            $('.roomplus').hide();
+                            $('.houseRightNameTmplContent').remove();
+                        }
+                    });
 
                     form.on("radio(roomSingle)", function (data) {
                         var val = data.value;
@@ -911,7 +921,21 @@ $(function () {
 
                     form.on("submit(roomSave)", function (data) {
                         data.field["buildingID"] = buildingID;
-                        console.log(data);
+
+
+                        var houseRightName=""
+                        $(".houseRightName").each(function (index,item) {
+                            if($(item).val()!==""){
+                                houseRightName+=$(item).val()+','
+                            }
+                        })
+                        if(houseRightName!==""){
+                            houseRightName=houseRightName.substring(0,houseRightName.length-1)
+                        }
+                        console.log(houseRightName,111)
+                        data.field["houseRightName"]=houseRightName;
+
+                        console.log(data.field);
                         buttonConfirmAjax($("#roomSave"), function (callback) {
                             ajaxDataResult($, "/house/detail/edit", data.field, function (data) {
                                 callback(data);
@@ -931,6 +955,8 @@ $(function () {
             })
 
 
+
+
             //编辑房间
             $(".tableList").off("click", "#roomEdit");
             $(".tableList").on("click", "#roomEdit", function () {
@@ -944,7 +970,19 @@ $(function () {
                     $("#floor").val(data.result.floor);
                     $("#buildingArea").val(data.result.buildingArea);
                     $("#actualArea").val(data.result.actualArea);
-                    $("#houseRightName").val(data.result.houseRightName);
+                    //$("#houseRightName").val(data.result.houseRightName);
+                    var houseRightNameList= data.result.houseRightName.split(',');
+                    $(houseRightNameList).each(function (index,item) {
+                        if (index > 0) {
+                            plusHouseRightName();
+                        }
+                    })
+
+                    $(".houseRightName").each(function (index,item) {
+                        $(item).val(houseRightNameList[index])
+                    })
+
+
                     $("#roomNumber").val(data.result.roomNumber);
 
                     if(data.result.isNotUpdateRoomNo===true){
@@ -958,6 +996,9 @@ $(function () {
                     $('#isNewHouse').prop("checked", data.result.isNewHouse);
                     $('#isSpecialRoomNo').prop("checked", data.result.isSpecialRoomNo);
                     $('#isDuplexHouse').prop("checked", data.result.isDuplexHouse);
+                    if('checked'===data.result.isDuplexHouse){
+                        $('.roomplus').show();
+                    }
                     bindSelectDirection("direction",data.result.direction);
                     layui.use('form', function () {
                         var form = layui.form;
@@ -971,7 +1012,7 @@ $(function () {
                     skin: 'layui-layer-xgfj', //样式类名
                     anim: 2,
                     scrollbar: false,
-                    area: ['600px', '385px'],
+                    area: ['620px', '525px'],
                     content: $(".addRoomHtml").html()
                 });
 
@@ -989,13 +1030,38 @@ $(function () {
                     renderRoomDetail(data);
                 });
 
+                $('.roomplus').hide();
                 layui.use('form', function () {
                     var $ = layui.jquery,
                         form = layui.form;
 
+                    form.on('checkbox(isDuplexHouse)', function (data) {
+                        if(data.elem.checked===true){
+                            $('.roomplus').show();
+                        }
+                        else{
+                            $('.roomplus').hide();
+                            $('.houseRightNameTmplContent').remove();
+                        }
+                    });
+
                     $('.layui-layer-xgfj .addRoomDiv').css("visibility","hidden");
                     form.on("submit(roomSave)", function (data) {
                         data.field["houseId"] = roomCode;
+
+                        var houseRightName=""
+                        $(".houseRightName").each(function (index,item) {
+                            if($(item).val()!==""){
+                                houseRightName+=$(item).val()+','
+                            }
+
+                        })
+                        if(houseRightName!==""){
+                            houseRightName=houseRightName.substring(0,houseRightName.length-1)
+                        }
+                        console.log(houseRightName,111)
+                        data.field["houseRightName"]=houseRightName;
+                        console.log(data.field)
                         buttonConfirmAjax($("#roomSave"), function (callback) {
                             queryRoomDetail(roomCode, function (qdata) {
                                 qdata=setDataFiled(qdata,data);
@@ -2206,15 +2272,28 @@ var addBuildingHtmlPic = function () {
 //楼盘框架详情
 var renderEstateFrameDetail = function (data) {
     $("#estateName").text(data.result.estateName);
-    $("#estateFrameDetailCertName").text(data.result.certName);
-    $("#districtName").text(data.result.businessDistrictName);
-    $("#zoneName").text(data.result.zoneName);
+    $("#estateFrameDetailCertName").text(data.result.certName==null?"":data.result.certName);
+    $("#districtName").text(data.result.businessDistrictName==null?"":data.result.businessDistrictName);
+    $("#zoneName").text(data.result.zoneName==null?"":data.result.zoneName);
     $("#estateCode").text(data.result.estateCode);
     $(document).attr("title",data.result.estateName+"楼盘框架栋座列表");
 }
 
 //楼盘框架详情
 
+var plusHouseRightName=function () {
+    if($('.roomplus').length>=5){
+        layer.msg("房号产证名最多添加五个！")
+        return;
+    }
+
+    $("#houseRightNameHtml").after($("#houseRightNameTmpl").tmpl());
+}
+
+var reduceHouseRightName=function (e) {
+    console.log(e)
+    $(e).parent().remove();
+}
 
 /*//栋座列表
 var queryEstateFrameBuildingInfoList = function (data, first, callback) {

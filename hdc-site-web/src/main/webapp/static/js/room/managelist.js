@@ -469,8 +469,8 @@ var queryEstateFrameBuildingDetail = function (buildingID, callback) {
 
 var renderEstateFrameBuildingDetail = function (data) {
     $("#buildingName").text(data.result.buildingName);
-    $("#districtName").text(data.result.districtName);
-    $("#zoneName").text(data.result.zoneName);
+    $("#districtName").text(data.result.districtName==null?"":data.result.districtName);
+    $("#zoneName").text(data.result.zoneName==null?"":data.result.zoneName);
     $("#estateName").text(data.result.estateName);
     $("#roomCount").text(data.result.roomCount);
 }

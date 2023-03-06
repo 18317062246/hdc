@@ -41,7 +41,6 @@ import java.util.List;
 /**
  * @author wbfancy
  * @version 1.0
- * @description: TODO
  * @date 2022/6/9 14:02
  */
 @Controller
@@ -61,7 +60,7 @@ public class SchoolController {
     private SchoolService schoolService;
 
     @GetMapping("index")
-    public String recycleBin(Model model){
+    public String recycleBin(HttpServletRequest request, Model model){
         VerifyPermissionsRequest verifyPermissionsRequest = new VerifyPermissionsRequest();
         String codes = "hdc.school.manager.edit";
         verifyPermissionsRequest.setCodes(Arrays.asList(codes.split(",")));
@@ -69,6 +68,8 @@ public class SchoolController {
         if (dataResult.getResultNo() == 0) {
             model.addAttribute("verifyPermissions", JSON.toJSON(dataResult.getResult()));
         }
+        String inCentaSpace = request.getParameter("inCentaSpace");
+        model.addAttribute("inCentaSpace", inCentaSpace);
         return "schoolManagements/index";
     }
 
@@ -276,8 +277,8 @@ public class SchoolController {
             row.createCell(4).setCellValue(schoolPos.get(i).getDistrictName());
             row.createCell(5).setCellValue(schoolPos.get(i).getGscopeName());
             row.createCell(6).setCellValue(schoolPos.get(i).getSchoolTypeName());
-            row.createCell(7).setCellValue(schoolPos.get(i).getLongitudes());
-            row.createCell(8).setCellValue(schoolPos.get(i).getLatitudes());
+            row.createCell(7).setCellValue(schoolPos.get(i).getLongitudes().doubleValue());
+            row.createCell(8).setCellValue(schoolPos.get(i).getLatitudes().doubleValue());
             row.createCell(9).setCellValue(schoolPos.get(i).getSchoolPropertyName());
             row.createCell(10).setCellValue(schoolPos.get(i).getSequence() == null ? "" : schoolPos.get(i).getSequence().toString());
             row.createCell(11).setCellValue(schoolPos.get(i).getRecommendLabel() == null ? "" : schoolPos.get(i).getRecommendLabel());

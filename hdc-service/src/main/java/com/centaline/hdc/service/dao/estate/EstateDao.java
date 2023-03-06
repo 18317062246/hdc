@@ -445,8 +445,8 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
                 building.setElevatorRoomNumber(0);//电梯对应的户数
                 building.setTotalFloors(floorAll);//总层数
                 building.setPropertyManagementFee(new BigDecimal(0));//物业管理费
-                building.setLongitudes(0f);
-                building.setLatitudes(0f);
+                building.setLongitudes(BigDecimal.ZERO);
+                building.setLatitudes(BigDecimal.ZERO);
                 building.setCompleteYear(null);
                 building.setOwnHouseType(null);
                 building.setStairType(0);

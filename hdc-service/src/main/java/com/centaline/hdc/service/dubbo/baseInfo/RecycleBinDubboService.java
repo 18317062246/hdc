@@ -29,18 +29,6 @@ public class RecycleBinDubboService implements IRecycleBinDubboService {
     public DataResult<PageInfo<RecycleBinPo>> searchRecycleBin(SearchRecycleBinRequest request) {
         return DataResult.Success(recycleBinService.searchRecycleBin(request));
     }
-
-    /**
-     * 回收站搜索
-     */
-    @Override
-    public DataResult<List<RecycleBinPo>> searchRecycleBins(SearchRecycleBinRequest request) {
-        List<RecycleBinPo> recycleBinPos = recycleBinService.searchRecycleBins(request);
-        DataResult<List<RecycleBinPo>> result = DataResult.Success(recycleBinPos);
-        result.total = recycleBinPos.size() > 0 ? recycleBinPos.get(0).getTotalCount() : 0;
-        return result;
-    }
-
     /**
      * 批量删除房源
      */

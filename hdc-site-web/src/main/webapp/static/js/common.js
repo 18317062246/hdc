@@ -305,16 +305,12 @@ filterA_B = function() {
 
 }
 
-//数据加载中动画
-function OpenLoading() {
-    $("body").append('<div class="ShadowBg"></div>')
-    $("body").append('<div class="spinner"><div class="bounce1"></div> <div class="bounce2"></div><div class="bounce3"></div><span class="uping"> 加载数据中..</span></div>');
-}
+
 
 //展开大图动画
 function OpenLoading() {
-    parent.$("body").append('<div class="ShadowBg"></div>')
-    parent.$("body").append('<div class="spinner"><div class="bounce1"></div> <div class="bounce2"></div><div class="bounce3"></div><span class="uping"> 正在请求数据..</span></div>');
+    $("body").append('<div class="ShadowBg"></div>')
+    $("body").append('<div class="spinner"><div class="bounce1"></div> <div class="bounce2"></div><div class="bounce3"></div><span class="uping"> 正在请求数据..</span></div>');
 }
 
 
@@ -362,8 +358,8 @@ function closeshade() {
 function CloseLoading() {
     $(".spinner").remove();
     $(".ShadowBg").remove();
-    parent.$(".spinner").remove();
-    parent.$(".ShadowBg").remove();
+/*    parent.$(".spinner").remove();
+    parent.$(".ShadowBg").remove();*/
 }
 
 //关闭图片上传加载动画

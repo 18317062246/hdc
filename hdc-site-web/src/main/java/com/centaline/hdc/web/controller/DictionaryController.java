@@ -33,6 +33,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -93,7 +94,7 @@ public class DictionaryController {
     private AppConfig appConfig;
 
     @GetMapping("index")
-    public String index(Model model) {
+    public String index(HttpServletRequest request, Model model) {
         VerifyPermissionsRequest verifyPermissionsRequest = new VerifyPermissionsRequest();
         String codes = "hdc.sys-dictionary.district.edit," +
                 "hdc.sys-dictionary.district-type.edit," +
@@ -108,6 +109,8 @@ public class DictionaryController {
                 "hdc.sys-dictionary.subway-station.edit";
         verifyPermissionsRequest.setCodes(Arrays.asList(codes.split(",")));
         DataResult<HashMap<String, Boolean>> dataResult = authorizedUserDubboService.verifyPermissions(verifyPermissionsRequest);
+        String inCentaSpace = request.getParameter("inCentaSpace");
+        model.addAttribute("inCentaSpace", inCentaSpace);
         model.addAttribute("keyBoxState", webPageConfig.keyBoxState);
         model.addAttribute("verifyPermissions", JSON.toJSON(dataResult.getResult()));
         return "dictionaryManage/index";
