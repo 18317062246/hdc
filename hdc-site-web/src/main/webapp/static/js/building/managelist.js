@@ -971,7 +971,8 @@ $(function () {
                     $("#buildingArea").val(data.result.buildingArea);
                     $("#actualArea").val(data.result.actualArea);
                     //$("#houseRightName").val(data.result.houseRightName);
-                    var houseRightNameList= data.result.houseRightName.split(',');
+
+                    var houseRightNameList=data.result.houseRightName==null?[]: data.result.houseRightName.split(',');
                     $(houseRightNameList).each(function (index,item) {
                         if (index > 0) {
                             plusHouseRightName();
