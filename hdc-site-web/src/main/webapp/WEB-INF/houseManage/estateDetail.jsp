@@ -10,13 +10,22 @@
     <script type="text/javascript" charset="utf-8" src="/static/ueditor/ueditor.all.js"></script>
     <script type="text/javascript" charset="utf-8" src="/static/ueditor/lang/zh-cn/zh-cn.js"></script>
 </head>
+<style>
+    [v-cloak] {
+        display: none;
+    }
+</style>
 
 <body>
-<div id="estateDetail">
+<div id="estateDetail" v-cloak>
     <el-container>
-        <jsp:include page="../include/header.jsp"/>
+        <c:if test="${ inCentaSpace != '1' }">
+            <jsp:include page="../include/header.jsp"/>
+        </c:if>
         <el-container class="el-container">
-            <jsp:include page="../include/aside.jsp"/>
+            <c:if test="${ inCentaSpace != '1' }">
+                <jsp:include page="../include/aside.jsp"/>
+            </c:if>
             <el-container v-loading="serchDetailLoading">
                 <el-main class="app-main">
                     <div>
@@ -589,7 +598,7 @@
                                     </el-footer>
                                 </el-tab-pane>
                                 <el-tab-pane label="周边配套" name="zbpt">
-                                    <iframe :src="'https://wap.centanet.com/cd/map/?lat=' + estateFrom.latitudes + '&lng=' + estateFrom.longitudes + '&third=true'" width="800" height="500"></iframe>
+                                    <iframe :src="'https://sz.centanet.com/common/map/?lat=' + estateFrom.latitudes + '&lng=' + estateFrom.longitudes + '&estatename=' + estateFrom.estateName " width="1170" height="560"></iframe>
                                 </el-tab-pane>
                                 <el-tab-pane label="学校信息" name="school">
                                    <%-- <user-list v-if="activeName === 'school'" />--%>

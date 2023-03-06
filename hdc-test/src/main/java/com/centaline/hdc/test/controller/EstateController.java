@@ -14,6 +14,7 @@ import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -53,7 +54,7 @@ public class EstateController {
         po.setCompletedYear(new Date());
         po.setSyncCCES(false);
         po.setGscopeID(7557601);
-        po.setLongitudes(0f);
+        po.setLongitudes(new BigDecimal(0));
         List<EnumItemPo> enumItemPos=new ArrayList<>();
         EnumItemPo po1=new EnumItemPo();
         po1.setEnumID(4);
