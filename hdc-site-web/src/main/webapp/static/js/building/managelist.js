@@ -874,10 +874,10 @@ $(function () {
                 var index = layer.open({
                     title: "新增房间",
                     type: 1,
-                    skin: 'layui-layer-demo', //样式类名
+                    skin: 'layui-layer-xzfj', //样式类名
                     anim: 2,
                     scrollbar: false,
-                    area: ['620px', '525px'],
+                    area: ['630px', '425px'],
                     content: $(".addRoomHtml").html()
                 });
 
@@ -1013,8 +1013,12 @@ $(function () {
                     skin: 'layui-layer-xgfj', //样式类名
                     anim: 2,
                     scrollbar: false,
-                    area: ['620px', '525px'],
-                    content: $(".addRoomHtml").html()
+                    area: ['630px', '425px'],
+                    content: $(".addRoomHtml").html(),
+/*                    success: function(layero, index) {
+                        //找到当前弹出层的iframe元素
+                        console.log(layui.$(layero))
+                    }*/
                 });
 
 

@@ -637,10 +637,8 @@ body {
 }
 .roomBtns {
     display: flex;
-    margin-top: 30px;
-    margin-left: 200px;
-    bottom: 40px;
-    position: absolute;
+    margin: 30px auto;
+    width: 208px;
 }
 
 
@@ -762,7 +760,7 @@ body {
 
 .addRoomContentTop {
     margin-left: 25px !important;
-    margin-top: 5px;
+    margin-top: 15px;
 }
 .contentTop-two input {
     width: 166px !important;
@@ -893,6 +891,16 @@ body {
 }
 
 .layui-layer-addBuildingHtml .layui-layer-content {
+    overflow: auto !important;
+    overflow-x: hidden !important;
+}
+
+.layui-layer-xgfj .layui-layer-content {
+    overflow: auto !important;
+    overflow-x: hidden !important;
+}
+
+.layui-layer-xzfj .layui-layer-content {
     overflow: auto !important;
     overflow-x: hidden !important;
 }

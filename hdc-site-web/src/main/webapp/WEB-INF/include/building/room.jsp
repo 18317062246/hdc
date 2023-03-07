@@ -249,7 +249,7 @@
 
                                             </div>
                                         </div>
-                                        <div class="inputBox-three divSingle" style="position: absolute;bottom: 150px;">
+                                        <div class="inputBox-three divSingle">
                                             <div class="layui-inline" id="RoomStyle">
                                                 <p class="marginTop10" style="width:50px;margin-top: 10px !important;">房型</p>
                                                 <input type="text" id="roomNumber" style="width:80px !important;margin-left:-5px !important;" name="roomNumber" placeholder="" class="layui-input roomInputStyle" />
@@ -265,7 +265,7 @@
                                     </div>
                                 </div>
 
-                                <div class="addRoomContentTop" style="bottom: 110px;position: absolute;">
+                                <div class="addRoomContentTop">
                                     <div class="CheckBox2">
                                         <div class="CheckBox-one">
                                             <input id="isLock" name="isLock" type="checkbox" name="" title="锁定" lay-skin="primary" >
