@@ -598,7 +598,9 @@
                                     </el-footer>
                                 </el-tab-pane>
                                 <el-tab-pane label="周边配套" name="zbpt">
-                                    <iframe :src="'https://sz.centanet.com/common/map/?lat=' + estateFrom.latitudes + '&lng=' + estateFrom.longitudes + '&estatename=' + estateFrom.estateName " width="1170" height="560"></iframe>
+                                    <iframe :src="'https://sz.centanet.com/common/map/?lat=' + estateFrom.latitudes + '&lng=' + estateFrom.longitudes + '&estatename=' + estateFrom.estateName "
+                                            width="1170" height="560" loading="lazy" >
+                                    </iframe>
                                 </el-tab-pane>
                                 <el-tab-pane label="学校信息" name="school">
                                    <%-- <user-list v-if="activeName === 'school'" />--%>
