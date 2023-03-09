@@ -302,6 +302,12 @@ public class EstatePo implements Serializable {
     public BigDecimal parkingFee;
 
     /**
+     * 停车费
+     **/
+    @Compare("停车费")
+    public String parkingFeeDesc;
+
+    /**
      * 宗地号
      **/
     @Compare("宗地号")
