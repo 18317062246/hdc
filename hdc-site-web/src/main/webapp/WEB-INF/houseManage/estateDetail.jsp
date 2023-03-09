@@ -210,8 +210,7 @@
                                             </el-col>
                                             <el-col :span="6">
                                                 <el-form-item label="停车费:">
-                                                    <el-input type="number" min="0" v-model="estateFrom.parkingFee">
-                                                        <template slot="append">元/月</template>
+                                                    <el-input v-model="estateFrom.parkingFeeDesc" placeholder="请输入内容">
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
@@ -1392,6 +1391,7 @@
                     propertyRightYears: '',
                     parkingSpace: '',
                     parkingFee: '',
+                    parkingFeeDesc:'',
                     developer: '',
                     greeningRate: '',
                     floorRate: '',
