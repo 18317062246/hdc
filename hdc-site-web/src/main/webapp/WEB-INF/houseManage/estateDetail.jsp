@@ -1875,7 +1875,7 @@
                             //处理null
                             if (data.result.defaultImg == null) {
                                 data.result.defaultImg = {
-                                    imgPath: 'http://szamax.centaline.com.cn/static/img/no-pictures.53a45d91.png'
+                                    imgPath: '/static/img/default.png'
                                 }
                             };
                             //处理null
