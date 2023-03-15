@@ -41,6 +41,7 @@
       ,E.[ParkingProportion]
       ,E.[ParkingSpace]
       ,E.[ParkingFee]
+      ,E.[ParkingFeeDesc]
       ,E.[LandNumber]
       ,E.[GreeningRate]
       ,E.[FloorRate]
@@ -225,9 +226,12 @@
         <if test="parkingSpace!=null">
       @ParkingSpace=#{parkingSpace},
         </if>
-        <if test="parkingFee!=null">
-      @ParkingFee=#{parkingFee},
-        </if>
+      <if test="parkingFee!=null">
+        @ParkingFee=#{parkingFee},
+      </if>
+      <if test="parkingFeeDesc!=null">
+        @ParkingFeeDesc=#{parkingFeeDesc},
+      </if>
         <if test="landNumber!=null">
       @LandNumber=#{landNumber},
         </if>
