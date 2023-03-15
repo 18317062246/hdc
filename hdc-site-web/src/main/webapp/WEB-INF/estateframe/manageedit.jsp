@@ -199,9 +199,9 @@
                                             <p class="lableTop" style="visibility: hidden">占位：</p>
                                             <input type="text" style="visibility: hidden" class="layui-input block-input"/>
                                             <div class="flexStyle" >
-                                                <p class="lableTop">房源类型：</p><p class="lableTop required-fields">（必填）</p>
+                                                <p class="lableTop">房源类型：</p><%--<p class="lableTop required-fields">（必填）</p>--%>
                                             </div>
-                                            <select class="selects" name="districtType" id="districtType" lay-verify="required"    lay-filter="districtType">
+                                            <select class="selects" name="districtType" id="districtType"    lay-filter="districtType">
                                                 <option value="">房源类型</option>
                                             </select>
                                         </div>

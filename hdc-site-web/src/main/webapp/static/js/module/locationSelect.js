@@ -478,7 +478,7 @@ function LocationSelect2(isListPage) {
         console.log(6666,webDistrictID)
         var request = {"businessDistrictId": webDistrictID};
         ajaxPagingResult($, "/dictionarymanage/businessDistrict/selectDistrictTypes", request, function (data) {
-            $(districtTypeObj).html("<option value=''>房源类型</opton>");
+            $(districtTypeObj).html("<option value='0'>房源类型</opton>");
             console.log(7777,data)
             $(data.result).each(function (i, e) {
                 $(districtTypeObj).append("<option value='" + e.itemID + "'>" + e.itemName + "</option>");
