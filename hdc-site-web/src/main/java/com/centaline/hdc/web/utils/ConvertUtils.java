@@ -730,6 +730,13 @@ public class ConvertUtils {
         return i;
     }
 
+    public static Integer CheckEditInt(Integer i){
+        if(i==-1){
+            return 0;
+        }
+        return i;
+    }
+
     public static Integer CheckIntNull(Integer i){
         if(i==null|| i==-1){
             return null;

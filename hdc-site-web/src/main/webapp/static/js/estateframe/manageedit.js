@@ -82,7 +82,7 @@ $(function () {
             }
             data.field["estateAlias"]=estateAlias;
 
-            checkDataFiledNumber(data,["parentEstateID","avgPrice","floorHeightType"])
+            checkDataFiledNumber(data,["parentEstateID","avgPrice","floorHeightType","districtType"])
             checkDataFiledBool(data,["isLock","isHouseTypeImgLock","isEstateImgLock","isOnlyRent","showInWeb"])
             checkDataFiledDate(data,["completeYear"])
 

@@ -68,17 +68,18 @@ public class EstateFrameService {
 
 
     public DataResult<Boolean> editCommunityDetail(@RequestBody EstateFrameDetailView view) {
-        view.setCityID(ConvertUtils.CheckInt(view.getCityID()));
-        view.setZoneID(ConvertUtils.CheckInt(view.getZoneID()));
-        view.setDistrictID(ConvertUtils.CheckInt(view.getDistrictID()));
+        view.setDistrictType(ConvertUtils.CheckEditInt(view.getDistrictType()));
+        view.setCityID(ConvertUtils.CheckEditInt(view.getCityID()));
+        view.setZoneID(ConvertUtils.CheckEditInt(view.getZoneID()));
+        view.setDistrictID(ConvertUtils.CheckEditInt(view.getDistrictID()));
         view.setEstateName(ConvertUtils.CheckString(view.getEstateName()));
-        view.setGscopeID(ConvertUtils.CheckInt(view.getGscopeID()));
-        view.setWebDistrictID(ConvertUtils.CheckInt(view.getWebDistrictID()));
+        view.setGscopeID(ConvertUtils.CheckEditInt(view.getGscopeID()));
+        view.setWebDistrictID(ConvertUtils.CheckEditInt(view.getWebDistrictID()));
 
-        view.setOfficeDistrictID(ConvertUtils.CheckInt(view.getOfficeDistrictID()));
-        view.setOfficeZoneID(ConvertUtils.CheckInt(view.getOfficeZoneID()));
-        view.setShopDistrictID(ConvertUtils.CheckInt(view.getShopDistrictID()));
-        view.setShopZoneID(ConvertUtils.CheckInt(view.getShopZoneID()));
+        view.setOfficeDistrictID(ConvertUtils.CheckEditInt(view.getOfficeDistrictID()));
+        view.setOfficeZoneID(ConvertUtils.CheckEditInt(view.getOfficeZoneID()));
+        view.setShopDistrictID(ConvertUtils.CheckEditInt(view.getShopDistrictID()));
+        view.setShopZoneID(ConvertUtils.CheckEditInt(view.getShopZoneID()));
 
         DataResult<Boolean> result = new DataResult<>();
         DataResult<List<EnumItemPo>> puEnumItemPosDataResult = dictionaryService.queryPropertyUsageEnumItemPos(view.getPropertyUsages());
