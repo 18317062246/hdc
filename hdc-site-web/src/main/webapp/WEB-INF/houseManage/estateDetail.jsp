@@ -51,61 +51,63 @@
                                 </el-col>
                             </el-row>
                         </div>
-                        <div class="app-main-middle">
+                        <div class="middle">
                             <div class="sampleImg">
                                 <img :src="estateFrom.defaultImg.imgPath">
                             </div>
-                            <div class="middle-font">
-                                <div class="middle-one">
-                                    <div>楼盘产证名：{{ estateFrom.certName }}</div>
-                                    <div>首字母缩写：{{ estateFrom.estateNameFirstPY }}</div>
-                                    <div>总户数：{{ estateFrom.houseNum }}</div>
-                                    <div>房号规则：{{ estateFrom.roomNoRuleName }}</div>
-                                    <div>行家对应：
-                                        <span style="margin-right: 15px"
-                                              v-for="(item,index) in estateFrom.estatePeerCompanyEstates"
-                                              :key="index"
-                                              v-if="item.enumDescription=='行家楼盘'">
+                            <div>
+                                <div class="middle-font">
+                                    <div class="middle-one">
+                                        <div>楼盘产证名：{{ estateFrom.certName }}</div>
+                                        <div>首字母缩写：{{ estateFrom.estateNameFirstPY }}</div>
+                                        <div>总户数：{{ estateFrom.houseNum }}</div>
+                                        <div>房号规则：{{ estateFrom.roomNoRuleName }}</div>
+                                        <div>行家对应：
+                                            <span style="margin-right: 15px"
+                                                  v-for="(item,index) in estateFrom.estatePeerCompanyEstates"
+                                                  :key="index"
+                                                  v-if="item.enumDescription=='行家楼盘'">
                                               {{item.peerEstate}}
                                         </span>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="middle-two">
-                                    <div>官网名称：{{ estateFrom.estateWebName }}</div>
-                                    <div>板块：{{ estateFrom.gscopeName }}</div>
-                                    <div>宗地号：{{ estateFrom.landNumber }}</div>
-                                    <div>竣工年代：{{ estateFrom.completedYear }}</div>
-                                </div>
-                                <div class="middle-three">
-                                    <div>官网城区：{{ estateFrom.districtName}}</div>
-                                    <div>所属大盘：
-                                        <span style="margin-right: 15px"
-                                              v-for="(item,index) in estateFrom.subEstateInfo"
-                                              :key="index">
+                                    <div class="middle-two">
+                                        <div>官网名称：{{ estateFrom.estateWebName }}</div>
+                                        <div>板块：{{ estateFrom.gscopeName }}</div>
+                                        <div>宗地号：{{ estateFrom.landNumber }}</div>
+                                        <div>竣工年代：{{ estateFrom.completedYear }}</div>
+                                    </div>
+                                    <div class="middle-three">
+                                        <div>官网城区：{{ estateFrom.districtName}}</div>
+                                        <div>所属大盘：
+                                            <span style="margin-right: 15px"
+                                                  v-for="(item,index) in estateFrom.subEstateInfo"
+                                                  :key="index">
                                               {{item.estateName}}
                                         </span>
+                                        </div>
+                                        <div>物业用途：{{ estateFrom.propertyUsagesStr }}</div>
+                                        <div>指导均价：{{ estateFrom.avgPrice }} 元/平</div>
                                     </div>
-                                    <div>物业用途：{{ estateFrom.propertyUsagesStr }}</div>
-                                    <div>指导均价：{{ estateFrom.avgPrice }} 元/平</div>
                                 </div>
-                            </div>
-                            <div class="line"></div>
-                            <div class="middle-bottom">
-                                <div class="title-one">端口房源对应名称</div>
-                                <div class="title-two">
+                                <div class="line"></div>
+                                <div class="middle-bottom">
+                                    <div class="title-one">端口房源对应名称</div>
+                                    <div class="title-two">
                                     <span style="margin-right: 15px"
                                           v-for="(item,index) in estateFrom.estatePeerCompanyEstates"
                                           :key="index"
                                           v-if="item.enumDescription=='端口配置'">
                                         {{item.itemName}}：  {{item.peerEstate}}
                                     </span>
-                                </div>
-                                <div>
-                                    <el-tag style="margin-left: 10px" :type="estateFrom.showInWeb ? 'warning' : 'info'">官网显示</el-tag>
-                                    <el-tag style="margin-left: 10px" :type="estateFrom.isOnlyRent ? 'warning' : 'info'">只租不售</el-tag>
-                                    <el-tag style="margin-left: 10px" :type="estateFrom.isEstateImgLock ? 'warning' : 'info'">小区图锁定</el-tag>
-                                    <el-tag style="margin-left: 10px" :type="estateFrom.isLock ? 'warning' : 'info'">清洗后锁定</el-tag>
-                                    <el-tag style="margin-left: 10px" :type="estateFrom.isHouseTypeImgLock ? 'warning' : 'info'">户型图锁定</el-tag>
+                                    </div>
+                                    <div>
+                                        <el-tag style="margin-left: 10px" :type="estateFrom.showInWeb ? 'warning' : 'info'">官网显示</el-tag>
+                                        <el-tag style="margin-left: 10px" :type="estateFrom.isOnlyRent ? 'warning' : 'info'">只租不售</el-tag>
+                                        <el-tag style="margin-left: 10px" :type="estateFrom.isEstateImgLock ? 'warning' : 'info'">小区图锁定</el-tag>
+                                        <el-tag style="margin-left: 10px" :type="estateFrom.isLock ? 'warning' : 'info'">清洗后锁定</el-tag>
+                                        <el-tag style="margin-left: 10px" :type="estateFrom.isHouseTypeImgLock ? 'warning' : 'info'">户型图锁定</el-tag>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -421,7 +423,7 @@
                                             </el-col>
                                             <el-col :span="5">
                                                 <el-form-item label="电梯数量:" prop="elevatorNumber">
-                                                    <el-input type="number" min="0" v-model.number="estateFrom.elevatorNumber" placeholder="请输入内容"></el-input>
+                                                    <el-input v-model="estateFrom.elevatorNumber" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
@@ -678,6 +680,7 @@
                                                                 :disabled="isEstateFromLPTPDisabled==false"
                                                                 @change="radioEstateImageChange(radioEstateImage)">
                                                     <el-radio-button label="小区图"></el-radio-button>
+                                                    <el-radio-button label="大厦图"></el-radio-button>
                                                     <el-radio-button label="户型图"></el-radio-button>
                                                     <el-radio-button label="平层图"></el-radio-button>
                                                 </el-radio-group>
@@ -749,8 +752,25 @@
                                                             </el-option>
                                                         </el-select>
                                                     </el-form-item>
+                                                    <el-form-item v-if="item.imgType == officeImgTypeID">
+                                                        <span slot="label">
+                                                        <span style="color: red;">(必填):</span>
+                                                        </span>
+                                                        <el-select v-if="item.imgType == officeImgTypeID"
+                                                                   style="width: 75%;margin-top: 5px"
+                                                                   v-model="item.imgSubType"
+                                                                   clearable
+                                                                   placeholder="请选择大厦图类型">
+                                                            <el-option
+                                                                    v-for="item in officeImgTypeOptions"
+                                                                    :key="item.itemID"
+                                                                    :label="item.itemName"
+                                                                    :value="item.itemID">
+                                                            </el-option>
+                                                        </el-select>
+                                                    </el-form-item>
                                                     <el-input
-                                                            v-if="item.imgType==25"
+                                                            v-if="item.imgType == estateImgTypeID || item.imgType == officeImgTypeID"
                                                             style="width: 100%;margin-top: 5px"
                                                             type="textarea"
                                                             placeholder="请输入图片描述"
@@ -844,7 +864,7 @@
                                                         </el-input-number>
                                                     </el-form-item>
                                                 </div>
-                                                <el-button v-if="item.imgType==25"
+                                                <el-button v-if="item.imgType == estateImgTypeID || item.imgType == officeImgTypeID"
                                                            type="danger" round
                                                            @click.prevent="isDefaultEstateImage(item, estateImages)"
                                                            size="mini">设为封面</el-button>
@@ -1149,7 +1169,7 @@
                 uploadNum: 0,
                 imageFileList: [],
                 radioEstateImage: '小区图',
-                uploadImageType: '', //上传图片类型  1 户型图 25 小区图 39 平层图
+                uploadImageType: '', //上传图片类型
                 isAddOrUpdateEstateAdvantage: false,
                 uploadImageVisible: false,
                 isEstateFromGKXXDisabled: true,
@@ -1183,6 +1203,7 @@
                 architectureTypes: [], // 建筑类型
                 floorImgTypeID: '', // 楼盘图片 平层图id
                 estateImgTypeID: '', // 楼盘图片 小区图id
+                officeImgTypeID: '', // 商业地产 大厦图id
                 propertyLevels: [],
                 lineOptions: [],
                 stationOptions: [],
@@ -1370,6 +1391,7 @@
                 ],
                 heatingTypes: [],
                 estateImgTypeOptions: [],
+                officeImgTypeOptions: [],
                 networks: [],
                 wallOuts: [],
                 gasTypes: [],
@@ -1626,9 +1648,6 @@
                 },
 
                 estateBaseRules: {
-                    elevatorNumber: [
-                        {pattern: /^[+]{0,1}(\d+)$/, message: "电梯数量只能为正整数", trigger: "blur"}
-                    ],
                     landUsage: [
                         {required: true, message: '土地用途为必填项', trigger: 'change'}
                     ]
@@ -1642,6 +1661,12 @@
             searchEnumByEnumName('EstateImgType').then(res=>{
                 this.estateImgTypeID = res[0].enumID;
             });
+
+            // 大厦图
+            searchEnumByEnumName('OfficeImgType').then(res=>{
+                this.officeImgTypeID = res[0].enumID;
+            });
+
             // 楼盘图片平层图id
             searchEnumByEnumName('FloorImgType').then(res=>{
                 this.floorImgTypeID = res[0].enumID;
@@ -1685,6 +1710,10 @@
                 this.radioEstateImage = '小区图';
                 searchEnumItemByEnumName('EstateImgType').then(res=>{
                     this.estateImgTypeOptions =res
+                });
+
+                searchEnumItemByEnumName('OfficeImgType').then(res=>{
+                    this.officeImgTypeOptions =res
                 });
             }
         },
@@ -1927,7 +1956,7 @@
                 }
             },
 
-            // 根据楼盘id + imgType(39 平层图  25	小区图) 获取
+            // 根据楼盘id + imgType(类型是动态的id获取，平层图、小区图、 大厦图)
             searchEstateImgApi(imgType) {
                 this.uploadImageType = imgType;
                 let datas = {
@@ -2069,6 +2098,9 @@
                 } else if(radioEstateImage == '平层图') {
                     this.isEstateFromLPTPDisabled = true;
                     this.searchEstateImgApi(this.floorImgTypeID);
+                } else if(radioEstateImage == '大厦图') {
+                    this.isEstateFromLPTPDisabled = true;
+                    this.searchEstateImgApi(this.officeImgTypeID);
                 }
             },
             addUploadImage() {
@@ -2136,8 +2168,16 @@
                                 }
                             }
                         }
+                        if (this.uploadImageType == this.officeImgTypeID) {
+                            for (let i=0; i < estateImgs.length; i++) {
+                                if (!estateImgs[i].imgSubType) {
+                                    this.$message.error("大厦图类型不能为空！");
+                                    return false;
+                                }
+                            }
+                        }
                     }
-                    // 小区图
+                    // 小区图或大厦图
                     datas = {
                         estateId: this.estateId,
                         imageType: this.uploadImageType,
@@ -2638,6 +2678,9 @@
                         this.radioEstateImage = '小区图';
                         searchEnumItemByEnumName('EstateImgType').then(res=>{
                             this.estateImgTypeOptions =res
+                        });
+                        searchEnumItemByEnumName('OfficeImgType').then(res=>{
+                            this.officeImgTypeOptions =res
                         });
                         break;
                     case 'gkxx':
