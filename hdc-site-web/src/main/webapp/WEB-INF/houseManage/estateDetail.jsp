@@ -1737,6 +1737,9 @@
                         break
                     case 5:
                         this.isAddOrUpdateEstateAdvantage = false
+                        let ue = UE.getEditor('editor');
+                        //设置当前编辑区域不可编辑
+                        ue.setDisabled();
                         break;
                 }
             },

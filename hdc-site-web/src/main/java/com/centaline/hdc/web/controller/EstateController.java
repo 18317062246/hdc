@@ -252,7 +252,7 @@ public class EstateController {
     /**
      * 下载
      */
-    @RequestMapping(value = "/download", method = RequestMethod.GET)
+    @GetMapping(value = "/download")
     public void download(HttpServletResponse response, HttpServletRequest request,
                          @RequestParam("estateId") int estateId,
                          @RequestParam("imageType") int imageType) throws IOException {
@@ -283,7 +283,16 @@ public class EstateController {
         // 压缩包文件名
         SimpleDateFormat fileZipName = new SimpleDateFormat("yyyyMMddhhmmss");
         // 下载文件时候防止显示中文乱码 指定文件类型 .zip
-        String imageString = imageType == 1 ? "户型图" : imageType == 25 ? "小区图" : "平层图";
+        String imageString = "";
+        if (Objects.equals(imageType,"44")) {
+            imageString = "大厦图";
+        } else if (Objects.equals(imageType,"1")) {
+            imageString = "户型图";
+        } else if (Objects.equals(imageType,"25")) {
+            imageString = "小区图";
+        } else {
+            imageString = "平层图";
+        }
         response.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(fileZipName.format(new Date()).concat(imageString) + ".zip", "UTF-8"));
         ZipUtils.getZipFile(IOUtils.getByte(imgPaths), response.getOutputStream());
     }
@@ -291,7 +300,7 @@ public class EstateController {
     /**
      * 楼盘优势导出PDF
      * */
-    @RequestMapping(value = "/downLoadPdf", method = RequestMethod.GET)
+    @GetMapping(value = "/downLoadPdf")
     public ResponseEntity<byte[]> downLoadPdf(@RequestParam("estateId") int estateId, @RequestParam("estateName") String estateName) {
         ResponseEntity<byte[]> responseEntity = null;
         try {
@@ -302,8 +311,11 @@ public class EstateController {
             GetEstateAdvantageRequest getEstateAdvantageRequest = new GetEstateAdvantageRequest();
             getEstateAdvantageRequest.setEstateId(estateId);
             String content = estateDubboService.getEstateAdvantage(getEstateAdvantageRequest).getResult();
-            String htmlContent = "<!DOCTYPE html [<!ENTITY nbsp \" \">]><html><head></head><body style=\"font-family: SimSun;\"><div style=\"word-break: break-all;width: 100%;word-wrap: break-word;\">" + content + "</div></body></html>";
-            htmlContent = htmlContent.replace("&", "&amp;");
+            content = content.replace("&", "&amp;");
+            content = content.replace("&amp;nbsp;", "&nbsp;");
+            String htmlContent = "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-frameset.dtd\">" +
+                    "<html><head></head><body style=\"font-family: SimSun;\">" +
+                    "<div style=\"word-break: break-all;width: 100%;word-wrap: break-word;\">" + content + "</div></body></html>";
             byte[] bytes = PdfUtil.htmlToPdf(htmlContent);
             responseEntity = new ResponseEntity<>(bytes, headers, HttpStatus.CREATED);
         } catch (Exception e) {
