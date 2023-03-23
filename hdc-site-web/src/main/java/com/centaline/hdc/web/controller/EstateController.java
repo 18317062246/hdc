@@ -284,11 +284,11 @@ public class EstateController {
         SimpleDateFormat fileZipName = new SimpleDateFormat("yyyyMMddhhmmss");
         // 下载文件时候防止显示中文乱码 指定文件类型 .zip
         String imageString = "";
-        if (Objects.equals(imageType,"44")) {
+        if (imageType == 44) {
             imageString = "大厦图";
-        } else if (Objects.equals(imageType,"1")) {
+        } else if (imageType == 1) {
             imageString = "户型图";
-        } else if (Objects.equals(imageType,"25")) {
+        } else if (imageType == 25) {
             imageString = "小区图";
         } else {
             imageString = "平层图";

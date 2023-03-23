@@ -52,10 +52,10 @@
                             </el-row>
                         </div>
                         <div class="middle">
-                            <div class="sampleImg">
+                            <div class="sampleImg" :style="{height:sampleImgHeight}">
                                 <img :src="estateFrom.defaultImg.imgPath">
                             </div>
-                            <div>
+                            <div ref="middleDiv">
                                 <div class="middle-font">
                                     <div class="middle-one">
                                         <div>楼盘产证名：{{ estateFrom.certName }}</div>
@@ -1173,6 +1173,7 @@
                 isAddOrUpdateEstateAdvantage: false,
                 uploadImageVisible: false,
                 isEstateFromGKXXDisabled: true,
+                sampleImgHeight: '',
                 isEstateFromJCSSDisabled: true,
                 isEstateFromDTXLDisabled: true,
                 isEstateFromLPTPDisabled: true,
@@ -1661,12 +1662,10 @@
             searchEnumByEnumName('EstateImgType').then(res=>{
                 this.estateImgTypeID = res[0].enumID;
             });
-
             // 大厦图
             searchEnumByEnumName('OfficeImgType').then(res=>{
                 this.officeImgTypeID = res[0].enumID;
             });
-
             // 楼盘图片平层图id
             searchEnumByEnumName('FloorImgType').then(res=>{
                 this.floorImgTypeID = res[0].enumID;
@@ -1716,6 +1715,7 @@
                     this.officeImgTypeOptions =res
                 });
             }
+            this.sampleImgHeight = this.$refs.middleDiv.clientHeight+20+'px';
         },
 
         methods: {
@@ -2119,7 +2119,7 @@
                             balconyNumber: 0,
                             shareArea: '',
                             buildingArea: '',
-                            actualArea: '',
+                            actualArea: ''
                     }
                 } else {
                     this.estateImgFrom =  {
@@ -2130,6 +2130,7 @@
                             imgSubType: '',
                             imgDesc: '',
                             imgType: this.uploadImageType,
+                            isDefault: false
                     }
                 }
             },
