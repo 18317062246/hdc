@@ -121,6 +121,16 @@ $(function () {
             })
 
             $('#layoutPicUploadBuildingName').text(estateName+" "+buildingName)
+
+/*            layui.use('form', function () {
+                var form = layui.form;
+                var $ = layui.jquery;
+                form.on("submit(btnlayoutPicUploadEdit)", function (data) {
+                    //alert(1)
+                })
+
+            })*/
+
             layui.use('upload', function(){
                 var upload = layui.upload;
 
@@ -136,7 +146,15 @@ $(function () {
                             $('#imgPic').attr('src', result);
                         });
                     }
+                    ,accept: 'images'
+                    ,acceptMime: 'image/*'
                     ,before: function(obj){
+                        if(!checkMultipleSelectRequired($("#roomNumber"))){
+                            return false;
+                        }
+                        if(!checkMultipleSelectRequired($("#houseTypeName"))){
+                            return false;
+                        }
                         OpenLoading();
                     }
                     ,done: function(res, index, upload){

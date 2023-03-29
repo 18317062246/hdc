@@ -927,11 +927,14 @@ var getQueryString =function(name) {
 var checkMultipleSelectRequired=function (obj) {
     var val=$(obj).val();
     console.log(val,"aaaaaaaaaaaaa")
-    if(val==null||val==""){
+    if(val==null||val===""){
         var cname = $(obj).attr("cname");
-        if(cname==null||cname==""){
+        console.log(cname,"cname1")
+        if(cname==null||cname===""){
             cname="必填项"
+            console.log(cname,"cname2")
         }
+        console.log(cname,"cname3")
         layer.msg(cname+'不能为空',{icon: 5})
         return false
     }
