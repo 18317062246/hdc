@@ -214,6 +214,20 @@
                 }
             },
             edit_zsjz_btn(){
+                if(!this.guideYear){
+                    this.$message({
+                        message: '请选择简章年份',
+                        type: 'warning'
+                    });
+                    return;
+                }
+                if(UE.getEditor('editor').getContent() == ''){
+                    this.$message({
+                        message: '请输入简章内容',
+                        type: 'warning'
+                    });
+                    return;
+                }
                 let datas={
                     model: {
                         admissionsID : this.admissionsID,
