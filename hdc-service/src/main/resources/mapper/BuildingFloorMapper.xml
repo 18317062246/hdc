@@ -233,7 +233,7 @@
 
     <select id="getByBuildingId" parameterType="java.lang.Long" resultType="com.centaline.hdc.entity.po.building.BuildingFloorPo">
         <include refid="selectFromFloor"/>
-        WHERE G.BuildingID = #{value} AND G.IsDelete = 0
+        WHERE G.BuildingID = #{value} AND G.IsDelete = 0 order by G.[FloorName] asc
     </select>
     <select id="getByBuildingIdCount" parameterType="java.lang.Long" resultType="java.lang.Integer">
         SELECT COUNT(1)
