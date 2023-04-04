@@ -21,6 +21,12 @@ public class CommunityInfoView {
      * 楼盘id
      */
     private Integer estateID ;
+
+    /**
+     * 楼盘编码
+     **/
+    public String estateCode;
+
     /**
      * 楼盘名称
      */

@@ -554,7 +554,7 @@ var bindEstate2=function(obj,isBigEstate,estates,max,type,tags) {
                         name =  e.estateName;
                     }
                     else{
-                        name = e.businessDistrictName + " " + e.businessZoneName + " " + e.estateName;
+                        name = e.districtName + " " + e.gscopeName+" "+e.estateCode + " " + e.estateName;
                     }
                     list.push({"id": e.estateID, "text": name})
                 });

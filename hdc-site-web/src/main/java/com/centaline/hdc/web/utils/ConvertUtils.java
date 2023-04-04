@@ -185,6 +185,7 @@ public class ConvertUtils {
             view.setGscopeName(model.getGscopeName());
             view.setGscopeID(model.getGscopeID());
             view.setCityName(model.getCityName());
+            view.setEstateCode(model.getEstateCode());
 
             view.setOfficeDistrictName(model.getOfficeDistrictName());
             view.setOfficeZoneName(model.getOfficeZoneName());
