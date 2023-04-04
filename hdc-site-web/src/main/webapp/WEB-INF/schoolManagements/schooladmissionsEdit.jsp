@@ -96,7 +96,7 @@
         methods: {
 
             initUeditor(){
-                var ue = UE.getEditor('editor',{
+                let ue = UE.getEditor('editor',{
                     autoFloatEnabled:false,//是否保持toolbar位置不懂
                     elementPathEnabled : false,　　//是否启用元素路径，默认是true显示
                     initialFrameWidth:900,
@@ -145,8 +145,8 @@
                         'anchor'
                     ]]
                 });
-                var t = setInterval(function(){
-                    UE.getEditor('editor').execCommand('insertHtml','${data.description}')
+                let t = setInterval(function() {
+                    UE.getEditor('editor').execCommand('insertHtml', ${data.description})
                     if('${type}' == 'view'){
                         UE.getEditor('editor').setDisabled('fullscreen');
                     }

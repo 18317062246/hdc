@@ -1,5 +1,6 @@
 package com.centaline.hdc.service.service.baseInfo;
 
+import com.alibaba.fastjson.JSON;
 import com.centaline.hdc.entity.dto.request.school.*;
 import com.github.pagehelper.PageInfo;
 import com.centaline.hdc.entity.dto.ResultCode;
@@ -13,6 +14,7 @@ import com.centaline.hdc.entity.po.school.SchoolAdmissionsPo;
 import com.centaline.hdc.entity.po.school.SchoolImagePo;
 import com.centaline.hdc.service.dao.baseInfo.SchoolDao;
 import com.centaline.hdc.service.dao.estate.EstateDao;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -221,7 +223,11 @@ public class SchoolService {
         if (request.getAdmissionsID() == null || request.getAdmissionsID() == 0) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
-        return schoolDao.getSchoolAdmissionsById(request.getAdmissionsID());
+        SchoolAdmissionsPo schoolAdmissionsPo = schoolDao.getSchoolAdmissionsById(request.getAdmissionsID());
+        if (schoolAdmissionsPo != null && StringUtils.isNotEmpty(schoolAdmissionsPo.getDescription())) {
+            schoolAdmissionsPo.setDescription(JSON.toJSONString(schoolAdmissionsPo.getDescription()));
+        }
+        return schoolAdmissionsPo;
     }
 
 
@@ -248,7 +254,7 @@ public class SchoolService {
         Integer checkName = schoolDao.getSchoolAdmissionsExists(schoolAdmissionsPo.getSchoolID(), schoolAdmissionsPo.getGuideYear());
         if (checkName > 0) {
             // 学校招生简介存在对应年份直接覆盖更新
-            int updateCount = schoolDao.updateSchoolAdmissionsByGuideYear(schoolAdmissionsPo.getSchoolID(), schoolAdmissionsPo.getGuideYear(), schoolAdmissionsPo.getDescription());
+            schoolDao.updateSchoolAdmissionsByGuideYear(schoolAdmissionsPo.getSchoolID(), schoolAdmissionsPo.getGuideYear(), schoolAdmissionsPo.getDescription());
         } else {
             // 新增
             result = schoolDao.insertSchoolAdmissions(schoolAdmissionsPo);

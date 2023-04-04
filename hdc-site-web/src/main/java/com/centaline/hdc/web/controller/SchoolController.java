@@ -24,6 +24,7 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -75,7 +76,6 @@ public class SchoolController {
 
     @GetMapping("schooladmissionsEdit")
     public String schooladmissionsEdit(Model output, GetSchoolAdmissionsByIdRequest request, String type, String schoolID){
-        
         output.addAttribute("type",type);
         GetSchoolByIdRequest getSchoolByIdRequest = new GetSchoolByIdRequest();
         getSchoolByIdRequest.setSchoolId(Integer.valueOf(schoolID));
@@ -85,7 +85,7 @@ public class SchoolController {
             return "schoolManagements/schooladmissionsEdit";
         }else{
             DataResult<SchoolAdmissionsPo> schoolAdmissionsById = schoolDubboService.getSchoolAdmissionsById(request);
-            output.addAttribute("data",schoolAdmissionsById.getResult());
+            output.addAttribute("data", schoolAdmissionsById.getResult());
             return "schoolManagements/schooladmissionsEdit";
         }
     }
@@ -298,7 +298,7 @@ public class SchoolController {
             searchSchoolAdmissionsRequest.setSchoolID(schoolPos.get(i).getSchoolID());
             DataResult<List<SchoolAdmissionsPo>> listDataResult = schoolDubboService.searchSchoolAdmissions(searchSchoolAdmissionsRequest);
             List<SchoolAdmissionsPo> result1 = JSON.parseObject(JSON.toJSONString(listDataResult)).getJSONArray("result").toJavaList(SchoolAdmissionsPo.class);
-            if(result1 != null && result1.size() > 0){
+            if(!CollectionUtils.isEmpty(result1)){
                 row.createCell(23).setCellValue(result1.get(0).getDescription());
             }
             //获取对应小区IDS
@@ -345,7 +345,7 @@ public class SchoolController {
      * @return
      */
     @ResponseBody
-    @RequestMapping(value = "downLoadTemplate", method = RequestMethod.GET)
+    @GetMapping(value = "downLoadTemplate")
     public void getApplicationTemplate(HttpServletRequest req, HttpServletResponse res) {
         try {
             //获取要下载的模板名称
