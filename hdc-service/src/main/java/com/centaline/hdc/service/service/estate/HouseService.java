@@ -718,7 +718,7 @@ public class HouseService {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
 
-        Integer result = houseDao.mergeHouse(request.getOriginHouseId(), originBuilding.getBuildingID(), originBuilding.getEstateID());
+
 
         PropertyHouseMergeRpcCmd propertyHouseMergeRpcCmd = new PropertyHouseMergeRpcCmd();
         //合并内容 0 跟进 1 联系人 2 实勘 3 委托 4 钥匙 5 成交记录
@@ -757,6 +757,7 @@ public class HouseService {
             Throwable throwable = new Throwable(String.format(ResultCode.HouseMerageError.getMessage(), baseResponse.getErrorMessage()));
             throw new RuntimeException(ResultCode.HouseMerageError.getCode().toString(), throwable);
         }
+        Integer result = houseDao.mergeHouse(request.getOriginHouseId(), originBuilding.getBuildingID(), originBuilding.getEstateID());
         result = baseResponse.getFlag() ? 1 : -2;
         if (result > -1) {
             String logDetail = String.format("%s-%s-%s合并房间：%s→%s",
