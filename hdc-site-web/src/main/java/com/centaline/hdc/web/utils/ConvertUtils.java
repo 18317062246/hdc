@@ -732,7 +732,7 @@ public class ConvertUtils {
     }
 
     public static Integer CheckEditInt(Integer i){
-        if(i==-1){
+        if(i!=null&& i==-1){
             return 0;
         }
         return i;
