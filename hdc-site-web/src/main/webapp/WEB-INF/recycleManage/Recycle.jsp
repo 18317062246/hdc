@@ -282,6 +282,7 @@
                     );
                 } else {
                     this.estateList = [];
+                    cb([]);
                 }
             },
             //单元下拉使用
