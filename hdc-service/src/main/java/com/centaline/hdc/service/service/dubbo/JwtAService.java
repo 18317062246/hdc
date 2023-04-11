@@ -40,7 +40,7 @@ public class JwtAService {
                 }
                 identity = aPermissionService.queryLoginUserInfo(userKey);
                 if (identity == null) {
-                    log.error("aPermissionService.queryLoginUserInfo 获取失败{}", userKey);
+                    log.error("aPermissionService.queryLoginUserInfo 获取为空{}", userKey);
                 }
             }
         } catch (Exception e) {
