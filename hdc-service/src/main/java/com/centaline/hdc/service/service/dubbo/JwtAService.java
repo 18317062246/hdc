@@ -34,15 +34,18 @@ public class JwtAService {
         try {
             final Claims claims = getClaimsFromToken(token);
             if (claims != null) {
-                String userKey=claims.get(CLAIM_KEY_USER_KEY).toString();
-                if(StringUtils.isEmpty(userKey))
-                {
-                    return  identity;
+                String userKey = claims.get(CLAIM_KEY_USER_KEY).toString();
+                if (StringUtils.isEmpty(userKey)) {
+                    return identity;
                 }
-                return aPermissionService.queryLoginUserInfo(userKey);
+                identity = aPermissionService.queryLoginUserInfo(userKey);
+                if (identity == null) {
+                    log.error("aPermissionService.queryLoginUserInfo 获取失败{}", userKey);
+                }
             }
         } catch (Exception e) {
             identity = null;
+            log.error("aPermissionService.queryLoginUserInfo 获取失败{}", e.getMessage().toString());
         }
         return identity;
     }
