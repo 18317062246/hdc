@@ -2,6 +2,7 @@ version: '2.3'
 services:
   hdcdubboservicesync:
     image: harbor.centaline.com.cn/house730/hdc-java-service:${IMAGE_VERSION}
+    restart: always
     ports:
       - ${HOST_PORT}:${HOST_PORT}
       - ${DUBBO_PORT}:${DUBBO_PORT}

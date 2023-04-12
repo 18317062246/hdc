@@ -2,6 +2,7 @@ version: '2.3'
 services:
   hdcdubbowebsync:
     image: harbor.centaline.com.cn/house730/hdc-site-web:${IMAGE_VERSION}
+    restart: always
     ports:
       - ${HOST_PORT}:${HOST_PORT}
     environment:
