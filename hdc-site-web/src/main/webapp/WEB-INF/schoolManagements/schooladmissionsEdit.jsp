@@ -29,7 +29,11 @@
             <el-container>
                 <el-main class="app-main">
                     <div>
-                        <div class="app-main-top"><span class="header-search-left">编辑<b>${school.result.schoolName}</b>学校招生简章</span></div>
+                        <div class="app-main-top">
+                            <span class="header-search-left">
+                                <c:if test="${type == 'view'}">预览</c:if><c:if test="${type == 'add'}">新增</c:if><c:if test="${type == 'edit'}">编辑</c:if><b>${school.result.schoolName}</b>学校招生简章
+                            </span>
+                        </div>
                         <!-- 各种表单选择框 -->
                         <div class="app-main-head">
                             <span style="color: red; font-size: 12px;">*</span>
@@ -56,11 +60,14 @@
                         <!-- 下方表格 -->
                         <div class="app-main-middle">
                             <span style="color: red; font-size: 12px;">*</span>
-                            <span style="font-size: 12px;">编辑内容</span>
+                            <span style="font-size: 12px;">
+                                <c:if test="${type == 'view'}">预览</c:if><c:if test="${type == 'add'}">新增</c:if><c:if test="${type == 'edit'}">编辑</c:if>内容</span>
                             <script id="editor" type="text/plain" style="width:1024px;height:500px;"></script>
                         </div>
                         <el-button :disabled="schoolAdmissionsEditBtn" type="danger" @click="edit_zsjz_btn" size="mini" v-if="type =='edit' && !unlock">保存</el-button>
-                        <el-button type="danger" @click="unlocks" size="mini" v-if="unlock">编辑</el-button>
+<%--                        <el-button type="danger" @click="unlocks" size="mini" v-if="unlock">编辑</el-button>--%>
+                        <el-button type="danger" @click="close_btn" size="mini" v-if="unlock">关闭</el-button>
+
                         <el-button :disabled="schoolAdmissionsSaveBtn" type="danger" @click="add_zsjz_btn" size="mini" v-if="type == 'add'">保存</el-button>
                     </div>
                 </el-main>
@@ -94,7 +101,6 @@
         },
 
         methods: {
-
             initUeditor(){
                 let ue = UE.getEditor('editor',{
                     autoFloatEnabled:false,//是否保持toolbar位置不懂
@@ -160,6 +166,11 @@
                 this.unlock = false;
                 this.type = 'edit';
             },
+
+            close_btn(){
+                window.close();
+            },
+
             add_zsjz_btn() {
                 if(this.guideYear == ''){
                     this.$message({

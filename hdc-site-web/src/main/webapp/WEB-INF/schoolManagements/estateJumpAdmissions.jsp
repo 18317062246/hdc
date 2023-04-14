@@ -29,7 +29,7 @@
             <el-container>
                 <el-main class="app-main">
                     <div>
-                        <div class="app-main-top"><span class="header-search-left">预览<b>${school.result.schoolName}</b>学校招生简章</span></div>
+                        <div class="app-main-top"><span class="header-search-left">预览<b>${schoolName}</b>学校招生简章</span></div>
                         <!-- 各种表单选择框 -->
                         <div class="app-main-head">
                             <span style="color: red; font-size: 12px;">*</span>
@@ -52,7 +52,7 @@
                         <!-- 下方表格 -->
                         <div class="app-main-middle">
                             <span style="color: red; font-size: 12px;">*</span>
-                            <span style="font-size: 12px;">编辑内容</span>
+                            <span style="font-size: 12px;">预览内容</span>
                             <script id="editor" type="text/plain" style="width:1024px;height:500px;"></script>
                         </div>
                         <el-button type="danger" @click="edit_zsjz_btn" size="mini" >关闭</el-button>
@@ -85,18 +85,18 @@
         },
 
         methods: {
-            loadUeditor(data){
-                let datas = {"admissionsID":data}
+            loadUeditor(data) {
+                let datas = { admissionsID : data }
                 const url = '/school/getSchoolAdmissionsById';
                 axios.post(url, datas).then(
                     response => {
                         let data = response.data;
                         if (data.resultNo == 0) {
                             const result = response.data.result;
-                            UE.getEditor('editor').setContent('');
-                            UE.getEditor('editor').execCommand('insertHtml',result.description)
-                        }else{
-                            this.$message.error('接口请求失败');
+                            UE.getEditor('editor').setEnabled();
+                            UE.getEditor('editor').setContent(''); // 先清空
+                            UE.getEditor('editor').execCommand('insertHtml', JSON.parse(result.description));
+                            UE.getEditor('editor').setDisabled('fullscreen');
                         }
                     }
                 ).catch(
@@ -105,7 +105,8 @@
                     },
                 );
             },
-            getAdmissions(){
+
+            getAdmissions() {
                 // 发ajax请求，用以获取数据
                 let datas = {"schoolID":this.schoolID}
                 const url = '/school/searchSchoolAdmissions';
@@ -114,31 +115,10 @@
                         let data = response.data;
                         if (data.resultNo == 0) {
                             this.obj = data.result;
-                            this.year = data.result[data.result.length-1].guideYear;
-                            let admissionsID = data.result[data.result.length-1].admissionsID;
-                            this.loadUeditor(admissionsID);
-                        }else{
-                            this.$message.error('接口请求失败');
+                            this.year = this.obj[0].guideYear;
+                            UE.getEditor('editor').execCommand('insertHtml', this.obj[0].description);
+                            UE.getEditor('editor').setDisabled('fullscreen');
                         }
-                        //刷新招生简章列表
-                        let datas = {"schoolID":this.schoolID}
-                        // 发ajax请求，用以获取数据
-                        const url = '/school/searchSchoolAdmissions';
-                        axios.post(url, datas).then(
-                            response => {
-                                let data = response.data;
-                                if (data.resultNo == 0) {
-                                    const result = response.data.result;
-                                    this.zsjzData = result;
-                                }else{
-                                    this.$message.error('接口请求失败');
-                                }
-                            }
-                        ).catch(
-                            response => {
-                                this.$message.error('接口请求失败');
-                            },
-                        );
                     }
                 ).catch(
                     response => {
@@ -146,8 +126,9 @@
                     },
                 );
             },
+
             initUeditor(){
-                var ue = UE.getEditor('editor',{
+                let ue = UE.getEditor('editor', {
                     autoFloatEnabled:false,//是否保持toolbar位置不懂
                     elementPathEnabled : false,　　//是否启用元素路径，默认是true显示
                     initialFrameWidth:900,
@@ -196,17 +177,12 @@
                         'anchor'
                     ]]
                 });
-                var t = setInterval(function(){
-                    if('${type}' == 'view'){
-                        UE.getEditor('editor').setDisabled('fullscreen');
-                    }
-                    clearInterval(t);
-                }, 1000);
-
             },
+
             hoverEven(data) {
                 this.pickedIndex = data;
             },
+
             jumpUrl(navigationName, domainName, menuUrl) {
                 if(navigationName != '楼盘字典') {
                     // 跳转
@@ -222,5 +198,4 @@
         },
     })
 </script>
-
 </html>

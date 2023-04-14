@@ -616,7 +616,7 @@
                                         <el-descriptions-item label="特色标签">{{ school.featureLabel }}</el-descriptions-item>
                                         <el-descriptions-item label="入学积分">{{ school.enrollmentScore }}</el-descriptions-item>
                                         <el-descriptions-item label="招生简章">
-                                            <el-button type="text" size="mini" @click="seeEstateSchool(school.schoolID)">查看</el-button>
+                                            <el-button type="text" size="mini" @click="seeEstateSchool(school.schoolID, school.schoolName)">查看</el-button>
                                         </el-descriptions-item>
                                         <el-descriptions-item label="学校地址">{{ school.schoolAddress }}</el-descriptions-item>
                                         <el-descriptions-item label="操作">
@@ -2564,7 +2564,7 @@
                     },
                 );
             },
-            seeEstateSchool: function (schoolId) {
+            seeEstateSchool: function (schoolId, schoolName) {
                 let datas = {
                     schoolID: schoolId
                 }
@@ -2581,7 +2581,7 @@
                                     type: 'warning'
                                 });
                             }
-                            window.open("/school/estateJumpSchool?schoolID=" + schoolId);
+                            window.open("/school/estateJumpSchool?schoolID=" + schoolId+"&schoolName="+schoolName);
                         }else{
                             this.$message.error('接口请求失败');
                         }
