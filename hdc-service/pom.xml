@@ -70,12 +70,12 @@
 		<dependency>
 			<groupId>com.centaline.aplus</groupId>
 			<artifactId>aplus-securitycenter-provider</artifactId>
-			<version>0.0.4-SNAPSHOT</version>
+			<version>0.0.5-SNAPSHOT</version>
 		</dependency>
 		<dependency>
 			<groupId>com.centaline.aplus</groupId>
 			<artifactId>aplus-property-provider</artifactId>
-			<version>0.0.4-SNAPSHOT</version>
+			<version>0.0.5-SNAPSHOT</version>
 		</dependency>
 		<!-- apache-dubbo -->
 		<dependency>
