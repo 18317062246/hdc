@@ -334,8 +334,9 @@ public class SchoolController {
      */
     @ApiOperation(value = "楼盘跳转招生简章")
     @GetMapping("estateJumpSchool")
-    public String importSchoolExcel(Model output,Integer schoolID){
+    public String estateJumpSchool(Model output, Integer schoolID, String schoolName){
         output.addAttribute("schoolID",schoolID);
+        output.addAttribute("schoolName",schoolName);
         return "schoolManagements/estateJumpAdmissions";
     }
 
