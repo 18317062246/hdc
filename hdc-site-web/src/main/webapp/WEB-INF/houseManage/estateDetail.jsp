@@ -700,7 +700,6 @@
                                                         ref="uploadImage"
                                                         accept="image/jpeg,image/jpg,image/png"
                                                         :http-request="uploadImageType == 1 ? httpImageRequest : httpEstateImageRequest"
-                                                        :on-change="handFileChange"
                                                         :before-upload="beforeImgUpload"
                                                         :file-list="imageFileList"
                                                         :show-file-list="false">
@@ -1165,8 +1164,6 @@
                 serchDetailLoading: true,
                 isEditLPTPDisabled: false,
                 isAddLPTPDisabled: false,
-                addUploadNum: 0,
-                uploadNum: 0,
                 imageFileList: [],
                 radioEstateImage: '小区图',
                 uploadImageType: '', //上传图片类型
@@ -2031,9 +2028,9 @@
                     response => {
                         let data = response.data;
                         if (data.resultNo == 0) {
-                            this.houseTypeImgFrom.imgPath = data.result.fileUrl;
-                            this.srcList.push(this.houseTypeImgFrom.imgPath);
-                            this.estateImages.push(this.houseTypeImgFrom);
+                            let imgPath = data.result.fileUrl;
+                            this.estateImages.push({...this.houseTypeImgFrom, imgPath});
+                            this.srcList.push(imgPath);
                             this.isEstateFromLPTPDisabled = false;
                             this.isEditLPTPDisabled = true;
                         } else {
@@ -2053,9 +2050,9 @@
                     response => {
                         let data = response.data;
                         if (data.resultNo == 0) {
-                            this.estateImgFrom.imgPath = data.result.fileUrl;
-                            this.srcList.push(this.estateImgFrom.imgPath);
-                            this.estateImages.push(this.estateImgFrom);
+                            let imgPath = data.result.fileUrl;
+                            this.estateImages.push({...this.estateImgFrom, imgPath});
+                            this.srcList.push(imgPath);
                             this.isEstateFromLPTPDisabled = false;
                             this.isEditLPTPDisabled = true;
                         } else {
@@ -2283,20 +2280,6 @@
                         message: '已取消删除'
                     });
                 });
-            },
-
-            handFileChange(file, fileList) {
-                let upload_img = document.getElementsByClassName('upload-file')
-                if (upload_img && upload_img.length > 0) {
-                    let upload = upload_img[0].getElementsByTagName('input')
-                    if (upload && upload.length > 0 && upload[0].files && upload[0].files.length > 0) {
-                        this.uploadNum = upload[0].files.length
-                    }
-                }
-                this.addUploadNum++;
-                this.imageFileList = fileList
-                console.log("============handFileChange uploadNum================"+this.uploadNum)
-                console.log("============handFileChange addUploadNum================"+this.addUploadNum)
             },
 
             updateBuilding:function (formName) {
