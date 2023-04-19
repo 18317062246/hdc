@@ -1661,6 +1661,7 @@
             // 楼盘图片小区图id
             searchEnumByEnumName('EstateImgType').then(res=>{
                 this.estateImgTypeID = res[0].enumID;
+                this.searchEstateImgApi(this.estateImgTypeID);
             });
             // 大厦图
             searchEnumByEnumName('OfficeImgType').then(res=>{
@@ -1705,12 +1706,10 @@
 
             } else {
                 this.activeName = 'lptp';
-                this.searchEstateImgApi(this.estateImgTypeID);
                 this.radioEstateImage = '小区图';
                 searchEnumItemByEnumName('EstateImgType').then(res=>{
                     this.estateImgTypeOptions =res
                 });
-
                 searchEnumItemByEnumName('OfficeImgType').then(res=>{
                     this.officeImgTypeOptions =res
                 });
