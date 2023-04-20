@@ -674,7 +674,7 @@
                 AND  E.EstateName LIKE  concat ( #{estateName}, '%' )
             </if>
 
-        ORDER BY B.CreateTime DESC
+        ORDER BY B.BuildingName ASC
 
     </select>
 

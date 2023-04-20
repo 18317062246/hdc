@@ -54,14 +54,14 @@
                                                    :label="item.gscopeName"
                                                    :value="item.gscopeID"></el-option>
                                     </el-select>
-                                    <el-select style="margin: 0 10px"
-                                               size="mini"
-                                               clearable
-                                               placeholder="类型"
-                                               v-model="marketLevel">
-                                        <el-option label="一手楼盘" value="2"></el-option>
-                                        <el-option label="二手楼盘" value="3"></el-option>
-                                    </el-select>
+<%--                                    <el-select style="margin: 0 10px"--%>
+<%--                                               size="mini"--%>
+<%--                                               clearable--%>
+<%--                                               placeholder="类型"--%>
+<%--                                               v-model="marketLevel">--%>
+<%--                                        <el-option label="一手楼盘" value="2"></el-option>--%>
+<%--                                        <el-option label="二手楼盘" value="3"></el-option>--%>
+<%--                                    </el-select>--%>
                                     <el-select size="mini"
                                                style="margin: 0 10px"
                                                clearable
@@ -289,10 +289,11 @@
                             }
                         }
                     ).catch(
-                        response => { alert('请求失败') },
+                        response => { this.$message.error('请求失败') },
                     );
                 } else {
                     this.estateOptions = [];
+                    cb([]);
                 }
             },
             getAllLines() {
