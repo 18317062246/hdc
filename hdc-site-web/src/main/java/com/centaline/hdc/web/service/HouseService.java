@@ -23,10 +23,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 import java.util.stream.Collectors;
 
 
@@ -175,6 +172,7 @@ public class HouseService {
         if(result.getResultNo()==0){
             List<RoomInfoView> roomInfoViews= result.getData();
             Map<Integer, List<RoomInfoView>> stringListMap= roomInfoViews.stream().collect(Collectors.groupingBy(RoomInfoView::getFloor));
+            List<RoomGroupByFloorView> finalRoomGroupByFloorViews = roomGroupByFloorViews;
             stringListMap.forEach((Integer key, List<RoomInfoView> values) ->
             {
                 RoomGroupByFloorView roomGroupByFloorView=new RoomGroupByFloorView();
@@ -186,8 +184,9 @@ public class HouseService {
                     value.setColumn(i);
                 }
                 roomGroupByFloorView.setRooms(values);
-                roomGroupByFloorViews.add(roomGroupByFloorView);
+                finalRoomGroupByFloorViews.add(roomGroupByFloorView);
             });
+            roomGroupByFloorViews=roomGroupByFloorViews.stream().sorted(Comparator.comparing((RoomGroupByFloorView temp) ->Integer.parseInt(temp.getFloor())).reversed()).collect(Collectors.toList());
             return PagingResult.Success(roomGroupByFloorViews);
         }
         else {
