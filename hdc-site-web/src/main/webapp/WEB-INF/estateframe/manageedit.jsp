@@ -40,9 +40,17 @@
 <%--                                        <input id="detailAddress" name="detailAddress" type="text" placeholder="" lay-verify="required"
                                                class="layui-input block-input"/>--%>
                                         <div class="selectMargin">
-                                        <select lay-ignore class="detailAddress" id="detailAddress" name="detailAddress" >
+<%--                                        <select lay-ignore class="detailAddress" id="detailAddress" name="detailAddress" >
                                             <option></option>
-                                        </select>
+                                        </select>--%>
+                                            <el-autocomplete style=""
+                                                             v-model="detailAddress"
+                                                             placeholder="请输入详细地址"
+                                                             :fetch-suggestions="remoteDetailAddressMethod"
+                                                             size="mini"
+                                                             lay-verify="required"
+                                                             class="detailAddress" id="detailAddress" name="detailAddress">
+                                            </el-autocomplete>
                                         </div>
                                     </div>
 <%--                                    <div class="layui-inline sumoDiv">
@@ -267,8 +275,62 @@
 
 </body>
 
-<jsp:include page="../include/vue.jsp">
+<%--<jsp:include page="../include/vue.jsp">
     <jsp:param  name="el" value="estateframeEdit"/>
     <jsp:param  name="pickedIndex" value="0"/>
-</jsp:include>
+</jsp:include>--%>
+
+<script>
+    let v= new Vue({
+        el: '#estateframeEdit',
+        data() {
+            return {
+                pickedIndex: 0,
+                menus: [],
+                detailAddress: '',
+                currentPage: 1,  // 当前页码
+                pageSize: 20  // 每页显示的行数
+            }
+        },
+
+        mounted() {
+            getNavigationForAPlus().then(res=>{
+                this.menus =res
+            });
+        },
+        methods: {
+            hoverEven(data) {
+                this.pickedIndex = data;
+                console.log(data)
+            },
+            userLogout() {
+                userLogout();
+            },
+            jumpUrl(navigationName, domainName, menuUrl) {
+                if(navigationName !== '楼盘字典') {
+                    // 跳转
+                    window.location.href = domainName+menuUrl
+                } else {
+                    // 跳转
+                    window.location.href = menuUrl
+                }
+            },
+            remoteDetailAddressMethod(queryString, cb) {
+                let results = [];
+
+                if(gBigEstateDetailAddress!=null) {
+                    $.each(gBigEstateDetailAddress.split(','), function (index, item) {
+                        //if (item.indexOf(queryString) > -1  ) {
+                            results.push({"value": item});
+                        //}
+                    });
+                }
+                console.log('123',results)
+                cb(results);
+
+            }
+        },
+    })
+
+</script>
 </html>

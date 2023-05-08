@@ -8,6 +8,10 @@ body {
     height: 2000px;
 }
 
+.el-autocomplete{
+    width: 100%;
+}
+
 .sumoPropertyUsageDiv .SumoSelect{
     width: 249px
 }
