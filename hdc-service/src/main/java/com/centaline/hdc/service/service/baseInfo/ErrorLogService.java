@@ -49,7 +49,9 @@ public class ErrorLogService {
         String ip = "";
         String machineName = "";
         try {
-            if(po.getMethodName().toLowerCase(Locale.ROOT).contains("search") || po.getMethodName().toLowerCase(Locale.ROOT).contains("query"))
+            if(po.getMethodName().toLowerCase(Locale.ROOT).contains("search")
+                    || po.getMethodName().toLowerCase(Locale.ROOT).contains("query")
+                    || po.getMethodName().toLowerCase(Locale.ROOT).startsWith("get"))
             {
                 po.setResponse("查询请求不记录结果");
             }
