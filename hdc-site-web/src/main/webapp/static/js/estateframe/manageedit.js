@@ -1,5 +1,9 @@
 var locationSelect2 = new LocationSelect2(false);
+let gEstateDetailAddress=null;
+let gBigEstateDetailAddress=null;
 $(function () {
+
+
 
     var isFirstChange=true;
     verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
@@ -34,14 +38,15 @@ $(function () {
         if(bigestateID!=null){
             queryCommunityDetail(bigestateID, function (data) {
                 bindEstate2($("#estateSumo2"),true,[{"estateID":bigestateID,"estateName":data.result.estateName}],null,1);
-                bindBigEstateAddress($("#detailAddress"),data.result.detailAddress);
+                gBigEstateDetailAddress=data.result.detailAddress;
+                //bindBigEstateAddress($("#detailAddress"),data.result.detailAddress);
                 renderCommunityDetail(data);
             });
         }
         else{
             isFirstChange=false;
             bindEstate2($("#estateSumo2"),true,null,null,1);
-            bindBigEstateAddress($("#detailAddress"));
+            //bindBigEstateAddress($("#detailAddress"));
         }
     }
 
@@ -49,11 +54,11 @@ $(function () {
         var form = layui.form;
         var $ = layui.jquery;
         form.on("submit(manageEdit)", function (data) {
-            var values = $('#detailAddress').val();
+/*            var values = $('#detailAddress').val();
             if(!values){
                 layer.msg('详细地址不能为空',{icon: 5})
                 return false;
-            }
+            }*/
 
             //data.field["propertyUsages"] = getSumoSelectValues($(".propertyUsage"));
             data.field["propertyUsages"] = $(".propertyUsage").val();
@@ -110,17 +115,24 @@ $(function () {
 
             var values = $('#estateSumo2').val();
             if(!values){
-                bindBigEstateAddress($("#detailAddress"),$("#detailAddress").val(),$("#detailAddress").val());
+                //bindBigEstateAddress($("#detailAddress"),$("#detailAddress").val(),$("#detailAddress").val());
+                gBigEstateDetailAddress=null;
+
             }
             else{
                 queryEstateFrameDetail(values, function (data){
-                    bindBigEstateAddress($("#detailAddress"),data.result.detailAddress,$("#detailAddress").val());
+                    gBigEstateDetailAddress=data.result.detailAddress;
+                    //bindBigEstateAddress($("#detailAddress"),data.result.detailAddress,$("#detailAddress").val());
                 })
             }
 
         }
     });
+
+
+
 })
+
 
 
 
@@ -147,7 +159,7 @@ var renderCommunityDetail = function (data) {
     })
 
     //$("#estateAlias").val(data.result.estateAlias);
-    $("#detailAddress").val(data.result.detailAddress);
+    //$("#detailAddress").val(data.result.detailAddress);
     $("#landNumber").val(data.result.landNumber);
     locationSelect2.render(data.result)
     //locationSelect.render(data.result)
@@ -199,11 +211,15 @@ var render=function (dataEstateFrameDetail,dataCommunityDetail){
     bindEstate2($("#estateSumo2"),true,[{"estateID":bigestateID,"estateName":dataEstateFrameDetail.result.communityName}],null,1);
     //bindCommunity(bigestateID);
 
+    //gEstateDetailAddress=dataEstateFrameDetail.result.detailAddress
+    v.detailAddress=dataEstateFrameDetail.result.detailAddress
     if(dataCommunityDetail==null){
-        bindBigEstateAddress($("#detailAddress"),null,dataEstateFrameDetail.result.detailAddress);
+
+        //bindBigEstateAddress($("#detailAddress"),null,dataEstateFrameDetail.result.detailAddress);
     }
     else {
-        bindBigEstateAddress($("#detailAddress"),dataCommunityDetail.result.detailAddress,dataEstateFrameDetail.result.detailAddress);
+        gBigEstateDetailAddress=dataCommunityDetail.result.detailAddress;
+        //bindBigEstateAddress($("#detailAddress"),dataCommunityDetail.result.detailAddress,dataEstateFrameDetail.result.detailAddress);
     }
 
     //$("#detailAddress").val(dataEstateFrameDetail.result.detailAddress);
@@ -222,4 +238,9 @@ var render=function (dataEstateFrameDetail,dataCommunityDetail){
         form.render("checkbox");
     });
 }
+
+
+
+
+
 
