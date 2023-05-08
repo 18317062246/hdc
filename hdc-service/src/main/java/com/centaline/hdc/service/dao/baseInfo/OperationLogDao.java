@@ -45,7 +45,7 @@ public class OperationLogDao implements IBaseDao<OperationLogPo, Integer> {
             temp.setModuleType(moduleType);
             operationLogs.add(temp);
         }
-        int restut = 0;
+        Integer restut = 0;
         int pageCount = 50;
         int pageSize = (operationLogs.size() / pageCount) + ((operationLogs.size() % pageCount) > 0 ? 1 : 0);
         for (int i = 0; i < pageSize; i++) {
@@ -70,7 +70,14 @@ public class OperationLogDao implements IBaseDao<OperationLogPo, Integer> {
             temp.setModuleType(moduleType);
             operationLogs.add(temp);
         }
-        return operationLogMapper.batchInsert(operationLogs);
+        Integer restut = 0;
+        int pageCount = 50;
+        int pageSize = (operationLogs.size() / pageCount) + ((operationLogs.size() % pageCount) > 0 ? 1 : 0);
+        for (int i = 0; i < pageSize; i++) {
+            List<OperationLogPo> temp = operationLogs.subList(i * pageCount, ((i + 1) * pageCount) > operationLogs.size() ? operationLogs.size() : ((i + 1) * pageCount));
+            restut = operationLogMapper.batchInsert(temp);
+        }
+        return restut;
     }
 
     /**
