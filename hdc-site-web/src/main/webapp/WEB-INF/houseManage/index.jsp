@@ -106,7 +106,7 @@
                                                 :value="item.schoolID">
                                         </el-option>
                                     </el-select>
-                                    <el-autocomplete style="margin: 0 10px"
+                                    <el-autocomplete style="margin: 0 10px;width: 400px"
                                             v-model="estateName"
                                             placeholder="请输入楼盘名称"
                                             :fetch-suggestions="remoteEstateMethod"

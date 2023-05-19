@@ -80,7 +80,7 @@
                                 <option value="detailAddress">楼盘地址</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div">
+                        <div class="layui-inline">
                             <input style="display: none" type="text" placeholder="大盘名称" id="communityName" class="layui-input input-height" />
 <%--                            <div id="communityNameDiv" >
                                 <select  lay-ignore class="communityNameSelect" id="communityNameSelect" name="communityNameSelect" >
@@ -92,6 +92,8 @@
                                              v-model="estateName"
                                              placeholder="请输入大盘名称"
                                              :fetch-suggestions="remoteEstateMethod"
+                                             :popper-class="el-autocomplete-suggestion"
+                                             :popper-append-to-body="false"
                                              size="mini">
                             </el-autocomplete>
                             </div>

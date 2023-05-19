@@ -65,7 +65,7 @@
                             <el-row>
                                 <div style="display: flex;margin: 10px 10px 0px 10px">
                                     <div style="display: inline-block">
-                                        <el-autocomplete v-model="estateNameMatch"
+                                        <el-autocomplete style="width: 400px"v-model="estateNameMatch"
                                                          placeholder="请输入楼盘名称"
                                                          :fetch-suggestions="remoteEstateMethod"
                                                          size="mini">

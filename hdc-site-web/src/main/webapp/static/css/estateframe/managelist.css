@@ -13,6 +13,17 @@ body .layui-layer-transferHtml .layui-layer-content {
     border: 1px solid black !important;
 }*/
 
+.el-autocomplete-suggestion{
+    width: auto
+}
+.el-autocomplete{
+    width:400px;
+}
+
+.el-autocomplete-suggestion.el-popper{
+    left: 0px !important;
+}
+
 .estateframeTableDiv{
     overflow-x: auto;
     margin-left: 10px;

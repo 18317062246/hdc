@@ -80,7 +80,7 @@
                         </div>
                         <div class="layui-inline selects-div-middle"  >
                             <select class="selects" name="selectLock" id="selectLock" lay-verify="" lay-filter="selectLock">
-                                <option value="">锁定</option>
+                                <option value="">锁定(是/否)</option>
                                 <option value="true">是</option>
                                 <option value="false">否</option>
                             </select>
@@ -90,7 +90,7 @@
                                 <option value="">物业用途</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div-large" style="height: 54px;">
+                        <div class="layui-inline" style="height: 54px;">
 <%--                            <select lay-ignore class="communityName" id="communityName" name="communityName" >
                                 <option></option>
                             </select>--%>
@@ -99,6 +99,8 @@
                      v-model="estateName"
                      placeholder="请输入楼盘名称"
                      :fetch-suggestions="remoteEstateMethod"
+                     :popper-class="el-autocomplete-suggestion"
+                     :popper-append-to-body="false"
                      size="mini">
     </el-autocomplete>
                         </div>

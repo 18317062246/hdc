@@ -5,7 +5,16 @@
 	src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot?#iefix') format('embedded-opentype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.woff') format('woff'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.ttf') format('truetype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.svg#iconfont') format('svg');
 }
 
+.el-autocomplete-suggestion{
+    width: auto
+}
+.el-autocomplete{
+    width:400px;
+}
 
+.el-autocomplete-suggestion.el-popper{
+    left: 0px !important;
+}
 
 
 .nowarp {
