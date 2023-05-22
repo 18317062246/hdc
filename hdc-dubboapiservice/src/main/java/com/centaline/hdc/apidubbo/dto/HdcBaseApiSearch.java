@@ -1,11 +1,15 @@
 package com.centaline.hdc.apidubbo.dto;
 
 
+import com.esotericsoftware.kryo.DefaultSerializer;
+import com.esotericsoftware.kryo.serializers.CompatibleFieldSerializer;
+
 import java.io.Serializable;
 
 /**
  * 搜索基础类
  * */
+@DefaultSerializer(CompatibleFieldSerializer.class)
 public  abstract class HdcBaseApiSearch implements Serializable {
 
     /**

@@ -1,5 +1,7 @@
 package com.centaline.hdc.apidubbo.dto.response;
 
+import com.esotericsoftware.kryo.DefaultSerializer;
+import com.esotericsoftware.kryo.serializers.CompatibleFieldSerializer;
 import lombok.Data;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -8,6 +10,7 @@ import java.util.Date;
 /**
  * A+返回数据
  * */
+@DefaultSerializer(CompatibleFieldSerializer.class)
 @Data
 public class HdcHouseTypeImgThirdResponse implements Serializable {
     private static final long serialVersionUID = 5573832826736049155L;

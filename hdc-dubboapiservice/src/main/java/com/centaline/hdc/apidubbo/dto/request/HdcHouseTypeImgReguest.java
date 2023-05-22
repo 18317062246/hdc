@@ -1,5 +1,7 @@
 package com.centaline.hdc.apidubbo.dto.request;
 
+import com.esotericsoftware.kryo.DefaultSerializer;
+import com.esotericsoftware.kryo.serializers.CompatibleFieldSerializer;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -8,6 +10,7 @@ import java.io.Serializable;
 /**
 *根据楼盘keyid或房间keyid 获取户型图
 **/
+@DefaultSerializer(CompatibleFieldSerializer.class)
 @Data
 public class HdcHouseTypeImgReguest implements Serializable {
     private static final long serialVersionUID = 5573832826736049153L;

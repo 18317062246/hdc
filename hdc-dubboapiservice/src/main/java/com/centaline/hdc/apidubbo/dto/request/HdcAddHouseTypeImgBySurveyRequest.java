@@ -1,5 +1,7 @@
 package com.centaline.hdc.apidubbo.dto.request;
 
+import com.esotericsoftware.kryo.DefaultSerializer;
+import com.esotericsoftware.kryo.serializers.CompatibleFieldSerializer;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -8,6 +10,7 @@ import java.util.List;
 /**
  * 添加户型实勘图片，关联户型图
  **/
+@DefaultSerializer(CompatibleFieldSerializer.class)
 @Data
 public class HdcAddHouseTypeImgBySurveyRequest {
     private static final long serialVersionUID = 5573832826736049151L;

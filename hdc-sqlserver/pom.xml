@@ -5,13 +5,13 @@
 	<modelVersion>4.0.0</modelVersion>
 	<artifactId>hdc-sqlserver</artifactId>
 	<groupId>com.centaline.hdc</groupId>
-	<version>0.0.2-SNAPSHOT</version>
+	<version>1.0.1-SNAPSHOT</version>
 	<name>hdc-sqlserver</name>
 	<packaging>jar</packaging>
 	<parent>
 		<artifactId>hdc-base</artifactId>
 		<groupId>com.centaline.hdc</groupId>
-		<version>0.0.2-SNAPSHOT</version>
+		<version>1.0.1-SNAPSHOT</version>
 	</parent>
 	<dependencies>
 		<dependency>

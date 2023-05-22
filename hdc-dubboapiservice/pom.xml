@@ -16,9 +16,16 @@
 			<artifactId>lombok</artifactId>
 			<version>1.18.24</version>
 		</dependency>
-	</dependencies>
+		<dependency>
+			<groupId>com.esotericsoftware</groupId>
+			<artifactId>kryo</artifactId>
+			<scope>compile</scope>
+			<optional>true</optional>
+			<version>4.0.2</version>
+		</dependency>
+    </dependencies>
 	<groupId>com.centaline.hdc</groupId>
-	<version>0.0.2-SNAPSHOT</version>
+	<version>1.0.1-SNAPSHOT</version>
 	<name>hdc-dubboapiservice</name>
 	<packaging>jar</packaging>
 	<repositories>

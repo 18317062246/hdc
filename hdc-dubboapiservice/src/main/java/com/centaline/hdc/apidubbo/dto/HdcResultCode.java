@@ -1,7 +1,11 @@
 package com.centaline.hdc.apidubbo.dto;
 
+import com.esotericsoftware.kryo.DefaultSerializer;
+import com.esotericsoftware.kryo.serializers.CompatibleFieldSerializer;
+
 import java.io.Serializable;
 
+@DefaultSerializer(CompatibleFieldSerializer.class)
 public enum HdcResultCode  implements Serializable {
 
     /**

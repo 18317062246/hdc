@@ -8,7 +8,7 @@
 		<dependency>
 			<groupId>com.centaline.hdc</groupId>
 			<artifactId>hdc-entity</artifactId>
-			<version>0.0.2-SNAPSHOT</version>
+			<version>1.0.1-SNAPSHOT</version>
 			<scope>compile</scope>
 		</dependency>
 		<dependency>
@@ -23,13 +23,13 @@
 		</dependency>
 	</dependencies>
 	<groupId>com.centaline.hdc</groupId>
-	<version>0.0.2-SNAPSHOT</version>
+	<version>1.0.1-SNAPSHOT</version>
 	<name>hdc-dubboservice</name>
 	<packaging>jar</packaging>
 	<parent>
 		<artifactId>hdc-base</artifactId>
 		<groupId>com.centaline.hdc</groupId>
-		<version>0.0.2-SNAPSHOT</version>
+		<version>1.0.1-SNAPSHOT</version>
 	</parent>
 	<repositories>
 		<repository>
