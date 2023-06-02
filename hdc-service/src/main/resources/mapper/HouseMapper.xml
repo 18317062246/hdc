@@ -71,7 +71,7 @@
     <sql id="searchByCriteriaWhere">
         WHERE  [IsDelete] = 0 AND [IsRecycleBin] = 0
         <if test="roomNo != null and roomNo != ''">
-            AND RoomNo LIKE #{roomNo} + '%'
+            AND RoomNo LIKE '%'+ #{roomNo} + '%'
         </if>
         <if test="estateID != null and estateID > 0">
             AND   EstateID = #{estateID}
@@ -90,22 +90,6 @@
             <foreach collection="includedHouseId" item="item" index="index" open="(" close=")" separator=",">
                 #{item}
             </foreach>
-        </if>
-    </sql>
-
-    <sql id="searchByThirdCriteriaWhere">
-        WHERE  [IsDelete] = 0 AND [IsRecycleBin] = 0 AND [MarketLevel] = 3
-        <if test="roomNo != null and roomNo != ''">
-            AND RoomNo LIKE #{roomNo} + '%'
-        </if>
-        <if test="estateName != null and estateName != ''">
-            AND EstateName LIKE '%' + #{estateName} + '%'
-        </if>
-        <if test="buildingName != null and buildingName != ''">
-            AND BuildingName LIKE '%' + #{buildingName} + '%'
-        </if>
-        <if test="houseCode != null and houseCode != ''">
-            AND HouseCode = #{houseCode}
         </if>
     </sql>
 
