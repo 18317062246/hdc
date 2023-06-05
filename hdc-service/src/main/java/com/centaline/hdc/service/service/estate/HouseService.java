@@ -4,6 +4,7 @@ import com.centaline.aplus.property.PropertyDataResult;
 import com.centaline.aplus.property.command.property.PropertyHouseMergeRpcCmd;
 import com.centaline.aplus.property.service.PropertyCommandService;
 import com.centaline.hdc.entity.dto.request.house.*;
+import com.centaline.hdc.entity.po.building.BuildingMappingFloor;
 import com.centaline.hdc.entity.po.house.*;
 import com.centaline.hdc.service.config.ServiceAppConfig;
 import com.centaline.hdc.service.dao.baseInfo.CCAIUpdateDao;
@@ -246,6 +247,17 @@ public class HouseService {
 
         //批量insert
         try {
+
+            //补全缺失楼层
+            List<String> floorExists=new ArrayList<>();
+            for (Integer f=request.getModel().getFloorFrom();f<=request.getModel().getFloorTo();f++) {
+                //排除跳过的楼层
+                if (request.getModel().excludeFloorNumber == null || f.toString().indexOf(request.getModel().excludeFloorNumber.toString()) < 0) {
+                    floorExists.add(f.toString());
+                }
+            }
+            AddNotExistsBuildingFloor(building,floorExists);
+
             List<Integer> result = houseDao.batchGenerateHouse(dto);
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());
@@ -524,6 +536,11 @@ public class HouseService {
             dto.setToiletNumber(houseTypeImage.get(0).getToiletNumber());
             dto.setBalconyNumber(houseTypeImage.get(0).getBalconyNumber());
         }
+
+        //补全缺失楼层
+        List<String> floorExists=new ArrayList<>();
+        floorExists.add(request.getModel().getFloorName());
+        AddNotExistsBuildingFloor(building,floorExists);
 
         HousePo result = houseDao.insert(dto);
         //写日志
@@ -1051,5 +1068,62 @@ public class HouseService {
             throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
         }
         return houseDao.getUnitNamesByBuildingId(request.getBuildingId());
+    }
+    /**
+     * 补全确实楼层
+     */
+    private boolean AddNotExistsBuildingFloor(BuildingPo buildingPo ,List<String> floor) {
+
+        List<String> floorPos = buildingFloorDao.getSimpleByBuildingId(buildingPo.getBuildingID());
+        List<String> notExistsFloors = new ArrayList<>();
+        for (String f : floor) {
+            if (!floorPos.contains(f)) {
+                notExistsFloors.add(f);
+            }
+        }
+        if (CollectionUtils.isEmpty(notExistsFloors)) {
+            return true;
+        }
+        List<BuildingMappingFloor> floorMapping = buildingFloorDao.getMappingFloorByList(notExistsFloors);
+
+
+        EnumItemCriteria enumItemCriteria=new EnumItemCriteria();
+        enumItemCriteria.setPageIndex(1);
+        enumItemCriteria.setPageSize(10);
+        enumItemCriteria.setEnumId(4);
+        List<EnumItemPo> enumItemPos= enumItemDao.searchByCriteria(enumItemCriteria);
+        Integer propertyUsage=203;
+        Integer estateBusinessType=381;
+        if(!CollectionUtils.isEmpty(enumItemPos))
+        {
+            propertyUsage=enumItemPos.stream().filter(x-> "住宅".equals(x.getItemName())).findFirst().get().itemID;
+        }
+        enumItemCriteria.setEnumId(36);
+        enumItemPos= enumItemDao.searchByCriteria(enumItemCriteria);
+        if(!CollectionUtils.isEmpty(enumItemPos))
+        {
+            estateBusinessType=enumItemPos.stream().filter(x-> "住宅".equals(x.getItemName())).findFirst().get().itemID;
+        }
+        for (String s : notExistsFloors) {
+            BuildingFloorPo buildingFloorPo = new BuildingFloorPo();
+            BeanUtils.copyProperties(buildingPo, buildingFloorPo);
+            //3)物业用途、房号默认取栋座，划盘用途默认住宅
+            if (buildingPo.getPropertyUsages() != null) {
+                buildingFloorPo.setPropertyUsage(buildingPo.getPropertyUsages().stream().findFirst().get().itemID);
+            } else {
+                buildingFloorPo.setPropertyUsage(propertyUsage);
+            }
+            //划盘用途默认住宅
+            buildingFloorPo.setEstateBusinessType(estateBusinessType);
+            buildingFloorPo.setFloorName(s);
+            List<BuildingMappingFloor> tempMapping = floorMapping.stream().filter(x -> x.FloorName.equals(s)).collect(Collectors.toList());
+            if (!CollectionUtils.isEmpty(tempMapping)) {
+                buildingFloorPo.setMappingFloorID(tempMapping.get(0).getMappingFloorID());
+            }
+            buildingFloorDao.insert(buildingFloorPo);
+            operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildingFloor, OpertionTypeEnum.Add,
+                    String.format("补全栋座楼层:栋座ID %s 楼层名称 %s", buildingPo.getBuildingID(), s));
+        }
+        return true;
     }
 }

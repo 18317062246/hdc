@@ -23,6 +23,7 @@ import com.alibaba.druid.spring.boot.autoconfigure.DruidDataSourceAutoConfigure;
 @EnableDubbo
 public class ServiceApplication {
 	public static void main(String[] args) {
+
 		SpringApplication.run(ServiceApplication.class, args);
 	}
 

@@ -2,6 +2,7 @@ package com.centaline.hdc.service.dao.estate;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.centaline.hdc.entity.po.baseInfo.AuthorizedUserPo;
+import com.centaline.hdc.entity.po.building.BuildingMappingFloor;
 import com.centaline.hdc.entity.po.house.UpdateBuildingAndFloorByHouseAPlusIdPo;
 import com.centaline.hdc.service.utils.AuthUserUtils;
 import com.centaline.hdc.entity.po.building.BuildingFloorPo;
@@ -74,6 +75,14 @@ public class BuildingFloorDao implements IBaseDao<BuildingFloorPo, Integer> {
         return buildingFloorMapper.getByBuildingId(integer);
     }
 
+
+    public List<String> getSimpleByBuildingId(Long integer){
+        return buildingFloorMapper.getSimpleByBuildingId(integer);
+    }
+
+    public  List<BuildingMappingFloor> getMappingFloorByList(List<String> floorNames){
+        return buildingFloorMapper.getMappingFloorByList(floorNames);
+    }
     public Integer getByBuildingIdCount(Long integer) {
         return buildingFloorMapper.getByBuildingIdCount(integer);
     }
