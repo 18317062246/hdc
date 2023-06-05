@@ -151,9 +151,9 @@ public class GenerateHousePo implements Serializable {
     /**
      * 跳过以下房号
      **/
-    public List<Integer> excludeRoomNumber;
+    public Integer excludeRoomNumber;
     /**
      * 跳过以下楼层
      **/
-    public List<Integer> excludeFloorNumber;
+    public Integer excludeFloorNumber;
 }

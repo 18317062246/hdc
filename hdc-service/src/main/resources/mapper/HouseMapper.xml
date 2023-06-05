@@ -270,6 +270,12 @@
         <if test="buildingID!=null">
         @BuildingID = #{buildingID},
         </if>
+        <if test="excludeRoomNumber!=null">
+        @ExcludeRoomNumber = #{excludeRoomNumber},
+        </if>
+        <if test="excludeFloorNumber!=null">
+        @ExcludeFloorNumber = #{excludeFloorNumber},
+        </if>
         <if test="isNewHouse!=null">
         @IsNewHouse = #{isNewHouse},
         </if>
