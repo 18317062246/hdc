@@ -524,7 +524,7 @@
 
                         // 数据过滤 只显示幼儿园、小学、中学
                         this.schoolTypes =  resultArry.filter(item => {
-                            return item.itemName === '幼儿园' || item.itemName === '小学'|| item.itemName === '初中'
+                            return item.itemName === '幼儿园' || item.itemName === '小学' || item.itemName === '初中' || item.itemName === '中小学'
                         })
                     }
                 ).catch(
