@@ -180,8 +180,8 @@ public class HouseDubboService implements IHouseDubboService {
      * 根据栋座获取简单的房间信息
      */
     @Override
-    public DataResult<GetSimpleHouseResponse> getAllHouseSimpleByBuildingId(GetAllSimpleHouseByBuildingIdRequest request)
+    public DataResult<GetSimpleHouseResponse> getAllSimpleHouseByBuildingId(GetAllSimpleHouseByBuildingIdRequest request)
     {
-        return DataResult.Success(houseService.getAllHouseSimpleByBuildingId(request));
+        return DataResult.Success(houseService.getAllSimpleHouseByBuildingId(request));
     }
 }

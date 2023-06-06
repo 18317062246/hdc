@@ -1160,7 +1160,7 @@ public class HouseService {
         return true;
     }
 
-    public GetSimpleHouseResponse getAllHouseSimpleByBuildingId(GetAllSimpleHouseByBuildingIdRequest request) {
+    public GetSimpleHouseResponse getAllSimpleHouseByBuildingId(GetAllSimpleHouseByBuildingIdRequest request) {
         if(request.getBuildingID()==null)
         {
             throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());

@@ -28,7 +28,7 @@ public class BuildingController {
     public void addEstate() {
         GetAllSimpleHouseByBuildingIdRequest request=new GetAllSimpleHouseByBuildingIdRequest();
         request.setBuildingID(42469l);
-        DataResult<GetSimpleHouseResponse> result= iHouseDubboService.getAllHouseSimpleByBuildingId(request);
+        DataResult<GetSimpleHouseResponse> result= iHouseDubboService.getAllSimpleHouseByBuildingId(request);
         if(result.getResult()!=null)
         {
             GetSimpleHouseResponse response=   result.getResult();

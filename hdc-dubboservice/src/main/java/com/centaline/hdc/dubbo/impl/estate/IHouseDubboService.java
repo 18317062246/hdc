@@ -112,6 +112,6 @@ public interface IHouseDubboService {
     /**
      * 根据栋座ID 获取简单的房间信息
      */
-    DataResult<GetSimpleHouseResponse> getAllHouseSimpleByBuildingId(GetAllSimpleHouseByBuildingIdRequest request);
+    DataResult<GetSimpleHouseResponse> getAllSimpleHouseByBuildingId(GetAllSimpleHouseByBuildingIdRequest request);
 
 }
