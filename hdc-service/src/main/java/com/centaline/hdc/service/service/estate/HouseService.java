@@ -4,8 +4,10 @@ import com.centaline.aplus.property.PropertyDataResult;
 import com.centaline.aplus.property.command.property.PropertyHouseMergeRpcCmd;
 import com.centaline.aplus.property.service.PropertyCommandService;
 import com.centaline.hdc.entity.dto.request.house.*;
+import com.centaline.hdc.entity.dto.response.house.GetSimpleHouseResponse;
 import com.centaline.hdc.entity.po.building.BuildingMappingFloor;
 import com.centaline.hdc.entity.po.house.*;
+import com.centaline.hdc.entity.po.operationLog.CCAIUpdateLog;
 import com.centaline.hdc.service.config.ServiceAppConfig;
 import com.centaline.hdc.service.dao.baseInfo.CCAIUpdateDao;
 import com.centaline.hdc.service.dao.baseInfo.EnumItemDao;
@@ -249,14 +251,14 @@ public class HouseService {
         try {
 
             //补全缺失楼层
-            List<String> floorExists=new ArrayList<>();
-            for (Integer f=request.getModel().getFloorFrom();f<=request.getModel().getFloorTo();f++) {
+            List<String> floorExists = new ArrayList<>();
+            for (Integer f = request.getModel().getFloorFrom(); f <= request.getModel().getFloorTo(); f++) {
                 //排除跳过的楼层
                 if (request.getModel().excludeFloorNumber == null || f.toString().indexOf(request.getModel().excludeFloorNumber.toString()) < 0) {
                     floorExists.add(f.toString());
                 }
             }
-            AddNotExistsBuildingFloor(building,floorExists);
+            AddNotExistsBuildingFloor(building, floorExists);
 
             List<Integer> result = houseDao.batchGenerateHouse(dto);
         } catch (Exception ex) {
@@ -513,7 +515,7 @@ public class HouseService {
                 UniqueHouseNoCriteria uniqueHouseRightName = new UniqueHouseNoCriteria();
                 uniqueHouseRightName.setBuildingID(building.getBuildingID());
                 uniqueHouseRightName.setIncludedHouseRightNames(new ArrayList<>());
-                String[] houseRightNameArray= dto.getHouseRightName().split(",");
+                String[] houseRightNameArray = dto.getHouseRightName().split(",");
                 uniqueHouseRightName.setIncludedHouseRightNames(Arrays.asList(houseRightNameArray));
                 uniqueHouseRightName.setUnitName(dto.getUnitName());
 
@@ -538,9 +540,9 @@ public class HouseService {
         }
 
         //补全缺失楼层
-        List<String> floorExists=new ArrayList<>();
+        List<String> floorExists = new ArrayList<>();
         floorExists.add(request.getModel().getFloorName());
-        AddNotExistsBuildingFloor(building,floorExists);
+        AddNotExistsBuildingFloor(building, floorExists);
 
         HousePo result = houseDao.insert(dto);
         //写日志
@@ -734,7 +736,6 @@ public class HouseService {
         if (estate == null) {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
-
 
 
         PropertyHouseMergeRpcCmd propertyHouseMergeRpcCmd = new PropertyHouseMergeRpcCmd();
@@ -1069,10 +1070,11 @@ public class HouseService {
         }
         return houseDao.getUnitNamesByBuildingId(request.getBuildingId());
     }
+
     /**
      * 补全确实楼层
      */
-    private boolean AddNotExistsBuildingFloor(BuildingPo buildingPo ,List<String> floor) {
+    private boolean AddNotExistsBuildingFloor(BuildingPo buildingPo, List<String> floor) {
 
         List<String> floorPos = buildingFloorDao.getSimpleByBuildingId(buildingPo.getBuildingID());
         List<String> notExistsFloors = new ArrayList<>();
@@ -1087,22 +1089,20 @@ public class HouseService {
         List<BuildingMappingFloor> floorMapping = buildingFloorDao.getMappingFloorByList(notExistsFloors);
 
 
-        EnumItemCriteria enumItemCriteria=new EnumItemCriteria();
+        EnumItemCriteria enumItemCriteria = new EnumItemCriteria();
         enumItemCriteria.setPageIndex(1);
         enumItemCriteria.setPageSize(10);
         enumItemCriteria.setEnumId(4);
-        List<EnumItemPo> enumItemPos= enumItemDao.searchByCriteria(enumItemCriteria);
-        Integer propertyUsage=203;
-        Integer estateBusinessType=381;
-        if(!CollectionUtils.isEmpty(enumItemPos))
-        {
-            propertyUsage=enumItemPos.stream().filter(x-> "住宅".equals(x.getItemName())).findFirst().get().itemID;
+        List<EnumItemPo> enumItemPos = enumItemDao.searchByCriteria(enumItemCriteria);
+        Integer propertyUsage = 203;
+        Integer estateBusinessType = 381;
+        if (!CollectionUtils.isEmpty(enumItemPos)) {
+            propertyUsage = enumItemPos.stream().filter(x -> "住宅".equals(x.getItemName())).findFirst().get().itemID;
         }
         enumItemCriteria.setEnumId(36);
-        enumItemPos= enumItemDao.searchByCriteria(enumItemCriteria);
-        if(!CollectionUtils.isEmpty(enumItemPos))
-        {
-            estateBusinessType=enumItemPos.stream().filter(x-> "住宅".equals(x.getItemName())).findFirst().get().itemID;
+        enumItemPos = enumItemDao.searchByCriteria(enumItemCriteria);
+        if (!CollectionUtils.isEmpty(enumItemPos)) {
+            estateBusinessType = enumItemPos.stream().filter(x -> "住宅".equals(x.getItemName())).findFirst().get().itemID;
         }
         for (String s : notExistsFloors) {
             BuildingFloorPo buildingFloorPo = new BuildingFloorPo();
@@ -1125,5 +1125,50 @@ public class HouseService {
                     String.format("补全栋座楼层:栋座ID %s 楼层名称 %s", buildingPo.getBuildingID(), s));
         }
         return true;
+    }
+
+    public Boolean batchUpdateHouseRoomNo(BatchUpdateHouseRoomNoRequest request) {
+        if (request.getBuildingID() == null || CollectionUtils.isEmpty(request.getRoomNoPos())) {
+            throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
+        }
+        List<SimpleHousePo> housePos = houseDao.getSimpleHouseByBuildingId(request.getBuildingID());
+        List<SimpleHousePo> updateInfos = new ArrayList<>();
+        List<SimpleHousePo> oldInfos = new ArrayList<>();
+        for (SimpleHousePo s : housePos) {
+            SimpleHousePo temp = request.getRoomNoPos().stream().filter(x -> x.houseID.equals(s.houseID)).findFirst().get();
+            if (temp.getHouseRightName() == null) {
+                temp.setHouseRightName("");
+            }
+            if (!temp.getRoomNo().equals(s.getRoomNo()) || !temp.getHouseRightName().equals(s.getHouseRightName())) {
+                updateInfos.add(temp);
+                oldInfos.add(s);
+            }
+        }
+        BuildingPo building = buildingDao.getById(request.getBuildingID());
+        EstatePo estate = estateDao.getById(building.getEstateID());
+        houseDao.batchUpdateHouseRoomNo(updateInfos);
+        List<String> logList = new ArrayList<>();
+        updateInfos.forEach(x -> {
+            SimpleHousePo housePo = housePos.stream().filter(y -> y.getHouseID().equals(x.getHouseID())).findFirst().get();
+            String logDetail = String.format("【批量编辑】【房号产证名】由{%s}改成{%s},【房间号】由{%s}改成{%s},%s,%s",
+                    housePo.getHouseRightName(), x.getHouseRightName(), housePo.getRoomNo(), x.getRoomNo(), estate.getEstateName(), building.getBuildingName());
+            logList.add(logDetail);
+        });
+
+        ccaiUpdateDao.addHouseRoomChange(updateInfos, oldInfos, estate, building);
+        operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Change, logList);
+        return true;
+    }
+
+    public GetSimpleHouseResponse getHouseSimpleByBuildingId(GetAllSimpleHouseByBuildingIdRequest request) {
+        if(request.getBuildingID()==null)
+        {
+            throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
+        }
+        GetSimpleHouseResponse response = new GetSimpleHouseResponse();
+        response.setBuildingID(request.getBuildingID());
+        List<SimpleHousePo> housePos = houseDao.getSimpleHouseByBuildingId(request.getBuildingID());
+        response.setRoomNoPos(housePos);
+        return response;
     }
 }

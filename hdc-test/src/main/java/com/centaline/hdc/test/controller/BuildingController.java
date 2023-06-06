@@ -2,6 +2,11 @@ package com.centaline.hdc.test.controller;
 
 import com.centaline.hdc.apidubbo.entity.Constants;
 import com.centaline.hdc.dubbo.impl.estate.IBuildingDubboService;
+import com.centaline.hdc.dubbo.impl.estate.IHouseDubboService;
+import com.centaline.hdc.entity.dto.DataResult;
+import com.centaline.hdc.entity.dto.request.house.BatchUpdateHouseRoomNoRequest;
+import com.centaline.hdc.entity.dto.request.house.GetAllSimpleHouseByBuildingIdRequest;
+import com.centaline.hdc.entity.dto.response.house.GetSimpleHouseResponse;
 import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,10 +20,27 @@ public class BuildingController {
     @DubboReference(interfaceClass = IBuildingDubboService.class, registry = Constants.DUBBO_HDC)
     private IBuildingDubboService iBuildingDubboService;
 
+    @DubboReference(interfaceClass = IHouseDubboService.class, registry = Constants.DUBBO_HDC)
+    private IHouseDubboService iHouseDubboService;
 
 
     @RequestMapping("/updateBuildingCompleteYear")
     public void addEstate() {
+        GetAllSimpleHouseByBuildingIdRequest request=new GetAllSimpleHouseByBuildingIdRequest();
+        request.setBuildingID(42469l);
+        DataResult<GetSimpleHouseResponse> result= iHouseDubboService.getHouseSimpleByBuildingId(request);
+        if(result.getResult()!=null)
+        {
+            GetSimpleHouseResponse response=   result.getResult();
+            response.getRoomNoPos().get(0).setRoomNo("ffff");
+            response.getRoomNoPos().get(1).setHouseRightName("eee");
+            BatchUpdateHouseRoomNoRequest batchUpdateHouseRoomNoRequest=new BatchUpdateHouseRoomNoRequest();
+            batchUpdateHouseRoomNoRequest.setBuildingID(request.getBuildingID());
+            batchUpdateHouseRoomNoRequest.setRoomNoPos(response.getRoomNoPos());
+            DataResult<Boolean> rsd=   iHouseDubboService.batchUpdateHouseRoomNo(batchUpdateHouseRoomNoRequest);
+            System.out.println(rsd.getResult());
+
+        }
 //        UpdateBuildingCompleteYearRequest request=new UpdateBuildingCompleteYearRequest();
 //        request.setBuildingIds(new ArrayList<>());
 //        request.getBuildingIds().add(283919l);

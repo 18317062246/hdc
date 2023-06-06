@@ -1,6 +1,7 @@
 package com.centaline.hdc.service.dubbo.estate;
 
 import com.centaline.hdc.entity.dto.request.house.*;
+import com.centaline.hdc.entity.dto.response.house.GetSimpleHouseResponse;
 import com.github.pagehelper.PageInfo;
 import com.centaline.hdc.dubbo.impl.estate.IHouseDubboService;
 import com.centaline.hdc.entity.dto.DataResult;
@@ -165,5 +166,22 @@ public class HouseDubboService implements IHouseDubboService {
     @Override
     public DataResult<List<String>> getUnitNamesByBuildingId(GetUnitNamesByBuildingIdRequest request) {
         return DataResult.Success(houseService.getUnitNamesByBuildingId(request));
+    }
+
+
+    /**
+     * 批量修改房间号
+     */
+    @Override
+    public DataResult<Boolean> batchUpdateHouseRoomNo(BatchUpdateHouseRoomNoRequest request) {
+        return DataResult.Success(houseService.batchUpdateHouseRoomNo(request));
+    }
+    /**
+     * 根据栋座获取简单的房间信息
+     */
+    @Override
+    public DataResult<GetSimpleHouseResponse> getHouseSimpleByBuildingId(GetAllSimpleHouseByBuildingIdRequest request)
+    {
+        return DataResult.Success(houseService.getHouseSimpleByBuildingId(request));
     }
 }

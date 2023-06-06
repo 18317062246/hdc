@@ -1,0 +1,26 @@
+package com.centaline.hdc.entity.po.house;
+
+import com.centaline.hdc.entity.constants.Compare;
+import lombok.Data;
+
+/**
+ *批量修改房间名称
+ **/
+@Data
+public class SimpleHousePo {
+    /**
+     * 房源id
+     **/
+    public Long houseID;
+    /**
+     * 房间号
+     **/
+    @Compare("房间号")
+    public String roomNo;
+
+    /**
+     * 房号产证名
+     **/
+    @Compare("房号产证名")
+    public String houseRightName;
+}
