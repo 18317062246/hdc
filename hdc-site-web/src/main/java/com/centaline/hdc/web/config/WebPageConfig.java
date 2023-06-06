@@ -8,5 +8,6 @@ public class WebPageConfig {
     @Value("${hdc.keyBoxState}")
     public Boolean keyBoxState;
 
-
+    @Value("${hdc.max.property.details}")
+    public String MAX_PROPERTY_DETAILS_URL;
 }
