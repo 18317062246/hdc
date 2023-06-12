@@ -192,3 +192,7 @@ html, body {
 .el-input-group__append, .el-input-group__prepend {
 	padding: 0 5px;
 }
+
+.el-table__body tr.current-row>td.el-table__cell {
+	background-color: #bfd1e6;
+}

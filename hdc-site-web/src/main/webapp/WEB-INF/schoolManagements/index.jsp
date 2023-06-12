@@ -76,11 +76,9 @@
                         </div>
                         <!-- 下方表格 -->
                         <div class="app-main-middle">
-                            <el-table :data="logTableData" stripe style="width: 100%" size="mini"
-                                      @selection-change="handleSelectionChange"
+                            <el-table :data="logTableData" style="width: 100%" size="mini"
                                       v-loading="schoolLoading"
                                       highlight-current-row
-                                      @current-change="handleTableChange"
                                       ref="registTable">
                                 <el-table-column type="selection" width="55" align="center"> </el-table-column>
                                 <el-table-column prop="schoolID" label="schoolID" v-if="false"></el-table-column>
@@ -192,12 +190,8 @@
                                 <el-row>
                                     <el-col :span="24">
                                         <el-form-item label="特色标签">
-                                            <el-checkbox-group>
-<%--                                                <el-checkbox v-for="feature in featureLabeled" :label="feature":key="feature">--%>
-<%--                                                    {{feature}}--%>
-<%--                                                </el-checkbox>--%>
-                                                <el-checkbox label="复选框 A">复选框</el-checkbox>
-                                                <el-checkbox label="复选框 B">复选框</el-checkbox>
+                                            <el-checkbox-group v-model="schoolDetailForm.featureLabel">
+                                                <el-checkbox disabled v-for="feature in featureLabeled" :label="feature" :key="feature">{{feature}}</el-checkbox>
                                             </el-checkbox-group>
                                         </el-form-item>
                                     </el-col>
@@ -281,31 +275,31 @@
                                 <el-row>
                                     <el-col :span="24">
                                         <el-form-item label="对应小区">
-<%--                                            <el-select--%>
-<%--                                                    v-model="textarea"--%>
-<%--                                                    multiple--%>
-<%--                                                    filterable--%>
-<%--                                                    placeholder=""--%>
-<%--                                                    remote--%>
-<%--                                                    reserve-keyword--%>
-<%--                                                    :remote-method="remoteEstateMethod"--%>
-<%--                                                    :disabled="true"--%>
-<%--                                                    :loading="loading" style="width: 100%;display: block;">--%>
-<%--                                                <el-option--%>
-<%--                                                        v-for="estate in estateOptions"--%>
-<%--                                                        :key="estate.estateID"--%>
-<%--                                                        :label="estate.estateName"--%>
-<%--                                                        :value="estate.estateID">--%>
-<%--                                                </el-option>--%>
-<%--                                            </el-select>--%>
+                                            <el-tag style="margin-right: 10px"
+                                                    :key="tag"
+                                                    v-for="tag in estateNames">
+                                                {{tag}}
+                                            </el-tag>
+
                                         </el-form-item>
                                     </el-col>
                                 </el-row>
                                 <el-row>
-                                    <el-col :span="24">
-                                        <el-form-item label="学校图片">
-                                        </el-form-item>
-                                    </el-col>
+                                    <el-form-item label="学校图片">
+                                        <el-col :span="24"
+                                                class="indexList_box"
+                                                v-for="(item,index) in schoolDetailForm.schoolImages"
+                                                :key="item.imageID"
+                                                :class="{ lastLine: (index + 1) % 5 == 0 }">
+                                                <div style="position: relative">
+                                                    <img class="up_shadow" v-if="item.isDefault" src="/static/img/cover.png"/>
+                                                    <el-image style="width: 100%; height: 180px"
+                                                              :src="item.imagePath"
+                                                              :preview-src-list="srcList">
+                                                    </el-image>
+                                                </div>
+                                        </el-col>
+                                    </el-form-item>
                                 </el-row>
                             </el-form>
                         </el-dialog>
@@ -368,9 +362,10 @@
         el: '#app',
         data() {
             return {
+                estateNames: [],
+                srcList: [],
+                featureLabeled: ['九年一贯','十二年一贯','完全初中','大学区'],
                 schoolDetailVisible: false,
-                loading:false,
-                currentRow: null,
                 currentPage: 1,  // 当前页码
                 pageSize: 20,  // 每页显示的行数
                 toCurrentPage: 1,  // 去往哪一页
@@ -388,12 +383,11 @@
                 zsjzDialog:false,
                 zsjzDialogTitle:"",
                 zsjzData:[],
-                schoolID:'',//
+                schoolID:'',
                 admissionID:'',
                 fileList:[],
                 verifyPermissions: ${verifyPermissions},
                 schoolLoading: true,
-                estateOptions:[],
                 schoolDetailForm: {
                     schoolID:'',
                     schoolName:'',
@@ -409,16 +403,15 @@
                     sequence:'',
                     recommendLabel:'',
                     featureLabel: '',
-                    featureLabeled: ['九年一贯','十二年一贯','完全初中','大学区'],
                     schoolInfo:'',
                     headMasterInfo:'',
                     teachersInfo:'',
                     awardsInfo:'',
                     schoolFeature:'',
                     trafficInfo:'',
-                    facilitiesInfo: '',
+                    facilitiesInfo:'',
                     enrollmentTel:'',
-                    schoolImgs:[],
+                    schoolImages: []
                 }
             }
         },
@@ -433,12 +426,59 @@
 
         methods: {
 
-            getSchoolDetail(schoolID) {
+            getSchoolImageBySchoolId(schoolID) {
+                let datas = {
+                    schoolID: schoolID
+                }
+                const url = '/school/getSchoolImageBySchoolId';
+                return new Promise((resolve, reject) => {
+                    axios.post(url, datas).then(
+                        response => {
+                            let data = response.data;
+                            if (data.resultNo == 0) {
+                                const result = response.data.result;
+                                this.schoolDetailForm.schoolImages = result;
+                                if(result.length > 0) {
+                                    this.srcList = [];
+                                    result.forEach((item,index) =>{
+                                        this.srcList.push(item.imagePath);
+                                    })
+                                }
+                            }else{
+                                this.$message.error(data.message);
+                            }
+                        }
+                    ).catch(
+                        response => {}
+                    )
+                    resolve()
+                })
+            },
+            getEstate(datas) {
+                const url = '/school/getEstateBySchoolId';
+                return new Promise((resolve, reject) => {
+                    axios.post(url, datas).then(
+                        response => {
+                            const result = response.data.result;
+                            this.estateNames = [];
+                            for (let i = 0; i < result.length; i++) {
+                                this.estateNames.push(result[i].estateName)
+                            }
+                        }
+                    ).catch(
+                        response => {}
+                    )
+                    resolve()
+                })
+            },
+
+            async getSchoolDetail(schoolID) {
                 let datas = {
                     schoolId: schoolID
                 }
+                await this.getEstate(datas);
+                await this.getSchoolImageBySchoolId(schoolID);
                 this.schoolDetailVisible = true;
-                // 发ajax请求，用以获取数据
                 const url = '/school/getSchoolById';
                 axios.post(url, datas).then(
                     response => {
@@ -454,42 +494,8 @@
                 ).catch(
                     response => {
                         this.$message.error('接口请求失败');
-                    },
-                );
-
-            },
-
-            handleTableChange(val) {
-                this.currentRow = val;
-            },
-
-            //小区楼盘信息下拉使用，只显示20条
-            remoteEstateMethod(query) {
-                if (query !== '') {
-                    let datas = {
-                        estateName: query.trim(),
-                        pageIndex: 1,
-                        pageSize: 20
                     }
-                    // 发ajax请求，用以获取数据
-                    const url = '/estatemanage/searchEstate';
-                    axios.post(url, datas).then(
-                        response => {
-                            const data = response.data;
-                            if (data.resultNo == 0){
-                                this.estateOptions = data.result.list;
-                            } else {
-                                this.$message.error(data.message);
-                            }
-                        }
-                    ).catch(
-                        response => {
-                            this.$message.error('请求失败');
-                        },
-                    );
-                } else {
-                    this.estateOptions = [];
-                }
+                )
             },
 
             output(){
@@ -666,9 +672,7 @@
                 this.zsjzDialog = true;
                 this.schoolID = data.schoolID;
             },
-            handleSelectionChange(val) {
-                this.multipleSelection = val;
-            },
+
             del(){
                 if(0 < this.$refs.registTable.selection.length){
                     this.deletes = true;
@@ -815,7 +819,6 @@
                 axios.post(url, datas1).then(
                     response => {
                         let resultArry = response.data.result;
-
                         // 数据过滤 只显示幼儿园、小学、中学
                         this.schoolTypes =  resultArry.filter(item => {
                             return item.itemName === '幼儿园' || item.itemName === '小学' || item.itemName === '初中' || item.itemName === '中小学'

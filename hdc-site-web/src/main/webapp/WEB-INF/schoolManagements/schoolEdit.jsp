@@ -342,7 +342,7 @@
                                             </div>
                                         </c:if>
                                         <div style="position: absolute; bottom: 0px; right: 0px;" class="view_image" >
-                                            <img style="width: 100%;" src="http://10.7.19.31:8013/Resource/img/look.png" onclick="previewImg(this)">
+                                            <img style="width: 100%;" src="/static/img/look.png" onclick="previewImg(this)">
                                         </div>
                                         <div style="position: absolute; top: 0px; right: 0px;" class="close_image">
                                             <i class="el-icon-close"></i>
@@ -752,7 +752,7 @@
                 '                                         <button type="button" class="fmt" style="margin-top: 50%;margin-left: 36%;">设为封面</button>\n' +
                 '                                    </div>\n' +
                 '                                    <div style="position: absolute; bottom: 0px; right: 0px;" class="view_image" >\n' +
-                '                                        <img style="width: 100%;" src="http://10.7.19.31:8013/Resource/img/look.png" onclick="previewImg(this)">\n' +
+                '                                        <img style="width: 100%;" src="/static/img/look.png" onclick="previewImg(this)">\n' +
                 '                                    </div>\n' +
                 '                                    <div style="position: absolute; top: 0px; right: 0px;" class="close_image">\n' +
                 '                                        <i class="el-icon-close"></i>\n' +
@@ -768,7 +768,7 @@
                 '                                        <img style="width: 100%;" src="/static/img/cover.png">\n' +
                 '                                    </div>\n' +
                 '                                    <div style="position: absolute; bottom: 0px; right: 0px;" class="view_image" >\n' +
-                '                                        <img style="width: 100%;" src="http://10.7.19.31:8013/Resource/img/look.png" onclick="previewImg(this)">\n' +
+                '                                        <img style="width: 100%;" src="/static/img/look.png" onclick="previewImg(this)">\n' +
                 '                                    </div>\n' +
                 '                                    <div style="position: absolute; top: 0px; right: 0px;" class="close_image">\n' +
                 '                                        <i class="el-icon-close"></i>\n' +
