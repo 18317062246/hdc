@@ -124,6 +124,14 @@ a {
 	width: calc((100% - 160px)/5);
 }
 
+.indexList_box_school{
+	border-radius: 2px;
+	margin-bottom: 16px;
+	margin-right: 35px;
+	background-color: #fff;
+	width: calc((100% - 160px)/4);
+}
+
 .lastLine{
 	margin-right: 0 !important;
 }
@@ -194,5 +202,5 @@ html, body {
 }
 
 .el-table__body tr.current-row>td.el-table__cell {
-	background-color: #bfd1e6;
+	background-color: #fef0f0;
 }

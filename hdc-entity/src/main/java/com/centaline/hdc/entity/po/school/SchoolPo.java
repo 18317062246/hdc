@@ -202,4 +202,7 @@ public class SchoolPo implements Serializable {
      * 招生分数
      **/
     public String enrollmentScore;
+
+
+    public String[] estateNames;
 }

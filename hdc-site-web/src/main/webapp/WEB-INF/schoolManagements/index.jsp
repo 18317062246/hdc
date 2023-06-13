@@ -277,7 +277,7 @@
                                         <el-form-item label="对应小区">
                                             <el-tag style="margin-right: 10px"
                                                     :key="tag"
-                                                    v-for="tag in estateNames">
+                                                    v-for="tag in schoolDetailForm.estateNames">
                                                 {{tag}}
                                             </el-tag>
 
@@ -287,10 +287,10 @@
                                 <el-row>
                                     <el-form-item label="学校图片">
                                         <el-col :span="24"
-                                                class="indexList_box"
+                                                class="indexList_box_school"
                                                 v-for="(item,index) in schoolDetailForm.schoolImages"
                                                 :key="item.imageID"
-                                                :class="{ lastLine: (index + 1) % 5 == 0 }">
+                                                :class="{ lastLine: (index + 1) % 4 == 0 }">
                                                 <div style="position: relative">
                                                     <img class="up_shadow" v-if="item.isDefault" src="/static/img/cover.png"/>
                                                     <el-image style="width: 100%; height: 180px"
@@ -362,7 +362,6 @@
         el: '#app',
         data() {
             return {
-                estateNames: [],
                 srcList: [],
                 featureLabeled: ['九年一贯','十二年一贯','完全初中','大学区'],
                 schoolDetailVisible: false,
@@ -389,6 +388,7 @@
                 verifyPermissions: ${verifyPermissions},
                 schoolLoading: true,
                 schoolDetailForm: {
+                    estateNames: [],
                     schoolID:'',
                     schoolName:'',
                     schoolShortName:'',
@@ -426,58 +426,10 @@
 
         methods: {
 
-            getSchoolImageBySchoolId(schoolID) {
-                let datas = {
-                    schoolID: schoolID
-                }
-                const url = '/school/getSchoolImageBySchoolId';
-                return new Promise((resolve, reject) => {
-                    axios.post(url, datas).then(
-                        response => {
-                            let data = response.data;
-                            if (data.resultNo == 0) {
-                                const result = response.data.result;
-                                this.schoolDetailForm.schoolImages = result;
-                                if(result.length > 0) {
-                                    this.srcList = [];
-                                    result.forEach((item,index) =>{
-                                        this.srcList.push(item.imagePath);
-                                    })
-                                }
-                            }else{
-                                this.$message.error(data.message);
-                            }
-                        }
-                    ).catch(
-                        response => {}
-                    )
-                    resolve()
-                })
-            },
-            getEstate(datas) {
-                const url = '/school/getEstateBySchoolId';
-                return new Promise((resolve, reject) => {
-                    axios.post(url, datas).then(
-                        response => {
-                            const result = response.data.result;
-                            this.estateNames = [];
-                            for (let i = 0; i < result.length; i++) {
-                                this.estateNames.push(result[i].estateName)
-                            }
-                        }
-                    ).catch(
-                        response => {}
-                    )
-                    resolve()
-                })
-            },
-
-            async getSchoolDetail(schoolID) {
+             getSchoolDetail(schoolID) {
                 let datas = {
                     schoolId: schoolID
                 }
-                await this.getEstate(datas);
-                await this.getSchoolImageBySchoolId(schoolID);
                 this.schoolDetailVisible = true;
                 const url = '/school/getSchoolById';
                 axios.post(url, datas).then(
@@ -487,6 +439,14 @@
                             const result = response.data.result;
                             this.schoolDetailForm = result;
                             this.schoolDetailForm.featureLabel = result.featureLabel.split(",");
+                            let schoolImageList = result.schoolImgs;
+                            this.schoolDetailForm.schoolImages = schoolImageList;
+                            if(schoolImageList.length > 0) {
+                                this.srcList = [];
+                                schoolImageList.forEach((item,index) =>{
+                                    this.srcList.push(item.imagePath);
+                                })
+                            }
                         }else{
                             this.$message.error(data.message);
                         }
