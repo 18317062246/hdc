@@ -1144,6 +1144,10 @@ public class HouseService {
                 oldInfos.add(s);
             }
         }
+        //无修改 直接返回
+        if(CollectionUtils.isEmpty(oldInfos)){
+            return true;
+        }
         BuildingPo building = buildingDao.getById(request.getBuildingID());
         EstatePo estate = estateDao.getById(building.getEstateID());
         houseDao.batchUpdateHouseRoomNo(updateInfos);
