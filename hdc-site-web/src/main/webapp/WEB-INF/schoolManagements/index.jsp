@@ -438,7 +438,9 @@
                         if (data.resultNo == 0) {
                             const result = response.data.result;
                             this.schoolDetailForm = result;
-                            this.schoolDetailForm.featureLabel = result.featureLabel.split(",");
+                            if (result.featureLabel != null) {
+                                this.schoolDetailForm.featureLabel = result.featureLabel.split(",");
+                            }
                             let schoolImageList = result.schoolImgs;
                             this.schoolDetailForm.schoolImages = schoolImageList;
                             if(schoolImageList.length > 0) {
