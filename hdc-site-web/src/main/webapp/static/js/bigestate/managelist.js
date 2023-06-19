@@ -152,9 +152,9 @@ $(function () {
 
 		form.on("select(selectSearchStr)", function (data) {
 			var name = $(data.elem).find('option:selected').text()
-			$('#communityName').attr("placeholder", name)
+			$('#communityName').attr("placeholder","请输入"+ name)
 
-			if(name==="大盘名称"){
+			if(name==="大盘名"){
 				$('#communityName').css("display","none");
 				$('#communityNameDiv').css("display","block");
 			}

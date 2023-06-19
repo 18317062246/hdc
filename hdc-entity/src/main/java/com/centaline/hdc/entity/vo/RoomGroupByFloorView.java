@@ -18,4 +18,6 @@ public class RoomGroupByFloorView implements Serializable {
     private String floor;
 
 
+
+
 }

@@ -38,6 +38,14 @@ body .layui-layer-transferHtml .layui-layer-content {
     width: 110px;
 }
 
+.selects-div-middlelarge{
+    width: 130px;
+}
+
+.selects-div-middlelarge .layui-form-select{
+    width: 130px !important;
+}
+
 .selects-div-middle .layui-form-select{
     width: 110px !important;
 }

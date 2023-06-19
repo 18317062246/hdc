@@ -305,6 +305,7 @@ public class ConvertUtils {
             view.setZoneID(model.getZoneID());
             view.setGscopeID(model.getGscopeID());
             view.setCityID(model.getCityID());
+            view.setBusinessDistrictID(model.getBusinessDistrictID());
             view.setWebDistrictID(model.getBusinessDistrictID());
             view.setPropertyUsageObjects(model.getPropertyUsages());
             view.setParentEstateID(model.getParentEstateID());
@@ -599,6 +600,18 @@ public class ConvertUtils {
         }
         else {
             return false;
+        }
+    }
+
+    public static Integer StringToBoolInt(String str){
+        if(str==null){
+            return null;
+        }
+        if(str.equals("on")){
+            return  1;
+        }
+        else {
+            return 0;
         }
     }
 

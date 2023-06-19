@@ -12,6 +12,10 @@ public class RoomInfoView implements Serializable {
 
     private Integer column;
 
+    private Boolean isJump;
+
+    private String jumpUrl;
+
     private Long roomCode;
 
 

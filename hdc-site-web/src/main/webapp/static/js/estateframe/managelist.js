@@ -18,7 +18,20 @@ var newPagelist=function(obj){
             gscopeID = $("#selectGscope").val();
             var businessDistrictID=$("#selectWebDistrict").val();
 
-            var communityName = v.estateName;//$("#communityName").val();
+            var communityName
+            var detailAddress
+            var certName
+
+            var selectSearchStr = $('#selectSearchStr').val();
+            if (selectSearchStr === "estateName") {
+                communityName = v.estateName;//$("#communityName").val();
+            }
+            if (selectSearchStr === "detailAddress") {
+                detailAddress = $("#communityName").val();
+            }
+            if (selectSearchStr === "certName") {
+                certName = $("#communityName").val();
+            }
             var propertyUsageID = $("#selectPropertyUsage").val();
 
             var propertyUsages=[];
@@ -38,6 +51,8 @@ var newPagelist=function(obj){
                 "zoneID": zoneID,
                 "gscopeID": gscopeID,
                 "estateName": communityName,
+                "detailAddress": detailAddress,
+                "certName": certName,
                 "cityId": cityID,
                 "propertyUsageID": propertyUsageID,
                 "propertyUsages": propertyUsages,
@@ -50,13 +65,18 @@ var newPagelist=function(obj){
                 "schoolID": schoolID == null ? null : parseInt(schoolID)
             };
             var selectLock = $("#selectLock").val();
-            var selectLockType= $("#selectLockType").val();
             if(!!selectLock){
-                if(selectLockType==="estateLock"){
-                    request["isLock"]=selectLock;
+                if(selectLock==="1") {
+                    request["isLock"]=true;
                 }
-                if(selectLockType==="houseTypeImgLock"){
-                    request["isHouseTypeImgLock"]=selectLock;
+                if(selectLock==="2") {
+                    request["isLock"]=false;
+                }
+                if(selectLock==="3") {
+                    request["isHouseTypeImgLock"]=true;
+                }
+                if(selectLock==="4") {
+                    request["isHouseTypeImgLock"]=false;
                 }
             }
             return request;
@@ -175,6 +195,21 @@ $(function () {
         var form = layui.form;
         locationSelect2.listen()
         //locationSelect.listen()
+
+        form.on("select(selectSearchStr)", function (data) {
+            var name = $(data.elem).find('option:selected').text()
+            $('#communityName').attr("placeholder","请输入"+  name)
+            console.log('aaa',name)
+
+            if(name==="楼盘名"){
+                $('#communityName').css("display","none");
+                $('#communityNameDiv').css("display","block");
+            }
+            else{
+                $('#communityName').css("display","block");
+                $('#communityNameDiv').css("display","none");
+            }
+        });
     });
 })
 

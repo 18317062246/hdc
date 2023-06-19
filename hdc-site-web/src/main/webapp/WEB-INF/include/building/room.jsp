@@ -88,6 +88,7 @@
                                         <div id="btnLock" class="divButton-middle">锁定</div>
                                         <div id="btnUnlock"  class="divButton-middle">解锁</div>
                                         <div id="btnRoomDelete"  class="divButton-middle">删除</div>
+                                        <div id="btnBatchEdit"  class="divButton-large">批量编辑房号</div>
                                         <input type="text" name="tableContentInput" id="tableContentInput"  />
                                         <div buildingid={{= buildingid}} id="tableContentSearch">搜索</div>
                                     </div>
@@ -200,6 +201,32 @@
                                                 <span>（必填）</span>
                                                 <input style="width:166px !important;" type="text"  name="floor" id="floor" lay-verify="number" placeholder="" class="layui-input inputWidth inputSingleNumberVerify" />
                                             </div>
+                                           <div class="layui-inline inputWidth divBatch" style="display:none">
+                                                <p>起始楼层</p>
+                                                <span>（必填）</span>
+                                                <input style="width:166px !important;" type="text"  name="floorFrom"  id="floorFrom" placeholder="" class="layui-input inputWidth inputBatchNumberVerify" />
+                                            </div>
+                                            <div class="layui-inline inputWidth divBatch" style="display:none">
+                                                <p>结束楼层</p>
+                                                <span>（必填）</span>
+                                                <input style="width:166px !important;" type="text"  name="floorTo"  id="floorTo" placeholder="" class="layui-input inputWidth inputBatchNumberVerify" />
+                                            </div>
+                                            <div class="layui-inline inputWidth divBatch" style="display:none">
+                                                <p>跳过以下楼层</p>
+                                                <div class='skipDiv'>
+                                                    <input id="excludeFloorNumber" name="excludeFloorNumber" type="checkbox" name="" title="含4" lay-skin="primary" >
+                                                </div>
+                                            </div>
+
+                                            <div class="layui-inline inputWidth xzfj divSingle">
+                                                <p>朝向</p>
+                                                <select class="" name="direction" id="direction" lay-filter="direction"  >
+                                                    <option value="">朝向</option>
+                                                </select>
+                                            </div>
+
+                                        </div>
+                                        <div class="inputBox-two divBatch" style="display:none">
                                             <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>起始房间号</p>
                                                 <span>（必填）</span>
@@ -210,25 +237,11 @@
                                                 <span>（必填）</span>
                                                 <input style="width:166px !important;" type="text" name="roomNoTo"  id="roomNoTo" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify" />
                                             </div>
-
-                                            <div class="layui-inline inputWidth xzfj">
-                                                <p>朝向</p>
-                                                <select class="" name="direction" id="direction" lay-filter="direction"  >
-                                                    <option value="">朝向</option>
-                                                </select>
-                                            </div>
-
-                                        </div>
-                                        <div class="inputBox-two">
                                             <div class="layui-inline inputWidth divBatch" style="display:none">
-                                                <p>起始楼层</p>
-                                                <span>（必填）</span>
-                                                <input style="width:166px !important;" type="text"  name="floorFrom"  id="floorFrom" placeholder="" class="layui-input inputWidth inputBatchNumberVerify" />
-                                            </div>
-                                            <div class="layui-inline inputWidth divBatch" style="display:none">
-                                                <p>结束楼层</p>
-                                                <span>（必填）</span>
-                                                <input style="width:166px !important;" type="text"  name="floorTo"  id="floorTo" placeholder="" class="layui-input inputWidth inputBatchNumberVerify" />
+                                                <p>跳过以下房号</p>
+                                                <div class='skipDiv'>
+                                                    <input id="excludeRoomNumber" name="excludeRoomNumber" type="checkbox" name="" title="含4" lay-skin="primary" >
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="inputBox-two">
@@ -240,6 +253,12 @@
                                                 <p>实用面积</p>
                                                 <input style="width:166px !important;;" type="text" name="actualArea" id="actualArea"  placeholder="" class="layui-input inputWidth" />
                                             </div>
+                                            <div class="layui-inline inputWidth xzfj divBatch" style="display:none">
+                                                <p>朝向</p>
+                                                <select class="" name="directionBatch" id="directionBatch" lay-filter="directionBatch"  >
+                                                    <option value="">朝向</option>
+                                                </select>
+                                            </div>
                                             <div class="layui-inline inputWidth divSingle">
                                                 <p>房号产证名<span class="tag">(请以英文逗号间隔房号)</span></p>
                                                 <div id="houseRightNameHtml">
@@ -249,7 +268,7 @@
 
                                             </div>
                                         </div>
-                                        <div class="inputBox-three divSingle">
+                                        <div class="inputBox-four divSingle">
                                             <div class="layui-inline" id="RoomStyle">
                                                 <p class="marginTop10" style="width:50px;margin-top: 10px !important;">房型</p>
                                                 <input type="text" id="roomNumber" style="width:80px !important;margin-left:-5px !important;" name="roomNumber" placeholder="" class="layui-input roomInputStyle" />
@@ -391,4 +410,38 @@
                     </tr>
 
 
+</script>
+
+
+<script type="text/x-jquery-tmpl" class="batchEditRoomHtml">
+                            <form class="layui-form layui-form-pane batchEditRoomForm" action="" >
+                                <div class="batchEditRoomDiv">
+
+                                            <table  class="layui-table" id="batchEditRoomTable">
+                                                <thead><tr>
+                                                    <th class='roomNo'>房间号</th>
+                                                    <th class='houseRightName'>房号产证名</th>
+                                                    <th class='roomNo'>修改后房间号</th>
+                                                    <th class='houseRightName'>修改后房号产证名</th>
+                                                </tr></thead>
+                                                <tbody id="batchEditRoomTableBody">
+                                                </tbody>
+
+                                            </table>
+
+                                </div>
+                                <div  class="transferDown">
+                                    <div id="closeBtn" class="cancelAdd" lay-filter="closeBtn">重置</div>
+                                    <div id="saveBtn"  class="submitAdd" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
+                                </div>
+                            </form>
+</script>
+
+<script type="text/x-jquery-tmpl" id="batchEditRoomTableBodyTmpl" length="4">
+                <tr>
+                    <td class='roomNo' roomCode="{{= roomCode}}">{{= roomNo}}</td>
+                    <td class='houseRightName'>{{= houseRightName}}</td>
+                    <td class='roomNo'><input type="text" value='{{= roomNo}}' class="batchEditRoomTableBodyText"   /></td>
+                    <td class='houseRightName'><input type="text" value='{{= houseRightName}}' class="batchEditRoomTableBodyText"   /></td>
+                </tr>
 </script>
