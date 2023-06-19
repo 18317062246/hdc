@@ -82,7 +82,7 @@
                                       ref="registTable">
                                 <el-table-column type="selection" width="55" align="center"> </el-table-column>
                                 <el-table-column prop="schoolID" label="schoolID" v-if="false"></el-table-column>
-                                <el-table-column prop="schoolName" label="学校">
+                                <el-table-column prop="schoolName" label="学校" width="180">
                                     <template slot-scope="scope">
                                         <el-button type="text" size="mini" @click="getSchoolDetail(scope.row.schoolID)">
                                             {{scope.row.schoolName}}
