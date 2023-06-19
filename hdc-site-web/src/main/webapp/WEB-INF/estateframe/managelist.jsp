@@ -239,14 +239,18 @@
                     axios.post(url, datas).then(
                         response => {
                             const data = response.data;
-                            if (data.resultNo == 0) {
+                            if (data.resultNo === 0) {
+                                console.log('111',data)
                                 this.estateOptions = data.result.list;
                                 let results = this.estateOptions.filter(item=>{
-                                    if (item.estateName.indexOf(queryString) > -1) {
+                                    item.value = item.estateName;
+                                    return item
+/*                                    if (item.estateName.indexOf(queryString) > -1) {
                                         item.value = item.estateName;
                                         return item;
-                                    }
+                                    }*/
                                 });
+                                console.log('222',results)
                                 cb(results);
                             } else {
                                 this.$message.error(data.message);

@@ -455,6 +455,7 @@ public class ConvertUtils {
             view.setIsLock((model.getIsLock()!=null&& model.getIsLock()) ? "是" : "否");
             view.setFloor(model.getFloor());
             view.setIsHouseTypeImgLinked(model.getIsHouseTypeImgLinked());
+            view.setAplusID(model.getAplusID());
             return view;
         };
         return DataResultListToPagingResult(dataResult, callbackFunction);

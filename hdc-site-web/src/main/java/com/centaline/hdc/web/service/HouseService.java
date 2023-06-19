@@ -214,7 +214,7 @@ public class HouseService {
                     i++;
                     if(finalBuildingFloorPo!=null&& "住宅".equals(finalBuildingFloorPo.getEstateBusinessTypeStr())){
                         value.setIsJump(true);
-                        value.setJumpUrl(webPageConfig.MAX_PROPERTY_DETAILS_URL+value.getRoomCode());
+                        value.setJumpUrl(webPageConfig.MAX_PROPERTY_DETAILS_URL+value.getAplusID());
                     }
                     value.setColumn(i);
                 }

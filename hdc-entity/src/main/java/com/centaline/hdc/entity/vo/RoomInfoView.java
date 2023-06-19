@@ -48,4 +48,9 @@ public class RoomInfoView implements Serializable {
      * 是否锁定
      **/
     public String isLock;
+
+    /**
+     * A+对应housekeyid Guid类型
+     **/
+    public String aplusID;
 }
