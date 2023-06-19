@@ -5,7 +5,7 @@ var tempTotalCount = -1;
 var radioIndex = 0
 var deleteflag=false;
 var bigestateID ;
-
+var districtTypeName;
 var pageEstateFrameBuildingInfoList=new pagelist({
     "tdHtmlName": "#tdEstateFrameBuildingInfo",
     "tdTmplName": "#tdEstateFrameBuildingInfoTmpl",
@@ -29,10 +29,15 @@ $(function () {
             });
             form.render('checkbox');
         });
+
+        form.on('checkbox(cbxChooseEstateFrameBuilding)', function (data) {
+            isChange=false
+        });
     });
     var estateID = getQueryString("estateID");
     queryEstateFrameDetail(estateID, function (data) {
         bigestateID=data.result.parentEstateID
+        districtTypeName=data.result.districtTypeName;
         renderEstateFrameDetail(data);
     });
 
@@ -321,6 +326,60 @@ $(function () {
                 queryRoomInfoList(null, null, renderRoom);
             }
         }
+
+        //批量编辑房间
+        $(".tableList").off("click", "#btnBatchEdit");
+        $(".tableList").on("click", "#btnBatchEdit", function () {
+
+            var index = layer.open({
+                title: "批量编辑房间",
+                type: 1,
+                skin: 'layui-layer-batchEditRoom', //样式类名
+                anim: 2,
+                scrollbar: false,
+                area: ['730px', '525px'],
+                content: $(".batchEditRoomHtml").html()
+            });
+            var bind=function(){
+                ajaxPagingResult($, "/house/info/list", {
+                    "buildingID": buildingIDRoom,
+                }, function (data) {
+                    $('#batchEditRoomTableBody').empty();
+                    $("#batchEditRoomTableBodyTmpl").tmpl(data.data).appendTo('#batchEditRoomTableBody');
+                })
+            }
+            bind();
+            $(".layui-layer-batchEditRoom #closeBtn").click(function () {
+                bind();
+            })
+
+            $("#saveBtn").click(function (e) {
+
+                let rows = $("#batchEditRoomTable tr")
+                let request = []
+                for (let i=1, len = rows.length; i < len; i++) {
+                    var roomNo=$($($(rows[i]).children()[2]).children()[0]).val();
+                    var houseRightName=$($($(rows[i]).children()[3]).children()[0]).val();
+                    var roomCode=$($(rows[i]).children()[0]).attr("roomCode");
+                    request.push({"houseID":roomCode,"roomNo":roomNo,"houseRightName":houseRightName});
+
+                }
+                console.log(request)
+
+                buttonConfirm('修改',  function (callback) {
+
+                    ajaxDataResult($, "/house/roomno/batchupdate", {
+                        "buildingID": buildingIDRoom,
+                        "roomNoPos": request,
+                    }, function (data) {
+                        queryRoomInfoList(null, null, renderRoom);
+                        callback();
+                        layer.close(index);
+
+                    })
+                })
+            })
+        })
 
             //合并房间
             $(".tableList").off("click", ".mergeroom");
@@ -881,7 +940,13 @@ $(function () {
                     content: $(".addRoomHtml").html()
                 });
 
+                if(districtTypeName==='一手盘'){
+                    $("#isNewHouse").prop("checked",true);
+                }
+
+
                 bindSelectDirection("direction");
+                bindSelectDirection("directionBatch");
 
                 //取消添加地理片区
                 $("#roomCancel").click(function () {
@@ -905,14 +970,14 @@ $(function () {
 
                     form.on("radio(roomSingle)", function (data) {
                         var val = data.value;
-                        if(val=="roomBatch"){
+                        if(val==="roomBatch"){
                             layverify.displaynone('.divSingle');
-                            layverify.displayblock(".divBatch")
+                            layverify.displayclear(".divBatch")
                             layverify.addVerifyNumber('.inputBatchNumberVerify');
                             layverify.addVerifyRequired('.inputBatchRequiredVerify');
                         }
-                        if(val=="roomSingle"){
-                            layverify.displayblock('.divSingle');
+                        if(val==="roomSingle"){
+                            layverify.displayclear('.divSingle');
                             layverify.displaynone('.divBatch');
                             layverify.addVerifyNumber('.inputSingleNumberVerify');
                             layverify.addVerifyRequired('.inputSingleRequiredVerify');
@@ -934,6 +999,13 @@ $(function () {
                         }
                         console.log(houseRightName,111)
                         data.field["houseRightName"]=houseRightName;
+
+                        if(data.field["excludeRoomNumber"]==='on'){
+                            data.field["excludeRoomNumber"]=4
+                        }
+                        if(data.field["excludeFloorNumber"]==='on'){
+                            data.field["excludeFloorNumber"]=4
+                        }
 
                         console.log(data.field);
                         buttonConfirmAjax($("#roomSave"), function (callback) {
@@ -1013,7 +1085,7 @@ $(function () {
                     skin: 'layui-layer-xgfj', //样式类名
                     anim: 2,
                     scrollbar: false,
-                    area: ['630px', '425px'],
+                    area: ['630px', '435px'],
                     content: $(".addRoomHtml").html(),
 /*                    success: function(layero, index) {
                         //找到当前弹出层的iframe元素
@@ -1531,14 +1603,14 @@ $(function () {
         var buildingTypeName=$(this).attr("buildingTypeName");
 
         var index
-        if(buildingTypeName!="车位"){
+        if(buildingTypeName!=="车位"){
             index = layer.open({
                 title: "编辑栋座",
                 type: 1,
                 skin: 'layui-layer-demo', //样式类名
                 anim: 2,
                 scrollbar: false,
-                area: ['470px', '540px'],
+                area: ['445px', '540px'],
                 content: $(".batchEditHtml").html()
             });
 
@@ -1990,6 +2062,22 @@ $(function () {
     })
 
 })
+
+var isChange=true
+
+var changeColor=function (e) {
+
+
+    if(isChange){
+        $('#tdEstateFrameBuildingInfo').children('tr').each(function (index, item) {
+            $(item).removeClass('changeColor')
+        });
+        $(e).attr("class", "changeColor");
+    }
+    isChange=true;
+}
+
+
 //合并栋座
 var mergebuilding=function (e) {
     var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseEstateFrameBuilding");

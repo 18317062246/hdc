@@ -471,7 +471,7 @@
 
 
 <script type="text/x-jquery-tmpl" id="tdEstateFrameBuildingInfoTmpl" length="12">
-                    <tr buildingid="{{= buildingID}}" buildingName="{{= buildingName}}">
+                    <tr onclick='changeColor(this)' buildingid="{{= buildingID}}" buildingName="{{= buildingName}}">
                         <td class="checkFirst">
                                     <input type="checkbox" name="cbxChooseEstateFrameBuilding" lay-skin="primary" buildingName="{{= buildingName}}" buildingid="{{= buildingID}}" class="cbxChooseEstateFrameBuilding" " lay-filter="cbxChooseEstateFrameBuilding">
                                     <div class="layui-unselect layui-form-checkbox"   lay-skin="primary">

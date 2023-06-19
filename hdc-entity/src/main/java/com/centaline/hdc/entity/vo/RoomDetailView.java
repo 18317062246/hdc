@@ -112,10 +112,21 @@ public class RoomDetailView implements Serializable {
      **/
     private Integer direction;
 
+    private Integer directionBatch;
+
     /**
      * 前缀
      **/
     private String namePrefix;
 
     private Boolean isNotUpdateRoomNo;
+
+    /**
+     * 跳过以下房号
+     **/
+    public Integer excludeRoomNumber;
+    /**
+     * 跳过以下楼层
+     **/
+    public Integer excludeFloorNumber;
 }

@@ -118,6 +118,13 @@ body{
     height: 28px !important;
 }
 
+.layui-form-checkbox[lay-skin=primary]{
+    padding-left: 20px !important;
+}
+
+.layui-form-checkbox[lay-skin=primary] span{
+    line-height: 15px;
+}
 
 .layui-form-selected input{
     border-color: #409EFF;
@@ -261,6 +268,23 @@ body{
     cursor: pointer;
 }
 
+.divButton-large{
+    width: 100px;
+    height: 26px;
+    margin-right: 16px ;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+    cursor: pointer;
+}
+
+
 .main-bottom .main-bottom-btns {
     display: flex !important;
     flex-direction: row !important;
@@ -292,6 +316,11 @@ th{
 .edit{
     color: #409EFF !important;
     margin-right: 5px !important;
+    cursor:pointer;
+}
+
+.jump{
+    color: #409EFF !important;
     cursor:pointer;
 }
 

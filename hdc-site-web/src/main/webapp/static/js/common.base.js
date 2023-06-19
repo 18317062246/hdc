@@ -153,15 +153,22 @@ var bindSelectStairType=function (sname) {
 var bindSelectDirection=function (name,value) {
     var request={enumName: "Direction"};
     ajaxPagingResult($,"/dictionarymanage/enumitem/list",request,function (data) {
-        var selectDirection =$("select[name='"+name+"']")[0];
-        console.log("select[name='"+name+"']")
-        $(selectDirection).html("<option value=''>朝向</opton>");
-        $(data.data).each(function (i, e) {
-            $(selectDirection).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
-        });
-        if (value != null) {
-            $(selectDirection).val(value);
-        }
+
+        $("select[name='"+name+"']").each(function (j,k) {
+
+
+            var selectDirection =k;
+            console.log("select[name='"+name+"']")
+            $(selectDirection).html("<option value=''>朝向</opton>");
+            $(data.data).each(function (i, e) {
+                $(selectDirection).append("<option value='" + e.enumItemID + "'>" +e.enumItemName + "</option>");
+            });
+            if (value != null) {
+                $(selectDirection).val(value);
+            }
+        })
+
+
         layui.use('form', function () {
             var form = layui.form;
             form.render("select");

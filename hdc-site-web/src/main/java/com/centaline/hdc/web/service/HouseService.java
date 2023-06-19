@@ -1,8 +1,11 @@
 package com.centaline.hdc.web.service;
 
+import com.centaline.hdc.entity.dto.request.buildingFloor.GetBuildingFloorByBuildingIdRequest;
 import com.centaline.hdc.entity.dto.request.house.*;
+import com.centaline.hdc.entity.po.building.BuildingFloorPo;
 import com.centaline.hdc.entity.po.house.*;
 import com.centaline.hdc.entity.vo.*;
+import com.centaline.hdc.web.config.WebPageConfig;
 import com.github.pagehelper.PageInfo;
 import com.centaline.hdc.dubbo.impl.estate.IBuildingDubboService;
 import com.centaline.hdc.dubbo.impl.estate.IBuildingFloorDubboService;
@@ -23,6 +26,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import javax.annotation.Resource;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -47,7 +51,8 @@ public class HouseService {
     @DubboReference(interfaceClass = IHouseDubboService.class, registry = ConstantUtils.DUBBO_HDC)
     private IHouseDubboService houseDubboService;
 
-
+    @Resource
+    private WebPageConfig webPageConfig;
 
     public  DataResult<Boolean> batchTransferHouse(BatchTransferHouseRequest request) {
         DataResult<Boolean> result = new DataResult<>();
@@ -55,10 +60,20 @@ public class HouseService {
         return result;
     }
 
-    public PagingResult<RoomInfoView> queryRoomInfoList(SearchHouseRequest request){
+    public DataResult<Boolean> batchUpdateHouseRoomNo(BatchUpdateHouseRoomNoRequest request) {
+        return houseDubboService.batchUpdateHouseRoomNo(request);
+    }
+
+    public PagingResult<RoomInfoView> queryRoomInfoList(SearchHouseRequest request) {
         DataResult<PageInfo<HousePo>> result = new DataResult<>();
-        result= houseDubboService.searchHouse(request);
-        return ConvertUtils.HousePosToRoomInfoViews(result) ;
+        if (request.getPageSize() == null && request.getPageIndex() == null) {
+            SearchHouseListRequest searchHouseListRequest = new SearchHouseListRequest();
+            searchHouseListRequest.setBuildingID(request.getBuildingID());
+            return queryRoomInfoList(searchHouseListRequest);
+        } else {
+            result = houseDubboService.searchHouse(request);
+            return ConvertUtils.HousePosToRoomInfoViews(result);
+        }
     }
 
     public PagingResult<RoomInfoView> queryRoomInfoList(SearchHouseListRequest request){
@@ -132,7 +147,9 @@ public class HouseService {
             generateHousePo.setIsNewHouse(ConvertUtils.StringToBool( view.getIsNewHouse()));
             generateHousePo.setIsLock(ConvertUtils.StringToBool(view.getIsLock()));
             generateHousePo.setNamePrefix(view.getNamePrefix());
-            generateHousePo.setDirection(view.getDirection());
+            generateHousePo.setDirection(view.getDirectionBatch());
+            generateHousePo.setExcludeFloorNumber(view.getExcludeFloorNumber());
+            generateHousePo.setExcludeRoomNumber(view.getExcludeRoomNumber());
             batchGenerateHouseRequest.setModel(generateHousePo);
             result= houseDubboService.batchGenerateHouse(batchGenerateHouseRequest);
         }
@@ -169,18 +186,36 @@ public class HouseService {
         List<RoomGroupByFloorView> roomGroupByFloorViews=new ArrayList<>();
 
         PagingResult<RoomInfoView>  result= queryRoomInfoList(searchHouseListRequest);
+
+        GetBuildingFloorByBuildingIdRequest getBuildingFloorByBuildingIdRequest=new GetBuildingFloorByBuildingIdRequest();
+        getBuildingFloorByBuildingIdRequest.setBuildingId(request.getBuildingID());
+        DataResult<List<BuildingFloorPo>> buildingFloorsDataResult = buildingFloorDubboService.getBuildingFloorByBuildingId(getBuildingFloorByBuildingIdRequest);
+        List<BuildingFloorPo> buildingFloorPos=new ArrayList<>();
+        if(buildingFloorsDataResult.getResultNo()==0){
+            buildingFloorPos=buildingFloorsDataResult.getResult();
+        }
+
         if(result.getResultNo()==0){
             List<RoomInfoView> roomInfoViews= result.getData();
             Map<Integer, List<RoomInfoView>> stringListMap= roomInfoViews.stream().collect(Collectors.groupingBy(RoomInfoView::getFloor));
             List<RoomGroupByFloorView> finalRoomGroupByFloorViews = roomGroupByFloorViews;
+            List<BuildingFloorPo> finalBuildingFloorPos = buildingFloorPos;
             stringListMap.forEach((Integer key, List<RoomInfoView> values) ->
             {
+                BuildingFloorPo finalBuildingFloorPo= finalBuildingFloorPos.stream().filter(t->t.getFloorName().equals(key.toString())).findFirst().orElse(null);
+
                 RoomGroupByFloorView roomGroupByFloorView=new RoomGroupByFloorView();
                 roomGroupByFloorView.setFloor(key.toString());
                 roomGroupByFloorView.setBuildingID(request.getBuildingID());
+
+
                 int i=0;
                 for (RoomInfoView value : values){
                     i++;
+                    if(finalBuildingFloorPo!=null&& "住宅".equals(finalBuildingFloorPo.getEstateBusinessTypeStr())){
+                        value.setIsJump(true);
+                        value.setJumpUrl(webPageConfig.MAX_PROPERTY_DETAILS_URL+value.getRoomCode());
+                    }
                     value.setColumn(i);
                 }
                 roomGroupByFloorView.setRooms(values);
