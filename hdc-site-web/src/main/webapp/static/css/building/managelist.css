@@ -434,11 +434,11 @@ body {
 
 #batchEditRoomTable{
     table-layout: fixed;
-    min-height: 300px;
 }
 
 .batchEditRoomDiv{
     margin: 30px;
+    min-height: 330px;
 }
 
 .layui-layer-batchEditRoom .layui-layer-content {

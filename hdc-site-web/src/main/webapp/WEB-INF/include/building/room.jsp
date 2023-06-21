@@ -88,7 +88,7 @@
                                         <div id="btnLock" class="divButton-middle">锁定</div>
                                         <div id="btnUnlock"  class="divButton-middle">解锁</div>
                                         <div id="btnRoomDelete"  class="divButton-middle">删除</div>
-                                        <div id="btnBatchEdit"  class="divButton-large">批量编辑房号</div>
+                                        <div id="btnBatchEditRoom"  class="divButton-large">批量编辑房间号</div>
                                         <input type="text" name="tableContentInput" id="tableContentInput"  />
                                         <div buildingid={{= buildingid}} id="tableContentSearch">搜索</div>
                                     </div>
@@ -140,6 +140,7 @@
                                         <div id="btnLockCarport" class="divButton-middle">锁定</div>
                                         <div id="btnUnlockCarport"  class="divButton-middle">解锁</div>
                                         <div id="btnCarportDelete"  class="divButton-middle">删除</div>
+                                        <div id="btnBatchEditCarport"  class="divButton-large">批量编辑房间号</div>
                                         <input type="text" name="tableContentInputCarport" id="tableContentInputCarport"  />
                                         <div buildingid={{= buildingid}} id="tableContentSearchCarport">搜索</div>
                                     </div>

@@ -328,8 +328,8 @@ $(function () {
         }
 
         //批量编辑房间
-        $(".tableList").off("click", "#btnBatchEdit");
-        $(".tableList").on("click", "#btnBatchEdit", function () {
+        $(".tableList").off("click", "#btnBatchEditRoom");
+        $(".tableList").on("click", "#btnBatchEditRoom", function () {
 
             var index = layer.open({
                 title: "批量编辑房间",
@@ -380,6 +380,61 @@ $(function () {
                 })
             })
         })
+
+        //批量编辑车位
+        $(".tableList").off("click", "#btnBatchEditCarport");
+        $(".tableList").on("click", "#btnBatchEditCarport", function () {
+
+            var index = layer.open({
+                title: "批量编辑房间",
+                type: 1,
+                skin: 'layui-layer-batchEditRoom', //样式类名
+                anim: 2,
+                scrollbar: false,
+                area: ['730px', '525px'],
+                content: $(".batchEditRoomHtml").html()
+            });
+            var bind=function(){
+                ajaxPagingResult($, "/house/info/list", {
+                    "buildingID": buildingIDRoom,
+                }, function (data) {
+                    $('#batchEditRoomTableBody').empty();
+                    $("#batchEditRoomTableBodyTmpl").tmpl(data.data).appendTo('#batchEditRoomTableBody');
+                })
+            }
+            bind();
+            $(".layui-layer-batchEditRoom #closeBtn").click(function () {
+                bind();
+            })
+
+            $("#saveBtn").click(function (e) {
+
+                let rows = $("#batchEditRoomTable tr")
+                let request = []
+                for (let i=1, len = rows.length; i < len; i++) {
+                    var roomNo=$($($(rows[i]).children()[2]).children()[0]).val();
+                    var houseRightName=$($($(rows[i]).children()[3]).children()[0]).val();
+                    var roomCode=$($(rows[i]).children()[0]).attr("roomCode");
+                    request.push({"houseID":roomCode,"roomNo":roomNo,"houseRightName":houseRightName});
+
+                }
+                console.log(request)
+
+                buttonConfirm('修改',  function (callback) {
+
+                    ajaxDataResult($, "/house/roomno/batchupdate", {
+                        "buildingID": buildingIDRoom,
+                        "roomNoPos": request,
+                    }, function (data) {
+                        queryCarportInfoList(null, null, renderCarport);
+                        callback();
+                        layer.close(index);
+
+                    })
+                })
+            })
+        })
+
 
             //合并房间
             $(".tableList").off("click", ".mergeroom");

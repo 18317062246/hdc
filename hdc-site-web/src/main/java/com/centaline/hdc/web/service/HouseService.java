@@ -117,6 +117,7 @@ public class HouseService {
             housePo.setIsSpecialRoomNo(ConvertUtils.StringToBool(view.getIsSpecialRoomNo()));
             housePo.setHouseID(view.getHouseId());
             housePo.setDirection(view.getDirection());
+            housePo.setFloorName(view.getFloor().toString());
 
             if(view.getHouseId()!=null&& view.getHouseId()>0){
                 EditHouseRequest addHouseRequest=new EditHouseRequest();
@@ -132,8 +133,8 @@ public class HouseService {
         else{
             BatchGenerateHouseRequest batchGenerateHouseRequest=new BatchGenerateHouseRequest();
             GenerateHousePo generateHousePo=new GenerateHousePo();
-            generateHousePo.setFloorFrom(view.getFloorFrom());
-            generateHousePo.setFloorTo(view.getFloorTo());
+            generateHousePo.setFloorFrom(view.getFloorFrom()==null?view.getFloor():view.getFloorFrom());
+            generateHousePo.setFloorTo(view.getFloorTo()==null?view.getFloor():view.getFloorTo());
             generateHousePo.setFloor(view.getFloor());
             generateHousePo.setRoomNoTo(view.getRoomNoTo());
             generateHousePo.setRoomNoFrom(view.getRoomNoFrom());
