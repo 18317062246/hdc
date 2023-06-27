@@ -70,6 +70,10 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     public HousePo getById(Long aLong) {
         return houseMapper.getById(aLong);
     }
+    public List<HousePo> getByIds(List<Long> aLong) {
+        return houseMapper.getByIds(aLong);
+    }
+
 
     public List<String> isContractProperty(List<Long> houseIDs, List<Long> buildingIDs) {
         return houseMapper.isContractProperty(houseIDs, buildingIDs);

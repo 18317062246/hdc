@@ -24,6 +24,8 @@ public interface HouseMapper {
 
      HousePo getById(Long buildingId);
 
+     List<HousePo> getByIds(@Param("houseIds") List<Long> aLong);
+
      Integer updateById(HousePo po);
 
      /**
@@ -177,15 +179,14 @@ public interface HouseMapper {
      Integer setAPlusHouseTypeImgIDList(@Param("addHouseTypeImg") List<HouseTypeAPlusImgPo> addHouseTypeImg);
 
      /**
-      *  根据栋座ID 获取房间名称
+      * 根据栋座ID 获取房间名称
       */
      List<SimpleHousePo> getSimpleHouseByBuildingId(Long buildingId);
 
 
      /**
-      *  批量修改房间号
+      * 批量修改房间号
       */
-     Integer batchUpdateHouseRoomNo(@Param("poList") List<SimpleHousePo> poList,@Param("userNo") String userNo,@Param("userName") String userName);
-
+     Integer batchUpdateHouseRoomNo(@Param("poList") List<SimpleHousePo> poList, @Param("userNo") String userNo, @Param("userName") String userName);
 
 }

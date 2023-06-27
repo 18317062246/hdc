@@ -250,6 +250,18 @@
         WHERE H.HouseID = #{value}
     </select>
 
+    <select id="getByIds" parameterType="java.lang.Long" resultType="com.centaline.hdc.entity.po.house.HousePo">
+        <include refid="selectFromHouse"></include>
+        WHERE H.HouseID  IN
+        <if test="houseIds!=null and houseIds.size() >0">
+            <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+
+
+
 
     <!--添加房间-->
     <select id="insert" parameterType="com.centaline.hdc.entity.po.house.HousePo" resultType="java.lang.Long">
