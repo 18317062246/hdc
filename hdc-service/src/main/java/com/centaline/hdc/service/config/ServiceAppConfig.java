@@ -24,4 +24,8 @@ public class ServiceAppConfig {
      */
     @Value("${aplus.domain}")
     public String aplusDomain;
+    @Value("${hdc.server.enumitem.propertyusage}")
+    public Integer propertyUsageEnumId;
+    @Value("${hdc.server.enumitem.businesstype}")
+    public Integer businessTypeEnumId;
 }

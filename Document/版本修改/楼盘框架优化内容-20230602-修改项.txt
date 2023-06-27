@@ -38,3 +38,8 @@ ALTER PROC [dbo].[SP_HDC_EDIT_EST_Estate]
 			BEGIN
 			  UPDATE  [dbo].[EST_House] SET IsNewHouse=0,UpdateTime=getdate()  WHERE [EstateID]=@UpdateEstateID AND (IsNewHouse=1 or IsNewHouse is null)
 			END
+
+添加配置文件
+
+hdc.server.enumitem.propertyusage=4
+hdc.server.enumitem.businesstype=36

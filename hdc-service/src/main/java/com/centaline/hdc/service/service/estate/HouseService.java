@@ -1092,14 +1092,14 @@ public class HouseService {
         EnumItemCriteria enumItemCriteria = new EnumItemCriteria();
         enumItemCriteria.setPageIndex(1);
         enumItemCriteria.setPageSize(10);
-        enumItemCriteria.setEnumId(4);
+        enumItemCriteria.setEnumId(serviceAppConfig.propertyUsageEnumId);
         List<EnumItemPo> enumItemPos = enumItemDao.searchByCriteria(enumItemCriteria);
         Integer propertyUsage = 203;
         Integer estateBusinessType = 381;
         if (!CollectionUtils.isEmpty(enumItemPos)) {
             propertyUsage = enumItemPos.stream().filter(x -> "住宅".equals(x.getItemName())).findFirst().get().itemID;
         }
-        enumItemCriteria.setEnumId(36);
+        enumItemCriteria.setEnumId(serviceAppConfig.businessTypeEnumId);
         enumItemPos = enumItemDao.searchByCriteria(enumItemCriteria);
         if (!CollectionUtils.isEmpty(enumItemPos)) {
             estateBusinessType = enumItemPos.stream().filter(x -> "住宅".equals(x.getItemName())).findFirst().get().itemID;
