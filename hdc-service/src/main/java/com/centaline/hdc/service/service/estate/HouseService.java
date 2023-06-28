@@ -1166,18 +1166,53 @@ public class HouseService {
         List<EnumItemPo> filterEnum = listEnumItem.stream().filter(x -> x.getItemName().equals(StringConstants.ZHU_ZHAI)).collect(Collectors.toList())
                 .stream().filter(y -> y.getItemID().equals(building.getBuildingType())).collect(Collectors.toList());
 
+        List<Long> houseIds = new ArrayList<>();
+        for (SimpleHousePo temp : updateInfos) {
+            houseIds.add(temp.getHouseID());
+        }
+
+        List<HousePo> housePoList = houseDao.getByIds(houseIds);
+        //验证房间号和产证
+        for (HousePo dto : housePoList) {
+            SimpleHousePo housePo = updateInfos.stream().filter(y -> y.getHouseID().equals(dto.getHouseID())).findFirst().get();
+            //不能批量验证
+            UniqueHouseNoCriteria uniqueHouse = new UniqueHouseNoCriteria();
+            uniqueHouse.setBuildingID(building.getBuildingID());
+            uniqueHouse.setIncludedRoomNos(new ArrayList<>());
+            uniqueHouse.getIncludedRoomNos().add(housePo.getRoomNo());
+            uniqueHouse.setUnitName(dto.getUnitName());
+            uniqueHouse.setExcludedHouseIds(new ArrayList<>());
+            uniqueHouse.getExcludedHouseIds().add(dto.getHouseID());
+            Integer isExists = houseDao.isUniqueHouseNo(uniqueHouse);
+            if (isExists > 0) {
+                throw new RuntimeException(ResultCode.HouseUniqueHouseNo.getCode().toString());
+            }
+            if (!StringUtils.isEmpty(dto.getHouseRightName())) {
+                //验证房间产证名是否唯一
+                UniqueHouseNoCriteria uniqueHouseRightName = new UniqueHouseNoCriteria();
+                uniqueHouseRightName.setBuildingID(building.getBuildingID());
+                uniqueHouseRightName.setIncludedHouseRightNames(new ArrayList<>());
+                String[] houseRightNameArray = housePo.getHouseRightName().split(",");
+                uniqueHouseRightName.setIncludedHouseRightNames(Arrays.asList(houseRightNameArray));
+                uniqueHouseRightName.setUnitName(dto.getUnitName());
+                uniqueHouseRightName.setExcludedHouseIds(new ArrayList<>());
+                uniqueHouseRightName.getExcludedHouseIds().add(dto.getHouseID());
+
+                Integer isExistsHouseRightName = houseDao.isUniqueHouseNo(uniqueHouseRightName);
+                if (isExistsHouseRightName > 0) {
+                    throw new RuntimeException(ResultCode.HouseUniqueHouseRightName.getCode().toString());
+                }
+            }
+        }
         if (!CollectionUtils.isEmpty(filterEnum)) {
             //获取房号规则系统参数
             EnumItemCriteria roomNoRuleCriteria = new EnumItemCriteria();
             roomNoRuleCriteria.setEnumName(HDCEnumConstants.ROOMNO_RULE);
             List<EnumItemPo> roomNoRuleListEnumItem = enumItemDao.searchByCriteria(roomNoRuleCriteria);
             Integer roomNoRule = building.getRoomNoRule();
-            List<Long> houseIds = new ArrayList<>();
-            for (SimpleHousePo temp : updateInfos) {
-                houseIds.add(temp.getHouseID());
-            }
-            List<HousePo> housePoList = houseDao.getByIds(houseIds);
             for (HousePo dto : housePoList) {
+                SimpleHousePo housePo = updateInfos.stream().filter(y -> y.getHouseID().equals(dto.getHouseID())).findFirst().get();
+
                 if (dto.getFloor() != null) {
                     BuildingFloorPo buildingFloorPo = buildingFloorDao.getBuildingFloorByFloorName(building.getBuildingID(), dto.getFloor().toString());
                     if (buildingFloorPo != null && buildingFloorPo.getRoomNoRule() != null && buildingFloorPo.getRoomNoRule() > 0) {
@@ -1191,7 +1226,6 @@ public class HouseService {
                     throw new RuntimeException(ResultCode.BuildingRoomNoRuleNotExists.getCode().toString());
                 }
 
-                SimpleHousePo housePo = updateInfos.stream().filter(y -> y.getHouseID().equals(dto.getHouseID())).findFirst().get();
                 roomNoRuleItem = roomNoRuleItems.get(0);
                 if ((dto.getIsSpecialRoomNo() == null || dto.getIsSpecialRoomNo() == false)
                         && !StringUtils.isEmpty(roomNoRuleItem.getItemValue())
