@@ -361,7 +361,7 @@ $(function () {
                     var roomNo=$($($(rows[i]).children()[2]).children()[0]).val();
                     var houseRightName=$($($(rows[i]).children()[3]).children()[0]).val();
                     var roomCode=$($(rows[i]).children()[0]).attr("roomCode");
-                    request.push({"houseID":roomCode,"roomNo":roomNo,"houseRightName":houseRightName});
+                    request.push({"houseID":roomCode,"roomNo":roomNo.trim(),"houseRightName":houseRightName.trim()});
 
                 }
                 console.log(request)
