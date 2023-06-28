@@ -179,7 +179,7 @@
 <!-- 新增房间 -->
 <script type="text/x-jquery-tmpl" class="addRoomHtml">
                             <form class="layui-form layui-form-pane" action="" >
-
+                            <div>
                                 <div class="addRoomDiv" >
                                     <div class="layui-form-item">
                                         <input type="radio" name="roomSingle" id="roomSingle" value="roomSingle" lay-filter="roomSingle" title="生成单个" checked>
@@ -304,7 +304,7 @@
                                         </div>
                                     </div>
                                 </div>
-
+                            </div>
                                 <div class="roomBtns">
                                     <div id="roomCancel" class="cancelAdd">取消</div>
                                     <div id="roomSave"  class="submitAdd" name="roomSave"  lay-submit lay-filter="roomSave">保存</div>
@@ -442,7 +442,7 @@
                 <tr>
                     <td class='roomNo' roomCode="{{= roomCode}}">{{= roomNo}}</td>
                     <td class='houseRightName'>{{= houseRightName}}</td>
-                    <td class='roomNo'><input type="text" value='{{= roomNo}}' class="batchEditRoomTableBodyText"   /></td>
-                    <td class='houseRightName'><input type="text" value='{{= houseRightName}}' class="batchEditRoomTableBodyText"   /></td>
+                    <td class='roomNo'><input type="text" value='' class="batchEditRoomTableBodyText"   /></td>
+                    <td class='houseRightName'><input type="text" value='' class="batchEditRoomTableBodyText"   /></td>
                 </tr>
 </script>

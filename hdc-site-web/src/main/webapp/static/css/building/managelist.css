@@ -1580,3 +1580,12 @@ table td,th{
 .changeColor{
     background-color: #fef0f0 !important;
 }
+
+#houseRightNameHtml{
+    height: 26px;
+}
+
+.houseRightNameTmplContent{
+    height: 26px;
+    margin-top: 26px
+}

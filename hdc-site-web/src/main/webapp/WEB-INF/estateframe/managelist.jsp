@@ -142,9 +142,10 @@
                                 <thead>
                                 <tr>
                                     <th style="width: 50px;">楼盘名称</th>
-                                    <th style="width: 25px;">城市</th>
+<%--                                    <th style="width: 25px;">城市</th>--%>
 <%--                                    <th>行政区</th>
                                     <th>板块</th>--%>
+                                    <th style="width: 50px;">产证名</th>
                                     <th style="width: 70px">行政区/板块</th>
                                     <th style="width: 150px">战区/片区</th>
 <%--                                    <th>住宅战区</th>
@@ -156,9 +157,9 @@
                                     <th style="width: 100px">楼盘地址</th>
                                     <th style="width: 50px">物业用途</th>
                                     <th style="width: 40px;">栋座数</th>
-                                    <th style="width: 40px;">房间数</th>
+<%--                                    <th style="width: 40px;">房间数</th>--%>
                                     <th style="width: 25px">锁定</th>
-                                    <th style="width: 80px">楼盘图/户型图</th>
+                                    <th style="width: 40px">图片数</th>
                                     <th style="width: 50px">竣工年代</th>
                                     <th style="width: 50px">新增时间</th>
                                     <th style="width: 25px">操作</th>

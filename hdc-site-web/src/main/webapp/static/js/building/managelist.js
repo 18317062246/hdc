@@ -994,7 +994,6 @@ $(function () {
                     area: ['630px', '425px'],
                     content: $(".addRoomHtml").html()
                 });
-
                 if(districtTypeName==='一手盘'){
                     $("#isNewHouse").prop("checked",true);
                 }

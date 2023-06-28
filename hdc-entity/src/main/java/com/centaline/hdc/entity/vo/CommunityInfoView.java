@@ -28,6 +28,11 @@ public class CommunityInfoView {
     public String estateCode;
 
     /**
+     * 产证名称
+     **/
+    public String certName;
+
+    /**
      * 楼盘名称
      */
     private String estateName ;

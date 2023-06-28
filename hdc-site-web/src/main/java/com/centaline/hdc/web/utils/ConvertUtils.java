@@ -191,7 +191,7 @@ public class ConvertUtils {
             view.setOfficeZoneName(model.getOfficeZoneName());
             view.setShopDistrictName(model.getShopDistrictName());
             view.setShopZoneName(model.getShopZoneName());
-
+            view.setCertName(model.getCertName());
 
             return view;
         };

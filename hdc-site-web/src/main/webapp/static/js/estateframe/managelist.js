@@ -125,6 +125,7 @@ $(function () {
         locationSelect2.clearSelectAll();
         //locationSelect.clearSelectAll();
         v.estateName="";
+        $("#communityName").val("");
 /*        $("#communityName").empty();
         $("#communityName").append('<option></option>');*/
 /*        pageCommunityInfoList=newPagelist()

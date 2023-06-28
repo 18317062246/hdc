@@ -2,9 +2,10 @@
 <script type="text/x-jquery-tmpl" id="tdEstateFrameInfoTmpl" length="19">
             <tr>
                 <td><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">{{= estateName}}</a></td>
-                <td>{{= cityName}}</td>
+<%--                <td>{{= cityName}}</td>--%>
 <%--                    <td>{{= districtName}}</td>
                     <td>{{= gscopeName}}</td>--%>
+                    <td>{{= certName}}</td>
                     <td>{{if districtName!='无'&&districtName!=''&&districtName!=null}}{{= districtName}}/{{= gscopeName}}{{/if}}</td>
                     <td>{{if businessDistrictName!='无'&&businessDistrictName!=''&&businessDistrictName!=null}}住宅战区/住宅片区：{{= businessDistrictName}}/{{= businessZoneName}}{{/if}}<br>
                         {{if shopDistrictName!='无'&&shopDistrictName!=''&&shopDistrictName!=null}}工商铺战区/工商铺片区：{{= shopDistrictName}}/{{= shopZoneName}}<br>{{/if}}
@@ -21,7 +22,7 @@
                 <td>{{= detailAddress}}</td>
                 <td>{{= propertyUsage}}</td>
                 <td><a  class='edit' target=”_blank” href="/hdc/building/manage/list?estateID={{= estateID}}">{{= buildingNum}}</a></td>
-                <td>{{= roomNum}}</td>
+<%--                <td>{{= roomNum}}</td>--%>
                 <td>{{= isLock}}</td>
                 <td>{{= imgNum}}/{{= houseTypeImgNum}}</td>
                 <td>{{= completeYear}}</td>

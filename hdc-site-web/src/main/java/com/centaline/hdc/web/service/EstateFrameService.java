@@ -216,33 +216,32 @@ public class EstateFrameService {
 
         result = estateDubboService.getEstateById(request);
         DataResult<EstateFrameDetailView> viewDataResult = ConvertUtils.EstatePoToCommunityDetailView(result);
-        if (viewDataResult.getResultNo() == 0 && viewDataResult.getResult().getParentEstateID() != null){
-            if(viewDataResult.getResult().getParentEstateID() != 0){
-                request.setEstateId(viewDataResult.getResult().getParentEstateID());
-                DataResult<EstatePo> result2 = new DataResult<>();
-                result2 = estateDubboService.getEstateById(request);
-                DataResult<EstateFrameDetailView> viewDataResult2 = ConvertUtils.EstatePoToCommunityDetailView(result2);
-                if (viewDataResult2.getResultNo() == 0) {
-                    viewDataResult.getResult().setCommunityName(viewDataResult2.getResult().getEstateName());
-                } else {
-                    viewDataResult.getResult().setCommunityName("error");
-                }
-            }
-
-            if(viewDataResult.getResult().getBusinessDistrictID()!=null&&viewDataResult.getResult().getBusinessDistrictID()!=0){
-                GetBusinessDistrictByIdRequest getBusinessDistrictByIdRequest=new GetBusinessDistrictByIdRequest();
+        if (viewDataResult.getResultNo() == 0) {
+            if (viewDataResult.getResult().getBusinessDistrictID() != null && viewDataResult.getResult().getBusinessDistrictID() != 0) {
+                GetBusinessDistrictByIdRequest getBusinessDistrictByIdRequest = new GetBusinessDistrictByIdRequest();
                 getBusinessDistrictByIdRequest.setBusinessDistrictId(viewDataResult.getResult().getBusinessDistrictID());
-                DataResult<List<EnumItemPo>> enumItemPoDataResults= businessDistrictDubboService.selectDistrictTypes(getBusinessDistrictByIdRequest);
-                if(enumItemPoDataResults.getResultNo()==0){
-                    EnumItemPo enumItemPo= enumItemPoDataResults.getResult().stream().filter(t-> t.getItemID().equals(viewDataResult.getResult().getDistrictType())).findFirst().orElse(null);
-                    if(enumItemPo!=null){
+                DataResult<List<EnumItemPo>> enumItemPoDataResults = businessDistrictDubboService.selectDistrictTypes(getBusinessDistrictByIdRequest);
+                if (enumItemPoDataResults.getResultNo() == 0) {
+                    EnumItemPo enumItemPo = enumItemPoDataResults.getResult().stream().filter(t -> t.getItemID().equals(viewDataResult.getResult().getDistrictType())).findFirst().orElse(null);
+                    if (enumItemPo != null) {
                         viewDataResult.getResult().setDistrictTypeName(enumItemPo.getItemName());
                     }
                 }
             }
-
+            if (viewDataResult.getResult().getParentEstateID() != null) {
+                if (viewDataResult.getResult().getParentEstateID() != 0) {
+                    request.setEstateId(viewDataResult.getResult().getParentEstateID());
+                    DataResult<EstatePo> result2 = new DataResult<>();
+                    result2 = estateDubboService.getEstateById(request);
+                    DataResult<EstateFrameDetailView> viewDataResult2 = ConvertUtils.EstatePoToCommunityDetailView(result2);
+                    if (viewDataResult2.getResultNo() == 0) {
+                        viewDataResult.getResult().setCommunityName(viewDataResult2.getResult().getEstateName());
+                    } else {
+                        viewDataResult.getResult().setCommunityName("error");
+                    }
+                }
+            }
         }
-
         return viewDataResult;
     }
 
