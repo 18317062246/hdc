@@ -92,7 +92,7 @@
                                 <option value="">物业用途</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div-middlelarge"  >
+                        <div class="layui-inline selects-div-middle"  >
                             <select class="selects" name="selectSearchStr" id="selectSearchStr" lay-verify="" lay-filter="selectSearchStr">
                                 <option value="estateName">楼盘名</option>
                                 <option value="certName">楼盘产证名</option>

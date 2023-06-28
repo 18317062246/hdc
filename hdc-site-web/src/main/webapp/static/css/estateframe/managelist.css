@@ -39,11 +39,11 @@ body .layui-layer-transferHtml .layui-layer-content {
 }
 
 .selects-div-middlelarge{
-    width: 130px;
+    width: 120px;
 }
 
 .selects-div-middlelarge .layui-form-select{
-    width: 130px !important;
+    width: 120px !important;
 }
 
 .selects-div-middle .layui-form-select{
