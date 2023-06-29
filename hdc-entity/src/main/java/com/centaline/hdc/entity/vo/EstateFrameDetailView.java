@@ -57,7 +57,10 @@ public class EstateFrameDetailView {
     private Integer cityID;
     private Integer webDistrictID;
 
-
+    /**
+     * 住宅战区
+     **/
+    public Integer businessDistrictID;
 
     /**
      * 是否大楼盘
@@ -176,6 +179,8 @@ public class EstateFrameDetailView {
      * 房源类型
      **/
     private Integer districtType;
+
+    private String districtTypeName;
     // 功能类型
     private String operationSource;
 

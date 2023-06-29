@@ -12,6 +12,10 @@ public class RoomInfoView implements Serializable {
 
     private Integer column;
 
+    private Boolean isJump;
+
+    private String jumpUrl;
+
     private Long roomCode;
 
 
@@ -44,4 +48,9 @@ public class RoomInfoView implements Serializable {
      * 是否锁定
      **/
     public String isLock;
+
+    /**
+     * A+对应housekeyid Guid类型
+     **/
+    public String aplusID;
 }

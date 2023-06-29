@@ -4,6 +4,7 @@ import lombok.Data;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.util.List;
 
 /**
 *批量生成房间DTO
@@ -146,4 +147,13 @@ public class GenerateHousePo implements Serializable {
      * 楼层ID
      **/
     public Integer floorID;
+
+    /**
+     * 跳过以下房号
+     **/
+    public Integer excludeRoomNumber;
+    /**
+     * 跳过以下楼层
+     **/
+    public Integer excludeFloorNumber;
 }

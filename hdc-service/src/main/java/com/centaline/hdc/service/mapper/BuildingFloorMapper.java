@@ -1,6 +1,7 @@
 package com.centaline.hdc.service.mapper;
 
 import com.centaline.hdc.entity.po.building.BuildingFloorPo;
+import com.centaline.hdc.entity.po.building.BuildingMappingFloor;
 import com.centaline.hdc.entity.po.building.GenerateBuildingFloorPo;
 import com.centaline.hdc.entity.po.house.UpdateBuildingAndFloorByHouseAPlusIdPo;
 import org.apache.ibatis.annotations.Param;
@@ -25,6 +26,8 @@ public interface BuildingFloorMapper {
     Integer deleteForBuildingId(@Param("buildingID") Long buildingID, @Param("userNo") String userNo, @Param("userName") String userName);
 
     List<BuildingFloorPo> getByBuildingId(Long integer);
+    List<String> getSimpleByBuildingId(Long integer);
+    List<BuildingMappingFloor> getMappingFloorByList(@Param("floorNames") List<String> floorNames);
     Integer getByBuildingIdCount(Long integer);
 
     BuildingFloorPo getById(Integer integer);

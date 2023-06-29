@@ -1,5 +1,6 @@
 package com.centaline.hdc.entity.dto.request.school;
 
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -13,5 +14,6 @@ public class GetSchoolByIdRequest implements Serializable {
     /**
      * 学校Id
      **/
+    @ApiModelProperty(value = "学校ID", required = true)
     public Integer schoolId;
 }

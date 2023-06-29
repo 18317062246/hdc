@@ -71,7 +71,7 @@
     <sql id="searchByCriteriaWhere">
         WHERE  [IsDelete] = 0 AND [IsRecycleBin] = 0
         <if test="roomNo != null and roomNo != ''">
-            AND RoomNo LIKE #{roomNo} + '%'
+            AND RoomNo LIKE '%'+ #{roomNo} + '%'
         </if>
         <if test="estateID != null and estateID > 0">
             AND   EstateID = #{estateID}
@@ -90,22 +90,6 @@
             <foreach collection="includedHouseId" item="item" index="index" open="(" close=")" separator=",">
                 #{item}
             </foreach>
-        </if>
-    </sql>
-
-    <sql id="searchByThirdCriteriaWhere">
-        WHERE  [IsDelete] = 0 AND [IsRecycleBin] = 0 AND [MarketLevel] = 3
-        <if test="roomNo != null and roomNo != ''">
-            AND RoomNo LIKE #{roomNo} + '%'
-        </if>
-        <if test="estateName != null and estateName != ''">
-            AND EstateName LIKE '%' + #{estateName} + '%'
-        </if>
-        <if test="buildingName != null and buildingName != ''">
-            AND BuildingName LIKE '%' + #{buildingName} + '%'
-        </if>
-        <if test="houseCode != null and houseCode != ''">
-            AND HouseCode = #{houseCode}
         </if>
     </sql>
 
@@ -266,6 +250,18 @@
         WHERE H.HouseID = #{value}
     </select>
 
+    <select id="getByIds" parameterType="java.lang.Long" resultType="com.centaline.hdc.entity.po.house.HousePo">
+        <include refid="selectFromHouse"></include>
+        WHERE H.HouseID  IN
+        <if test="houseIds!=null and houseIds.size() >0">
+            <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+
+
+
 
     <!--添加房间-->
     <select id="insert" parameterType="com.centaline.hdc.entity.po.house.HousePo" resultType="java.lang.Long">
@@ -285,6 +281,12 @@
         </if>
         <if test="buildingID!=null">
         @BuildingID = #{buildingID},
+        </if>
+        <if test="excludeRoomNumber!=null">
+        @ExcludeRoomNumber = #{excludeRoomNumber},
+        </if>
+        <if test="excludeFloorNumber!=null">
+        @ExcludeFloorNumber = #{excludeFloorNumber},
         </if>
         <if test="isNewHouse!=null">
         @IsNewHouse = #{isNewHouse},
@@ -805,4 +807,22 @@
         </if>
 
     </insert>
+
+    <!--根据栋座ID 获取房间名称-->
+    <select id="getSimpleHouseByBuildingId" parameterType="java.lang.Long" resultType="com.centaline.hdc.entity.po.house.SimpleHousePo">
+        SELECT
+            H.[HouseID]
+             ,H.[RoomNo]
+             ,H.[HouseRightName]
+        FROM [dbo].[V_HDC_EST_House] AS H
+        WHERE  [IsDelete] = 0 AND [IsRecycleBin] = 0 AND BuildingID = #{value} ORDER BY H.[RoomNo] ASC
+    </select>
+    <!--批量修改房间号-->
+    <select id="batchUpdateHouseRoomNo">
+        <if test="poList!=null and poList.size() >0">
+            <foreach collection="poList" item="item" index="index"  open="" close="" >
+                UPDATE [dbo].[EST_House] SET [RoomNo]=#{item.roomNo},[HouseRightName]=#{item.houseRightName},[UpdateTime]=getdate(),[UpdateUserNo]=#{userNo},[UpdateUserName]=#{userName} where [HouseID]=#{item.houseID};
+            </foreach>
+        </if>
+    </select>
 </mapper>

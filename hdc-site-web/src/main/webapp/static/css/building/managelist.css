@@ -46,7 +46,7 @@ body {
 
 .trRoom .layui-table{
     margin: 5px auto;
-    width: 760px;
+    width: auto;
 }
 
 .width299{
@@ -311,7 +311,7 @@ body {
 /* 内容框卡片部分 */
 .main-middle {
     /* width: 1410px; */
-    height: 650px;
+/*    height: 100%;*/
     background-color: #fff;
     border-radius: 6px;
     margin-left: 10px;
@@ -423,6 +423,55 @@ body {
     background: #FFFFFF;
     border: 1px solid #E0E0E0;
     border-radius: 6px;
+}
+
+.batchEditRoomTableBodyText {
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+}
+
+#batchEditRoomTable{
+    table-layout: fixed;
+}
+
+.batchEditRoomDiv{
+    margin: 30px;
+    min-height: 330px;
+}
+
+.layui-layer-batchEditRoom .layui-layer-content {
+    overflow: auto !important;
+    overflow-x: hidden !important;
+}
+
+#batchEditRoomTable .roomNo {
+    width: 60px;
+    white-space: normal;
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+#batchEditRoomTable .roomNo input{
+    width: 60px;
+    text-align: center;
+    padding-left:5px;
+    padding-right:5px;
+}
+
+#batchEditRoomTable .houseRightName input{
+    width: 150px;
+    text-align: center;
+    padding-left:5px;
+    padding-right:5px;
+}
+
+#batchEditRoomTable .houseRightName {
+    width: 150px;
+    white-space: normal;
+    word-wrap: break-word;
+    word-break: break-all;
 }
 
 #tableContentInputCarport {
@@ -945,6 +994,18 @@ body {
     display: flex;
     margin-top: 5px;
 }
+
+.inputBox-four{
+    display: flex;
+    margin-top: 21px;
+}
+
+.skipDiv{
+    margin-top: 6px;
+    margin-left: 10px;
+    margin-bottom: -1px;
+}
+
 #RoomStyle {
     display: flex;
 }
@@ -1175,7 +1236,7 @@ body {
 }
 
 .batchEditForm{
-    margin-top: 35px;    margin-left: 50px;
+    margin: 35px;
 }
 
 .batchEditBuildingElevatorRoomNumber{
@@ -1514,4 +1575,17 @@ table td,th{
 
 .secondTable{
     min-width: auto;
+}
+
+.changeColor{
+    background-color: #fef0f0 !important;
+}
+
+#houseRightNameHtml{
+    height: 26px;
+}
+
+.houseRightNameTmplContent{
+    height: 26px;
+    margin-top: 26px
 }

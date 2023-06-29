@@ -35,7 +35,7 @@ public class MyInterceptor implements HandlerInterceptor {
 
         Cookie[] cookies = request.getCookies();
         if (request.getRequestURI().equals("/") ) {
-            httpServletResponse.sendRedirect(appConfig.getLoginUrl());
+            httpServletResponse.sendRedirect("/login");
             return false;
         }
         if (request.getRequestURI().equals("/login"))
@@ -74,7 +74,7 @@ public class MyInterceptor implements HandlerInterceptor {
                 httpServletResponse.getWriter().append(jsonObject.toJSONString());*/
                 throw  new RuntimeException(ResultCode.Fail.getCode().toString(),new Throwable("登录已失效，请刷新页面重新登录"));
             }else {
-                httpServletResponse.sendRedirect(appConfig.getLoginUrl());
+                httpServletResponse.sendRedirect("/login");
             }
 
             return false;
@@ -95,7 +95,7 @@ public class MyInterceptor implements HandlerInterceptor {
             }
         }
         //未登录自动跳转界面
-        httpServletResponse.sendRedirect(appConfig.getLoginUrl());
+        httpServletResponse.sendRedirect("/login");
         return false;
     }
 

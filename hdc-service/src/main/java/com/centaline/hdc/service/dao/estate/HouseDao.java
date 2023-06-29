@@ -70,6 +70,10 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     public HousePo getById(Long aLong) {
         return houseMapper.getById(aLong);
     }
+    public List<HousePo> getByIds(List<Long> aLong) {
+        return houseMapper.getByIds(aLong);
+    }
+
 
     public List<String> isContractProperty(List<Long> houseIDs, List<Long> buildingIDs) {
         return houseMapper.isContractProperty(houseIDs, buildingIDs);
@@ -271,5 +275,22 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
 
     public Integer setAPlusHouseTypeImgIDList(List<HouseTypeAPlusImgPo> addHouseTypeImg) {
         return houseMapper.setAPlusHouseTypeImgIDList(addHouseTypeImg);
+    }
+
+
+    /**
+     *  根据栋座ID 获取房间名称
+     */
+    public  List<SimpleHousePo> getSimpleHouseByBuildingId(Long buildingId) {
+        return houseMapper.getSimpleHouseByBuildingId(buildingId);
+    }
+
+
+    /**
+     *  批量修改房间号
+     */
+    public  Integer batchUpdateHouseRoomNo(List<SimpleHousePo> poList){
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
+        return houseMapper.batchUpdateHouseRoomNo(poList,authorizedUserPo.getUserNo(),authorizedUserPo.getUserName());
     }
 }

@@ -4,6 +4,7 @@ import com.baomidou.dynamic.datasource.annotation.DS;
 import com.centaline.hdc.entity.po.building.BuildingPo;
 import com.centaline.hdc.entity.po.estate.EstatePo;
 import com.centaline.hdc.entity.po.house.HousePo;
+import com.centaline.hdc.entity.po.house.SimpleHousePo;
 import com.centaline.hdc.entity.po.operationLog.CCAIUpdateLog;
 import com.centaline.hdc.service.mapper.CCAIUpdateMapper;
 import org.apache.commons.lang3.StringUtils;
@@ -79,6 +80,37 @@ public class CCAIUpdateDao {
         batchInsert(ccaiUpdateLogs);
     }
 
+    public void addHouseRoomChange(List<SimpleHousePo> newHousePo, List<SimpleHousePo> oldHousePo, EstatePo estatePo, BuildingPo buildingPo) {
+        for (SimpleHousePo house : newHousePo) {
+            SimpleHousePo oldHouse = oldHousePo.stream().filter(x -> x.houseID.equals(house.getHouseID())).findFirst().get();
+            List<CCAIUpdateLog> ccaiUpdateLogs = new ArrayList<>();
+            if (house.getHouseRightName() == null) {
+                house.setHouseRightName("");
+            }
+            if (oldHouse.getHouseRightName() == null) {
+                oldHouse.setHouseRightName("");
+            }
+            if (!house.getHouseRightName().equals(oldHouse.getHouseRightName())) {
+                CCAIUpdateLog ccaiUpdateLog = new CCAIUpdateLog();
+                ccaiUpdateLog.setHouseID(house.getHouseID());
+                ccaiUpdateLog.setOldValue(oldHouse.getHouseRightName());
+                ccaiUpdateLog.setNewValue(house.getHouseRightName());
+                ccaiUpdateLog.setUpdateLog(String.format("【批量编辑】【房号产证名】由{%s}改成{%s},%s,%s",
+                        oldHouse.getHouseRightName(), house.getHouseRightName(), getEstateName(estatePo), getBuildingName(buildingPo)));
+                ccaiUpdateLogs.add(ccaiUpdateLog);
+            }
+            if (!house.getRoomNo().equals(oldHouse.getRoomNo())) {
+                CCAIUpdateLog ccaiUpdateLog = new CCAIUpdateLog();
+                ccaiUpdateLog.setHouseID(house.getHouseID());
+                ccaiUpdateLog.setOldValue(oldHouse.getRoomNo());
+                ccaiUpdateLog.setNewValue(house.getRoomNo());
+                ccaiUpdateLog.setUpdateLog(String.format("【批量编辑】【房间号】由{%s}改成{%s},%s,%s"
+                        , oldHouse.getRoomNo(), house.getRoomNo(), getEstateName(estatePo), getBuildingName(buildingPo)));
+                ccaiUpdateLogs.add(ccaiUpdateLog);
+            }
+            batchInsert(ccaiUpdateLogs);
+        }
+    }
     public void addHouseChange(HousePo house, HousePo oldHouse,EstatePo estatePo,BuildingPo buildingPo) {
         List<CCAIUpdateLog> ccaiUpdateLogs = new ArrayList<>();
         if(house.getHouseRightName() == null)

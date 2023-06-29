@@ -24,6 +24,8 @@ public interface HouseMapper {
 
      HousePo getById(Long buildingId);
 
+     List<HousePo> getByIds(@Param("houseIds") List<Long> aLong);
+
      Integer updateById(HousePo po);
 
      /**
@@ -135,7 +137,7 @@ public interface HouseMapper {
      /**
       * 获取是否大于该等级的户型图
       */
-     Integer getHouseTypeByGradeCount(@Param("grade") Integer grade, @Param("houseTypePrimary")  String houseTypePrimary);
+     Integer getHouseTypeByGradeCount(@Param("grade") Integer grade, @Param("houseTypePrimary") String houseTypePrimary);
 
 
      /**
@@ -146,16 +148,16 @@ public interface HouseMapper {
                                            @Param("roomNoSub") String roomNoSub);
 
 
-
      /**
       * 添加Aplus户型图
       */
-     Integer addHouseTypeImageForAPlus(@Param("poList") List<HouseTypeImgPo>  poList);
+     Integer addHouseTypeImageForAPlus(@Param("poList") List<HouseTypeImgPo> poList);
 
      /**
       * 更新Aplus户型图
       */
      Integer updateHouseTypeImageForAPlus(String houseTypePrimary);
+
      /**
       * 获取A+不能更新的房间ID
       */
@@ -169,9 +171,22 @@ public interface HouseMapper {
      /**
       * 关联APlus 户型图
       */
-     Integer setAPlusHouseTypeImgID(@Param("houseTypeImgID") Long houseTypeImgID, @Param("aplusHouseTypeImgKeyID") String aplusHouseTypeImgKeyID,@Param("deleteHouseTypeImgIds") List<Long> deleteHouseTypeImg);
+     Integer setAPlusHouseTypeImgID(@Param("houseTypeImgID") Long houseTypeImgID, @Param("aplusHouseTypeImgKeyID") String aplusHouseTypeImgKeyID, @Param("deleteHouseTypeImgIds") List<Long> deleteHouseTypeImg);
+
      /**
       * 关联APlus 户型图
       */
-     Integer setAPlusHouseTypeImgIDList(@Param("addHouseTypeImg")  List<HouseTypeAPlusImgPo> addHouseTypeImg);
+     Integer setAPlusHouseTypeImgIDList(@Param("addHouseTypeImg") List<HouseTypeAPlusImgPo> addHouseTypeImg);
+
+     /**
+      * 根据栋座ID 获取房间名称
+      */
+     List<SimpleHousePo> getSimpleHouseByBuildingId(Long buildingId);
+
+
+     /**
+      * 批量修改房间号
+      */
+     Integer batchUpdateHouseRoomNo(@Param("poList") List<SimpleHousePo> poList, @Param("userNo") String userNo, @Param("userName") String userName);
+
 }

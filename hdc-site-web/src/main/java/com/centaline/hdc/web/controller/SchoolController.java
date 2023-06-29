@@ -172,9 +172,18 @@ public class SchoolController {
     @ApiOperation(value = "根据学校id查找学校信息")
     @PostMapping("getSchoolById")
     @ResponseBody
-    public DataResult<SchoolPo> getSchoolById(@RequestBody GetSchoolByIdRequest request)
-    {
-        return schoolDubboService.getSchoolById(request);
+    public DataResult<SchoolPo> getSchoolById(@RequestBody GetSchoolByIdRequest request) {
+        GetSchoolImageBySchoolIdRequest imageBySchoolIdRequest = new GetSchoolImageBySchoolIdRequest();
+        imageBySchoolIdRequest.setSchoolID(request.getSchoolId());
+        List<SchoolImagePo> schoolImagePos = schoolDubboService.getSchoolImageBySchoolId(imageBySchoolIdRequest).getResult();
+        SchoolPo schoolPo = schoolDubboService.getSchoolById(request).getResult();
+        GetEstateBySchoolIdRequest getEstateBySchoolIdRequest = new GetEstateBySchoolIdRequest();
+        getEstateBySchoolIdRequest.setSchoolId(request.getSchoolId());
+        List<EstateSchoolPo> estateSchoolPos = schoolDubboService.getEstateBySchoolId(getEstateBySchoolIdRequest).getResult();
+        String[] estateNames = estateSchoolPos.stream().map(EstateSchoolPo::getEstateName).toArray(String[]::new);
+        schoolPo.setSchoolImgs(schoolImagePos);
+        schoolPo.setEstateNames(estateNames);
+        return DataResult.Success(schoolPo);
     }
 
     /**

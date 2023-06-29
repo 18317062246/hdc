@@ -39,6 +39,12 @@ public class HouseController {
         return houseService.batchTransferHouse(request);
     }
 
+    @PostMapping("/roomno/batchupdate")
+    @ResponseBody
+    public DataResult<Boolean> batchUpdateHouseRoomNo(@RequestBody BatchUpdateHouseRoomNoRequest request) {
+        return houseService.batchUpdateHouseRoomNo(request);
+    }
+
     /**
      * 房间列表
      * @param request

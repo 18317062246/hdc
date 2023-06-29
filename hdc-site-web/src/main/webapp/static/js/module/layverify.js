@@ -57,6 +57,10 @@ var layverify={
         $(obj).css("display","block");
     },
 
+    displayclear:function (obj) {
+        $(obj).css("display","");
+    },
+
     addVerifyNumber:function (obj) {
         $(obj).attr("lay-verify","number");
     },

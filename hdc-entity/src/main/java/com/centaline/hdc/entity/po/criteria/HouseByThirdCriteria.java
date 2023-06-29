@@ -12,7 +12,7 @@ public class HouseByThirdCriteria extends  BaseCriteria implements Serializable 
 
     @Override
     public String orderBySQL() {
-        return "UpdateTime DESC";
+        return " RoomNo ASC ";
     }
 
     /**

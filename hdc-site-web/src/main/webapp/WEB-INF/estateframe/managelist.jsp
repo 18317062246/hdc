@@ -72,17 +72,19 @@
                                 <option value="">写字楼片区</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div-middle"  >
+<%--                        <div class="layui-inline selects-div-middle"  >
                             <select class="selects" name="selectLockType" id="selectLockType" lay-verify="" lay-filter="selectLockType">
                                 <option value="estateLock">楼盘锁定</option>
                                 <option value="houseTypeImgLock">户型图锁定</option>
                             </select>
-                        </div>
-                        <div class="layui-inline selects-div-middle"  >
+                        </div>--%>
+                        <div class="layui-inline selects-div-middlelarge"  >
                             <select class="selects" name="selectLock" id="selectLock" lay-verify="" lay-filter="selectLock">
-                                <option value="">锁定(是/否)</option>
-                                <option value="true">是</option>
-                                <option value="false">否</option>
+                                <option value="">是否锁定</option>
+                                <option value="1">楼盘锁定</option>
+                                <option value="2">楼盘不锁定</option>
+                                <option value="3">户型图锁定</option>
+                                <option value="4">户型图不锁定</option>
                             </select>
                         </div>
                         <div class="layui-inline selects-div-middle" >
@@ -90,19 +92,30 @@
                                 <option value="">物业用途</option>
                             </select>
                         </div>
-                        <div class="layui-inline" style="height: 54px;">
+                        <div class="layui-inline selects-div-middle"  >
+                            <select class="selects" name="selectSearchStr" id="selectSearchStr" lay-verify="" lay-filter="selectSearchStr">
+                                <option value="estateName">楼盘名</option>
+                                <option value="certName">楼盘产证名</option>
+                                <option value="detailAddress">地址</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline">
+                            <input style="display: none" type="text" placeholder="楼盘名" id="communityName" class="layui-input input-height el-autocomplete" />
+
 <%--                            <select lay-ignore class="communityName" id="communityName" name="communityName" >
-                                <option></option>
+                                <option>楼盘名称</option>
                             </select>--%>
                             <%--<input type="text"  placeholder="楼盘名称"  placeholder="" id="communityName" class="layui-input input-height" />--%>
-    <el-autocomplete style=""
-                     v-model="estateName"
-                     placeholder="请输入楼盘名称"
-                     :fetch-suggestions="remoteEstateMethod"
-                     :popper-class="el-autocomplete-suggestion"
-                     :popper-append-to-body="false"
-                     size="mini">
-    </el-autocomplete>
+                            <div id="communityNameDiv" style="height: 54px;">
+                                <el-autocomplete style=""
+                                                 v-model="estateName"
+                                                 placeholder="请输入楼盘名"
+                                                 :fetch-suggestions="remoteEstateMethod"
+                                                 :popper-class="el-autocomplete-suggestion"
+                                                 :popper-append-to-body="false"
+                                                 size="mini">
+                                </el-autocomplete>
+                            </div>
                         </div>
                         <div class="layui-inline selects-div-large">
                             <select lay-ignore class="schoolName" id="schoolName" name="schoolName" >
@@ -129,9 +142,10 @@
                                 <thead>
                                 <tr>
                                     <th style="width: 50px;">楼盘名称</th>
-                                    <th style="width: 25px;">城市</th>
+<%--                                    <th style="width: 25px;">城市</th>--%>
 <%--                                    <th>行政区</th>
                                     <th>板块</th>--%>
+                                    <th style="width: 50px;">产证名</th>
                                     <th style="width: 70px">行政区/板块</th>
                                     <th style="width: 150px">战区/片区</th>
 <%--                                    <th>住宅战区</th>
@@ -143,9 +157,9 @@
                                     <th style="width: 100px">楼盘地址</th>
                                     <th style="width: 50px">物业用途</th>
                                     <th style="width: 40px;">栋座数</th>
-                                    <th style="width: 40px;">房间数</th>
+<%--                                    <th style="width: 40px;">房间数</th>--%>
                                     <th style="width: 25px">锁定</th>
-                                    <th style="width: 80px">楼盘图/户型图</th>
+                                    <th style="width: 40px">图片数</th>
                                     <th style="width: 50px">竣工年代</th>
                                     <th style="width: 50px">新增时间</th>
                                     <th style="width: 25px">操作</th>
@@ -226,14 +240,18 @@
                     axios.post(url, datas).then(
                         response => {
                             const data = response.data;
-                            if (data.resultNo == 0) {
+                            if (data.resultNo === 0) {
+                                console.log('111',data)
                                 this.estateOptions = data.result.list;
                                 let results = this.estateOptions.filter(item=>{
-                                    if (item.estateName.indexOf(queryString) > -1) {
+                                    item.value = item.estateName;
+                                    return item
+/*                                    if (item.estateName.indexOf(queryString) > -1) {
                                         item.value = item.estateName;
                                         return item;
-                                    }
+                                    }*/
                                 });
+                                console.log('222',results)
                                 cb(results);
                             } else {
                                 this.$message.error(data.message);

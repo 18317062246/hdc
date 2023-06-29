@@ -76,13 +76,19 @@
                         </div>
                         <!-- 下方表格 -->
                         <div class="app-main-middle">
-                            <el-table :data="logTableData" stripe style="width: 100%" size="mini"
-                                      @selection-change="handleSelectionChange"
+                            <el-table :data="logTableData" style="width: 100%" size="mini"
                                       v-loading="schoolLoading"
+                                      highlight-current-row
                                       ref="registTable">
                                 <el-table-column type="selection" width="55" align="center"> </el-table-column>
                                 <el-table-column prop="schoolID" label="schoolID" v-if="false"></el-table-column>
-                                <el-table-column prop="schoolName" label="学校"></el-table-column>
+                                <el-table-column prop="schoolName" label="学校" width="180">
+                                    <template slot-scope="scope">
+                                        <el-button type="text" size="mini" @click="getSchoolDetail(scope.row.schoolID)">
+                                            {{scope.row.schoolName}}
+                                        </el-button>
+                                    </template>
+                                </el-table-column>
                                 <el-table-column prop="districtName" label="行政区"></el-table-column>
                                 <el-table-column prop="gscopeName" label="板块"></el-table-column>
                                 <el-table-column prop="schoolGradeName" label="学校等级"></el-table-column>
@@ -92,7 +98,7 @@
                                 <el-table-column prop="schoolPropertyName" label="公/私"></el-table-column>
                                 <el-table-column prop="createTime" label="招生简章">
                                     <template slot-scope="scope">
-                                        <el-button type="text" @click="newPage(scope.row)">查看</el-button>
+                                        <el-button type="text" size="mini" @click="newPage(scope.row)">查看</el-button>
                                     </template>
                                 </el-table-column>
                                 <el-table-column prop="longitudes" label="经度"></el-table-column>
@@ -100,6 +106,203 @@
                                 <el-table-column prop="createTime" label="日期"></el-table-column>
                             </el-table>
                         </div>
+                        <el-dialog :close-on-click-modal="false" :visible.sync="schoolDetailVisible" width="70%">
+                            <div style="margin-bottom: 10px">
+                                <span style="font-size: 15px;">学校详情</span>
+                                <el-divider></el-divider>
+                            </div>
+                            <el-form :model="schoolDetailForm" label-width="80px">
+                                <el-row>
+                                    <el-col :span="12">
+                                        <el-form-item label="学校名称">
+                                            <el-input v-model="schoolDetailForm.schoolName" :disabled="true"></el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                    <el-col :span="12">
+                                        <el-form-item label="学校别名">
+                                            <el-input v-model="schoolDetailForm.schoolShortName" :disabled="true"></el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row>
+                                    <el-col :span="12">
+                                        <el-form-item label="行政区">
+                                            <el-input v-model="schoolDetailForm.districtName" :disabled="true"></el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                    <el-col :span="12">
+                                        <el-form-item label="板块">
+                                            <el-input v-model="schoolDetailForm.gscopeName" :disabled="true"></el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row>
+                                    <el-col :span="24">
+                                        <el-form-item label="学校地址">
+                                            <el-input v-model="schoolDetailForm.schoolAddress" :disabled="true"></el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row>
+                                    <el-col :span="6">
+                                        <el-form-item label="学校等级">
+                                            <el-input v-model="schoolDetailForm.schoolGradeName" :disabled="true"></el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                    <el-col :span="6">
+                                        <el-form-item label="公/私">
+                                            <el-input v-model="schoolDetailForm.schoolPropertyName" :disabled="true"></el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                    <el-col :span="6">
+                                        <el-form-item label="经度">
+                                            <el-input type="number" v-model="schoolDetailForm.longitudes" :disabled="true"></el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                    <el-col :span="6">
+                                        <el-form-item label="纬度">
+                                            <el-input type="number" v-model="schoolDetailForm.latitudes" :disabled="true"></el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row>
+                                    <el-col :span="6">
+                                        <el-form-item label="学校类型">
+                                            <el-input v-model="schoolDetailForm.schoolTypeName" :disabled="true"></el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                    <el-col :span="6">
+                                        <el-form-item label="入学积分">
+                                            <el-input v-model="schoolDetailForm.enrollmentScore" :disabled="true"></el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                    <el-col :span="6">
+                                        <el-form-item label="排序分">
+                                            <el-input v-model="schoolDetailForm.sequence" :disabled="true"></el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                    <el-col :span="6">
+                                        <el-form-item label="推荐标签">
+                                            <el-input v-model="schoolDetailForm.recommendLabel" :disabled="true"></el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row>
+                                    <el-col :span="24">
+                                        <el-form-item label="特色标签">
+                                            <el-checkbox-group v-model="schoolDetailForm.featureLabel">
+                                                <el-checkbox disabled v-for="feature in featureLabeled" :label="feature" :key="feature">{{feature}}</el-checkbox>
+                                            </el-checkbox-group>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <div style="margin-bottom: 10px">
+                                    <el-divider></el-divider>
+                                    <span style="font-size: 15px;">学校信息</span>
+                                </div>
+                                <el-row>
+                                    <el-col :span="24">
+                                        <el-form-item label="学校简介">
+                                            <el-input type="textarea" :rows="2"
+                                                    v-model="schoolDetailForm.schoolInfo" :disabled="true">
+                                            </el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row>
+                                    <el-col :span="24">
+                                        <el-form-item label="校长介绍">
+                                            <el-input type="textarea" :rows="2"
+                                                      v-model="schoolDetailForm.headMasterInfo" :disabled="true">
+                                            </el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row>
+                                    <el-col :span="24">
+                                        <el-form-item label="师资力量">
+                                            <el-input type="textarea" :rows="2"
+                                                      v-model="schoolDetailForm.teachersInfo" :disabled="true">
+                                            </el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row>
+                                    <el-col :span="24">
+                                        <el-form-item label="硬件设施">
+                                            <el-input type="textarea" :rows="2"
+                                                      v-model="schoolDetailForm.facilitiesInfo" :disabled="true">
+                                            </el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row>
+                                    <el-col :span="24">
+                                        <el-form-item label="所获奖项">
+                                            <el-input type="textarea" :rows="2"
+                                                      v-model="schoolDetailForm.awardsInfo" :disabled="true">
+                                            </el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row>
+                                    <el-col :span="24">
+                                        <el-form-item label="学校特色">
+                                            <el-input type="textarea" :rows="2"
+                                                      v-model="schoolDetailForm.schoolFeature" :disabled="true">
+                                            </el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row>
+                                    <el-col :span="24">
+                                        <el-form-item label="交通情况">
+                                            <el-input type="textarea" :rows="2"
+                                                      v-model="schoolDetailForm.trafficInfo" :disabled="true">
+                                            </el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row>
+                                    <el-col :span="24">
+                                        <el-form-item label="招生电话">
+                                            <el-input type="textarea" :rows="2"
+                                                      v-model="schoolDetailForm.enrollmentTel" :disabled="true">
+                                            </el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row>
+                                    <el-col :span="24">
+                                        <el-form-item label="对应小区">
+                                            <el-tag style="margin-right: 10px"
+                                                    :key="tag"
+                                                    v-for="tag in schoolDetailForm.estateNames">
+                                                {{tag}}
+                                            </el-tag>
+
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row>
+                                    <el-form-item label="学校图片">
+                                        <el-col :span="24"
+                                                class="indexList_box_school"
+                                                v-for="(item,index) in schoolDetailForm.schoolImages"
+                                                :key="item.imageID"
+                                                :class="{ lastLine: (index + 1) % 4 == 0 }">
+                                                <div style="position: relative">
+                                                    <img class="up_shadow" v-if="item.isDefault" src="/static/img/cover.png"/>
+                                                    <el-image style="width: 100%; height: 180px"
+                                                              :src="item.imagePath"
+                                                              :preview-src-list="srcList">
+                                                    </el-image>
+                                                </div>
+                                        </el-col>
+                                    </el-form-item>
+                                </el-row>
+                            </el-form>
+                        </el-dialog>
                     </div>
                 </el-main>
                 <el-footer style="text-align: center;margin-top: 10px">
@@ -159,6 +362,9 @@
         el: '#app',
         data() {
             return {
+                srcList: [],
+                featureLabeled: ['九年一贯','十二年一贯','完全初中','大学区'],
+                schoolDetailVisible: false,
                 currentPage: 1,  // 当前页码
                 pageSize: 20,  // 每页显示的行数
                 toCurrentPage: 1,  // 去往哪一页
@@ -176,11 +382,37 @@
                 zsjzDialog:false,
                 zsjzDialogTitle:"",
                 zsjzData:[],
-                schoolID:'',//
+                schoolID:'',
                 admissionID:'',
                 fileList:[],
                 verifyPermissions: ${verifyPermissions},
                 schoolLoading: true,
+                schoolDetailForm: {
+                    estateNames: [],
+                    schoolID:'',
+                    schoolName:'',
+                    schoolShortName:'',
+                    schoolProperty:'',
+                    schoolGrade:'',
+                    schoolAddress:'',
+                    longitudes:'',
+                    latitudes:'',
+                    schoolType:'',
+                    enrollmentYear:'',
+                    enrollmentScore:'',
+                    sequence:'',
+                    recommendLabel:'',
+                    featureLabel: '',
+                    schoolInfo:'',
+                    headMasterInfo:'',
+                    teachersInfo:'',
+                    awardsInfo:'',
+                    schoolFeature:'',
+                    trafficInfo:'',
+                    facilitiesInfo:'',
+                    enrollmentTel:'',
+                    schoolImages: []
+                }
             }
         },
         mounted() {
@@ -193,12 +425,42 @@
         },
 
         methods: {
-            output(){
+
+             getSchoolDetail(schoolID) {
                 let datas = {
-                    pageIndex: this.currentPage,
-                    pageSize: this.pageSize,
-                    schoolType:this.schoolType,
+                    schoolId: schoolID
                 }
+                this.schoolDetailVisible = true;
+                const url = '/school/getSchoolById';
+                axios.post(url, datas).then(
+                    response => {
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+                            const result = response.data.result;
+                            this.schoolDetailForm = result;
+                            if (result.featureLabel != null) {
+                                this.schoolDetailForm.featureLabel = result.featureLabel.split(",");
+                            }
+                            let schoolImageList = result.schoolImgs;
+                            this.schoolDetailForm.schoolImages = schoolImageList;
+                            if(schoolImageList.length > 0) {
+                                this.srcList = [];
+                                schoolImageList.forEach((item,index) =>{
+                                    this.srcList.push(item.imagePath);
+                                })
+                            }
+                        }else{
+                            this.$message.error(data.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('接口请求失败');
+                    }
+                )
+            },
+
+            output(){
                 let url = "/school/outSchoolExcel?pageIndex="+ this.currentPage
                     +"&pageSize=" + this.pageSize + "&schoolType=" + this.schoolType;
                 if(this.select == '1' ){
@@ -372,9 +634,7 @@
                 this.zsjzDialog = true;
                 this.schoolID = data.schoolID;
             },
-            handleSelectionChange(val) {
-                this.multipleSelection = val;
-            },
+
             del(){
                 if(0 < this.$refs.registTable.selection.length){
                     this.deletes = true;
@@ -521,10 +781,9 @@
                 axios.post(url, datas1).then(
                     response => {
                         let resultArry = response.data.result;
-
                         // 数据过滤 只显示幼儿园、小学、中学
                         this.schoolTypes =  resultArry.filter(item => {
-                            return item.itemName === '幼儿园' || item.itemName === '小学'|| item.itemName === '初中'
+                            return item.itemName === '幼儿园' || item.itemName === '小学' || item.itemName === '初中' || item.itemName === '中小学'
                         })
                     }
                 ).catch(

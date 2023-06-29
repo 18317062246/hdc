@@ -1,6 +1,7 @@
 package com.centaline.hdc.dubbo.impl.estate;
 
 import com.centaline.hdc.entity.dto.request.house.*;
+import com.centaline.hdc.entity.dto.response.house.GetSimpleHouseResponse;
 import com.github.pagehelper.PageInfo;
 import com.centaline.hdc.entity.dto.DataResult;
 import com.centaline.hdc.entity.po.estate.EstateHouseTypeImgPo;
@@ -102,4 +103,15 @@ public interface IHouseDubboService {
      * 根据栋座id获取单元名
      */
     DataResult<List<String>> getUnitNamesByBuildingId(GetUnitNamesByBuildingIdRequest request);
+
+    /**
+     * 批量修改房间号
+     */
+    DataResult<Boolean> batchUpdateHouseRoomNo(BatchUpdateHouseRoomNoRequest request);
+
+    /**
+     * 根据栋座ID 获取简单的房间信息
+     */
+    DataResult<GetSimpleHouseResponse> getAllSimpleHouseByBuildingId(GetAllSimpleHouseByBuildingIdRequest request);
+
 }

@@ -120,7 +120,7 @@
                         <!-- 下方表格 -->
                         <div class="app-main-middle">
                             <el-table :data="estateTableData" stripe style="width: 100%" size="mini" v-loading="serchLoading">
-                                <el-table-column prop="estateName" label="楼盘名称">
+                                <el-table-column prop="estateName" label="楼盘名称" width="200">
                                     <template slot-scope="scope">
                                         <el-button type="text" size="mini" @click="getEstateById(scope.row.estateID, 0)">
                                             {{scope.row.estateName}}

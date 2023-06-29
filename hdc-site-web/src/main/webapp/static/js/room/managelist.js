@@ -544,7 +544,7 @@ var jumpRoomGroupByFloorList=function (obj,first,data) {
             //$("#tmpl1").tmpl(users).appendTo('#tmpl');
             $("#tmpl1").tmpl(data.data).appendTo('#tbodyRoomList');
 
-            //console.log(111,data.data)
+            console.log(111,data.data)
 
 
             var l=0;
