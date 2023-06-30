@@ -9,7 +9,7 @@
     </parent>
     <groupId>com.centaline.hdc</groupId>
     <artifactId>hdc-site-web</artifactId>
-    <version>1.0.1-SNAPSHOT</version>
+    <version>0.0.2-SNAPSHOT</version>
     <name>hdc-site-web</name>
     <packaging>jar</packaging>
     <description>hdc web project for Spring Boot</description>
