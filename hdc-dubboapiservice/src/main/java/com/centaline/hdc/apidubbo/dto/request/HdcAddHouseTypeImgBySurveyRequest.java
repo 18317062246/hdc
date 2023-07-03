@@ -4,6 +4,7 @@ import com.esotericsoftware.kryo.DefaultSerializer;
 import com.esotericsoftware.kryo.serializers.CompatibleFieldSerializer;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -12,7 +13,7 @@ import java.util.List;
  **/
 @DefaultSerializer(CompatibleFieldSerializer.class)
 @Data
-public class HdcAddHouseTypeImgBySurveyRequest {
+public class HdcAddHouseTypeImgBySurveyRequest implements Serializable {
     private static final long serialVersionUID = 5573832826736049151L;
     /**
      * 房间 keyid

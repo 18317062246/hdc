@@ -4,12 +4,14 @@ import com.esotericsoftware.kryo.DefaultSerializer;
 import com.esotericsoftware.kryo.serializers.CompatibleFieldSerializer;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * 根据房间标识修改 栋座 楼梯类型 楼层 用电、用水类型
  **/
 @DefaultSerializer(CompatibleFieldSerializer.class)
 @Data
-public class UpdateBuildingAndFloorByHouseAPlusIdRequest {
+public class UpdateBuildingAndFloorByHouseAPlusIdRequest implements Serializable {
     private static final long serialVersionUID = 5573832826736049154L;
     /**
      * 房间 APlusId
