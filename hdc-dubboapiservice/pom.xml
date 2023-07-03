@@ -21,6 +21,7 @@
 			<artifactId>kryo</artifactId>
 			<scope>compile</scope>
 			<optional>true</optional>
+			<version>4.0.2</version>
 		</dependency>
     </dependencies>
 	<groupId>com.centaline.hdc</groupId>
