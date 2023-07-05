@@ -482,6 +482,7 @@ public enum ResultCode  implements Serializable {
     HouseFloorDenyAdd(0x00005019, "栋座锁定，禁止新增!"),
     HouseFloorDenyDelete(0x00005020, "栋座锁定，禁止删除!"),
     HouseMerageError(0x00005021, "A+房间合并失败，%s!"),
+    HouseAplusIdError(0x00005022, "房源KeyID错误，%s!"),
 
     /**
      * 用户名未找到

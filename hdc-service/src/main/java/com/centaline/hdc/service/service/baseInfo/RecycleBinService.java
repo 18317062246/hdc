@@ -11,11 +11,14 @@ import com.centaline.hdc.entity.enums.OpertionTypeEnum;
 import com.centaline.hdc.entity.po.baseInfo.RecycleBinPo;
 import com.centaline.hdc.entity.po.criteria.RecycleBinCriteria;
 import com.centaline.hdc.service.dao.baseInfo.RecycleBinDao;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
@@ -31,6 +34,16 @@ public class RecycleBinService {
      * 回收站搜索
      */
     public PageInfo<RecycleBinPo> searchRecycleBin(SearchRecycleBinRequest request) {
+        if(StringUtils.isNotEmpty(request.getAplusId())) {
+            try {
+                UUID uid = UUID.fromString(request.getAplusId());
+            } catch (Exception ex) {
+                List<RecycleBinPo> result = new ArrayList<>();
+                PageInfo<RecycleBinPo> resultPage = new PageInfo<>(result);
+                resultPage.setTotal(0);
+                return resultPage;
+            }
+        }
         RecycleBinCriteria criteria = new RecycleBinCriteria();
         BeanUtils.copyProperties(request, criteria);
         List<RecycleBinPo> result = recycleBinDao.searchByCriterias(criteria);
