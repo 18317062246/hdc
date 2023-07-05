@@ -132,7 +132,7 @@
                                 <el-table-column prop="zoneName" label="住宅片区"></el-table-column>
                                 <el-table-column prop="houseCode" label="房源编号">
                                     <template slot-scope="scope">
-                                        <el-button type="text" @click="newPage(scope.row.aplusId)">{{scope.row.houseCode}}</el-button>
+                                        <el-button type="text" @click="newPage(scope.row.propertyDetailUrl)">{{scope.row.houseCode}}</el-button>
                                     </template>
                                 </el-table-column>
                                 <el-table-column prop="estateName" label="楼盘名称"></el-table-column>
@@ -663,7 +663,7 @@
                 });
             },
             newPage(data){
-                window.open("http://10.7.11.39:11012/property/details?houseKeyId="+data)
+                window.open(data)
             },
             unique(arr, val) {
                 const res = new Map()
