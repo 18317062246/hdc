@@ -61,8 +61,7 @@ public class APlusController {
     @RequestMapping("/houseTypeImg")
     public void houseTypeImg() {
         HdcHouseTypeImgReguest reguest = new HdcHouseTypeImgReguest();
-        reguest.setEstateKeyId("52D33EAB-D5B8-497C-945A-9DA162E67516");
-        reguest.setHouseKeyId("25DDBBE8-644C-4F48-874C-057D54443B57");
+        reguest.setEstateKeyId("7F8D4A56-FFC1-41A2-B7E8-000B8451F390");
         HdcApiDataResult<List<HdcHouseTypeImgThirdResponse>> result = iHdcDubboService.houseTypeImg(reguest);
 
         System.out.println("返回结果：" + result.getResultNo() + result.getResult());
