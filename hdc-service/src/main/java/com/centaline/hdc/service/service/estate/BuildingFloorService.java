@@ -7,6 +7,7 @@ import com.centaline.hdc.entity.enums.FunctionModuleEnum;
 import com.centaline.hdc.entity.enums.OperationItemEnum;
 import com.centaline.hdc.entity.enums.OpertionTypeEnum;
 import com.centaline.hdc.entity.po.building.BuildingFloorPo;
+import com.centaline.hdc.entity.po.building.BuildingMappingFloor;
 import com.centaline.hdc.entity.po.building.BuildingPo;
 import com.centaline.hdc.service.dao.estate.BuildingDao;
 import com.centaline.hdc.service.dao.estate.BuildingFloorDao;
@@ -249,4 +250,12 @@ public class BuildingFloorService {
 
         return true;
     }
+
+
+    /**
+     * 获取所有楼层字典
+     */
+   public List<BuildingMappingFloor> getAllMappingFloor() {
+       return buildingFloorDao.getAllMappingFloor();
+   }
 }

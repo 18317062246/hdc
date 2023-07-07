@@ -26,8 +26,13 @@ public interface BuildingFloorMapper {
     Integer deleteForBuildingId(@Param("buildingID") Long buildingID, @Param("userNo") String userNo, @Param("userName") String userName);
 
     List<BuildingFloorPo> getByBuildingId(Long integer);
+
     List<String> getSimpleByBuildingId(Long integer);
+
     List<BuildingMappingFloor> getMappingFloorByList(@Param("floorNames") List<String> floorNames);
+
+    List<BuildingMappingFloor> getAllMappingFloor();
+
     Integer getByBuildingIdCount(Long integer);
 
     BuildingFloorPo getById(Integer integer);

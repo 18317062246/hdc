@@ -2,14 +2,18 @@ package com.centaline.hdc.test.controller;
 
 import com.centaline.hdc.apidubbo.entity.Constants;
 import com.centaline.hdc.dubbo.impl.estate.IBuildingDubboService;
+import com.centaline.hdc.dubbo.impl.estate.IBuildingFloorDubboService;
 import com.centaline.hdc.dubbo.impl.estate.IHouseDubboService;
 import com.centaline.hdc.entity.dto.DataResult;
 import com.centaline.hdc.entity.dto.request.house.BatchUpdateHouseRoomNoRequest;
 import com.centaline.hdc.entity.dto.request.house.GetAllSimpleHouseByBuildingIdRequest;
 import com.centaline.hdc.entity.dto.response.house.GetSimpleHouseResponse;
+import com.centaline.hdc.entity.po.building.BuildingMappingFloor;
 import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
+
+import java.util.List;
 
 /**
  * 需要  传递token 所以改成Controller 参数在 DubboArgsFilter
@@ -22,7 +26,17 @@ public class BuildingController {
 
     @DubboReference(interfaceClass = IHouseDubboService.class, registry = Constants.DUBBO_HDC)
     private IHouseDubboService iHouseDubboService;
+    @DubboReference(interfaceClass = IBuildingFloorDubboService.class, registry = Constants.DUBBO_HDC)
+    private IBuildingFloorDubboService iBuildingFloorDubboService;
 
+
+
+    @RequestMapping("/getFloor")
+    public void getFloor() {
+        DataResult<List<BuildingMappingFloor>> result= iBuildingFloorDubboService.getAllMappingFloor();
+        if(result.getResult()!=null) {
+        }
+    }
 
     @RequestMapping("/updateBuildingCompleteYear")
     public void addEstate() {

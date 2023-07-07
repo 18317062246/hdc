@@ -83,6 +83,11 @@ public class BuildingFloorDao implements IBaseDao<BuildingFloorPo, Integer> {
     public  List<BuildingMappingFloor> getMappingFloorByList(List<String> floorNames){
         return buildingFloorMapper.getMappingFloorByList(floorNames);
     }
+
+    public  List<BuildingMappingFloor> getAllMappingFloor(){
+        return buildingFloorMapper.getAllMappingFloor();
+    }
+
     public Integer getByBuildingIdCount(Long integer) {
         return buildingFloorMapper.getByBuildingIdCount(integer);
     }
