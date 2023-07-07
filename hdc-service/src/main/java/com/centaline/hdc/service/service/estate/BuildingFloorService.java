@@ -209,7 +209,9 @@ public class BuildingFloorService {
      * 批量新增栋座楼层 按起始楼层来
      */
     public Boolean updateBuildingFloor(UpdateBuildingFloorRequest request) {
-        if (request.getModel() == null || request.getModel().getBuildingID() == null || request.getModel().getFloorID() == null || StringUtils.isEmpty(request.getModel().getFloorName())) {
+        if (request.getModel() == null || request.getModel().getBuildingID() == null || request.getModel().getFloorID() == null
+                || StringUtils.isEmpty(request.getModel().getFloorName())
+                || request.getModel().getMappingFloorID()==null) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
         }
         try {
@@ -229,10 +231,12 @@ public class BuildingFloorService {
         return true;
     }
     /**
-     * 批量新增栋座楼层 按起始楼层来
+     * 新增栋座楼层 按起始楼层来
      */
     public Boolean addBuildingFloor(AddBuildingFloorRequest request) {
-        if (request.getModel() == null || request.getModel().getBuildingID() == null || StringUtils.isEmpty(request.getModel().getFloorName())) {
+        if (request.getModel() == null || request.getModel().getBuildingID() == null
+                || StringUtils.isEmpty(request.getModel().getFloorName())
+                || request.getModel().getMappingFloorID()==null) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
         }
         List<BuildingFloorPo> floorPos = buildingFloorDao.getByBuildingId(request.getModel().getBuildingID());

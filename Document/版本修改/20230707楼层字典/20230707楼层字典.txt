@@ -1,0 +1,17 @@
+分支
+dev-20230706
+
+获取楼层字典
+
+    @DubboReference(interfaceClass = IBuildingFloorDubboService.class, registry = Constants.DUBBO_HDC)
+    private IBuildingFloorDubboService iBuildingFloorDubboService;
+	
+	DataResult<List<BuildingMappingFloor>> result= iBuildingFloorDubboService.getAllMappingFloor();
+	
+	
+	
+	addBuildingFloor/updateBuildingFloor
+		mappingFloorID 必传
+		
+		
+		
