@@ -253,7 +253,7 @@
     </select>
     <select id="getAllMappingFloor"  resultType="com.centaline.hdc.entity.po.building.BuildingMappingFloor">
         SELECT [MappingFloorID],[FloorName],[SearchFloor]
-        FROM  [dbo].[EST_MappingFloor] WHERE [IsDelete]=0 order by  LEFT ([FloorName], PATINDEX ( '%[0-9]%' ,[FloorName]) - 1 ), STUFF ([FloorName], 1 , PATINDEX ( '%[0-9]%' ,[FloorName]) - 1 , '' ) * 1  asc
+        FROM  [dbo].[EST_MappingFloor] WHERE [IsDelete]=0  order by [Sequence] asc
     </select>
     <select id="getByBuildingIdCount" parameterType="java.lang.Long" resultType="java.lang.Integer">
         SELECT COUNT(1)

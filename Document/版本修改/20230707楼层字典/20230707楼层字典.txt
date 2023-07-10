@@ -15,3 +15,10 @@ dev-20230706
 		
 		
 		
+ALTER TABLE [dbo].[EST_MappingFloor]  ADD [Sequence] int DEFAULT 0
+
+update [dbo].[EST_MappingFloor] set [Sequence]=[SearchFloor]
+
+select * from  [dbo].[EST_MappingFloor] order by [Sequence] asc
+
+alter SP_HDC_EDIT_EDU_BuildingFloor
