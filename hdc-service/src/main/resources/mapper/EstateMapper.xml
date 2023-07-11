@@ -1038,7 +1038,7 @@
                 ,[IsDelete] from
          [dbo].[EST_EstatePropertyUsage] ep WITH (NOLOCK)
                 INNER join [dbo].[CFG_EnumItem] cf WITH (NOLOCK) on cf.[ItemID]=ep.PropertyUsage and cf.IsDelete=0 and ep.EstateID=#{estateID}
-        order by Sequence asc
+        ORDER BY Sequence asc
     </select>
 
   <!--编辑楼盘学校-->

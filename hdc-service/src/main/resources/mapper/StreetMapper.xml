@@ -96,7 +96,7 @@
         <include refid="streetColumnS" />
       FROM [dbo].[V_HDC_GEO_Street] S
         <include refid="searchByStreetWhere"/>
-        order by ${orderBySQL}
+        ORDER BY ${orderBySQL}
     </select>
 
 

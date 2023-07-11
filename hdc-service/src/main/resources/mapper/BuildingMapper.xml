@@ -571,15 +571,15 @@
         </foreach>
     </update>
     <select id="getBuildingPropertyUsageByBuildingId" parameterType="java.lang.Long" resultType="com.centaline.hdc.entity.po.enumItem.EnumItemPo">
-        select [ItemID]
+        SELECT [ItemID]
                 ,[EnumID]
                 ,[ItemName]
                 ,[ItemValue]
                 ,[ItemNo]
                 ,[Sequence]
-                ,[IsDelete] from
-            [dbo].[EST_BuildingPropertyUsage]  ep INNER join [dbo].[CFG_EnumItem] cf on cf.[ItemID]=ep.PropertyUsage and cf.IsDelete=0 and ep.[BuildingID]=#{value}
-        order by Sequence asc
+                ,[IsDelete] FROM
+            [dbo].[EST_BuildingPropertyUsage]  ep INNER JOIN [dbo].[CFG_EnumItem] cf ON cf.[ItemID]=ep.PropertyUsage AND cf.IsDelete=0 AND ep.[BuildingID]=#{value}
+        ORDER BY Sequence ASC
     </select>
     <insert id="batchInsert">
         <if test="buildings!=null and buildings.size() >0">
@@ -594,7 +594,7 @@
             IsDelete, CreateUserNo, CreateUserName, CreateTime, UpdateUserNo, UpdateUserName, UpdateTime,RoomNoRule,PropertyRightYears,ElectricityType,WaterType,IsPublicHouse,BuildingNameFullPY,BuildingArea,DenyUpdateFloor,
             BuildingNameFirstPY,CertNameFirstPY,PropertyManagementFeeDesc,EstateBusinessType
             )
-            values  (
+            VALUES  (
               #{item.buildingID},
               #{item.estateID},
               #{item.buildingName},
