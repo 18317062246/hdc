@@ -3023,9 +3023,7 @@
                         }
                     }
                 ).catch(
-                    response => {
-                        this.$message({message: '请求失败', type: 'error'});
-                    }
+                    console.log("getEstateAdvantage 请求err")
                 );
             },
             exportPDFEstateAdvantage() {
