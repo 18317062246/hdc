@@ -311,7 +311,7 @@
                         { required: true, message: '请输入行政区名称', trigger: 'blur' }
                     ],
                     latitudes: [
-                        { required: true, message: '请输入行政区纬度', trigger: 'blur' },
+                        { required: true, message: '请输入板块纬度', trigger: 'blur' },
                         {
                             pattern:  new RegExp(/^[+]?((0|[1-8]?[0-9]?)(([.][0-9]{1,6})?)|90(([.][0]{1,6})?))$/,'g'),
                             message: "请输入正确的纬度",
@@ -319,7 +319,7 @@
                         }
                     ],
                     longitudes: [
-                        { required: true, message: '请输入行政区经度', trigger: 'blur' },
+                        { required: true, message: '请输入板块经度', trigger: 'blur' },
                         {
                             pattern: new RegExp(/^[+]?(((\d|[1-9]\d|1[0-7]\d|0{1,3})\.\d{0,6})|(\d|[1-9]\d|1[0-7]\d|0{1,3})|180\.0{0,6}|180)$/,'g'),
                             message: "请输入正确的经度",
@@ -395,7 +395,7 @@
                         { required: true, message: '请输入行政区名称', trigger: 'change' }
                     ],
                     latitudes: [
-                        { required: true, message: '请输入行政区纬度', trigger: 'blur' },
+                        { required: true, message: '请输入板块纬度', trigger: 'blur' },
                         {
                             pattern:  new RegExp(/^[+]?((0|[1-8]?[0-9]?)(([.][0-9]{1,6})?)|90(([.][0]{1,6})?))$/,'g'),
                             message: "请输入正确的纬度",
@@ -403,7 +403,7 @@
                         }
                     ],
                     longitudes: [
-                        { required: true, message: '请输入行政区经度', trigger: 'blur' },
+                        { required: true, message: '请输入板块经度', trigger: 'blur' },
                         {
                             pattern: new RegExp(/^[+]?(((\d|[1-9]\d|1[0-7]\d|0{1,3})\.\d{0,6})|(\d|[1-9]\d|1[0-7]\d|0{1,3})|180\.0{0,6}|180)$/,'g'),
                             message: "请输入正确的经度",
