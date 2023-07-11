@@ -527,6 +527,63 @@ var bindEstateName=function(obj,isBigEstate,estates,max,type,tags) {
     })
 }
 
+var bindMappingFloor=function(obj,mappingFloor) {
+
+    $(obj).select2({
+        language: {
+            noResults: function (params) {
+                return '暂无数据';
+            }
+        },
+        //laceholderOption: "first",
+        placeholder: '请输入楼层字典名称',
+        allowClear: true,
+        ajax: {
+            async: true,
+            url: '/floor/mapping/list',
+            type: "POST",
+            contentType: "application/json",
+            processResults: function (data, params) {
+                var list = [];
+                console.log(data, params);
+                $(data.result).each(function (i, e) {
+                    if (e.FloorName.indexOf(params.term) > -1 || params.term == null) {
+                        list.push({"id": e.MappingFloorID, "text": e.FloorName + "(" + e.SearchFloor + ")"})
+                    }
+
+                });
+                console.log(list);
+                return {
+                    results: list
+                };
+            }
+        }
+    });
+
+
+    if (mappingFloor != null && mappingFloor.mappingFloorID != null && mappingFloor.mappingFloorID !== 0) {
+        queryMappingFloor(function (result) {
+            $(result).each(function (i, e) {
+                if(e.MappingFloorID===mappingFloor.mappingFloorID){
+                    var option = new Option(e.floorName + "(" + e.searchFloor + ")", mappingFloor.mappingFloorID, false, true);
+                    obj.append(option);
+                    obj.trigger('change');
+                }
+            });
+        })
+
+    }
+}
+
+
+
+var queryMappingFloor=function (callback) {
+    ajaxPagingResult($,"/floor/mapping/list",{
+    },function (data) {
+        callback(data.result)
+    })
+}
+
 var bindEstate2=function(obj,isBigEstate,estates,max,type,tags) {
     $(obj).select2({
         language: {

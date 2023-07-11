@@ -1840,8 +1840,8 @@ $(function () {
         }
 
         //编辑楼层详情
-        $(".tableList").off("click", ".tableEdit1");
-        $(".tableList").on("click", ".tableEdit1", function () {
+        $(".tableList").off("click", ".editFloor");
+        $(".tableList").on("click", ".editFloor", function () {
 
             var renderBuildingFloorDetail = function (data) {
                 console.log(111)
@@ -1852,6 +1852,9 @@ $(function () {
                 $('#isOnlyRent').prop("checked", data.result.isOnlyRent);
                 $('#noPublic').prop("checked", data.result.noPublic);
                 $("#floorDESC").val(data.result.floorDESC);
+                $("#floorHight").val(data.result.floorHight);
+                bindMappingFloor($("#mappingFloor"),   {"mappingFloorID":data.result.mappingFloorID})
+
                 layui.use('form', function () {
                     var $ = layui.jquery,
                         form = layui.form;
@@ -1871,12 +1874,14 @@ $(function () {
                 skin: 'layui-layer-demo', //样式类名
                 anim: 2,
                 scrollbar: false,
-                area: ['460px', '460px'],
+                area: ['400px', '500px'],
                 content: $(".tableEditHtml").html()
             });
             bindSelectPropertyUsage("propertyUsage");
             bindSelectEstateBusinessType("estateBusinessType");
             bindRoomNoRule("roomNoRule");
+
+            bindMappingFloor($("#mappingFloor"),null)
             //取消添加地理片区
             $(".cancelAdd").click(function () {
                 layer.close(index);
@@ -1887,10 +1892,13 @@ $(function () {
 
                 //编辑楼层
                 form.on("submit(editBuildingFloorDetail)", function (data) {
+                    if(!checkMultipleSelectRequired($(".mappingFloor"))){
+                        return false;
+                    }
+
                     data.field["floorID"] = floorID;
                     //data.field["floorName"] =floorName
                     data.field["buildingID"] =buildingID
-                    data.field["mappingFloorID"]=0;
                     if(data.field["isOnlyRent"]=="on"){
                         data.field["isOnlyRent"]=true;
                     }
@@ -1903,6 +1911,12 @@ $(function () {
                     else{
                         data.field["noPublic"]=false;
                     }
+
+                    var mappingFloor = $('#mappingFloor').val();
+                    if(!!mappingFloor){
+                        data.field["mappingFloorID"]=parseInt(mappingFloor);
+                    }
+
                     queryBuildingFloorDetail(floorID, function (qdata) {
                         buttonConfirmAjax($("#editBuildingFloorDetail"), function (callback) {
 
@@ -1932,16 +1946,102 @@ $(function () {
             });
         })
 
-        //新增楼层详情
-        $("body").off("click", ".addFloor");
-        $("body").on("click", ".addFloor",function (e) {
+        //新增单个楼层详情
+        $("body").off("click", ".addOne");
+        $("body").on("click", ".addOne", function () {
+
+
             var index = layer.open({
-                title: "新增楼层",
+                title: "新增单个楼层",
                 type: 1,
                 skin: 'layui-layer-demo', //样式类名
                 anim: 2,
                 scrollbar: false,
-                area: ['460px', '460px'],
+                area: ['400px', '550px'],
+                content: $(".addOneFloorHtml").html()
+            });
+            bindSelectPropertyUsage("propertyUsage");
+            bindSelectEstateBusinessType("estateBusinessType");
+            bindRoomNoRule("roomNoRule");
+
+            bindMappingFloor($("#mappingFloor"),null)
+            //取消添加地理片区
+            $(".cancelAdd").click(function () {
+                layer.close(index);
+            })
+
+            $('#floorName').on('keyup', function(event) {
+                console.log($('#floorName').val());
+
+                queryMappingFloor(function (result) {
+                    $(result).each(function (i, e) {
+                        if(e.floorName===$('#floorName').val()){
+                            var obj=$("#mappingFloor");
+                            var option = new Option(e.floorName + "(" + e.searchFloor + ")", e.mappingFloorID, false, true);
+                            obj.append(option);
+                            obj.trigger('change');
+                        }
+                    });
+                })
+            });
+
+            layui.use('form', function () {
+                var $ = layui.jquery,
+                    form = layui.form;
+
+                //新增楼层
+                form.on("submit(editBuildingFloorDetail)", function (data) {
+                    if(!checkMultipleSelectRequired($(".mappingFloor"))){
+                        return false;
+                    }
+
+                    data.field["buildingID"] = buildingID
+                    if (data.field["isOnlyRent"] == "on") {
+                        data.field["isOnlyRent"] = true;
+                    } else {
+                        data.field["isOnlyRent"] = false;
+                    }
+                    if (data.field["noPublic"] == "on") {
+                        data.field["noPublic"] = true;
+                    } else {
+                        data.field["noPublic"] = false;
+                    }
+
+                    var mappingFloor = $('#mappingFloor').val();
+                    if (!!mappingFloor) {
+                        data.field["mappingFloorID"] = parseInt(mappingFloor);
+                    }
+
+
+                    buttonConfirmAjax($("#editBuildingFloorDetail"), function (callback) {
+
+                        ajaxDataResult($, "/floor/detail/edit", {"model": data.field}, function (data) {
+                            callback(data);
+                            queryBuildingFloorList(null, null, renderBuildingFloorList);
+                            layer.close(index);
+                        })
+                    })
+
+
+                    return false;
+                })
+
+                form.render('select'); //刷新select选择框渲染
+                form.render('checkbox');
+            });
+
+        })
+
+        //批量新增楼层详情
+        $("body").off("click", ".addFloor");
+        $("body").on("click", ".addFloor",function (e) {
+            var index = layer.open({
+                title: "批量新增楼层",
+                type: 1,
+                skin: 'layui-layer-demo', //样式类名
+                anim: 2,
+                scrollbar: false,
+                area: ['375px', '470px'],
                 content: $(".addFloorHtml").html()
             });
             bindSelectPropertyUsage("propertyUsage");

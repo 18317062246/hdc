@@ -4,6 +4,7 @@ import com.centaline.hdc.entity.dto.DataResult;
 import com.centaline.hdc.entity.dto.PagingResult;
 import com.centaline.hdc.entity.dto.request.buildingFloor.*;
 import com.centaline.hdc.entity.po.building.BuildingFloorPo;
+import com.centaline.hdc.entity.po.building.BuildingMappingFloor;
 import com.centaline.hdc.entity.vo.BuildingFloorInfoView;
 import com.centaline.hdc.web.service.FloorService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,6 +13,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Controller
 @RequestMapping("/floor")
@@ -93,7 +97,29 @@ public class FloorController {
         return floorService.batchGenerateBuildingFloor(request);
     }
 
+    /**
+     * 获取楼层字典
+     * @return
+     */
+    @PostMapping("/mapping/list")
+    @ResponseBody
+    public DataResult<List<BuildingMappingFloor>> getAllMappingFloor() {
+/*        BuildingMappingFloor buildingMappingFloor=new BuildingMappingFloor();
+        buildingMappingFloor.setFloorName("20");
+        buildingMappingFloor.setSearchFloor("20");
+        buildingMappingFloor.setMappingFloorID(82L);
 
+        BuildingMappingFloor buildingMappingFloor2=new BuildingMappingFloor();
+        buildingMappingFloor2.setFloorName("3A整层");
+        buildingMappingFloor2.setSearchFloor("3");
+        buildingMappingFloor2.setMappingFloorID(155L);
+
+        List<BuildingMappingFloor> buildingMappingFloors=new ArrayList<>();
+        buildingMappingFloors.add(buildingMappingFloor);
+        buildingMappingFloors.add(buildingMappingFloor2);
+        return  DataResult.Success(buildingMappingFloors);*/
+        return floorService.getAllMappingFloor();
+    }
 
 
 }

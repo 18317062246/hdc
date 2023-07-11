@@ -7,6 +7,7 @@ import com.centaline.hdc.dubbo.impl.estate.IHouseDubboService;
 import com.centaline.hdc.entity.dto.DataResult;
 import com.centaline.hdc.entity.dto.PagingResult;
 import com.centaline.hdc.entity.dto.request.buildingFloor.*;
+import com.centaline.hdc.entity.po.building.BuildingMappingFloor;
 import com.centaline.hdc.entity.vo.BuildingFloorInfoView;
 import com.centaline.hdc.entity.po.building.BuildingFloorPo;
 import com.centaline.hdc.utils.ConstantUtils;
@@ -90,6 +91,8 @@ public class FloorService {
         return result;
     }
 
-
+    public DataResult<List<BuildingMappingFloor>> getAllMappingFloor() {
+        return buildingFloorDubboService.getAllMappingFloor();
+    }
 
 }
