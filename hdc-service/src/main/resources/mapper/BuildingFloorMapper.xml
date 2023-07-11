@@ -34,7 +34,8 @@
       ,G.[RoomNoRuleStr]
       ,G.AirConditioningOpenTime
       ,G.AirFeeDesc
-      ,G.AirFeeType
+      ,G.[SearchFloor]
+      ,G.[Sequence]
     </sql>
     <sql id="selectFromFloor">
         SELECT
@@ -233,12 +234,12 @@
 
     <select id="getByBuildingId" parameterType="java.lang.Long" resultType="com.centaline.hdc.entity.po.building.BuildingFloorPo">
         <include refid="selectFromFloor"/>
-        WHERE G.BuildingID = #{value} AND G.IsDelete = 0 order by  LEFT (G.[FloorName], PATINDEX ( '%[0-9]%' ,G.[FloorName]) - 1 ), STUFF (G.[FloorName], 1 , PATINDEX ( '%[0-9]%' ,G.[FloorName]) - 1 , '' ) * 1  asc
+        WHERE G.BuildingID = #{value} AND G.IsDelete = 0 order by G.[Sequence] ASC
     </select>
 
     <select id="getSimpleByBuildingId" parameterType="java.lang.Long" resultType="java.lang.String">
         SELECT G.[FloorName] FROM [dbo].[V_HDC_EDU_BuildingFloor] G
-        WHERE G.BuildingID = #{value} AND G.IsDelete = 0 order by  LEFT (G.[FloorName], PATINDEX ( '%[0-9]%' ,G.[FloorName]) - 1 ), STUFF (G.[FloorName], 1 , PATINDEX ( '%[0-9]%' ,G.[FloorName]) - 1 , '' ) * 1  asc
+        WHERE G.BuildingID = #{value} AND G.IsDelete = 0  order by G.[Sequence] ASC
     </select>
 
     <select id="getMappingFloorByList"  resultType="com.centaline.hdc.entity.po.building.BuildingMappingFloor">

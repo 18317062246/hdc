@@ -5,9 +5,11 @@ import com.centaline.hdc.dubbo.impl.estate.IBuildingDubboService;
 import com.centaline.hdc.dubbo.impl.estate.IBuildingFloorDubboService;
 import com.centaline.hdc.dubbo.impl.estate.IHouseDubboService;
 import com.centaline.hdc.entity.dto.DataResult;
+import com.centaline.hdc.entity.dto.request.buildingFloor.GetBuildingFloorByBuildingIdRequest;
 import com.centaline.hdc.entity.dto.request.house.BatchUpdateHouseRoomNoRequest;
 import com.centaline.hdc.entity.dto.request.house.GetAllSimpleHouseByBuildingIdRequest;
 import com.centaline.hdc.entity.dto.response.house.GetSimpleHouseResponse;
+import com.centaline.hdc.entity.po.building.BuildingFloorPo;
 import com.centaline.hdc.entity.po.building.BuildingMappingFloor;
 import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.stereotype.Controller;
@@ -33,7 +35,9 @@ public class BuildingController {
 
     @RequestMapping("/getFloor")
     public void getFloor() {
-        DataResult<List<BuildingMappingFloor>> result= iBuildingFloorDubboService.getAllMappingFloor();
+        GetBuildingFloorByBuildingIdRequest request=new GetBuildingFloorByBuildingIdRequest();
+        request.setBuildingId(284054l);
+        DataResult<List<BuildingFloorPo>> result= iBuildingFloorDubboService.getBuildingFloorByBuildingId(request);
         if(result.getResult()!=null) {
         }
     }

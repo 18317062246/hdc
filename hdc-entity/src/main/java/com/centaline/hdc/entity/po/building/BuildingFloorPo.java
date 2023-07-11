@@ -29,6 +29,11 @@ public class BuildingFloorPo implements Serializable {
     @Compare("楼层名称")
     public String floorName;
     /**
+     * 搜索楼层
+     **/
+    public String searchFloor;
+
+    /**
      * MappingFloorID
      **/
     public Long mappingFloorID;
