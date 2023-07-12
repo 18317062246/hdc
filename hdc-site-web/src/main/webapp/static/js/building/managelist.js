@@ -315,7 +315,7 @@ $(function () {
             });
 
             //展开当前选择
-            if (buildingTypeName == '车位') {
+            if (buildingTypeName === '车位') {
                 //$(thisObj).parents("tr:eq(0)").after($("#tableListthreeTmpl").html());
                 var tr=$(thisObj).parents("tr:eq(0)");
                 $(tr).after($("#tableListthreeTmpl").tmpl([{"buildingid":buildingIDRoom,"estateID":estateID}]))
@@ -328,8 +328,8 @@ $(function () {
         }
 
         //批量编辑房间
-        $(".tableList").off("click", "#btnBatchEditRoom");
-        $(".tableList").on("click", "#btnBatchEditRoom", function () {
+        $(".tableList").off("click", "#batchEditRoom");
+        $(".tableList").on("click", "#batchEditRoom", function () {
 
             var index = layer.open({
                 title: "批量编辑房间",
@@ -386,8 +386,8 @@ $(function () {
         })
 
         //批量编辑车位
-        $(".tableList").off("click", "#btnBatchEditCarport");
-        $(".tableList").on("click", "#btnBatchEditCarport", function () {
+        $(".tableList").off("click", "#batchEditCarport");
+        $(".tableList").on("click", "#batchEditCarport", function () {
 
             var index = layer.open({
                 title: "批量编辑房间",
@@ -800,8 +800,8 @@ $(function () {
             })
 
             //搜索房间
-            $(".tableList").off("click", "#tableContentSearch");
-            $(".tableList").on("click", "#tableContentSearch", function () {
+            $(".tableList").off("click", "#searchRoom");
+            $(".tableList").on("click", "#searchRoom", function () {
                 cbxChooseRoomArray=[]
                 buildingIDRoom = $(this).attr("buildingID");
                 pageIndex=1;
@@ -809,8 +809,8 @@ $(function () {
             })
 
             //搜索车位
-            $(".tableList").off("click", "#tableContentSearchCarport");
-            $(".tableList").on("click", "#tableContentSearchCarport", function () {
+            $(".tableList").off("click", "#searchCarport");
+            $(".tableList").on("click", "#searchCarport", function () {
                 cbxChooseRoomArray=[]
                 buildingIDRoom = $(this).attr("buildingID");
                 pageIndex=1;
@@ -899,8 +899,8 @@ $(function () {
             })
 
             //锁定房间
-            $(".tableList").off("click", "#btnLock");
-            $(".tableList").on("click", "#btnLock", function (e) {
+            $(".tableList").off("click", "#lockRoom");
+            $(".tableList").on("click", "#lockRoom", function (e) {
                 var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseRoom");
                 cbxButtonAjax(e.target, checked, function (item) {
                     return parseInt(item.attr("roomCode"));
@@ -913,8 +913,8 @@ $(function () {
             })
 
             //锁定车位
-            $(".tableList").off("click", "#btnLockCarport");
-            $(".tableList").on("click", "#btnLockCarport", function (e) {
+            $(".tableList").off("click", "#lockCarport");
+            $(".tableList").on("click", "#lockCarport", function (e) {
                 var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseCarport");
                 cbxButtonAjax(e.target, checked, function (item) {
                     return parseInt(item.attr("roomCode"));
@@ -927,8 +927,8 @@ $(function () {
             })
 
             //批量删除房间
-            $(".tableList").off("click", "#btnRoomDelete");
-            $(".tableList").on("click", "#btnRoomDelete", function (e) {
+            $(".tableList").off("click", "#deleteRoom");
+            $(".tableList").on("click", "#deleteRoom", function (e) {
                 var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseRoom");
                 cbxButtonAjax(e.target, checked, function (item) {
                     return parseInt(item.attr("roomCode"));
@@ -941,8 +941,8 @@ $(function () {
             })
 
             //批量删除车位
-            $(".tableList").off("click", "#btnCarportDelete");
-            $(".tableList").on("click", "#btnCarportDelete", function (e) {
+            $(".tableList").off("click", "#deleteCarport");
+            $(".tableList").on("click", "#deleteCarport", function (e) {
                 var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseCarport");
                 cbxButtonAjax(e.target, checked, function (item) {
                     return parseInt(item.attr("roomCode"));
@@ -955,8 +955,8 @@ $(function () {
             })
 
             //解锁房间
-            $(".tableList").off("click", "#btnUnlock");
-            $(".tableList").on("click", "#btnUnlock", function (e) {
+            $(".tableList").off("click", "#unlockRoom");
+            $(".tableList").on("click", "#unlockRoom", function (e) {
                 var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseRoom");
                 cbxButtonAjax(e.target, checked, function (item) {
                     return parseInt(item.attr("roomCode"));
@@ -969,8 +969,8 @@ $(function () {
             })
 
             //解锁车位
-            $(".tableList").off("click", "#btnUnlockCarport");
-            $(".tableList").on("click", "#btnUnlockCarport", function (e) {
+            $(".tableList").off("click", "#unlockCarport");
+            $(".tableList").on("click", "#unlockCarport", function (e) {
                 var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseCarport");
                 cbxButtonAjax(e.target, checked, function (item) {
                     return parseInt(item.attr("roomCode"));
@@ -985,8 +985,8 @@ $(function () {
 
 
             //新增房间
-            $(".tableList").off("click", ".mainAddRoom");
-            $(".tableList").on("click", ".mainAddRoom", function () {
+            $(".tableList").off("click", ".addRoom");
+            $(".tableList").on("click", ".addRoom", function () {
                 var obj = $(this).parents("tr:eq(0)").prev();
                 var buildingID = $(obj).attr("buildingid");
                 var index = layer.open({
@@ -1088,8 +1088,8 @@ $(function () {
 
 
             //编辑房间
-            $(".tableList").off("click", "#roomEdit");
-            $(".tableList").on("click", "#roomEdit", function () {
+            $(".tableList").off("click", "#editRoom");
+            $(".tableList").on("click", "#editRoom", function () {
                 var queryRoomDetail = function (roomCode, callback) {
                     ajaxDataResult($, "/house/detail", {"houseId": roomCode}, function (data) {
                         callback(data);
@@ -1281,8 +1281,8 @@ $(function () {
             })
 
             //编辑车位
-            $(".tableList").off("click", "#carportEdit");
-            $(".tableList").on("click", "#carportEdit", function () {
+            $(".tableList").off("click", "#editCarport");
+            $(".tableList").on("click", "#editCarport", function () {
                 var queryCarportDetail = function (roomCode, callback) {
                     ajaxDataResult($, "/house/detail", {"houseId": roomCode}, function (data) {
                         callback(data);
