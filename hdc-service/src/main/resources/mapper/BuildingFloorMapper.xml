@@ -35,6 +35,7 @@
       ,G.AirConditioningOpenTime
       ,G.AirFeeDesc
       ,G.[SearchFloor]
+      ,G.[SearchFloorName]
       ,G.[Sequence]
     </sql>
     <sql id="selectFromFloor">
