@@ -215,6 +215,7 @@ public class BuildingFloorService {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
         }
         try {
+
             GetBuildingFloorByFloorIdRequest getRequest = new GetBuildingFloorByFloorIdRequest();
             getRequest.setFloorId(request.getModel().getFloorID().intValue());
             BuildingFloorPo oldBuildingFloor = this.getBuildingFloorByFloorId(getRequest);
@@ -239,6 +240,8 @@ public class BuildingFloorService {
                 || request.getModel().getMappingFloorID()==null) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
         }
+
+        BuildingPo building = buildingDao.getById(request.getModel().getBuildingID());
         List<BuildingFloorPo> floorPos = buildingFloorDao.getByBuildingId(request.getModel().getBuildingID());
         if (!CollectionUtils.isEmpty(floorPos)) {
             floorPos.forEach(x -> {
@@ -247,6 +250,11 @@ public class BuildingFloorService {
                     throw new RuntimeException(throwable);
                 }
             });
+
+            if(building.getTotalFloors()!=null && floorPos.size()>=building.getTotalFloors())
+            {
+                throw new RuntimeException(ResultCode.BuildingFloorTotalFloorsLimit.getCode().toString());
+            }
         }
         buildingFloorDao.insert(request.getModel());
         operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildingFloor, OpertionTypeEnum.Add,
