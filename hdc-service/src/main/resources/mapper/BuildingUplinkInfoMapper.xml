@@ -48,9 +48,9 @@
         <if test="highestMappingFloorID!=null">
         @HighestMappingFloorID=#{highestMappingFloorID},
         </if>
-        <if test="propertyLevel!=null">
-        @PropertyLevel=#{propertyLevel},
-        </if>
+<!--        <if test="propertyLevel!=null">-->
+<!--        @PropertyLevel=#{propertyLevel},-->
+<!--        </if>-->
         <if test="floorHight!=null">
         @FloorHight=#{floorHight},
         </if>
