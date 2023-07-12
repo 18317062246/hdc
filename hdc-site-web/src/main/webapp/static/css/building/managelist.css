@@ -350,15 +350,15 @@ body {
     margin-left: 0px !important;
 }
 
-.addFloorForm{
+.batchAddFloorForm{
     margin: 20px auto;width: 334px;
 }
 
-.addFloor-Floor{
+.batchAddFloor-Floor{
     width:140px !important
 }
 
-.addFloorMargin{
+.batchAddFloorMargin{
     margin-left: 18px;
     margin-top: 5px;
 }
@@ -1193,6 +1193,16 @@ body {
     width: 298px;
 }
 
+.addFloorForm{
+    margin: 20px auto;
+    width: 298px;
+}
+
+.batchEditFloorForm{
+    margin: 20px auto;
+    width: 298px;
+}
+
 .inputLarge2{
     width:340px !important;
 }
@@ -1358,7 +1368,9 @@ body {
     margin-top: -20px !important;
     margin-left: 15px;
 }
-.addFloor {
+
+
+.batchAddFloor {
     width: 80px;
     height: 26px;
     background: #EE6B6B;
@@ -1384,7 +1396,21 @@ body {
     cursor: pointer;
 }
 
-.addOne {
+.batchEditFloor {
+    width: 80px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    text-align: center;
+    line-height: 26px;
+    color: #333;
+    font-size: 12px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.addFloor {
     width: 80px;
     height: 26px;
     background: #FFFFFF;
@@ -1411,7 +1437,7 @@ body {
     cursor: pointer;
 }
 
-.batchDelBuildingFloor{
+.batchDeleteFloor{
     width: 80px;
     height: 26px;
     background: #FFFFFF;
@@ -1606,12 +1632,9 @@ table td,th{
     margin-left: 15px
 }
 
-.addonefloor-p-2-1{
 
 
-}
-
-.addonefloor-p-2-2{
+.addfloor-p-2-2{
 
     margin-left: 87px;
 }

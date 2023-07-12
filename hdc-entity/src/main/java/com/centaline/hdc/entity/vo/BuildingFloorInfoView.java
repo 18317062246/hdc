@@ -45,7 +45,11 @@ public class BuildingFloorInfoView implements Serializable {
     private String estateBusinessTypeStr;
 
     /**
-     * 搜索楼层
+     * 楼层字典 searchFloor
      **/
     public String searchFloor;
+    /**
+     * 楼层字典 FloorName
+     **/
+    public String searchFloorName;
 }
