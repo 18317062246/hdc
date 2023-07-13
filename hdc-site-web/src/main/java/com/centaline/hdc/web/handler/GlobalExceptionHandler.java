@@ -60,7 +60,12 @@ public class GlobalExceptionHandler {
              * 系统运行异常
              *  by zero NULL 等
              */
-            return DataResult.Fail(ResultCode.Fail.getCode(), ex.toString(), null);
+            String errorMessage=ex.getMessage();
+            if(ex!=null && ex.getMessage().contains("java.lang.Throwable:"))
+            {
+                errorMessage=errorMessage.replace("java.lang.Throwable:","");
+            }
+            return DataResult.Fail(ResultCode.Fail.getCode(),errorMessage, null);
         }
         log.info("GlobalExceptionHandler" + ex.getMessage());
         log.info("错误代码：" + response.getStatus());
