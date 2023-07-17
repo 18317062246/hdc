@@ -4,6 +4,7 @@ import com.centaline.hdc.dubbo.impl.estate.IBuildingFloorDubboService;
 import com.centaline.hdc.entity.dto.DataResult;
 import com.centaline.hdc.entity.dto.request.buildingFloor.*;
 import com.centaline.hdc.entity.po.building.BuildingFloorPo;
+import com.centaline.hdc.entity.po.building.BuildingMappingFloor;
 import com.centaline.hdc.service.service.estate.BuildingFloorService;
 import org.apache.dubbo.config.annotation.DubboService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -79,5 +80,12 @@ public class BuildingFloorDubboService implements  IBuildingFloorDubboService {
     @Override
     public DataResult<Boolean> updateBuildingFloor(UpdateBuildingFloorRequest request) {
         return DataResult.Success(buildingFloorService.updateBuildingFloor(request));
+    }
+    /**
+     * 获取楼层字典
+     */
+    @Override
+    public DataResult<List<BuildingMappingFloor>> getAllMappingFloor() {
+        return DataResult.Success(buildingFloorService.getAllMappingFloor());
     }
 }

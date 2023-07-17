@@ -3,6 +3,7 @@ package com.centaline.hdc.dubbo.impl.estate;
 import com.centaline.hdc.entity.dto.DataResult;
 import com.centaline.hdc.entity.dto.request.buildingFloor.*;
 import com.centaline.hdc.entity.po.building.BuildingFloorPo;
+import com.centaline.hdc.entity.po.building.BuildingMappingFloor;
 
 import java.util.List;
 
@@ -49,4 +50,9 @@ public interface IBuildingFloorDubboService {
      * 修改栋座楼层
      */
     DataResult<Boolean> updateBuildingFloor(UpdateBuildingFloorRequest request);
+
+    /**
+     * 获取所有楼层字典
+     */
+    DataResult<List<BuildingMappingFloor>> getAllMappingFloor();
 }

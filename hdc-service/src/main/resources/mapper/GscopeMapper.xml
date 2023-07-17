@@ -92,7 +92,7 @@
     <select id="searchGscope" parameterType="com.centaline.hdc.entity.po.criteria.GscopeCriteria" resultType="com.centaline.hdc.entity.po.baseInfo.GscopePo">
         <include refid="selectFromGscope"/>
         <include refid="searchByCriteriaWhere"/>
-        order by ${orderBySQL}
+        ORDER BY ${orderBySQL}
     </select>
     <select id="checkDelete" resultType="java.lang.String">
           SELECT '学校' FROM( SELECT COUNT(1) resultcount FROM [dbo].[V_HDC_EDU_School] WHERE IsDelete = 0 AND GscopeID = #{id}) S WHERE S.resultcount>0
@@ -113,6 +113,6 @@
     <select id="getGScopeByDistrictId" parameterType="com.centaline.hdc.entity.po.criteria.GscopeCriteria" resultType="com.centaline.hdc.entity.po.baseInfo.GscopePo">
         <include refid="selectFromGscope"/>
         <include refid="searchByCriteriaWhere"/>
-        order by ${orderBySQL}
+        ORDER BY ${orderBySQL}
     </select>
 </mapper>

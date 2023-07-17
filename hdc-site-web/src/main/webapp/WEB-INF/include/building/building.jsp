@@ -351,7 +351,7 @@
 </script>
 
 <!-- 编辑栋座非车位 -->
-<script type="text/x-jquery-tmpl" class="batchEditHtml">
+<script type="text/x-jquery-tmpl" class="editRoomBuildingHtml">
                             <form class="layui-form layui-form-pane batchEditForm" action="">
                                 <div class="CheckBox">
                                     <div class="CheckBox-one">
@@ -439,7 +439,7 @@
 
                     </script>
 <%--编辑栋座车位--%>
-<script type="text/x-jquery-tmpl" class="batchEditCarportBuildingHtml">
+<script type="text/x-jquery-tmpl" class="editCarportBuildingHtml">
                             <form class="layui-form layui-form-pane batchEditCarportBuildingForm" action="" >
                                 <div class="CheckBox">
                                     <div class="CheckBox-one">
@@ -479,12 +479,12 @@
                                     </div>
 
                         </td>
-                        <td class="edit editFloor" buildingTypeName="{{= buildingTypeName}}" buildingid="{{= buildingID}}">{{= buildingName}}</td>
+                        <td class="edit editBuilding" buildingTypeName="{{= buildingTypeName}}" buildingid="{{= buildingID}}">{{= buildingName}}</td>
                         <td>{{= propertyUsage}}</td>
                         <td>{{= buildingTypeName}}</td>
 <%--                        <td>{{= estateBusinessType}}</td>--%>
                         <td>{{= startFloor}}</td>
-                        <td class="{{if buildingTypeName!="车位"}}edit sumFloor{{/if}}" buildingid="{{= buildingID}}">{{= totalFloors}}</td>
+                        <td class="{{if buildingTypeName!="车位"}}edit floorList{{/if}}" buildingid="{{= buildingID}}">{{= totalFloors}}</td>
                         <td>{{= elevatorNumber}}/{{= elevatorRoomNumber}}</td>
                         <td>{{= completeYear}}</td>
                         <td>{{= stairTypeName}}</td>

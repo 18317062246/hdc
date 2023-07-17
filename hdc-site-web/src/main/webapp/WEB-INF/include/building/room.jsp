@@ -78,19 +78,19 @@
                                     <div class="main-bottom-btns-two">
 
                                         <form class="layui-form" action="">
-                                            <div id="mainAddRoom" class="mainAddRoom">新增房间</div>
+                                            <div id="addRoom" class="addRoom">新增房间</div>
                                         </form>
                                         <a href="/hdc/house/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="divButton-middle">销控列表</div></a>
 <%--                                        <div buildingid={{= buildingid}} class="importRoom" name="importRoom" id="main-bottom-btns-edit">导入</div>
                                         <div buildingid={{= buildingid}} class="exportRoom" name="exportRoom" id="main-bottom-btns-edit">导出</div>--%>
                                         <div class="transferroom divButton-middle">转移</div>
                                         <div class="mergeroom divButton-middle">合并</div>
-                                        <div id="btnLock" class="divButton-middle">锁定</div>
-                                        <div id="btnUnlock"  class="divButton-middle">解锁</div>
-                                        <div id="btnRoomDelete"  class="divButton-middle">删除</div>
-                                        <div id="btnBatchEditRoom"  class="divButton-large">批量编辑房间号</div>
+                                        <div id="lockRoom" class="divButton-middle">锁定</div>
+                                        <div id="unlockRoom"  class="divButton-middle">解锁</div>
+                                        <div id="deleteRoom"  class="divButton-middle">删除</div>
+                                        <div id="batchEditRoom"  class="divButton-large">批量编辑房间号</div>
                                         <input type="text" name="tableContentInput" id="tableContentInput"  />
-                                        <div buildingid={{= buildingid}} id="tableContentSearch">搜索</div>
+                                        <div buildingid={{= buildingid}} id="searchRoom">搜索</div>
                                     </div>
                                 </div>
                                 <table class="layui-table secondTable" lay-even lay-skin="nob">
@@ -137,12 +137,12 @@
                                         <div buildingid={{= buildingid}} class="exportRoom" name="exportRoom" id="main-bottom-btns-edit">导出</div>--%>
                                         <div  class="transfercarport divButton-middle">转移</div>
                                         <div  class="mergecarport divButton-middle">合并</div>
-                                        <div id="btnLockCarport" class="divButton-middle">锁定</div>
-                                        <div id="btnUnlockCarport"  class="divButton-middle">解锁</div>
-                                        <div id="btnCarportDelete"  class="divButton-middle">删除</div>
-                                        <div id="btnBatchEditCarport"  class="divButton-large">批量编辑房间号</div>
+                                        <div id="lockCarport" class="divButton-middle">锁定</div>
+                                        <div id="unlockCarport"  class="divButton-middle">解锁</div>
+                                        <div id="deleteCarport"  class="divButton-middle">删除</div>
+                                        <div id="batchEditCarport"  class="divButton-large">批量编辑房间号</div>
                                         <input type="text" name="tableContentInputCarport" id="tableContentInputCarport"  />
-                                        <div buildingid={{= buildingid}} id="tableContentSearchCarport">搜索</div>
+                                        <div buildingid={{= buildingid}} id="searchCarport">搜索</div>
                                     </div>
                                 </div>
                                 <table class="layui-table secondTable" lay-even lay-skin="nob">
@@ -387,7 +387,7 @@
                         <td>{{= houseType}}</td>
                         <td>{{= isLock}}</td>
                         <td class="nowarp">
-                             <div roomCode="{{= roomCode}}" class="tableEdit edit" id="roomEdit">编辑</div>
+                             <div roomCode="{{= roomCode}}" class="tableEdit edit" id="editRoom">编辑</div>
                             <div roomCode="{{= roomCode}}" class="tableEdit edit" id="roomDelete">删除</div>
                         </td>
                     </tr>
@@ -405,7 +405,7 @@
                         <td>{{= houseType}}</td>
                         <td>{{= isLock}}</td>
                         <td class="nowarp">
-                            <div roomCode="{{= roomCode}}" class="tableEdit edit" id="carportEdit">编辑</div>
+                            <div roomCode="{{= roomCode}}" class="tableEdit edit" id="editCarport">编辑</div>
                             <div roomCode="{{= roomCode}}" class="tableEdit edit" id="carportDelete">删除</div>
                         </td>
                     </tr>

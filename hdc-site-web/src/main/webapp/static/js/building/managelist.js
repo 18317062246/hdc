@@ -128,7 +128,7 @@ $(function () {
 
 
     //房间列表或者车位列表
-    $(".tableList").on("click", "#tdRoomNum", function () {
+    $("body").on("click", "#tdRoomNum", function () {
         var buildingIDRoom = $(this).attr("buildingID");
         var pageIndex = 1;
         var pageSize = 5;
@@ -315,7 +315,7 @@ $(function () {
             });
 
             //展开当前选择
-            if (buildingTypeName == '车位') {
+            if (buildingTypeName === '车位') {
                 //$(thisObj).parents("tr:eq(0)").after($("#tableListthreeTmpl").html());
                 var tr=$(thisObj).parents("tr:eq(0)");
                 $(tr).after($("#tableListthreeTmpl").tmpl([{"buildingid":buildingIDRoom,"estateID":estateID}]))
@@ -328,8 +328,8 @@ $(function () {
         }
 
         //批量编辑房间
-        $(".tableList").off("click", "#btnBatchEditRoom");
-        $(".tableList").on("click", "#btnBatchEditRoom", function () {
+        $(".tableList").off("click", "#batchEditRoom");
+        $(".tableList").on("click", "#batchEditRoom", function () {
 
             var index = layer.open({
                 title: "批量编辑房间",
@@ -386,8 +386,8 @@ $(function () {
         })
 
         //批量编辑车位
-        $(".tableList").off("click", "#btnBatchEditCarport");
-        $(".tableList").on("click", "#btnBatchEditCarport", function () {
+        $(".tableList").off("click", "#batchEditCarport");
+        $(".tableList").on("click", "#batchEditCarport", function () {
 
             var index = layer.open({
                 title: "批量编辑房间",
@@ -800,8 +800,8 @@ $(function () {
             })
 
             //搜索房间
-            $(".tableList").off("click", "#tableContentSearch");
-            $(".tableList").on("click", "#tableContentSearch", function () {
+            $(".tableList").off("click", "#searchRoom");
+            $(".tableList").on("click", "#searchRoom", function () {
                 cbxChooseRoomArray=[]
                 buildingIDRoom = $(this).attr("buildingID");
                 pageIndex=1;
@@ -809,8 +809,8 @@ $(function () {
             })
 
             //搜索车位
-            $(".tableList").off("click", "#tableContentSearchCarport");
-            $(".tableList").on("click", "#tableContentSearchCarport", function () {
+            $(".tableList").off("click", "#searchCarport");
+            $(".tableList").on("click", "#searchCarport", function () {
                 cbxChooseRoomArray=[]
                 buildingIDRoom = $(this).attr("buildingID");
                 pageIndex=1;
@@ -899,8 +899,8 @@ $(function () {
             })
 
             //锁定房间
-            $(".tableList").off("click", "#btnLock");
-            $(".tableList").on("click", "#btnLock", function (e) {
+            $(".tableList").off("click", "#lockRoom");
+            $(".tableList").on("click", "#lockRoom", function (e) {
                 var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseRoom");
                 cbxButtonAjax(e.target, checked, function (item) {
                     return parseInt(item.attr("roomCode"));
@@ -913,8 +913,8 @@ $(function () {
             })
 
             //锁定车位
-            $(".tableList").off("click", "#btnLockCarport");
-            $(".tableList").on("click", "#btnLockCarport", function (e) {
+            $(".tableList").off("click", "#lockCarport");
+            $(".tableList").on("click", "#lockCarport", function (e) {
                 var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseCarport");
                 cbxButtonAjax(e.target, checked, function (item) {
                     return parseInt(item.attr("roomCode"));
@@ -927,8 +927,8 @@ $(function () {
             })
 
             //批量删除房间
-            $(".tableList").off("click", "#btnRoomDelete");
-            $(".tableList").on("click", "#btnRoomDelete", function (e) {
+            $(".tableList").off("click", "#deleteRoom");
+            $(".tableList").on("click", "#deleteRoom", function (e) {
                 var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseRoom");
                 cbxButtonAjax(e.target, checked, function (item) {
                     return parseInt(item.attr("roomCode"));
@@ -941,8 +941,8 @@ $(function () {
             })
 
             //批量删除车位
-            $(".tableList").off("click", "#btnCarportDelete");
-            $(".tableList").on("click", "#btnCarportDelete", function (e) {
+            $(".tableList").off("click", "#deleteCarport");
+            $(".tableList").on("click", "#deleteCarport", function (e) {
                 var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseCarport");
                 cbxButtonAjax(e.target, checked, function (item) {
                     return parseInt(item.attr("roomCode"));
@@ -955,8 +955,8 @@ $(function () {
             })
 
             //解锁房间
-            $(".tableList").off("click", "#btnUnlock");
-            $(".tableList").on("click", "#btnUnlock", function (e) {
+            $(".tableList").off("click", "#unlockRoom");
+            $(".tableList").on("click", "#unlockRoom", function (e) {
                 var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseRoom");
                 cbxButtonAjax(e.target, checked, function (item) {
                     return parseInt(item.attr("roomCode"));
@@ -969,8 +969,8 @@ $(function () {
             })
 
             //解锁车位
-            $(".tableList").off("click", "#btnUnlockCarport");
-            $(".tableList").on("click", "#btnUnlockCarport", function (e) {
+            $(".tableList").off("click", "#unlockCarport");
+            $(".tableList").on("click", "#unlockCarport", function (e) {
                 var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseCarport");
                 cbxButtonAjax(e.target, checked, function (item) {
                     return parseInt(item.attr("roomCode"));
@@ -985,8 +985,8 @@ $(function () {
 
 
             //新增房间
-            $(".tableList").off("click", ".mainAddRoom");
-            $(".tableList").on("click", ".mainAddRoom", function () {
+            $(".tableList").off("click", ".addRoom");
+            $(".tableList").on("click", ".addRoom", function () {
                 var obj = $(this).parents("tr:eq(0)").prev();
                 var buildingID = $(obj).attr("buildingid");
                 var index = layer.open({
@@ -1088,8 +1088,8 @@ $(function () {
 
 
             //编辑房间
-            $(".tableList").off("click", "#roomEdit");
-            $(".tableList").on("click", "#roomEdit", function () {
+            $(".tableList").off("click", "#editRoom");
+            $(".tableList").on("click", "#editRoom", function () {
                 var queryRoomDetail = function (roomCode, callback) {
                     ajaxDataResult($, "/house/detail", {"houseId": roomCode}, function (data) {
                         callback(data);
@@ -1281,8 +1281,8 @@ $(function () {
             })
 
             //编辑车位
-            $(".tableList").off("click", "#carportEdit");
-            $(".tableList").on("click", "#carportEdit", function () {
+            $(".tableList").off("click", "#editCarport");
+            $(".tableList").on("click", "#editCarport", function () {
                 var queryCarportDetail = function (roomCode, callback) {
                     ajaxDataResult($, "/house/detail", {"houseId": roomCode}, function (data) {
                         callback(data);
@@ -1431,7 +1431,7 @@ $(function () {
 
 
     //批量删除栋座
-    $("#delEstateBuilding").click(function (e) {
+    $(".deleteBuilding").click(function (e) {
         var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseEstateFrameBuilding");
         console.log(checked)
         cbxButtonAjax(e.target, checked, function (item) {
@@ -1447,7 +1447,7 @@ $(function () {
     })
 
     //新增栋座详情
-    $(".main-bottom-btns-add").click(function (e) {
+    $(".addBuilding").click(function (e) {
 
         var index = layer.open({
             title: "新增栋座",
@@ -1653,7 +1653,7 @@ $(function () {
     })
 
     //编辑栋座详情
-    $(".tableList").on("click", ".editFloor", function () {
+    $("body").on("click", ".editBuilding", function () {
 
         console.log(this)
         var estateID = getQueryString("estateID");
@@ -1669,7 +1669,7 @@ $(function () {
                 anim: 2,
                 scrollbar: false,
                 area: ['445px', '540px'],
-                content: $(".batchEditHtml").html()
+                content: $(".editRoomBuildingHtml").html()
             });
 
         }
@@ -1681,7 +1681,7 @@ $(function () {
                 anim: 2,
                 scrollbar: false,
                 area: ['470px', '290px'],
-                content: $(".batchEditCarportBuildingHtml").html()
+                content: $(".editCarportBuildingHtml").html()
             });
 
         }
@@ -1737,7 +1737,7 @@ $(function () {
 
 
     //楼层列表
-    $(".tableList").on("click", ".sumFloor", function () {
+    $("body").on("click", ".floorList", function () {
         //楼层列表
         var pageIndex = 1;
         var pageSize = 1000;
@@ -1807,7 +1807,7 @@ $(function () {
             anim: 2,
             scrollbar: false,
             area: ['900px', '450px'],
-            content: $(".editFloorHtml").html()
+            content: $(".floorListHtml").html()
         });
 
         //取消添加地理片区
@@ -1840,8 +1840,8 @@ $(function () {
         }
 
         //编辑楼层详情
-        $(".tableList").off("click", ".tableEdit1");
-        $(".tableList").on("click", ".tableEdit1", function () {
+        $("body").off("click", ".editFloor");
+        $("body").on("click", ".editFloor", function () {
 
             var renderBuildingFloorDetail = function (data) {
                 console.log(111)
@@ -1852,6 +1852,9 @@ $(function () {
                 $('#isOnlyRent').prop("checked", data.result.isOnlyRent);
                 $('#noPublic').prop("checked", data.result.noPublic);
                 $("#floorDESC").val(data.result.floorDESC);
+                $("#floorHight").val(data.result.floorHight);
+                bindMappingFloor($("#mappingFloor"),   {"mappingFloorID":data.result.mappingFloorID})
+
                 layui.use('form', function () {
                     var $ = layui.jquery,
                         form = layui.form;
@@ -1871,12 +1874,14 @@ $(function () {
                 skin: 'layui-layer-demo', //样式类名
                 anim: 2,
                 scrollbar: false,
-                area: ['460px', '460px'],
-                content: $(".tableEditHtml").html()
+                area: ['400px', '500px'],
+                content: $(".editFloorHtml").html()
             });
             bindSelectPropertyUsage("propertyUsage");
             bindSelectEstateBusinessType("estateBusinessType");
             bindRoomNoRule("roomNoRule");
+
+            bindMappingFloor($("#mappingFloor"),null)
             //取消添加地理片区
             $(".cancelAdd").click(function () {
                 layer.close(index);
@@ -1887,10 +1892,13 @@ $(function () {
 
                 //编辑楼层
                 form.on("submit(editBuildingFloorDetail)", function (data) {
+                    if(!checkMultipleSelectRequired($(".mappingFloor"))){
+                        return false;
+                    }
+
                     data.field["floorID"] = floorID;
                     //data.field["floorName"] =floorName
                     data.field["buildingID"] =buildingID
-                    data.field["mappingFloorID"]=0;
                     if(data.field["isOnlyRent"]=="on"){
                         data.field["isOnlyRent"]=true;
                     }
@@ -1903,6 +1911,12 @@ $(function () {
                     else{
                         data.field["noPublic"]=false;
                     }
+
+                    var mappingFloor = $('#mappingFloor').val();
+                    if(!!mappingFloor){
+                        data.field["mappingFloorID"]=parseInt(mappingFloor);
+                    }
+
                     queryBuildingFloorDetail(floorID, function (qdata) {
                         buttonConfirmAjax($("#editBuildingFloorDetail"), function (callback) {
 
@@ -1932,17 +1946,103 @@ $(function () {
             });
         })
 
-        //新增楼层详情
+        //新增单个楼层详情
         $("body").off("click", ".addFloor");
-        $("body").on("click", ".addFloor",function (e) {
+        $("body").on("click", ".addFloor", function () {
+
+
             var index = layer.open({
-                title: "新增楼层",
+                title: "新增单个楼层",
                 type: 1,
                 skin: 'layui-layer-demo', //样式类名
                 anim: 2,
                 scrollbar: false,
-                area: ['460px', '460px'],
+                area: ['400px', '550px'],
                 content: $(".addFloorHtml").html()
+            });
+            bindSelectPropertyUsage("propertyUsage");
+            bindSelectEstateBusinessType("estateBusinessType");
+            bindRoomNoRule("roomNoRule");
+
+            bindMappingFloor($("#mappingFloor"),null)
+            //取消添加地理片区
+            $(".cancelAdd").click(function () {
+                layer.close(index);
+            })
+
+            $('#floorName').on('keyup', function(event) {
+                console.log($('#floorName').val());
+
+                queryMappingFloor(function (result) {
+                    $(result).each(function (i, e) {
+                        if(e.floorName===$('#floorName').val()){
+                            var obj=$("#mappingFloor");
+                            var option = new Option(e.floorName + "(" + e.searchFloor + ")", e.mappingFloorID, false, true);
+                            obj.append(option);
+                            obj.trigger('change');
+                        }
+                    });
+                })
+            });
+
+            layui.use('form', function () {
+                var $ = layui.jquery,
+                    form = layui.form;
+
+                //新增楼层
+                form.on("submit(editBuildingFloorDetail)", function (data) {
+                    if(!checkMultipleSelectRequired($(".mappingFloor"))){
+                        return false;
+                    }
+
+                    data.field["buildingID"] = buildingID
+                    if (data.field["isOnlyRent"] == "on") {
+                        data.field["isOnlyRent"] = true;
+                    } else {
+                        data.field["isOnlyRent"] = false;
+                    }
+                    if (data.field["noPublic"] == "on") {
+                        data.field["noPublic"] = true;
+                    } else {
+                        data.field["noPublic"] = false;
+                    }
+
+                    var mappingFloor = $('#mappingFloor').val();
+                    if (!!mappingFloor) {
+                        data.field["mappingFloorID"] = parseInt(mappingFloor);
+                    }
+
+
+                    buttonConfirmAjax($("#editBuildingFloorDetail"), function (callback) {
+
+                        ajaxDataResult($, "/floor/detail/edit", {"model": data.field}, function (data) {
+                            callback(data);
+                            queryBuildingFloorList(null, null, renderBuildingFloorList);
+                            layer.close(index);
+                        })
+                    })
+
+
+                    return false;
+                })
+
+                form.render('select'); //刷新select选择框渲染
+                form.render('checkbox');
+            });
+
+        })
+
+        //批量新增楼层详情
+        $("body").off("click", ".batchAddFloor");
+        $("body").on("click", ".batchAddFloor",function (e) {
+            var index = layer.open({
+                title: "批量新增楼层",
+                type: 1,
+                skin: 'layui-layer-demo', //样式类名
+                anim: 2,
+                scrollbar: false,
+                area: ['375px', '470px'],
+                content: $(".batchAddFloorHtml").html()
             });
             bindSelectPropertyUsage("propertyUsage");
             bindSelectEstateBusinessType("estateBusinessType");
@@ -1991,8 +2091,8 @@ $(function () {
         })
 
         //批量编辑楼层详情
-        $("body").off("click", ".batchEdit");
-        $("body").on("click", ".batchEdit",function (e) {
+        $("body").off("click", ".batchEditFloor");
+        $("body").on("click", ".batchEditFloor",function (e) {
             var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseBuildingFloor");
             if(checked==null||checked.length<1){
                 layer.msg("请选择数据(最少勾选一条数据)！")
@@ -2004,8 +2104,8 @@ $(function () {
                 skin: 'layui-layer-demo', //样式类名
                 anim: 2,
                 scrollbar: false,
-                area: ['460px', '460px'],
-                content: $(".tableEditHtml").html()
+                area: ['410px', '360px'],
+                content: $(".batchEditFloorHtml").html()
             });
 
             $('.divSingle').css("display","none");
@@ -2087,8 +2187,8 @@ $(function () {
         })
 
         //批量删除楼层
-        $("body").off("click", "#batchDelBuildingFloor");
-        $("body").on("click", "#batchDelBuildingFloor",function (e) {
+        $("body").off("click", "#batchDeleteFloor");
+        $("body").on("click", "#batchDeleteFloor",function (e) {
             var checked = $(".layui-table .layui-form-checked").siblings("input.cbxChooseBuildingFloor");
             cbxButtonAjax(e.target, checked, function (item) {
                 return item.attr("floorID");
@@ -2101,8 +2201,8 @@ $(function () {
         })
 
         //删除楼层
-        $(".tableList").off("click", "#delBuildingFloor");
-        $(".tableList").on("click", "#delBuildingFloor", function (e) {
+        $("body").off("click", "#deleteFloor");
+        $("body").on("click", "#deleteFloor", function (e) {
             var floorID = $(this).attr("floorID");
             var ids = [];
             ids.push(floorID)

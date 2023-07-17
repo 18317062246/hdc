@@ -46,7 +46,7 @@
                         <div class="main-bottom-btns">
 
                             <form class="layui-form" action="">
-                                <div class="main-bottom-btns-add">新增栋座</div>
+                                <div class="main-bottom-btns-add addBuilding">新增栋座</div>
                             </form>
 
                             <div  class="batchEditBuilding divButton-middle">批量编辑</div>
@@ -54,7 +54,7 @@
                             <div id="batchUnLockBuilding" >批量解锁</div>
                             <div id="transferEstateBuilding" onclick="transferbuilding(this)">转移</div>
                             <div id="mergeEstateBuilding" onclick="mergebuilding(this)">合并</div>
-                            <div id="delEstateBuilding">删除</div>
+                            <div id="delEstateBuilding" class="deleteBuilding">删除</div>
                         </div>
 
                         <!-- 列表部分 -->

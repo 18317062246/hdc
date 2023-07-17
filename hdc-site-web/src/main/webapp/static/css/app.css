@@ -204,3 +204,35 @@ html, body {
 .el-table__body tr.current-row>td.el-table__cell {
 	background-color: #fef0f0;
 }
+
+.el-checkbox__input.is-disabled + .el-checkbox__label {
+	color: #000000 !important;
+}
+
+.el-checkbox__input.is-disabled.is-checked + .el-checkbox__label {
+	color: #000000 !important;
+}
+
+.el-checkbox__input.is-disabled.is-checked .el-checkbox__inner:after {
+	border-color: #000000 !important;
+}
+
+.el-radio__input.is-disabled + span.el-radio__label {
+	color: #000000 !important;
+}
+
+.el-radio__input.is-disabled.is-checked .el-radio__inner::after {
+	background-color: #000000 !important;
+}
+
+.el-radio__input.is-disabled .el-radio__inner, .el-radio__input.is-disabled.is-checked .el-radio__inner {
+	border-color: #000000 !important;
+}
+
+.el-input.is-disabled .el-input__inner, textarea:disabled {
+	color: #000000 !important;
+}
+
+.el-range-editor.is-disabled input {
+	color: #000000 !important;
+}

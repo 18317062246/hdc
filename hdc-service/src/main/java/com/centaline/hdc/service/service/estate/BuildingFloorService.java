@@ -7,6 +7,7 @@ import com.centaline.hdc.entity.enums.FunctionModuleEnum;
 import com.centaline.hdc.entity.enums.OperationItemEnum;
 import com.centaline.hdc.entity.enums.OpertionTypeEnum;
 import com.centaline.hdc.entity.po.building.BuildingFloorPo;
+import com.centaline.hdc.entity.po.building.BuildingMappingFloor;
 import com.centaline.hdc.entity.po.building.BuildingPo;
 import com.centaline.hdc.service.dao.estate.BuildingDao;
 import com.centaline.hdc.service.dao.estate.BuildingFloorDao;
@@ -208,10 +209,13 @@ public class BuildingFloorService {
      * 批量新增栋座楼层 按起始楼层来
      */
     public Boolean updateBuildingFloor(UpdateBuildingFloorRequest request) {
-        if (request.getModel() == null || request.getModel().getBuildingID() == null || request.getModel().getFloorID() == null || StringUtils.isEmpty(request.getModel().getFloorName())) {
+        if (request.getModel() == null || request.getModel().getBuildingID() == null || request.getModel().getFloorID() == null
+                || StringUtils.isEmpty(request.getModel().getFloorName())
+                || request.getModel().getMappingFloorID()==null) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
         }
         try {
+
             GetBuildingFloorByFloorIdRequest getRequest = new GetBuildingFloorByFloorIdRequest();
             getRequest.setFloorId(request.getModel().getFloorID().intValue());
             BuildingFloorPo oldBuildingFloor = this.getBuildingFloorByFloorId(getRequest);
@@ -228,12 +232,16 @@ public class BuildingFloorService {
         return true;
     }
     /**
-     * 批量新增栋座楼层 按起始楼层来
+     * 新增栋座楼层 按起始楼层来
      */
     public Boolean addBuildingFloor(AddBuildingFloorRequest request) {
-        if (request.getModel() == null || request.getModel().getBuildingID() == null || StringUtils.isEmpty(request.getModel().getFloorName())) {
+        if (request.getModel() == null || request.getModel().getBuildingID() == null
+                || StringUtils.isEmpty(request.getModel().getFloorName())
+                || request.getModel().getMappingFloorID()==null) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
         }
+
+        BuildingPo building = buildingDao.getById(request.getModel().getBuildingID());
         List<BuildingFloorPo> floorPos = buildingFloorDao.getByBuildingId(request.getModel().getBuildingID());
         if (!CollectionUtils.isEmpty(floorPos)) {
             floorPos.forEach(x -> {
@@ -242,6 +250,11 @@ public class BuildingFloorService {
                     throw new RuntimeException(throwable);
                 }
             });
+
+            if(building.getTotalFloors()!=null && floorPos.size()>=building.getTotalFloors())
+            {
+                throw new RuntimeException(ResultCode.BuildingFloorTotalFloorsLimit.getCode().toString());
+            }
         }
         buildingFloorDao.insert(request.getModel());
         operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildingFloor, OpertionTypeEnum.Add,
@@ -249,4 +262,12 @@ public class BuildingFloorService {
 
         return true;
     }
+
+
+    /**
+     * 获取所有楼层字典
+     */
+   public List<BuildingMappingFloor> getAllMappingFloor() {
+       return buildingFloorDao.getAllMappingFloor();
+   }
 }

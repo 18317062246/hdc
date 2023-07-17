@@ -409,6 +409,8 @@ public class ConvertUtils {
             view.setRoomNoRule(model.getRoomNoRuleStr());
             view.setFloorName(model.getFloorName());
             view.setEstateBusinessTypeStr(model.getEstateBusinessTypeStr());
+            view.setSearchFloor(model.getSearchFloor());
+            view.setSearchFloorName(model.getSearchFloorName());
             return view;
         };
         return DataResultListToPagingResult(dataResult, callbackFunction);

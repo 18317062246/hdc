@@ -33,7 +33,7 @@ body {
     margin:auto;
 }
 
-.mainAddRoom {
+.addRoom {
     width: 80px;
     height: 26px;
     background: #FFFFFF;
@@ -350,23 +350,20 @@ body {
     margin-left: 0px !important;
 }
 
-.addFloorForm{
-    margin: 10px auto;width: 334px;
+.batchAddFloorForm{
+    margin: 20px auto;width: 334px;
 }
 
-.addFloor-Floor{
+.batchAddFloor-Floor{
     width:140px !important
 }
 
-.addFloorMargin{
+.batchAddFloorMargin{
     margin-left: 18px;
+    margin-top: 5px;
 }
 
-.editFloor-FloorDESC{
-    width: 300px !important;
-    height: 28px !important;
-    margin-left: 20px;
-}
+
 
 #main-bottom-btns-del {
     width: 56px;
@@ -382,7 +379,7 @@ body {
     text-align: center;
     line-height: 26px;
 }
-#tableContentSearch {
+#searchRoom {
     margin-left: 5px;
     width: 88px;
     height: 28px;
@@ -395,7 +392,7 @@ body {
     cursor: pointer;
 }
 
-#tableContentSearchCarport {
+#searchCarport {
     margin-left: 5px;
     width: 88px;
     height: 28px;
@@ -1167,7 +1164,6 @@ body {
     width: 300px !important;
     height: 26px !important;
     background: #FFFFFF;
-    margin-top: 2px;
     border: 1px solid #E0E0E0;
 }
 
@@ -1184,7 +1180,6 @@ body {
     height: 26px !important;
     background: #ffffff !important;
     border: 1px solid #E0E0E0 !important;
-    border-radius: 6px !important;
     margin-left: 18px !important;
     margin-top: 5px;
 }
@@ -1194,7 +1189,18 @@ body {
 }
 
 .editFloorForm{
-    margin-left: 60px;margin-top: 20px;
+    margin: 20px auto;
+    width: 298px;
+}
+
+.addFloorForm{
+    margin: 20px auto;
+    width: 298px;
+}
+
+.batchEditFloorForm{
+    margin: 20px auto;
+    width: 298px;
 }
 
 .inputLarge2{
@@ -1341,15 +1347,15 @@ body {
 
 .tableEditTwoBtn{
     display: flex;
-    margin-left: 65px;
-    margin-top: 65px;
+    margin: 30px auto;
+    width: 209px;
 }
 
 
 
 .inputBox span{
     font-size: 11px;
-    color: #EE6B6B;
+    color: red;
 }
 .spanToSpan {
     margin-left: -28px;
@@ -1362,7 +1368,9 @@ body {
     margin-top: -20px !important;
     margin-left: 15px;
 }
-.addFloor {
+
+
+.batchAddFloor {
     width: 80px;
     height: 26px;
     background: #EE6B6B;
@@ -1375,6 +1383,34 @@ body {
     cursor: pointer;
 }
 .batchEdit {
+    width: 80px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    text-align: center;
+    line-height: 26px;
+    color: #333;
+    font-size: 12px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.batchEditFloor {
+    width: 80px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    text-align: center;
+    line-height: 26px;
+    color: #333;
+    font-size: 12px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.addFloor {
     width: 80px;
     height: 26px;
     background: #FFFFFF;
@@ -1401,7 +1437,7 @@ body {
     cursor: pointer;
 }
 
-.batchDelBuildingFloor{
+.batchDeleteFloor{
     width: 80px;
     height: 26px;
     background: #FFFFFF;
@@ -1443,9 +1479,7 @@ body {
 
 }
 .tableEdit {
-    cursor: pointer;
-}
-.tableEdit1 {
+    line-height: 26px;
     cursor: pointer;
 }
 
@@ -1503,11 +1537,10 @@ body {
 .input-single{
     width: 254px !important;
     height: 28px !important;
-    margin-left: 20px;
 }
 
 .bjlc .layui-form-select{
-    width: 300px !important;
+    width: 298px !important;
 }
 
 .bjdz  .layui-form-select{
@@ -1538,7 +1571,6 @@ body {
 
 
 .p-single{
-    margin-left: 20px;
     margin-top: 10px;
 }
 
@@ -1588,4 +1620,79 @@ table td,th{
 .houseRightNameTmplContent{
     height: 26px;
     margin-top: 26px
+}
+
+.p-2-1{
+
+    width: 144px;
+}
+
+.p-2-2{
+
+    margin-left: 15px
+}
+
+
+
+.addfloor-p-2-2{
+
+    margin-left: 87px;
+}
+
+.input-2-1{
+
+    width: 139px !important;
+    height: 28px !important;
+}
+
+.input-2-2{
+    margin-left: 20px;
+    width: 139px !important;
+    height: 28px !important;
+}
+
+.div-2-2{
+
+    margin-left: 20px;
+    width: 139px !important;
+    height: 28px !important;
+}
+
+.div-1{
+    width: 298px;
+}
+
+.marginbottom-one{
+    margin-bottom: 5px;
+}
+
+.margintop-two{
+    margin-top: 10px;
+}
+
+.inlineblock-parent{
+    display: flex;
+}
+
+.square-edit {
+    width: 40px;
+    height: 24px;
+    background: #F3F3F3;
+    border: 1px solid #E0E0E0;
+    text-align: center;
+    line-height: 24px;
+    font-size: 13px;
+    position: absolute;
+    left: 100%;
+}
+
+.square-batchaddfloor{
+    width: 40px;
+    height: 24px;
+    background: #F3F3F3;
+    border: 1px solid #E0E0E0;
+    text-align: center;
+    line-height: 24px;
+    font-size: 13px;
+    margin-top: 5px;
 }
