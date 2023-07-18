@@ -8,8 +8,8 @@ services:
       - ${DUBBO_PORT}:${DUBBO_PORT}
     environment:
       APOLLO_META: ${APOLLO_META}
-      appId: ${APP_ID}
-      appPort: ${HOST_PORT}
+      APP_ID: ${APP_ID}
+      APP_PORT: ${HOST_PORT}
       JAVA_OPTS: -Xmx1g -Xmn512m -XX:+UseParallelGC
       JMX_OPTS: ${JMX_OPTS}
       DUBBO_IP_TO_REGISTRY: ${HOST_IP}

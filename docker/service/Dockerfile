@@ -15,11 +15,11 @@ RUN curl -SL ${INSTALL_URL} -o pinpoint-agent.tar.gz \
         && sed -i 's/profiler.sampling.rate=20/profiler.sampling.rate=${SAMPLING_RATE}/g' /pinpoint-agent/profiles/release/pinpoint-env.config
 
 
-ENV appId ""
+ENV APP_ID ""
 ENV APOLLO_META ""
-ENV appPort 0
+ENV APP_PORT 0
 ENV JAVA_OPTS ""
 ENV JMX_OPTS ""
 ENV APPLICATIONNAME ""
 ENV AGENTID ""
-ENTRYPOINT ["sh","-c","java $JAVA_OPTS $JMX_OPTS -Dpinpoint.applicationName=${APPLICATIONNAME} -Dpinpoint.container -Dpinpoint.agentId=${AGENTID} -Djava.security.egd=file:/dev/./urandom -jar /hdc-service.jar --apollo.meta=${APOLLO_META} --apollo.bootstrap.enabled=true --app.id=${appId} --server.port=${appPort}"]
+ENTRYPOINT ["sh","-c","java $JAVA_OPTS $JMX_OPTS -Dpinpoint.applicationName=${APPLICATIONNAME} -Dpinpoint.container -Dpinpoint.agentId=${AGENTID} -Djava.security.egd=file:/dev/./urandom -jar /hdc-service.jar --apollo.meta=${APOLLO_META} --apollo.bootstrap.enabled=true --app.id=${APP_ID} --server.port=${APP_PORT}"]
