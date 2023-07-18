@@ -15,7 +15,7 @@ services:
       DUBBO_IP_TO_REGISTRY: ${HOST_IP}
       DUBBO_PORT_TO_REGISTRY: ${DUBBO_PORT}
       DUBBO_PORT_TO_BIND: ${DUBBO_PORT}
-      dubbo.protocol.port: ${DUBBO_PORT}
+      DUBBO_PROTOCOL_PORT: ${DUBBO_PORT}
       APPLICATIONNAME: ${APPLICATIONNAME}
       AGENTID: ${AGENTID}
     mem_limit: 2gb

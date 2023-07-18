@@ -22,4 +22,5 @@ ENV JAVA_OPTS ""
 ENV JMX_OPTS ""
 ENV APPLICATIONNAME ""
 ENV AGENTID ""
-ENTRYPOINT ["sh","-c","java $JAVA_OPTS $JMX_OPTS -Dpinpoint.applicationName=${APPLICATIONNAME} -Dpinpoint.container -Dpinpoint.agentId=${AGENTID} -Djava.security.egd=file:/dev/./urandom -jar /hdc-service.jar --apollo.meta=${APOLLO_META} --apollo.bootstrap.enabled=true --app.id=${APP_ID} --server.port=${APP_PORT}"]
+ENV DUBBO_PORT 0
+ENTRYPOINT ["sh","-c","java $JAVA_OPTS $JMX_OPTS -Dpinpoint.applicationName=${APPLICATIONNAME} -Dpinpoint.container -Dpinpoint.agentId=${AGENTID} -Djava.security.egd=file:/dev/./urandom -jar /hdc-service.jar --apollo.meta=${APOLLO_META} --apollo.bootstrap.enabled=true --app.id=${APP_ID} --server.port=${APP_PORT} --dubbo.protocol.port=${DUBBO_PORT}"]
