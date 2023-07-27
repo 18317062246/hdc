@@ -480,13 +480,14 @@
 
                         </td>
                         <td class="edit editBuilding" buildingTypeName="{{= buildingTypeName}}" buildingid="{{= buildingID}}">{{= buildingName}}</td>
+                        <td>{{= certName}}</td>
                         <td>{{= propertyUsage}}</td>
                         <td>{{= buildingTypeName}}</td>
 <%--                        <td>{{= estateBusinessType}}</td>--%>
                         <td>{{= startFloor}}</td>
                         <td class="{{if buildingTypeName!="车位"}}edit floorList{{/if}}" buildingid="{{= buildingID}}">{{= totalFloors}}</td>
                         <td>{{= elevatorNumber}}/{{= elevatorRoomNumber}}</td>
-                        <td>{{= completeYear}}</td>
+                        <%--<td>{{= completeYear}}</td>--%>
                         <td>{{= stairTypeName}}</td>
                         <td>{{= denyAdd}}</td>
                         <td>{{= denyDelete}}</td>

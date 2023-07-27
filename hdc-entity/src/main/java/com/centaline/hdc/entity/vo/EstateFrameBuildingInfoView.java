@@ -75,4 +75,9 @@ public class EstateFrameBuildingInfoView {
      * 栋座类型 名称
      **/
     public String buildingTypeName;
+
+    /**
+     * 栋座产证名
+     */
+    public String certName;
 }

@@ -389,6 +389,7 @@ public class ConvertUtils {
             view.setRoomNumber(model.getRoomNumber()==null?0: model.getRoomNumber());
             view.setPropertyUsage(model.getPropertyUsagesStr());
             view.setBuildingTypeName(model.getBuildingTypeName());
+            view.setCertName(model.getCertName());
             return view;
         };
         return DataResultPageInfoToPagingResult(dataResult, callbackFunction);

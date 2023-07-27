@@ -72,13 +72,14 @@
                                                lay-filter="cbxChooseAllEstateFrameBuilding">
                                     </th>
                                     <th>栋座名称</th>
+                                    <th>栋座产证名</th>
                                     <th>物业用途</th>
                                     <th>栋座类型</th>
 <%--                                    <th>划盘用途</th>--%>
                                     <th>起始层</th>
                                     <th>总层数</th>
                                     <th>梯/户</th>
-                                    <th>竣工年代</th>
+                                    <%--<th>竣工年代</th>--%>
                                     <th>楼梯类型</th>
                                     <th>禁增</th>
                                     <th>禁删</th>
