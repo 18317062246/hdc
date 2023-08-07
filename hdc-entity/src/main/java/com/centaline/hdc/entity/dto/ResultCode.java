@@ -267,7 +267,6 @@ public enum ResultCode  implements Serializable {
      * 楼盘名已存在
      **/
     EstateExists(0x00002003, "楼盘名已存在!"),
-
     /**
      * 导入楼盘数据,模板格式不正确
      **/
@@ -594,6 +593,11 @@ public enum ResultCode  implements Serializable {
     ShopZoneIdListEmpty(0x00000604, "工商铺片区列表为空"),
     ShopZoneNotDelete(0x00000605, "要删除的工商铺片区中还有对应{0}，无法删除"),
     CityNotFound(0x00000606, "城市找到"),
+
+    /**
+     * 楼盘地址相关
+     **/
+    AddressIsEmpty(0x00000701, "地址不能为空!"),
     ;
 
 

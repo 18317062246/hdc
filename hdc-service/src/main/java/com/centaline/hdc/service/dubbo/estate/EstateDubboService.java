@@ -1,6 +1,7 @@
 package com.centaline.hdc.service.dubbo.estate;
 
 import com.centaline.hdc.entity.dto.request.estate.*;
+import com.centaline.hdc.entity.dto.response.estate.GetEstateAddressByIdsResponse;
 import com.centaline.hdc.entity.po.estate.*;
 import com.centaline.hdc.service.handler.VerifyAPlusPermissions;
 import com.github.pagehelper.PageInfo;
@@ -338,5 +339,25 @@ public class EstateDubboService implements IEstateDubboService {
     @Override
     public DataResult<String> getEstateAdvantage(GetEstateAdvantageRequest request) {
         return DataResult.Success(estateService.getEstateAdvantage(request));
+    }
+
+    /**
+     * 获取楼盘地址集合
+     */
+    @Override
+    public DataResult<GetEstateAddressByIdsResponse> getEstateAddressByIds(GetEstateAddressByIdsRequest request) {
+        GetEstateAddressByIdsResponse response = new GetEstateAddressByIdsResponse();
+        response.setEstateAddressPoList(estateService.getEstateAddressByIds(request.getEstateIds()));
+        return DataResult.Success(response);
+    }
+
+    /**
+     * 查看地址是否存在
+     */
+
+    @Override
+    public DataResult<Boolean> existEstateAddress(String address) {
+        Integer response = estateService.existEstateAddress(address);
+        return DataResult.Success(response > 0);
     }
 }

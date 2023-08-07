@@ -116,7 +116,6 @@ public interface EstateMapper {
     List<EstatePo> searchByCriteriaByOfficeZoneId(EstateCriteria criteria);
 
 
-
     /**
      * 根据楼盘EstateCode 集合查询楼盘信息
      */
@@ -199,7 +198,7 @@ public interface EstateMapper {
      * 获取关联楼盘
      */
     List<SimpleEstatePo> getSubEstateByParentId(@Param("estateId") Integer estateId, @Param("parentEstateId") Integer parentEstateId, @Param("isBigEstate") Integer isBigEstate);
-    
+
     /*
      * @Author huzq
      * @Description  根据id批量获取
@@ -209,5 +208,13 @@ public interface EstateMapper {
      **/
     List<EstatePo> getByIds(@Param("estateIds") List<Integer> estateIds);
 
-    
+    /**
+     * 获取楼盘地址列表
+     */
+    List<EstateAddressPo> getEstateAddressByIds(@Param("estateIds") List<Integer> estateIds);
+
+    /**
+     * 判断楼盘地址是否存在
+     */
+    Integer existEstateAddress(String address);
 }

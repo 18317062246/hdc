@@ -1146,4 +1146,18 @@
       #{item}
     </foreach>
   </select>
+
+  <!--获取楼盘地址列表-->
+  <select id="getEstateAddressByIds" resultType="com.centaline.hdc.entity.po.estate.EstateAddressPo" parameterType="java.lang.Integer">
+    SELECT OE.ID,OE.[AddressID],OE.[EstateID],OA.[Address] FROM [dbo].[ORM_EstateAddress] OE
+    INNER JOIN [dbo].[EST_EstateAddress] OA ON OA.AddressID=OE.AddressID
+    WHERE OA.[IsDelete]=0 AND OE.[IsDelete]=0 AND OE.[EstateID] IN
+    <foreach collection="estateIds" item="item" index="index" open="(" close=")" separator=",">
+      #{item}
+    </foreach>
+  </select>
+  <!--查看地址是否存在-->
+  <select id="existEstateAddress" resultType="java.lang.Integer" parameterType="java.lang.String">
+    SELECT COUNT(1) FROM [dbo].[EST_EstateAddress] WHERE [Address]=#{value}
+  </select>
 </mapper>

@@ -1,0 +1,17 @@
+
+--初始化地址信息
+
+
+truncate table [dbo].[EST_EstateAddress]
+
+BEGIN TRANSACTION
+SET IDENTITY_INSERT [dbo].[EST_EstateAddress] ON
+insert into [dbo].[EST_EstateAddress]([AddressID],[Address],[IsDelete],[CreateTime],[UpdateTime])
+select [EstateID],DetailAddress,0,getdate(),getdate()  from [dbo].[EST_Estate] where [IsDelete]=0 and len(DetailAddress)>0
+SET IDENTITY_INSERT [dbo].[EST_EstateAddress] OFF
+COMMIT TRANSACTION
+
+truncate table [dbo].[ORM_EstateAddress]
+insert into [dbo].[ORM_EstateAddress]([EstateID],[ParentEstateID],[AddressID],[IsDelete],[CreateTime],[UpdateTime])
+SELECT  [EstateID],[ParentEstateID],[EstateID],0,getdate(),getdate()  from [dbo].[EST_Estate] where [IsDelete]=0 and len(DetailAddress)>0
+

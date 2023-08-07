@@ -1,6 +1,7 @@
 package com.centaline.hdc.dubbo.impl.estate;
 
 import com.centaline.hdc.entity.dto.request.estate.*;
+import com.centaline.hdc.entity.dto.response.estate.GetEstateAddressByIdsResponse;
 import com.centaline.hdc.entity.po.estate.*;
 import com.github.pagehelper.PageInfo;
 import com.centaline.hdc.entity.dto.DataResult;
@@ -174,4 +175,13 @@ public interface IEstateDubboService {
      * 获取楼盘优势
      */
     DataResult<String> getEstateAdvantage(GetEstateAdvantageRequest request);
+
+    /**
+     * 获取楼盘地址集合
+     */
+    DataResult<GetEstateAddressByIdsResponse> getEstateAddressByIds(GetEstateAddressByIdsRequest request);
+    /**
+     * 查看地址是否存在
+     */
+    DataResult<Boolean> existEstateAddress(String address);
 }

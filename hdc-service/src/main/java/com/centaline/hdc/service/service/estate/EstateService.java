@@ -92,14 +92,13 @@ public class EstateService {
     private CCAIUpdateDao ccaiUpdateDao;
 
 
-
     /**
      * 楼盘列表分页查询
      */
     public PageInfo<EstatePo> searchEstate(SearchEstateRequest request) {
         EstateCriteria criteria = new EstateCriteria();
         BeanUtils.copyProperties(request, criteria);
-        if(criteria.getCityId()==null || criteria.getCityId()==0) {
+        if (criteria.getCityId() == null || criteria.getCityId() == 0) {
             criteria.setCityId(serviceAppConfig.cityId);
         }
         return estateDao.searchByCriteria(criteria);
@@ -108,7 +107,7 @@ public class EstateService {
     public PageInfo<EstatePo> searchByCriteriaByZoneId(SearchEstateRequest request) {
         EstateCriteria criteria = new EstateCriteria();
         BeanUtils.copyProperties(request, criteria);
-        if(criteria.getCityId()==null || criteria.getCityId()==0) {
+        if (criteria.getCityId() == null || criteria.getCityId() == 0) {
             criteria.setCityId(serviceAppConfig.cityId);
         }
         return estateDao.searchByCriteriaByZoneId(criteria);
@@ -117,7 +116,7 @@ public class EstateService {
     public PageInfo<EstatePo> searchByCriteriaByShopZoneId(SearchEstateRequest request) {
         EstateCriteria criteria = new EstateCriteria();
         BeanUtils.copyProperties(request, criteria);
-        if(criteria.getCityId()==null || criteria.getCityId()==0) {
+        if (criteria.getCityId() == null || criteria.getCityId() == 0) {
             criteria.setCityId(serviceAppConfig.cityId);
         }
         return estateDao.searchByCriteriaByShopZoneId(criteria);
@@ -126,7 +125,7 @@ public class EstateService {
     public PageInfo<EstatePo> searchByCriteriaByOfficeZoneId(SearchEstateRequest request) {
         EstateCriteria criteria = new EstateCriteria();
         BeanUtils.copyProperties(request, criteria);
-        if(criteria.getCityId()==null || criteria.getCityId()==0) {
+        if (criteria.getCityId() == null || criteria.getCityId() == 0) {
             criteria.setCityId(serviceAppConfig.cityId);
         }
         return estateDao.searchByCriteriaByOfficeZoneId(criteria);
@@ -444,9 +443,9 @@ public class EstateService {
         }
 
         // AMAX-1468 竣工年份处理 筛选 、转成字符串、 去重、排序 并用“、”拼接
-        if(CollectionUtil.isNotEmpty(bulidings)){
-            String completedYearStr =  bulidings.stream().filter(building-> building.getCompleteYear() !=null)
-                    .map(building-> DateUtil.format(building.getCompleteYear(),"yyyy"))
+        if (CollectionUtil.isNotEmpty(bulidings)) {
+            String completedYearStr = bulidings.stream().filter(building -> building.getCompleteYear() != null)
+                    .map(building -> DateUtil.format(building.getCompleteYear(), "yyyy"))
                     .distinct()
                     .sorted(Comparator.comparing(Integer::new))
                     .collect(Collectors.joining("、"));
@@ -462,7 +461,7 @@ public class EstateService {
      */
     public Boolean transferEstate(TransferEstateRequest request) {
 
-        if (request.getGscopeID() == null || request.getGscopeID() == 0 || CollectionUtils.isEmpty(request.getIds()) ) {
+        if (request.getGscopeID() == null || request.getGscopeID() == 0 || CollectionUtils.isEmpty(request.getIds())) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         EstateCriteria estateCriteria = new EstateCriteria();
@@ -562,10 +561,10 @@ public class EstateService {
         }
         Integer result = estateDao.batchInsertEstateImg(request.getEstateId(), request.getImageType(), request.getEstateImgs());
         EstatePo estatePo = estateDao.getById(request.getEstateId());
-        EnumCriteria criteria=new EnumCriteria();
+        EnumCriteria criteria = new EnumCriteria();
         criteria.setEnumID(request.getImageType());
         List<EnumPo> enumPos = enumDao.searchByCriteria(criteria);
-        boolean bo = request.getEstateImgs().stream().filter(e->Objects.equals(e.getEstateImgID(), 0L)).findAny().isPresent();
+        boolean bo = request.getEstateImgs().stream().filter(e -> Objects.equals(e.getEstateImgID(), 0L)).findAny().isPresent();
         String logDetail = String.format("%s：%s-%s<br/>", bo ? "新增" : "编辑", estatePo.getEstateName(), enumPos.get(0).getEnumDescription());
         operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage,
                 bo ? OpertionTypeEnum.Add : OpertionTypeEnum.Change, logDetail);
@@ -586,7 +585,7 @@ public class EstateService {
         if (!intersect.containsAll(inUseHouseTypeImgs)) {
             throw new RuntimeException(ResultCode.EstateHouseTypeImgsInUse.getCode().toString());
         }
-        boolean bo = request.getHouseTypeImgs().stream().filter(h->Objects.equals(h.getHouseTypeImgID(), 0L)).findAny().isPresent();
+        boolean bo = request.getHouseTypeImgs().stream().filter(h -> Objects.equals(h.getHouseTypeImgID(), 0L)).findAny().isPresent();
         Integer result = estateDao.batchInsertHouseTypeImg(request.getEstateId(), request.getHouseTypeImgs());
         EstatePo estatePo = estateDao.getById(request.getEstateId());
         String logDetail = String.format("%s: %s-%s<br/>", bo ? "新增" : "编辑", estatePo.getEstateName(), "户型图");
@@ -626,7 +625,7 @@ public class EstateService {
         Integer result = estateDao.batchInsertEstateImg(request.getEstateImg().getEstateID(), request.estateImg.getImgType(), imgPos);
 
         EstatePo estatePo = estateDao.getById(request.getEstateImg().getEstateID());
-        EnumCriteria criteria=new EnumCriteria();
+        EnumCriteria criteria = new EnumCriteria();
         criteria.setEnumID(request.getEstateImg().getImgType());
         List<EnumPo> enumPos = enumDao.searchByCriteria(criteria);
         operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateImage, OpertionTypeEnum.Add,
@@ -704,7 +703,7 @@ public class EstateService {
         EstateCriteria estateCriteria = new EstateCriteria();
         estateCriteria.setEstateIDs(request.getEstateIds());
         List<EstatePo> estateDbs = estateDao.searchByEstateCode(estateCriteria);
-        estateDbs = estateDbs.stream().filter((x) -> !Objects.equals(x.getMarketLevel(),2)).collect(Collectors.toList());
+        estateDbs = estateDbs.stream().filter((x) -> !Objects.equals(x.getMarketLevel(), 2)).collect(Collectors.toList());
         if (CollectionUtils.isEmpty(estateDbs)) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
@@ -1037,7 +1036,7 @@ public class EstateService {
 
         try {
             int result = estateDao.deleteEstateFile(request.getEstateFileID());
-            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateFile, OpertionTypeEnum.Delete, "删除楼盘文书："+request.getEstateFileID().toString());
+            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateFile, OpertionTypeEnum.Delete, "删除楼盘文书：" + request.getEstateFileID().toString());
             return result > 0;
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());
@@ -1091,7 +1090,7 @@ public class EstateService {
         }
         return estateDao.getEstateAdvantage(request.getEstateId());
     }
-    
+
     /*
      * @Author huzq
      * @Description  数据对比，组装变更记录
@@ -1099,7 +1098,7 @@ public class EstateService {
      * @Param [newEstate, oldEstate, logDetailBuilder]
      * @return void
      **/
-    private void getChangeLog(EstatePo newEstate,EstatePo oldEstate,StringBuilder logDetailBuilder){
+    private void getChangeLog(EstatePo newEstate, EstatePo oldEstate, StringBuilder logDetailBuilder) {
         Integer estateID = newEstate.getEstateID();
         DistrictPo district = districtDao.getById(oldEstate.getDistrictID());
         BusinessZonePo zone = zoneDao.getById(oldEstate.getZoneID());
@@ -1155,11 +1154,11 @@ public class EstateService {
             String oldName = "";
             if (newEstate.getShopDistrictID() != null) {
                 ShopDistrictPo newPo = shopDistrictDao.getById(newEstate.getShopDistrictID());
-                newName =newPo==null?"": newPo.getShopDistrictName();
+                newName = newPo == null ? "" : newPo.getShopDistrictName();
             }
             if (oldEstate.getShopDistrictID() != null) {
                 ShopDistrictPo oldPo = shopDistrictDao.getById(oldEstate.getShopDistrictID());
-                oldName =oldPo==null?"": oldPo.getShopDistrictName();
+                oldName = oldPo == null ? "" : oldPo.getShopDistrictName();
             }
             logDetailBuilder.append(String.format("工商铺战区：%s→%s<br/>", oldName, newName));
         }
@@ -1169,11 +1168,11 @@ public class EstateService {
             String oldName = "";
             if (newEstate.getShopZoneID() != null) {
                 ShopZonePo newPo = shopZoneDao.getById(newEstate.getShopZoneID());
-                newName =newPo==null?"": newPo.getShopZoneName();
+                newName = newPo == null ? "" : newPo.getShopZoneName();
             }
             if (oldEstate.getShopZoneID() != null) {
                 ShopZonePo oldPo = shopZoneDao.getById(oldEstate.getShopZoneID());
-                oldName =oldPo==null?"": oldPo.getShopZoneName();
+                oldName = oldPo == null ? "" : oldPo.getShopZoneName();
             }
             logDetailBuilder.append(String.format("工商铺片区：%s→%s<br/>", oldName, newName));
         }
@@ -1183,11 +1182,11 @@ public class EstateService {
             String oldName = "";
             if (newEstate.getOfficeDistrictID() != null) {
                 OfficeDistrictPo newPo = officeDistrictDao.getById(newEstate.getOfficeDistrictID());
-                newName =newPo==null?"": newPo.getOfficeDistrictName();
+                newName = newPo == null ? "" : newPo.getOfficeDistrictName();
             }
             if (oldEstate.getOfficeDistrictID() != null) {
                 OfficeDistrictPo oldPo = officeDistrictDao.getById(oldEstate.getOfficeDistrictID());
-                oldName =oldPo==null?"": oldPo.getOfficeDistrictName();
+                oldName = oldPo == null ? "" : oldPo.getOfficeDistrictName();
             }
             logDetailBuilder.append(String.format("写字楼战区：%s→%s<br/>", oldName, newName));
         }
@@ -1198,11 +1197,11 @@ public class EstateService {
             String oldName = "";
             if (newEstate.getOfficeZoneID() != null) {
                 OfficeZonePo newPo = officeZoneDao.getById(newEstate.getOfficeZoneID());
-                newName =newPo==null?"": newPo.getOfficeZoneName();
+                newName = newPo == null ? "" : newPo.getOfficeZoneName();
             }
             if (oldEstate.getOfficeZoneID() != null) {
                 OfficeZonePo oldPo = officeZoneDao.getById(oldEstate.getOfficeZoneID());
-                oldName =oldPo==null?"": oldPo.getOfficeZoneName();
+                oldName = oldPo == null ? "" : oldPo.getOfficeZoneName();
             }
             logDetailBuilder.append(String.format("写字楼片区：%s→%s<br/>", oldName, newName));
         }
@@ -1211,7 +1210,7 @@ public class EstateService {
         if (FunctionModuleEnum.EstateFrame.getKey().equals(newEstate.getOperationSource())) {
 
             // 比较物业用途
-            this.comparePropertyUsages(estateID,newEstate,logDetailBuilder);
+            this.comparePropertyUsages(estateID, newEstate, logDetailBuilder);
             //  行家对应楼盘+端口房源
             List<EstatePeerCompanyEstatePo> oldPeerCompanyByEstates = estateDao.getPeerCompanyByEstateId(estateID);
             // 行家对应楼盘
@@ -1267,24 +1266,24 @@ public class EstateService {
             }
         }
         // 大盘
-        else if (FunctionModuleEnum.BigEstateManager.getKey().equals(newEstate.getOperationSource())){
+        else if (FunctionModuleEnum.BigEstateManager.getKey().equals(newEstate.getOperationSource())) {
             // 关联楼盘
-            List<Integer> newSubEstateIds = newEstate.getSubEstateIds() !=null?newEstate.getSubEstateIds() :new ArrayList<>();
+            List<Integer> newSubEstateIds = newEstate.getSubEstateIds() != null ? newEstate.getSubEstateIds() : new ArrayList<>();
             int isBigEstate = newEstate.isBigEstate ? 1 : 0;
             List<SimpleEstatePo> subEstateList = estateDao.getSubEstateByParentId(oldEstate.getEstateID(), oldEstate.getParentEstateID(), isBigEstate);
-            subEstateList = subEstateList !=null ?subEstateList: new ArrayList<>();
+            subEstateList = subEstateList != null ? subEstateList : new ArrayList<>();
 
             List<Integer> oldSubEstateIds = subEstateList.stream().map(SimpleEstatePo::getEstateID).collect(Collectors.toList());
-            if(!CollectionUtil.isEqualList(oldSubEstateIds,newSubEstateIds)){
+            if (!CollectionUtil.isEqualList(oldSubEstateIds, newSubEstateIds)) {
                 List<EstatePo> newSubEstates = estateDao.getByIds(newSubEstateIds);
-                newSubEstates = newSubEstates !=null ?newSubEstates: new ArrayList<>();
+                newSubEstates = newSubEstates != null ? newSubEstates : new ArrayList<>();
                 logDetailBuilder.append(String.format("关联楼盘：%s→%s<br/>",
                         subEstateList.stream().map(SimpleEstatePo::getEstateName).collect(Collectors.joining(",")),
                         newSubEstates.stream().map(EstatePo::getEstateName).collect(Collectors.joining(",")))
                 );
             }
             // 比较物业用途
-            this.comparePropertyUsages(estateID,newEstate,logDetailBuilder);
+            this.comparePropertyUsages(estateID, newEstate, logDetailBuilder);
         }
         // 进行数据比较
         String result = compareUtils.compare(oldEstate, newEstate);
@@ -1293,11 +1292,12 @@ public class EstateService {
 
     /**
      * 比较物业用途
+     *
      * @param estateID
      * @param newEstate
      * @param logDetailBuilder
      */
-    private  void comparePropertyUsages(Integer estateID,EstatePo newEstate,StringBuilder logDetailBuilder){
+    private void comparePropertyUsages(Integer estateID, EstatePo newEstate, StringBuilder logDetailBuilder) {
         // 物业用途
         List<EnumItemPo> oldPropertyUsages = estateDao.getPropertyUsagesByEstateId(estateID);
         // 避免为null 报空指针
@@ -1313,5 +1313,23 @@ public class EstateService {
         }
     }
 
+    /**
+     * 获取指定楼盘地址集合
+     */
+    public List<EstateAddressPo> getEstateAddressByIds(List<Integer> estateIds) {
+        if (CollectionUtils.isEmpty(estateIds)) {
+            return new ArrayList<>();
+        }
+        return estateDao.getEstateAddressByIds(estateIds);
+    }
 
+    /**
+     * 判断楼盘地址是否存在
+     */
+    public  Integer existEstateAddress(String address) {
+        if (StringUtils.isEmpty(address)) {
+            throw new RuntimeException(ResultCode.AddressIsEmpty.getCode().toString());
+        }
+        return estateDao.existEstateAddress(address.trim());
+    }
 }

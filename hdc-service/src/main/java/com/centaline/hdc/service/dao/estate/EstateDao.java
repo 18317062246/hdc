@@ -64,7 +64,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         t.setCreateTime(new Date());
         t.setUpdateTime(new Date());
         t.setCityID(t.getCityID());
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
         t.setCreateUserName(authorizedUserPo.getUserName());
         t.setCreateUserNo(authorizedUserPo.getUserNo());
         //DB走下面的字段
@@ -85,7 +85,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     @Override
     public Integer updateById(EstatePo t) {
         t.setUpdateTime(new Date());
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
         t.setUpdateUserName(authorizedUserPo.getUserName());
         t.setUpdateUserNo(authorizedUserPo.getUserNo());
         return estateMapper.updateById(t);
@@ -101,7 +101,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
      * 删除楼盘到回收站
      */
     public Integer trashEstate(List<Integer> list) {
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
         return estateMapper.trashEstate(list, authorizedUserPo.getUserName(), authorizedUserPo.getUserNo());
     }
 
@@ -109,7 +109,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
      * 删除楼盘
      */
     public Integer deleteEstate(List<Integer> list) {
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
         return estateMapper.deleteEstate(list, authorizedUserPo.getUserName(), authorizedUserPo.getUserNo());
     }
 
@@ -181,7 +181,6 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     }
 
 
-
     /**
      * 根据学校id获取关联栋座的小区信息
      */
@@ -233,7 +232,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         if (!CollectionUtils.isEmpty(list)) {
             houseTypeImgs = list.stream().map(x -> x.getHouseTypeImgID()).collect(Collectors.toList());
         }
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
         List<Integer> result = null;
         estateMapper.deleteHouseTypeImg(estateId, houseTypeImgs, authorizedUserPo.getUserName(), authorizedUserPo.getUserNo());
         if (!CollectionUtils.isEmpty(list)) {
@@ -257,6 +256,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     public List<EstateImgPo> getEstateImgByEstateId(GetEstateImgReguest estateImgRequest) {
         return estateMapper.getEstateImgByEstateId(estateImgRequest);
     }
+
     /**
      * 根据楼盘id获取楼盘小区图片 栋座图片信息
      */
@@ -460,7 +460,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
                 building.setIsInheritUpdate(false);
                 building.setIsRecycleBin(false);
                 building.setIsDelete(false);
-                AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+                AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
                 building.setCreateUserNo(authorizedUserPo.getUserNo());
                 building.setCreateUserName(authorizedUserPo.getUserName());
                 building.setUpdateUserNo(building.getCreateUserNo());
@@ -524,7 +524,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
                 housePo.setIsRecycleBin(false);
                 housePo.setIsDelete(false);
                 housePo.setIsHouseTypeImgLinked(false);
-                AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+                AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
                 housePo.setCreateUserNo(authorizedUserPo.getUserNo());
                 housePo.setCreateUserName(authUserUtils.getCurrentUserInfo().getUserName());
                 housePo.setUpdateUserNo(housePo.getCreateUserNo());
@@ -724,10 +724,11 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     public Integer updateEstateAdvantage(Integer estateID, String estateAdvantage) {
         return estateMapper.updateEstateAdvantage(estateID, estateAdvantage);
     }
+
     /**
      * 获取楼盘优势
      */
-    public String getEstateAdvantage(Integer estateID){
+    public String getEstateAdvantage(Integer estateID) {
         return estateMapper.getEstateAdvantage(estateID);
     }
 
@@ -735,9 +736,10 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     /**
      * 获取关联楼盘
      */
-    public List<SimpleEstatePo> getSubEstateByParentId(Integer estateId, Integer parentEstateId, Integer isBigEstate){
+    public List<SimpleEstatePo> getSubEstateByParentId(Integer estateId, Integer parentEstateId, Integer isBigEstate) {
         return estateMapper.getSubEstateByParentId(estateId, parentEstateId, isBigEstate);
     }
+
     /*
      * @Author huzq
      * @Description  根据id批量获取
@@ -747,5 +749,19 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
      **/
     public List<EstatePo> getByIds(List<Integer> estateIds) {
         return estateMapper.getByIds(estateIds);
+    }
+
+    /**
+     * 获取楼盘地址列表
+     */
+    public List<EstateAddressPo> getEstateAddressByIds(List<Integer> estateIds) {
+        return estateMapper.getEstateAddressByIds(estateIds);
+    }
+
+    /**
+     * 判断楼盘地址是否存在
+     */
+    public Integer existEstateAddress(String address) {
+        return estateMapper.existEstateAddress(address);
     }
 }

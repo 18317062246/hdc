@@ -6,8 +6,10 @@ import com.centaline.hdc.dubbo.impl.estate.IEstateDubboService;
 import com.centaline.hdc.entity.constants.StringConstants;
 import com.centaline.hdc.entity.dto.DataResult;
 import com.centaline.hdc.entity.dto.request.estate.AddEstateRequest;
+import com.centaline.hdc.entity.dto.request.estate.GetEstateAddressByIdsRequest;
 import com.centaline.hdc.entity.dto.response.aplus.AplusDataResult;
 import com.centaline.hdc.entity.dto.response.aplus.NavigationResponse;
+import com.centaline.hdc.entity.dto.response.estate.GetEstateAddressByIdsResponse;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
 import com.centaline.hdc.entity.po.estate.EstatePo;
 import org.apache.dubbo.config.annotation.DubboReference;
@@ -29,7 +31,21 @@ public class EstateController {
     private IEstateDubboService iEstateDubboService;
     @DubboReference(interfaceClass = IThirdBusinessDubboService.class, registry = Constants.DUBBO_HDC)
     private IThirdBusinessDubboService iThirdBusinessService;
+    @RequestMapping("/address")
+    public void address() {
+        List<Integer> integers=new ArrayList<>();
+        integers.add(2);
+        integers.add(3);
+        integers.add(4);
+        integers.add(5);
+        GetEstateAddressByIdsRequest request=new GetEstateAddressByIdsRequest();
+        request.setEstateIds(integers);
+        DataResult<GetEstateAddressByIdsResponse> result= iEstateDubboService.getEstateAddressByIds(request);
+        System.out.println("返回结果：" + result);
 
+        DataResult<Boolean>  result1= iEstateDubboService.existEstateAddress("石厦北一街7号1");
+        System.out.println("返回结果：" + result1);
+    }
 
     @RequestMapping("/mav")
     public void mav() {
