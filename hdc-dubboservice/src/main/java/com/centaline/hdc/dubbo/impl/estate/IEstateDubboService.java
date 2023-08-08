@@ -180,8 +180,14 @@ public interface IEstateDubboService {
      * 获取楼盘地址集合
      */
     DataResult<GetEstateAddressByIdsResponse> getEstateAddressByIds(GetEstateAddressByIdsRequest request);
+
     /**
      * 查看地址是否存在
      */
     DataResult<Boolean> existEstateAddress(String address);
+
+    /**
+     * 判断子盘是否使用过该地址
+     */
+    DataResult<Boolean> checkSubEstateUseAddress(CheckSubEstateUseAddressRequest request);
 }

@@ -354,10 +354,18 @@ public class EstateDubboService implements IEstateDubboService {
     /**
      * 查看地址是否存在
      */
-
     @Override
     public DataResult<Boolean> existEstateAddress(String address) {
         Integer response = estateService.existEstateAddress(address);
         return DataResult.Success(response > 0);
+    }
+
+    /**
+     * 判断子盘是否使用过该地址
+     */
+    @Override
+    public DataResult<Boolean> checkSubEstateUseAddress(CheckSubEstateUseAddressRequest request)
+    {
+        return DataResult.Success(estateService.checkSubEstateUseAddress(request));
     }
 }

@@ -27,6 +27,7 @@ import com.centaline.hdc.entity.po.building.BuildingSchoolPo;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
 import com.centaline.hdc.entity.po.house.HouseTypeImgPo;
 import com.centaline.hdc.service.service.baseInfo.OperationLogService;
+import io.swagger.models.auth.In;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
@@ -185,8 +186,19 @@ public class EstateService {
             request.getModel().setCityName(cityPo.getCityName());
         }
         //先添加手动输入的地址
-        if(!CollectionUtils.isEmpty(estate.getDetailAddressList())) {
-            for (EstateAddressPo addressPo:estate.getDetailAddressList()) {
+        if (!CollectionUtils.isEmpty(estate.getDetailAddressList())) {
+            List<String> addressList = new ArrayList<>();
+            //判断手动输入的地址是否重复
+            for (EstateAddressPo addressPo : estate.getDetailAddressList()) {
+                if (addressPo.getAddressID() == null || addressPo.getAddressID() == 0) {
+                    if (!addressList.contains(addressPo.getAddress())) {
+                        addressList.add(addressPo.getAddress());
+                    } else {
+                        throw new RuntimeException(ResultCode.AddressRepeat.getCode().toString());
+                    }
+                }
+            }
+            for (EstateAddressPo addressPo : estate.getDetailAddressList()) {
                 if (addressPo.getAddressID() == null || addressPo.getAddressID() == 0) {
                     Integer addressId = estateDao.insertEstateAddress(addressPo.getAddress());
                     addressPo.setAddressID(addressId);
@@ -293,8 +305,19 @@ public class EstateService {
         }
 
         //先添加手动输入的地址
-        if(!CollectionUtils.isEmpty(estate.getDetailAddressList())) {
-            for (EstateAddressPo addressPo:estate.getDetailAddressList()) {
+        if (!CollectionUtils.isEmpty(estate.getDetailAddressList())) {
+            List<String> addressList = new ArrayList<>();
+            for (EstateAddressPo addressPo : estate.getDetailAddressList()) {
+                //判断手动输入的地址是否重复
+                if (addressPo.getAddressID() == null || addressPo.getAddressID() == 0) {
+                    if (!addressList.contains(addressPo.getAddress())) {
+                        addressList.add(addressPo.getAddress());
+                    } else {
+                        throw new RuntimeException(ResultCode.AddressRepeat.getCode().toString());
+                    }
+                }
+            }
+            for (EstateAddressPo addressPo : estate.getDetailAddressList()) {
                 if (addressPo.getAddressID() == null || addressPo.getAddressID() == 0) {
                     Integer addressId = estateDao.insertEstateAddress(addressPo.getAddress());
                     addressPo.setAddressID(addressId);
@@ -401,8 +424,8 @@ public class EstateService {
         // end
         estate.setEstateStations(estateStationPos);
         estate.setEstatePeerCompanyEstates(estateDao.getPeerCompanyByEstateId(estate.getEstateID()));
-        //获取地址西悉尼
-        List<Integer> estateIds=new ArrayList<>();
+        //获取地址信息
+        List<Integer> estateIds = new ArrayList<>();
         estateIds.add(estate.getEstateID());
         estate.setDetailAddressList(estateDao.getEstateAddressByIds(estateIds));
         // 查询关联楼盘 用于前端展示,大盘数据关注子盘信息，子盘信息关注大盘信息，逻辑处理
@@ -1349,10 +1372,44 @@ public class EstateService {
     /**
      * 判断楼盘地址是否存在
      */
-    public  Integer existEstateAddress(String address) {
+    public Integer existEstateAddress(String address) {
         if (StringUtils.isEmpty(address)) {
             throw new RuntimeException(ResultCode.AddressIsEmpty.getCode().toString());
         }
         return estateDao.existEstateAddress(address.trim());
+    }
+
+    /**
+     * 判断子盘是否使用过该地址
+     */
+    public Boolean checkSubEstateUseAddress(CheckSubEstateUseAddressRequest request) {
+        if (request.getEstateID() == null || request.getAddressID() == null) {
+            throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
+        }
+
+        EstatePo oldEstate = estateDao.getById(request.getEstateID());
+        if (oldEstate == null) {
+            throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
+        }
+        //当大盘地址删除检查子盘地址
+        if (oldEstate.getIsBigEstate() != null && oldEstate.getIsBigEstate()
+                && oldEstate.getParentEstateID() != null && oldEstate.getParentEstateID().equals(0)) {
+            List<SimpleEstatePo> simpleEstatePos = estateDao.getSubEstateByParentId(oldEstate.getEstateID(), oldEstate.getParentEstateID(), 1);
+            if (!CollectionUtils.isEmpty(simpleEstatePos)) {
+                List<Integer> subEstateIds = simpleEstatePos.stream().map(SimpleEstatePo::getEstateID).collect(Collectors.toList());
+                List<EstateAddressPo> subOldAddress = estateDao.getEstateAddressByIds(subEstateIds);
+                if (!CollectionUtils.isEmpty(subOldAddress)) {
+                    EstateAddressPo existAddress = subOldAddress.stream().filter(p -> p.getAddressID().equals(request.getAddressID())).findFirst().get();
+                    if (existAddress != null) {
+                        //子盘将Z地址删除，用到则不可删除，提示有自盘使用该地址。
+                        Throwable throwable = new Throwable("有子盘【" +
+                                simpleEstatePos.stream().filter(p -> p.getEstateID().equals(existAddress.getEstateID())).findFirst().get().getEstateName() +
+                                "】使用该地址。");
+                        throw new RuntimeException(throwable);
+                    }
+                }
+            }
+        }
+        return false;
     }
 }

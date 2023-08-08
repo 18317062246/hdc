@@ -598,6 +598,7 @@ public enum ResultCode  implements Serializable {
      * 楼盘地址相关
      **/
     AddressIsEmpty(0x00000701, "地址不能为空!"),
+    AddressRepeat(0x00000701, "地址不能重复!"),
     ;
 
 

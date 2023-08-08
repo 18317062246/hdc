@@ -7,10 +7,10 @@
  新增
     /**
      * 详细地址 20230807修改 上海存在多个地址
-     * 编辑时需要传入 ID,estateid,addressid,Address
-     * 新增时关联楼盘的地址需要传入 AddressID,Address
+     * 编辑时需要传入 ID,estateid,addressid,Address 从getEstate中获取
+     * 新增时关联楼盘的地址需要传入 AddressID,Address + 手动输入的传入 Address
      **/
     public List<EstateAddressPo> detailAddressList;
 
-添加地址，提交，验证输入地址是否存在
+请输入需要添加的地址点击提交，验证输入地址是否存在 true  提示楼盘地址已存在 不能执行添加
      DataResult<Boolean>  result1= iEstateDubboService.existEstateAddress("石厦北一街7号");
