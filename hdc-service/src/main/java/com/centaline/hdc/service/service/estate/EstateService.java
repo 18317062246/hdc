@@ -144,6 +144,7 @@ public class EstateService {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
         EstatePo estate = request.getModel();
+
         Integer exists = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), null);
         if (exists > 0) {
             throw new RuntimeException(ResultCode.EstateExists.getCode().toString());
@@ -183,7 +184,15 @@ public class EstateService {
             }
             request.getModel().setCityName(cityPo.getCityName());
         }
-
+        //先添加手动输入的地址
+        if(!CollectionUtils.isEmpty(estate.getDetailAddressList())) {
+            for (EstateAddressPo addressPo:estate.getDetailAddressList()) {
+                if (addressPo.getAddressID() == null || addressPo.getAddressID() == 0) {
+                    Integer addressId = estateDao.insertEstateAddress(addressPo.getAddress());
+                    addressPo.setAddressID(addressId);
+                }
+            }
+        }
         EstatePo result = null;
         try {
             result = estateDao.insert(estate);
@@ -202,6 +211,7 @@ public class EstateService {
             Throwable throwable = new Throwable(String.format("新增楼盘附加信息异常：%s", ex.getMessage()));
             throw new RuntimeException(throwable);
         }
+
         String logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息%s",
                 estate.getEstateID());
         operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Add, logUplinkInfoDetail);

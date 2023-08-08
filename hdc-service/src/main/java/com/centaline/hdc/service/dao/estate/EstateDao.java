@@ -71,6 +71,10 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         t.setUpdateUserName(authorizedUserPo.getUserName());
         t.setUpdateUserNo(authorizedUserPo.getUserNo());
 
+        if(StringUtils.isEmpty(t.getDetailAddress()) && !CollectionUtils.isEmpty(t.getDetailAddressList())) {
+            //地址为空时 默认设置第一个
+            t.setDetailAddress(t.getDetailAddressList().stream().findFirst().get().getAddress());
+        }
         Integer result = estateMapper.addEstate(t);
         t.setEstateID(result);
         return t;
@@ -763,5 +767,12 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
      */
     public Integer existEstateAddress(String address) {
         return estateMapper.existEstateAddress(address);
+    }
+
+    /**
+     * 添加地址
+     */
+    public Integer  insertEstateAddress(String address){
+        return estateMapper.insertEstateAddress(address);
     }
 }

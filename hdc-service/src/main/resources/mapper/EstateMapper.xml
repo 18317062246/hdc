@@ -839,9 +839,15 @@
         </if>
       DECLARE @StationIds [dbo].[TYPE_TABLE_intID]
       <if test="stationIds!=null and stationIds.size()>0">
-          <foreach collection="stationIds" item="item" index="index" open="" close="" separator="">
-              INSERT INTO @StationIds VALUES(#{item});
-          </foreach>
+        <foreach collection="stationIds" item="item" index="index" open="" close="" separator="">
+          INSERT INTO @StationIds VALUES(#{item});
+        </foreach>
+      </if>
+      DECLARE @AddressIds [dbo].[TYPE_TABLE_intID]
+      <if test="detailAddressList!=null and detailAddressList.size()>0">
+        <foreach collection="detailAddressList" item="item" index="index" open="" close="" separator="">
+          INSERT INTO @AddressIds VALUES(#{item.addressID});
+        </foreach>
       </if>
       DECLARE @PeerCompanyEstates [dbo].[TYPE_TABLE_PeerCompanyEstate]
       <if test="estatePeerCompanyEstates!=null and estatePeerCompanyEstates.size()>0">
@@ -865,6 +871,7 @@
             @OperationType='ADD',
             @SchoolIDs=@SchoolIds,
             @StationIDs=@StationIds,
+            @AddressIds=@AddressIds,
             @PeerCompanyEstates=@PeerCompanyEstates,
             @EstatePropertyUsages =@EstatePropertyUsages,
             @MappingEstateIds =@MappingEstateIds,
@@ -1159,5 +1166,19 @@
   <!--查看地址是否存在-->
   <select id="existEstateAddress" resultType="java.lang.Integer" parameterType="java.lang.String">
     SELECT COUNT(1) FROM [dbo].[EST_EstateAddress] WHERE [Address]=#{value}
+  </select>
+
+  <select id="insertEstateAddress" parameterType="java.lang.String" resultType="java.lang.Integer">
+    INSERT INTO [dbo].[EST_EstateAddress]
+    ([Address]
+      ,[IsDelete]
+      ,[CreateTime]
+      ,[UpdateTime])
+    VALUES
+      (#{value}
+            ,0
+            ,GETDATE()
+            ,GETDATE());
+    SELECT SCOPE_IDENTITY()
   </select>
 </mapper>

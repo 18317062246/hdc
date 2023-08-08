@@ -217,4 +217,9 @@ public interface EstateMapper {
      * 判断楼盘地址是否存在
      */
     Integer existEstateAddress(String address);
+
+    /**
+     * 添加地址
+     */
+    Integer insertEstateAddress(String address);
 }
