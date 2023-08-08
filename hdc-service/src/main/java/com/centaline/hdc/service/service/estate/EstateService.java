@@ -292,6 +292,15 @@ public class EstateService {
             }
         }
 
+        //先添加手动输入的地址
+        if(!CollectionUtils.isEmpty(estate.getDetailAddressList())) {
+            for (EstateAddressPo addressPo:estate.getDetailAddressList()) {
+                if (addressPo.getAddressID() == null || addressPo.getAddressID() == 0) {
+                    Integer addressId = estateDao.insertEstateAddress(addressPo.getAddress());
+                    addressPo.setAddressID(addressId);
+                }
+            }
+        }
         Integer result = 0;
         try {
             result = estateDao.updateById(estate);
@@ -392,6 +401,10 @@ public class EstateService {
         // end
         estate.setEstateStations(estateStationPos);
         estate.setEstatePeerCompanyEstates(estateDao.getPeerCompanyByEstateId(estate.getEstateID()));
+        //获取地址西悉尼
+        List<Integer> estateIds=new ArrayList<>();
+        estateIds.add(estate.getEstateID());
+        estate.setDetailAddressList(estateDao.getEstateAddressByIds(estateIds));
         // 查询关联楼盘 用于前端展示,大盘数据关注子盘信息，子盘信息关注大盘信息，逻辑处理
         int isBigEstate = estate.isBigEstate ? 1 : 0;
         if (isBigEstate == 0 && ObjectUtils.isEmpty(estate.getParentEstateID())) {

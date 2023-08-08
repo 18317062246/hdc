@@ -3,7 +3,7 @@
  DataResult<GetEstateAddressByIdsResponse> result= iEstateDubboService.getEstateAddressByIds(request);
 
 
- AddEstate
+ addEstate      editEstate getEstate
  新增
     /**
      * 详细地址 20230807修改 上海存在多个地址

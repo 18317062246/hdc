@@ -231,8 +231,11 @@ public class EstatePo implements Serializable {
      **/
     @Compare("详细地址")
     public String detailAddress;
+
     /**
      * 详细地址 20230807修改 上海存在多个地址
+     * 编辑时需要传入 ID,estateid,addressid,Address
+     * 新增时关联楼盘的地址需要传入 AddressID,Address
      **/
     public List<EstateAddressPo> detailAddressList;
     /**
