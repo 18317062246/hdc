@@ -303,7 +303,6 @@ public class EstateService {
                 });
             }
         }
-
         //先添加手动输入的地址
         if (!CollectionUtils.isEmpty(estate.getDetailAddressList())) {
             List<String> addressList = new ArrayList<>();
