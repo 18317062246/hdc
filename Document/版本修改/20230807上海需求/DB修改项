@@ -14,6 +14,7 @@ where E.[IsDelete]=0 and len(E.DetailAddress)>0
 
 --修改楼盘编辑
 ALTER PROC [dbo].[SP_HDC_EDIT_EST_Estate]
+ALTER VIEW [dbo].[V_HDC_EST_Estate]
 --修改片区
 ALTER PROC [dbo].[SP_HDC_EDIT_GEO_BusinessZone]
 --查询片区
