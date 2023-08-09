@@ -20,7 +20,7 @@ public class EstateCriteria extends  BaseCriteria implements Serializable {
      **/
     public Integer districtID;
     /**
-     * 营业片区ID
+     * 住宅片区（片区）ID
      **/
     public Integer zoneID;
 
@@ -124,7 +124,7 @@ public class EstateCriteria extends  BaseCriteria implements Serializable {
      **/
     public Integer parentEstateID;
     /**
-     * 业务行政区ID
+     * 住宅战区（城区）
      **/
     public Integer businessDistrictID;
 
@@ -134,6 +134,10 @@ public class EstateCriteria extends  BaseCriteria implements Serializable {
      **/
     public List<Integer> propertyUsages;
     public String orderBySQL=orderBySQL();
+    /**
+     * 归属部门
+     **/
+    public String departmentName;
 
     @Override
     public String orderBySQL() {

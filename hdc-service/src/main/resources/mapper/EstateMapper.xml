@@ -137,6 +137,7 @@
       ,E.[UpdateUserName]
       ,E.[FloorHeightType]
       ,E.[DistrictType]
+      ,E.[DepartmentName]
     </sql>
     <sql id="spParams">
         <if test="cityID!=null and cityID > 0">
@@ -485,6 +486,9 @@
         </if>
         <if test="certName!=null and certName!='' ">
             AND ( CertName LIKE #{certName}+ '%'  OR  [CertNameFirstPY]  LIKE '%'+ LOWER(#{certName}) + '%')
+        </if>
+        <if test="departmentName!=null and departmentName!='' ">
+           AND DepartmentName LIKE '%'+ #{departmentName} + '%'
         </if>
         <if test="detailAddress!=null and detailAddress!='' ">
             AND DetailAddress LIKE #{detailAddress}+ '%'

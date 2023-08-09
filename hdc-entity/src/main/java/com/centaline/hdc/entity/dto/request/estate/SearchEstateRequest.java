@@ -20,7 +20,7 @@ public class SearchEstateRequest extends BaseSearch {
      **/
     public Integer districtID;
     /**
-     * 营业片区ID
+     * 住宅片区（片区）ID
      **/
     public Integer zoneID;
 
@@ -120,7 +120,7 @@ public class SearchEstateRequest extends BaseSearch {
      **/
     public Integer parentEstateID;
     /**
-     * 业务行政区ID
+     * 住宅战区（城区）ID
      **/
     public Integer businessDistrictID;
     /**
@@ -134,4 +134,8 @@ public class SearchEstateRequest extends BaseSearch {
      * 是否是楼盘管理
      **/
     public Boolean isEstateManage = false;
+    /**
+     * 归属部门
+     **/
+    public String departmentName;
 }

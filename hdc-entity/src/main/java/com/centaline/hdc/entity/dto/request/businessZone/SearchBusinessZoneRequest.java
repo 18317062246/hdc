@@ -11,22 +11,27 @@ import java.io.Serializable;
 @Data
 public class SearchBusinessZoneRequest extends BaseSearch implements Serializable {
     /**
-    *片区名字匹配
-    **/
-    public String zoneNameMatch ;
+     * 片区名字匹配
+     **/
+    public String zoneNameMatch;
 
     /**
-    *行政区名字匹配
-    **/
-    public String districtNameMatch ;
+     * 行政区名字匹配
+     **/
+    public String districtNameMatch;
 
     /**
-    *城市iD
-    **/
+     * 城市iD
+     **/
     public Integer cityID;
 
     /**
-    *行政区id
-    **/
-    public Integer businessDistrictID ;
+     * 行政区id
+     **/
+    public Integer businessDistrictID;
+
+    /**
+     * 归属部门
+     **/
+    public String departmentNameMatch;
 }

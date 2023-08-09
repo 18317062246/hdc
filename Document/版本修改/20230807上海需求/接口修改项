@@ -2,6 +2,7 @@
  -- 补充︰关联楼盘，增加关联的楼盘，在楼盘地址处自动增加上该楼盘的地址
  DataResult<GetEstateAddressByIdsResponse> result= iEstateDubboService.getEstateAddressByIds(request);
 
+大盘相关
 
  addEstate      editEstate getEstate
  新增
@@ -15,6 +16,7 @@
 请输入需要添加的地址点击提交，验证输入地址是否存在 true  提示楼盘地址已存在 不能执行添加
      DataResult<Boolean>  result1= iEstateDubboService.existEstateAddress("石厦北一街7号");
 
+字典参数相关
 
 片区列表增加归属部门和围栏坐标
 addBusinessZone updateBusinessZone getBusinessZoneById searchBusinessZone
@@ -25,3 +27,27 @@ addBusinessZone updateBusinessZone getBusinessZoneById searchBusinessZone
 街道相关操作
     @DubboReference(interfaceClass = IEstateDubboService.class, registry = Constants.DUBBO_HDC)
     private IEstateDubboService iEstateDubboService;
+楼盘管理
+searchEstate
+   修改注释
+    /**
+     * 住宅片区（片区）ID
+     **/
+    public Integer zoneID;
+
+    /**
+     * 住宅战区（城区）ID
+     **/
+    public Integer businessDistrictID;
+    新增字段 查询和返回
+    /**
+     * 归属部门
+     **/
+    public String departmentName;
+
+   归属部门下拉提示
+    BusinessZoneDubboService.searchBusinessZone
+       /**
+         * 归属部门
+         **/
+        public String departmentNameMatch;

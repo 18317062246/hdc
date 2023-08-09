@@ -99,3 +99,21 @@ CREATE TABLE [dbo].[EST_EstatePropertyRight](
 
 --修改街道信息
 ALTER TABLE [dbo].[GEO_Street] ALTER COLUMN  [StreetCode] [nvarchar](20)  NULL
+
+-- 房间增加禁止开售盘
+ALTER TABLE [dbo].[EST_House] ADD NoPublicSale [bit] NULL DEFAULT(0)
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'禁止开售盘' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_House', @level2type=N'COLUMN',@level2name=N'NoPublicSale'
+    GO
+-- 房间增加禁止开租盘盘
+ALTER TABLE [dbo].[EST_House] ADD NoPublicRent [bit] NULL DEFAULT(0)
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'禁止开租盘盘' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_House', @level2type=N'COLUMN',@level2name=N'NoPublicRent'
+    GO
+-- 栋座增加禁止开售盘
+ALTER TABLE [dbo].[EST_Building] ADD NoPublicSale [bit] NULL DEFAULT(0)
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'禁止开租盘盘' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_Building', @level2type=N'COLUMN',@level2name=N'NoPublicSale'
+    GO
+
+-- 栋座增加禁止开租盘盘
+ALTER TABLE [dbo].[EST_Building] ADD NoPublicRent [bit] NULL DEFAULT(0)
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'禁止开租盘盘' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_Building', @level2type=N'COLUMN',@level2name=N'NoPublicRent'
+    GO

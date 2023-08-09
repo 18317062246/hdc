@@ -133,10 +133,10 @@ public enum ResultCode  implements Serializable {
     DistrictIdListEmpty(0x00000404, "行政区列表为空"),
     DistrictNotDelete(0x00000405, "行政区不能删除，请删除对应版块再执行"),
 
-    BusinessDistrictNotFound(0x00000406, "住宅战区未找到"),
-    BusinessDistrictExists(0x00000407, "住宅战区已存在"),
-    BusinessDistrictNotDelete(0x00000408, "住宅战区不能删除，请删除对应片区再执行"),
-    BusinessDistrictOutofDate(0x00000503, "住宅战区已过期"),
+    BusinessDistrictNotFound(0x00000406, "住宅战区(城区)未找到"),
+    BusinessDistrictExists(0x00000407, "住宅战区(城区)已存在"),
+    BusinessDistrictNotDelete(0x00000408, "住宅战区(城区)不能删除，请删除对应片区再执行"),
+    BusinessDistrictOutofDate(0x00000503, "住宅战区(城区)已过期"),
     /**
      * 枚举项未找到
      **/
@@ -160,27 +160,27 @@ public enum ResultCode  implements Serializable {
     /**
      * 住宅片区未找到
      **/
-    BusinessZoneNotFound(0x00000601, "住宅片区未找到"),
+    BusinessZoneNotFound(0x00000601, "住宅片区(片区)未找到"),
 
     /**
      * 住宅片区名已存在
      **/
-    BusinessZoneExists(0x00000602, "住宅片区名已存在"),
+    BusinessZoneExists(0x00000602, "住宅片区(片区)名已存在"),
 
     /**
      * 住宅片区已过期
      **/
-    BusinessZoneOutofDate(0x00000603, "住宅片区已过期"),
+    BusinessZoneOutofDate(0x00000603, "住宅片区(片区)已过期"),
 
     /**
      * 住宅片区列表为空
      **/
-    BusinessZoneIdListEmpty(0x00000604, "住宅片区列表为空"),
+    BusinessZoneIdListEmpty(0x00000604, "住宅片区(片区)列表为空"),
 
     /**
      * 住宅片区不允许删除
      **/
-    BusinessZoneNotDelete(0x00000605, "要删除的住宅片区中还有对应{0}，无法删除"),
+    BusinessZoneNotDelete(0x00000605, "要删除的住宅片区(片区)中还有对应{0}，无法删除"),
 
     /**
      * 枚举未找到

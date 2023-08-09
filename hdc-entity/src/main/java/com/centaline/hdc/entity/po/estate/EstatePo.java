@@ -806,4 +806,8 @@ public class EstatePo implements Serializable {
      **/
     @Compare(value = "房源类型",enumName = "DistrictType")
     public Integer districtType;
+    /**
+     * 归属部门
+     */
+    public String departmentName;
 }
