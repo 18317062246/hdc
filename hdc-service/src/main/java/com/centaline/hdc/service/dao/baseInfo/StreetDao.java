@@ -38,14 +38,14 @@ public class StreetDao implements IBaseDao<StreetPo, Integer> {
     public StreetPo insert(StreetPo t) {
         t.setCreateTime(new Date());
 
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
+        AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
         t.setCreateUserNo(authorizedUserPo.getUserNo());
         t.setCreateUserName(authorizedUserPo.getUserName());
         t.setUpdateUserNo(authorizedUserPo.getUserNo());
         t.setUpdateUserName(authorizedUserPo.getUserName());
-        Integer insert = streetMapper.insert(t);
-        t.setStreetID(insert);
-        return insert > 0 ? t : null;
+        streetMapper.insert(t);
+
+        return t;
     }
 
 
@@ -96,12 +96,8 @@ public class StreetDao implements IBaseDao<StreetPo, Integer> {
     /**
      * 检查是否重复
      */
-    public Boolean checkStreetName(CheckStreetNameRequest request){
-        Integer integer = streetMapper.checkStreetName(request.getStreetId(),request.getStreetName(),request.getCityID());
-        if(integer > 0){
-            return false;
-        }else{
-            return true;
-        }
+    public Boolean checkStreetName(CheckStreetNameRequest request) {
+        Integer integer = streetMapper.checkStreetName(request.getStreetId(), request.getStreetName(), request.getCityID());
+        return integer > 0;
     }
 }

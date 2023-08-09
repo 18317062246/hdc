@@ -16,7 +16,10 @@
         @BusinessDistrictID = #{businessDistrictID},
         </if>
         <if test="sequence!=null">
-        @Sequence = #{sequence},
+            @Sequence = #{sequence},
+        </if>
+        <if test="mapPoints!=null">
+        @MapPoints = #{mapPoints},
         </if>
         <if test="userNo!=null">
         @UserNo = #{userNo},
@@ -33,6 +36,8 @@
       ,B.[BusinessDistrictID]
       ,B.[BusinessDistrictName]
       ,B.[Sequence]
+      ,B.[MapPoints]
+      ,B.[DepartmentName]
       ,B.[IsDelete]
       ,B.[CreateTime]
       ,B.[UpdateTime]

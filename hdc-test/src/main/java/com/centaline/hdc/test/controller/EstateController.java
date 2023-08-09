@@ -1,15 +1,18 @@
 package com.centaline.hdc.test.controller;
 
 import com.centaline.hdc.apidubbo.entity.Constants;
+import com.centaline.hdc.dubbo.impl.baseinfo.IStreetDubboService;
 import com.centaline.hdc.dubbo.impl.baseinfo.IThirdBusinessDubboService;
 import com.centaline.hdc.dubbo.impl.estate.IEstateDubboService;
 import com.centaline.hdc.entity.constants.StringConstants;
 import com.centaline.hdc.entity.dto.DataResult;
 import com.centaline.hdc.entity.dto.request.estate.AddEstateRequest;
 import com.centaline.hdc.entity.dto.request.estate.GetEstateAddressByIdsRequest;
+import com.centaline.hdc.entity.dto.request.street.AddStreetRequest;
 import com.centaline.hdc.entity.dto.response.aplus.AplusDataResult;
 import com.centaline.hdc.entity.dto.response.aplus.NavigationResponse;
 import com.centaline.hdc.entity.dto.response.estate.GetEstateAddressByIdsResponse;
+import com.centaline.hdc.entity.po.baseInfo.StreetPo;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
 import com.centaline.hdc.entity.po.estate.EstatePo;
 import org.apache.dubbo.config.annotation.DubboReference;
@@ -29,8 +32,25 @@ import java.util.List;
 public class EstateController {
     @DubboReference(interfaceClass = IEstateDubboService.class, registry = Constants.DUBBO_HDC)
     private IEstateDubboService iEstateDubboService;
+    @DubboReference(interfaceClass = IStreetDubboService.class, registry = Constants.DUBBO_HDC)
+    private IStreetDubboService iStreetDubboService;
     @DubboReference(interfaceClass = IThirdBusinessDubboService.class, registry = Constants.DUBBO_HDC)
     private IThirdBusinessDubboService iThirdBusinessService;
+    @RequestMapping("/street")
+    public void street() {
+        AddStreetRequest addStreetRequest=new AddStreetRequest();
+        StreetPo streetPo=new StreetPo();
+        streetPo.setMapPoints("11.11");
+        streetPo.setStreetName("ssss");
+        streetPo.setCityID(440300);
+        streetPo.setCreateUserName("刘文怡");
+        streetPo.setIsDelete(false);
+        streetPo.setSequence(1);
+        addStreetRequest.setModel(streetPo);
+        iStreetDubboService.addStreet(addStreetRequest);
+
+    }
+
     @RequestMapping("/address")
     public void address() {
         List<Integer> integers=new ArrayList<>();

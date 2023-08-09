@@ -1,6 +1,11 @@
 package com.centaline.hdc.service.service.baseInfo;
 
 import com.centaline.hdc.entity.dto.request.gscope.*;
+import com.centaline.hdc.entity.dto.request.street.AddStreetRequest;
+import com.centaline.hdc.entity.dto.request.street.GetStreetByIdRequest;
+import com.centaline.hdc.entity.dto.request.street.SearchStreetRequest;
+import com.centaline.hdc.entity.dto.request.street.UpdateStreetRequest;
+import com.centaline.hdc.entity.po.baseInfo.StreetPo;
 import com.centaline.hdc.service.dao.baseInfo.DistrictDao;
 import com.centaline.hdc.service.dao.baseInfo.GscopeDao;
 import com.github.pagehelper.PageInfo;
@@ -25,15 +30,18 @@ import java.util.List;
 @Service
 public class GscopeService {
     @Autowired
-    GscopeDao gscopeDao;
+    private GscopeDao gscopeDao;
     @Autowired
-    OperationLogService operationLogService;
+    private OperationLogService operationLogService;
     @Autowired
     private DistrictDao districtDao;
+    @Autowired
+    private StreetService streetService;
     /**
      * 增加板块
      */
     public Integer addGscope(AddGscopeRequest request) {
+
         CheckGscopeNameRequest checkGscopeNameRequest = new CheckGscopeNameRequest();
         checkGscopeNameRequest.setDistrictId(request.getModel().getDistrictID());
         checkGscopeNameRequest.setGscopeName(request.getModel().getGscopeName());

@@ -540,6 +540,7 @@ public enum ResultCode  implements Serializable {
     StreetIdEmpty(0x00009002, "街道ID为空"),
 
     StreetOutofDate(0x00009003, "街道已过期"),
+    StreetExist(0x00009004, "街道已存在"),
 
     /**
      * 街道未找到

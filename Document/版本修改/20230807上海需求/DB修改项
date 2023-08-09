@@ -12,3 +12,13 @@ SELECT  E.[EstateID],E.[ParentEstateID],AD.[AddressID],0,getdate(),getdate()  fr
 INNER JOIN [dbo].[EST_EstateAddress] AD ON E.DetailAddress=AD.[Address]
 where E.[IsDelete]=0 and len(E.DetailAddress)>0
 
+--修改楼盘编辑
+ALTER PROC [dbo].[SP_HDC_EDIT_EST_Estate]
+--修改片区
+ALTER PROC [dbo].[SP_HDC_EDIT_GEO_BusinessZone]
+--查询片区
+ALTER VIEW [dbo].[V_HDC_GEO_BusinessZone]
+
+--修改街道
+ALTER PROC [dbo].[SP_HDC_EDIT_Street]
+ALTER VIEW [dbo].[V_HDC_GEO_Street]

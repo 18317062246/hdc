@@ -4,11 +4,12 @@
     <sql id="streetColumnS">
         S.[StreetID],
         S.[CityID],
-        D.[DistrictID],
-        D.[DistrictName],
+        S.[DistrictID],
+        S.[DistrictName],
         S.[StreetName],
         S.[StreetNameFullPY],
         S.[Sequence],
+        S.[MapPoints],
         S.[CreateUserNo],
         S.[CreateUserName],
         S.[UpdateUserNo],
@@ -31,7 +32,10 @@
         @StreetNameFullPY=#{streetNameFullPY},
         </if>
         <if test="sequence!=null">
-        @Sequence=#{sequence},
+            @Sequence=#{sequence},
+        </if>
+        <if test="mapPoints!=null">
+            @MapPoints = #{mapPoints},
         </if>
         <if test="isDelete!=null">
         @IsDelete=#{isDelete},

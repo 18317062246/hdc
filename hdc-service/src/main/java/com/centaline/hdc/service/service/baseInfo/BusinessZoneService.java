@@ -40,7 +40,6 @@ public class BusinessZoneService {
         if (checkName > 0) {
             throw new RuntimeException(ResultCode.BusinessZoneExists.getCode().toString());
         }
-
         BusinessZonePo result = businessZoneDao.insert(request.getModel());
 
         operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Add, String.format("新增住宅片区：%s", request.getModel().getZoneName()));

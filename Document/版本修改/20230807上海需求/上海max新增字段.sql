@@ -63,17 +63,17 @@ ALTER TABLE [dbo].[EST_Estate] ADD EstateStatus [int] NULL
     EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'楼盘状态 1:激活,2:冻结 页面没有' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_Estate', @level2type=N'COLUMN',@level2name=N'EstateStatus'
     GO
 
+-- 片区归属部门
+ALTER TABLE [dbo].[GEO_BusinessZone] ADD DepartmentName [nvarchar](200) NULL
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'归属部门' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'GEO_BusinessZone', @level2type=N'COLUMN',@level2name=N'DepartmentName'
+    GO
 -- 片区地图围栏坐标
 ALTER TABLE [dbo].[GEO_BusinessZone] ADD MapPoints [nvarchar](MAX) NULL
     EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'地图围栏坐标' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'GEO_BusinessZone', @level2type=N'COLUMN',@level2name=N'MapPoints'
     GO
 
-ALTER TABLE  [HDC_MAX].[dbo].[GEO_Street] ADD MapPoints [nvarchar](MAX) NULL
+ALTER TABLE  [dbo].[GEO_Street] ADD MapPoints [nvarchar](MAX) NULL
     EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'地图围栏坐标' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'GEO_Street', @level2type=N'COLUMN',@level2name=N'MapPoints'
-    GO
--- 楼盘归属部门
-ALTER TABLE [dbo].[GEO_BusinessZone] ADD DepartmentName [nvarchar](200) NULL
-    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'归属部门' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'GEO_BusinessZone', @level2type=N'COLUMN',@level2name=N'DepartmentName'
     GO
 -- 栋座增加禁止开盘
 ALTER TABLE [dbo].[EST_Building] ADD NoPublic [bit] NULL DEFAULT(0)
@@ -96,3 +96,6 @@ CREATE TABLE [dbo].[EST_EstatePropertyRight](
     ) ON [PRIMARY]
 
     GO
+
+--修改街道信息
+ALTER TABLE [dbo].[GEO_Street] ALTER COLUMN  [StreetCode] [nvarchar](20)  NULL
