@@ -3,6 +3,18 @@
  DataResult<GetEstateAddressByIdsResponse> result= iEstateDubboService.getEstateAddressByIds(request);
 
 大盘相关
+   AppConfig新增配置
+    hdc.server.city.shortename=sz / sh
+    /**
+     *  上海隐藏掉 商业,写字楼 战区,片区
+     *  上海 住宅战区改名为城区,住宅片区改名为片区
+     *  上海调整栋座地址为下拉必填选项
+     *  上海城区隐藏房源类型
+     * */
+         /**
+         * 是否是上海
+         * */
+        public Boolean getShangHai()
 
  addEstate      editEstate getEstate
  新增
@@ -51,3 +63,11 @@ searchEstate
          * 归属部门
          **/
         public String departmentNameMatch;
+
+
+
+
+Apollo
+
+
+    web 新增 hdc.server.city.shortename=sz

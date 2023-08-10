@@ -12,13 +12,6 @@ public class ServiceAppConfig {
     @Value("${hdc.server.verifypermission}")
     public Boolean verifyPermission;
 
-
-//    /**
-//     * A+接口
-//     */
-//    @Value("${hdc.server.api.aPlusApi}")
-//    public String URL_APlusApi;
-
     /**
      * A+ 地址
      */
@@ -28,4 +21,11 @@ public class ServiceAppConfig {
     public Integer propertyUsageEnumId;
     @Value("${hdc.server.enumitem.businesstype}")
     public Integer businessTypeEnumId;
+
+    public Boolean getShangHai() {
+        return this.cityShortEname.equals("sh");
+    }
+    public Boolean getShenZhen() {
+        return this.cityShortEname.equals("sz");
+    }
 }

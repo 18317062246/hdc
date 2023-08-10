@@ -13,6 +13,14 @@ public class AppConfig {
     private boolean cookieSecure;
     @Value("${hdc.cityInfo.id}")
     private int cityInfoId;
+    /**
+     *  上海隐藏掉 商业,写字楼 战区,片区
+     *  上海 住宅战区改名为城区,住宅片区改名为片区
+     *  上海调整栋座地址为下拉必填选项
+     *  上海城区隐藏房源类型
+     * */
+    @Value("${hdc.server.city.shortename}")
+    private String cityInfoName;
 
     @Value("${hdc.anjk.serverurl}")
     private String anjkServerUrl;
@@ -23,4 +31,11 @@ public class AppConfig {
     private String loginUrl;
     @Value("${hdc.remove.cookieName}")
     private String cookieName;
+    /**
+     * 是否是上海
+     * */
+    public Boolean getShangHai() {
+        return this.cityInfoName.equals("sh");
+    }
+
 }
