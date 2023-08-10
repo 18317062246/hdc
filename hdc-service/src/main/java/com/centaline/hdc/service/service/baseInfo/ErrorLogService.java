@@ -56,17 +56,19 @@ public class ErrorLogService {
             )
             {
                 po.setResponse("查询请求不记录结果");
+            }else {
+                InetAddress ip4 = Inet4Address.getLocalHost();
+                machineName = ip4.getHostName();
+                ip = ip4.getHostAddress();
+                po.setClientIP(ip);
+                po.setMachineName(machineName);
+                po.setCityCode(serviceAppConfig.cityId.toString());
+                return errorLogDao.addInterfaceVisit(po);
             }
-            InetAddress ip4 = Inet4Address.getLocalHost();
-            machineName = ip4.getHostName();
-            ip = ip4.getHostAddress();
         } catch (UnknownHostException e) {
 
         }
-        po.setClientIP(ip);
-        po.setMachineName(machineName);
-        po.setCityCode(serviceAppConfig.cityId.toString());
-        return errorLogDao.addInterfaceVisit(po);
+        return -1;
     }
 
 }

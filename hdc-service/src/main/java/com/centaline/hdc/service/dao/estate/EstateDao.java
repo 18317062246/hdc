@@ -71,7 +71,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         t.setUpdateUserName(authorizedUserPo.getUserName());
         t.setUpdateUserNo(authorizedUserPo.getUserNo());
 
-        if(StringUtils.isEmpty(t.getDetailAddress()) && !CollectionUtils.isEmpty(t.getDetailAddressList())) {
+        if (StringUtils.isEmpty(t.getDetailAddress()) && !CollectionUtils.isEmpty(t.getDetailAddressList())) {
             //地址为空时 默认设置第一个
             t.setDetailAddress(t.getDetailAddressList().stream().findFirst().get().getAddress());
         }
@@ -772,7 +772,14 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     /**
      * 添加地址
      */
-    public Integer  insertEstateAddress(String address){
+    public Integer insertEstateAddress(String address) {
         return estateMapper.insertEstateAddress(address);
+    }
+
+    /**
+     * 获取产权性质
+     */
+    public List<Integer> getPropertyRightByEstateId(Integer estateId) {
+        return estateMapper.getPropertyRightByEstateId(estateId);
     }
 }

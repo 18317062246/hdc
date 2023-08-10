@@ -158,7 +158,7 @@ public class EstateService {
         if (district == null) {
             throw new RuntimeException(ResultCode.DistrictNotFound.getCode().toString());
         }
-        request.getModel().setDistrictName(district.getDistrictName());
+        estate.setDistrictName(district.getDistrictName());
 
         BusinessZonePo zone = null;
         if (estate.getZoneID() != null && estate.getZoneID() != 0) {
@@ -167,19 +167,18 @@ public class EstateService {
                 throw new RuntimeException(ResultCode.BusinessZoneNotFound.getCode().toString());
             }
         }
-
         GscopePo gscope = gscopeDao.getById(estate.getGscopeID());
         if (gscope == null) {
             throw new RuntimeException(ResultCode.GscopeNotFound.getCode().toString());
         }
-        request.getModel().setGscopeName(gscope.getGscopeName());
+        estate.setGscopeName(gscope.getGscopeName());
         if(serviceAppConfig.getShenZhen()) {
             if (estate.getBusinessDistrictID() != null && estate.getBusinessDistrictID() != 0) {
                 BusinessDistrictPo districtPo = businessDistrictDao.getById(estate.getBusinessDistrictID());
                 if (districtPo == null) {
                     throw new RuntimeException(ResultCode.BusinessDistrictNotFound.getCode().toString());
                 }
-                request.getModel().setBusinessDistrictName(districtPo.getBusinessDistrictName());
+                estate.setBusinessDistrictName(districtPo.getBusinessDistrictName());
             }
         }
         CityPo cityPo = null;
@@ -188,7 +187,7 @@ public class EstateService {
             if (cityPo == null) {
                 throw new RuntimeException(ResultCode.CityNotFound.getCode().toString());
             }
-            request.getModel().setCityName(cityPo.getCityName());
+            estate.setCityName(cityPo.getCityName());
         }
         //先添加手动输入的地址
         if (!CollectionUtils.isEmpty(estate.getDetailAddressList())) {
@@ -218,12 +217,12 @@ public class EstateService {
             throw new RuntimeException(throwable);
         }
         //写字楼添加附属信息
-        if (request.getModel().getUplinkInfo() == null) {
-            request.getModel().setUplinkInfo(new EstateUplinkInfoPo());
+        if (estate.getUplinkInfo() == null) {
+            estate.setUplinkInfo(new EstateUplinkInfoPo());
         }
-        request.getModel().getUplinkInfo().setEstateID(result.getEstateID());
+        estate.getUplinkInfo().setEstateID(result.getEstateID());
         try {
-            estateUplinkInfoDao.insert(request.getModel().getUplinkInfo());
+            estateUplinkInfoDao.insert(estate.getUplinkInfo());
         } catch (Exception ex) {
             Throwable throwable = new Throwable(String.format("新增楼盘附加信息异常：%s", ex.getMessage()));
             throw new RuntimeException(throwable);
@@ -235,9 +234,9 @@ public class EstateService {
 
         // 判断功能模块
         FunctionModuleEnum functionModuleEnum = FunctionModuleEnum.EstateManager;
-        if (FunctionModuleEnum.EstateFrame.getKey().equals(request.getModel().getOperationSource())) {
+        if (FunctionModuleEnum.EstateFrame.getKey().equals(estate.getOperationSource())) {
             functionModuleEnum = FunctionModuleEnum.EstateFrame;
-        } else if (FunctionModuleEnum.BigEstateManager.getKey().equals(request.getModel().getOperationSource())) {
+        } else if (FunctionModuleEnum.BigEstateManager.getKey().equals(estate.getOperationSource())) {
             functionModuleEnum = FunctionModuleEnum.BigEstateManager;
         }
 
@@ -257,7 +256,7 @@ public class EstateService {
         if (estate == null || estate.getEstateID() <= 0 || StringUtils.isEmpty(estate.getEstateName())) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
-        EstatePo oldEstate = estateDao.getById(request.getModel().getEstateID());
+        EstatePo oldEstate = estateDao.getById(estate.getEstateID());
         if (oldEstate == null) {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
@@ -338,9 +337,9 @@ public class EstateService {
         logDetail = logDetailBuilder.toString();
         // 判断功能模块
         FunctionModuleEnum functionModuleEnum = FunctionModuleEnum.EstateManager;
-        if (FunctionModuleEnum.EstateFrame.getKey().equals(request.getModel().getOperationSource())) {
+        if (FunctionModuleEnum.EstateFrame.getKey().equals(estate.getOperationSource())) {
             functionModuleEnum = FunctionModuleEnum.EstateFrame;
-        } else if (FunctionModuleEnum.BigEstateManager.getKey().equals(request.getModel().getOperationSource())) {
+        } else if (FunctionModuleEnum.BigEstateManager.getKey().equals(estate.getOperationSource())) {
             functionModuleEnum = FunctionModuleEnum.BigEstateManager;
         }
         if (!StringUtils.isEmpty(logDetail)) {
@@ -360,14 +359,14 @@ public class EstateService {
             operationLogService.insert(functionModuleEnum
                     , OperationItemEnum.Station, OpertionTypeEnum.Change, String.format("楼盘%s--%s-%s:", estate.getEstateCode(), estate.getEstateName(), stationLog.toString()));
         }
-        if (request.getModel().getUplinkInfo() == null) {
-            request.getModel().setUplinkInfo(new EstateUplinkInfoPo());
+        if (estate.getUplinkInfo() == null) {
+            estate.setUplinkInfo(new EstateUplinkInfoPo());
         }
-        request.getModel().getUplinkInfo().setEstateID(estate.getEstateID());
+        estate.getUplinkInfo().setEstateID(estate.getEstateID());
         Integer infoCount = estateUplinkInfoDao.getCountByEstateId(estate.getEstateID());
         String logUplinkInfoDetail = "";
         if (infoCount > 0) {
-            EstateUplinkInfoPo newUplinkInfo = request.getModel().getUplinkInfo();
+            EstateUplinkInfoPo newUplinkInfo = estate.getUplinkInfo();
             EstateUplinkInfoPo oldEstateUplinkInfoPo = estateUplinkInfoDao.getByEstateId(oldEstate.getEstateID());
 
             result = estateUplinkInfoDao.updateById(newUplinkInfo);
@@ -432,6 +431,8 @@ public class EstateService {
         List<Integer> estateIds = new ArrayList<>();
         estateIds.add(estate.getEstateID());
         estate.setDetailAddressList(estateDao.getEstateAddressByIds(estateIds));
+        //获取产权性质
+        estate.setPropertyRightList(estateDao.getPropertyRightByEstateId(estate.getEstateID()));
         // 查询关联楼盘 用于前端展示,大盘数据关注子盘信息，子盘信息关注大盘信息，逻辑处理
         int isBigEstate = estate.isBigEstate ? 1 : 0;
         if (isBigEstate == 0 && ObjectUtils.isEmpty(estate.getParentEstateID())) {

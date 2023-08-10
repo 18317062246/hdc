@@ -222,4 +222,9 @@ public interface EstateMapper {
      * 添加地址
      */
     Integer insertEstateAddress(String address);
+
+    /**
+     * 获取产权性质
+     */
+    List<Integer> getPropertyRightByEstateId(Integer estateId);
 }

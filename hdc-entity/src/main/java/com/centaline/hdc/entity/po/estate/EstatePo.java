@@ -166,7 +166,7 @@ public class EstatePo implements Serializable {
      * 产权性质
      **/
     @Compare(value = "产权性质",enumName = "PropertyRight")
-    public Integer propertyRight;
+    public List<Integer> propertyRightList;
 
     /**
      * 物业用途 详情用

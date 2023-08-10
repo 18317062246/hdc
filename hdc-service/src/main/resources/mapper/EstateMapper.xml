@@ -22,7 +22,6 @@
       ,E.[CertName]
       ,E.[CertNameFullPY]
       ,E.[CertNameFirstPY]
-      ,E.[PropertyRight]
       ,E.[ArchitectureType]
       ,E.[BuildingArea]
       ,E.[CertAddress]
@@ -172,9 +171,6 @@
         </if>
         <if test="certNameFirstPY!=null">
       @CertNameFirstPY=#{certNameFirstPY},
-        </if>
-        <if test="propertyRight!=null">
-      @PropertyRight=#{propertyRight},
         </if>
         <if test="architectureType!=null">
       @ArchitectureType=#{architectureType},
@@ -871,6 +867,12 @@
         INSERT INTO @MappingEstateIds VALUES(#{item});
       </foreach>
     </if>
+    DECLARE @PropertyRightIds [dbo].[TYPE_TABLE_intID]
+    <if test="propertyRightList!=null and propertyRightList.size()>0">
+      <foreach collection="propertyRightList" item="item" index="index" open="" close="" separator="">
+        INSERT INTO @PropertyRightIds VALUES(#{item});
+      </foreach>
+    </if>
         EXEC [dbo].[SP_HDC_EDIT_EST_Estate]
             @OperationType='ADD',
             @SchoolIDs=@SchoolIds,
@@ -879,6 +881,7 @@
             @PeerCompanyEstates=@PeerCompanyEstates,
             @EstatePropertyUsages =@EstatePropertyUsages,
             @MappingEstateIds =@MappingEstateIds,
+            @PropertyRightIds =@PropertyRightIds,
       <include refid="spParams" ></include>
   </select>
 
@@ -1018,6 +1021,12 @@
           INSERT INTO @MappingEstateIds VALUES(#{item});
         </foreach>
       </if>
+      DECLARE @PropertyRightIds [dbo].[TYPE_TABLE_intID]
+      <if test="propertyRightList!=null and propertyRightList.size()>0">
+        <foreach collection="propertyRightList" item="item" index="index" open="" close="" separator="">
+          INSERT INTO @PropertyRightIds VALUES(#{item});
+        </foreach>
+      </if>
       DECLARE @IDs [dbo].[TYPE_TABLE_intID]
       INSERT INTO @IDs VALUES(#{estateID})
       EXEC [dbo].[SP_HDC_EDIT_EST_Estate]
@@ -1029,6 +1038,7 @@
             @PeerCompanyEstates = @PeerCompanyEstates,
             @EstatePropertyUsages = @EstatePropertyUsages,
             @MappingEstateIds = @MappingEstateIds,
+            @PropertyRightIds = @PropertyRightIds,
         <include refid="spParams" />
     </update>
 
@@ -1192,4 +1202,9 @@
             ,GETDATE());
     SELECT SCOPE_IDENTITY()
   </select>
+
+  <select id="getPropertyRightByEstateId" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+    SELECT [PropertyRight] FROM [dbo].[EST_EstatePropertyRight] WHERE [EstateID]=#{value}
+  </select>
+
 </mapper>
