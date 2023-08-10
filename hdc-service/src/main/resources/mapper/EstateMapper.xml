@@ -137,6 +137,8 @@
       ,E.[FloorHeightType]
       ,E.[DistrictType]
       ,E.[DepartmentName]
+      ,E.[ParentEstateName]
+      ,E.[ParentEstateAlias]
     </sql>
     <sql id="spParams">
         <if test="cityID!=null and cityID > 0">

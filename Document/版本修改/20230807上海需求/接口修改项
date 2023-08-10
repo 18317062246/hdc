@@ -101,9 +101,38 @@ searchEstate
          * 大盘详细地址
          **/
         public String detailAddressForBig;
+4、楼盘名称，产证名称支持拼音首字母查询
+    已支持
+5、楼盘类型+楼盘名称判重
+    todo
+6、搜索大盘，展示大盘关联楼盘结果
+    /**
+     * 父盘ID
+     **/
+    public Integer parentEstateID;
+7、增加类别搜索，支持一手。二手楼盘
+    /**
+     * 楼盘类别 一手：2 二手：3
+     **/
+    public Byte marketLevel;
+列表
+2.增加所属大盘
 
+    public Integer parentEstateID;
+    /**
+     * 父楼盘名称
+     **/
+    public String parentEstateName;
+    /**
+     * 父楼盘别名
+     **/
+    public String parentEstateAlias;
+7、增加楼盘产证明字段显示
+
+    /**
+     * 产证名称
+     **/
+    public String certName;
 
 Apollo
-
-
     web 新增 hdc.server.city.shortename=sz

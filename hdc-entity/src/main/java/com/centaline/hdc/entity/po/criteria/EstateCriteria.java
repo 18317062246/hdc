@@ -115,7 +115,7 @@ public class EstateCriteria extends  BaseCriteria implements Serializable {
     public Boolean isPublic;
 
     /**
-     * 市场级别
+     * 楼盘类别 一手：2 二手：3
      **/
     public Byte marketLevel;
 

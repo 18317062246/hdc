@@ -508,7 +508,7 @@ public class EstatePo implements Serializable {
     public String dataSource;
 
     /**
-     * 市场级别
+     * 楼盘类别 一手：2 二手：3
      **/
     public Byte marketLevel;
 
@@ -662,6 +662,15 @@ public class EstatePo implements Serializable {
      **/
     @Compare("大盘")
     public Integer parentEstateID;
+
+    /**
+     * 父楼盘名称
+     **/
+    public String parentEstateName;
+    /**
+     * 父楼盘别名
+     **/
+    public String parentEstateAlias;
     /**
      * 是否大楼盘
      **/
