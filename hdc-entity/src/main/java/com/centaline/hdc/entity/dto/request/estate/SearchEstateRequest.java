@@ -1,5 +1,6 @@
 package com.centaline.hdc.entity.dto.request.estate;
 
+import com.centaline.hdc.entity.constants.Compare;
 import com.centaline.hdc.entity.dto.BaseSearch;
 import lombok.Data;
 
@@ -71,6 +72,10 @@ public class SearchEstateRequest extends BaseSearch {
      * 是否锁定
      **/
     public Boolean isLock;
+    /**
+     * 小区图锁定
+     **/
+    public Boolean isEstateImgLock = false;
 
     /**
      * 楼盘id集合
@@ -101,6 +106,10 @@ public class SearchEstateRequest extends BaseSearch {
      * 楼盘详细地址
      **/
     public String detailAddress;
+    /**
+     * 大盘详细地址
+     **/
+    public String detailAddressForBig;
 
     /**
      * 是否公共盘

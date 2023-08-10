@@ -487,8 +487,21 @@
            AND DepartmentName LIKE '%'+ #{departmentName} + '%'
         </if>
         <if test="detailAddress!=null and detailAddress!='' ">
-            AND DetailAddress LIKE #{detailAddress}+ '%'
+          AND EstateID IN (
+          SELECT OE.[EstateID]  FROM [dbo].[ORM_EstateAddress] OE
+          INNER JOIN [dbo].[EST_EstateAddress] OA ON OA.AddressID=OE.AddressID
+          WHERE OA.[IsDelete]=0 AND OE.[IsDelete]=0 AND OA.Address  LIKE '%'+ #{detailAddress} + '%'
+          )
         </if>
+        <if test="detailAddressForBig!=null and detailAddressForBig!='' ">
+          AND ParentEstateID IN (
+            SELECT OE.[EstateID]  FROM [dbo].[ORM_EstateAddress] OE
+            INNER JOIN [dbo].[EST_EstateAddress] OA ON OA.AddressID=OE.AddressID
+            WHERE OA.[IsDelete]=0 AND OE.[IsDelete]=0 AND OA.Address  LIKE '%'+ #{detailAddressForBig} + '%'
+          )
+        </if>
+
+
         <if test="districtID!=null and districtID>0 ">
             AND DistrictID =#{districtID}
         </if>

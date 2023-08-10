@@ -104,6 +104,10 @@ public class EstateCriteria extends  BaseCriteria implements Serializable {
      * 楼盘详细地址
      **/
     public String detailAddress;
+    /**
+     * 大盘详细地址
+     **/
+    public String detailAddressForBig;
 
     /**
      * 是否公共盘

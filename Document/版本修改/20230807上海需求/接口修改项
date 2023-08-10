@@ -28,6 +28,14 @@
 请输入需要添加的地址点击提交，验证输入地址是否存在 true  提示楼盘地址已存在 不能执行添加
      DataResult<Boolean>  result1= iEstateDubboService.existEstateAddress("石厦北一街7号");
 
+
+楼盘管理变更-产权性质多选
+
+    /**
+     * 产权性质
+     **/
+    public List<Integer> propertyRightList;
+
 字典参数相关
 
 片区列表增加归属部门和围栏坐标
@@ -64,7 +72,35 @@ searchEstate
          **/
         public String departmentNameMatch;
 
+楼盘框架
+1、户型图锁定下拉选项
+   SearchEstateRequest
+    /**
+     * 是否户型图锁定
+     **/
+    public Boolean isHouseTypeImgLock;
 
+    /**
+     * 是否锁定
+     **/
+    public Boolean isLock;
+
+    /**
+     * 小区图锁定
+     **/
+    public Boolean isEstateImgLock = false;
+2、物业用途多选
+
+    /**
+     * 物业用途
+     **/
+    public List<Integer> propertyUsages;
+3、楼盘名称下拉选项
+    大盘地址
+        /**
+         * 大盘详细地址
+         **/
+        public String detailAddressForBig;
 
 
 Apollo

@@ -29,3 +29,6 @@ ALTER VIEW [dbo].[V_HDC_GEO_Street]
 truncate table [dbo].[EST_EstatePropertyRight]
 INSERT INTO [dbo].[EST_EstatePropertyRight]([EstateID],[PropertyRight])
 SELECT [EstateID],[PropertyRight] FROM [dbo].[EST_Estate] WHERE IsDelete=0 and [PropertyRight] IS NOT NULL
+
+--新建索引
+CREATE NONCLUSTERED  INDEX INDEX_ADDRESSID ON [dbo].[ORM_EstateAddress] ([AddressID])
