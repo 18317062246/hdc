@@ -103,8 +103,6 @@ searchEstate
         public String detailAddressForBig;
 4、楼盘名称，产证名称支持拼音首字母查询
     已支持
-5、楼盘类型+楼盘名称判重
-    todo
 6、搜索大盘，展示大盘关联楼盘结果
     /**
      * 父盘ID
@@ -133,6 +131,16 @@ searchEstate
      * 产证名称
      **/
     public String certName;
+
+
+新增/编辑楼盘框架
+2、增加经纬度，自动识别片区，板块
+    todo
+3、详细地址：允许添加多个地址，并进行楼盘内判重，重复的不可以再次新增
+     DataResult<Boolean>  result1= iEstateDubboService.existEstateAddress("石厦北一街7号");
+5、增加豪宅盘
+
+
 
 Apollo
     web 新增 hdc.server.city.shortename=sz

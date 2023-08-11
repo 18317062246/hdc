@@ -139,6 +139,7 @@
       ,E.[DepartmentName]
       ,E.[ParentEstateName]
       ,E.[ParentEstateAlias]
+      ,E.[IsLuxurious]
     </sql>
     <sql id="spParams">
         <if test="cityID!=null and cityID > 0">
@@ -447,6 +448,9 @@
         </if>
       <if test="noPublic!=null">
         @NoPublic=#{noPublic},
+      </if>
+      <if test="IsLuxurious!=null">
+        @IsLuxurious=#{isLuxurious},
       </if>
       <if test="elevatorNumber!=null">
         @ElevatorNumber=#{elevatorNumber},

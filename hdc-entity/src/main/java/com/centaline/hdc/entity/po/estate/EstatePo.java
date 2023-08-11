@@ -462,6 +462,11 @@ public class EstatePo implements Serializable {
     public Boolean isDynamicEstate = false;
 
     /**
+     * 是否豪宅盘
+     **/
+    public Boolean IsLuxurious = false;
+
+    /**
      * 是否公盘
      **/
     public Boolean isPublic = false;
