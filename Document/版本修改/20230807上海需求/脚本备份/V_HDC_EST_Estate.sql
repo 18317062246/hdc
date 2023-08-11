@@ -1,12 +1,17 @@
 USE [HDC_MAX]
 GO
 
-/****** Object:  View [dbo].[V_HDC_EST_Estate]    Script Date: 2023/8/9 17:14:24 ******/
+/****** Object:  View [dbo].[V_HDC_EST_Estate]    Script Date: 2023/8/11 17:41:31 ******/
 SET ANSI_NULLS ON
 GO
 
 SET QUOTED_IDENTIFIER ON
 GO
+
+
+
+
+
 
 
 
@@ -27,6 +32,8 @@ A.GscopeID,
 G.GscopeName,
 A.ZoneID,
 F.ZoneName,
+A.[StreetID],
+ST.[StreetName],
 A.EstateType,
 A.EstateName,
 A.EstateNameFullPY,
@@ -150,6 +157,9 @@ A.[ElevatorNumber]
 ,A.DistrictType
 ,[ShopZoneName]
 ,F.[DepartmentName]
+,PAR.[EstateName] AS ParentEstateName
+,PAR.[EstateAlias] AS ParentEstateAlias
+,A.IsLuxurious
 ,stuff((select distinct ','+ItemName from [dbo].[EST_EstatePropertyUsage] ep WITH(NOLOCK) INNER join [dbo].[CFG_EnumItem] cf WITH(NOLOCK) on cf.[ItemID]=ep.PropertyUsage where   cf.IsDelete=0 and ep.EstateID=A.EstateID
   for xml path('')),1,1,'')   as PropertyUsagesStr,
 (select count(1) from [dbo].[ORM_Estate_School] os WITH(NOLOCK) where os.[EstateID]=A.EstateID) as SchoolCount
@@ -161,12 +171,19 @@ LEFT JOIN [dbo].[GEO_City] E WITH(NOLOCK) ON A.CityID=E.CityID
 LEFT JOIN [dbo].[GEO_BusinessZone] F WITH(NOLOCK) ON A.ZoneID=F.ZoneID
 LEFT JOIN [dbo].[GEO_BusinessDistrict] BD WITH(NOLOCK) ON A.BusinessDistrictID=BD.[BusinessDistrictID]
 LEFT JOIN [dbo].[GEO_Gscope] G WITH(NOLOCK) ON A.GscopeID=G.GscopeID
+LEFT JOIN [dbo].[GEO_Street] ST WITH(NOLOCK) ON A.[StreetID]=ST.[StreetID]
 LEFT JOIN dbo.Est_EstateStatistics H WITH(NOLOCK) ON A.EstateID=H.EstateID
 LEFT JOIN [dbo].[CFG_DataSync] Sync WITH(NOLOCK) ON A.EstateID=Sync.EstateID --add by yujf 2018-06-07
 LEFT JOIN [dbo].[GEO_OfficeDistrict] OD WITH(NOLOCK) ON A.OfficeDistrictID=OD.OfficeDistrictID
 LEFT JOIN [dbo].[GEO_OfficeZone] OZ WITH(NOLOCK) ON A.OfficeZoneID=OZ.OfficeZoneID
 LEFT JOIN [dbo].[GEO_ShopDistrict] SD WITH(NOLOCK) ON A.ShopDistrictID=SD.ShopDistrictID
 LEFT JOIN [dbo].[GEO_ShopZone] SZ WITH(NOLOCK) ON A.ShopZoneID=SZ.ShopZoneID
+LEFT JOIN [dbo].[EST_Estate] PAR WITH(NOLOCK) ON PAR.EstateID=A.[ParentEstateID]
+
+
+
+
+
 
 
 

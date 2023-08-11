@@ -1,12 +1,16 @@
 USE [HDC_MAX]
 GO
 
-/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_EST_Estate]    Script Date: 2023/8/9 13:16:48 ******/
+/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_EST_Estate]    Script Date: 2023/8/11 17:42:34 ******/
 SET ANSI_NULLS ON
 GO
 
 SET QUOTED_IDENTIFIER ON
 GO
+
+
+
+
 
 
 
@@ -21,10 +25,12 @@ ALTER PROC [dbo].[SP_HDC_EDIT_EST_Estate]
 @EstatePropertyUsages dbo.TYPE_TABLE_intID READONLY, --物业类型[dbo].[EST_EstatePropertyUsage]
 @PeerCompanyEstates [dbo].[TYPE_TABLE_PeerCompanyEstate] READONLY,  --行家楼盘
 @AddressIds dbo.TYPE_TABLE_intID READONLY,   --关联地址
+@PropertyRightIds dbo.TYPE_TABLE_intID READONLY,   --产权性质
 @CityID int=NULL,
 @DistrictID int=NULL,
 @GscopeID int=NULL,
 @ZoneID INT=NULL,
+@StreetID INT=NULL,
 @EstateType int=NULL,
 @EstateName nvarchar(50)=NULL,
 @EstateNameFullPY varchar(100)=NULL,
@@ -131,7 +137,8 @@ ALTER PROC [dbo].[SP_HDC_EDIT_EST_Estate]
 @ShopDistrictID  int=NULL,
 @ShopZoneID  int=NULL,
 @FloorHeightType int=NULL,
-@DistrictType int=NULL
+@DistrictType int=NULL,
+@IsLuxurious  bit=NULL
 
 AS
 BEGIN
@@ -168,7 +175,7 @@ BEGIN
 			SaleCompany,PropertyManagementFeeDesc,ParentEstateID,IsBigEstate,GasType,BusinessDistrictID,
 			DwellingType,
 			IsEstateImgLock,IsOnlyRent,EstateWebName,DeveloperOther,NoPublic,ElevatorNumber
-			,[OfficeDistrictID] ,[OfficeZoneID],[ShopDistrictID],[ShopZoneID],FloorHeightType,DistrictType,ParkingFeeDesc
+			,[OfficeDistrictID] ,[OfficeZoneID],[ShopDistrictID],[ShopZoneID],FloorHeightType,DistrictType,ParkingFeeDesc,IsLuxurious,StreetID
 			)
 			VALUES
 			(
@@ -189,7 +196,7 @@ BEGIN
 			@SaleCompany,@PropertyManagementFeeDesc,@ParentEstateID,@IsBigEstate,@GasType,@BusinessDistrictID,
 			@DwellingType,
 			@IsEstateImgLock,@IsOnlyRent,@EstateWebName,@DeveloperOther,@NoPublic,@ElevatorNumber,
-			@OfficeDistrictID,@OfficeZoneID,@ShopDistrictID ,@ShopZoneID,@FloorHeightType,@DistrictType ,@ParkingFeeDesc
+			@OfficeDistrictID,@OfficeZoneID,@ShopDistrictID ,@ShopZoneID,@FloorHeightType,@DistrictType ,@ParkingFeeDesc,@IsLuxurious,@StreetID
 			)
 			
 			 --关联地址
@@ -266,7 +273,14 @@ BEGIN
 				INSERT INTO [dbo].[EST_EstatePropertyUsage](EstateID,PropertyUsage)
 				SELECT DISTINCT @EstateID,ID FROM @EstatePropertyUsages
 			END
-
+			--产权性质
+			IF EXISTS(SELECT TOP 1 * FROM @PropertyRightIds)
+			BEGIN
+				DELETE FROM [dbo].[EST_EstatePropertyRight]  WHERE EstateID=@EstateID 
+				INSERT INTO [dbo].[EST_EstatePropertyRight](EstateID,PropertyRight)
+				SELECT DISTINCT @EstateID,ID FROM @PropertyRightIds
+			END
+			
 			
 			--同步控制 add by yujf 2018-06-07
 			IF @MarketLevel<>3
@@ -470,7 +484,10 @@ BEGIN
 			ShopDistrictID=@ShopDistrictID,
 			ShopZoneID=@ShopZoneID,
 			FloorHeightType=@FloorHeightType,  
-			DistrictType=@DistrictType
+			DistrictType=@DistrictType,
+			IsLuxurious=@IsLuxurious,
+			StreetID=@StreetID
+			
 			FROM [dbo].[EST_Estate] A
 			WHERE A.EstateID=@UpdateEstateID
 
@@ -623,6 +640,13 @@ BEGIN
 					)
 			END
 	
+			--产权性质
+			IF EXISTS(SELECT TOP 1 * FROM @PropertyRightIds)
+			BEGIN
+				DELETE FROM [dbo].[EST_EstatePropertyRight]  WHERE EstateID=@UpdateEstateID 
+				INSERT INTO [dbo].[EST_EstatePropertyRight](EstateID,PropertyRight)
+				SELECT DISTINCT @UpdateEstateID,ID FROM @PropertyRightIds
+			END
 			--对应学校 学校没有更新不做处理 
  
 			 
@@ -832,6 +856,10 @@ BEGIN
 	END		
 	
 END
+
+
+
+
 
 
 
