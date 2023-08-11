@@ -32,3 +32,9 @@ SELECT [EstateID],[PropertyRight] FROM [dbo].[EST_Estate] WHERE IsDelete=0 and [
 
 --新建索引
 CREATE NONCLUSTERED  INDEX INDEX_ADDRESSID ON [dbo].[ORM_EstateAddress] ([AddressID])
+
+--栋座
+ALTER VIEW [dbo].[V_HDC_EST_Building]
+ALTER PROC [dbo].[SP_HDC_EDIT_EST_Building]
+--房间
+ALTER VIEW [dbo].[V_HDC_EST_House]

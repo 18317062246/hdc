@@ -281,4 +281,12 @@ public class HousePo implements Serializable {
      * 楼层ID
      **/
     public Long floorID;
+    /**
+     * 禁止开售
+     */
+    public Boolean noPublicSale;
+    /**
+     * 禁止开租
+     */
+    public Boolean noPublicRent;
 }

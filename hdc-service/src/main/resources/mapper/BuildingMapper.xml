@@ -56,6 +56,8 @@
       ,B.AirConditioningOpenTimeStr
       ,B.AirFeeDescStr
       ,B.SchoolNameStr
+      ,B.NoPublicSale
+      ,B.NoPublicRent
     </sql>
     <sql id="selectFromBuilding">
         SELECT
@@ -204,6 +206,12 @@
         <if test="updateUserName!=null">
             @UserName = #{updateUserName},
         </if>
+        <if test="noPublicSale!=null">
+            @NoPublicSale = #{noPublicSale},
+        </if>
+        <if test="noPublicRent!=null">
+            @NoPublicRent = #{noPublicRent},
+        </if>
         <if test="updateUserNo!=null">
             @UserNo = #{updateUserNo}
         </if>
@@ -325,6 +333,12 @@
         </if>
         <if test="buildingArea!=null">
         @BuildingArea = #{buildingArea},
+        </if>
+        <if test="noPublicSale!=null">
+            @NoPublicSale = #{noPublicSale},
+        </if>
+        <if test="noPublicRent!=null">
+            @NoPublicRent = #{noPublicRent},
         </if>
         <if test="denyUpdateFloor!=null">
         @DenyUpdateFloor = #{denyUpdateFloor},

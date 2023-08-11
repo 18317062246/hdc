@@ -163,5 +163,27 @@ searchEstate
 8、显示所有大盘地址
     public List<EstateAddressPo> detailAddressList;
 
+
+新增栋座
+6、栋座新增/批量新增页面增加 禁止开租 禁止开售
+    /**
+     * 禁止开售
+     */
+    public Boolean noPublicSale;
+    /**
+     * 禁止开租
+     */
+    public Boolean noPublicRent;
+
+7、房间新增/批量新增页面增加 禁止开租 禁止开售
+    /**
+     * 禁止开售
+     */
+    public Boolean noPublicSale;
+    /**
+     * 禁止开租
+     */
+    public Boolean noPublicRent;
+
 Apollo
     web 新增 hdc.server.city.shortename=sz

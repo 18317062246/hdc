@@ -84,15 +84,6 @@ ALTER TABLE [dbo].[GEO_BusinessZone] ADD MapPoints [nvarchar](MAX) NULL
 ALTER TABLE  [dbo].[GEO_Street] ADD MapPoints [nvarchar](MAX) NULL
     EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'地图围栏坐标' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'GEO_Street', @level2type=N'COLUMN',@level2name=N'MapPoints'
     GO
--- 栋座增加禁止开盘
-ALTER TABLE [dbo].[EST_Building] ADD NoPublic [bit] NULL DEFAULT(0)
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'增加禁止开盘' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_Building', @level2type=N'COLUMN',@level2name=N'NoPublic'
-GO
--- 房间增加禁止开盘
-ALTER TABLE [dbo].[EST_House] ADD NoPublic [bit] NULL DEFAULT(0)
- EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'增加禁止开盘' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_House', @level2type=N'COLUMN',@level2name=N'NoPublic'
-GO
-
 -- 增加产权性质，一对多
 CREATE TABLE [dbo].[EST_EstatePropertyRight](
     [EstateID] [int] NOT NULL,
@@ -121,7 +112,6 @@ ALTER TABLE [dbo].[EST_House] ADD NoPublicRent [bit] NULL DEFAULT(0)
 ALTER TABLE [dbo].[EST_Building] ADD NoPublicSale [bit] NULL DEFAULT(0)
     EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'禁止开租盘盘' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_Building', @level2type=N'COLUMN',@level2name=N'NoPublicSale'
     GO
-
 -- 栋座增加禁止开租盘盘
 ALTER TABLE [dbo].[EST_Building] ADD NoPublicRent [bit] NULL DEFAULT(0)
     EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'禁止开租盘盘' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_Building', @level2type=N'COLUMN',@level2name=N'NoPublicRent'

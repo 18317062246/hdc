@@ -56,6 +56,8 @@
       ,H.[AreaNetRate]
       ,H.[FloorHeight]
       ,H.[FloorID]
+      ,H.NoPublicSale
+      ,H.NoPublicRent
     </sql>
 
     <sql id="selectFromHouse">
@@ -202,6 +204,12 @@
         </if>
         <if test="floorHeight!=null">
         @FloorHeight = #{floorHeight},
+        </if>
+        <if test="noPublicSale!=null">
+            @NoPublicSale = #{noPublicSale},
+        </if>
+        <if test="noPublicRent!=null">
+            @NoPublicRent = #{noPublicRent},
         </if>
         @FloorID = #{floorID}
     </sql>
@@ -362,6 +370,12 @@
         </if>
         <if test="namePrefix!=null">
             @NamePrefix = #{namePrefix},
+        </if>
+        <if test="noPublicSale!=null">
+            @NoPublicSale = #{noPublicSale},
+        </if>
+        <if test="noPublicRent!=null">
+            @NoPublicRent = #{noPublicRent},
         </if>
         @FloorID = #{floorID}
     </select>

@@ -51,4 +51,13 @@ public class BatchUpdateHousePo implements Serializable {
      * 房间id 集合
      **/
     public List<Long> houseIds;
+
+    /**
+     * 禁止开售
+     */
+    public Boolean noPublicSale;
+    /**
+     * 禁止开租
+     */
+    public Boolean noPublicRent;
 }

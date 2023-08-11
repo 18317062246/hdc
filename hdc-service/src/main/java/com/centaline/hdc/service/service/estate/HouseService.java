@@ -422,6 +422,7 @@ public class HouseService {
             throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
         }
         HousePo dto = request.getModel();
+
         //获取栋座类型对象（住宅）
         EnumItemCriteria enumItemCriteria = new EnumItemCriteria();
         enumItemCriteria.setEnumName(HDCEnumConstants.BUILDING_TYPE);
@@ -1016,6 +1017,9 @@ public class HouseService {
         bh.setToiletNumber(request.getToiletNumber());
         bh.setBalconyNumber(request.getBalconyNumber());
         bh.setDirection(request.getDirection());
+        bh.setHouseIds(request.getHouseIds());
+        bh.setNoPublicRent(request.getNoPublicRent());
+        bh.setNoPublicSale(request.getNoPublicSale());
         bh.setHouseIds(request.getHouseIds());
         Integer result = houseDao.batchUpdateHouse(bh);
         if (result > -1) {

@@ -164,4 +164,13 @@ public class GenerateBuildingPo implements Serializable {
      * 禁止修改
      **/
     public Boolean denyUpdateFloor;
+    /**
+     * 禁止开售
+     */
+    public Boolean noPublicSale;
+    /**
+     * 禁止开租
+     */
+    public Boolean noPublicRent;
+
 }
