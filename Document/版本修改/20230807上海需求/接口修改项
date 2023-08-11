@@ -138,9 +138,30 @@ searchEstate
     todo
 3、详细地址：允许添加多个地址，并进行楼盘内判重，重复的不可以再次新增
      DataResult<Boolean>  result1= iEstateDubboService.existEstateAddress("石厦北一街7号");
-5、增加豪宅盘
+4、增加豪宅盘
 
+    /**
+     * 是否豪宅盘
+     **/
+    public Boolean IsLuxurious = false;
+5、新增楼盘类型 一手楼盘 二手楼盘
+    /**
+     * 楼盘类别 一手：2 二手：3
+     **/
+    public Byte marketLevel;
 
+7、所属街道
+    查询下拉街道
+        SearchStreetRequest
+            DistrictID streetName
+    赋值(name不用赋值)
+            /**
+             * 街道ID
+             **/
+            public Integer streetID;
+
+8、显示所有大盘地址
+    public List<EstateAddressPo> detailAddressList;
 
 Apollo
     web 新增 hdc.server.city.shortename=sz

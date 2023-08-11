@@ -121,6 +121,15 @@ public class EstatePo implements Serializable {
     public String shopZoneName;
 
     /**
+     * 街道ID
+     **/
+    public Integer streetID;
+
+    /**
+     * 街道名称
+     **/
+    public String streetName;
+    /**
      * 楼盘类型
      **/
     public Integer estateType;

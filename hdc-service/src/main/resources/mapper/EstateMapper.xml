@@ -140,6 +140,8 @@
       ,E.[ParentEstateName]
       ,E.[ParentEstateAlias]
       ,E.[IsLuxurious]
+      ,E.[StreetID]
+      ,E.[StreetName]
     </sql>
     <sql id="spParams">
         <if test="cityID!=null and cityID > 0">
@@ -151,9 +153,12 @@
         <if test="gscopeID!=null  and gscopeID > 0">
       @GscopeID=#{gscopeID},
         </if>
-        <if test="zoneID!=null and zoneID > 0">
-      @ZoneID=#{zoneID},
-        </if>
+      <if test="zoneID!=null and zoneID > 0">
+        @ZoneID=#{zoneID},
+      </if>
+      <if test="streetID!=null and streetID > 0">
+        @StreetID=#{streetID},
+      </if>
         <if test="estateType!=null">
       @EstateType=#{estateType},
         </if>

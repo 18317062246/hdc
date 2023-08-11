@@ -58,6 +58,8 @@ public class EstateService {
     @Autowired
     private GscopeDao gscopeDao;
     @Autowired
+    private StreetDao streetDao;
+    @Autowired
     private BuildingDao buildingDao;
     @Autowired
     private EnumItemDao enumItemDao;
@@ -149,7 +151,6 @@ public class EstateService {
             }
         }
         EstatePo estate = request.getModel();
-
         Integer exists = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), null);
         if (exists > 0) {
             throw new RuntimeException(ResultCode.EstateExists.getCode().toString());
@@ -172,6 +173,16 @@ public class EstateService {
             throw new RuntimeException(ResultCode.GscopeNotFound.getCode().toString());
         }
         estate.setGscopeName(gscope.getGscopeName());
+
+        StreetPo streetPo = null;
+        if (estate.getStreetID() != null && estate.getStreetID() != 0) {
+            streetPo = streetDao.getById(estate.getStreetID());
+            if (streetPo == null) {
+                throw new RuntimeException(ResultCode.StreetNotFound.getCode().toString());
+            }
+            estate.setStreetName(streetPo.getStreetName());
+        }
+
         if(serviceAppConfig.getShenZhen()) {
             if (estate.getBusinessDistrictID() != null && estate.getBusinessDistrictID() != 0) {
                 BusinessDistrictPo districtPo = businessDistrictDao.getById(estate.getBusinessDistrictID());
@@ -264,8 +275,6 @@ public class EstateService {
         if (i > 0) {
             throw new RuntimeException(ResultCode.EstateExists.getCode().toString());
         }
-
-
         String logDetail = "";
         // 改为StringBuilder 避免String字符串频繁拼接浪费内存空间
         StringBuilder logDetailBuilder = new StringBuilder(400);
@@ -1151,9 +1160,6 @@ public class EstateService {
      **/
     private void getChangeLog(EstatePo newEstate, EstatePo oldEstate, StringBuilder logDetailBuilder) {
         Integer estateID = newEstate.getEstateID();
-        DistrictPo district = districtDao.getById(oldEstate.getDistrictID());
-        BusinessZonePo zone = zoneDao.getById(oldEstate.getZoneID());
-        GscopePo gscope = gscopeDao.getById(oldEstate.getGscopeID());
 
         BusinessDistrictPo businessDistrictPo = null;
         if(serviceAppConfig.getShenZhen()) {
@@ -1162,11 +1168,12 @@ public class EstateService {
             }
         }
 
-        if (!com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getDistrictID(), newEstate.getDistrictID())) {
+        if (oldEstate.getDistrictID()!=null && !com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getDistrictID(), newEstate.getDistrictID())) {
             DistrictPo newdistrict = districtDao.getById(newEstate.getDistrictID());
             if (newdistrict == null) {
                 throw new RuntimeException(ResultCode.DistrictNotFound.getCode().toString());
             }
+            DistrictPo district = districtDao.getById(oldEstate.getDistrictID());
             String districtName = district != null ? district.getDistrictName() : "";
             logDetailBuilder.append(String.format("行政区名称：%s→%s<br/>", districtName, newdistrict.getDistrictName()));
         }
@@ -1183,7 +1190,7 @@ public class EstateService {
                 logDetailBuilder.append(String.format("住宅战区(城区)名称：%s→%s<br/>", districtName, newdistrict == null ? "" : newdistrict.getBusinessDistrictName()));
             }
         }
-        if (!com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getZoneID(), newEstate.getZoneID())) {
+        if (oldEstate.getZoneID()!=null && !com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getZoneID(), newEstate.getZoneID())) {
             BusinessZonePo newzone = null;
             if (newEstate.getZoneID() != null && newEstate.getZoneID() != 0) {
                 newzone = zoneDao.getById(newEstate.getZoneID());
@@ -1191,20 +1198,32 @@ public class EstateService {
                     throw new RuntimeException(ResultCode.BusinessZoneNotFound.getCode().toString());
                 }
             }
-
+            BusinessZonePo zone = zoneDao.getById(oldEstate.getZoneID());
             String zoneName = zone != null ? zone.getZoneName() : "";
             logDetailBuilder.append(String.format("住宅片区(片区)：%s→%s<br/>", zoneName, newzone == null ? "" : newzone.getZoneName()));
         }
-        if (!com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getGscopeID(), newEstate.getGscopeID())) {
+        if (oldEstate.getGscopeID()!=null && !com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getGscopeID(), newEstate.getGscopeID())) {
             GscopePo newgscope = gscopeDao.getById(newEstate.getGscopeID());
             if (newgscope == null) {
                 throw new RuntimeException(ResultCode.GscopeNotFound.getCode().toString());
             }
+            GscopePo gscope = gscopeDao.getById(oldEstate.getGscopeID());
             String gscopeName = gscope != null ? gscope.getGscopeName() : "";
             logDetailBuilder.append(String.format("板块：%s→%s<br/>", gscopeName, newgscope.getGscopeName()));
         }
+        if (oldEstate.getStreetID()!=null && !com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getStreetID(), newEstate.getStreetID())) {
+            StreetPo streetPo = null;
+            if (newEstate.getStreetID() != null && newEstate.getStreetID() != 0) {
+                streetPo = streetDao.getById(newEstate.getStreetID());
+                if (streetPo == null) {
+                    throw new RuntimeException(ResultCode.StreetNotFound.getCode().toString());
+                }
+                StreetPo oldStreetPo = streetDao.getById(oldEstate.getStreetID());
+                String streetName = oldStreetPo != null ? oldStreetPo.getStreetName() : "";
+                logDetailBuilder.append(String.format("街道：%s→%s<br/>", streetName, streetPo.getStreetName()));
+            }
+        }
         // 工商铺战区
-
         if(serviceAppConfig.getShenZhen()) {
             if (!com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getShopDistrictID(), newEstate.getShopDistrictID())) {
                 String newName = "";

@@ -67,6 +67,11 @@ ALTER TABLE [dbo].[EST_Estate] ADD IsLuxurious bit NULL DEFAULT 0
     EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'是否豪宅盘 1 是 0 不是' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_Estate', @level2type=N'COLUMN',@level2name=N'IsLuxurious'
     GO
 
+-- 街道ID
+ALTER TABLE [dbo].[EST_Estate] ADD StreetID int NULL
+    EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'街道ID' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_Estate', @level2type=N'COLUMN',@level2name=N'StreetID'
+    GO
+
 -- 片区归属部门
 ALTER TABLE [dbo].[GEO_BusinessZone] ADD DepartmentName [nvarchar](200) NULL
     EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'归属部门' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'GEO_BusinessZone', @level2type=N'COLUMN',@level2name=N'DepartmentName'
