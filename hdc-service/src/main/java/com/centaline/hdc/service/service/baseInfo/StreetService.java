@@ -51,7 +51,7 @@ public class StreetService {
         {
             throw new RuntimeException(ResultCode.StreetExist.getCode().toString());
         }
-        request.getModel().setMapPoints("11.222");
+
         StreetPo insert = streetDao.insert(request.getModel());
         operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Street, OpertionTypeEnum.Add, String.format("添加街道：%s", insert.getStreetID()));
         return insert.getStreetID();
@@ -80,7 +80,6 @@ public class StreetService {
         {
             throw new RuntimeException(ResultCode.StreetOutofDate.getCode().toString());
         }
-        request.getModel().setMapPoints("22222.222");
         Integer integer = streetDao.updateById(request.getModel());
         if (!request.getModel().getStreetName().equals(streetInDb.getStreetName()))
         {

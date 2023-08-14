@@ -41,7 +41,7 @@ public class EstateController {
         AddStreetRequest addStreetRequest=new AddStreetRequest();
         StreetPo streetPo=new StreetPo();
         streetPo.setMapPoints("11.11");
-        streetPo.setStreetName("ssss");
+        streetPo.setStreetName("ssssSSSS");
         streetPo.setCityID(440300);
         streetPo.setCreateUserName("刘文怡");
         streetPo.setIsDelete(false);

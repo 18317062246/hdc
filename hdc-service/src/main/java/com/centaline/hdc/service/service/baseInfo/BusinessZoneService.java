@@ -1,8 +1,10 @@
 package com.centaline.hdc.service.service.baseInfo;
 
 import com.centaline.hdc.entity.dto.request.businessZone.*;
+import com.centaline.hdc.entity.po.baseInfo.StreetPo;
 import com.centaline.hdc.service.config.ServiceAppConfig;
 import com.centaline.hdc.service.dao.baseInfo.BusinessZoneDao;
+import com.centaline.hdc.service.dao.baseInfo.StreetDao;
 import com.github.pagehelper.PageInfo;
 import com.centaline.hdc.entity.dto.ResultCode;
 import com.centaline.hdc.entity.po.baseInfo.BusinessZonePo;
@@ -25,6 +27,8 @@ import java.util.Objects;
 public class BusinessZoneService {
     @Autowired
     private BusinessZoneDao businessZoneDao;
+    @Autowired
+    private StreetDao streetDao;
     @Autowired
     private OperationLogService operationLogService;
     @Autowired
@@ -66,7 +70,6 @@ public class BusinessZoneService {
         if (checkName > 0) {
             throw new RuntimeException(ResultCode.BusinessZoneExists.getCode().toString());
         }
-
         Integer result = businessZoneDao.updateById(request.getModel());
         BusinessZonePo businessZone = businessZoneDao.getById(request.getModel().getZoneID());
 

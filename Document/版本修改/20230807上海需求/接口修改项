@@ -42,6 +42,7 @@
 addBusinessZone updateBusinessZone getBusinessZoneById searchBusinessZone
 新增字段  mapPoints 地图围栏坐标 departmentName 归属部门
 
+地图围栏坐标格式： 经度,纬度;经度,纬度;经度,纬度;
 板块详情返回 mapPoints 地图围栏坐标
 
 街道相关操作

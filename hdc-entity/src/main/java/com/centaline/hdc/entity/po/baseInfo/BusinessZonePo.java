@@ -14,7 +14,7 @@ import java.util.Date;
 @Data
 public class BusinessZonePo implements Serializable {
     /**
-     * 营业片区ID
+     * 片区ID
      */
     public Integer zoneID;
 
@@ -86,7 +86,7 @@ public class BusinessZonePo implements Serializable {
     public Date updateTime;
 
     /**
-     * 地图围栏坐标
+     * 地图围栏坐标 经度,纬度;经度,纬度;
      */
     public String mapPoints;
     /**
