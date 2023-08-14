@@ -1,11 +1,6 @@
 package com.centaline.hdc.service.service.baseInfo;
 
 import com.centaline.hdc.entity.dto.request.gscope.*;
-import com.centaline.hdc.entity.dto.request.street.AddStreetRequest;
-import com.centaline.hdc.entity.dto.request.street.GetStreetByIdRequest;
-import com.centaline.hdc.entity.dto.request.street.SearchStreetRequest;
-import com.centaline.hdc.entity.dto.request.street.UpdateStreetRequest;
-import com.centaline.hdc.entity.po.baseInfo.StreetPo;
 import com.centaline.hdc.service.dao.baseInfo.DistrictDao;
 import com.centaline.hdc.service.dao.baseInfo.GscopeDao;
 import com.github.pagehelper.PageInfo;
@@ -22,6 +17,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -37,6 +33,10 @@ public class GscopeService {
     private DistrictDao districtDao;
     @Autowired
     private StreetService streetService;
+    @Autowired
+    private GeometryService geometryService;
+
+
     /**
      * 增加板块
      */
@@ -70,8 +70,8 @@ public class GscopeService {
 
         if (checkDeleteList != null && checkDeleteList.size() > 0) {
             String msg = StringUtils.join(checkDeleteList, "、");
-            Throwable throwable = new Throwable(ResultCode.GscopeNotDelete.getMessage().replace("{0}",msg));
-            throw new RuntimeException(ResultCode.GscopeNotDelete.getCode().toString(),throwable);
+            Throwable throwable = new Throwable(ResultCode.GscopeNotDelete.getMessage().replace("{0}", msg));
+            throw new RuntimeException(ResultCode.GscopeNotDelete.getCode().toString(), throwable);
         }
         Integer result = gscopeDao.markForDelete(request.getGscopeId());
         operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Gscope, OpertionTypeEnum.Delete, String.format("删除版块：%s", gscopePo.getGscopeName()));
@@ -95,16 +95,15 @@ public class GscopeService {
      */
     public PageInfo<GscopePo> searchGscope(SearchGscopeRequest request) {
         GscopeCriteria gscopeCriteria = new GscopeCriteria();
-        BeanUtils.copyProperties(request,gscopeCriteria);
+        BeanUtils.copyProperties(request, gscopeCriteria);
         return gscopeDao.searchGscope(gscopeCriteria);
     }
 
     public List<GscopePo> getGScopeByDistrictId(GetGscopeByDistrictIdRequest request) {
         GscopeCriteria gscopeCriteria = new GscopeCriteria();
-        BeanUtils.copyProperties(request,gscopeCriteria);
+        BeanUtils.copyProperties(request, gscopeCriteria);
         return gscopeDao.getGScopeByDistrictId(gscopeCriteria);
     }
-
 
 
     /**
@@ -128,7 +127,7 @@ public class GscopeService {
         }
         Integer integer = gscopeDao.updateById(request.getModel());
         StringBuilder logDetailBuilder = new StringBuilder();
-        if(!gscopeInDb.getGscopeName().equals(request.getModel().getGscopeName())){
+        if (!gscopeInDb.getGscopeName().equals(request.getModel().getGscopeName())) {
             logDetailBuilder.append(String.format("板块名称：%s→%s<br/>", gscopeInDb.getGscopeName(), request.getModel().getGscopeName()));
         }
 
@@ -141,7 +140,7 @@ public class GscopeService {
             String districtName = district != null ? district.getDistrictName() : "";
             logDetailBuilder.append(String.format("行政区名称：%s→%s<br/>", districtName, newdistrict.getDistrictName()));
         }
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Gscope, OpertionTypeEnum.Change, String.format("板块%s信息变更<br/>%s", gscopeInDb.getGscopeName(),logDetailBuilder.toString()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Gscope, OpertionTypeEnum.Change, String.format("板块%s信息变更<br/>%s", gscopeInDb.getGscopeName(), logDetailBuilder.toString()));
         return integer;
     }
 
@@ -150,5 +149,18 @@ public class GscopeService {
      */
     public Boolean checkGscopeName(CheckGscopeNameRequest request) {
         return gscopeDao.getByDistrictAndGscope(request);
+    }
+
+
+    /**
+     * 通过坐标获取所属板块/行政区
+     */
+    public GscopePo getGscopeByLatLong(GetGscopeByLatLongRequest request) {
+        if (request.latitudes == null || request.latitudes.equals(BigDecimal.ZERO) ||
+                request.longitudes == null || request.longitudes.equals(BigDecimal.ZERO)
+        ) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        return geometryService.getGscopeByLatLong(request.getLongitudes(), request.getLatitudes());
     }
 }

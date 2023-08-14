@@ -2,6 +2,8 @@ package com.centaline.hdc.entity.po.baseInfo;
 
 import lombok.Data;
 
+import java.math.BigDecimal;
+
 /**
  * 地图围栏坐标
  **/
@@ -20,15 +22,22 @@ public class MapPointsPo {
     /**
      * 经度
      **/
-    public float longitudes;
+    public BigDecimal longitudes;
 
     /**
      * 纬度
      **/
-    public float latitudes;
+    public BigDecimal latitudes;
 
     /**
      * 经纬度 DB使用
      **/
     public String mapPoints;
+
+    /**
+     * 距离 DB使用
+     **/
+    public BigDecimal distance;
+
+
 }

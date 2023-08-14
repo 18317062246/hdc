@@ -11,6 +11,7 @@ import org.apache.dubbo.config.annotation.DubboService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Component
@@ -42,6 +43,15 @@ public class GscopeDubboService implements IGscopeDubboService {
      */
     @Override
     public DataResult<GscopePo> getGscopeById(GetGscopeByIdRequest request) {
+        GetGscopeByLatLongRequest request1 = new GetGscopeByLatLongRequest();
+        request1.setLatitudes(new BigDecimal("39.1527149435986"));
+        request1.setLongitudes(new BigDecimal("117.200962452991"));
+        GscopePo response1 = gscopeService.getGscopeByLatLong(request1);
+
+        GetGscopeByLatLongRequest request2 = new GetGscopeByLatLongRequest();
+        request2.setLatitudes(new BigDecimal("117.200962452991"));
+        request2.setLongitudes(new BigDecimal("39.1527149435986"));
+        GscopePo response2 = gscopeService.getGscopeByLatLong(request2);
         return DataResult.Success(gscopeService.getGscopeById(request));
     }
 
@@ -78,4 +88,13 @@ public class GscopeDubboService implements IGscopeDubboService {
     public DataResult<List<GscopePo>> getGScopeByDistrictId(GetGscopeByDistrictIdRequest request) {
         return DataResult.Success(gscopeService.getGScopeByDistrictId(request));
     }
+
+    /**
+     * 通过坐标获取所属板块/行政区
+     */
+    @Override
+    public DataResult<GscopePo> getGscopeByLatLong(GetGscopeByLatLongRequest request){
+        return DataResult.Success(gscopeService.getGscopeByLatLong(request));
+    }
+
 }
