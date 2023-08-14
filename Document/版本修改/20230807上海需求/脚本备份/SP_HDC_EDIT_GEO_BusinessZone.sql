@@ -1,12 +1,13 @@
 USE [HDC_MAX]
 GO
 
-/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_GEO_BusinessZone]    Script Date: 2023/8/9 10:44:48 ******/
+/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_GEO_BusinessZone]    Script Date: 2023/8/14 14:26:35 ******/
 SET ANSI_NULLS ON
 GO
 
 SET QUOTED_IDENTIFIER ON
 GO
+
 
 
 
@@ -64,6 +65,13 @@ BEGIN
 			SELECT @ZoneID,NEWID(),
 			(SELECT ISNULL(MAX([AplusZoneID]),0)+1 FROM  [dbo].[ORM_BusinessZoneID])
 
+
+			EXEC [dbo].[SP_HDC_EDIT_GEO_MapPoints]
+               @OperationType = 'ADD',
+               @ZoneID = @ZoneID,
+			   @GscopeID = 0,
+			   @StreetID = 0,
+               @MapPoints = @MapPoints 
 		COMMIT TRAN
 
 	END
@@ -92,8 +100,17 @@ BEGIN
 		    FROM [dbo].[EST_Estate] A WITH(NOLOCK)
 		    INNER JOIN [dbo].[GEO_BusinessZone] B WITH(NOLOCK)
 		    ON A.[ZoneID]=B.[ZoneID]
-		    WHERE A.[BusinessDistrictID]<>B.[BusinessDistrictID][]
-[]
+		    WHERE A.[BusinessDistrictID]<>B.[BusinessDistrictID]
+
+
+			DECLARE @UpdateZoneID int
+			SET @UpdateZoneID=(SELECT TOP 1 ID FROM @ZoneIDs)
+			EXEC [dbo].[SP_HDC_EDIT_GEO_MapPoints]
+               @OperationType = 'ADD',
+               @ZoneID = @UpdateZoneID,
+			   @GscopeID = 0,
+			   @StreetID = 0,
+               @MapPoints = @MapPoints 
 	END
 
 	IF @OperationType='DELETE' AND (SELECT COUNT(*) FROM @ZoneIDs)>0 --É¾³ý
@@ -110,6 +127,7 @@ BEGIN
 			ON A.ZoneID=B.ID
 	END
 END
+
 
 
 

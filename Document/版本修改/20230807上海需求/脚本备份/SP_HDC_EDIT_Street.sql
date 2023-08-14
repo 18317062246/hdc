@@ -1,12 +1,13 @@
 USE [HDC_MAX]
 GO
 
-/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_Street]    Script Date: 2023/8/9 16:42:06 ******/
+/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_Street]    Script Date: 2023/8/14 14:43:44 ******/
 SET ANSI_NULLS ON
 GO
 
 SET QUOTED_IDENTIFIER ON
 GO
+
 
 
 
@@ -38,7 +39,16 @@ BEGIN
 			@CityID,@DistrictID, @StreetName, [dbo].[F_GetFullPY](@StreetName), @Sequence,@MapPoints, @IsDelete, @CreateUserNo, @CreateUserName,GETDATE(), 
 			@UpdateUserNo, @UpdateUserName,  GETDATE()
 			) 
-			 
+			
+			DECLARE @StreetID INT
+			SET @StreetID=(SELECT SCOPE_IDENTITY())
+			 --更新围栏坐标
+			EXEC [dbo].[SP_HDC_EDIT_GEO_MapPoints]
+                  @OperationType = 'ADD',
+                  @ZoneID = 0,
+                  @GscopeID = 0,
+                  @StreetID = @StreetID,
+                  @MapPoints = @MapPoints
 		COMMIT TRAN
 
 	END
@@ -62,6 +72,17 @@ BEGIN
 			[dbo].[GEO_Street] A
 			JOIN @StreetIDs B ON A.StreetID=B.ID
 
+			DECLARE @UpdateStreetID int
+			SET @UpdateStreetID=(SELECT TOP 1 ID FROM @StreetIDs)
+			
+			 --更新围栏坐标
+			EXEC [dbo].[SP_HDC_EDIT_GEO_MapPoints]
+                  @OperationType = 'ADD',
+                  @ZoneID = 0,
+                  @GscopeID = 0,
+                  @StreetID = @UpdateStreetID,
+                  @MapPoints = @MapPoints
+
 		COMMIT TRAN
 
 	END
@@ -81,6 +102,7 @@ BEGIN
 		COMMIT TRAN
 	END
 END
+
 
 
 GO
