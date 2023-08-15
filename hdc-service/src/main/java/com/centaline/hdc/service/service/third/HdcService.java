@@ -251,6 +251,7 @@ public class HdcService {
         List<Long> houseTypeImgIdList = houseDao.getBatchId(StringConstants.HOUSE_Type_Image, request.getKeyPaths().size());
         int index = 0;
         List<HouseTypeAPlusImgPo> addHouseTypeAPlusImgList = new ArrayList<>();
+        List<String> aplusHouseTypeImgKeys=new ArrayList<>();
         for (HdcAddHouseTypeImgKeyPathRequest pathRequest : request.getKeyPaths()) {
             HouseTypeImgPo poTemp = new HouseTypeImgPo();
             BeanUtils.copyProperties(po, poTemp);
@@ -261,18 +262,28 @@ public class HdcService {
             houseTypeAPlusImgPo.setHouseTypeImgID(houseTypeImgIdList.get(index));
             houseTypeAPlusImgPo.setAPlusHouseTypeImgKeyID(pathRequest.getAPlusHouseTypeImgKeyID());
             addHouseTypeAPlusImgList.add(houseTypeAPlusImgPo);
+            aplusHouseTypeImgKeys.add(pathRequest.getAPlusHouseTypeImgKeyID());
             index++;
         }
 
         if (poList.size() == 1) {
             //删除历史户型图
             houseDao.updateHouseTypeImageForAPlus(poList.get(0).getHouseTypePrimary());
+            //获取aplusHouseTypeImgKey存在的数据
+            List<Long> aplusHouseTypeImgKeyList = houseDao.getHouseTypeImgIDByAplusHouseTypeImgKey(aplusHouseTypeImgKeys);
+            if(!CollectionUtils.isEmpty(aplusHouseTypeImgKeyList)) {
+                houseDao.deleteAPlusHouseTypeImg(aplusHouseTypeImgKeyList);
+                List<Long> houseIds = houseDao.getHouseIdByAplusHouseTypeImgKey(aplusHouseTypeImgKeyList);
+                if (!CollectionUtils.isEmpty(houseIds)) {
+                    houseDao.deleteAPlusHouseTypeImgByHouseIds(houseIds);
+                }
+            }
         }
         //添加户型图
         houseDao.addHouseTypeImageForAPlus(poList);
-
         //单张修改关系 ，多张不修改
         if (poList.size() == 1) {
+
             //添加符合条件的房间关系
             //house集合
             List<Long> canUpdateHouseIds = housePoList.stream().map(x -> x.getHouseID()).collect(Collectors.toList());

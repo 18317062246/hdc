@@ -70,6 +70,7 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     public HousePo getById(Long aLong) {
         return houseMapper.getById(aLong);
     }
+
     public List<HousePo> getByIds(List<Long> aLong) {
         return houseMapper.getByIds(aLong);
     }
@@ -279,18 +280,49 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
 
 
     /**
-     *  根据栋座ID 获取房间名称
+     * 根据栋座ID 获取房间名称
      */
-    public  List<SimpleHousePo> getSimpleHouseByBuildingId(Long buildingId) {
+    public List<SimpleHousePo> getSimpleHouseByBuildingId(Long buildingId) {
         return houseMapper.getSimpleHouseByBuildingId(buildingId);
     }
 
 
     /**
-     *  批量修改房间号
+     * 批量修改房间号
      */
-    public  Integer batchUpdateHouseRoomNo(List<SimpleHousePo> poList){
+    public Integer batchUpdateHouseRoomNo(List<SimpleHousePo> poList) {
         AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
-        return houseMapper.batchUpdateHouseRoomNo(poList,authorizedUserPo.getUserNo(),authorizedUserPo.getUserName());
+        return houseMapper.batchUpdateHouseRoomNo(poList, authorizedUserPo.getUserNo(), authorizedUserPo.getUserName());
     }
+
+
+    /**
+     * 根据 AplusHouseTypeImgKeyID 获取房间号
+     */
+    public List<Long> getHouseTypeImgIDByAplusHouseTypeImgKey(List<String> imgKeys) {
+        return houseMapper.getHouseTypeImgIDByAplusHouseTypeImgKey(imgKeys);
+    }
+
+    /**
+     * 根据 AplusHouseTypeImgKeyID 删除户型图相关关系
+     */
+    public Integer deleteAPlusHouseTypeImg(List<Long> houseImgIds) {
+        return houseMapper.deleteAPlusHouseTypeImg(houseImgIds);
+    }
+
+    /**
+     * 获取HouseID 根据 HouseTypeImgKeyID
+     */
+    public List<Long> getHouseIdByAplusHouseTypeImgKey(List<Long> houseImgKeys) {
+        return houseMapper.getHouseIdByAplusHouseTypeImgKey(houseImgKeys);
+    }
+
+    /**
+     * /**
+     * 获取获取HouseID 删除关系
+     */
+    public Integer deleteAPlusHouseTypeImgByHouseIds(List<Long> houseIds) {
+        return houseMapper.deleteAPlusHouseTypeImgByHouseIds(houseIds);
+    }
+
 }

@@ -69,12 +69,12 @@ public class APlusController {
     @RequestMapping("/addHouseTypeImgBySurvey")
     public void addHouseTypeImgBySurvey() {
         HdcAddHouseTypeImgBySurveyRequest reguest = new HdcAddHouseTypeImgBySurveyRequest();
-        reguest.setHouseKeyId("9FDC134F-B439-4378-B726-B5284DE073E2");
+        reguest.setHouseKeyId("F1993CA9-4C68-CBAC-F5A9-08D7D7A7DD19");
         List<HdcAddHouseTypeImgKeyPathRequest> keyPathRequest=new ArrayList<>();
         HdcAddHouseTypeImgKeyPathRequest pathRequest=new HdcAddHouseTypeImgKeyPathRequest();
         pathRequest=new HdcAddHouseTypeImgKeyPathRequest();
         pathRequest.setImgPath("http://szstatic.centaline.com.cn/Images/20180116/064238_4fb03d84-1a0f-4b9b-a48b-d9f99024158d.jpg");
-        pathRequest.setAPlusHouseTypeImgKeyID("1F42B037-9408-44F3-92CB-024CD5238288");
+        pathRequest.setAPlusHouseTypeImgKeyID("8CD63C76-9A38-4DFA-8A5E-2930B8B2FDD6");
         keyPathRequest.add(pathRequest);
         reguest.setKeyPaths(keyPathRequest);
         reguest.setRoomNumber(7);
