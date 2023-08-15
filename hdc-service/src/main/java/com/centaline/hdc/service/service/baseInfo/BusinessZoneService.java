@@ -1,6 +1,8 @@
 package com.centaline.hdc.service.service.baseInfo;
 
 import com.centaline.hdc.entity.dto.request.businessZone.*;
+import com.centaline.hdc.entity.dto.request.gscope.GetGscopeByLatLongRequest;
+import com.centaline.hdc.entity.po.baseInfo.GscopePo;
 import com.centaline.hdc.service.config.ServiceAppConfig;
 import com.centaline.hdc.service.dao.baseInfo.BusinessZoneDao;
 import com.centaline.hdc.service.dao.baseInfo.StreetDao;

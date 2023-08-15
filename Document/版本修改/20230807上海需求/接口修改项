@@ -136,7 +136,11 @@ searchEstate
 
 新增/编辑楼盘框架
 2、增加经纬度，自动识别片区，板块
-    todo
+      经纬度获取片区
+      businessZoneService.getBusinessZoneByLatLong(GetBusinessZoneByLatLongRequest request)
+      经纬度获取板块
+      GscopeDubboService.getGscopeByLatLong(GetGscopeByLatLongRequest request)
+
 3、详细地址：允许添加多个地址，并进行楼盘内判重，重复的不可以再次新增
      DataResult<Boolean>  result1= iEstateDubboService.existEstateAddress("石厦北一街7号");
 4、增加豪宅盘
