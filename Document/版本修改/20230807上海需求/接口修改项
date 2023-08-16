@@ -51,8 +51,8 @@ addBusinessZone updateBusinessZone getBusinessZoneById searchBusinessZone
 板块详情返回 mapPoints 地图围栏坐标
 
 街道相关操作
-    @DubboReference(interfaceClass = IEstateDubboService.class, registry = Constants.DUBBO_HDC)
-    private IEstateDubboService iEstateDubboService;
+    @DubboReference(interfaceClass = IStreetDubboService.class, registry = Constants.DUBBO_HDC)
+    private IStreetDubboService iStreetDubboService;
 楼盘管理
 searchEstate
    修改注释
