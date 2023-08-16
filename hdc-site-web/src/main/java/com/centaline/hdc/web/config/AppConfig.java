@@ -37,5 +37,11 @@ public class AppConfig {
     public Boolean getShangHai() {
         return this.cityInfoName.equals("sh");
     }
+    /**
+     * 是否是深圳
+     * */
+    public Boolean getShenZhen() {
+        return this.cityInfoName.equals("sz");
+    }
 
 }

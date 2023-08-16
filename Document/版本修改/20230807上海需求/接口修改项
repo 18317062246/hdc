@@ -10,11 +10,16 @@
      *  上海 住宅战区改名为城区,住宅片区改名为片区
      *  上海调整栋座地址为下拉必填选项
      *  上海城区隐藏房源类型
+     AppConfig新增
      * */
          /**
          * 是否是上海
          * */
         public Boolean getShangHai()
+        /**
+         * 是否是深圳
+         * */
+        public Boolean getShenZhen()
 
  addEstate      editEstate getEstate
  新增
