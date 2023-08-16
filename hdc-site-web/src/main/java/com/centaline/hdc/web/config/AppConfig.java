@@ -34,13 +34,13 @@ public class AppConfig {
     /**
      * 是否是上海
      * */
-    public Boolean getShangHai() {
+    public Boolean isShangHai() {
         return this.cityInfoName.equals("sh");
     }
     /**
      * 是否是深圳
      * */
-    public Boolean getShenZhen() {
+    public Boolean isShenZhen() {
         return this.cityInfoName.equals("sz");
     }
 

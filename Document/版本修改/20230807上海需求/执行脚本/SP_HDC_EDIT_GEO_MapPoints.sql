@@ -1,12 +1,14 @@
 USE [HDC_MAX]
 GO
 
-/****** Object:  StoredProcedure [dbo].[SP_EDIT_GEO_MapPoints]    Script Date: 2023/8/14 14:35:11 ******/
+/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_GEO_MapPoints]    Script Date: 2023/8/16 10:38:38 ******/
 SET ANSI_NULLS ON
 GO
 
 SET QUOTED_IDENTIFIER ON
-GO 
+GO
+
+
   
 
 CREATE PROC [dbo].[SP_HDC_EDIT_GEO_MapPoints]
@@ -33,7 +35,7 @@ BEGIN
 		BEGIN
 			DELETE FROM [dbo].[GEO_MapPoints] WHERE GscopeID=@GscopeID
 			UPDATE [dbo].[GEO_Gscope] SET [MapPoints]=@MapPoints WHERE GscopeID=@GscopeID
-			INSERT [dbo].[GEO_MapPoints]([ZoneID],[Longitudes],[Latitudes])
+			INSERT [dbo].[GEO_MapPoints](GscopeID,[Longitudes],[Latitudes])
 			SELECT @GscopeID,CONVERT(FLOAT,LEFT(ITEMS,CHARINDEX(',',ITEMS)-1)),
 			CONVERT(FLOAT,RIGHT(ITEMS,LEN(ITEMS)-CHARINDEX(',',ITEMS))) FROM dbo.F_Split(@MapPoints,';') 
 		END
@@ -49,6 +51,8 @@ BEGIN
 
 	 END
 END
+
+
 
 
 

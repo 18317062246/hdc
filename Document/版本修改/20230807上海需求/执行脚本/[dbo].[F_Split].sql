@@ -1,7 +1,7 @@
 USE [HDC_MAX]
 GO
 
-/****** Object:  UserDefinedFunction [dbo].[F_Split]    Script Date: 2023/8/14 14:33:05 ******/
+/****** Object:  UserDefinedFunction [dbo].[F_Split]    Script Date: 2023/8/16 10:29:52 ******/
 SET ANSI_NULLS ON
 GO
 

@@ -1,7 +1,7 @@
 USE [HDC_MAX]
 GO
 
-/****** Object:  View [dbo].[V_HDC_EST_Estate]    Script Date: 2023/8/11 17:41:31 ******/
+/****** Object:  View [dbo].[V_HDC_EST_Estate]    Script Date: 2023/8/16 10:41:34 ******/
 SET ANSI_NULLS ON
 GO
 

@@ -1,12 +1,13 @@
 USE [HDC_MAX]
 GO
 
-/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_GEO_Gscope]    Script Date: 2023/8/14 13:41:05 ******/
+/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_GEO_Gscope]    Script Date: 2023/8/16 10:36:12 ******/
 SET ANSI_NULLS ON
 GO
 
 SET QUOTED_IDENTIFIER ON
 GO
+
 
 
 
@@ -141,5 +142,7 @@ END
 
 
 
+
 GO
+
 

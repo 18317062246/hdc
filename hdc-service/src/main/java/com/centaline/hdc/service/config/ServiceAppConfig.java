@@ -22,10 +22,10 @@ public class ServiceAppConfig {
     @Value("${hdc.server.enumitem.businesstype}")
     public Integer businessTypeEnumId;
 
-    public Boolean getShangHai() {
+    public Boolean isShangHai() {
         return this.cityShortEname.equals("sh");
     }
-    public Boolean getShenZhen() {
+    public Boolean isShenZhen() {
         return this.cityShortEname.equals("sz");
     }
 }

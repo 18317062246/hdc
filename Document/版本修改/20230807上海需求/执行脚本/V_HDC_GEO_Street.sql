@@ -1,12 +1,13 @@
 USE [HDC_MAX]
 GO
 
-/****** Object:  View [dbo].[V_HDC_GEO_Street]    Script Date: 2023/8/9 13:14:48 ******/
+/****** Object:  View [dbo].[V_HDC_GEO_Street]    Script Date: 2023/8/16 10:43:17 ******/
 SET ANSI_NULLS ON
 GO
 
 SET QUOTED_IDENTIFIER ON
 GO
+
 
 ALTER VIEW [dbo].[V_HDC_GEO_Street] 
 AS 
@@ -29,6 +30,7 @@ S.IsDelete
 FROM [dbo].[GEO_Street] S WITH(NOLOCK)
 LEFT JOIN [dbo].[GEO_District] D WITH(NOLOCK) on S.DistrictID = D.DistrictID
 WHERE S.IsDelete = 0
+
 GO
 
 

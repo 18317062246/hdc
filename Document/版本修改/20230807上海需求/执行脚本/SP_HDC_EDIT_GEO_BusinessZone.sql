@@ -1,12 +1,13 @@
 USE [HDC_MAX]
 GO
 
-/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_GEO_BusinessZone]    Script Date: 2023/8/14 14:26:35 ******/
+/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_GEO_BusinessZone]    Script Date: 2023/8/16 10:35:42 ******/
 SET ANSI_NULLS ON
 GO
 
 SET QUOTED_IDENTIFIER ON
 GO
+
 
 
 
@@ -127,6 +128,7 @@ BEGIN
 			ON A.ZoneID=B.ID
 	END
 END
+
 
 
 
