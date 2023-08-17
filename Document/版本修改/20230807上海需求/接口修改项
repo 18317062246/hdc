@@ -110,10 +110,12 @@ searchEstate
 4、楼盘名称，产证名称支持拼音首字母查询
     已支持
 6、搜索大盘，展示大盘关联楼盘结果
+
     /**
-     * 父盘ID
+     * 大盘楼盘名称
      **/
-    public Integer parentEstateID;
+    public String bigEstateName;
+
 7、增加类别搜索，支持一手。二手楼盘
     /**
      * 楼盘类别 一手：2 二手：3

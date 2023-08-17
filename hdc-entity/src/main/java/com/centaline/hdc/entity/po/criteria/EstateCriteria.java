@@ -94,6 +94,10 @@ public class EstateCriteria extends  BaseCriteria implements Serializable {
      * 楼盘名称
      **/
     public String estateName;
+    /**
+     * 大盘楼盘名称
+     **/
+    public String bigEstateName;
 
     /**
      * 楼盘产证名
