@@ -17,10 +17,11 @@ RUN curl -SL ${INSTALL_URL} -o pinpoint-agent.tar.gz \
 
 ENV APP_ID ""
 ENV APOLLO_META ""
+ENV APOLLO_ACCESSKEY_SECRET  ""
 ENV APP_PORT 0
 ENV JAVA_OPTS ""
 ENV JMX_OPTS ""
 ENV APPLICATIONNAME ""
 ENV AGENTID ""
 ENV DUBBO_PORT 0
-ENTRYPOINT ["sh","-c","java $JAVA_OPTS $JMX_OPTS -Dpinpoint.applicationName=${APPLICATIONNAME} -Dpinpoint.container -Dpinpoint.agentId=${AGENTID} -Djava.security.egd=file:/dev/./urandom -jar /hdc-service.jar --apollo.meta=${APOLLO_META} --apollo.bootstrap.enabled=true --app.id=${APP_ID} --server.port=${APP_PORT} --dubbo.protocol.port=${DUBBO_PORT}"]
+ENTRYPOINT ["sh","-c","java $JAVA_OPTS $JMX_OPTS -Dpinpoint.applicationName=${APPLICATIONNAME} -Dpinpoint.container -Dpinpoint.agentId=${AGENTID} -Djava.security.egd=file:/dev/./urandom -jar /hdc-service.jar --apollo.meta=${APOLLO_META}  --apollo.accesskey.secret=${APOLLO_ACCESSKEY_SECRET} --apollo.bootstrap.enabled=true --app.id=${APP_ID} --server.port=${APP_PORT} --dubbo.protocol.port=${DUBBO_PORT}"]
