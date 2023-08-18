@@ -7,5 +7,5 @@ ENV JMX_OPTS ""
 ENV APOLLO_META ""
 ENV APP_PORT 0
 ENV APP_ID ""
-ENV APOLLO_ACCESSKEY_SECRET  ""
+ENV APOLLO_ACCESSKEY_SECRET ""
 ENTRYPOINT ["sh","-c","java $JAVA_OPTS $JMX_OPTS -Djava.security.egd=file:/dev/./urandom -jar /hdc-site-web.jar --apollo.meta=${APOLLO_META} --apollo.bootstrap.enabled=true --app.id=${APP_ID} --apollo.accesskey.secret=${APOLLO_ACCESSKEY_SECRET} --server.port=${APP_PORT}"]
