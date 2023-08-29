@@ -1,16 +1,72 @@
 
 --初始化地址信息
 
+
+select
+A.EstateID,
+EA.EstateAlias1,
+EA.EstateAlias2,
+EA.EstateAlias3,
+EA.EstateAlias4,
+EA.EstateAlias5,
+EA.EstateAlias6,
+EA.EstateAlias7,
+EA.EstateAlias8,
+EA.EstateAlias9,
+EA.EstateAlias10
+into Estate_DetailAddress_Temp
+from [dbo].[EST_Estate]  A
+OUTER APPLY [dbo].[EstateAliasSplit](A.[DetailAddress],',') EA
+where len( EA.EstateAlias1 )>0
+
+
+
+insert into Estate_DetailAddress_Temp([EstateID],[EstateAlias1])
+
+SELECT [EstateID],[EstateAlias2] FROM Estate_DetailAddress_Temp WHERE len([EstateAlias2])>0
+UNION
+SELECT [EstateID],[EstateAlias3] FROM Estate_DetailAddress_Temp WHERE len([EstateAlias3])>0
+UNION
+SELECT [EstateID],[EstateAlias4] FROM Estate_DetailAddress_Temp WHERE len([EstateAlias4])>0
+UNION
+SELECT [EstateID],[EstateAlias5] FROM Estate_DetailAddress_Temp WHERE len([EstateAlias5])>0
+UNION
+SELECT [EstateID],[EstateAlias6] FROM Estate_DetailAddress_Temp WHERE len([EstateAlias6])>0
+UNION
+SELECT [EstateID],[EstateAlias7] FROM Estate_DetailAddress_Temp WHERE len([EstateAlias7])>0
+UNION
+SELECT [EstateID],[EstateAlias8] FROM Estate_DetailAddress_Temp WHERE len([EstateAlias8])>0
+UNION
+SELECT [EstateID],[EstateAlias9] FROM Estate_DetailAddress_Temp WHERE len([EstateAlias9])>0
+UNION
+SELECT [EstateID],[EstateAlias10] FROM Estate_DetailAddress_Temp WHERE len([EstateAlias10])>0
+
+
+
 truncate table [dbo].[EST_EstateAddress]
 
 insert into [dbo].[EST_EstateAddress]( [Address],[IsDelete],[CreateTime],[UpdateTime])
-select  DetailAddress,0,getdate(),getdate()  from [dbo].[EST_Estate] where [IsDelete]=0 and len(DetailAddress)>0 GROUP BY DetailAddress
+select  [EstateAlias1],0,getdate(),getdate()  from Estate_DetailAddress_Temp where   len([EstateAlias1])>0 GROUP BY [EstateAlias1]
 
 truncate table [dbo].[ORM_EstateAddress]
+
 insert into [dbo].[ORM_EstateAddress]([EstateID],[ParentEstateID],[AddressID],[IsDelete],[CreateTime],[UpdateTime])
 SELECT  E.[EstateID],E.[ParentEstateID],AD.[AddressID],0,getdate(),getdate()  from [dbo].[EST_Estate] E
-INNER JOIN [dbo].[EST_EstateAddress] AD ON E.DetailAddress=AD.[Address]
-where E.[IsDelete]=0 and len(E.DetailAddress)>0
+INNER JOIN  [dbo].[Estate_DetailAddress_Temp] AT ON E.EstateID=AT.[EstateID]
+INNER JOIN [dbo].[EST_EstateAddress] AD ON AD.[Address]=AT.[EstateAlias1]
+where E.[IsDelete]=0 and len(AT.[EstateAlias1])>0
+--验证
+SELECT * FROM
+ [dbo].[Estate_DetailAddress_Temp] WHERE LEN([EstateAlias3])>0 AND EstateID IN(
+ SELECT EstateID FROM [dbo].[EST_Estate] WHERE [IsDelete]=0
+ )
+
+
+  SELECT * FROM [dbo].[EST_EstateAddress] WHERE ADDRESSID IN(
+
+
+  SELECT ADDRESSID FROM [dbo].[ORM_EstateAddress] WHERE ESTATEID=10280
+  )
 
 --修改楼盘编辑
 ALTER PROC [dbo].[SP_HDC_EDIT_EST_Estate]
