@@ -12,11 +12,11 @@ public class ShopDistrictCriteria extends BaseCriteria implements Serializable {
 
     public Integer cityID;
     /**
-     * 工商铺片区名字匹配
+     * 商铺片区名字匹配
      */
     public String shopDistrictName;
     /**
-     * 工商铺战区id
+     * 商铺战区id
      */
     public Integer shopDistrictID;
     /**
