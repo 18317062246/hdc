@@ -2,6 +2,7 @@ package com.centaline.hdc.service.mapper;
 
 import com.centaline.hdc.entity.dto.request.estate.GetEstateImgReguest;
 import com.centaline.hdc.entity.po.building.BatchBuildingFloorPo;
+import com.centaline.hdc.entity.po.criteria.EstateAddressCriteria;
 import com.centaline.hdc.entity.po.criteria.EstateCriteria;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
 import com.centaline.hdc.entity.po.estate.*;
@@ -227,4 +228,9 @@ public interface EstateMapper {
      * 获取产权性质
      */
     List<Integer> getPropertyRightByEstateId(Integer estateId);
+
+    /**
+     * 搜索楼盘地址
+     */
+    List<EstateAddressPo> searchEstateAddress(EstateAddressCriteria criteria);
 }

@@ -1,6 +1,7 @@
 package com.centaline.hdc.service.dao.estate;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
+import com.centaline.hdc.entity.po.criteria.*;
 import com.centaline.hdc.entity.po.estate.*;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
@@ -13,10 +14,6 @@ import com.centaline.hdc.entity.dto.ResultCode;
 import com.centaline.hdc.entity.po.building.BatchBuildingFloorPo;
 import com.centaline.hdc.entity.po.building.BuildingPo;
 import com.centaline.hdc.entity.po.building.ORMBuildingID;
-import com.centaline.hdc.entity.po.criteria.BuildingCriteria;
-import com.centaline.hdc.entity.po.criteria.EnumItemCriteria;
-import com.centaline.hdc.entity.po.criteria.EstateCriteria;
-import com.centaline.hdc.entity.po.criteria.HouseCriteria;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
 import com.centaline.hdc.entity.po.house.HousePo;
 import com.centaline.hdc.entity.po.house.HouseTypeImgPo;
@@ -781,5 +778,12 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
      */
     public List<Integer> getPropertyRightByEstateId(Integer estateId) {
         return estateMapper.getPropertyRightByEstateId(estateId);
+    }
+
+    /**
+     * 搜索楼盘地址
+     */
+    public List<EstateAddressPo>  searchEstateAddress(EstateAddressCriteria criteria) {
+        return estateMapper.searchEstateAddress(criteria);
     }
 }

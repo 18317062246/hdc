@@ -514,7 +514,7 @@
         <if test="detailAddressForBig!=null and detailAddressForBig!='' ">
           AND ParentEstateID IN (
             SELECT OE.[EstateID]  FROM [dbo].[ORM_EstateAddress] OE  WITH(NOLOCK)
-            INNER JOIN [dbo].[EST_EstateAddress] OA ON OA.AddressID=OE.AddressID
+            INNER JOIN [dbo].[EST_EstateAddress] OA  WITH(NOLOCK) ON OA.AddressID=OE.AddressID
             WHERE OA.[IsDelete]=0 AND OE.[IsDelete]=0 AND OA.Address  LIKE '%'+ #{detailAddressForBig} + '%'
           )
         </if>
@@ -1216,7 +1216,7 @@
   </select>
   <!--查看地址是否存在-->
   <select id="existEstateAddress" resultType="java.lang.Integer" parameterType="java.lang.String">
-    SELECT COUNT(1) FROM [dbo].[EST_EstateAddress] WHERE [Address]=#{value}
+    SELECT COUNT(1) FROM [dbo].[EST_EstateAddress]  WITH(NOLOCK) WHERE [Address]=#{value}
   </select>
 
   <select id="insertEstateAddress" parameterType="java.lang.String" resultType="java.lang.Integer">
@@ -1234,7 +1234,31 @@
   </select>
 
   <select id="getPropertyRightByEstateId" parameterType="java.lang.Integer" resultType="java.lang.Integer">
-    SELECT [PropertyRight] FROM [dbo].[EST_EstatePropertyRight] WHERE [EstateID]=#{value}
+    SELECT [PropertyRight] FROM [dbo].[EST_EstatePropertyRight]  WITH(NOLOCK) WHERE [EstateID]=#{value}
   </select>
 
+  <!--搜索楼盘地址-->
+  <select id="searchEstateAddress" resultType="com.centaline.hdc.entity.po.estate.EstateAddressPo" parameterType="com.centaline.hdc.entity.po.criteria.EstateAddressCriteria">
+    SELECT
+    <if test="count != null">
+      TOP ${count}
+    </if>
+           OA.ID,OE.[AddressID],OA.[EstateID],OE.[Address] FROM [dbo].[EST_EstateAddress] OE  WITH(NOLOCK)
+    LEFT JOIN [dbo].[ORM_EstateAddress] OA  WITH(NOLOCK) ON OA.AddressID=OE.AddressID
+    WHERE OA.[IsDelete]=0 AND OE.[IsDelete]=0
+    <if test="parentEstateID != null and parentEstateID!=0">
+      AND OA.[EstateID] IN(
+        SELECT [EstateID] FROM  [dbo].[EST_Estate]  WITH(NOLOCK) WHERE [ParentEstateID]=#{parentEstateID}
+      )
+    </if>
+    <if test="estateIds!=null and estateIds.size() >0">
+      AND OA.[EstateID] IN
+      <foreach collection="estateIds" item="item" index="index" open="(" close=")" separator=",">
+        #{item}
+      </foreach>
+    </if>
+    <if test="address != null and address!=''">
+        AND OE.[Address]  LIKE '%'+ #{address} + '%'
+    </if>
+  </select>
 </mapper>

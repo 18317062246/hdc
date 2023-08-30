@@ -1,7 +1,7 @@
 package com.centaline.hdc.service.dubbo.estate;
 
 import com.centaline.hdc.entity.dto.request.estate.*;
-import com.centaline.hdc.entity.dto.response.estate.GetEstateAddressByIdsResponse;
+import com.centaline.hdc.entity.dto.response.estate.SearchEstateAddressResponse;
 import com.centaline.hdc.entity.po.estate.*;
 import com.centaline.hdc.service.handler.VerifyAPlusPermissions;
 import com.github.pagehelper.PageInfo;
@@ -341,15 +341,6 @@ public class EstateDubboService implements IEstateDubboService {
         return DataResult.Success(estateService.getEstateAdvantage(request));
     }
 
-    /**
-     * 获取楼盘地址集合
-     */
-    @Override
-    public DataResult<GetEstateAddressByIdsResponse> getEstateAddressByIds(GetEstateAddressByIdsRequest request) {
-        GetEstateAddressByIdsResponse response = new GetEstateAddressByIdsResponse();
-        response.setEstateAddressPoList(estateService.getEstateAddressByIds(request.getEstateIds()));
-        return DataResult.Success(response);
-    }
 
     /**
      * 查看地址是否存在
@@ -364,8 +355,17 @@ public class EstateDubboService implements IEstateDubboService {
      * 判断子盘是否使用过该地址
      */
     @Override
-    public DataResult<Boolean> checkSubEstateUseAddress(CheckSubEstateUseAddressRequest request)
-    {
+    public DataResult<Boolean> checkSubEstateUseAddress(CheckSubEstateUseAddressRequest request) {
         return DataResult.Success(estateService.checkSubEstateUseAddress(request));
+    }
+
+    /**
+     * 地址筛选下拉
+     */
+    @Override
+    public DataResult<SearchEstateAddressResponse> searchEstateAddress(SearchEstateAddressRequest request) {
+        SearchEstateAddressResponse response = new SearchEstateAddressResponse();
+        response.setEstateAddressPoList(estateService.searchEstateAddress(request));
+        return DataResult.Success(response);
     }
 }

@@ -7,11 +7,11 @@ import com.centaline.hdc.dubbo.impl.estate.IEstateDubboService;
 import com.centaline.hdc.entity.constants.StringConstants;
 import com.centaline.hdc.entity.dto.DataResult;
 import com.centaline.hdc.entity.dto.request.estate.AddEstateRequest;
-import com.centaline.hdc.entity.dto.request.estate.GetEstateAddressByIdsRequest;
+import com.centaline.hdc.entity.dto.request.estate.SearchEstateAddressRequest;
 import com.centaline.hdc.entity.dto.request.street.AddStreetRequest;
 import com.centaline.hdc.entity.dto.response.aplus.AplusDataResult;
 import com.centaline.hdc.entity.dto.response.aplus.NavigationResponse;
-import com.centaline.hdc.entity.dto.response.estate.GetEstateAddressByIdsResponse;
+import com.centaline.hdc.entity.dto.response.estate.SearchEstateAddressResponse;
 import com.centaline.hdc.entity.po.baseInfo.StreetPo;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
 import com.centaline.hdc.entity.po.estate.EstatePo;
@@ -58,9 +58,11 @@ public class EstateController {
         integers.add(3);
         integers.add(4);
         integers.add(5);
-        GetEstateAddressByIdsRequest request=new GetEstateAddressByIdsRequest();
+        SearchEstateAddressRequest request=new SearchEstateAddressRequest();
         request.setEstateIds(integers);
-        DataResult<GetEstateAddressByIdsResponse> result= iEstateDubboService.getEstateAddressByIds(request);
+        request.setAddress("AA");
+        request.setParentEstateID(1);
+        DataResult<SearchEstateAddressResponse> result= iEstateDubboService.searchEstateAddress(request);
         System.out.println("返回结果：" + result);
 
         DataResult<Boolean>  result1= iEstateDubboService.existEstateAddress("石厦北一街7号1");

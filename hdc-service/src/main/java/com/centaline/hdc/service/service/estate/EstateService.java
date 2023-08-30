@@ -2,7 +2,9 @@ package com.centaline.hdc.service.service.estate;
 
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.date.DateUtil;
+import com.centaline.hdc.entity.dto.DataResult;
 import com.centaline.hdc.entity.dto.request.estate.*;
+import com.centaline.hdc.entity.dto.response.estate.SearchEstateAddressResponse;
 import com.centaline.hdc.entity.enums.*;
 import com.centaline.hdc.entity.po.baseInfo.*;
 import com.centaline.hdc.entity.po.criteria.*;
@@ -143,7 +145,7 @@ public class EstateService {
                 || request.getModel().getCityID() == 0) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
-        if(serviceAppConfig.isShenZhen()) {
+        if (serviceAppConfig.isShenZhen()) {
             if (request.getModel().getBusinessDistrictID() == 0 || request.getModel().getShopDistrictID() == 0 ||
                     request.getModel().getShopZoneID() == 0 || request.getModel().getOfficeDistrictID() == 0 ||
                     request.getModel().getOfficeZoneID() == 0) {
@@ -183,7 +185,7 @@ public class EstateService {
             estate.setStreetName(streetPo.getStreetName());
         }
 
-        if(serviceAppConfig.isShenZhen()) {
+        if (serviceAppConfig.isShenZhen()) {
             if (estate.getBusinessDistrictID() != null && estate.getBusinessDistrictID() != 0) {
                 BusinessDistrictPo districtPo = businessDistrictDao.getById(estate.getBusinessDistrictID());
                 if (districtPo == null) {
@@ -1162,13 +1164,13 @@ public class EstateService {
         Integer estateID = newEstate.getEstateID();
 
         BusinessDistrictPo businessDistrictPo = null;
-        if(serviceAppConfig.isShenZhen()) {
+        if (serviceAppConfig.isShenZhen()) {
             if (oldEstate.getBusinessDistrictID() != null && oldEstate.getBusinessDistrictID() != 0) {
                 businessDistrictPo = businessDistrictDao.getById(oldEstate.getBusinessDistrictID());
             }
         }
 
-        if (oldEstate.getDistrictID()!=null && !com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getDistrictID(), newEstate.getDistrictID())) {
+        if (oldEstate.getDistrictID() != null && !com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getDistrictID(), newEstate.getDistrictID())) {
             DistrictPo newdistrict = districtDao.getById(newEstate.getDistrictID());
             if (newdistrict == null) {
                 throw new RuntimeException(ResultCode.DistrictNotFound.getCode().toString());
@@ -1177,7 +1179,7 @@ public class EstateService {
             String districtName = district != null ? district.getDistrictName() : "";
             logDetailBuilder.append(String.format("行政区名称：%s→%s<br/>", districtName, newdistrict.getDistrictName()));
         }
-        if(serviceAppConfig.isShenZhen()) {
+        if (serviceAppConfig.isShenZhen()) {
             if (!com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getBusinessDistrictID(), newEstate.getBusinessDistrictID())) {
                 BusinessDistrictPo newdistrict = null;
                 if (newEstate.getBusinessDistrictID() != null && newEstate.getBusinessDistrictID() != 0) {
@@ -1190,7 +1192,7 @@ public class EstateService {
                 logDetailBuilder.append(String.format("住宅战区(城区)名称：%s→%s<br/>", districtName, newdistrict == null ? "" : newdistrict.getBusinessDistrictName()));
             }
         }
-        if (oldEstate.getZoneID()!=null && !com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getZoneID(), newEstate.getZoneID())) {
+        if (oldEstate.getZoneID() != null && !com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getZoneID(), newEstate.getZoneID())) {
             BusinessZonePo newzone = null;
             if (newEstate.getZoneID() != null && newEstate.getZoneID() != 0) {
                 newzone = zoneDao.getById(newEstate.getZoneID());
@@ -1202,7 +1204,7 @@ public class EstateService {
             String zoneName = zone != null ? zone.getZoneName() : "";
             logDetailBuilder.append(String.format("住宅片区(片区)：%s→%s<br/>", zoneName, newzone == null ? "" : newzone.getZoneName()));
         }
-        if (oldEstate.getGscopeID()!=null && !com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getGscopeID(), newEstate.getGscopeID())) {
+        if (oldEstate.getGscopeID() != null && !com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getGscopeID(), newEstate.getGscopeID())) {
             GscopePo newgscope = gscopeDao.getById(newEstate.getGscopeID());
             if (newgscope == null) {
                 throw new RuntimeException(ResultCode.GscopeNotFound.getCode().toString());
@@ -1211,7 +1213,7 @@ public class EstateService {
             String gscopeName = gscope != null ? gscope.getGscopeName() : "";
             logDetailBuilder.append(String.format("板块：%s→%s<br/>", gscopeName, newgscope.getGscopeName()));
         }
-        if (oldEstate.getStreetID()!=null && !com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getStreetID(), newEstate.getStreetID())) {
+        if (oldEstate.getStreetID() != null && !com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getStreetID(), newEstate.getStreetID())) {
             StreetPo streetPo = null;
             if (newEstate.getStreetID() != null && newEstate.getStreetID() != 0) {
                 streetPo = streetDao.getById(newEstate.getStreetID());
@@ -1224,7 +1226,7 @@ public class EstateService {
             }
         }
         // 工商铺战区
-        if(serviceAppConfig.isShenZhen()) {
+        if (serviceAppConfig.isShenZhen()) {
             if (!com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getShopDistrictID(), newEstate.getShopDistrictID())) {
                 String newName = "";
                 String oldName = "";
@@ -1240,7 +1242,7 @@ public class EstateService {
             }
         }
         // 工商铺片区
-        if(serviceAppConfig.isShenZhen()) {
+        if (serviceAppConfig.isShenZhen()) {
             if (!com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getShopZoneID(), newEstate.getShopZoneID())) {
                 String newName = "";
                 String oldName = "";
@@ -1256,7 +1258,7 @@ public class EstateService {
             }
         }
         // 写字楼战区
-        if(serviceAppConfig.isShenZhen()) {
+        if (serviceAppConfig.isShenZhen()) {
             if (!com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getOfficeDistrictID(), newEstate.getOfficeDistrictID())) {
                 String newName = "";
                 String oldName = "";
@@ -1273,7 +1275,7 @@ public class EstateService {
         }
 
         // 写字楼片区
-        if(serviceAppConfig.isShenZhen()) {
+        if (serviceAppConfig.isShenZhen()) {
             if (!com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getOfficeZoneID(), newEstate.getOfficeZoneID())) {
                 String newName = "";
                 String oldName = "";
@@ -1448,5 +1450,17 @@ public class EstateService {
             }
         }
         return false;
+    }
+
+    /**
+     * 搜索楼盘地址
+     */
+    public List<EstateAddressPo> searchEstateAddress(SearchEstateAddressRequest request) {
+        if (request.count==null || request.count == 0) {
+            request.count = 10;
+        }
+        EstateAddressCriteria criteria = new EstateAddressCriteria();
+        BeanUtils.copyProperties(request, criteria);
+        return estateDao.searchEstateAddress(criteria);
     }
 }
