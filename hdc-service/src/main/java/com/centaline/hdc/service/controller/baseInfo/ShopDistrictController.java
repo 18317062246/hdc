@@ -19,18 +19,18 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import java.util.List;
 
 /**
- * 工商铺战区
+ * 商铺战区
  * */
 @Slf4j
 @Controller
 @RequestMapping("shopDistrict")
-@Api(tags = "工商铺战区")
+@Api(tags = "商铺战区")
 public class ShopDistrictController {
 
     @Autowired
     private ShopDistrictService shopDistrictService;
 
-    @ApiOperation(value = "添加工商铺战区")
+    @ApiOperation(value = "添加商铺战区")
     @PostMapping("addShopDistrict")
     @ResponseBody
     @VerifyAPlusPermissions(code = "hdc.sys-dictionary.shop-district.edit")
@@ -38,7 +38,7 @@ public class ShopDistrictController {
         return DataResult.Success(shopDistrictService.addShopDistrict(request));
     }
 
-    @ApiOperation(value = "更新工商铺战区")
+    @ApiOperation(value = "更新商铺战区")
     @PostMapping("updateShopDistrict")
     @ResponseBody
     @VerifyAPlusPermissions(code = "hdc.sys-dictionary.shop-district.edit")
@@ -46,7 +46,7 @@ public class ShopDistrictController {
         return DataResult.Success(shopDistrictService.updateShopDistrict(request));
     }
 
-    @ApiOperation(value = "根据id更新工商铺战区")
+    @ApiOperation(value = "根据id更新商铺战区")
     @PostMapping("deleteShopDistrict")
     @ResponseBody
     @VerifyAPlusPermissions(code = "hdc.sys-dictionary.shop-district.edit")
@@ -55,28 +55,28 @@ public class ShopDistrictController {
     }
 
 
-    @ApiOperation(value = "检查工商铺战区名字是否存在")
+    @ApiOperation(value = "检查商铺战区名字是否存在")
     @PostMapping("checkShopDistrictName")
     @ResponseBody
     public DataResult<Boolean> checkShopDistrictName(@RequestBody CheckShopDistrictNameRequest request) {
         return DataResult.Success(shopDistrictService.checkShopDistrictName(request));
     }
 
-    @ApiOperation(value = "获取所有工商铺战区")
+    @ApiOperation(value = "获取所有商铺战区")
     @PostMapping("getAllShopDistrict")
     @ResponseBody
     public DataResult<List<ShopDistrictPo>> getAllShopDistrict(@RequestBody GetAllShopDistrictRequest request) {
         return DataResult.Success(shopDistrictService.getAllShopDistrict(request));
     }
 
-    @ApiOperation(value = "搜索所有工商铺战区")
+    @ApiOperation(value = "搜索所有商铺战区")
     @PostMapping("searchShopDistrict")
     @ResponseBody
     public DataResult<PageInfo<ShopDistrictPo>> searchShopDistrict(@RequestBody SearchShopDistrictRequest request) {
         return DataResult.Success(shopDistrictService.searchShopDistrict(request));
     }
 
-    @ApiOperation(value = "根据id查询工商铺战区")
+    @ApiOperation(value = "根据id查询商铺战区")
     @PostMapping("getShopDistrictById")
     @ResponseBody
     public DataResult<ShopDistrictPo> getShopDistrictById(@RequestBody GetShopDistrictByIdRequest request) {

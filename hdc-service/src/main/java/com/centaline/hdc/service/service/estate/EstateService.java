@@ -1161,7 +1161,7 @@ public class EstateService {
                 ShopDistrictPo oldPo = shopDistrictDao.getById(oldEstate.getShopDistrictID());
                 oldName =oldPo==null?"": oldPo.getShopDistrictName();
             }
-            logDetailBuilder.append(String.format("工商铺战区：%s→%s<br/>", oldName, newName));
+            logDetailBuilder.append(String.format("商铺战区：%s→%s<br/>", oldName, newName));
         }
         // 工商铺片区
         if (!com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getShopZoneID(), newEstate.getShopZoneID())) {
@@ -1175,7 +1175,7 @@ public class EstateService {
                 ShopZonePo oldPo = shopZoneDao.getById(oldEstate.getShopZoneID());
                 oldName =oldPo==null?"": oldPo.getShopZoneName();
             }
-            logDetailBuilder.append(String.format("工商铺片区：%s→%s<br/>", oldName, newName));
+            logDetailBuilder.append(String.format("商铺片区：%s→%s<br/>", oldName, newName));
         }
         // 写字楼战区
         if (!com.centaline.hdc.utils.ObjectUtils.comapreInteger(oldEstate.getOfficeDistrictID(), newEstate.getOfficeDistrictID())) {

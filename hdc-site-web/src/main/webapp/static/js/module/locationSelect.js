@@ -277,7 +277,7 @@ function LocationSelect2(isListPage) {
         }
         var request = {"pageIndex": 1, "pageSize": 200, "cityID": parseInt(cityID)};
         ajaxPagingResult($, "/dictionarymanage/shopDistrict/searchShopDistrict", request, function (data) {
-            $(shopDistrictObj).html("<option value=''>工商铺战区</opton>");
+            $(shopDistrictObj).html("<option value=''>商铺战区</opton>");
             $(data.result.list).each(function (i, e) {
                 $(shopDistrictObj).append("<option value='" + e.shopDistrictID + "'>" + e.shopDistrictName + "</option>");
             });
@@ -353,7 +353,7 @@ function LocationSelect2(isListPage) {
         }
         var request = {"shopDistrictID": parseInt(shopDistrictID)};
         ajaxPagingResult($, "/dictionarymanage/shopZone/searchShopZone", request, function (data) {
-            $(shopZoneObj).html("<option value=''>工商铺片区</opton>");
+            $(shopZoneObj).html("<option value=''>商铺片区</opton>");
             $(data.result).each(function (i, e) {
                 $(shopZoneObj).append("<option value='" + e.shopZoneID + "'>" + e.shopZoneName + "</option>");
             });
