@@ -33,8 +33,9 @@
 请输入需要添加的地址点击提交，验证输入地址是否存在 true  提示楼盘地址已存在 不能执行添加
      DataResult<Boolean>  result1= iEstateDubboService.existEstateAddress("石厦北一街7号");
 
-检索楼盘地址地址
+检索楼盘地址
         SearchEstateAddressRequest request=new SearchEstateAddressRequest();
+        request.count=10
         request.setEstateIds(integers);
         request.setAddress("AA");
         request.setParentEstateID(1);
