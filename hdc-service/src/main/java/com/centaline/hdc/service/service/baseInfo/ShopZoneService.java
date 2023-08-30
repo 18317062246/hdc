@@ -43,7 +43,7 @@ public class ShopZoneService {
 
         ShopZonePo result = shopZoneDao.insert(request.getModel());
 
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.ShopZone, OpertionTypeEnum.Add, String.format("新增工商铺片区：%s", request.getModel().getShopZoneName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.ShopZone, OpertionTypeEnum.Add, String.format("新增商铺片区：%s", request.getModel().getShopZoneName()));
 
         return result.shopZoneID;
     }
@@ -73,14 +73,14 @@ public class ShopZoneService {
 
         StringBuilder operationLogContent = new StringBuilder();
         if (!Objects.equals(shopZone.getShopZoneName(), shopZoneInDb.getShopZoneName())) {
-            operationLogContent.append("工商铺片区名称：" + shopZoneInDb.getShopZoneName() + "→" + shopZone.getShopZoneName()+ "<br/>");
+            operationLogContent.append("商铺片区名称：" + shopZoneInDb.getShopZoneName() + "→" + shopZone.getShopZoneName()+ "<br/>");
         }
         if (!shopZone.getShopDistrictID().equals(shopZoneInDb.getShopDistrictID())) {
             // 单独修改战区时加上片区名称
             if(StringUtils.isBlank(operationLogContent.toString())){
-                operationLogContent.append("工商铺片区:" + shopZoneInDb.getShopDistrictName() +"<br/>");
+                operationLogContent.append("商铺片区:" + shopZoneInDb.getShopDistrictName() +"<br/>");
             }
-            operationLogContent.append("工商铺战区：" + shopZoneInDb.getShopDistrictName() + "→" + shopZone.getShopDistrictName() );
+            operationLogContent.append("商铺战区：" + shopZoneInDb.getShopDistrictName() + "→" + shopZone.getShopDistrictName() );
         }
         if (operationLogContent.toString().length() > 0) {
             operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.ShopZone, OpertionTypeEnum.Change, operationLogContent.toString());
@@ -137,7 +137,7 @@ public class ShopZoneService {
             throw new RuntimeException(ResultCode.ShopZoneNotDelete.getCode().toString(), throwable);
         }
         Integer result = shopZoneDao.markForDelete(request.getShopZoneId());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.ShopZone, OpertionTypeEnum.Delete, String.format("删除工商铺片区：%s", shopZone.getShopZoneName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.ShopZone, OpertionTypeEnum.Delete, String.format("删除商铺片区：%s", shopZone.getShopZoneName()));
         return result;
     }
 

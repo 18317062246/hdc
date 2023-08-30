@@ -35,10 +35,10 @@
                                 <el-tab-pane label="写字楼片区" name="officeZone">
                                     <jsp:include page="../dictionaryManage/officeZone.jsp"/>
                                 </el-tab-pane>
-                                <el-tab-pane label="工商铺战区" name="shopDistrict">
+                                <el-tab-pane label="商铺战区" name="shopDistrict">
                                     <jsp:include page="../dictionaryManage/shopDistrict.jsp"/>
                                 </el-tab-pane>
-                                <el-tab-pane label="工商铺片区" name="shopZone">
+                                <el-tab-pane label="商铺片区" name="shopZone">
                                     <jsp:include page="../dictionaryManage/shopZone.jsp"/>
                                 </el-tab-pane>
                                 <el-tab-pane label="行政区" name="district">
@@ -351,7 +351,7 @@
                 },
                 shopDistrictCheck: {
                     shopDistrictName: [
-                        { required: true, message: '请输入工商铺战区', trigger: 'blur' }
+                        { required: true, message: '请输入商铺战区', trigger: 'blur' }
                     ],
                     sequence: [
                         { required: true, message: '请输入显示排序', trigger: 'blur' }
@@ -370,10 +370,10 @@
                 },
                 shopZoneCheck: {
                     shopZoneName: [
-                        { required: true, message: '请输入工商铺片区名称', trigger: 'blur' }
+                        { required: true, message: '请输入商铺片区名称', trigger: 'blur' }
                     ],
                     shopDistrictID: [
-                        { required: true, message: '请输入工商铺战区名称', trigger: 'change' }
+                        { required: true, message: '请输入商铺战区名称', trigger: 'change' }
                     ],
                     sequence: [
                         { required: true, message: '请输入显示排序', trigger: 'blur' }

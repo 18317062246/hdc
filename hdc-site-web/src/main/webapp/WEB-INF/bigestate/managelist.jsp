@@ -55,12 +55,12 @@
                         </div>
                         <div class="layui-inline selects-div-large" >
                             <select  name="selectShopDistrict" id="selectShopDistrict" lay-verify="" lay-filter="selectShopDistrict">
-                                <option value="">工商铺战区</option>
+                                <option value="">商铺战区</option>
                             </select>
                         </div>
                         <div class="layui-inline selects-div-large" >
                             <select  name="selectShopZone" id="selectShopZone" lay-verify="" lay-filter="selectShopZone">
-                                <option value="">工商铺片区</option>
+                                <option value="">商铺片区</option>
                             </select>
                         </div>
                         <div class="layui-inline selects-div-large" >
@@ -128,8 +128,8 @@
                                 <th>板块</th>
                                 <th>住宅战区</th>
                                 <th>住宅片区</th>
-                                <th>工商铺战区</th>
-                                <th>工商铺片区</th>
+                                <th>商铺战区</th>
+                                <th>商铺片区</th>
                                 <th>写字楼战区</th>
                                 <th>写字楼片区</th>--%>
                                 <th style="width: 70px">行政区/板块</th>

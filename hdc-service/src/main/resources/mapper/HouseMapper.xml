@@ -839,4 +839,58 @@
             </foreach>
         </if>
     </select>
+
+    <select id="getHouseTypeImgIDByAplusHouseTypeImgKey" resultType="java.lang.Long">
+        <if test="imgKeys!=null and imgKeys.size() >0">
+            SELECT DISTINCT  B.[HouseTypeImgID] FROM [dbo].[ORM_HouseTypeImgID] B WITH(NOLOCK)
+            WHERE B.AplusHouseTypeImgKeyID IN
+            <foreach collection="imgKeys" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+
+    <select id="getHouseIdByAplusHouseTypeImgKey" resultType="java.lang.Long">
+        <if test="houseImgKeys!=null and houseImgKeys.size() >0">
+            SELECT DISTINCT  B.[HouseID] FROM  [dbo].[ORM_House_HouseTypeImg] B WITH(NOLOCK)
+            WHERE B.[HouseTypeImgID] IN
+            <foreach collection="houseImgKeys" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+    <!--APlus户型图取消关联 根据HouseTypeImgID-->
+    <delete id="deleteAPlusHouseTypeImg" >
+        DELETE FROM [dbo].[ORM_HouseTypeImgID] WHERE [HouseTypeImgID] IN
+        <if test="houseImgIds!=null and houseImgIds.size() >0">
+            <foreach collection="houseImgIds" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>;
+        UPDATE [dbo].[EST_HouseTypeImg] SET [IsDelete]=1, UpdateTime= GETDATE()
+        WHERE [HouseTypeImgID] IN
+        <if test="houseImgIds!=null and houseImgIds.size() >0">
+            <foreach collection="houseImgIds" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>;
+    </delete>
+
+    <!--APlus -->
+    <delete id="deleteAPlusHouseTypeImgByHouseIds" >
+        DELETE FROM [dbo].[ORM_House_HouseTypeImg] WHERE [HouseID] IN
+        <if test="houseIds!=null and houseIds.size() >0">
+            <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>;
+        UPDATE [EST_House] SET
+        UpdateTime= GETDATE()
+        ,[IsHouseTypeImgLinked] = 0 WHERE [HouseID] IN
+        <if test="houseIds!=null and houseIds.size() >0">
+            <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>;
+    </delete>
 </mapper>
