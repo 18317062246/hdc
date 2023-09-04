@@ -1261,18 +1261,18 @@
         AND OE.[Address]  LIKE '%'+ #{address} + '%'
     </if>
   </select>
-  <update id="transferEstateImages" >
+  <update id="transferEstateImages"  >
     <if test="imgSubTypes!=null and imgSubTypes.size() >0">
-      UPDATE [dbo].[EST_EstateImg] SET [EstateID]=@targetEstateId,IsDefault=0 WHERE
-      [EstateID]=@sourceEstateId AND IsDelete=0
-      ImgSubType IN
+      UPDATE [dbo].[EST_EstateImg] SET [EstateID]=#{targetEstateId},IsDefault=0,UpdateTime= GETDATE() WHERE
+      [EstateID]=#{sourceEstateId} AND IsDelete=0
+      AND ImgSubType IN
       <foreach collection="imgSubTypes" item="item" index="index" open="(" close=")" separator=",">
         #{item}
       </foreach>
     </if>
   </update>
   <update id="transferEstateImagesForHouseType">
-    UPDATE [dbo].[EST_HouseTypeImg] SET [EstateID]=@targetEstateId,IsDefault=0 WHERE
-    [EstateID]=@sourceEstateId AND IsDelete=0
+    UPDATE [dbo].[EST_HouseTypeImg] SET [EstateID]=#{targetEstateId},UpdateTime= GETDATE() WHERE
+    [EstateID]=#{sourceEstateId} AND IsDelete=0
   </update>
 </mapper>
