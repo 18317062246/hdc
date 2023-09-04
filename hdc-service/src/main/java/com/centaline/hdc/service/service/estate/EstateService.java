@@ -1432,7 +1432,7 @@ public class EstateService {
         }
         //当大盘地址删除检查子盘地址
         if (oldEstate.getIsBigEstate() != null && oldEstate.getIsBigEstate()
-                && oldEstate.getParentEstateID() != null && oldEstate.getParentEstateID().equals(0)) {
+                && (oldEstate.getParentEstateID() == null || oldEstate.getParentEstateID().equals(0))) {
             List<SimpleEstatePo> simpleEstatePos = estateDao.getSubEstateByParentId(oldEstate.getEstateID(), oldEstate.getParentEstateID(), 1);
             if (!CollectionUtils.isEmpty(simpleEstatePos)) {
                 List<Integer> subEstateIds = simpleEstatePos.stream().map(SimpleEstatePo::getEstateID).collect(Collectors.toList());
@@ -1464,6 +1464,9 @@ public class EstateService {
         return estateDao.searchEstateAddress(criteria);
     }
 
+    /**
+     * 楼盘图片转移
+     */
     public Boolean transferEstateImages(TransferEstateImagesRequest request) {
         if (request.getSourceEstateId() == null || request.getSourceEstateId() == 0
                 || request.getTargetEstateId() == null || request.getTargetEstateId() == 0
