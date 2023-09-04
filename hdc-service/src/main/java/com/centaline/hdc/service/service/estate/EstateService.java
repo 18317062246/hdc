@@ -1456,7 +1456,7 @@ public class EstateService {
      * 搜索楼盘地址
      */
     public List<EstateAddressPo> searchEstateAddress(SearchEstateAddressRequest request) {
-        if (request.count==null || request.count == 0) {
+        if (request.count == null || request.count == 0) {
             request.count = 10;
         }
         EstateAddressCriteria criteria = new EstateAddressCriteria();
@@ -1477,28 +1477,30 @@ public class EstateService {
         if (CollectionUtils.isEmpty(tempEnumItemPos)) {
             return false;
         }
-        List<EnumItemPo> enumItemPos=new ArrayList<>();
-        //是否包含户型图修改
-        boolean containsRoomType = false;
-        for (EnumItemPo po : tempEnumItemPos) {
-            if (po.getItemName().equals("户型图")) {
-                containsRoomType=true;
-                continue;
-            }
-            enumItemPos.add(po);
+        EstatePo sourceEstate = estateDao.getById(request.getSourceEstateId());
+        if (sourceEstate == null) {
+            throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
-        Integer result=0;
-        Integer resultHouseType=0;
+        EstatePo targetEstate = estateDao.getById(request.getSourceEstateId());
+        if (targetEstate == null) {
+            throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
+        }
+        Integer result = 0;
+        Integer resultHouseType = 0;
         //修改楼盘图片转移
         // 4、小区图转移，转出楼盘-小区图-封面，取消设定的封面图标记
-        if (CollectionUtils.isEmpty(tempEnumItemPos)) {
-            result=  estateDao.transferEstateImages(request.getSourceEstateId(), request.getTargetEstateId(), enumItemPos.stream().map(EnumItemPo::getItemID).collect(Collectors.toList()));
+        if (!CollectionUtils.isEmpty(tempEnumItemPos)) {
+            result = estateDao.transferEstateImages(request.getSourceEstateId(), request.getTargetEstateId(), tempEnumItemPos.stream().map(EnumItemPo::getItemID).collect(Collectors.toList()));
         }
         //户型图修改逻辑
-        if(containsRoomType)
-        {
-            resultHouseType= estateDao.transferEstateImagesForHouseType(request.getSourceEstateId(), request.getTargetEstateId());
+        if (request.getTransferHouseType() != null && request.getTransferHouseType()) {
+            resultHouseType = estateDao.transferEstateImagesForHouseType(request.getSourceEstateId(), request.getTargetEstateId());
         }
-        return  resultHouseType>0 || result>0;
+        // 删除【楼盘编号】楼盘栋座单元房间号名称   例;删除 BJ0101联合大厦01栋01单元房间0101
+        String logDetail = String.format("【转移图库】%s-%s至%s-%s",
+                sourceEstate.getEstateCode(), sourceEstate.getEstateName(), targetEstate.getEstateCode(), targetEstate.getEstateName());
+
+        operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Delete, logDetail);
+        return resultHouseType > 0 || result > 0;
     }
 }

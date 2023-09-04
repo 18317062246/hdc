@@ -206,3 +206,14 @@ searchEstate
 
 Apollo
     web 新增 hdc.server.city.shortename=sz
+
+转移图库
+      TransferEstateImagesRequest request1=new TransferEstateImagesRequest();
+        request1.setSourceEstateId(9715);
+        request1.setTargetEstateId(22379);
+        List<Integer> ids=new ArrayList<>();
+        ids.add(19);
+        ids.add(296);
+        request1.setEnumItemIdList(ids);
+        request1.setTransferHouseType(true);
+        transferEstateImages(request1);

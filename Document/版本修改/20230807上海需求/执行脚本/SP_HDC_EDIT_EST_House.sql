@@ -1,7 +1,7 @@
 USE [HDC_MAX]
 GO
 
-/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_EST_House]    Script Date: 2023/8/16 10:35:15 ******/
+/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_EST_House]    Script Date: 2023/9/4 19:38:31 ******/
 SET ANSI_NULLS ON
 GO
 
@@ -462,6 +462,16 @@ BEGIN
 			[dbo].[EST_House] A WITH(NOLOCK)
 			JOIN @HouseIDs B
 			ON A.HouseID=B.ID			
+
+			--删除户型图关系
+			 DELETE FROM [dbo].[ORM_House_HouseTypeImg] WHERE [HouseID] IN
+			 (
+			 SELECT ID FROM @HouseIDs
+			 )
+			 UPDATE [EST_House] SET UpdateTime= GETDATE(),[IsHouseTypeImgLinked] = 0 WHERE [HouseID] IN
+			 (
+			 SELECT ID FROM @HouseIDs
+			 )
 
 		COMMIT TRAN
 	END	

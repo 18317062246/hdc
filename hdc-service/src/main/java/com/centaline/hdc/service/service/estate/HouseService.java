@@ -777,6 +777,10 @@ public class HouseService {
             throw new RuntimeException(ResultCode.HouseMerageError.getCode().toString(), throwable);
         }
         Integer result = houseDao.mergeHouse(request.getOriginHouseId(), originBuilding.getBuildingID(), originBuilding.getEstateID());
+        List<Long> houseIds=new ArrayList<>();
+        houseIds.add(request.getOriginHouseId());
+        //取消户型图关联
+        houseDao. deleteAPlusHouseTypeImgByHouseIds(houseIds);
         result = baseResponse.getFlag() ? 1 : -2;
         if (result > -1) {
             String logDetail = String.format("%s-%s-%s合并房间：%s→%s",

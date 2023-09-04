@@ -479,7 +479,8 @@
     <update id="mergeHouse" >
        UPDATE  [EST_House] SET IsDelete =1,IsRecycleBin =1,UpdateTime= GETDATE() WHERE HouseID = #{houseID};
         <!--目标栋座房间不变 源栋座房间-1 楼盘房间-1 -->
-     UPDATE [EST_Building] SET UpdateTime= GETDATE(),[RoomNumber] = [RoomNumber] - 1 WHERE BuildingID = #{originBuildingId}
+       UPDATE [EST_Building] SET UpdateTime= GETDATE(),[RoomNumber] = [RoomNumber] - 1 WHERE BuildingID = #{originBuildingId};
+
     </update>
 
     <!--户型图关联-->
