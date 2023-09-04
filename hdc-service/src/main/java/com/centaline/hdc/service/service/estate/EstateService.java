@@ -1463,4 +1463,39 @@ public class EstateService {
         BeanUtils.copyProperties(request, criteria);
         return estateDao.searchEstateAddress(criteria);
     }
+
+    public Boolean transferEstateImages(TransferEstateImagesRequest request) {
+        if (request.getSourceEstateId() == null || request.getSourceEstateId() == 0
+                || request.getTargetEstateId() == null || request.getTargetEstateId() == 0
+                || CollectionUtils.isEmpty(request.getEnumItemIdList())) {
+            throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
+        }
+        List<EnumItemPo> tempEnumItemPos = enumItemDao.getByIds(request.getEnumItemIdList());
+        if (CollectionUtils.isEmpty(tempEnumItemPos)) {
+            return false;
+        }
+        List<EnumItemPo> enumItemPos=new ArrayList<>();
+        //是否包含户型图修改
+        boolean containsRoomType = false;
+        for (EnumItemPo po : tempEnumItemPos) {
+            if (po.getItemName().equals("户型图")) {
+                containsRoomType=true;
+                continue;
+            }
+            enumItemPos.add(po);
+        }
+        Integer result=0;
+        Integer resultHouseType=0;
+        //修改楼盘图片转移
+        // 4、小区图转移，转出楼盘-小区图-封面，取消设定的封面图标记
+        if (CollectionUtils.isEmpty(tempEnumItemPos)) {
+            result=  estateDao.transferEstateImages(request.getSourceEstateId(), request.getTargetEstateId(), enumItemPos.stream().map(EnumItemPo::getItemID).collect(Collectors.toList()));
+        }
+        //户型图修改逻辑
+        if(containsRoomType)
+        {
+            resultHouseType= estateDao.transferEstateImagesForHouseType(request.getSourceEstateId(), request.getTargetEstateId());
+        }
+        return  resultHouseType>0 || result>0;
+    }
 }

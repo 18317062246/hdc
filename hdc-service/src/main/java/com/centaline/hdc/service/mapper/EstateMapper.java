@@ -233,4 +233,15 @@ public interface EstateMapper {
      * 搜索楼盘地址
      */
     List<EstateAddressPo> searchEstateAddress(EstateAddressCriteria criteria);
+
+
+    /**
+     * 转移楼盘图片
+     */
+    Integer transferEstateImages(@Param("sourceEstateId") Integer sourceEstateId, @Param("targetEstateId") Integer targetEstateId, @Param("imgSubTypes") List<Integer> imgSubTypes);
+
+    /**
+     * 转移户型图
+     */
+    Integer transferEstateImagesForHouseType(@Param("sourceEstateId") Integer sourceEstateId, @Param("targetEstateId") Integer targetEstateId);
 }

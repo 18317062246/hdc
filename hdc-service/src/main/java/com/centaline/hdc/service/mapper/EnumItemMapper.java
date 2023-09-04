@@ -62,9 +62,14 @@ public interface EnumItemMapper {
     Integer markForDelete(Integer id);
 
     /**
-     * 删除
+     * 获取单个
      */
     EnumItemPo getById(Integer id);
+
+    /**
+     * 获取多个
+     */
+    List<EnumItemPo> getByIds(@Param("enumItemIds") List<Integer> ids);
 
     /***
      * 批量检查重复
