@@ -1503,4 +1503,15 @@ public class EstateService {
         operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Delete, logDetail);
         return resultHouseType > 0 || result > 0;
     }
+
+    /**
+     * 验证户型图是否有房间使用
+     */
+    public Boolean checkHouseTypeImageUseHouse(CheckHouseTypeImageUseHouseRequest request) {
+        if (request.getHouseTypeImgID() == null || request.getHouseTypeImgID() == 0) {
+            throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
+        }
+        Integer count = estateDao.checkHouseTypeImageUseHouse(request.getHouseTypeImgID());
+        return count > 0;
+    }
 }

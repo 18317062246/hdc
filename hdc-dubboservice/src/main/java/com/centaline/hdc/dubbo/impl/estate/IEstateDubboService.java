@@ -196,4 +196,8 @@ public interface IEstateDubboService {
      */
     DataResult<Boolean> transferEstateImages(TransferEstateImagesRequest request);
 
+    /**
+     * 验证户型图是否有房间使用
+     */
+    DataResult<Boolean> checkHouseTypeImageUseHouse(CheckHouseTypeImageUseHouseRequest request);
 }

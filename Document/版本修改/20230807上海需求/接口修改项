@@ -217,3 +217,14 @@ Apollo
         request1.setEnumItemIdList(ids);
         request1.setTransferHouseType(true);
         transferEstateImages(request1);
+    /**
+     * 转移楼盘图片
+     */
+    DataResult<Boolean> transferEstateImages(TransferEstateImagesRequest request);
+
+
+    /**
+     * 验证户型图是否有房间使用
+     */
+    @Override
+    public DataResult<Boolean> checkHouseTypeImageUseHouse(CheckHouseTypeImageUseHouseRequest request){

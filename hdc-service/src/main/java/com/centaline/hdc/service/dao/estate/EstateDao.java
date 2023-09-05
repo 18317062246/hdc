@@ -801,4 +801,10 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     public Integer transferEstateImagesForHouseType(Integer sourceEstateId, Integer targetEstateId) {
         return estateMapper.transferEstateImagesForHouseType(sourceEstateId, targetEstateId);
     }
+    /**
+     * 验证户型图是否被房间使用
+     **/
+    public Integer checkHouseTypeImageUseHouse(Long houseTypeImgID) {
+        return estateMapper.checkHouseTypeImageUseHouse(houseTypeImgID);
+    }
 }

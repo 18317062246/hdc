@@ -244,4 +244,8 @@ public interface EstateMapper {
      * 转移户型图
      */
     Integer transferEstateImagesForHouseType(@Param("sourceEstateId") Integer sourceEstateId, @Param("targetEstateId") Integer targetEstateId);
+    /**
+     * 验证户型图是否被房间使用
+     **/
+    Integer checkHouseTypeImageUseHouse(Long houseTypeImgID);
 }

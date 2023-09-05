@@ -377,4 +377,13 @@ public class EstateDubboService implements IEstateDubboService {
         Boolean response = estateService.transferEstateImages(request);
         return DataResult.Success(response);
     }
+
+    /**
+     * 验证户型图是否有房间使用
+     */
+    @Override
+    public DataResult<Boolean> checkHouseTypeImageUseHouse(CheckHouseTypeImageUseHouseRequest request){
+        Boolean response = estateService.checkHouseTypeImageUseHouse(request);
+        return DataResult.Success(response);
+    }
 }

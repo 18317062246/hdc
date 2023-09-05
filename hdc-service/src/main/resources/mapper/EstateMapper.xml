@@ -1269,6 +1269,8 @@
         AND OE.[Address]  LIKE '%'+ #{address} + '%'
     </if>
   </select>
+
+  <!--转移图库-->
   <update id="transferEstateImages"  >
     <if test="imgSubTypes!=null and imgSubTypes.size() >0">
       UPDATE [dbo].[EST_EstateImg] SET [EstateID]=#{targetEstateId},IsDefault=0,UpdateTime= GETDATE() WHERE
@@ -1279,8 +1281,16 @@
       </foreach>
     </if>
   </update>
+  <!--转移户型图-->
   <update id="transferEstateImagesForHouseType">
     UPDATE [dbo].[EST_HouseTypeImg] SET [EstateID]=#{targetEstateId},UpdateTime= GETDATE() WHERE
     [EstateID]=#{sourceEstateId} AND IsDelete=0
   </update>
+  <!--验证户型图是否被使用-->
+  <select id="checkHouseTypeImageUseHouse" resultType="java.lang.Integer" parameterType="java.lang.Long">
+    SELECT count(1)
+    FROM [dbo].[EST_House] H WITH (NOLOCK)
+    LEFT JOIN [dbo].[ORM_House_HouseTypeImg] O WITH (NOLOCK) ON H.HouseID = O.HouseID
+    WHERE H.IsDelete = 0 AND O.HouseTypeImgID = #{value}
+  </select>
 </mapper>
