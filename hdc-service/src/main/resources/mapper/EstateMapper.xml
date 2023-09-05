@@ -1083,7 +1083,15 @@
             <foreach collection="allHouseTypeImg" item="item" index="index" open="(" close=")" separator=",">
                 #{item}
             </foreach>
-        </if>
+        </if>;
+      DELETE FROM [dbo].[ORM_House_HouseTypeImg] WHERE HouseTypeImgID IN
+      (
+      select HouseTypeImgID from [dbo].[EST_HouseTypeImg] where IsDelete=1 and EstateID= #{estateID}
+      );
+      UPDATE [EST_House] SET UpdateTime= GETDATE(),[IsHouseTypeImgLinked] = 0 WHERE HouseTypeImgID IN
+      (
+      select HouseTypeImgID from [dbo].[EST_HouseTypeImg] where IsDelete=1 and EstateID= #{estateID}
+      );
     </update>
     <!--获取物业类型列表-->
     <select id="getPropertyUsagesByEstateId" resultType="com.centaline.hdc.entity.po.enumItem.EnumItemPo">
