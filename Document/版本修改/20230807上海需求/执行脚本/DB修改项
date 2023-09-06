@@ -20,7 +20,6 @@ OUTER APPLY [dbo].[EstateAliasSplit](A.[DetailAddress],',') EA
 where len( EA.EstateAlias1 )>0
 
 
-
 insert into Estate_DetailAddress_Temp([EstateID],[EstateAlias1])
 
 SELECT [EstateID],[EstateAlias2] FROM Estate_DetailAddress_Temp WHERE len([EstateAlias2])>0
@@ -94,8 +93,8 @@ ALTER VIEW [dbo].[V_HDC_EST_Building]
 ALTER PROC [dbo].[SP_HDC_EDIT_EST_Building]
 --房间
 ALTER VIEW [dbo].[V_HDC_EST_House]
-
-
+ALTER PROC [dbo].[SP_HDC_EDIT_EST_Building]
+alter table [dbo].[EST_BuildingUplinkInfo] alter column [Address] nvarchar(500) null
 
 SELECT * FROM [dbo].[GEO_MapPoints] WHERE StreetID>0
 

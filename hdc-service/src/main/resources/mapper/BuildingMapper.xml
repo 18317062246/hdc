@@ -250,7 +250,7 @@
                 INSERT INTO @SchoolIds VALUES(#{item});
             </foreach>
         </if>
-        EXEC	[dbo].[SP_HDC_EDIT_EST_Building]
+        EXEC [dbo].[SP_HDC_EDIT_EST_Building]
         @OperationType ='BATCHADD',
         @EstateID = #{estateID},
         <if test="buildingType!=null">
@@ -342,6 +342,9 @@
         </if>
         <if test="denyUpdateFloor!=null">
         @DenyUpdateFloor = #{denyUpdateFloor},
+        </if>
+        <if test="address!=null">
+            @Address = #{address},
         </if>
         @SchoolIds = @SchoolIds
     </select>

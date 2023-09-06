@@ -172,5 +172,9 @@ public class GenerateBuildingPo implements Serializable {
      * 禁止开租
      */
     public Boolean noPublicRent;
+    /**
+     * 栋座地址
+     **/
+    public String address;
 
 }
