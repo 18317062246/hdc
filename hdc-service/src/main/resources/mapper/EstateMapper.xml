@@ -169,7 +169,7 @@
       @EstateNameFirstPY=#{estateNameFirstPY},
         </if>
         <if test="estateAlias!=null">
-      @EstateAlias=#{estateAlias},
+        @EstateAlias=#{estateAlias},
         </if>
         <if test="certName!=null">
       @CertName=#{certName},
@@ -491,8 +491,11 @@
         <if test="estateName!=null and estateName!='' ">
             AND ( EstateName LIKE '%'+ #{estateName} + '%' OR  [EstateNameFirstPY]  LIKE '%'+ LOWER(#{estateName}) + '%')
         </if>
-        <if test="certName!=null and certName!='' ">
-            AND ( CertName LIKE #{certName}+ '%'  OR  [CertNameFirstPY]  LIKE '%'+ LOWER(#{certName}) + '%')
+      <if test="certName!=null and certName!='' ">
+        AND ( CertName LIKE #{certName}+ '%'  OR  [CertNameFirstPY]  LIKE '%'+ LOWER(#{certName}) + '%')
+      </if>
+        <if test="estateAlias!=null and estateAlias!='' ">
+          AND EstateAlias LIKE '%'+ #{estateAlias} + '%'
         </if>
         <if test="departmentName!=null and departmentName!='' ">
            AND DepartmentName LIKE '%'+ #{departmentName} + '%'

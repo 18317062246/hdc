@@ -54,7 +54,7 @@ public class EstatePo implements Serializable {
 
     /**
      * 板块id
-     **/
+     **/certName
     public Integer gscopeID;
 
     /**
