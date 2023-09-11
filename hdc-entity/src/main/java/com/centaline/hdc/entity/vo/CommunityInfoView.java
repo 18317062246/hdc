@@ -172,5 +172,9 @@ public class CommunityInfoView {
      **/
     public String shopZoneName;
 
+    public String marketLevel;
 
+    public String parentEstateName;
+
+    public Integer parentEstateID;
 }

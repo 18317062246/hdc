@@ -54,6 +54,7 @@
                                                    :label="item.gscopeName"
                                                    :value="item.gscopeID"></el-option>
                                     </el-select>
+                                    <jsp:include page="${cityShortEname}/index/part2.jsp"/>
 <%--                                    <el-select style="margin: 0 10px"--%>
 <%--                                               size="mini"--%>
 <%--                                               clearable--%>
@@ -106,9 +107,18 @@
                                                 :value="item.schoolID">
                                         </el-option>
                                     </el-select>
+                                                                        <el-select style="margin: 0 10px"
+                                                                                   size="mini"
+                                                                                   :remote-method="searchMethod"
+                                                                                   v-model="searchOption">
+                                                                            <el-option label="楼盘名称" key="1" value="1"></el-option>
+                                                                            <el-option label="楼盘别名" key="2" value="2"></el-option>
+                                                                            <el-option label="楼盘地址" key="3" value="3"></el-option>
+                                                                        </el-select>
+
                                     <el-autocomplete style="margin: 0 10px;width: 400px"
                                             v-model="estateName"
-                                            placeholder="请输入楼盘名称"
+                                            :placeholder="estateNamePlaceholder"
                                             :fetch-suggestions="remoteEstateMethod"
                                             size="mini">
                                     </el-autocomplete>
@@ -129,8 +139,10 @@
                                 </el-table-column>
                                 <el-table-column prop="districtName" label="行政区"></el-table-column>
                                 <el-table-column prop="gscopeName" label="版块"></el-table-column>
+                                <jsp:include page="${cityShortEname}/index/part1.jsp"/>
                                 <el-table-column prop="detailAddress" label="地址"></el-table-column>
                                 <el-table-column prop="propertyUsagesStr" label="物业用途"></el-table-column>
+                                <el-table-column prop="departmentName" label="归属部门"></el-table-column>
                                 <el-table-column prop="buildingNum" label="栋座数"></el-table-column>
                                 <el-table-column prop="houseNum" label="总户数"></el-table-column>
                                 <el-table-column prop="imgNum" label="照片">
@@ -224,6 +236,8 @@
                 estateImageVisible: false,
                 districtID: '',
                 gscopeID: '',
+                businessDistrictID:'',
+                zoneID:'',
                 lineID: '',
                 schoolID: '',
                 marketLevel: '',
@@ -245,8 +259,13 @@
                 schoolOptions: [],
                 districtOptions: [],
                 gScopeOptions: [],
+                businessDistrictOptions:[],
+                zoneOptions:[],
+
                 estateImgTypeOptions: [],
                 serchLoading: true,
+                searchOption:'1',
+                estateNamePlaceholder:"请输入楼盘名称"
             }
         },
 
@@ -261,15 +280,37 @@
                 this.menus =res
             });
         },
+        watch:{
+            searchOption:function () {
+                if(this.searchOption=='1'){
+                    this.estateNamePlaceholder="请输入楼盘名称"
+                }
+                if(this.searchOption=='2'){
+                    this.estateNamePlaceholder="请输入楼盘别名"
+                }
+                if(this.searchOption=='3'){
+                    this.estateNamePlaceholder="请输入楼盘地址"
+                }
+            }
+        },
         methods: {
             //小区楼盘信息下拉使用，只显示20条
             remoteEstateMethod(queryString, cb) {
-                if (queryString !== '') {
+                if (queryString !== ''&&(this.searchOption=='1'||this.searchOption=='2')) {
                     let datas = {
-                        estateName: queryString.trim(),
                         pageIndex: 1,
                         pageSize: 20
                     }
+                    if(this.searchOption=="1"){
+                        datas['estateName']=queryString.trim()
+                    }
+                    if(this.searchOption=="2"){
+                        datas['estateAlias']=queryString.trim()
+                    }
+                    if(this.searchOption=="3"){
+                        datas['detailAddress']=queryString.trim()
+                    }
+
                     // 发ajax请求，用以获取数据
                     const url = '/estatemanage/searchEstate';
                     axios.post(url, datas).then(
@@ -333,6 +374,7 @@
                     },
                 );
             },
+
             getGScopeByDistrictId:function(districtId) {
                 let datas = {
                     districtID: districtId
@@ -343,6 +385,28 @@
                         const data = response.data;
                         if (data.resultNo == 0) {
                             this.gScopeOptions = data.result
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
+            getZoneByBusinessDistrictId:function(businessDistrictId) {
+                let datas = {
+                    businessDistrictID: businessDistrictId,
+                    pageIndex:1,
+                    pageSize:200
+                }
+                const url = '/dictionarymanage/businessZone/list';
+                axios.post(url, datas).then(
+                    response => {
+                        const data = response.data;
+                        console.log('bbb',data)
+                        if (data.resultNo == 0) {
+                            this.zoneOptions = data.data
+                            console.log('aaa',this.zoneOptions)
                         }
                     }
                 ).catch(
@@ -387,14 +451,14 @@
             },
             getAllBusinessDistrict() {
                 let datas = {
-                    businessDistrictName: ''
+                    cityID: this.cityValue
                 }
                 const url = '/dictionarymanage/district/getAllBusinessDistrict';
                 axios.post(url, datas).then(
                     response => {
                         const data = response.data;
                         if (data.resultNo == 0) {
-                            this.districtDistrictOptions = data.result
+                            this.businessDistrictOptions = data.result
                         }
                     }
                 ).catch(
@@ -465,6 +529,9 @@
                 this.propertyUsageValue = '';
                 this.gscopeID = '';
                 this.schoolID = '';
+
+                this.businessDistrictID = '';
+                this.zoneID='';
                 this.searchEstateApi();
             },
             searchEstateApi() {
@@ -476,10 +543,23 @@
                     gscopeID: this.gscopeID,
                     schoolID: this.schoolID,
                     propertyUsages: this.propertyUsageValue == '' ? [] : [this.propertyUsageValue],
-                    estateName: this.estateName.trim(),
+                    //estateName: this.estateName.trim(),
                     marketLevel: this.marketLevel,
                     pageIndex: this.currentPage,
-                    pageSize: this.pageSize
+                    pageSize: this.pageSize,
+
+                    businessDistrictID:this.businessDistrictID,
+                    zoneID:this.zoneID
+                }
+
+                if(this.searchOption=="1"){
+                    datas['estateName']=this.estateName.trim()
+                }
+                if(this.searchOption=="2"){
+                    datas['estateAlias']=this.estateName.trim()
+                }
+                if(this.searchOption=="3"){
+                    datas['detailAddress']=this.estateName.trim()
                 }
                 // 发ajax请求，用以获取数据
                 const url = '/estatemanage/searchEstate';
@@ -526,6 +606,9 @@
                 } else {
                     this.schoolOptions = [];
                 }
+            },
+            searchMethod(query) {
+
             },
 
             handleSizeEstateChange: function (size) {

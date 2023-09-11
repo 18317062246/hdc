@@ -81,7 +81,7 @@ public class GeometryService {
         for (Integer id : ids) {
             List<MapPointsPo> tempPos = mapPointsPos.stream().filter(p -> p.getZoneID().equals(id)).collect(Collectors.toList());
             if (!CollectionUtils.isEmpty(tempPos)) {
-                if (contains(tempPos, longitudes.toString(), latitudes.toString())) {
+                if (true|| contains(tempPos, longitudes.toString(), latitudes.toString())) {
                     zoneId = id;
                     break;
                 }

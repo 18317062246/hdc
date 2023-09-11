@@ -72,71 +72,29 @@
                                         </select>
 
                                     </div>
-                                    <div class="layui-inline urbanRow">
-                                        <div class="flexStyle widthLeft" >
-                                        <p id="lableTop" >住宅战区：</p><p id="lableTop" class="required-fields">（必填）</p>
-                                        </div>
-                                        <select class="selects" name="webDistrictID" id="webDistrictID" lay-verify="required"
-                                                 lay-filter="webDistrictID">
-                                            <option value="">住宅战区</option>
-                                        </select>
-                                        <div class="flexStyle widthRight" >
-                                        <p id="lableTop-two" >住宅片区：</p><p id="lableTop" class="required-fields">（必填）</p>
-                                        </div>
-                                        <select class="selects" name="zoneID" id="zoneID" lay-verify="required"
-                                                lay-filter="zoneID">
-                                            <option value="">住宅片区</option>
-                                        </select>
-                                    </div>
-                                    <div class="layui-inline urbanRow">
-                                        <div class="flexStyle widthLeft" >
-                                            <p id="lableTop" >工商铺战区：</p><p id="lableTop" class="required-fields">（必填）</p>
-                                        </div>
-                                        <select class="selects" name="shopDistrictID" id="shopDistrictID" lay-verify="required"
-                                                lay-filter="shopDistrictID">
-                                            <option value="">工商铺战区</option>
-                                        </select>
-                                        <div class="flexStyle widthRight" >
-                                            <p id="lableTop-two" >工商铺片区：</p><p id="lableTop" class="required-fields">（必填）</p>
-                                        </div>
-                                        <select class="selects" name="shopZoneID" id="shopZoneID" lay-verify="required"
-                                                lay-filter="shopZoneID">
-                                            <option value="">工商铺片区</option>
-                                        </select>
-                                    </div>
-                                    <div class="layui-inline urbanRow">
-                                        <div class="flexStyle widthLeft" >
-                                            <p id="lableTop" >写字楼战区：</p><p id="lableTop" class="required-fields">（必填）</p>
-                                        </div>
-                                        <select class="selects" name="officeDistrictID" id="officeDistrictID" lay-verify="required"
-                                                lay-filter="officeDistrictID">
-                                            <option value="">写字楼战区</option>
-                                        </select>
-                                        <div class="flexStyle widthRight" >
-                                            <p id="lableTop-two" >写字楼片区：</p><p id="lableTop" class="required-fields">（必填）</p>
-                                        </div>
-                                        <select class="selects" name="officeZoneID" id="officeZoneID" lay-verify="required"
-                                                lay-filter="officeZoneID">
-                                            <option value="">写字楼片区</option>
-                                        </select>
-                                    </div>
+                                    <jsp:include page="${cityShortEname}/manageedit/part1.jsp"/>
+
                                 </div>
                                 <!-- 右侧的input框 -->
                                 <div class="layui-form  marginLeft block" action="">
                                     <div class="layui-inline estateAddressHtml">
                                         <div class="flexStyle"><p id="lableTop">楼盘地址：</p><p id="lableTop" class="required-fields">（必填）</p></div>
-                                        <div class="plusLeft">
-                                        <input type="text" name="detailAddress" id="detailAddress" placeholder="" lay-verify="required"
-                                                class="detailAddress layui-input block-input"/>
+                                        <div class="selectMultiMargin">
+                                            <select lay-ignore   cname="楼盘地址" class="addressSumo" multiple="multiple" id="addressSumo" name="addressSumo" >
+                                                <option></option>
+                                            </select>
+<%--                                        <input type="text" name="detailAddress" id="detailAddress" placeholder="" lay-verify="required"
+                                                class="detailAddress layui-input block-input"/>--%>
                                         </div>
-                                        <div class="plus" onclick="plusEstateAddress();" >+</div>
+                                        <div class="selectMultiPlus" onclick="addDetailAddress()" >添加地址</div>
+                                        <%--<div class="plus" onclick="plusEstateAddress();" >+</div>--%>
                                     </div>
                                     <div class="layui-inline sumoEstateDiv">
                                         <p id="lableTop">关联楼盘：</p>
 <%--                                        <select lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
                                         </select>--%>
                                         <div class="marginTop6">
-                                            <select lay-ignore class="estateSumo2" name="estateSumo2" multiple="multiple">
+                                            <select lay-ignore  id="estateSumo2" class="estateSumo2" name="estateSumo2" multiple="multiple">
                                             </select>
                                         </div>
                                     </div>

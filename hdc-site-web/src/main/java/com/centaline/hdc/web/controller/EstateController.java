@@ -87,6 +87,7 @@ public class EstateController {
         String inCentaSpace = request.getParameter("inCentaSpace");
         model.addAttribute("inCentaSpace", inCentaSpace);
         model.addAttribute("cityValue", appConfig.getCityInfoId());
+        model.addAttribute("cityShortEname",appConfig.getCityInfoName());
         return "houseManage/index";
     }
 

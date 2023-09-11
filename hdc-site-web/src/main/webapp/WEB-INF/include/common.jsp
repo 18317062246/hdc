@@ -27,3 +27,4 @@
     <link href="/static/lib/select2/select2.min.css" rel="stylesheet" />
     <script src="/static/lib/select2/select2.min.js"></script>
     <title>${Title}</title>
+    <input type="hidden" id="cityName" value="${cityShortEname}">

@@ -11,8 +11,8 @@
                    @click="addShopZoneFormVisible">新增</el-button>
         <div class="head-div">
             <el-select v-model="shopZoneSelectQ" size="mini" class="head-div-select">
-                <el-option label="工商铺片区" value="gspPq"></el-option>
-                <el-option label="工商铺战区" value="gspZq"></el-option>
+                <el-option label="商铺片区" value="gspPq"></el-option>
+                <el-option label="商铺战区" value="gspZq"></el-option>
             </el-select>
             <el-input v-model="inputShopZoneContent" placeholder="请输入内容" size="mini" class="head-div-input"></el-input>
             <el-button type="danger" size="mini" @click="shopZoneSearch">搜索</el-button>
@@ -22,8 +22,8 @@
     <div class="app-main-middle">
         <el-table :data="tableShopZoneData" stripe style="width: 100%" size="mini">
             <el-table-column prop="shopZoneID" label="编号"></el-table-column>
-            <el-table-column prop="shopZoneName" label="工商铺片区"></el-table-column>
-            <el-table-column prop="shopDistrictName" label="工商铺战区"></el-table-column>
+            <el-table-column prop="shopZoneName" label="商铺片区"></el-table-column>
+            <el-table-column prop="shopDistrictName" label="商铺战区"></el-table-column>
             <el-table-column prop="updateTime" label="更新时间"></el-table-column>
             <el-table-column prop="sequence" label="显示顺序"></el-table-column>
             <el-table-column fixed="right" label="操作" width="100">
@@ -57,13 +57,13 @@
         </el-footer>
     </div>
 
-    <el-dialog @close="$refs['shopZoneForm'].resetFields()" :close-on-click-modal="false" :title="shopZoneForm.shopZoneID?'编辑工商铺片区':'新增工商铺片区'" :visible.sync="shopZoneFormVisible">
+    <el-dialog @close="$refs['shopZoneForm'].resetFields()" :close-on-click-modal="false" :title="shopZoneForm.shopZoneID?'编辑商铺片区':'新增商铺片区'" :visible.sync="shopZoneFormVisible">
         <el-form :model="shopZoneForm" ref="shopZoneForm" :rules="shopZoneCheck">
-            <el-form-item label="工商铺片区" :label-width="formLabelWidth" prop="shopZoneName">
+            <el-form-item label="商铺片区" :label-width="formLabelWidth" prop="shopZoneName">
                 <el-input v-model="shopZoneForm.shopZoneName" class="width_input"></el-input>
             </el-form-item>
-            <el-form-item label="工商铺战区" :label-width="formLabelWidth" prop="shopDistrictID">
-                <el-select clearable placeholder="工商铺战区" v-model="shopZoneForm.shopDistrictID">
+            <el-form-item label="商铺战区" :label-width="formLabelWidth" prop="shopDistrictID">
+                <el-select clearable placeholder="商铺战区" v-model="shopZoneForm.shopDistrictID">
                     <el-option v-for="item in shopDistrictOptions"
                                :key="item.shopDistrictID"
                                :label="item.shopDistrictName"

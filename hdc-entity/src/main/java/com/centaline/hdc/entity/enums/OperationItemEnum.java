@@ -124,11 +124,11 @@ public enum OperationItemEnum  implements Serializable {
     /**
      * 工商铺战区
      * */
-    ShopDistrict("ShopDistrict","工商铺战区", 300),
+    ShopDistrict("ShopDistrict","商铺战区", 300),
     /**
      * 工商铺片区
      * */
-    ShopZone("ShopZone","工商铺片区", 310),
+    ShopZone("ShopZone","商铺片区", 310),
     ;
 
     private Integer value;

@@ -81,13 +81,13 @@
                                             <div id="addRoom" class="addRoom">新增房间</div>
                                         </form>
                                         <a href="/hdc/house/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="divButton-middle">销控列表</div></a>
-<%--                                        <div buildingid={{= buildingid}} class="importRoom" name="importRoom" id="main-bottom-btns-edit">导入</div>
-                                        <div buildingid={{= buildingid}} class="exportRoom" name="exportRoom" id="main-bottom-btns-edit">导出</div>--%>
                                         <div class="transferroom divButton-middle">转移</div>
                                         <div class="mergeroom divButton-middle">合并</div>
                                         <div id="lockRoom" class="divButton-middle">锁定</div>
                                         <div id="unlockRoom"  class="divButton-middle">解锁</div>
                                         <div id="deleteRoom"  class="divButton-middle">删除</div>
+                                        <div  buildingid='{{= buildingid}}' id="importRoom"  class="divButton-middle">导入</div>
+                                        <div  buildingName='{{= buildingName}}'   buildingid='{{= buildingid}}' id="exportRoom"  class="divButton-middle">导出</div>
                                         <div id="batchEditRoom"  class="divButton-large">批量编辑房间号</div>
                                         <input type="text" name="tableContentInput" id="tableContentInput"  />
                                         <div buildingid={{= buildingid}} id="searchRoom">搜索</div>
@@ -133,13 +133,13 @@
                                             <div class="addCarport" id="addCarport" name="addCarport">新增车位</div>
                                         </form>
                                         <a href="/hdc/house/manage/list?buildingid={{= buildingid}}&estateID={{= estateID}}" target="view_window"><div class="divButton-middle">销控列表</div></a>
-<%--                                        <div buildingid={{= buildingid}} class="importRoom" name="importRoom" id="main-bottom-btns-edit">导入</div>
-                                        <div buildingid={{= buildingid}} class="exportRoom" name="exportRoom" id="main-bottom-btns-edit">导出</div>--%>
                                         <div  class="transfercarport divButton-middle">转移</div>
                                         <div  class="mergecarport divButton-middle">合并</div>
                                         <div id="lockCarport" class="divButton-middle">锁定</div>
                                         <div id="unlockCarport"  class="divButton-middle">解锁</div>
                                         <div id="deleteCarport"  class="divButton-middle">删除</div>
+                                        <div  buildingid='{{= buildingid}}' id="importCarport"  class="divButton-middle">导入</div>
+                                        <div  buildingName='{{= buildingName}}'   buildingid='{{= buildingid}}' id="exportCarport"  class="divButton-middle">导出</div>
                                         <div id="batchEditCarport"  class="divButton-large">批量编辑房间号</div>
                                         <input type="text" name="tableContentInputCarport" id="tableContentInputCarport"  />
                                         <div buildingid={{= buildingid}} id="searchCarport">搜索</div>
@@ -205,12 +205,12 @@
                                            <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>起始楼层</p>
                                                 <span>（必填）</span>
-                                                <input style="width:166px !important;" type="text"  name="floorFrom"  id="floorFrom" placeholder="" class="layui-input inputWidth inputBatchNumberVerify" />
+                                                <input style="width:166px !important;" type="text"  name="floorFrom"  id="floorFrom" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify" />
                                             </div>
                                             <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>结束楼层</p>
                                                 <span>（必填）</span>
-                                                <input style="width:166px !important;" type="text"  name="floorTo"  id="floorTo" placeholder="" class="layui-input inputWidth inputBatchNumberVerify" />
+                                                <input style="width:166px !important;" type="text"  name="floorTo"  id="floorTo" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify" />
                                             </div>
                                             <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>跳过以下楼层</p>
@@ -293,6 +293,14 @@
 
                                         <div class="CheckBox-two">
                                             <input id="isNewHouse" name="isNewHouse" type="checkbox" name="" title="一手房源" lay-skin="primary" >
+                                        </div>
+
+                                        <div class="CheckBox-two">
+                                            <input id="noPublicRent" name="noPublicRent"  type="checkbox" name="" title="禁止开租" lay-skin="primary">
+                                        </div>
+
+                                        <div class="CheckBox-two">
+                                            <input id="noPublicSale" name="noPublicSale"  type="checkbox" name="" title="禁止开售" lay-skin="primary">
                                         </div>
 
                                         <div class="CheckBox-three divSingle">

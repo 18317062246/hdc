@@ -39,11 +39,11 @@ body .layui-layer-transferHtml .layui-layer-content {
 }
 
 .selects-div-middlelarge{
-    width: 120px;
+    width: 130px;
 }
 
 .selects-div-middlelarge .layui-form-select{
-    width: 120px !important;
+    width: 130px !important;
 }
 
 .selects-div-middle .layui-form-select{
@@ -277,7 +277,9 @@ body {
     border-radius: 8px;
     margin-left: 9px;
 }
-
+.CaptionCont{
+    border-radius: 0px !important;
+}
 .selects {
     width: 180px;
     height: 25px;

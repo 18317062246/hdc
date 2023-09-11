@@ -135,6 +135,11 @@ public class BuildingService {
                 buildingPo.setElevatorNumber(view.getElevatorNumber()==null?buildingPo.getElevatorNumber():ConvertUtils.SetNull(view.getElevatorNumber()));
                 buildingPo.setElevatorRoomNumber(view.getElevatorRoomNumber()==null?buildingPo.getElevatorRoomNumber():ConvertUtils.SetNull(view.getElevatorRoomNumber()));
                 buildingPo.setBuildingType(view.getBuildingType()==null?buildingPo.getBuildingType():ConvertUtils.SetNull(Integer.parseInt(view.getBuildingType())));
+
+                buildingPo.setNoPublicSale(view.getNoPublicSale() == null ? buildingPo.getNoPublicSale() : ConvertUtils.StringToBool(view.getNoPublicSale()));
+                buildingPo.setNoPublicRent(view.getNoPublicRent() == null ? buildingPo.getNoPublicRent() : ConvertUtils.StringToBool(view.getNoPublicRent()));
+
+
                 editBuildingRequest.setModel(buildingPo);
                 result = buildingDubboService.editBuilding(editBuildingRequest);
             }
@@ -163,6 +168,9 @@ public class BuildingService {
                     buildingPo.setUplinkInfo(buildingUplinkInfoPo);
                     buildingPo.setStairType(view.getSelectStairType());
                     puEnumItemPosDataResult.getData().stream().filter(t -> Objects.equals(t.getItemName(), view.getBuildingType())).findFirst().ifPresent(puEnumItemPoDataResult -> buildingPo.setBuildingType(puEnumItemPoDataResult.getItemID()));
+
+                    buildingPo.setNoPublicSale(view.getNoPublicSale() == null ? buildingPo.getNoPublicSale() : ConvertUtils.StringToBool(view.getNoPublicSale()));
+                    buildingPo.setNoPublicRent(view.getNoPublicRent() == null ? buildingPo.getNoPublicRent() : ConvertUtils.StringToBool(view.getNoPublicRent()));
 
 
                     buildings.add(buildingPo);

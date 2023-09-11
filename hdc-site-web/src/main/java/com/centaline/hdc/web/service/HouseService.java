@@ -66,7 +66,7 @@ public class HouseService {
 
     public PagingResult<RoomInfoView> queryRoomInfoList(SearchHouseRequest request) {
         DataResult<PageInfo<HousePo>> result = new DataResult<>();
-        if (request.getPageSize() == null && request.getPageIndex() == null) {
+        if ((request.getPageSize() == null && request.getPageIndex() == null)||(request.getPageSize() == 0 && request.getPageIndex() == 0)) {
             SearchHouseListRequest searchHouseListRequest = new SearchHouseListRequest();
             searchHouseListRequest.setBuildingID(request.getBuildingID());
             return queryRoomInfoList(searchHouseListRequest);
@@ -118,6 +118,9 @@ public class HouseService {
             housePo.setHouseID(view.getHouseId());
             housePo.setDirection(view.getDirection());
             housePo.setFloorName(view.getFloor().toString());
+            housePo.setNoPublicSale(ConvertUtils.StringToBool(view.getNoPublicSale()));
+            housePo.setNoPublicRent(ConvertUtils.StringToBool(view.getNoPublicRent()));
+
 
             if(view.getHouseId()!=null&& view.getHouseId()>0){
                 EditHouseRequest addHouseRequest=new EditHouseRequest();
@@ -152,6 +155,8 @@ public class HouseService {
             generateHousePo.setExcludeFloorNumber(view.getExcludeFloorNumber());
             generateHousePo.setExcludeRoomNumber(view.getExcludeRoomNumber());
             batchGenerateHouseRequest.setModel(generateHousePo);
+            generateHousePo.setNoPublicSale(ConvertUtils.StringToBool(view.getNoPublicSale()));
+            generateHousePo.setNoPublicRent(ConvertUtils.StringToBool(view.getNoPublicRent()));
             result= houseDubboService.batchGenerateHouse(batchGenerateHouseRequest);
         }
         return result;

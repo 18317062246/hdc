@@ -1422,10 +1422,10 @@ public class EstateService {
      * 判断子盘是否使用过该地址
      */
     public Boolean checkSubEstateUseAddress(CheckSubEstateUseAddressRequest request) {
+
         if (request.getEstateID() == null || request.getAddressID() == null) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }
-
         EstatePo oldEstate = estateDao.getById(request.getEstateID());
         if (oldEstate == null) {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());

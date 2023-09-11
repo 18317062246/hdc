@@ -191,11 +191,20 @@
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="6">
-                                                <el-form-item prop="propertyRight" :show-message="false">
+                                                <el-form-item prop="propertyRightList" :show-message="false">
                                                      <span slot="label">
                                                         产权性质<span style="color: red;">(必填):</span>
                                                      </span>
-                                                    <el-select v-model="estateFrom.propertyRight" clearable placeholder="请选择">
+<%--                                                    <el-select v-model="estateFrom.propertyRight" clearable placeholder="请选择">
+                                                        <el-option
+                                                                v-for="item in propertyRights"
+                                                                :key="item.itemID"
+                                                                :label="item.itemName"
+                                                                :value="item.itemID">
+                                                        </el-option>
+                                                    </el-select>--%>
+                                                    <el-select v-model="estateFrom.propertyRightList" multiple
+                                                               collapse-tags placeholder="请选择">
                                                         <el-option
                                                                 v-for="item in propertyRights"
                                                                 :key="item.itemID"
@@ -1768,6 +1777,7 @@
                         let datas = {
                             model
                         }
+                        console.log('aaa333',datas.model);
                         this.isGKXXDisabled = false;
                         this.isEstateFromGKXXDisabled = true;
                         const url = '/estatemanage/editEstate';

@@ -5,6 +5,7 @@ import com.centaline.hdc.entity.dto.PagingResult;
 import com.centaline.hdc.entity.dto.request.building.*;
 import com.centaline.hdc.entity.vo.EstateFrameBuildingDetailView;
 import com.centaline.hdc.entity.vo.EstateFrameBuildingInfoView;
+import com.centaline.hdc.web.config.AppConfig;
 import com.centaline.hdc.web.service.BuildingService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import javax.annotation.Resource;
 import java.util.List;
 
 @Controller
@@ -23,6 +25,8 @@ public class BuildingController {
     @Autowired
     private BuildingService buildingService;
 
+    @Resource
+    private AppConfig appConfig;
 
     /**
      * 楼盘框架栋座列表
@@ -32,6 +36,7 @@ public class BuildingController {
     @RequestMapping("/manage/list")
     public String buildingmanagelist(Model output) {
         output.addAttribute("Title","楼盘框架栋座列表");
+        output.addAttribute("cityShortEname",appConfig.getCityInfoName());
         return "building/managelist";
     }
 

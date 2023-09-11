@@ -59,6 +59,9 @@
         <if test="streetNameFullPY != null and streetNameFullPY != ''">
             and StreetNameFullPY like concat('%',#{streetNameFullPY},'%')
         </if>
+        <if test="districtID != null">
+            and DistrictID =#{districtID}
+        </if>
     </sql>
     <sql id="selectFromStreet">
         SELECT

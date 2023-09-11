@@ -289,4 +289,6 @@ public class HousePo implements Serializable {
      * 禁止开租
      */
     public Boolean noPublicRent;
+
+    public String houseCode;
 }

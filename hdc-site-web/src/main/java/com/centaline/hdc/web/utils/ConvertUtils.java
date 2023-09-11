@@ -1,6 +1,7 @@
 package com.centaline.hdc.web.utils;
 
 import com.centaline.hdc.entity.po.baseInfo.*;
+import com.centaline.hdc.entity.po.estate.EstateAddressPo;
 import com.centaline.hdc.entity.vo.*;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.pagehelper.PageInfo;
@@ -193,6 +194,9 @@ public class ConvertUtils {
             view.setShopZoneName(model.getShopZoneName());
             view.setCertName(model.getCertName());
 
+            view.setMarketLevel(model.getMarketLevel()==null?"":(model.getMarketLevel()==2?"一手":"二手"));
+            view.setParentEstateName(model.getParentEstateName());
+            view.setParentEstateID(model.getParentEstateID());
             return view;
         };
         PagingResult<CommunityInfoView> pagingResult = DataResultPageInfoToPagingResult(dataResult, callbackFunction);
@@ -314,6 +318,7 @@ public class ConvertUtils {
             view.setIsEstateImgLock(BoolToCheckBoxString(model.getIsEstateImgLock()) );
             view.setIsOnlyRent(BoolToCheckBoxString(model.getIsOnlyRent()) );
             view.setShowInWeb(BoolToCheckBoxString(model.getShowInWeb()) );
+            view.setIsLuxurious(BoolToCheckBoxString(model.getIsLuxurious()) );
             //view.setCbx6(BoolToCheckBoxString(model.getNoPublic()) );
             view.setDistrictType(model.getDistrictType());
 /*            view.setSinaName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"新浪"));
@@ -351,7 +356,24 @@ public class ConvertUtils {
             view.setParentEstateID(model.getParentEstateID());
 
             view.setLockFlag(model.getLockFlag());
+            view.setMarketLevel(model.getMarketLevel());
+            view.setLongitudes(model.getLongitudes());
+            view.setLatitudes(model.getLatitudes());
+/*            List<EstateAddressPo> estateAddressPos=new ArrayList<>();
+            EstateAddressPo estateAddressPo1=new EstateAddressPo();
+            estateAddressPo1.ID=1;
+            estateAddressPo1.estateID=22367;
+            estateAddressPo1.addressID=1;
+            estateAddressPo1.address="测试地址1";
+            estateAddressPos.add(estateAddressPo1);
+            EstateAddressPo estateAddressPo2=new EstateAddressPo();
+            estateAddressPo2.ID=2;
+            estateAddressPo2.estateID=22367;
+            estateAddressPo2.addressID=2;
+            estateAddressPo2.address="测试地址2";
+            estateAddressPos.add(estateAddressPo2);*/
 
+            view.setDetailAddressList(model.getDetailAddressList());
             return view;
         };
         return DataResultObjectToPagingResult(dataResult, callbackFunction);
@@ -459,6 +481,7 @@ public class ConvertUtils {
             view.setFloor(model.getFloor());
             view.setIsHouseTypeImgLinked(model.getIsHouseTypeImgLinked());
             view.setAplusID(model.getAplusID());
+            view.setHouseCode(model.getHouseCode());
             return view;
         };
         return DataResultListToPagingResult(dataResult, callbackFunction);

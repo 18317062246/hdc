@@ -102,6 +102,7 @@ var importExcel=function (obj, convert, callback) {
             // 可以在读取数据的同时梳理数据
             fields: convert
         }, function (data, book) {
+            console.log('aaa',data)
             // data: {1: {sheet1: [{id: 1, name: 2}, {...}]}}// 工作表的数据对象
             // book: {1: {Sheets: {}, Props: {}, ....}} // 工作表的整个原生对象，https://github.com/SheetJS/js-xlsx#workbook-object
             // 也可以全部读取出来再进行数据梳理
@@ -123,8 +124,8 @@ var importExcel=function (obj, convert, callback) {
              * 1. 渲染时为每个cell加上唯一的ID，demo里边采用 table-export-文件索引-sheet名称-行索引-列索引
              * 2. 根据 book[文件索引].Sheets[sheet名称]['!merge'] 参数，取左上角元素设置 colspan 以及 rowspan，并删除其他元素
              */
-            console.log(JSON.stringify(data[0]['Sheet1']))
-            callback(data[0]['Sheet1'])
+            console.log(data[0]['sheet1'])
+            callback(data[0]['sheet1'])
 
         })
     } catch (e) {
@@ -147,6 +148,18 @@ var bindSelectStairType=function (sname) {
             form.render("select");
         });
     })
+}
+
+var bindSelectAddress=function (detailAddressList,name) {
+    $("select[name='"+name+"']").each(function (j,k) {
+        var selectAddress =k;
+        console.log("select[name='"+name+"']")
+        $(selectAddress).html("<option value=''>栋座地址</opton>");
+        $(detailAddressList).each(function (i, e) {
+            $(selectAddress).append("<option value='" + e.addressID + "'>" +e.address + "</option>");
+        });
+    })
+
 }
 
 
@@ -347,6 +360,7 @@ var bindPropertyUsage=function (obj) {
             $(propertyUsage).append("<option value='" + e.enumItemID + "'>" + e.enumItemName + "</option>");
         });
         obj.SumoSelect({
+            //placeholder:"请选择1",
             csvDispCount :  0
         });
     })
@@ -652,6 +666,67 @@ var bindEstate2=function(obj,isBigEstate,estates,max,type,tags) {
     });*/
 }
 
+var addAddress=function (obj,addressList) {
+    $(addressList).each(function (index,item) {
+        var option = new Option(item.address, item.addressID, false, true);
+        obj.append(option);
+        console.log('呵呵2',item);
+
+    })
+    obj.trigger('change');
+}
+
+var bindAddress=function (obj,addressList,parentEstateID,estateIds,callback) {
+    $(obj).select2({
+        language: {
+            noResults: function(params) {
+                return '暂无数据';
+            }
+        },
+        placeholder: '请输入地址',
+        allowClear: true,
+        ajax: {
+            async:true,
+            url: '/estateframe/address/search',
+            type: "POST",
+            contentType: "application/json",
+            data: function (params) {
+                var query = {
+                    "parentEstateID": parentEstateID,
+                    "estateIds": estateIds,
+                    "address": params.term,
+                    "count":100
+                }
+                return JSON.stringify(query);
+            },
+            processResults: function (data) {
+                var list = [];
+                console.log('ggggggggggggggggg',data);
+                $(data.result.estateAddressPoList).each(function (i, e) {
+                    list.push({"id": e.addressID, "text": e.address})
+                });
+                console.log('呵呵1',list);
+                if(callback!=null){
+                    callback(data.result.estateAddressPoList)
+                }
+
+                return {
+                    results: list
+                };
+            }
+        }
+    });
+
+    $(addressList).each(function (index,item) {
+        var option = new Option(item.address, item.addressID, false, true);
+        obj.append(option);
+        console.log('呵呵2',item);
+
+    })
+    obj.trigger('change');
+
+}
+
 var bindEstate=function(obj,isBigEstate,bigestateIDs,max){
     ajaxPagingResult($,"/estateframe/info/list",{
         "pageIndex": 1,
@@ -824,6 +899,7 @@ var buttonConfirm=function(type,callbackAjax,isClose) {
     });
 }
 
+
 var buttonConfirmAjax=function(target,callbackAjax,isConfirm){
     layui.use('form', function () {
         var $ = layui.jquery,
@@ -913,10 +989,54 @@ var ajaxDataResult=function($,url,data,callback,async){
     });
 }
 
+var ajaxDataResultNoLoading=function($,url,data,callback,async){
+    $.ajax({
+        type: "POST",
+        async:async==null?true:async,
+        url: url,
+        data:  JSON.stringify(data),
+        contentType: "application/json",
+        success: function (data) {
+            console.log(data);
+            if(data!=null){
+                if(data.resultNo==null){
+                    layer.msg("登陆过期，请重新登陆", { icon: 2 });
+                }
+                else {
+                    if(data.resultNo==0) {
+                        callback(data);
+                    }
+                    else{
+                        layer.msg("请求错误:" + data.message, { icon: 2 });
+                    }
+                }
+            }
+            else {
+                layer.msg("请求错误:data为空", { icon: 2 });
+            }
+        },
+        error: function () {
+            layer.msg("请求错误", { icon: 2 });
+        }
+    });
+}
+
 var queryEstateFrameDetail=function (estateID,callback) {
     ajaxDataResult($,"/estateframe/detail", {"estateId":estateID},function (data) {
         callback(data);
     })
+}
+
+var queryEstateFrameDetailSync=function (estateID,callback) {
+    ajaxDataResult($,"/estateframe/detail", {"estateId":estateID},function (data) {
+        callback(data);
+    },false)
+}
+
+var checkSubEstateUseAddress=function (estateID,addressID,callback) {
+    ajaxDataResult($,"/estateframe/subEstateUseAddress/check", {"estateID":estateID,"addressID":addressID},function (data) {
+        callback(data);
+    },false)
 }
 
 var queryEstateFrameBuildingDetail = function (buildingID, callback) {
@@ -947,8 +1067,31 @@ var queryRoomHouseTypeImg = function (houseId, callback) {
     })
 }
 
-var ajaxPagingResult=function($,url,data,callback,async){
-    OpenLoading();
+//经纬度获取片区
+var queryBusinessZoneByLatLong=function (longitudes,latitudes,callback) {
+    ajaxDataResultNoLoading($, "/dictionarymanage/BusinessZoneByLatLong", {"longitudes": longitudes,"latitudes":latitudes}, function (data) {
+        callback(data);
+    })
+}
+
+//经纬度获取板块
+var queryGscopeByLatLong=function (longitudes,latitudes,callback) {
+    ajaxDataResultNoLoading($, "/dictionarymanage/GscopeByLatLong", {"longitudes": longitudes,"latitudes":latitudes}, function (data) {
+        callback(data);
+    })
+}
+
+var ajaxPagingResult=function($,url,data,callback,async,isLoading){
+    console.log('xxxxxxxxxxxxxxxxxxxxx',isLoading)
+    if(isLoading==null||typeof isLoading=='undefined'){
+        isLoading=true;
+    }
+
+    if(isLoading){
+        console.log('ggggggggggggggggggggggggggg',isLoading)
+        OpenLoading();
+    }
+
     $.ajax({
         type: "POST",
         url: url,
@@ -973,11 +1116,16 @@ var ajaxPagingResult=function($,url,data,callback,async){
             else{
                 layer.msg("请求错误:data为空", { icon: 2 });
             }
-            CloseLoading();
+            if(isLoading){
+                CloseLoading();
+            }
+
         },
         error: function () {
             layer.msg("请求错误", { icon: 2 });
-            CloseLoading();
+            if(isLoading){
+                CloseLoading();
+            }
         }
     });
 }
@@ -1017,8 +1165,8 @@ var checkDataFiledNumber=function (data, arr) {
     for (var q in arr){
         var flag=false;
         for(var p in data.field) {
-            console.log('p:' + p);
-            console.log('q:' + arr[q]);
+/*            console.log('p:' + p);
+            console.log('q:' + arr[q]);*/
             if (p == arr[q]) {
                 if (!data.field[p]) {
                     data.field[p] = -1
@@ -1034,12 +1182,29 @@ var checkDataFiledNumber=function (data, arr) {
 
 }
 
+var convertDataStringToBool=function (data,arr) {
+    for (var q in arr){
+        var flag=false;
+        for(var p in data.field) {
+            if (p == arr[q]) {
+                if (data.field[p]=="off") {
+                    data.field[p] = false
+                }
+                else if (data.field[p]=="on") {
+                    data.field[p] = true
+                }
+                break;
+            }
+        }
+    }
+}
+
 var checkDataFiledBool=function (data,arr) {
     for (var q in arr){
         var flag=false;
         for(var p in data.field) {
-            console.log('p:' + p);
-            console.log('q:' + arr[q]);
+/*            console.log('p:' + p);
+            console.log('q:' + arr[q]);*/
             if (p == arr[q]) {
                 if (!data.field[p]) {
                     data.field[p] = "off"
@@ -1052,15 +1217,32 @@ var checkDataFiledBool=function (data,arr) {
             data.field[arr[q]]="off"
         }
     }
+}
 
+var checkDataFiledBoolArray=function (data,arr) {
+    for (var q in arr){
+        var flag=false;
+        for(var p in data) {
+            if (p == arr[q]) {
+                if (!data[p]) {
+                    data[p] = "off"
+                }
+                flag = true;
+                break;
+            }
+        }
+        if(!flag){
+            data[arr[q]]="off"
+        }
+    }
 }
 
 var checkDataFiledDate=function (data,arr) {
     for (var q in arr){
         var flag=false;
         for(var p in data.field) {
-            console.log('p:' + p);
-            console.log('q:' + arr[q]);
+/*            console.log('p:' + p);
+            console.log('q:' + arr[q]);*/
             if (p == arr[q]) {
                 if (!data.field[p]) {
                     data.field[p] = "1900-01-01"
@@ -1099,4 +1281,8 @@ var setDataFiled=function (qdata,data) {
 var verifyLayerMsg=function (msg){
     layer.msg(msg, { icon: 2 });
     return false;
+}
+
+var intToString=function(e){
+    return !e?null:e.toString();
 }

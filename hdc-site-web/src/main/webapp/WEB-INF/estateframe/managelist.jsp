@@ -42,36 +42,10 @@
                                 <option value="">板块</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div-large" >
-                            <select  name="selectWebDistrict" id="selectWebDistrict" lay-verify="" lay-filter="selectWebDistrict">
-                                <option value="">住宅战区</option>
-                            </select>
-                        </div>
-                        <div class="layui-inline selects-div-large" >
-                            <select  name="selectZone" id="selectZone" lay-verify="" lay-filter="selectZone">
-                                <option value="">住宅片区</option>
-                            </select>
-                        </div>
-                        <div class="layui-inline selects-div-large" >
-                            <select  name="selectShopDistrict" id="selectShopDistrict" lay-verify="" lay-filter="selectShopDistrict">
-                                <option value="">工商铺战区</option>
-                            </select>
-                        </div>
-                        <div class="layui-inline selects-div-large" >
-                            <select  name="selectShopZone" id="selectShopZone" lay-verify="" lay-filter="selectShopZone">
-                                <option value="">工商铺片区</option>
-                            </select>
-                        </div>
-                        <div class="layui-inline selects-div-large" >
-                            <select  name="selectOfficeDistrict" id="selectOfficeDistrict" lay-verify="" lay-filter="selectOfficeDistrict">
-                                <option value="">写字楼战区</option>
-                            </select>
-                        </div>
-                        <div class="layui-inline selects-div-large" >
-                            <select  name="selectOfficeZone" id="selectOfficeZone" lay-verify="" lay-filter="selectOfficeZone">
-                                <option value="">写字楼片区</option>
-                            </select>
-                        </div>
+
+                        <jsp:include page="${cityShortEname}/managelist/part1.jsp"/>
+
+
 <%--                        <div class="layui-inline selects-div-middle"  >
                             <select class="selects" name="selectLockType" id="selectLockType" lay-verify="" lay-filter="selectLockType">
                                 <option value="estateLock">楼盘锁定</option>
@@ -85,18 +59,31 @@
                                 <option value="2">楼盘不锁定</option>
                                 <option value="3">户型图锁定</option>
                                 <option value="4">户型图不锁定</option>
+                                <option value="5">小区图锁定</option>
+                                <option value="6">小区图不锁定</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div-middle" >
-                            <select class="selects" name="selectPropertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
+                        <div class="layui-inline selects-div-middle"  >
+                            <select class="selects" name="selectMarketLevel" id="selectMarketLevel" lay-verify="" lay-filter="selectMarketLevel">
+                                <option value="">全部类别</option>
+                                <option value="2">一手</option>
+                                <option value="3">二手</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div-middle" style="line-height: normal !important;width: 200px;margin-top: -4px;" >
+<%--                            <select class="selects" name="selectPropertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
                                 <option value="">物业用途</option>
+                            </select>--%>
+                            <select  lay-ignore multiple="multiple" class="" placeholder="物业用途" name="selectPropertyUsage" id="selectPropertyUsage"  >
                             </select>
                         </div>
                         <div class="layui-inline selects-div-middle"  >
                             <select class="selects" name="selectSearchStr" id="selectSearchStr" lay-verify="" lay-filter="selectSearchStr">
-                                <option value="estateName">楼盘名</option>
+                                <option value="estateName">楼盘名称</option>
                                 <option value="certName">楼盘产证名</option>
-                                <option value="detailAddress">地址</option>
+                                <option value="detailAddress">楼盘地址</option>
+                                <option value="bigEstateName">大盘名称</option>
+                                <option value="bigEstateAddress">大盘地址</option>
                             </select>
                         </div>
                         <div class="layui-inline">
@@ -109,8 +96,18 @@
                             <div id="communityNameDiv" style="height: 54px;">
                                 <el-autocomplete style=""
                                                  v-model="estateName"
-                                                 placeholder="请输入楼盘名"
+                                                 placeholder="请输入楼盘名称"
                                                  :fetch-suggestions="remoteEstateMethod"
+                                                 :popper-class="el-autocomplete-suggestion"
+                                                 :popper-append-to-body="false"
+                                                 size="mini">
+                                </el-autocomplete>
+                            </div>
+                            <div id="bigEstateNameDiv" style="height: 54px;display: none">
+                                <el-autocomplete style=""
+                                                 v-model="bigEstateName"
+                                                 placeholder="请输入大盘名称"
+                                                 :fetch-suggestions="remoteBigEstateMethod"
                                                  :popper-class="el-autocomplete-suggestion"
                                                  :popper-append-to-body="false"
                                                  size="mini">
@@ -145,7 +142,10 @@
 <%--                                    <th style="width: 25px;">城市</th>--%>
 <%--                                    <th>行政区</th>
                                     <th>板块</th>--%>
-                                    <th style="width: 50px;">产证名</th>
+                                    <th style="width: 50px;">楼盘产证名</th>
+                                    <th style="width: 25px;">类别</th>
+                                    <th style="width: 50px;">所属大盘</th>
+                                    <th style="width: 50px;">楼盘管理页</th>
                                     <th style="width: 70px">行政区/板块</th>
                                     <th style="width: 150px">战区/片区</th>
 <%--                                    <th>住宅战区</th>
@@ -168,7 +168,7 @@
                                 <tbody id="tdEstateFrameInfo">
                                 </tbody>
                             </table>
-                        </div>
+                        </div>tdEstateFrameInfo
 
                     </div>
                     <!-- 分页 -->
@@ -200,6 +200,7 @@
                 menus: [],
                 estateOptions: [],
                 estateName: '',
+                bigEstateName:'',
                 currentPage: 1,  // 当前页码
                 pageSize: 20  // 每页显示的行数
             }
@@ -228,12 +229,20 @@
                 }
             },
             remoteEstateMethod(queryString, cb) {
-                if (queryString !== '') {
+                this.EstateMethod(queryString, cb,false)
+            },
+            remoteBigEstateMethod(queryString, cb) {
+                this.EstateMethod(queryString, cb,true)
+            },
+
+            EstateMethod(queryString, cb,isBigEstate){
+                console.log('queryString',queryString)
+                if (!!queryString ) {
                     let datas = {
                         estateName: queryString.trim(),
                         pageIndex: 1,
                         pageSize: 20,
-                        isBigEstate:false
+                        isBigEstate:isBigEstate
                     }
                     // 发ajax请求，用以获取数据
                     const url = '/estatemanage/searchEstate';
@@ -246,10 +255,10 @@
                                 let results = this.estateOptions.filter(item=>{
                                     item.value = item.estateName;
                                     return item
-/*                                    if (item.estateName.indexOf(queryString) > -1) {
-                                        item.value = item.estateName;
-                                        return item;
-                                    }*/
+                                    /*                                    if (item.estateName.indexOf(queryString) > -1) {
+                                                                            item.value = item.estateName;
+                                                                            return item;
+                                                                        }*/
                                 });
                                 console.log('222',results)
                                 cb(results);

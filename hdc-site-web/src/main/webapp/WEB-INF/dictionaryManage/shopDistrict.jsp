@@ -13,7 +13,7 @@
     <div class="app-main-middle">
         <el-table :data="tableShopDistrictData" stripe style="width: 100%" size="mini">
             <el-table-column prop="shopDistrictID" label="编号"></el-table-column>
-            <el-table-column prop="shopDistrictName" label="工商铺战区"></el-table-column>
+            <el-table-column prop="shopDistrictName" label="商铺战区"></el-table-column>
             <el-table-column prop="sequence" label="显示顺序"></el-table-column>
             <el-table-column prop="updateTime" label="更新时间"></el-table-column>
             <el-table-column fixed="right" label="操作" width="100">
@@ -46,9 +46,9 @@
             </el-pagination>
         </el-footer>
     </div>
-    <el-dialog @close="$refs['shopDistrictForm'].resetFields()" :close-on-click-modal="false" :title="shopDistrictForm.shopDistrictID?'编辑工商铺战区':'新增工商铺战区'" :visible.sync="shopDistrictFormVisible">
+    <el-dialog @close="$refs['shopDistrictForm'].resetFields()" :close-on-click-modal="false" :title="shopDistrictForm.shopDistrictID?'编辑商铺战区':'新增商铺战区'" :visible.sync="shopDistrictFormVisible">
         <el-form :model="shopDistrictForm" :rules="shopDistrictCheck" ref="shopDistrictForm">
-            <el-form-item label="工商铺战区名称" label-width="110px" prop="shopDistrictName">
+            <el-form-item label="商铺战区名称" label-width="110px" prop="shopDistrictName">
                 <el-input v-model="shopDistrictForm.shopDistrictName" class="width_input"></el-input>
             </el-form-item>
             <el-form-item label="显示排序" label-width="110px" prop="sequence">

@@ -473,6 +473,26 @@ input[type="text"] {
     cursor: pointer
 }
 
+.selectMultiPlus{
+    font-size: 12px !important;
+    border-radius: 0 6px 6px 0;
+    width: 71px;
+    height: 32px;
+    text-align: center;
+    line-height: 32px;
+    position: absolute;
+    top: 34px;
+    right: 0px;
+    cursor: pointer;
+    background-color: #EE6B6B !important;
+    color: white;
+}
+
+.inputAddDetailAddress{
+    width: 500px;
+    margin: 30px auto !important;
+}
+
 .roomplus {
     font-size: 20px !important;
     border-radius: 0 6px 6px 0;
@@ -490,6 +510,11 @@ input[type="text"] {
 
 .plusLeft{
     margin-right: 40px;
+}
+
+.selectMultiMargin{
+    margin-top: 6px;
+    margin-right:70px
 }
 
 .smallTop{

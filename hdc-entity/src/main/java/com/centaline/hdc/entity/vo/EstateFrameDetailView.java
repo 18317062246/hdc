@@ -1,5 +1,7 @@
 package com.centaline.hdc.entity.vo;
 
+import com.centaline.hdc.entity.constants.Compare;
+import com.centaline.hdc.entity.po.estate.EstateAddressPo;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.centaline.hdc.entity.constants.JwtConstants;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
@@ -45,6 +47,13 @@ public class EstateFrameDetailView {
      * 楼盘地址
      */
     private String detailAddress;
+
+    /**
+     * 详细地址 20230807修改 上海存在多个地址
+     * 编辑时需要传入 ID,estateid,addressid,Address
+     * 新增时关联楼盘的地址需要传入 AddressID,Address
+     **/
+    public List<EstateAddressPo> detailAddressList;
 
     /**
      * 宗地号
@@ -127,6 +136,7 @@ public class EstateFrameDetailView {
     private String isEstateImgLock;
     private String isOnlyRent;
     private String showInWeb;
+    private String isLuxurious;
     private String cbx6;
 
     public List<Integer> subEstateIds;
@@ -183,6 +193,22 @@ public class EstateFrameDetailView {
     private String districtTypeName;
     // 功能类型
     private String operationSource;
+
+    /**
+     * 楼盘类别 一手：2 二手：3
+     **/
+    public Byte marketLevel;
+
+    /**
+     * 经度
+     **/
+    public BigDecimal longitudes = BigDecimal.ZERO;
+
+
+    /**
+     * 纬度
+     **/
+    public BigDecimal latitudes = BigDecimal.ZERO;
 
     @Data
     public static class portConfiguration{

@@ -21,7 +21,7 @@
                 <jsp:include page="../include/aside.jsp"/>
             </c:if>
             <el-container>
-                <div class="layui-form">
+                <div class="layui-form" style="width: 100%">
 
 
                     <div class="font-one">大盘管理</div>
@@ -43,36 +43,8 @@
                                 <option value="">板块</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div-large" >
-                            <select  name="selectWebDistrict" id="selectWebDistrict" lay-verify="" lay-filter="selectWebDistrict">
-                                <option value="">住宅战区</option>
-                            </select>
-                        </div>
-                        <div class="layui-inline selects-div-large" >
-                            <select  name="selectZone" id="selectZone" lay-verify="" lay-filter="selectZone">
-                                <option value="">住宅片区</option>
-                            </select>
-                        </div>
-                        <div class="layui-inline selects-div-large" >
-                            <select  name="selectShopDistrict" id="selectShopDistrict" lay-verify="" lay-filter="selectShopDistrict">
-                                <option value="">工商铺战区</option>
-                            </select>
-                        </div>
-                        <div class="layui-inline selects-div-large" >
-                            <select  name="selectShopZone" id="selectShopZone" lay-verify="" lay-filter="selectShopZone">
-                                <option value="">工商铺片区</option>
-                            </select>
-                        </div>
-                        <div class="layui-inline selects-div-large" >
-                            <select  name="selectOfficeDistrict" id="selectOfficeDistrict" lay-verify="" lay-filter="selectOfficeDistrict">
-                                <option value="">写字楼战区</option>
-                            </select>
-                        </div>
-                        <div class="layui-inline selects-div-large" >
-                            <select  name="selectOfficeZone" id="selectOfficeZone" lay-verify="" lay-filter="selectOfficeZone">
-                                <option value="">写字楼片区</option>
-                            </select>
-                        </div>
+                        <jsp:include page="${cityShortEname}/managelist/part1.jsp"/>
+
                         <div class="layui-inline selects-div-middle"  >
                             <select class="selects" name="selectSearchStr" id="selectSearchStr" lay-verify="" lay-filter="selectSearchStr">
                                 <option value="estateName">大盘名</option>

@@ -14,6 +14,7 @@ import com.centaline.hdc.entity.dto.request.shopDistrict.*;
 import com.centaline.hdc.entity.dto.request.shopZone.*;
 import com.centaline.hdc.entity.dto.request.station.*;
 import com.centaline.hdc.entity.dto.request.store.*;
+import com.centaline.hdc.entity.dto.request.street.SearchStreetRequest;
 import com.centaline.hdc.entity.po.baseInfo.*;
 import com.centaline.hdc.entity.vo.*;
 import com.centaline.hdc.web.config.AppConfig;
@@ -87,6 +88,10 @@ public class DictionaryController {
     @DubboReference(interfaceClass = IOfficeZoneDubboService.class, registry = ConstantUtils.DUBBO_HDC)
     private IOfficeZoneDubboService officeZoneDubboService;
 
+    @DubboReference(interfaceClass = IStreetDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IStreetDubboService streetDubboService;
+
+
     @Resource
     private WebPageConfig webPageConfig;
 
@@ -113,6 +118,7 @@ public class DictionaryController {
         model.addAttribute("inCentaSpace", inCentaSpace);
         model.addAttribute("keyBoxState", webPageConfig.keyBoxState);
         model.addAttribute("verifyPermissions", JSON.toJSON(dataResult.getResult()));
+        model.addAttribute("cityShortEname",appConfig.getCityInfoName());
         return "dictionaryManage/index";
     }
 
@@ -640,7 +646,7 @@ public class DictionaryController {
     }
 
     /**
-     * 住宅战区
+     * 住宅战区（城区）
      * @param request
      * @return
      */
@@ -652,7 +658,7 @@ public class DictionaryController {
     }
 
     /**
-     * 住宅片区
+     * 住宅片区（片区）
      * @param
      * @return
      */
@@ -661,6 +667,18 @@ public class DictionaryController {
     public PagingResult<BusinessZoneView> queryBusinessZoneList(@RequestBody SearchBusinessZoneRequest request){
         PagingResult<BusinessZoneView> businessZones= dictionaryService.queryBusinessZones(request);
         return businessZones;
+    }
+
+    /**
+     * 街道
+     * @param request
+     * @return
+     */
+    @PostMapping("/street/list")
+    @ResponseBody
+    public DataResult<PageInfo<StreetPo>> queryStreetList(@RequestBody SearchStreetRequest request){
+        DataResult<PageInfo<StreetPo>> streets= streetDubboService.searchStreet(request);
+        return streets;
     }
 
 
@@ -674,5 +692,25 @@ public class DictionaryController {
     public PagingResult<EnumItemView> queryPropertyUsageList(@RequestBody SearchEnumItemRequest request){
         PagingResult<EnumItemView> pagingResults= dictionaryService.queryEnumItems(request);
         return pagingResults;
+    }
+
+    /**
+     * 经纬度获取片区
+     */
+    @PostMapping("/BusinessZoneByLatLong")
+    @ResponseBody
+    public DataResult<BusinessZonePo> getBusinessZoneByLatLong(@RequestBody GetBusinessZoneByLatLongRequest request) {
+        return businessZoneDubboService.getBusinessZoneByLatLong(request);
+    }
+
+    /**
+     * 经纬度获取板块
+     * @param request
+     * @return
+     */
+    @PostMapping("/GscopeByLatLong")
+    @ResponseBody
+    public DataResult<GscopePo> getGscopeByLatLong(@RequestBody GetGscopeByLatLongRequest request){
+        return gscopeDubboService.getGscopeByLatLong(request);
     }
 }

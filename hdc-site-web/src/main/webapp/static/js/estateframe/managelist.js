@@ -21,6 +21,8 @@ var newPagelist=function(obj){
             var communityName
             var detailAddress
             var certName
+            var bigEstateName
+            var detailAddressForBig
 
             var selectSearchStr = $('#selectSearchStr').val();
             if (selectSearchStr === "estateName") {
@@ -32,18 +34,25 @@ var newPagelist=function(obj){
             if (selectSearchStr === "certName") {
                 certName = $("#communityName").val();
             }
-            var propertyUsageID = $("#selectPropertyUsage").val();
+            if (selectSearchStr === "bigEstateName") {
+                bigEstateName = v.bigEstateName;
+            }
+            if (selectSearchStr === "bigEstateAddress") {
+                detailAddressForBig = $("#bigEstateAddress").val();
+            }
+            /*var propertyUsageID = $("#selectPropertyUsage").val();
 
-            var propertyUsages=[];
             if(!!propertyUsageID){
                 propertyUsages.push(propertyUsageID)
-            }
+            }*/
+            var propertyUsages=$("#selectPropertyUsage").val();
 
             var selectShopDistrict=$("#selectShopDistrict").val();
             var selectShopZone=$("#selectShopZone").val();
             var selectOfficeDistrict=$("#selectOfficeDistrict").val();
             var selectOfficeZone=$("#selectOfficeZone").val();
             var schoolID=$("#schoolName").val();
+            var marketLevel=$("#selectMarketLevel").val();
             var request= {
                 "pageSize": obj.pageSize,
                 "districtID": districtID,
@@ -53,8 +62,11 @@ var newPagelist=function(obj){
                 "estateName": communityName,
                 "detailAddress": detailAddress,
                 "certName": certName,
+                "bigEstateName": bigEstateName,
+                "detailAddressForBig": detailAddressForBig,
                 "cityId": cityID,
-                "propertyUsageID": propertyUsageID,
+                "marketLevel":marketLevel,
+/*                "propertyUsageID": propertyUsageID,*/
                 "propertyUsages": propertyUsages,
                 "parentEstateID": estateID,
                 "shopDistrictID": selectShopDistrict,
@@ -78,6 +90,14 @@ var newPagelist=function(obj){
                 if(selectLock==="4") {
                     request["isHouseTypeImgLock"]=false;
                 }
+                if(selectLock==="5") {
+                    request["isEstateImgLock"]=true;
+                }
+                if(selectLock==="6") {
+                    request["isEstateImgLock"]=false;
+                }
+
+
             }
             return request;
         }()
@@ -94,7 +114,8 @@ $(function () {
     bindSchoolName($("#schoolName"))
     verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
     var estateID = getQueryString("estateID");
-    bindSelectPropertyUsage("selectPropertyUsage");
+    //bindSelectPropertyUsage("selectPropertyUsage");
+    bindPropertyUsage($("#selectPropertyUsage"));
     locationSelect2.bindCity(false,null,true,function () {
         pageCommunityInfoList=newPagelist()
         pageCommunityInfoList.queryWrap2();
@@ -142,11 +163,11 @@ $(function () {
     })
 
     $("#export").click(function (e) {
-        buttonAjax(e.target, function (callback) {
+        buttonConfirm('导出', function (callback) {
             var pageCommunityInfoListExport = newPagelist()
             pageCommunityInfoListExport.queryWrap2({
-                "pageIndex":1,
-                "pageSize":10000,
+                "pageIndex":0,
+                "pageSize":0,
                 "callback": function (data) {
                     console.log(data.data)
                     data.data.unshift({estateID: '楼盘ID',estateName: '楼盘名称', districtName: '城区', businessZoneName: '地理片区', detailAddress: '楼盘地址'});
@@ -202,13 +223,20 @@ $(function () {
             $('#communityName').attr("placeholder","请输入"+  name)
             console.log('aaa',name)
 
-            if(name==="楼盘名"){
+            if(name==="楼盘名称"){
                 $('#communityName').css("display","none");
+                $('#bigEstateNameDiv').css("display","none");
                 $('#communityNameDiv').css("display","block");
             }
-            else{
-                $('#communityName').css("display","block");
+            else if(name==="大盘名称"){
+                $('#communityName').css("display","none");
                 $('#communityNameDiv').css("display","none");
+                $('#bigEstateNameDiv').css("display","block");
+            }
+            else{
+                $('#bigEstateNameDiv').css("display","none");
+                $('#communityNameDiv').css("display","none");
+                $('#communityName').css("display","block");
             }
         });
     });

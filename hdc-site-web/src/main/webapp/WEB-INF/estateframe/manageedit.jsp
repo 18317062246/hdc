@@ -37,22 +37,48 @@
                                     </div>
                                     <div class="layui-inline sumoDetailAddressDiv">
                                         <div class="flexStyle"><p class="lableTop">详细地址：</p><p class="lableTop required-fields">（必填）</p></div>
-<%--                                        <input id="detailAddress" name="detailAddress" type="text" placeholder="" lay-verify="required"
-                                               class="layui-input block-input"/>--%>
-                                        <div class="selectMargin">
-<%--                                        <select lay-ignore class="detailAddress" id="detailAddress" name="detailAddress" >
-                                            <option></option>
-                                        </select>--%>
-                                            <el-autocomplete style=""
-                                                             v-model="detailAddress"
+                                        <%--                                        <input id="detailAddress" name="detailAddress" type="text" placeholder="" lay-verify="required"
+                                                                                       class="layui-input block-input"/>--%>
+                                        <div class="selectMultiMargin">
+                                            <%--                                        <select lay-ignore class="detailAddress" id="detailAddress" name="detailAddress" >
+                                                                                        <option></option>
+                                                                                    </select>--%>
+
+
+                                                <select lay-ignore   cname="详细地址" class="addressSumo" multiple="multiple" id="addressSumo" name="addressSumo" >
+                                                    <option></option>
+                                                </select>
+
+                                            <%--<el-autocomplete style=""
+                                                             v-model=item.address
                                                              placeholder="请输入详细地址"
                                                              :fetch-suggestions="remoteDetailAddressMethod"
                                                              size="mini"
                                                              lay-verify="required"
                                                              class="detailAddress" id="detailAddress" name="detailAddress">
-                                            </el-autocomplete>
+                                            </el-autocomplete>--%>
                                         </div>
+                                        <div class="selectMultiPlus" onclick="addDetailAddress()" >添加地址</div>
                                     </div>
+
+<%--                                    <div style="display: contents;" v-for="(item,index) in items" :key="index">
+                                        <div class="layui-inline sumoDetailAddressDiv">
+                                            <div class="flexStyle"><p class="lableTop">详细地址：</p><p class="lableTop required-fields">（必填）</p></div>
+                                            <div class="selectMultiMargin">
+                                                <el-autocomplete style=""
+                                                                 v-model=item.address
+                                                                 placeholder="请输入详细地址"
+                                                                 :fetch-suggestions="(queryString,callback) => {remoteDetailAddressMethod(queryString,callback,index)}"
+                                                                 size="mini"
+                                                                 lay-verify="required"
+                                                                 class="detailAddress" id="detailAddress" name="detailAddress">
+                                                </el-autocomplete>
+                                            </div>
+                                            <div class="plus" @click="reduceDetailAddress(index)" >-</div>
+                                        </div>
+                                    </div>--%>
+
+
 <%--                                    <div class="layui-inline sumoDiv">
                                         <p class="lableTop">大盘：</p>
 &lt;%&ndash;                                        <select class="selects" name="parentEstateID" lay-verify="required"   id="parentEstateID" lay-verify=""
@@ -74,23 +100,10 @@
                                                     lay-filter="districtID">
                                                 <option value="">行政区</option>
                                             </select>
-                                            <div class="flexStyle"><p class="lableTop">住宅战区：</p><p class="lableTop required-fields">（必填）</p></div>
-                                            <select class="selects" name="webDistrictID" lay-verify="required"   id="webDistrictID"
-                                                    lay-filter="webDistrictID">
-                                                <option value="">住宅战区</option>
-                                            </select>
+
 <%--                                            <div style="visibility: hidden"><p class="lableTop">占位</p></div>
                                             <div style="visibility: hidden"><select class="selects" ><option value="">占位</option></select></div>--%>
-                                            <div class="flexStyle"><p class="lableTop">工商铺战区：</p><p class="lableTop required-fields">（必填）</p></div>
-                                            <select class="selects" name="shopDistrictID" lay-verify="required"   id="shopDistrictID"
-                                                    lay-filter="shopDistrictID">
-                                                <option value="">工商铺战区</option>
-                                            </select>
-                                            <div class="flexStyle"><p class="lableTop">写字楼战区：</p><p class="lableTop required-fields">（必填）</p></div>
-                                            <select class="selects" name="officeDistrictID" lay-verify="required"   id="officeDistrictID"
-                                                    lay-filter="officeDistrictID">
-                                                <option value="">写字楼战区</option>
-                                            </select>
+                                            <jsp:include page="${cityShortEname}/manageedit/part2.jsp"/>
                                         </div>
 
                                         <div class="layui-inline marginRight">
@@ -106,23 +119,13 @@
                                                 <option value="">板块</option>
                                             </select>
 
-                                            <div class="flexStyle"><p class="lableTop">住宅片区：</p><p class="lableTop required-fields">（必填）</p></div>
-                                            <select class="selects" name="zoneID" id="zoneID" lay-verify="required"    lay-filter="zoneID">
-                                                <option value="">住宅片区</option>
-                                            </select>
+
 <%--                                            <div class="flexStyle"><p class="lableTop">房源类型：</p><p class="lableTop required-fields">（必填）</p></div>
                                             <select class="selects" name="districtType" id="districtType" lay-verify="required"    lay-filter="districtType">
                                                 <option value="">房源类型</option>
                                             </select>--%>
+                                            <jsp:include page="${cityShortEname}/manageedit/part3.jsp"/>
 
-                                            <div class="flexStyle"><p class="lableTop">工商铺片区：</p><p class="lableTop required-fields">（必填）</p></div>
-                                            <select class="selects" name="shopZoneID" id="shopZoneID"   lay-verify="required"  lay-filter="shopZoneID">
-                                                <option value="">工商铺片区</option>
-                                            </select>
-                                            <div class="flexStyle"><p class="lableTop">写字楼片区：</p><p class="lableTop required-fields">（必填）</p></div>
-                                            <select class="selects" name="officeZoneID" id="officeZoneID"  lay-verify="required"   lay-filter="officeZoneID">
-                                                <option value="">写字楼片区</option>
-                                            </select>
 
                                         </div>
 
@@ -178,6 +181,19 @@
                                             </div>
                                             <input type="text" name="completeYear" id="completeYear" placeholder=""
                                                    class="layui-input  block-input"/>
+
+                                            <div class="flexStyle">
+                                                <p class="lableTop">经度：</p>
+                                            </div>
+                                            <input type="text" onkeyup="longitudesOnkeyup(this)" name="longitudes" id="longitudes" placeholder=""
+                                                   class="layui-input  block-input"/>
+
+                                            <div class="flexStyle">
+                                                <p class="lableTop">纬度：</p>
+                                            </div>
+                                            <input type="text" onkeyup="latitudesOnkeyup(this)" name="latitudes" id="latitudes" placeholder=""
+                                                   class="layui-input  block-input"/>
+                                            <%--<jsp:include page="${cityShortEname}/manageedit/part4.jsp"/>--%>
                                         </div>
 
                                         <div class="layui-inline marginRight">
@@ -197,22 +213,21 @@
                                                     lay-filter="floorHeightType">
                                                 <option value="">物业类型</option>
                                             </select>
+                                            <jsp:include page="${cityShortEname}/manageedit/part1.jsp"/>
+
+                                            <p class="lableTop" style="visibility: hidden">占位：</p>
+                                            <a href="https://api.map.baidu.com/lbsapi/getpoint/index.html" target="_blank" class="edit link">获取坐标</a>
                                         </div>
 
-                                        <div class="layui-inline">
+<%--                                        <div class="layui-inline">
 
                                             <p class="lableTop" style="visibility: hidden">占位：</p>
                                             <input style="visibility: hidden"  type="text" class="layui-input block-input"/>
 
                                             <p class="lableTop" style="visibility: hidden">占位：</p>
                                             <input type="text" style="visibility: hidden" class="layui-input block-input"/>
-                                            <div class="flexStyle" >
-                                                <p class="lableTop">房源类型：</p><p id="districtTypeRequiredText" style="display: none" class="lableTop required-fields">（必填）</p>
-                                            </div>
-                                            <select class="selects" name="districtType" id="districtType"    lay-filter="districtType">
-                                                <option value="">房源类型</option>
-                                            </select>
-                                        </div>
+                                            <jsp:include page="${cityShortEname}/manageedit/part1.jsp"/>
+                                        </div>--%>
                                     </div>
 
                                     <div class="CheckBox">
@@ -235,10 +250,22 @@
                                         <div class="CheckBox-five">
                                             <input id="showInWeb" name="showInWeb" type="checkbox" name="" title="官网显示" lay-skin="primary">
                                         </div>
+                                        <div class="CheckBox-five">
+                                            <input id="isLuxurious" name="isLuxurious" type="checkbox" name="" title="豪宅盘" lay-skin="primary">
+                                        </div>
 
 <%--                                        <div class="CheckBox-five">
                                             <input id="cbx6" name="cbx6" type="checkbox" name="" title="禁止放盘" lay-skin="primary">
                                         </div>--%>
+                                    </div>
+                                    <div class="CheckBox">
+                                        <div class="CheckBox-six"><p >楼盘类型：</p><p class="required-fields">（必填）</p></div>
+                                        <div class="CheckBox-four">
+                                            <input id="marketLevel2" lay-filter="marketLevel2" name="marketLevel2" type="checkbox" name="" title="二手楼盘" lay-skin="primary">
+                                        </div>
+                                        <div class="CheckBox-five">
+                                            <input id="marketLevel1" lay-filter="marketLevel1" name="marketLevel1" type="checkbox" name="" title="一手楼盘" lay-skin="primary">
+                                        </div>
                                     </div>
                                 </div>
 
@@ -273,6 +300,8 @@
     </el-container>
 </div>
 
+
+
 </body>
 
 <%--<jsp:include page="../include/vue.jsp">
@@ -288,8 +317,13 @@
                 pickedIndex: 0,
                 menus: [],
                 detailAddress: '',
+                item:{ID: 0, estateID: estateID, addressID: 0, address: ""},
                 currentPage: 1,  // 当前页码
-                pageSize: 20  // 每页显示的行数
+                pageSize: 20,  // 每页显示的行数
+                items:[] /*[
+                    {id: 0, value: 'detailAddress1'}
+                    , {id: 0, value: 'detailAddress2'}
+                    , {id: 0, value: 'detailAddress3'}]*/
             }
         },
 
@@ -315,8 +349,18 @@
                     window.location.href = menuUrl
                 }
             },
-            remoteDetailAddressMethod(queryString, cb) {
+            reduceDetailAddress(index) {
+                this.items.splice(index,1);
+            },
+            remoteDetailAddressMethod(queryString, cb,index) {
                 let results = [];
+                if(!!index){
+                    console.log('a1a1',index)
+                    console.log('b1b1',queryString)
+                    //this.items[index].value=queryString
+                    console.log('c1c1',this.items)
+                }
+
 
                 if(gBigEstateDetailAddress!=null) {
                     $.each(gBigEstateDetailAddress.split(','), function (index, item) {
@@ -325,6 +369,8 @@
                         //}
                     });
                 }
+                //
+
                 console.log('123',results)
                 cb(results);
 
