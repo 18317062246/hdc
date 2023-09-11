@@ -1,7 +1,7 @@
 USE [HDC_MAX]
 GO
 
-/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_EST_Building]    Script Date: 2023/8/16 10:32:32 ******/
+/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_EST_Building]    Script Date: 2023/9/6 16:34:30 ******/
 SET ANSI_NULLS ON
 GO
 
@@ -69,7 +69,8 @@ ALTER PROC [dbo].[SP_HDC_EDIT_EST_Building]
 @BuildingPropertyUsages [dbo].TYPE_TABLE_intID READONLY  ,  --物业类型
 @SchoolIDs dbo.TYPE_TABLE_intID READONLY, --对应学校
 @NoPublicSale  bit=NULL,
-@NoPublicRent  bit=NULL
+@NoPublicRent  bit=NULL,
+@Address nvarchar(500) =NULL
 
 AS
 BEGIN
@@ -149,6 +150,11 @@ BEGIN
 				(SELECT *,ROW_NUMBER() OVER(ORDER BY BuildingName) AS Num FROM #Buildings) A
 				WHERE Num=@I				
 				
+				INSERT INTO [dbo].[EST_BuildingUplinkInfo]
+				(BuildingID,[Address])
+				SELECT 
+				@BatchBuildingID,@Address
+
 				--生成ORM Code
 				INSERT INTO [dbo].[ORM_BuildingID] 
 				(BuildingID, BuildingCode, APlusID, CreateTime, UpdateTime)

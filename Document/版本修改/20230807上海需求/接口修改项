@@ -33,8 +33,9 @@
 请输入需要添加的地址点击提交，验证输入地址是否存在 true  提示楼盘地址已存在 不能执行添加
      DataResult<Boolean>  result1= iEstateDubboService.existEstateAddress("石厦北一街7号");
 
-检索楼盘地址地址
+检索楼盘地址
         SearchEstateAddressRequest request=new SearchEstateAddressRequest();
+        request.count=10
         request.setEstateIds(integers);
         request.setAddress("AA");
         request.setParentEstateID(1);
@@ -205,3 +206,25 @@ searchEstate
 
 Apollo
     web 新增 hdc.server.city.shortename=sz
+
+转移图库
+      TransferEstateImagesRequest request1=new TransferEstateImagesRequest();
+        request1.setSourceEstateId(9715);
+        request1.setTargetEstateId(22379);
+        List<Integer> ids=new ArrayList<>();
+        ids.add(19);
+        ids.add(296);
+        request1.setEnumItemIdList(ids);
+        request1.setTransferHouseType(true);
+        transferEstateImages(request1);
+    /**
+     * 转移楼盘图片
+     */
+    DataResult<Boolean> transferEstateImages(TransferEstateImagesRequest request);
+
+
+    /**
+     * 验证户型图是否有房间使用
+     */
+    @Override
+    public DataResult<Boolean> checkHouseTypeImageUseHouse(CheckHouseTypeImageUseHouseRequest request){

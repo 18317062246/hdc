@@ -169,7 +169,7 @@
       @EstateNameFirstPY=#{estateNameFirstPY},
         </if>
         <if test="estateAlias!=null">
-      @EstateAlias=#{estateAlias},
+        @EstateAlias=#{estateAlias},
         </if>
         <if test="certName!=null">
       @CertName=#{certName},
@@ -491,8 +491,11 @@
         <if test="estateName!=null and estateName!='' ">
             AND ( EstateName LIKE '%'+ #{estateName} + '%' OR  [EstateNameFirstPY]  LIKE '%'+ LOWER(#{estateName}) + '%')
         </if>
-        <if test="certName!=null and certName!='' ">
-            AND ( CertName LIKE #{certName}+ '%'  OR  [CertNameFirstPY]  LIKE '%'+ LOWER(#{certName}) + '%')
+      <if test="certName!=null and certName!='' ">
+        AND ( CertName LIKE #{certName}+ '%'  OR  [CertNameFirstPY]  LIKE '%'+ LOWER(#{certName}) + '%')
+      </if>
+        <if test="estateAlias!=null and estateAlias!='' ">
+          AND EstateAlias LIKE '%'+ #{estateAlias} + '%'
         </if>
         <if test="departmentName!=null and departmentName!='' ">
            AND DepartmentName LIKE '%'+ #{departmentName} + '%'
@@ -1083,7 +1086,15 @@
             <foreach collection="allHouseTypeImg" item="item" index="index" open="(" close=")" separator=",">
                 #{item}
             </foreach>
-        </if>
+        </if>;
+      DELETE FROM [dbo].[ORM_House_HouseTypeImg] WHERE HouseTypeImgID IN
+      (
+      select HouseTypeImgID from [dbo].[EST_HouseTypeImg] where IsDelete=1 and EstateID= #{estateID}
+      );
+      UPDATE [EST_House] SET UpdateTime= GETDATE(),[IsHouseTypeImgLinked] = 0 WHERE HouseTypeImgID IN
+      (
+      select HouseTypeImgID from [dbo].[EST_HouseTypeImg] where IsDelete=1 and EstateID= #{estateID}
+      );
     </update>
     <!--获取物业类型列表-->
     <select id="getPropertyUsagesByEstateId" resultType="com.centaline.hdc.entity.po.enumItem.EnumItemPo">
@@ -1260,5 +1271,29 @@
     <if test="address != null and address!=''">
         AND OE.[Address]  LIKE '%'+ #{address} + '%'
     </if>
+  </select>
+
+  <!--转移图库-->
+  <update id="transferEstateImages"  >
+    <if test="imgSubTypes!=null and imgSubTypes.size() >0">
+      UPDATE [dbo].[EST_EstateImg] SET [EstateID]=#{targetEstateId},IsDefault=0,UpdateTime= GETDATE() WHERE
+      [EstateID]=#{sourceEstateId} AND IsDelete=0
+      AND ImgSubType IN
+      <foreach collection="imgSubTypes" item="item" index="index" open="(" close=")" separator=",">
+        #{item}
+      </foreach>
+    </if>
+  </update>
+  <!--转移户型图-->
+  <update id="transferEstateImagesForHouseType">
+    UPDATE [dbo].[EST_HouseTypeImg] SET [EstateID]=#{targetEstateId},UpdateTime= GETDATE() WHERE
+    [EstateID]=#{sourceEstateId} AND IsDelete=0
+  </update>
+  <!--验证户型图是否被使用-->
+  <select id="checkHouseTypeImageUseHouse" resultType="java.lang.Integer" parameterType="java.lang.Long">
+    SELECT count(1)
+    FROM [dbo].[EST_House] H WITH (NOLOCK)
+    LEFT JOIN [dbo].[ORM_House_HouseTypeImg] O WITH (NOLOCK) ON H.HouseID = O.HouseID
+    WHERE H.IsDelete = 0 AND O.HouseTypeImgID = #{value}
   </select>
 </mapper>

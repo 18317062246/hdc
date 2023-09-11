@@ -25,6 +25,7 @@ import com.centaline.hdc.service.mapper.EnumItemMapper;
 import com.centaline.hdc.service.mapper.EstateMapper;
 import com.centaline.hdc.service.mapper.HouseMapper;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
@@ -783,7 +784,27 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     /**
      * 搜索楼盘地址
      */
-    public List<EstateAddressPo>  searchEstateAddress(EstateAddressCriteria criteria) {
+    public List<EstateAddressPo> searchEstateAddress(EstateAddressCriteria criteria) {
         return estateMapper.searchEstateAddress(criteria);
+    }
+
+    /**
+     * 转移楼盘图片
+     */
+    public Integer transferEstateImages(Integer sourceEstateId, Integer targetEstateId, List<Integer> imgSubTypes) {
+        return estateMapper.transferEstateImages(sourceEstateId, targetEstateId, imgSubTypes);
+    }
+
+    /**
+     * 转移户型图
+     */
+    public Integer transferEstateImagesForHouseType(Integer sourceEstateId, Integer targetEstateId) {
+        return estateMapper.transferEstateImagesForHouseType(sourceEstateId, targetEstateId);
+    }
+    /**
+     * 验证户型图是否被房间使用
+     **/
+    public Integer checkHouseTypeImageUseHouse(Long houseTypeImgID) {
+        return estateMapper.checkHouseTypeImageUseHouse(houseTypeImgID);
     }
 }

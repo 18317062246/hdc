@@ -368,4 +368,22 @@ public class EstateDubboService implements IEstateDubboService {
         response.setEstateAddressPoList(estateService.searchEstateAddress(request));
         return DataResult.Success(response);
     }
+
+    /**
+     * 转移楼盘图片
+     */
+    @Override
+    public DataResult<Boolean> transferEstateImages(TransferEstateImagesRequest request) {
+        Boolean response = estateService.transferEstateImages(request);
+        return DataResult.Success(response);
+    }
+
+    /**
+     * 验证户型图是否有房间使用
+     */
+    @Override
+    public DataResult<Boolean> checkHouseTypeImageUseHouse(CheckHouseTypeImageUseHouseRequest request){
+        Boolean response = estateService.checkHouseTypeImageUseHouse(request);
+        return DataResult.Success(response);
+    }
 }

@@ -189,4 +189,25 @@ public interface HouseMapper {
       */
      Integer batchUpdateHouseRoomNo(@Param("poList") List<SimpleHousePo> poList, @Param("userNo") String userNo, @Param("userName") String userName);
 
+
+     /**
+      * 根据 AplusHouseTypeImgKeyID 获取房间号
+      */
+     List<Long> getHouseTypeImgIDByAplusHouseTypeImgKey(@Param("imgKeys") List<String> imgKeys);
+
+
+     /**
+      * 根据 HouseTypeImgKeyID 删除户型图关系
+      */
+     Integer deleteAPlusHouseTypeImg(@Param("houseImgIds") List<Long> houseImgIds);
+
+     /**
+      * 获取HouseID 根据 HouseTypeImgKeyID
+      */
+     List<Long> getHouseIdByAplusHouseTypeImgKey(@Param("houseImgKeys") List<Long> houseImgKeys);
+     /**
+      *  获取获取HouseID 删除关系
+      */
+     Integer deleteAPlusHouseTypeImgByHouseIds(@Param("houseIds") List<Long> houseIds);
+
 }

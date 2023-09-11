@@ -97,6 +97,10 @@ public class SearchEstateRequest extends BaseSearch {
      **/
     public String estateName;
     /**
+     * 楼盘别名
+     **/
+    public String estateAlias;
+    /**
      * 大盘楼盘名称
      **/
     public String bigEstateName;

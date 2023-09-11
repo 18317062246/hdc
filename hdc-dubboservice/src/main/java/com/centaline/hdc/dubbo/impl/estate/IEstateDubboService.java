@@ -191,4 +191,13 @@ public interface IEstateDubboService {
      * 楼盘地址搜索下拉
      */
     DataResult<SearchEstateAddressResponse> searchEstateAddress(SearchEstateAddressRequest request);
+    /**
+     * 转移楼盘图片
+     */
+    DataResult<Boolean> transferEstateImages(TransferEstateImagesRequest request);
+
+    /**
+     * 验证户型图是否有房间使用
+     */
+    DataResult<Boolean> checkHouseTypeImageUseHouse(CheckHouseTypeImageUseHouseRequest request);
 }

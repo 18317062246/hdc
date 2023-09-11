@@ -24,13 +24,13 @@ import java.util.List;
 @Slf4j
 @Controller
 @RequestMapping("shopZone")
-@Api(tags = "工商铺片区")
+@Api(tags = "商铺片区")
 public class ShopZoneController {
 
     @Autowired
     private ShopZoneService shopZoneService;
 
-    @ApiOperation(value = "添加工商铺片区")
+    @ApiOperation(value = "添加商铺片区")
     @PostMapping("addShopZone")
     @ResponseBody
     @VerifyAPlusPermissions(code = "hdc.sys-dictionary.shop-region.edit")
@@ -38,7 +38,7 @@ public class ShopZoneController {
         return DataResult.Success(shopZoneService.addShopZone(request));
     }
 
-    @ApiOperation(value = "更新工商铺片区")
+    @ApiOperation(value = "更新商铺片区")
     @PostMapping("updateShopZone")
     @ResponseBody
     @VerifyAPlusPermissions(code = "hdc.sys-dictionary.shop-region.edit")
@@ -46,7 +46,7 @@ public class ShopZoneController {
         return DataResult.Success(shopZoneService.updateShopZone(request));
     }
 
-    @ApiOperation(value = "根据工商铺片区id删除工商铺片区信息")
+    @ApiOperation(value = "根据商铺片区id删除商铺片区信息")
     @PostMapping("deleteShopZone")
     @ResponseBody
     @VerifyAPlusPermissions(code = "hdc.sys-dictionary.shop-region.edit")
@@ -55,28 +55,28 @@ public class ShopZoneController {
     }
 
 
-    @ApiOperation(value = "检查工商铺片区名字是否存在")
+    @ApiOperation(value = "检查商铺片区名字是否存在")
     @PostMapping("checkShopZoneName")
     @ResponseBody
     public DataResult<Boolean> checkShopZoneName(@RequestBody CheckShopZoneNameRequest request) {
         return DataResult.Success(shopZoneService.checkShopZoneName(request));
     }
 
-    @ApiOperation(value = "搜索工商铺片区")
+    @ApiOperation(value = "搜索商铺片区")
     @PostMapping("searchShopZone")
     @ResponseBody
     public DataResult<List<ShopZonePo>> searchShopZone(@RequestBody SearchShopZoneRequest request) {
         return DataResult.Success(shopZoneService.searchShopZone(request));
     }
 
-    @ApiOperation(value = "搜索工商铺片区")
+    @ApiOperation(value = "搜索商铺片区")
     @PostMapping("searchShopZonePage")
     @ResponseBody
     public DataResult<PageInfo<ShopZonePo>> searchShopZonePage(@RequestBody SearchShopZoneRequest request) {
         return DataResult.Success(shopZoneService.searchShopZonePage(request));
     }
 
-    @ApiOperation(value = "根据城市id和片区id查询工商铺片区信息")
+    @ApiOperation(value = "根据城市id和片区id查询商铺片区信息")
     @PostMapping("getShopZoneById")
     @ResponseBody
     public DataResult<ShopZonePo> getShopZoneById(@RequestBody GetShopZoneByIdRequest request) {

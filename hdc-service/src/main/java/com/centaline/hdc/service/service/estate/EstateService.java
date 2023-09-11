@@ -1432,7 +1432,7 @@ public class EstateService {
         }
         //当大盘地址删除检查子盘地址
         if (oldEstate.getIsBigEstate() != null && oldEstate.getIsBigEstate()
-                && oldEstate.getParentEstateID() != null && oldEstate.getParentEstateID().equals(0)) {
+                && (oldEstate.getParentEstateID() == null || oldEstate.getParentEstateID().equals(0))) {
             List<SimpleEstatePo> simpleEstatePos = estateDao.getSubEstateByParentId(oldEstate.getEstateID(), oldEstate.getParentEstateID(), 1);
             if (!CollectionUtils.isEmpty(simpleEstatePos)) {
                 List<Integer> subEstateIds = simpleEstatePos.stream().map(SimpleEstatePo::getEstateID).collect(Collectors.toList());
@@ -1456,11 +1456,62 @@ public class EstateService {
      * 搜索楼盘地址
      */
     public List<EstateAddressPo> searchEstateAddress(SearchEstateAddressRequest request) {
-        if (request.count==null || request.count == 0) {
+        if (request.count == null || request.count == 0) {
             request.count = 10;
         }
         EstateAddressCriteria criteria = new EstateAddressCriteria();
         BeanUtils.copyProperties(request, criteria);
         return estateDao.searchEstateAddress(criteria);
+    }
+
+    /**
+     * 楼盘图片转移
+     */
+    public Boolean transferEstateImages(TransferEstateImagesRequest request) {
+        if (request.getSourceEstateId() == null || request.getSourceEstateId() == 0
+                || request.getTargetEstateId() == null || request.getTargetEstateId() == 0
+                || CollectionUtils.isEmpty(request.getEnumItemIdList())) {
+            throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
+        }
+        List<EnumItemPo> tempEnumItemPos = enumItemDao.getByIds(request.getEnumItemIdList());
+        if (CollectionUtils.isEmpty(tempEnumItemPos)) {
+            return false;
+        }
+        EstatePo sourceEstate = estateDao.getById(request.getSourceEstateId());
+        if (sourceEstate == null) {
+            throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
+        }
+        EstatePo targetEstate = estateDao.getById(request.getSourceEstateId());
+        if (targetEstate == null) {
+            throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
+        }
+        Integer result = 0;
+        Integer resultHouseType = 0;
+        //修改楼盘图片转移
+        // 4、小区图转移，转出楼盘-小区图-封面，取消设定的封面图标记
+        if (!CollectionUtils.isEmpty(tempEnumItemPos)) {
+            result = estateDao.transferEstateImages(request.getSourceEstateId(), request.getTargetEstateId(), tempEnumItemPos.stream().map(EnumItemPo::getItemID).collect(Collectors.toList()));
+        }
+        //户型图修改逻辑
+        if (request.getTransferHouseType() != null && request.getTransferHouseType()) {
+            resultHouseType = estateDao.transferEstateImagesForHouseType(request.getSourceEstateId(), request.getTargetEstateId());
+        }
+        // 删除【楼盘编号】楼盘栋座单元房间号名称   例;删除 BJ0101联合大厦01栋01单元房间0101
+        String logDetail = String.format("【转移图库】%s-%s至%s-%s",
+                sourceEstate.getEstateCode(), sourceEstate.getEstateName(), targetEstate.getEstateCode(), targetEstate.getEstateName());
+
+        operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.Room, OpertionTypeEnum.Delete, logDetail);
+        return resultHouseType > 0 || result > 0;
+    }
+
+    /**
+     * 验证户型图是否有房间使用
+     */
+    public Boolean checkHouseTypeImageUseHouse(CheckHouseTypeImageUseHouseRequest request) {
+        if (request.getHouseTypeImgID() == null || request.getHouseTypeImgID() == 0) {
+            throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
+        }
+        Integer count = estateDao.checkHouseTypeImageUseHouse(request.getHouseTypeImgID());
+        return count > 0;
     }
 }

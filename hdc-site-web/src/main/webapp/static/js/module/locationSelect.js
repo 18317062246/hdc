@@ -376,7 +376,7 @@ function LocationSelect2(isListPage) {
         }
         var request = {"shopDistrictID": parseInt(shopDistrictID)};
         ajaxPagingResult($, "/dictionarymanage/shopZone/searchShopZone", request, function (data) {
-            $(shopZoneObj).html("<option value=''>工商铺片区</opton>");
+            $(shopZoneObj).html("<option value=''>商铺片区</opton>");
             $(data.result).each(function (i, e) {
                 $(shopZoneObj).append("<option value='" + e.shopZoneID + "'>" + e.shopZoneName + "</option>");
             });
