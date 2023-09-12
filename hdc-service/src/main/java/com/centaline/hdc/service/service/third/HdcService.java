@@ -269,14 +269,14 @@ public class HdcService {
         if (poList.size() == 1) {
             //删除历史户型图
             houseDao.updateHouseTypeImageForAPlus(poList.get(0).getHouseTypePrimary());
-            //获取aplusHouseTypeImgKey存在的数据
-            List<Long> aplusHouseTypeImgKeyList = houseDao.getHouseTypeImgIDByAplusHouseTypeImgKey(aplusHouseTypeImgKeys);
-            if(!CollectionUtils.isEmpty(aplusHouseTypeImgKeyList)) {
-                houseDao.deleteAPlusHouseTypeImg(aplusHouseTypeImgKeyList);
-                List<Long> houseIds = houseDao.getHouseIdByAplusHouseTypeImgKey(aplusHouseTypeImgKeyList);
-                if (!CollectionUtils.isEmpty(houseIds)) {
-                    houseDao.deleteAPlusHouseTypeImgByHouseIds(houseIds);
-                }
+        }
+        //获取aplusHouseTypeImgKey存在的数据
+        List<Long> aplusHouseTypeImgKeyList = houseDao.getHouseTypeImgIDByAplusHouseTypeImgKey(aplusHouseTypeImgKeys);
+        if(!CollectionUtils.isEmpty(aplusHouseTypeImgKeyList)) {
+            houseDao.deleteAPlusHouseTypeImg(aplusHouseTypeImgKeyList);
+            List<Long> houseIds = houseDao.getHouseIdByAplusHouseTypeImgKey(aplusHouseTypeImgKeyList);
+            if (!CollectionUtils.isEmpty(houseIds)) {
+                houseDao.deleteAPlusHouseTypeImgByHouseIds(houseIds);
             }
         }
         //添加户型图
