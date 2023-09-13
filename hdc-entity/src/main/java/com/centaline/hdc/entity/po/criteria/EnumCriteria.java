@@ -3,6 +3,7 @@ package com.centaline.hdc.entity.po.criteria;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.util.List;
 
 /**
 *枚举搜索
@@ -15,6 +16,7 @@ public class EnumCriteria implements Serializable {
      **/
     public Boolean isShow;
     public String enumName;
-    public Integer enumID ;
+    public Integer enumID;
+    public List<Integer> enumIdList;
     public String orderBySQL = "EnumID ASC";
 }

@@ -14,7 +14,7 @@ public class TransferEstateImagesRequest  implements Serializable {
     /**
      * 枚举项id
      */
-    public List<Integer> enumItemIdList;
+    public List<Integer> enumIdList;
 
     /**
      * 是否转移户型图

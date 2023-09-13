@@ -791,8 +791,8 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     /**
      * 转移楼盘图片
      */
-    public Integer transferEstateImages(Integer sourceEstateId, Integer targetEstateId, List<Integer> imgSubTypes) {
-        return estateMapper.transferEstateImages(sourceEstateId, targetEstateId, imgSubTypes);
+    public Integer transferEstateImages(Integer sourceEstateId, Integer targetEstateId, List<Integer> imgTypes) {
+        return estateMapper.transferEstateImages(sourceEstateId, targetEstateId, imgTypes);
     }
 
     /**
