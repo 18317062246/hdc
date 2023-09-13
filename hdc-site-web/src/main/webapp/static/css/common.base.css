@@ -384,6 +384,12 @@ body ,tr ,div ,span, td ,th, a {
     width: 441px;margin: 20px auto
 }
 
+.transferFlex{
+    width: 524px;
+    margin: 20px auto;
+    display: flex;
+}
+
 .transferHtmlForm{
     width: 100%;margin: 35px auto;
 }
@@ -433,6 +439,7 @@ body ,tr ,div ,span, td ,th, a {
     width: 440px !important;
 
 }
+
 
 .layui-layer-content {overflow: visible !important;}
 
@@ -519,6 +526,11 @@ input[type="text"] {
 
 .smallTop{
     margin-top: 5px;
+}
+
+.transferDivFlex{
+    margin-top: 5px;
+    line-height: 30px;
 }
 
 .smallRight{

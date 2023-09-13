@@ -512,6 +512,7 @@ public class ConvertUtils {
             view.setIsLock(BoolToCheckBoxString(model.getIsLock()));
             view.setDirection(model.getDirection());
             view.setIsNotUpdateRoomNo(model.getIsNotUpdateRoomNo());
+            view.setKitchenNumber(model.getKitchenNumber());
             return view;
         };
         return DataResultObjectToPagingResult(dataResult, callbackFunction);

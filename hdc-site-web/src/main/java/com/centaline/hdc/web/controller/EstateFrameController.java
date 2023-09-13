@@ -171,4 +171,11 @@ public class EstateFrameController {
     public DataResult<Boolean> checkSubEstateUseAddress(@RequestBody CheckSubEstateUseAddressRequest request) {
         return estateDubboService.checkSubEstateUseAddress(request);
     }
+
+
+    @PostMapping("/image/transfer")
+    @ResponseBody
+    public DataResult<Boolean> transferEstateImages(@RequestBody  TransferEstateImagesRequest request){
+        return estateDubboService.transferEstateImages(request);
+    }
 }

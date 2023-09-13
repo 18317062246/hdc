@@ -95,7 +95,7 @@ $(function () {
             skin: 'layui-layer-batchEditBuilding', //样式类名
             anim: 2,
             scrollbar: false,
-            area: ['600px', '285px'],
+            area: ['540px', '285px'],
             content: $(".batchEditBuildingHtml").html(),
             shade: [0.8, '#393D49']
         });
@@ -1229,7 +1229,7 @@ $(function () {
                             data.field["excludeFloorNumber"]=4
                         }
 
-                        checkDataFiledBool(data,['isLock','isNewHouse','noPublicRent','noPublicSale','isSpecialRoomNo','isDuplexHouse','excludeFloorNumber','excludeRoomNumber'])
+                        checkDataFiledBool(data,['isLock','isNewHouse','noPublicRent','noPublicSale','isSpecialRoomNo','isDuplexHouse'])
 
                         console.log(data.field);
                         buttonConfirmAjax($("#roomSave"), function (callback) {
@@ -1288,6 +1288,7 @@ $(function () {
                     $("#hallNumber").val(data.result.hallNumber);
                     $("#toiletNumber").val(data.result.toiletNumber);
                     $("#balconyNumber").val(data.result.balconyNumber);
+                    $("#kitchenNumber").val(data.result.kitchenNumber);
 
                     $('#isLock').prop("checked", data.result.isLock);
                     $('#isNewHouse').prop("checked", data.result.isNewHouse);
@@ -1363,7 +1364,7 @@ $(function () {
                         console.log(houseRightName,111)
                         data.field["houseRightName"]=houseRightName;
 
-                        checkDataFiledBool(data,['isLock','isNewHouse','noPublicRent','noPublicSale','isSpecialRoomNo','isDuplexHouse','excludeFloorNumber','excludeRoomNumber'])
+                        checkDataFiledBool(data,['isLock','isNewHouse','noPublicRent','noPublicSale','isSpecialRoomNo','isDuplexHouse'])
 
                         console.log(data.field)
                         buttonConfirmAjax($("#roomSave"), function (callback) {

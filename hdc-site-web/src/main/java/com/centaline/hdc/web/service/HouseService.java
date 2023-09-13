@@ -120,7 +120,7 @@ public class HouseService {
             housePo.setFloorName(view.getFloor().toString());
             housePo.setNoPublicSale(ConvertUtils.StringToBool(view.getNoPublicSale()));
             housePo.setNoPublicRent(ConvertUtils.StringToBool(view.getNoPublicRent()));
-
+            housePo.setKitchenNumber(view.getKitchenNumber());
 
             if(view.getHouseId()!=null&& view.getHouseId()>0){
                 EditHouseRequest addHouseRequest=new EditHouseRequest();

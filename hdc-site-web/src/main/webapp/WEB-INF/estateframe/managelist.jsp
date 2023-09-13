@@ -168,7 +168,7 @@
                                 <tbody id="tdEstateFrameInfo">
                                 </tbody>
                             </table>
-                        </div>tdEstateFrameInfo
+                        </div>
 
                     </div>
                     <!-- 分页 -->

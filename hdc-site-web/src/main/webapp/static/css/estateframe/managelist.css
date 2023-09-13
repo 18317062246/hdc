@@ -9,6 +9,10 @@ body .layui-layer-transferHtml .layui-layer-content {
     overflow: visible;
 }
 
+.select2-dropdown {
+    z-index: 2147483647 !important;
+}
+
 /*table th,table td{
     border: 1px solid black !important;
 }*/

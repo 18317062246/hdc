@@ -631,6 +631,9 @@ var bindEstate2=function(obj,isBigEstate,estates,max,type,tags) {
                     if(type==1){
                         name =  e.estateName;
                     }
+                    if(type==11){
+                        name =  e.estateName+" " +e.districtName + " " + e.gscopeName ;
+                    }
                     else{
                         name = e.districtName + " " + e.gscopeName+" "+e.estateCode + " " + e.estateName;
                     }

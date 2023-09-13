@@ -10,7 +10,7 @@
                                         <div class="layui-inline selects-div-superlarge">
 <%--                                            <select cname="栋座" lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
                                             </select>--%>
-                                            <select lay-ignore cname="栋座" class="estateSumo2" id="estateSumo2" name="state" >
+                                            <select lay-ignore cname="楼盘" class="estateSumo2" id="estateSumo2" name="state" >
                                                 <option></option>
                                             </select>
                                         </div>

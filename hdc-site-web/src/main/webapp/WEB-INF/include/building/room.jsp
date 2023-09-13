@@ -271,15 +271,22 @@
                                         </div>
                                         <div class="inputBox-four divSingle">
                                             <div class="layui-inline" id="RoomStyle">
-                                                <p class="marginTop10" style="width:50px;margin-top: 10px !important;">房型</p>
-                                                <input type="text" id="roomNumber" style="width:80px !important;margin-left:-5px !important;" name="roomNumber" placeholder="" class="layui-input roomInputStyle" />
-                                                <p class="marginTop10" style="margin-left:2px !important;margin-top: 10px !important;">室</p>
-                                                <input type="text" id="hallNumber" style="width:80px !important;margin-left:17px !important;" name="hallNumber" placeholder="" class="layui-input roomInputStyle"  />
-                                                <p class="marginTop10" style="margin-left:2px !important;margin-top: 10px !important;">厅</p>
-                                                <input type="text" id="toiletNumber" style="width:80px !important;margin-left:17px !important;" name="toiletNumber" placeholder="" class="layui-input roomInputStyle"  />
-                                                <p class="marginTop10" style="margin-left:2px !important;margin-top: 10px !important;">卫</p>
-                                                <input type="text" id="balconyNumber" style="width:80px !important;margin-left:17px !important;" name="balconyNumber" placeholder="" class="layui-input roomInputStyle" />
-                                                <p class="marginTop10" style="margin-left:2px !important;margin-top: 10px !important;">阳台</p>
+                                                <p class="RoomStyle-p" style="width:45px;margin-left: 20px !important;">房型</p>
+
+                                                <input type="text" id="roomNumber" style="" name="roomNumber" placeholder="" class="layui-input roomInputStyle" />
+                                                <p class="RoomStyle-p" style="">室</p>
+
+                                                <input type="text" id="hallNumber" style="" name="hallNumber" placeholder="" class="layui-input roomInputStyle"  />
+                                                <p class="RoomStyle-p" style="">厅</p>
+
+                                                <input type="text" id="toiletNumber" style="" name="toiletNumber" placeholder="" class="layui-input roomInputStyle"  />
+                                                <p class="RoomStyle-p" style="">卫</p>
+
+                                                <input type="text" id="balconyNumber" style="" name="balconyNumber" placeholder="" class="layui-input roomInputStyle" />
+                                                <p class="RoomStyle-p" style="">阳台</p>
+
+                                                <input type="text" id="kitchenNumber" style="" name="kitchenNumber" placeholder="" class="layui-input roomInputStyle" />
+                                                <p class="RoomStyle-p" style="">厨</p>
                                             </div>
                                         </div>
                                     </div>

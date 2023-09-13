@@ -104,6 +104,9 @@ var newPagelist=function(obj){
     });
 }
 
+let estateImgTypeID;
+let officeImgTypeID;
+let floorImgTypeID;
 
 var pageCommunityInfoList;
 $(function () {
@@ -123,6 +126,18 @@ $(function () {
 /*    locationSelect.listInit()
     locationSelect.bindCity(false,440300,true);*/
 
+    //小区图
+    searchEnumByEnumName('EstateImgType').then(res=>{
+        estateImgTypeID = res[0].enumID;
+    });
+    // 大厦图
+    searchEnumByEnumName('OfficeImgType').then(res=>{
+        officeImgTypeID = res[0].enumID;
+    });
+    // 平层图
+    searchEnumByEnumName('FloorImgType').then(res=>{
+        floorImgTypeID = res[0].enumID;
+    });
 
 
     $("#btnSearch").click(function () {
@@ -247,6 +262,66 @@ $(function () {
     $('.estateframeTableDiv').css("width",width+"px");
     $('.estateframeTableDiv').css("overflow-x","auto");
 }*/
+
+var transferImage=function (e) {
+    var index = layer.open({
+        title: "转移楼盘图片库",
+        type: 1,
+        skin: 'layui-layer-transferImageHtml', //样式类名
+        anim: 2,
+        scrollbar: false,
+        area: ['700px', '300px'],
+        content: $(".transferImageHtml").html(),
+        shade: [0.8, '#393D49'],
+    });
+
+    $("#closeBtn").click(function () {
+        layer.close(index);
+    })
+    var districtID = $(e).attr("districtid");
+    var businessDistrictID = $(e).attr("businessDistrictID");
+    var estateID = $(e).attr("estateID");
+    var gscopeID = $(e).attr("gscopeID");
+
+    bindEstate2($("#estateSumo2"),false,null,null,11);
+
+
+
+
+    layui.use('form', function () {
+        var form = layui.form;
+        form.render("checkbox");
+
+        form.on("submit(saveBtn)", function (data) {
+            if(!checkMultipleSelectRequired('#estateSumo2')){
+                return false;
+            }
+            let enumItemIdList=[];
+            let transferHouseType=false;
+            if(data.field["xqImage"]=='on'){
+                enumItemIdList.push(estateImgTypeID)
+            }
+            if(data.field["dsImage"]=='on'){
+                enumItemIdList.push(officeImgTypeID)
+            }
+            if(data.field["pmImage"]=='on'){
+                enumItemIdList.push(floorImgTypeID)
+            }
+            if(data.field["hxImage"]=='on'){
+                transferHouseType=true;
+            }
+            console.log(data.field)
+            ajaxDataResult($,"/estateframe/image/transfer",{
+                "sourceEstateId":estateID,
+                "targetEstateId":$('#estateSumo2').val(),
+                "transferHouseType":transferHouseType,
+                "enumItemIdList":enumItemIdList,
+            },function (data) {
+                layer.close(index);
+            })
+        })
+    });
+}
 
 var transfer=function (e) {
     var index = layer.open({

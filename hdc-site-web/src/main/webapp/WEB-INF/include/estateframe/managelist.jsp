@@ -34,6 +34,7 @@
 <%--                    <div><a target="_blank" class="edit" href="edit?estateID={{= estateID}}">编辑</a></div>--%>
                     <div><a target="_blank" class="edit" estateID="{{= estateID}}" gscopeID="{{= gscopeID}}" businessDistrictID="{{= businessDistrictID}}" districtID="{{= districtID}}" onclick="transfer(this)">转移区域</a></div>
                     <div onclick="deleteEstateFrame(this)" estateID="{{= estateID}}" class="edit">删除</div>
+                    <div><a target="_blank" class="edit" estateID="{{= estateID}}" gscopeID="{{= gscopeID}}" businessDistrictID="{{= businessDistrictID}}" districtID="{{= districtID}}" onclick="transferImage(this)">转移图库</a></div>
                 </td>
             </tr>
 </script>
@@ -53,6 +54,37 @@
                                     </div>
                                     <div class="smallTop required-fields">
                                         注意：只能够在所属的当前行政区下变更
+                                    </div>
+                                </div>
+                                <div  class="transferDown">
+                                    <div id="closeBtn" class="cancelAdd">取消</div>
+                                    <div id="saveBtn"  class="submitAdd" name="saveBtn"  lay-submit lay-filter="saveBtn" >保存</div>
+                                </div>
+                            </form>
+</script>
+
+
+<!-- 转移图库 -->
+<script type="text/x-jquery-tmpl" class="transferImageHtml">
+                            <form class="layui-form layui-form-pane transferHtmlForm" action="" >
+                            <div class="transferFlex" >
+                                    <div class="transferDivFlex">图片库选取：</div>
+                                    <div class="transferDivFlex">
+                                        <input id="xqImage" name="xqImage" type="checkbox" name="" title="小区图" lay-skin="primary" >
+                                        <input id="dsImage" name="dsImage" type="checkbox" name="" title="大厦图" lay-skin="primary" >
+                                        <input id="hxImage" name="hxImage" type="checkbox" name="" title="户型图" lay-skin="primary" >
+                                        <input id="pmImage" name="pmImage" type="checkbox" name="" title="平面图" lay-skin="primary" >
+                                    </div>
+                                </div>
+                                <div class="transferFlex" >
+                                    <div class="transferDivFlex">转移图片库至：</div>
+                                    <div class="transferDivFlex">
+                                        <div class="layui-inline selects-div-superlarge">
+
+                                            <select lay-ignore cname="楼盘" class="estateSumo2" id="estateSumo2" name="state" >
+                                                <option></option>
+                                            </select>
+                                        </div>
                                     </div>
                                 </div>
                                 <div  class="transferDown">

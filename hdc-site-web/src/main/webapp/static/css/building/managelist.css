@@ -810,7 +810,7 @@ body {
     margin-top: 15px;
 }
 .contentTop-two input {
-    width: 166px !important;
+    width: 166px ;
     height: 28px !important;
     border: 1px solid #E0E0E0 !important;
     border-radius: 6px !important;
@@ -1019,8 +1019,17 @@ body {
     margin-top: 10px !important;
 }
 
+.RoomStyle-p{
+    padding-top: 5px;
+    margin-left: 5px !important;
+}
+
+
+
+
+
 .roomInputStyle{
-    width: 82px !important;
+    width: 60px !important;
     height: 26px !important;
     border: 1px solid #E0E0E0 !important;
     border-radius: 6px !important;
@@ -1030,8 +1039,8 @@ body {
     display: inline;
     font-size: 12px !important;
     color: #333 !important;
-    margin-left: 20px !important;
-    margin-top: 4px !important;
+    margin-left: 20px ;
+    margin-top: 4px ;
 }
 .CheckBox input {
     width: 26px !important;

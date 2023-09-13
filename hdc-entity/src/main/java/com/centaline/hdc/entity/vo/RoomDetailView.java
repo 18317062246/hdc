@@ -85,6 +85,9 @@ public class RoomDetailView implements Serializable {
      **/
     private Integer balconyNumber;
 
+    public Integer kitchenNumber;
+
+
     /**
      * 是否锁定
      **/
