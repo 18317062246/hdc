@@ -108,6 +108,15 @@ public class CCAIUpdateDao {
                         , oldHouse.getRoomNo(), house.getRoomNo(), getEstateName(estatePo), getBuildingName(buildingPo)));
                 ccaiUpdateLogs.add(ccaiUpdateLog);
             }
+            if (!house.getFloor().equals(oldHouse.getFloor())) {
+                CCAIUpdateLog ccaiUpdateLog = new CCAIUpdateLog();
+                ccaiUpdateLog.setHouseID(house.getHouseID());
+                ccaiUpdateLog.setOldValue(oldHouse.getRoomNo());
+                ccaiUpdateLog.setNewValue(house.getRoomNo());
+                ccaiUpdateLog.setUpdateLog(String.format("【批量编辑】【楼层】由{%s}改成{%s},%s,%s"
+                        , oldHouse.getFloor(), house.getFloor(), getEstateName(estatePo), getBuildingName(buildingPo)));
+                ccaiUpdateLogs.add(ccaiUpdateLog);
+            }
             batchInsert(ccaiUpdateLogs);
         }
     }

@@ -50,8 +50,9 @@ public class BuildingController {
         if(result.getResult()!=null)
         {
             GetSimpleHouseResponse response=   result.getResult();
-            response.getRoomNoPos().get(0).setRoomNo("ffff");
-            response.getRoomNoPos().get(1).setHouseRightName("eee");
+            response.getRoomNoPos().get(0).setRoomNo("ffff1");
+            response.getRoomNoPos().get(1).setHouseRightName("eee1");
+            response.getRoomNoPos().get(2).setFloor(5);
             BatchUpdateHouseRoomNoRequest batchUpdateHouseRoomNoRequest=new BatchUpdateHouseRoomNoRequest();
             batchUpdateHouseRoomNoRequest.setBuildingID(request.getBuildingID());
             batchUpdateHouseRoomNoRequest.setRoomNoPos(response.getRoomNoPos());

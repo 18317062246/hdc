@@ -1140,6 +1140,7 @@ public class HouseService {
             throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
         }
         List<SimpleHousePo> housePos = houseDao.getSimpleHouseByBuildingId(request.getBuildingID());
+        List<BuildingMappingFloor> mappingFloors=  buildingFloorDao.getAllMappingFloor();
         List<SimpleHousePo> updateInfos = new ArrayList<>();
         List<SimpleHousePo> oldInfos = new ArrayList<>();
         for (SimpleHousePo s : housePos) {
@@ -1153,13 +1154,21 @@ public class HouseService {
             if (temp.getHouseRightName() == null) {
                 temp.setHouseRightName("");
             }
-            if(StringUtils.isEmpty(temp.getHouseRightName())){
+            if (StringUtils.isEmpty(temp.getHouseRightName())) {
                 temp.setHouseRightName(s.getHouseRightName());
             }
-            if(StringUtils.isEmpty(temp.getRoomNo())) {
+            if (StringUtils.isEmpty(temp.getRoomNo())) {
                 temp.setRoomNo(s.getRoomNo());
             }
-            if (!temp.getRoomNo().equals(s.getRoomNo()) || !temp.getHouseRightName().equals(s.getHouseRightName())) {
+            if (temp.getFloor() == null || temp.getFloor() == 0) {
+                temp.setFloor(s.getFloor());
+            }
+            if (!temp.getRoomNo().equals(s.getRoomNo()) || !temp.getHouseRightName().equals(s.getHouseRightName())
+                    || !temp.getFloor().equals(s.getFloor())) {
+                BuildingMappingFloor mappingFloor = mappingFloors.stream().filter(x -> x.FloorName.equals(temp.getFloor().toString())).findFirst().get();
+                if (mappingFloor != null) {
+                    temp.setFloorId(mappingFloor.getMappingFloorID());
+                }
                 updateInfos.add(temp);
                 oldInfos.add(s);
             }
@@ -1253,8 +1262,8 @@ public class HouseService {
         List<String> logList = new ArrayList<>();
         updateInfos.forEach(x -> {
             SimpleHousePo housePo = housePos.stream().filter(y -> y.getHouseID().equals(x.getHouseID())).findFirst().get();
-            String logDetail = String.format("【批量编辑】【房号产证名】由{%s}改成{%s},【房间号】由{%s}改成{%s},%s,%s",
-                    housePo.getHouseRightName(), x.getHouseRightName(), housePo.getRoomNo(), x.getRoomNo(), estate.getEstateName(), building.getBuildingName());
+            String logDetail = String.format("【批量编辑】【房号产证名】由{%s}改成{%s},【房间号】由{%s}改成{%s},【楼层】由{%s}改成{%s},%s,%s",
+                    housePo.getHouseRightName(), x.getHouseRightName(), housePo.getRoomNo(), x.getRoomNo(), housePo.getFloor(), x.getFloor(), estate.getEstateName(), building.getBuildingName());
             logList.add(logDetail);
         });
 
