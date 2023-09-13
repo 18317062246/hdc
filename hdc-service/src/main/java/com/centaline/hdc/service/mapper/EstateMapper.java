@@ -238,7 +238,7 @@ public interface EstateMapper {
     /**
      * 转移楼盘图片
      */
-    Integer transferEstateImages(@Param("sourceEstateId") Integer sourceEstateId, @Param("targetEstateId") Integer targetEstateId, @Param("imgSubTypes") List<Integer> imgSubTypes);
+    Integer transferEstateImages(@Param("sourceEstateId") Integer sourceEstateId, @Param("targetEstateId") Integer targetEstateId, @Param("imgTypes") List<Integer> imgTypes);
 
     /**
      * 转移户型图

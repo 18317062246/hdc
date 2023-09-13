@@ -829,14 +829,16 @@
             H.[HouseID]
              ,H.[RoomNo]
              ,H.[HouseRightName]
+             ,H.[Floor]
         FROM [dbo].[V_HDC_EST_House] AS H
         WHERE  [IsDelete] = 0 AND [IsRecycleBin] = 0 AND BuildingID = #{value} ORDER BY H.[RoomNo] ASC
     </select>
+
     <!--批量修改房间号-->
     <select id="batchUpdateHouseRoomNo">
         <if test="poList!=null and poList.size() >0">
             <foreach collection="poList" item="item" index="index"  open="" close="" >
-                UPDATE [dbo].[EST_House] SET [RoomNo]=#{item.roomNo},[HouseRightName]=#{item.houseRightName},[UpdateTime]=getdate(),[UpdateUserNo]=#{userNo},[UpdateUserName]=#{userName} where [HouseID]=#{item.houseID};
+                UPDATE [dbo].[EST_House] SET [RoomNo]=#{item.roomNo},[HouseRightName]=#{item.houseRightName},[FloorID]=#{item.floorId},[Floor]=#{item.floor},[UpdateTime]=getdate(),[UpdateUserNo]=#{userNo},[UpdateUserName]=#{userName} where [HouseID]=#{item.houseID};
             </foreach>
         </if>
     </select>
@@ -894,4 +896,7 @@
             </foreach>
         </if>;
     </delete>
+    <select id="getBuildingFloorID" resultType="java.lang.Long">
+     SELECT  [FloorID],[FloorName] FROM [dbo].[EST_BuildingFloor] WHERE [BuildingID]=  #{value }
+    </select>
 </mapper>

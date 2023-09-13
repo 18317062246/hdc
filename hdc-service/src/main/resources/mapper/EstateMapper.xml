@@ -1275,11 +1275,11 @@
 
   <!--转移图库-->
   <update id="transferEstateImages"  >
-    <if test="imgSubTypes!=null and imgSubTypes.size() >0">
+    <if test="imgTypes!=null and imgTypes.size() >0">
       UPDATE [dbo].[EST_EstateImg] SET [EstateID]=#{targetEstateId},IsDefault=0,UpdateTime= GETDATE() WHERE
       [EstateID]=#{sourceEstateId} AND IsDelete=0
-      AND ImgSubType IN
-      <foreach collection="imgSubTypes" item="item" index="index" open="(" close=")" separator=",">
+      AND ImgType IN
+      <foreach collection="imgTypes" item="item" index="index" open="(" close=")" separator=",">
         #{item}
       </foreach>
     </if>
