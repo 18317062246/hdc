@@ -101,6 +101,7 @@ public class EstateService {
      * 楼盘列表分页查询
      */
     public PageInfo<EstatePo> searchEstate(SearchEstateRequest request) {
+
         EstateCriteria criteria = new EstateCriteria();
         BeanUtils.copyProperties(request, criteria);
         if (criteria.getCityId() == null || criteria.getCityId() == 0) {
