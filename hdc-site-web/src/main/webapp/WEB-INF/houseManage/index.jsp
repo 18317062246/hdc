@@ -307,9 +307,6 @@
                     if(this.searchOption=="2"){
                         datas['estateAlias']=queryString.trim()
                     }
-                    if(this.searchOption=="3"){
-                        datas['detailAddress']=queryString.trim()
-                    }
 
                     // 发ajax请求，用以获取数据
                     const url = '/estatemanage/searchEstate';
@@ -319,10 +316,18 @@
                             if (data.resultNo == 0) {
                                 this.estateOptions = data.result.list;
                                 let results = this.estateOptions.filter(item=>{
-                                    if (item.estateName.indexOf(queryString) > -1) {
+                                    if(this.searchOption=="1"){
+                                        item.value = item.estateName;
+                                    }
+                                    if(this.searchOption=="2"){
+                                        item.value = item.estateAlias;
+                                    }
+
+                                    return item;
+/*                                    if (item.estateName.indexOf(queryString) > -1) {
                                         item.value = item.estateName;
                                         return item;
-                                    }
+                                    }*/
                                 });
                                 cb(results);
                             } else {

@@ -2949,10 +2949,53 @@
                 return isLt6M && isPDF && isData
             },
             removeEstateImageItem(item) {
-                let index = this.estateImages.indexOf(item)
-                if (index !== -1) {
-                    this.estateImages.splice(index, 1)
+                //alert(1)
+                console.log(item)
+                let houseTypeImgID=item["houseTypeImgID"];
+                if(!!houseTypeImgID){
+                    let datas= {"houseTypeImgID":houseTypeImgID}
+                    let url="/estateframe/checkHouseTypeImageUseHouse"
+                    axios.post(url, datas).then(
+                        response => {
+                            let data = response.data;
+                            if (data.resultNo == 0) {
+                                if(data.result==true){
+                                    this.$confirm('删除户型图，将解除该户型房间的关联关系', '提示', {
+                                        confirmButtonText: '确定',
+                                        cancelButtonText: '取消',
+                                        type: 'warning'
+                                    }).then(() => {
+                                        let index = this.estateImages.indexOf(item)
+                                        if (index !== -1) {
+                                            this.estateImages.splice(index, 1)
+                                        }
+                                        /*this.$message({
+                                            type: 'success',
+                                            message: '删除成功!'
+                                        });*/
+                                    }).catch(() => {
+/*                                        this.$message({
+                                            type: 'info',
+                                            message: '已取消删除'
+                                        });*/
+                                    });
+                                }
+
+                            } else {
+                                this.$message.error(data.message);
+                            }
+                        }
+                    ).catch(
+                        console.log("checkHouseTypeImageUseHouse 请求err")
+                    );
                 }
+                else{
+                    let index = this.estateImages.indexOf(item)
+                    if (index !== -1) {
+                        this.estateImages.splice(index, 1)
+                    }
+                }
+
             },
             isDefaultEstateImage (item, estateImages) {
                 estateImages.forEach((es,index) => {

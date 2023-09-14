@@ -178,4 +178,11 @@ public class EstateFrameController {
     public DataResult<Boolean> transferEstateImages(@RequestBody  TransferEstateImagesRequest request){
         return estateDubboService.transferEstateImages(request);
     }
+
+
+    @PostMapping("/checkHouseTypeImageUseHouse")
+    @ResponseBody
+    public DataResult<Boolean> checkHouseTypeImageUseHouse(@RequestBody  CheckHouseTypeImageUseHouseRequest request){
+        return estateDubboService.checkHouseTypeImageUseHouse(request);
+    }
 }

@@ -205,12 +205,12 @@
                                            <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>起始楼层</p>
                                                 <span>（必填）</span>
-                                                <input style="width:166px !important;" type="text"  name="floorFrom"  id="floorFrom" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify" />
+                                                <input style="width:166px !important;" type="text"  name="floorFrom"  id="floorFrom" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify2" />
                                             </div>
                                             <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>结束楼层</p>
                                                 <span>（必填）</span>
-                                                <input style="width:166px !important;" type="text"  name="floorTo"  id="floorTo" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify" />
+                                                <input style="width:166px !important;" type="text"  name="floorTo"  id="floorTo" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify2" />
                                             </div>
                                             <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>跳过以下楼层</p>

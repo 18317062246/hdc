@@ -67,5 +67,9 @@ var layverify={
 
     addVerifyRequired:function (obj) {
         $(obj).attr("lay-verify","required");
+    },
+
+    addNumberAndCapitalCharacterVerifyRequired:function (obj) {
+        $(obj).attr("lay-verify","NumberAndCapitalCharacter");
     }
 }

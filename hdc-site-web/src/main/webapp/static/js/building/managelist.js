@@ -1180,6 +1180,10 @@ $(function () {
                     var $ = layui.jquery,
                         form = layui.form;
 
+                    form.verify({
+                        NumberAndCapitalCharacter: [/^[A-Z0-9]+$/, "只能填写大写英文和数字"],
+                    });
+
                     form.on('checkbox(isDuplexHouse)', function (data) {
                         if(data.elem.checked===true){
                             $('.roomplus').show();
@@ -1197,6 +1201,8 @@ $(function () {
                             layverify.displayclear(".divBatch")
                             layverify.addVerifyNumber('.inputBatchNumberVerify');
                             layverify.addVerifyRequired('.inputBatchRequiredVerify');
+                            layverify.addNumberAndCapitalCharacterVerifyRequired('.inputBatchRequiredVerify2');
+
                         }
                         if(val==="roomSingle"){
                             layverify.displayclear('.divSingle');

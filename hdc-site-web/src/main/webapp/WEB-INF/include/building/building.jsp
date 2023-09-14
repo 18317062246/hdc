@@ -355,7 +355,7 @@
                                             <input id="noPublicSale" name="noPublicSale"  type="checkbox" name="" title="禁止开售" lay-skin="primary">
                                         </div>
         </div>
-        <jsp:include page="sz/building/part2.jsp"/>
+        <jsp:include page="${cityShortEname}/building/part2.jsp"/>
 
     </div>
         <div class="batchAddBuildingTwoBtn">
