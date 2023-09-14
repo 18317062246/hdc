@@ -521,7 +521,9 @@
             WHERE OA.[IsDelete]=0 AND OE.[IsDelete]=0 AND OA.Address  LIKE '%'+ #{detailAddressForBig} + '%'
           )
         </if>
-
+        <if test="marketLevel!=null and marketLevel>0 ">
+          AND Marketlevel =#{marketLevel}
+        </if>
         <if test="districtID!=null and districtID>0 ">
             AND DistrictID =#{districtID}
         </if>
