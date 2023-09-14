@@ -2623,7 +2623,7 @@ var renderEstateFrameBuildingDetail = function (data) {
     console.log(data.result)
     $("#buildingName").val(data.result.buildingName);
     $("#certName").val(data.result.certName);
-    $("#address").val(data.result.address);
+    $('#address option:contains('+data.result.address+')').attr("selected",true);
     $("#startFloor").val(data.result.startFloor);
     $("#totalFloors").val(data.result.totalFloors);
     $("#completeYear").val(data.result.completeYear);

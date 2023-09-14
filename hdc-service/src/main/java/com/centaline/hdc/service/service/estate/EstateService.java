@@ -1477,7 +1477,8 @@ public class EstateService {
         enumCriteria.setEnumIdList(request.getEnumIdList());
         List<EnumPo> tempItemPos = enumDao.searchByCriteria(enumCriteria);
         if (CollectionUtils.isEmpty(tempItemPos)) {
-            return false;
+            Throwable throwable = new Throwable("找不到楼盘图片类型");
+            throw new RuntimeException(throwable);
         }
         EstatePo sourceEstate = estateDao.getById(request.getSourceEstateId());
         if (sourceEstate == null) {

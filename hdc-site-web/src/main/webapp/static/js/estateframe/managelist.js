@@ -311,14 +311,23 @@ var transferImage=function (e) {
                 transferHouseType=true;
             }
             console.log(data.field)
-            ajaxDataResult($,"/estateframe/image/transfer",{
-                "sourceEstateId":estateID,
-                "targetEstateId":$('#estateSumo2').val(),
-                "transferHouseType":transferHouseType,
-                "enumItemIdList":enumItemIdList,
-            },function (data) {
-                layer.close(index);
+            buttonConfirm('转移',  function (callback) {
+                ajaxDataResult($,"/estateframe/image/transfer",{
+                    "sourceEstateId":estateID,
+                    "targetEstateId":$('#estateSumo2').val(),
+                    "transferHouseType":transferHouseType,
+                    "enumIdList":enumItemIdList,
+                },function (data) {
+                    if(data.result==false){
+                        layer.msg('转移出错',{icon: 5})
+                    }
+                    else{
+                        callback();
+                        layer.close(index);
+                    }
+                })
             })
+
         })
     });
 }
@@ -351,7 +360,7 @@ var transfer=function (e) {
         form.render("select");
     });
     $("#saveBtn").click(function () {
-        buttonAjax(this.target,  function (callback) {
+        buttonConfirm('转移',  function (callback) {
             ajaxDataResult($,"/estateframe/transfer",{
                 "gscopeID": $('#selectSingleGscope').val(),
                 "ids": [
