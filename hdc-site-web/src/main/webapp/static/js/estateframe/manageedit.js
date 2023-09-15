@@ -364,6 +364,9 @@ var render=function (dataEstateFrameDetail,dataCommunityDetail){
     $("#sofangName").val(dataEstateFrameDetail.result.sofangName);
     $("#anjukeName").val(dataEstateFrameDetail.result.anjukeName);
 
+    $("#latitudes").val(dataEstateFrameDetail.result.latitudes);
+    $("#longitudes").val(dataEstateFrameDetail.result.longitudes);
+
     $("#completeYear").val(dataEstateFrameDetail.result.completeYear);
 
     let marketLevel= dataEstateFrameDetail.result.marketLevel;
