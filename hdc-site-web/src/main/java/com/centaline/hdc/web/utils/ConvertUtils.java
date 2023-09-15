@@ -324,6 +324,8 @@ public class ConvertUtils {
 /*            view.setSinaName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"新浪"));
             view.setSofangName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"搜房"));
             view.setAnjukeName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"安居客"));*/
+            view.setStreetID(model.getStreetID());
+            view.setStreetName(model.getStreetName());
 
             List<EstateFrameDetailView.portConfiguration> portConfigurationlist=new ArrayList<>();
             String estateExpert="";

@@ -127,6 +127,7 @@ public class EstateFrameService {
             estatePo.setGscopeID(view.getGscopeID() == null ? estatePo.getGscopeID() : view.getGscopeID());
             estatePo.setCityID(view.getCityID() == null ? estatePo.getCityID() : view.getCityID());
             estatePo.setBusinessDistrictID(view.getWebDistrictID() == null ? estatePo.getBusinessDistrictID() : view.getWebDistrictID());
+            estatePo.setStreetID(view.getStreetID() == null ? estatePo.getStreetID() : view.getStreetID());
 
             estatePo.setParentEstateID(view.getParentEstateID() == null ? estatePo.getParentEstateID() : ConvertUtils.SetNull(view.getParentEstateID()));
 
@@ -165,6 +166,7 @@ public class EstateFrameService {
             estatePo.setMarketLevel(view.getMarketLevel() == null ? estatePo.getMarketLevel() : view.getMarketLevel());
             estatePo.setLatitudes(view.getLatitudes()==null?estatePo.getLatitudes():view.getLatitudes());
             estatePo.setLongitudes(view.getLongitudes()==null?estatePo.getLongitudes():view.getLongitudes());
+
 
             if (view.getEstateID() != null && view.getEstateID() > 0) {
                 EditEstateRequest request = new EditEstateRequest();

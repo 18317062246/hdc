@@ -210,6 +210,16 @@ public class EstateFrameDetailView {
      **/
     public BigDecimal latitudes = BigDecimal.ZERO;
 
+    /**
+     * 街道ID
+     **/
+    public Integer streetID;
+
+    /**
+     * 街道名称
+     **/
+    public String streetName;
+
     @Data
     public static class portConfiguration{
         private Integer id;
