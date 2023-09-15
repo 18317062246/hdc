@@ -74,6 +74,10 @@ public class EstateCriteria extends  BaseCriteria implements Serializable {
      * 是否锁定
      **/
     public Boolean isLock;
+    /**
+     * 小区图锁定
+     **/
+    public Boolean isEstateImgLock;
 
     /**
      * 楼盘id集合

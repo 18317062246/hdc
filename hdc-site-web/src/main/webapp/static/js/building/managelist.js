@@ -1300,6 +1300,8 @@ $(function () {
                     $('#isNewHouse').prop("checked", data.result.isNewHouse);
                     $('#isSpecialRoomNo').prop("checked", data.result.isSpecialRoomNo);
                     $('#isDuplexHouse').prop("checked", data.result.isDuplexHouse);
+                    $('#noPublicRent').prop("checked", data.result.noPublicRent);
+                    $('#noPublicSale').prop("checked", data.result.noPublicSale);
                     if('checked'===data.result.isDuplexHouse){
                         $('.roomplus').show();
                     }
@@ -2639,7 +2641,8 @@ var renderEstateFrameBuildingDetail = function (data) {
     $("#elevatorNumber").val(data.result.elevatorNumber);
     $("#elevatorRoomNumber").val(data.result.elevatorRoomNumber);
     $("#buildingType").val(data.result.buildingType);
-
+    $('#noPublicRent').prop("checked", data.result.noPublicRent);
+    $('#noPublicSale').prop("checked", data.result.noPublicSale);
     layui.use('form', function () {
         var form = layui.form;
         form.render("checkbox");

@@ -44,17 +44,22 @@ $(function () {
     $("#addressSumo").on("select2:unselecting", function(e) {
         var data = e.params.args.data;
         console.log(data)
-        console.log(data.id);
         let flag=false
-        if(estateID!=null){
-            checkSubEstateUseAddress(estateID,data.id,function (data) {
+        if(data.disabled==false){
+            if(estateID!=null){
+                checkSubEstateUseAddress(estateID,data.id,function (data) {
+                    flag=true;
+                    console.log('aa2',flag)
+                })
+            }
+            else {
                 flag=true;
-                console.log('aa2',flag)
-            })
+            }
         }
-        else {
+        else{
             flag=true;
         }
+
         console.log('aa1',flag)
         return flag
 
@@ -184,8 +189,21 @@ var addDetailAddress=function () {
                     layer.msg('地址不能重复',{icon: 5})
                 }
                 else{
-                    addAddress($("#addressSumo"),[{"addressID":0,"address":address}]);
-                    layer.close(index);
+                    let flag=true;
+                    var addressListObj= $('#addressSumo').select2('data')
+                    $(addressListObj).each(function (index,item) {
+                        if(item.text==address){
+                            flag=false;
+                        }
+                    })
+
+                    if(flag){
+                        addAddress($("#addressSumo"),[{"addressID":0,"address":address}]);
+                        layer.close(index);
+                    }
+                    else{
+                        layer.msg('地址不能重复',{icon: 5})
+                    }
                 }
 
             })

@@ -281,8 +281,21 @@ var addDetailAddress=function () {
                     layer.msg('地址不能重复',{icon: 5})
                 }
                 else{
-                    addAddress($("#addressSumo"),[{"addressID":0,"address":address}]);
-                    layer.close(index);
+                    let flag=true;
+                    var addressListObj= $('#addressSumo').select2('data')
+                    $(addressListObj).each(function (index,item) {
+                        if(item.text==address){
+                            flag=false;
+                        }
+                    })
+
+                    if(flag){
+                        addAddress($("#addressSumo"),[{"addressID":0,"address":address}]);
+                        layer.close(index);
+                    }
+                    else{
+                        layer.msg('地址不能重复',{icon: 5})
+                    }
                 }
 
             })

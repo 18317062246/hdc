@@ -513,6 +513,8 @@ public class ConvertUtils {
             view.setDirection(model.getDirection());
             view.setIsNotUpdateRoomNo(model.getIsNotUpdateRoomNo());
             view.setKitchenNumber(model.getKitchenNumber());
+            view.setNoPublicRent(BoolToCheckBoxString(model.getNoPublicRent()));
+            view.setNoPublicSale(BoolToCheckBoxString(model.getNoPublicSale()));
             return view;
         };
         return DataResultObjectToPagingResult(dataResult, callbackFunction);
@@ -541,6 +543,8 @@ public class ConvertUtils {
             view.setBuildingType(model.getBuildingType()==null?null:model.getBuildingType().toString());
             view.setElevatorNumber(model.getElevatorNumber());
             view.setElevatorRoomNumber(model.getElevatorRoomNumber());
+            view.setNoPublicRent(BoolToCheckBoxString( model.getNoPublicRent()));
+            view.setNoPublicSale(BoolToCheckBoxString( model.getNoPublicSale()));
             return view;
         };
         return DataResultObjectToPagingResult(dataResult, callbackFunction);

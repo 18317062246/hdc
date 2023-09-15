@@ -1439,7 +1439,7 @@ public class EstateService {
                 List<Integer> subEstateIds = simpleEstatePos.stream().map(SimpleEstatePo::getEstateID).collect(Collectors.toList());
                 List<EstateAddressPo> subOldAddress = estateDao.getEstateAddressByIds(subEstateIds);
                 if (!CollectionUtils.isEmpty(subOldAddress)) {
-                    EstateAddressPo existAddress = subOldAddress.stream().filter(p -> p.getAddressID().equals(request.getAddressID())).findFirst().get();
+                    EstateAddressPo existAddress = subOldAddress.stream().filter(p -> p.getAddressID().equals(request.getAddressID())).findFirst().orElse(null);
                     if (existAddress != null) {
                         //子盘将Z地址删除，用到则不可删除，提示有自盘使用该地址。
                         Throwable throwable = new Throwable("有子盘【" +
