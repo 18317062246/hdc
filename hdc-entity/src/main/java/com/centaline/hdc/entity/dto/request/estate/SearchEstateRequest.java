@@ -75,7 +75,7 @@ public class SearchEstateRequest extends BaseSearch {
     /**
      * 小区图锁定
      **/
-    public Boolean isEstateImgLock = false;
+    public Boolean isEstateImgLock;
 
     /**
      * 楼盘id集合

@@ -567,11 +567,12 @@
                 </foreach>
             )
         </if>
-
         <if test="isHouseTypeImgLock!=null ">
             AND  IsHouseTypeImgLock = #{isHouseTypeImgLock}
         </if>
-
+        <if test="isEstateImgLock!=null  and isEstateImgLock==true">
+          AND IsEstateImgLock = #{isEstateImgLock}
+        </if>
         <if test="isLock!=null  and isLock==true">
             AND IsLock = #{isLock}
         </if>
