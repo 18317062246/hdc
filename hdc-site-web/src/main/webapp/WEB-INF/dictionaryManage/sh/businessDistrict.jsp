@@ -50,7 +50,7 @@
             <el-form-item label="城区名称" :label-width="formLabelWidth" prop="businessDistrictName">
                 <el-input v-model="businessDistrictForm.businessDistrictName" class="width_input"></el-input>
             </el-form-item>
-            <el-form-item label="房源类型" :label-width="formLabelWidth" prop="districtTypes">
+<%--            <el-form-item label="房源类型" :label-width="formLabelWidth" prop="districtTypes">
                 <el-select  placeholder="请选择"
                             v-model="businessDistrictForm.districtTypes"
                             multiple
@@ -62,7 +62,7 @@
                             :value="item.itemID">
                     </el-option>
                 </el-select>
-            </el-form-item>
+            </el-form-item>--%>
             <el-form-item label="显示排序" :label-width="formLabelWidth"  prop="sequence">
                 <el-select  placeholder="请选择" v-model="businessDistrictForm.sequence">
                     <el-option
