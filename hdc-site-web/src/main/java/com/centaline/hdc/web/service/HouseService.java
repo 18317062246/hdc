@@ -66,7 +66,7 @@ public class HouseService {
 
     public PagingResult<RoomInfoView> queryRoomInfoList(SearchHouseRequest request) {
         DataResult<PageInfo<HousePo>> result = new DataResult<>();
-        if (request.getPageSize() == null && request.getPageIndex() == null) {
+        if ((request.getPageSize() == null && request.getPageIndex() == null)||(request.getPageSize() == 0 && request.getPageIndex() == 0)) {
             SearchHouseListRequest searchHouseListRequest = new SearchHouseListRequest();
             searchHouseListRequest.setBuildingID(request.getBuildingID());
             return queryRoomInfoList(searchHouseListRequest);

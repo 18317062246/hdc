@@ -281,4 +281,6 @@ public class HousePo implements Serializable {
      * 楼层ID
      **/
     public Long floorID;
+
+    public String houseCode;
 }

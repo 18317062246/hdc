@@ -459,6 +459,7 @@ public class ConvertUtils {
             view.setFloor(model.getFloor());
             view.setIsHouseTypeImgLinked(model.getIsHouseTypeImgLinked());
             view.setAplusID(model.getAplusID());
+            view.setHouseCode(model.getHouseCode());
             return view;
         };
         return DataResultListToPagingResult(dataResult, callbackFunction);

@@ -102,6 +102,7 @@ var importExcel=function (obj, convert, callback) {
             // 可以在读取数据的同时梳理数据
             fields: convert
         }, function (data, book) {
+            console.log('aaa',data)
             // data: {1: {sheet1: [{id: 1, name: 2}, {...}]}}// 工作表的数据对象
             // book: {1: {Sheets: {}, Props: {}, ....}} // 工作表的整个原生对象，https://github.com/SheetJS/js-xlsx#workbook-object
             // 也可以全部读取出来再进行数据梳理
@@ -123,8 +124,8 @@ var importExcel=function (obj, convert, callback) {
              * 1. 渲染时为每个cell加上唯一的ID，demo里边采用 table-export-文件索引-sheet名称-行索引-列索引
              * 2. 根据 book[文件索引].Sheets[sheet名称]['!merge'] 参数，取左上角元素设置 colspan 以及 rowspan，并删除其他元素
              */
-            console.log(JSON.stringify(data[0]['Sheet1']))
-            callback(data[0]['Sheet1'])
+            console.log(data[0]['sheet1'])
+            callback(data[0]['sheet1'])
 
         })
     } catch (e) {

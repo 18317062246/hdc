@@ -6,6 +6,8 @@ var radioIndex = 0
 var deleteflag=false;
 var bigestateID ;
 var districtTypeName;
+let estateCode;
+let estateName;
 var pageEstateFrameBuildingInfoList=new pagelist({
     "tdHtmlName": "#tdEstateFrameBuildingInfo",
     "tdTmplName": "#tdEstateFrameBuildingInfoTmpl",
@@ -38,6 +40,8 @@ $(function () {
     queryEstateFrameDetail(estateID, function (data) {
         bigestateID=data.result.parentEstateID
         districtTypeName=data.result.districtTypeName;
+        estateCode=data.result.estateCode
+        estateName=data.result.estateName
         renderEstateFrameDetail(data);
     });
 
@@ -130,6 +134,7 @@ $(function () {
     //房间列表或者车位列表
     $("body").on("click", "#tdRoomNum", function () {
         var buildingIDRoom = $(this).attr("buildingID");
+        var buildingNameRoom = $(this).attr("buildingName");
         var pageIndex = 1;
         var pageSize = 5;
         var tempTotalCount = -1;
@@ -318,11 +323,11 @@ $(function () {
             if (buildingTypeName === '车位') {
                 //$(thisObj).parents("tr:eq(0)").after($("#tableListthreeTmpl").html());
                 var tr=$(thisObj).parents("tr:eq(0)");
-                $(tr).after($("#tableListthreeTmpl").tmpl([{"buildingid":buildingIDRoom,"estateID":estateID}]))
+                $(tr).after($("#tableListthreeTmpl").tmpl([{"buildingid":buildingIDRoom,"buildingName":buildingNameRoom,"estateID":estateID}]))
                 queryCarportInfoList(null, null, renderCarport);
             } else {
                 var tr=$(thisObj).parents("tr:eq(0)");
-                $(tr).after($("#tableListtwoTmpl").tmpl([{"buildingid":buildingIDRoom,"estateID":estateID}]))
+                $(tr).after($("#tableListtwoTmpl").tmpl([{"buildingid":buildingIDRoom,"buildingName":buildingNameRoom,"estateID":estateID}]))
                 queryRoomInfoList(null, null, renderRoom);
             }
         }
@@ -817,52 +822,206 @@ $(function () {
                 queryCarportInfoList(null, null, renderCarport);
             })
 
-            //导出房间
-            $(".tableList").off("click", ".exportRoom");
-            $(".tableList").on("click", ".exportRoom", function (e) {
-                buildingIDRoom = $(this).attr("buildingID");
-                buttonAjax(e.target, function (callback) {
-                    var tempPageIndex=pageIndex;
-                    var temPageSize=pageSize;
-                    pageIndex=1;
-                    pageSize=100000;
-                    queryRoomInfoList(null,null,function (data) {
-
-                        pageIndex=tempPageIndex;
-                        pageSize=temPageSize;
-
-                        console.log(data.data)
-                        data.data.unshift({floor: '楼层',roomNo: '房间号'});
-                        // 2. 如果需要调整顺序，请执行梳理函数
-                        var data = LAY_EXCEL.filterExportData(data.data, [
-                            'roomNo',
-                            'floor'
-                        ]);
-
-                        LAY_EXCEL.exportExcel( {
-                            sheet1: data
-                        }, '房间导出.xlsx', 'xlsx')
-
-                        callback();
+        //导出房间
+        $(".tableList").off("click", "#exportRoom");
+        $(".tableList").on("click", "#exportRoom", function (e) {
+            buildingIDRoom = $(this).attr("buildingID");
+            buildingNameRoom=$(this).attr("buildingName");
+            buttonConfirm('导出', function (callback) {
+                var tempPageIndex=pageIndex;
+                var temPageSize=pageSize;
+                pageIndex=0;
+                pageSize=0;
+                queryRoomInfoList(null,null,function (data) {
+                    $(data.data).each(function (i,t) {
+                        t['roomNoNew']=''
+                        t['houseRightNameNew']=''
+                        t['floorNew']=''
+                        t['estateCode']=estateCode
+                        t['estateName']=estateName
+                        t['buildingName']=buildingNameRoom
                     })
+                    console.log(data.data)
+
+                    pageIndex=tempPageIndex;
+                    pageSize=temPageSize;
+                    data.data.unshift({
+                        estateCode: '楼盘编号',
+                        estateName: '楼盘名',
+                        houseCode: '房源编号',
+                        buildingName: '栋座单元',
+                        aplusID: '房源KeyId',
+                        roomCode:'房间ID',
+
+
+                        roomNo: '房间号',
+                        houseRightName:'房号产证名',
+                        floor: '楼层',
+                        roomNoNew: '修改后房间号',
+                        houseRightNameNew: '修改后房号产证名',
+                        floorNew: '修改后楼层',
+                    });
+                    // 2. 如果需要调整顺序，请执行梳理函数
+                    var data = LAY_EXCEL.filterExportData(data.data, [
+                        'estateCode',
+                        'estateName',
+                        'houseCode',
+                        'buildingName',
+                        'aplusID',
+                        'roomCode',
+
+                        'roomNo',
+                        'houseRightName',
+                        'floor',
+                        'roomNoNew',
+                        'houseRightNameNew',
+                        'floorNew'
+                    ]);
+
+                    LAY_EXCEL.exportExcel( {
+                        sheet1: data
+                    }, '房间导出.xlsx', 'xlsx')
+
+                    callback();
                 })
             })
+        })
 
-            //导入房间
-            layui.use('upload', function(){
-                var upload = layui.upload;
-                //执行实例
-                var uploadInst = upload.render({
-                    elem: '.importRoom' //绑定元素
-                    ,url: '/upload/' //上传接口
-                    ,done: function(res){
-                        //上传完毕回调
-                    }
-                    ,error: function(){
-                        //请求异常回调
-                    }
-                });
+        //导出车位
+        $(".tableList").off("click", "#exportCarport");
+        $(".tableList").on("click", "#exportCarport", function (e) {
+            buildingIDRoom = $(this).attr("buildingID");
+            buildingNameRoom=$(this).attr("buildingName");
+            buttonConfirm('导出', function (callback) {
+                var tempPageIndex=pageIndex;
+                var temPageSize=pageSize;
+                pageIndex=0;
+                pageSize=0;
+                queryCarportInfoList(null,null,function (data) {
+                    $(data.data).each(function (i,t) {
+                        t['roomNoNew']=''
+                        t['houseRightNameNew']=''
+                        t['floorNew']=''
+                        t['estateCode']=estateCode
+                        t['estateName']=estateName
+                        t['buildingName']=buildingNameRoom
+                    })
+                    console.log(data.data)
+
+                    pageIndex=tempPageIndex;
+                    pageSize=temPageSize;
+                    data.data.unshift({
+                        estateCode: '楼盘编号',
+                        estateName: '楼盘名',
+                        houseCode: '房源编号',
+                        buildingName: '栋座单元',
+                        aplusID: '房源KeyId',
+                        roomCode:'房间ID',
+
+
+                        roomNo: '房间号',
+                        houseRightName:'房号产证名',
+                        floor: '楼层',
+                        roomNoNew: '修改后房间号',
+                        houseRightNameNew: '修改后房号产证名',
+                        floorNew: '修改后楼层',
+                    });
+                    // 2. 如果需要调整顺序，请执行梳理函数
+                    var data = LAY_EXCEL.filterExportData(data.data, [
+                        'estateCode',
+                        'estateName',
+                        'houseCode',
+                        'buildingName',
+                        'aplusID',
+                        'roomCode',
+
+                        'roomNo',
+                        'houseRightName',
+                        'floor',
+                        'roomNoNew',
+                        'houseRightNameNew',
+                        'floorNew'
+                    ]);
+
+                    LAY_EXCEL.exportExcel( {
+                        sheet1: data
+                    }, '房间导出.xlsx', 'xlsx')
+
+                    callback();
+                })
+            })
+        })
+
+        //导入房间
+        layui.use('upload', function(){
+            var upload = layui.upload;
+            //执行实例
+            var uploadInst = upload.render({
+                elem: '#importRoom' //绑定元素
+                , url: '' //上传接口
+                , auto: false
+                , accept: 'file'
+                , choose: function (obj) {// 选择文件回调
+                    importExcel(obj, {
+                        "houseID": 'F',
+                        'roomNo': 'J',
+                        'houseRightName': 'K',
+                        'floor': 'L'
+                    },function (request) {
+                        console.log(request)
+                        request.splice(0,1);
+
+
+                        ajaxDataResult($, "/house/roomno/batchupdate", {
+                            "buildingID": buildingIDRoom,
+                            "roomNoPos": request,
+                        }, function (data) {
+                            queryRoomInfoList(null, null, renderRoom);
+                            console.log('bbb',data)
+                            layer.msg('成功', { icon: 1 });
+                        })
+
+
+                    });
+                }
             });
+
+        });
+
+        //导入车位
+        layui.use('upload', function(){
+            var upload = layui.upload;
+            //执行实例
+            var uploadInst = upload.render({
+                elem: '#importCarport' //绑定元素
+                , url: '' //上传接口
+                , auto: false
+                , accept: 'file'
+                , choose: function (obj) {// 选择文件回调
+                    importExcel(obj, {
+                        "houseID": 'F',
+                        'roomNo': 'J',
+                        'houseRightName': 'K',
+                        'floor': 'L'
+                    },function (request) {
+                        request.splice(0,1);
+                        console.log(request)
+
+                        ajaxDataResult($, "/house/roomno/batchupdate", {
+                            "buildingID": buildingIDRoom,
+                            "roomNoPos": request,
+                        }, function (data) {
+                            queryCarportInfoList(null, null, renderCarport);
+                            console.log('bbb',data)
+                            layer.msg('成功', { icon: 1 });
+                        })
+
+
+                    });
+                }
+            });
+
+        });
 
             //删除房间
             $(".tableList").off("click", "#roomDelete");
