@@ -627,7 +627,7 @@ var bindEstate2=function(obj,isBigEstate,estates,max,type,tags) {
                 var list = [];
                 console.log(data);
                 $(data.data).each(function (i, e) {
-                    var name = "";
+                    let name = "";
                     if(type==1){
                         name =  e.estateName;
                     }
@@ -650,8 +650,19 @@ var bindEstate2=function(obj,isBigEstate,estates,max,type,tags) {
     $(estates).each(function (index,item) {
         // create the option and append to Select2
         if(item.estateID!=null&&item.estateID!=0){
+            let name = "";
+            if(type==1){
+                name =  item.estateName;
+            }
+            if(type==11){
+                name =  item.estateName+" " +item.districtName + " " + item.gscopeName ;
+            }
+            else{
+                name = item.districtName + " " + item.gscopeName + " " + item.estateName;
+            }
+
             console.log("123",item.estateID)
-            var option = new Option(item.estateName, item.estateID, false, true);
+            var option = new Option(name, item.estateID, false, true);
             obj.append(option);
         }
 

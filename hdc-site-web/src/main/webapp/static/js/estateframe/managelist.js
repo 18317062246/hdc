@@ -310,6 +310,12 @@ var transferImage=function (e) {
             if(data.field["hxImage"]=='on'){
                 transferHouseType=true;
             }
+
+            if(enumItemIdList.length==0&&transferHouseType==false){
+                layer.msg('图片库必选',{icon: 3})
+                return false;
+            }
+
             console.log(data.field)
             buttonConfirm('转移',  function (callback) {
                 ajaxDataResult($,"/estateframe/image/transfer",{
