@@ -814,6 +814,7 @@
             H.[HouseID]
              ,H.[RoomNo]
              ,H.[HouseRightName]
+             ,H.[Floor]
         FROM [dbo].[V_HDC_EST_House] AS H
         WHERE  [IsDelete] = 0 AND [IsRecycleBin] = 0 AND BuildingID = #{value} ORDER BY H.[RoomNo] ASC
     </select>

@@ -3,11 +3,15 @@ package com.centaline.hdc.test.controller;
 import com.centaline.hdc.apidubbo.entity.Constants;
 import com.centaline.hdc.dubbo.impl.baseinfo.IThirdBusinessDubboService;
 import com.centaline.hdc.dubbo.impl.estate.IEstateDubboService;
+import com.centaline.hdc.dubbo.impl.estate.IHouseDubboService;
 import com.centaline.hdc.entity.constants.StringConstants;
 import com.centaline.hdc.entity.dto.DataResult;
 import com.centaline.hdc.entity.dto.request.estate.AddEstateRequest;
+import com.centaline.hdc.entity.dto.request.house.BatchUpdateHouseRoomNoRequest;
+import com.centaline.hdc.entity.dto.request.house.GetAllSimpleHouseByBuildingIdRequest;
 import com.centaline.hdc.entity.dto.response.aplus.AplusDataResult;
 import com.centaline.hdc.entity.dto.response.aplus.NavigationResponse;
+import com.centaline.hdc.entity.dto.response.house.GetSimpleHouseResponse;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
 import com.centaline.hdc.entity.po.estate.EstatePo;
 import org.apache.dubbo.config.annotation.DubboReference;
@@ -29,6 +33,9 @@ public class EstateController {
     private IEstateDubboService iEstateDubboService;
     @DubboReference(interfaceClass = IThirdBusinessDubboService.class, registry = Constants.DUBBO_HDC)
     private IThirdBusinessDubboService iThirdBusinessService;
+    @DubboReference(interfaceClass = IHouseDubboService.class, registry = Constants.DUBBO_HDC)
+    private IHouseDubboService iHouseDubboService;
+
 
 
     @RequestMapping("/mav")
@@ -36,7 +43,24 @@ public class EstateController {
         AplusDataResult<List<NavigationResponse>> result= iThirdBusinessService.getNavigationForAplus();
         System.out.println("返回结果：" + result);
     }
+    @RequestMapping("/batchUpdateHouseRoomNo")
+    public void batchUpdateHouseRoomNo() {
+        GetAllSimpleHouseByBuildingIdRequest request = new GetAllSimpleHouseByBuildingIdRequest();
+        request.setBuildingID(42469l);
+        DataResult<GetSimpleHouseResponse> result = iHouseDubboService.getAllSimpleHouseByBuildingId(request);
+        if (result.getResult() != null) {
+            GetSimpleHouseResponse response = result.getResult();
+            response.getRoomNoPos().get(0).setRoomNo("ffff1");
+            response.getRoomNoPos().get(1).setHouseRightName("eee1");
+            response.getRoomNoPos().get(2).setFloor(5);
+            BatchUpdateHouseRoomNoRequest batchUpdateHouseRoomNoRequest = new BatchUpdateHouseRoomNoRequest();
+            batchUpdateHouseRoomNoRequest.setBuildingID(request.getBuildingID());
+            batchUpdateHouseRoomNoRequest.setRoomNoPos(response.getRoomNoPos());
+            DataResult<Boolean> rsd = iHouseDubboService.batchUpdateHouseRoomNo(batchUpdateHouseRoomNoRequest);
+            System.out.println(rsd.getResult());
 
+        }
+    }
     @RequestMapping("/addEstate")
     public void addEstate() {
         String name="测试大盘00000011";
