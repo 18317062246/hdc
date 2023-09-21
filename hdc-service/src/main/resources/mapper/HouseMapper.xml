@@ -821,7 +821,7 @@
     <select id="batchUpdateHouseRoomNo">
         <if test="poList!=null and poList.size() >0">
             <foreach collection="poList" item="item" index="index"  open="" close="" >
-                UPDATE [dbo].[EST_House] SET [RoomNo]=#{item.roomNo},[HouseRightName]=#{item.houseRightName},[UpdateTime]=getdate(),[UpdateUserNo]=#{userNo},[UpdateUserName]=#{userName} where [HouseID]=#{item.houseID};
+                UPDATE [dbo].[EST_House] SET [RoomNo]=#{item.roomNo},[HouseRightName]=#{item.houseRightName},[FloorID]=#{item.floorId},[Floor]=#{item.floor},[UpdateTime]=getdate(),[UpdateUserNo]=#{userNo},[UpdateUserName]=#{userName} where [HouseID]=#{item.houseID};
             </foreach>
         </if>
     </select>

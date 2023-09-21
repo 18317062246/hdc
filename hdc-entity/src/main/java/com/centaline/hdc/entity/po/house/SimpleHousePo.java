@@ -23,4 +23,15 @@ public class SimpleHousePo {
      **/
     @Compare("房号产证名")
     public String houseRightName;
+    /**
+     * 楼层
+     **/
+    @Compare("楼层")
+    public Integer floor;
+    /**
+     * 楼层ID 后台处理 前端不用传入
+     **/
+    @Compare("楼层ID")
+    public Long FloorId;
+
 }

@@ -8,7 +8,6 @@ import com.centaline.hdc.entity.po.house.SimpleHousePo;
 import com.centaline.hdc.entity.po.operationLog.CCAIUpdateLog;
 import com.centaline.hdc.service.mapper.CCAIUpdateMapper;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.el.lang.ELArithmetic;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
 
@@ -106,6 +105,15 @@ public class CCAIUpdateDao {
                 ccaiUpdateLog.setNewValue(house.getRoomNo());
                 ccaiUpdateLog.setUpdateLog(String.format("【批量编辑】【房间号】由{%s}改成{%s},%s,%s"
                         , oldHouse.getRoomNo(), house.getRoomNo(), getEstateName(estatePo), getBuildingName(buildingPo)));
+                ccaiUpdateLogs.add(ccaiUpdateLog);
+            }
+            if (!house.getFloor().equals(oldHouse.getFloor())) {
+                CCAIUpdateLog ccaiUpdateLog = new CCAIUpdateLog();
+                ccaiUpdateLog.setHouseID(house.getHouseID());
+                ccaiUpdateLog.setOldValue(oldHouse.getRoomNo());
+                ccaiUpdateLog.setNewValue(house.getRoomNo());
+                ccaiUpdateLog.setUpdateLog(String.format("【批量编辑】【楼层】由{%s}改成{%s},%s,%s"
+                        , oldHouse.getFloor(), house.getFloor(), getEstateName(estatePo), getBuildingName(buildingPo)));
                 ccaiUpdateLogs.add(ccaiUpdateLog);
             }
             batchInsert(ccaiUpdateLogs);
