@@ -2631,7 +2631,16 @@ var renderEstateFrameBuildingDetail = function (data) {
     console.log(data.result)
     $("#buildingName").val(data.result.buildingName);
     $("#certName").val(data.result.certName);
-    $('#address option:contains('+data.result.address+')').attr("selected",true);
+
+    if($("#address").is("select")){
+        $('#address option:contains('+data.result.address+')').attr("selected",true);
+    }
+    else {
+        $("#address").val(data.result.address);
+    }
+
+
+
     $("#startFloor").val(data.result.startFloor);
     $("#totalFloors").val(data.result.totalFloors);
     $("#completeYear").val(data.result.completeYear);
