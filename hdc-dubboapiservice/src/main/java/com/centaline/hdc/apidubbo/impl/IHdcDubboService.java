@@ -29,4 +29,8 @@ public interface IHdcDubboService {
      **/
     HdcApiDataResult<Boolean> addHouseTypeImgBySurvey(HdcAddHouseTypeImgBySurveyRequest request);
 
+    /**
+     * A+ 回写房间的建筑面积，实用面积
+     **/
+    HdcApiDataResult<Boolean> updateHouseInfo(HdcUpdateHouseInfoRequest request);
 }

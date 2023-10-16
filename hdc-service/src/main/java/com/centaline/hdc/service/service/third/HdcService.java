@@ -2,25 +2,27 @@ package com.centaline.hdc.service.service.third;
 
 import com.alibaba.fastjson.JSONObject;
 import com.centaline.hdc.apidubbo.dto.HdcResultCode;
-import com.centaline.hdc.apidubbo.dto.request.HdcAddHouseTypeImgBySurveyRequest;
-import com.centaline.hdc.apidubbo.dto.request.HdcAddHouseTypeImgKeyPathRequest;
-import com.centaline.hdc.apidubbo.dto.request.HdcHouseTypeImgReguest;
-import com.centaline.hdc.apidubbo.dto.request.UpdateBuildingAndFloorByHouseAPlusIdRequest;
+import com.centaline.hdc.apidubbo.dto.request.*;
 import com.centaline.hdc.apidubbo.dto.response.HdcApiDataResult;
 import com.centaline.hdc.apidubbo.dto.response.HdcHouseTypeImgThirdResponse;
 import com.centaline.hdc.entity.constants.HDCEnumConstants;
 import com.centaline.hdc.entity.constants.StringConstants;
+import com.centaline.hdc.entity.enums.FunctionModuleEnum;
+import com.centaline.hdc.entity.enums.OperationItemEnum;
+import com.centaline.hdc.entity.enums.OpertionTypeEnum;
 import com.centaline.hdc.entity.po.building.BuildingPo;
 import com.centaline.hdc.entity.po.criteria.EnumItemCriteria;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
+import com.centaline.hdc.entity.po.enumItem.ORMEnumItemIDPo;
 import com.centaline.hdc.entity.po.estate.EstateMappingPlusIDPo;
+import com.centaline.hdc.entity.po.estate.EstatePo;
 import com.centaline.hdc.entity.po.house.*;
 import com.centaline.hdc.service.dao.baseInfo.EnumItemDao;
 import com.centaline.hdc.service.dao.estate.BuildingDao;
 import com.centaline.hdc.service.dao.estate.BuildingFloorDao;
 import com.centaline.hdc.service.dao.estate.EstateDao;
 import com.centaline.hdc.service.dao.estate.HouseDao;
-import com.centaline.hdc.service.mapper.EnumItemMapper;
+import com.centaline.hdc.service.service.baseInfo.OperationLogService;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
@@ -28,7 +30,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
-import javax.annotation.Resource;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -50,8 +51,8 @@ public class HdcService {
     @Autowired
     private EstateDao estateDao;
 
-    @Resource
-    private EnumItemMapper enumItemMapper;
+    @Autowired
+    private OperationLogService operationLogService;
 
     /**
      * 根据楼盘Keyid或房间keyid获取户型图
@@ -191,7 +192,7 @@ public class HdcService {
         //获取栋座类型对象（住宅）
         EnumItemCriteria enumItemCriteria = new EnumItemCriteria();
         enumItemCriteria.setEnumName(HDCEnumConstants.BUILDING_TYPE);
-        List<EnumItemPo> listEnumItem = enumItemMapper.searchByCriteria(enumItemCriteria);
+        List<EnumItemPo> listEnumItem = enumItemDao.searchByCriteria(enumItemCriteria);
         Optional<EnumItemPo> enumItems = listEnumItem.stream()
                 .filter((x) -> x.getItemName().equals(StringConstants.ZHU_ZHAI))
                 .findFirst();
@@ -251,7 +252,7 @@ public class HdcService {
         List<Long> houseTypeImgIdList = houseDao.getBatchId(StringConstants.HOUSE_Type_Image, request.getKeyPaths().size());
         int index = 0;
         List<HouseTypeAPlusImgPo> addHouseTypeAPlusImgList = new ArrayList<>();
-        List<String> aplusHouseTypeImgKeys=new ArrayList<>();
+        List<String> aplusHouseTypeImgKeys = new ArrayList<>();
         for (HdcAddHouseTypeImgKeyPathRequest pathRequest : request.getKeyPaths()) {
             HouseTypeImgPo poTemp = new HouseTypeImgPo();
             BeanUtils.copyProperties(po, poTemp);
@@ -272,7 +273,7 @@ public class HdcService {
         }
         //获取aplusHouseTypeImgKey存在的数据
         List<Long> aplusHouseTypeImgKeyList = houseDao.getHouseTypeImgIDByAplusHouseTypeImgKey(aplusHouseTypeImgKeys);
-        if(!CollectionUtils.isEmpty(aplusHouseTypeImgKeyList)) {
+        if (!CollectionUtils.isEmpty(aplusHouseTypeImgKeyList)) {
             houseDao.deleteAPlusHouseTypeImg(aplusHouseTypeImgKeyList);
             List<Long> houseIds = houseDao.getHouseIdByAplusHouseTypeImgKey(aplusHouseTypeImgKeyList);
             if (!CollectionUtils.isEmpty(houseIds)) {
@@ -312,5 +313,46 @@ public class HdcService {
         }
 
         return HdcApiDataResult.Success(true);
+    }
+
+    public HdcApiDataResult<Boolean> updateHouseInfoForAplus(HdcUpdateHouseInfoRequest request) {
+        if (StringUtils.isEmpty(request.getHouseKeyId())) {
+            return HdcApiDataResult.Fail(0x00000001, "房间标识不能为空！", false);
+        }
+        if (StringUtils.isEmpty(request.getDirectionKeyId())) {
+            return HdcApiDataResult.Fail(0x00000002, "朝向标识不能为空！", false);
+        }
+        ORMHouseIDPo ormHouse = houseDao.getOrmHouseId(request.getHouseKeyId());
+        if (ormHouse == null) {
+            return HdcApiDataResult.Fail(0x00000014, "找不到A+中对应的房源！", false);
+        }
+        HousePo housePo = houseDao.getById(ormHouse.getHouseID());
+        if (housePo == null) {
+            return HdcApiDataResult.Fail(0x00000005, "找不到房间信息!", false);
+        }
+        EstatePo estatePo = estateDao.getById(housePo.getEstateID());
+        if (estatePo == null) {
+            return HdcApiDataResult.Fail(0x00000004, "找不到房间对应的楼盘!", false);
+        }
+        BuildingPo buildingPo = buildingDao.getById(housePo.getBuildingID());
+        if (buildingPo == null) {
+            return HdcApiDataResult.Fail(0x00000003, "找不到房间对应的栋座!", false);
+        }
+        ORMEnumItemIDPo enumItemIDPo = enumItemDao.getOrmEnumItemId(request.getDirectionKeyId());
+        if (enumItemIDPo == null) {
+            return HdcApiDataResult.Fail(0x00000003, "找不到A+中对应的朝向!", false);
+        }
+        UpdateHouseApulsPo updateHouseApulsPo = new UpdateHouseApulsPo();
+        BeanUtils.copyProperties(request, updateHouseApulsPo);
+        updateHouseApulsPo.setHouseId(housePo.getHouseID());
+        updateHouseApulsPo.setDirection(enumItemIDPo.getItemID());
+        int result = houseDao.updateHouseAplus(updateHouseApulsPo);
+        if (result > -1) {
+            String log = String.format("A+编辑[%s]%s-%s 栋座下%s房面积信息回写。建筑面积:%s,%s室%s厅",
+                    estatePo.getEstateCode(), estatePo.getEstateName(), buildingPo.getBuildingName()
+                    , housePo.getRoomNo(), updateHouseApulsPo.getBuildingArea(), updateHouseApulsPo.getRoomNumber(), updateHouseApulsPo.getHallNumber());
+            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Change, log);
+        }
+        return HdcApiDataResult.Success(result > -1);
     }
 }

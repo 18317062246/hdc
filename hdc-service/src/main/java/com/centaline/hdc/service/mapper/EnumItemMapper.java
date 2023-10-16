@@ -4,6 +4,7 @@ import com.centaline.hdc.entity.po.criteria.EnumItemCriteria;
 import com.centaline.hdc.entity.po.criteria.EnumItemRelationCriteria;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
 import com.centaline.hdc.entity.po.enumItem.EnumItemRelationPo;
+import com.centaline.hdc.entity.po.enumItem.ORMEnumItemIDPo;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
 
@@ -79,6 +80,10 @@ public interface EnumItemMapper {
     /**
      * 根据ItemId搜索下级枚举项
      */
-    // List<EnumItemPo> searchRelationByItemID(EnumItemCriteria criteria);
     List<EnumItemPo> searchRelationByItemID(EnumItemCriteria criteria);
+
+    /**
+     * APlusItemID 获取 Itemid
+     */
+    ORMEnumItemIDPo getOrmEnumItemId(String aplusItemId);
 }

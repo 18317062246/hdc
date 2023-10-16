@@ -324,5 +324,10 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     public Integer deleteAPlusHouseTypeImgByHouseIds(List<Long> houseIds) {
         return houseMapper.deleteAPlusHouseTypeImgByHouseIds(houseIds);
     }
-
+    /**
+     *  A+修改房间信息
+     */
+    public Integer updateHouseAplus(UpdateHouseApulsPo updateHouseApulsPo) {
+        return houseMapper.updateHouseAplus(updateHouseApulsPo);
+    }
 }
