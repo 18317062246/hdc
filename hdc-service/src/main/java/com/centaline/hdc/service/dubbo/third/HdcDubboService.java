@@ -2,6 +2,7 @@ package com.centaline.hdc.service.dubbo.third;
 
 import com.centaline.hdc.apidubbo.dto.request.HdcAddHouseTypeImgBySurveyRequest;
 import com.centaline.hdc.apidubbo.dto.request.HdcHouseTypeImgReguest;
+import com.centaline.hdc.apidubbo.dto.request.HdcUpdateHouseInfoRequest;
 import com.centaline.hdc.apidubbo.dto.request.UpdateBuildingAndFloorByHouseAPlusIdRequest;
 import com.centaline.hdc.apidubbo.dto.response.HdcApiDataResult;
 import com.centaline.hdc.apidubbo.dto.response.HdcHouseTypeImgThirdResponse;
@@ -43,5 +44,12 @@ public class HdcDubboService implements IHdcDubboService {
     @Override
     public HdcApiDataResult<Boolean> addHouseTypeImgBySurvey(HdcAddHouseTypeImgBySurveyRequest request) {
         return hdcService.addHouseTypeImgBySurvey(request);
+    }
+    /**
+     * A+回写房间的建筑面积，实用面积
+     **/
+    @Override
+    public HdcApiDataResult<Boolean> updateHouseInfo(HdcUpdateHouseInfoRequest request) {
+        return hdcService.updateHouseInfoForAplus(request);
     }
 }
