@@ -119,7 +119,7 @@
 
 <!-- 新增栋座 -->
 <script type="text/x-jquery-tmpl" class="addBuildingHtmlTmpl">
-                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
+                            <form class="layui-form layui-form-pane openForm" action="" >
 
                                 <div class="popHeader">
                                     <div class="addSomeBuild">

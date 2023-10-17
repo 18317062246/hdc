@@ -59,15 +59,15 @@
                                     <option></option>
                                 </select>
                             </div>--%>
-                            <div id="communityNameDiv" style="height: 54px;">
-                            <el-autocomplete style=""
-                                             v-model="estateName"
-                                             placeholder="请输入大盘名称"
-                                             :fetch-suggestions="remoteEstateMethod"
-                                             :popper-class="el-autocomplete-suggestion"
-                                             :popper-append-to-body="false"
-                                             size="mini">
-                            </el-autocomplete>
+                            <div id="communityNameDiv" class="el-autocompleteDiv" style=" ">
+                                <el-autocomplete style=""
+                                                 v-model="estateName"
+                                                 placeholder="请输入大盘名称"
+                                                 :fetch-suggestions="remoteEstateMethod"
+                                                 :popper-class="el-autocomplete-suggestion"
+                                                 :popper-append-to-body="false"
+                                                 size="mini">
+                                </el-autocomplete>
                             </div>
                         </div>
 

@@ -398,3 +398,12 @@ body {
 .transferTop-p{
     height: 28px;line-height: 28px;margin-right:5px
 }
+
+
+.selectPropertyUsageDiv{
+    line-height: normal !important; margin-top: -4px;
+}
+
+.el-autocompleteDiv{
+    height: 54px;
+}

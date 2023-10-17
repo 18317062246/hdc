@@ -1024,9 +1024,26 @@ body {
     margin-left: 5px !important;
 }
 
+.roomstyle-title{
+    width: 45px;
+    margin-left: 20px ;
+}
 
+.addCarportForm{
+    width: 595px;margin: auto;margin-top: 35px;
+}
 
+.addCarportInputWidth3{
+    width:177px
+}
 
+.addCarportInputWidth2{
+    width:135px
+}
+
+.addCarportInputWidth1{
+    width:65px
+}
 
 .roomInputStyle{
     width: 60px !important;

@@ -318,3 +318,8 @@ body{
     margin-top: 20px;
     margin-left: 500px;
 }
+
+
+.el-autocompleteDiv{
+    height: 54px;
+}

@@ -70,7 +70,7 @@
                                 <option value="3">二手</option>
                             </select>
                         </div>
-                        <div class="layui-inline selects-div-middle" style="line-height: normal !important;width: 200px;margin-top: -4px;" >
+                        <div class="layui-inline selects-div-large selectPropertyUsageDiv"  >
 <%--                            <select class="selects" name="selectPropertyUsage" id="selectPropertyUsage" lay-verify="" lay-filter="selectPropertyUsage">
                                 <option value="">物业用途</option>
                             </select>--%>
@@ -93,7 +93,7 @@
                                 <option>楼盘名称</option>
                             </select>--%>
                             <%--<input type="text"  placeholder="楼盘名称"  placeholder="" id="communityName" class="layui-input input-height" />--%>
-                            <div id="communityNameDiv" style="height: 54px;">
+                            <div id="communityNameDiv" class="el-autocompleteDiv" style="" >
                                 <el-autocomplete style=""
                                                  v-model="estateName"
                                                  placeholder="请输入楼盘名称"
@@ -103,7 +103,7 @@
                                                  size="mini">
                                 </el-autocomplete>
                             </div>
-                            <div id="bigEstateNameDiv" style="height: 54px;display: none">
+                            <div id="bigEstateNameDiv" class="el-autocompleteDiv" style=" display: none">
                                 <el-autocomplete style=""
                                                  v-model="bigEstateName"
                                                  placeholder="请输入大盘名称"
