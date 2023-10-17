@@ -1,7 +1,7 @@
 USE [HDC_MAX]
 GO
 
-/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_GEO_Gscope]    Script Date: 2023/8/16 10:36:12 ******/
+/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_GEO_Gscope]    Script Date: 2023/10/17 16:27:38 ******/
 SET ANSI_NULLS ON
 GO
 
@@ -44,12 +44,12 @@ ALTER PROC [dbo].[SP_HDC_EDIT_GEO_Gscope]
 AS
 BEGIN
 	IF @OperationType='ADD' --新增
-	BEGIN
-		BEGIN TRAN
+BEGIN
+BEGIN TRAN
 
-		
 
-			INSERT INTO [dbo].[GEO_Gscope]
+
+INSERT INTO [dbo].[GEO_Gscope]
 			(DistrictID, GscopeName, FullPY, FirstPY, Longitudes, 
 			Latitudes,[Sequence],ShowInWeb, IsDelete, CreateTime, UpdateTime,
 			[CreateUserNo],[CreateUserName],[UpdateUserNo],[UpdateUserName])
@@ -66,62 +66,62 @@ BEGIN
 			
 			INSERT INTO [dbo].[ORM_GscopeID]
 			(GscopeID, AplusGscopeKeyID, AplusGscopeID)
-			SELECT @GscopeID,NEWID(),
-			(SELECT ISNULL(MAX([AplusGscopeID]),0)+1 FROM  [dbo].[ORM_GscopeID])
-			
-			SELECT @GscopeID
-					
+SELECT @GscopeID,NEWID(),
+       (SELECT ISNULL(MAX([AplusGscopeID]),0)+1 FROM  [dbo].[ORM_GscopeID])
 
-		COMMIT TRAN
+SELECT @GscopeID
 
-	END
+
+    COMMIT TRAN
+
+END
 
 
 	IF @OperationType='UPDATE' AND (SELECT COUNT(*) FROM @GscopeIDs)=1 --修改
-	BEGIN
-			UPDATE A SET 
-			DistrictID=@DistrictID, 
-			GscopeName=@GscopeName, 
-			FullPY=[dbo].[F_GetFullPY](@GscopeName), 
-			FirstPY=[dbo].[F_GetPYSX](@GscopeName), 
-			Longitudes=@Longitudes, 
-			Latitudes=@Latitudes,
-			[Sequence]=@Sequence, 
-			ShowInWeb=@ShowInWeb,
-			UpdateTime=GETDATE(),
-			UpdateUserNo=@UserNo,
-			UpdateUserName=@UserName
-			FROM [dbo].[GEO_Gscope] A
-			JOIN @GscopeIDs B ON A.GscopeID=B.ID	
+BEGIN
+UPDATE A SET
+             DistrictID=@DistrictID,
+             GscopeName=@GscopeName,
+             FullPY=[dbo].[F_GetFullPY](@GscopeName),
+    FirstPY=[dbo].[F_GetPYSX](@GscopeName),
+    Longitudes=@Longitudes,
+    Latitudes=@Latitudes,
+    [Sequence]=@Sequence,
+    ShowInWeb=@ShowInWeb,
+    UpdateTime=GETDATE(),
+    UpdateUserNo=@UserNo,
+    UpdateUserName=@UserName
+FROM [dbo].[GEO_Gscope] A
+    JOIN @GscopeIDs B ON A.GscopeID=B.ID
 
-			-- 如果板块换了上级，对应楼盘也需要更新
-			UPDATE A SET A.DistrictID=B.[DistrictID],A.Updatetime=GETDATE()
-			FROM [dbo].[EST_Estate] A WITH(NOLOCK)
-			INNER JOIN [dbo].[GEO_Gscope] B WITH(NOLOCK)
-			ON A.[GscopeID]=B.[GscopeID]
-			WHERE A.[DistrictID]<>B.[DistrictID]
+-- 如果板块换了上级，对应楼盘也需要更新
+UPDATE A SET A.DistrictID=B.[DistrictID],A.Updatetime=GETDATE()
+    FROM [dbo].[EST_Estate] A WITH(NOLOCK)
+    INNER JOIN [dbo].[GEO_Gscope] B WITH(NOLOCK)
+ON A.[GscopeID]=B.[GscopeID]
+WHERE A.[DistrictID]<>B.[DistrictID]
 
-			-- 如果板块换了上级，对应地铁站也需要更新
-			UPDATE A SET A.DistrictID=B.[DistrictID],A.Updatetime=GETDATE()
-			FROM [dbo].[TFC_Station] A WITH(NOLOCK)
-			INNER JOIN [dbo].[GEO_Gscope] B WITH(NOLOCK)
-			ON A.[GscopeID]=B.[GscopeID]
-			WHERE A.[DistrictID]<>B.[DistrictID]
+-- 如果板块换了上级，对应地铁站也需要更新
+UPDATE A SET A.DistrictID=B.[DistrictID],A.Updatetime=GETDATE()
+    FROM [dbo].[TFC_Station] A WITH(NOLOCK)
+    INNER JOIN [dbo].[GEO_Gscope] B WITH(NOLOCK)
+ON A.[GscopeID]=B.[GscopeID]
+WHERE A.[DistrictID]<>B.[DistrictID]
 
-	END
+END
 
 	IF @OperationType='DELETE' AND (SELECT COUNT(*) FROM @GscopeIDs)>0 --删除
-	BEGIN
-			UPDATE A
-			SET 
-			[IsDelete]=1,
-			UpdateTime=GETDATE(),
-			UpdateUserNo=@UserNo,
-			UpdateUserName=@UserName
-			FROM 
-			[dbo].[GEO_Gscope] A
-			JOIN @GscopeIDs B ON A.GscopeID=B.ID
-	END
+BEGIN
+UPDATE A
+SET
+    [IsDelete]=1,
+    UpdateTime=GETDATE(),
+    UpdateUserNo=@UserNo,
+    UpdateUserName=@UserName
+FROM
+    [dbo].[GEO_Gscope] A
+    JOIN @GscopeIDs B ON A.GscopeID=B.ID
+END
 END
 
 

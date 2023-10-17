@@ -1,7 +1,7 @@
 USE [HDC_MAX]
 GO
 
-/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_Street]    Script Date: 2023/8/16 10:38:57 ******/
+/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_Street]    Script Date: 2023/10/17 16:28:57 ******/
 SET ANSI_NULLS ON
 GO
 
@@ -30,9 +30,9 @@ ALTER PROC [dbo].[SP_HDC_EDIT_Street]
 AS
 BEGIN
 	IF @OperationType='ADD'  --新增
-	BEGIN
-		BEGIN TRAN
-			INSERT INTO [dbo].[GEO_Street]
+BEGIN
+BEGIN TRAN
+INSERT INTO [dbo].[GEO_Street]
 			(CityID,DistrictID, StreetName, StreetNameFullPY, Sequence,MapPoints, IsDelete, CreateUserNo, CreateUserName, CreateTime, 
 			UpdateUserNo, UpdateUserName, UpdateTime)
 			VALUES
@@ -52,28 +52,28 @@ BEGIN
                   @MapPoints = @MapPoints
 		COMMIT TRAN
 
-	END
+END
 
 	IF @OperationType='UPDATE' AND (SELECT COUNT(*) FROM @StreetIDs)=1 --修改
-	BEGIN
-		BEGIN TRAN
-			UPDATE A
-			SET 
-			CityID=@CityID,
-			DistrictID=@DistrictID,
-			StreetName=@StreetName,
-			StreetNameFullPY=[dbo].[F_GetFullPY](@StreetName),
-			Sequence=@Sequence,
-			MapPoints=@MapPoints,
-			IsDelete=@IsDelete,
-			UpdateUserNo=@UpdateUserNo,
-			UpdateUserName=@UpdateUserName, 
-			UpdateTime=  GETDATE()
-			FROM 
-			[dbo].[GEO_Street] A
-			JOIN @StreetIDs B ON A.StreetID=B.ID
+BEGIN
+BEGIN TRAN
+UPDATE A
+SET
+    CityID=@CityID,
+    DistrictID=@DistrictID,
+    StreetName=@StreetName,
+    StreetNameFullPY=[dbo].[F_GetFullPY](@StreetName),
+    Sequence=@Sequence,
+    MapPoints=@MapPoints,
+    IsDelete=@IsDelete,
+    UpdateUserNo=@UpdateUserNo,
+    UpdateUserName=@UpdateUserName,
+    UpdateTime=  GETDATE()
+FROM
+    [dbo].[GEO_Street] A
+    JOIN @StreetIDs B ON A.StreetID=B.ID
 
-			DECLARE @UpdateStreetID int
+DECLARE @UpdateStreetID int
 			SET @UpdateStreetID=(SELECT TOP 1 ID FROM @StreetIDs)
 			
 			 --更新围栏坐标
@@ -86,22 +86,22 @@ BEGIN
 
 		COMMIT TRAN
 
-	END
+END
 
 	IF @OperationType='DELETE' AND (SELECT COUNT(*) FROM @StreetIDs)>0 --删除
-	BEGIN
-		BEGIN TRAN
-			UPDATE A
-			SET 
-			[IsDelete]=1,
-			UpdateTime=GETDATE()
-			FROM 
-			[dbo].[GEO_Street] A
-			JOIN @StreetIDs B
-			ON A.StreetID=B.ID			
+BEGIN
+BEGIN TRAN
+UPDATE A
+SET
+    [IsDelete]=1,
+    UpdateTime=GETDATE()
+FROM
+    [dbo].[GEO_Street] A
+    JOIN @StreetIDs B
+ON A.StreetID=B.ID
 
-		COMMIT TRAN
-	END
+    COMMIT TRAN
+END
 END
 
 

@@ -1,7 +1,7 @@
 USE [HDC_MAX]
 GO
 
-/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_GEO_BusinessZone]    Script Date: 2023/8/16 10:35:42 ******/
+/****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_GEO_BusinessZone]    Script Date: 2023/10/17 16:27:26 ******/
 SET ANSI_NULLS ON
 GO
 
@@ -45,9 +45,9 @@ ALTER PROC [dbo].[SP_HDC_EDIT_GEO_BusinessZone]
 AS
 BEGIN
 	IF @OperationType='ADD'  --新增
-	BEGIN
-		BEGIN TRAN
-			INSERT INTO [dbo].[GEO_BusinessZone]
+BEGIN
+BEGIN TRAN
+INSERT INTO [dbo].[GEO_BusinessZone]
 			(ZoneName, FullPY,FirstPY, CityID, BusinessDistrictID,[Sequence],MapPoints, IsDelete, CreateTime, UpdateTime,
 			[CreateUserNo],[CreateUserName],[UpdateUserNo],[UpdateUserName]
 			)
@@ -63,70 +63,70 @@ BEGIN
 
 			INSERT INTO [dbo].[ORM_BusinessZoneID]
 			(ZoneID, AplusZoneKeyID, AplusZoneID)
-			SELECT @ZoneID,NEWID(),
-			(SELECT ISNULL(MAX([AplusZoneID]),0)+1 FROM  [dbo].[ORM_BusinessZoneID])
+SELECT @ZoneID,NEWID(),
+       (SELECT ISNULL(MAX([AplusZoneID]),0)+1 FROM  [dbo].[ORM_BusinessZoneID])
 
 
-			EXEC [dbo].[SP_HDC_EDIT_GEO_MapPoints]
-               @OperationType = 'ADD',
-               @ZoneID = @ZoneID,
-			   @GscopeID = 0,
-			   @StreetID = 0,
-               @MapPoints = @MapPoints 
-		COMMIT TRAN
+    EXEC [dbo].[SP_HDC_EDIT_GEO_MapPoints]
+    @OperationType = 'ADD',
+    @ZoneID = @ZoneID,
+    @GscopeID = 0,
+    @StreetID = 0,
+    @MapPoints = @MapPoints
+    COMMIT TRAN
 
-	END
+END
 
 
 	IF @OperationType='UPDATE' AND (SELECT COUNT(*) FROM @ZoneIDs)=1 --修改
-	BEGIN
-			UPDATE A
-			SET 
-			ZoneName=@ZoneName,
-			FullPY=@FullPY,
-			FirstPY=@FirstPY,
-			CityID=@CityID, 
-			BusinessDistrictID=@BusinessDistrictID, 
-			[Sequence]=@Sequence,
-			MapPoints=@MapPoints,
-			UpdateTime=GETDATE(),
-			UpdateUserNo=@UserNo,
-			UpdateUserName=@UserName
-			FROM 
-			[dbo].[GEO_BusinessZone] A
-			JOIN @ZoneIDs B ON A.ZoneID=B.ID
+BEGIN
+UPDATE A
+SET
+    ZoneName=@ZoneName,
+    FullPY=@FullPY,
+    FirstPY=@FirstPY,
+    CityID=@CityID,
+    BusinessDistrictID=@BusinessDistrictID,
+    [Sequence]=@Sequence,
+    MapPoints=@MapPoints,
+    UpdateTime=GETDATE(),
+    UpdateUserNo=@UserNo,
+    UpdateUserName=@UserName
+FROM
+    [dbo].[GEO_BusinessZone] A
+    JOIN @ZoneIDs B ON A.ZoneID=B.ID
 
-			-- 住宅片区更换上级，楼盘也需要更新
-			UPDATE A SET A.[BusinessDistrictID]=B.[BusinessDistrictID],A.Updatetime=GETDATE()
-		    FROM [dbo].[EST_Estate] A WITH(NOLOCK)
-		    INNER JOIN [dbo].[GEO_BusinessZone] B WITH(NOLOCK)
-		    ON A.[ZoneID]=B.[ZoneID]
-		    WHERE A.[BusinessDistrictID]<>B.[BusinessDistrictID]
+-- 住宅片区更换上级，楼盘也需要更新
+UPDATE A SET A.[BusinessDistrictID]=B.[BusinessDistrictID],A.Updatetime=GETDATE()
+    FROM [dbo].[EST_Estate] A WITH(NOLOCK)
+    INNER JOIN [dbo].[GEO_BusinessZone] B WITH(NOLOCK)
+ON A.[ZoneID]=B.[ZoneID]
+WHERE A.[BusinessDistrictID]<>B.[BusinessDistrictID]
 
 
-			DECLARE @UpdateZoneID int
+DECLARE @UpdateZoneID int
 			SET @UpdateZoneID=(SELECT TOP 1 ID FROM @ZoneIDs)
 			EXEC [dbo].[SP_HDC_EDIT_GEO_MapPoints]
                @OperationType = 'ADD',
                @ZoneID = @UpdateZoneID,
 			   @GscopeID = 0,
 			   @StreetID = 0,
-               @MapPoints = @MapPoints 
-	END
+               @MapPoints = @MapPoints
+END
 
 	IF @OperationType='DELETE' AND (SELECT COUNT(*) FROM @ZoneIDs)>0 --删除
-	BEGIN
-			UPDATE A
-			SET 
-			[IsDelete]=1,
-			UpdateTime=GETDATE(),
-			UpdateUserNo=@UserNo,
-			UpdateUserName=@UserName
-			FROM 
-			[dbo].[GEO_BusinessZone] A
-			JOIN @ZoneIDs B
-			ON A.ZoneID=B.ID
-	END
+BEGIN
+UPDATE A
+SET
+    [IsDelete]=1,
+    UpdateTime=GETDATE(),
+    UpdateUserNo=@UserNo,
+    UpdateUserName=@UserName
+FROM
+    [dbo].[GEO_BusinessZone] A
+    JOIN @ZoneIDs B
+ON A.ZoneID=B.ID
+END
 END
 
 
