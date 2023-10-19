@@ -216,15 +216,18 @@ var renderCommunityDetail = function (data) {
     $(document).attr("title",data.result.estateName+$(document).attr("title"));
     $("#estateName").val(data.result.estateName);
 
-    var estateAliaslist= data.result.estateAlias.split(',');
-    $(estateAliaslist).each(function (index,item) {
-        if (index > 0) {
-            plusEstateAlias();
-        }
-    })
-    $(".estateAlias").each(function (index,item) {
-        $(item).val(estateAliaslist[index])
-    })
+    if(!!data.result.estateAlias){
+        var estateAliaslist= data.result.estateAlias.split(',');
+        $(estateAliaslist).each(function (index,item) {
+            if (index > 0) {
+                plusEstateAlias();
+            }
+        })
+        $(".estateAlias").each(function (index,item) {
+            $(item).val(estateAliaslist[index])
+        })
+    }
+
     //$("#estateAlias").val(data.result.estateAlias);
 
 
@@ -249,7 +252,7 @@ var renderCommunityDetail = function (data) {
     $("#completeYear").val(data.result.completeYear);
 
     $("#landNumber").val(data.result.landNumber);
-    locationSelect2.render(data.result)
+    locationSelect2.renderSkip(data.result)
     //locationSelect.render(data.result)
 
     bindPropertyUsageValue($(".propertyUsage"),data);

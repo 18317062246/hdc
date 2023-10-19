@@ -1166,6 +1166,14 @@ $(function () {
                     $("#isNewHouse").prop("checked",true);
                 }
 
+                queryEstateFrameBuildingDetail(buildingID, function (data) {
+                    $('#noPublicRent').prop("checked", data.result.noPublicRent);
+                    $('#noPublicSale').prop("checked", data.result.noPublicSale);
+                    layui.use('form', function () {
+                        var form = layui.form;
+                        form.render("checkbox");
+                    });
+                });
 
                 bindSelectDirection("direction");
                 bindSelectDirection("directionBatch");

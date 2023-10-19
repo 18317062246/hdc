@@ -340,15 +340,18 @@ var render=function (dataEstateFrameDetail,dataCommunityDetail){
         $('#isLock').attr("disabled","true")
     }
 
-    var estateAliaslist= dataEstateFrameDetail.result.estateAlias.split(',');
-    $(estateAliaslist).each(function (index,item) {
-        if (index > 0) {
-            plusEstateAlias();
-        }
-    })
-    $(".estateAlias").each(function (index,item) {
-        $(item).val(estateAliaslist[index])
-    })
+    if(!!dataEstateFrameDetail.result.estateAlias){
+        var estateAliaslist= dataEstateFrameDetail.result.estateAlias.split(',');
+        $(estateAliaslist).each(function (index,item) {
+            if (index > 0) {
+                plusEstateAlias();
+            }
+        })
+        $(".estateAlias").each(function (index,item) {
+            $(item).val(estateAliaslist[index])
+        })
+    }
+
     //$("#estateAlias").val(dataEstateFrameDetail.result.estateAlias);
     $("#webEstateName").val(dataEstateFrameDetail.result.webEstateName);
     $("#estateName").val(dataEstateFrameDetail.result.estateName);

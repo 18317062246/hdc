@@ -21,7 +21,7 @@
     display: flex;
 }
 
-.bigestateTable{
+.bigestate-table{
     width: max-content;
     table-layout:fixed
 }
@@ -279,7 +279,7 @@ th{
     display: grid;
 }
 
-.bigestateTableDiv{
+.bigestate-table-div{
     overflow-x: auto;
     margin-left: 10px;
     margin-right: 10px;

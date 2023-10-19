@@ -641,6 +641,7 @@ function LocationSelect2(isListPage) {
             this.tempWebDistrictID = "";
         }
         if(obj===this.shopDistrictIDStr){
+            console.log('jkjkjkjkjkjkjkj',shopZoneID)
             shopZoneID.value = "";
             $("#"+this.shopZoneIDStr+" option:gt(0)").remove();
             this.tempShopDistrictID = "";
@@ -697,6 +698,7 @@ function LocationSelect2(isListPage) {
     }
 
     this.render= function (dataResult) {
+        console.log("ssdadsadsadsa",dataResult)
         let cityID=intToString(dataResult.cityID);
         let districtID=intToString(dataResult.districtID)
         let webDistrictID=intToString(dataResult.webDistrictID)

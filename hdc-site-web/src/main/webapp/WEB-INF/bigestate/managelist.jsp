@@ -83,13 +83,13 @@
                     <!-- 下方表格 -->
                     <div class="main-bottom">
                         <div class="main-bottom-btns">
-                            <a class="hdcestate-bigmanageradd" href="/hdc/bigestate/manage/edit" target="view_window"><div class="search-middle">新增</div> </a>
+                            <a  href="/hdc/bigestate/manage/edit" target="view_window"><div class="search-middle">新增</div> </a>
                             <%--<div id="main-bottom-btns-export" class="search-middle">导出</div>--%>
-                            <div id="main-bottom-btns-del" class="search-middle hdcestate-bigmanagerdelete">删除</div>
+                            <div id="main-bottom-btns-del" class="search-middle">删除</div>
                         </div>
-                        <div class="bigestateTableDiv">
+                        <div class="bigestate-table-div">
 
-                        <table class="layui-table bigestateTable" lay-even lay-skin="nob">
+                        <table class="layui-table bigestate-table" lay-even lay-skin="nob">
 
                             <thead>
                             <tr>
