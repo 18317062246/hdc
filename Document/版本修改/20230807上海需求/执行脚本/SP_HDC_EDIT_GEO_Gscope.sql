@@ -1,4 +1,4 @@
-USE [HDC_MAX]
+
 GO
 
 /****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_GEO_Gscope]    Script Date: 2023/10/17 16:27:38 ******/

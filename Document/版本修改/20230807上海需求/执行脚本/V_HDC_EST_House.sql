@@ -1,4 +1,4 @@
-USE [HDC_MAX]
+
 GO
 
 /****** Object:  View [dbo].[V_HDC_EST_House]    Script Date: 2023/10/19 16:22:30 ******/

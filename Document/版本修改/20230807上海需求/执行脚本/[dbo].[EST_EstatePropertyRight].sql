@@ -1,4 +1,4 @@
-USE [HDC_MAX]
+
 GO
 
 /****** Object:  Table [dbo].[EST_EstatePropertyRight]    Script Date: 2023/8/16 10:47:25 ******/
