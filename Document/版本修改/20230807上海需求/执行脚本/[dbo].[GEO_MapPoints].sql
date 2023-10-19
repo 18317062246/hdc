@@ -1,4 +1,4 @@
-USE [HDC_MAX]
+
 GO
 
 /****** Object:  Table [dbo].[GEO_MapPoints]    Script Date: 2023/8/16 10:30:44 ******/

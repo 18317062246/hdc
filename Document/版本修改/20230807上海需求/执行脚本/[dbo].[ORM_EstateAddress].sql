@@ -1,4 +1,4 @@
-USE [HDC_MAX]
+
 GO
 
 /****** Object:  Table [dbo].[ORM_EstateAddress]    Script Date: 2023/8/16 10:46:13 ******/

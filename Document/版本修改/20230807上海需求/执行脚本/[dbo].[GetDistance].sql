@@ -1,4 +1,4 @@
-USE [HDC_MAX]
+
 GO
 
 /****** Object:  UserDefinedFunction [dbo].[GetDistance]    Script Date: 2023/8/16 10:31:16 ******/

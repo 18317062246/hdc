@@ -1,4 +1,4 @@
-USE [HDC_MAX]
+
 GO
 
 /****** Object:  View [dbo].[V_HDC_GEO_BusinessZone]    Script Date: 2023/10/17 16:30:03 ******/

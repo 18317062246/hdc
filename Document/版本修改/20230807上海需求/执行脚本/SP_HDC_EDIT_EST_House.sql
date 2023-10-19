@@ -1,4 +1,4 @@
-USE [HDC_MAX]
+
 GO
 
 /****** Object:  StoredProcedure [dbo].[SP_HDC_EDIT_EST_House]    Script Date: 2023/10/17 16:26:58 ******/
