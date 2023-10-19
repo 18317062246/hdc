@@ -144,7 +144,7 @@
 <script type="text/x-jquery-tmpl" id="addBuildingHtmlContentTopTmpl">
                                 <div class="contentTop">
                                     <div class="contentTop-one">
-                                        <div class="layui-form-item">
+                                        <div class="layui-form-item" style="width:680px">
                                             <label class="layui-form-label borderNone">栋座类型</label>
 <%--                                            <input type="radio" name="buildingType[{{= id}}{{= data[0].enumItemID}}]" lay-filter="buildingType[{{= id}}]" value="住宅" title="住宅" checked>
                                             <input type="radio" name="buildingType[{{= id}}]" lay-filter="buildingType[{{= id}}]" value="写字楼" title="写字楼">
