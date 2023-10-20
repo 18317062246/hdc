@@ -38,7 +38,7 @@ $(function () {
         //bindCommunity(bigestateID);
         if(bigestateID!=null){
             queryCommunityDetail(bigestateID, function (data) {
-                bindEstate2($("#estateSumo2"),true,[{"estateID":bigestateID,"estateName":data.result.estateName}],null,1);
+                bindEstate2($("#estateSumo2"),true,[data.result],null,11);
                 bindAddress($("#addressSumo"),null,bigestateID);
                 console.log('呼呼',data.result)
                 gBigEstateDetailAddress=data.result.detailAddress;
@@ -48,7 +48,7 @@ $(function () {
         }
         else{
             isFirstChange=false;
-            bindEstate2($("#estateSumo2"),true,null,null,1);
+            bindEstate2($("#estateSumo2"),true,null,null,11);
             bindAddress($("#addressSumo"));
             //bindBigEstateAddress($("#detailAddress"));
         }
@@ -384,11 +384,16 @@ var render=function (dataEstateFrameDetail,dataCommunityDetail){
     //locationSelect.render(dataEstateFrameDetail.result)
 
 
-    var bigestateID = getQueryString("bigestateID");
+    //新增如果用getQueryString("bigestateID")，会产生误解以为有大盘
+    /*var bigestateID = getQueryString("bigestateID");
     if(dataEstateFrameDetail.result.parentEstateID!=null){
         bigestateID=dataEstateFrameDetail.result.parentEstateID;
+    }*/
+
+    if(!!dataCommunityDetail){
+        bindEstate2($("#estateSumo2"),true,[dataCommunityDetail.result],null,11);
     }
-    bindEstate2($("#estateSumo2"),true,[{"estateID":bigestateID,"estateName":dataEstateFrameDetail.result.communityName}],null,1);
+
     bindAddress($("#addressSumo"),dataEstateFrameDetail.result.detailAddressList,dataEstateFrameDetail.result.parentEstateID);
     //bindCommunity(bigestateID);
 

@@ -89,6 +89,11 @@ public class EstateFrameDetailView {
 
     private String districtName;
 
+    /**
+     * 板块名称
+     **/
+    public String gscopeName;
+
     public String businessDistrictName;
 
     /**

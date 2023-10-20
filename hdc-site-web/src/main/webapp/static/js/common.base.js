@@ -631,14 +631,16 @@ var bindEstate2=function(obj,isBigEstate,estates,max,type,tags) {
                     if(type==1){
                         name =  e.estateName;
                     }
-                    if(type==11){
-                        name =  e.estateName+" " +e.districtName + " " + e.gscopeName ;
+                    else if(type==11){
+                        name =  e.districtName + " " + e.gscopeName+" "+e.estateName;
                     }
                     else{
                         name = e.districtName + " " + e.gscopeName+" "+e.estateCode + " " + e.estateName;
                     }
+                    console.log('type22222222222222',name)
                     list.push({"id": e.estateID, "text": name})
                 });
+                console.log('type11111111111111',type)
                 console.log(list);
                 return {
                     results: list
@@ -647,6 +649,7 @@ var bindEstate2=function(obj,isBigEstate,estates,max,type,tags) {
         }
     });
 
+    console.log('yyyyyyyyyyyy',estates)
     $(estates).each(function (index,item) {
         // create the option and append to Select2
         if(item.estateID!=null&&item.estateID!=0){
@@ -654,13 +657,13 @@ var bindEstate2=function(obj,isBigEstate,estates,max,type,tags) {
             if(type==1){
                 name =  item.estateName;
             }
-            if(type==11){
-                name =  item.estateName+" " +item.districtName + " " + item.gscopeName ;
+            else if(type==11){
+                name =  item.districtName + " " + item.gscopeName+" "+item.estateName ;
             }
             else{
-                name = item.districtName + " " + item.gscopeName + " " + item.estateName;
+                name = item.districtName + " " + item.gscopeName+" "+item.estateCode + " " + item.estateName;
             }
-
+            console.log('type3333333333',type)
             console.log("123",item.estateID)
             var option = new Option(name, item.estateID, false, true);
             obj.append(option);

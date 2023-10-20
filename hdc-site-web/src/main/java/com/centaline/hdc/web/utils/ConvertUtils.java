@@ -294,6 +294,7 @@ public class ConvertUtils {
             EstatePo model=objectMapper.convertValue(hashmap,EstatePo.class);
 
             EstateFrameDetailView view = new EstateFrameDetailView();
+            view.setEstateID(model.getEstateID());
             view.setEstateName(model.getEstateName());
             view.setCertName(model.getCertName());
             view.setDistrictName(model.getDistrictName());
@@ -308,6 +309,7 @@ public class ConvertUtils {
             view.setDistrictID(model.getDistrictID());
             view.setZoneID(model.getZoneID());
             view.setGscopeID(model.getGscopeID());
+            view.setGscopeName(model.getGscopeName());
             view.setCityID(model.getCityID());
             view.setBusinessDistrictID(model.getBusinessDistrictID());
             view.setWebDistrictID(model.getBusinessDistrictID());

@@ -17,7 +17,7 @@ $(function () {
         locationSelect2.bindCity(false,null,true);
         //locationSelect.bindCity(false);
         //bindEstate($(".estateSumo"),false,null,100);
-        bindEstate2($(".estateSumo2"),false,null,100,1);
+        bindEstate2($(".estateSumo2"),false,null,100,11);
         bindAddress($("#addressSumo"));
     }
 
@@ -257,7 +257,7 @@ var renderCommunityDetail = function (data) {
 
     bindPropertyUsageValue($(".propertyUsage"),data);
     //bindEstate($(".estateSumo"),false, data.result.subEstateIds,100);
-    bindEstate2($(".estateSumo2"),false,data.result.subEstateInfo,100,1);
+    bindEstate2($(".estateSumo2"),false,data.result.subEstateInfo,100,11);
 
 }
 
