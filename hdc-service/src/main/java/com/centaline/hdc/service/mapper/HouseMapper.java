@@ -214,4 +214,8 @@ public interface HouseMapper {
       */
      Integer updateHouseAplus(UpdateHouseApulsPo updateHouseApulsPo);
 
+     /**
+      * 根据keyid 获取映射信息
+      */
+     ORMHouseIDPo getORMHouseIDByKeyId(Long houseId);
 }

@@ -622,7 +622,7 @@
         FROM [ORM_HouseID]  WHERE [APlusID] = #{value}
     </select>
 
-    <!--根据房间映射表查询栋座信息-->
+    <!--根据房间映射表查询映射信息-->
     <select id="getORMHouseIDByKeyIds"  resultType="com.centaline.hdc.entity.po.house.ORMHouseIDPo">
          SELECT [HouseID]
         ,[HouseCode]
@@ -930,4 +930,13 @@
         </if>
         WHERE  [HouseID] =#{houseId}
     </update>
+    <!--根据房间映射表查询映射信息-->
+    <select id="getORMHouseIDByKeyId"  resultType="com.centaline.hdc.entity.po.house.ORMHouseIDPo">
+        SELECT [HouseID]
+        ,[HouseCode]
+        ,[APlusID]
+        ,[CreateTime]
+        ,[UpdateTime]
+        FROM [ORM_HouseID]  WHERE [HouseID] = #{value}
+    </select>
 </mapper>

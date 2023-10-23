@@ -330,4 +330,10 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     public Integer updateHouseAplus(UpdateHouseApulsPo updateHouseApulsPo) {
         return houseMapper.updateHouseAplus(updateHouseApulsPo);
     }
+    /**
+     * 根据keyid 获取映射信息
+     */
+    public ORMHouseIDPo getORMHouseIDByKeyId(Long houseId){
+        return houseMapper.getORMHouseIDByKeyId(houseId);
+    }
 }
