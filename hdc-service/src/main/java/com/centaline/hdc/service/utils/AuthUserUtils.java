@@ -159,7 +159,7 @@ public class AuthUserUtils {
         try {
             if (!StringUtils.isEmpty(token)) {
                 AuthorizedUserPo infoFromToken = JwtUtils.getInfoFromToken(token, properties.getSecret());
-                if( infoFromToken != null)
+                if(infoFromToken != null)
                 {
                     return true;
                 }

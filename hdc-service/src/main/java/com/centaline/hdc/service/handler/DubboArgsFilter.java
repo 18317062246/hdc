@@ -83,7 +83,7 @@ public class DubboArgsFilter implements Filter {
         }
         try {
             log.info("DubboArgsFikter atoken ： " + atoken);
-            //无需验证URL
+            //无需验证URL 登录方法
             for (String str : returnUrl) {
                 if ((serviceInterface + "." + methodName).contains(str)) {
                     return invokerHandler(invoker.invoke(invocation), invoker, invocation);
@@ -92,14 +92,18 @@ public class DubboArgsFilter implements Filter {
             //A+验证
             if (!StringUtils.isEmpty(atoken) && atoken.startsWith(jwtInitProperties.A_JWT_TOKEN_PREFIX)) {
                 log.info("A+ token:" + atoken);
-                return invokerHandler(invoker.invoke(invocation), invoker, invocation);
+               if(authUserUtils.checkAplusUserInfo(atoken)) {
+                   return invokerHandler(invoker.invoke(invocation), invoker, invocation);
+               }
             }
-
             //本项目验证
-            if (StringUtils.isEmpty(token)) {
-                throw new RpcException(ResultCode.TokenIsNull.getMessage());
+            if (!StringUtils.isEmpty(token)) {
+                if(authUserUtils.checkUserInfo(token)) {
+                    return invokerHandler(invoker.invoke(invocation), invoker, invocation);
+                }
             }
-            return invokerHandler(invoker.invoke(invocation), invoker, invocation);
+            //其他都异常处理
+            throw new RpcException(ResultCode.TokenIsNull.getMessage());
         } catch (Exception ex) {
             throw ex;
         }
