@@ -45,12 +45,13 @@ public class HouseController {
     public void addAHouse() {
         HdcAddHouseRequest request = new HdcAddHouseRequest();
         request.setBuildingKeyId("C395183F-9FD5-4B92-B95B-000188D3A358");
-        request.setRoomNo("A0014");
+        request.setRoomNo("A0016");
         request.setCreateUserNo("system");
         request.setCreateUserName("system");
+        request.setHouseRightName("A0016");
         request.setUpdateUserNo("system");
         request.setUpdateUserName("system");
-        request.setDirectionKeyId("798B6706-D1AD-4065-A187-D9EACAB43579");
+        request.setDirectionKeyId("42AF0269-AC4A-48F8-A330-BC122508BDB2");
         HdcApiDataResult<String> result1 = iHdcDubboService.addHouse(request);
         System.out.println("返回结果：" + result1.getResultNo() + result1.getResult());
     }
