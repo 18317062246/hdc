@@ -3,6 +3,7 @@ package com.centaline.hdc.service.dao.baseInfo;
 import cn.hutool.core.collection.CollectionUtil;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.centaline.hdc.entity.po.baseInfo.AuthorizedUserPo;
+import com.centaline.hdc.entity.po.enumItem.ORMEnumItemIDPo;
 import com.centaline.hdc.service.impl.IBaseDao;
 import com.centaline.hdc.service.utils.AuthUserUtils;
 import com.centaline.hdc.entity.constants.HDCEnumConstants;
@@ -194,4 +195,12 @@ public class EnumItemDao implements IBaseDao<EnumItemPo, Integer> {
         List<EnumItemPo> resultList  = enumItemMapper.searchRelationByItemID(search);
         return resultList;
     }
+
+    /**
+     * APlusItemID 获取 Itemid
+     */
+    public ORMEnumItemIDPo getOrmEnumItemId(String aplusItemId){
+        return enumItemMapper.getOrmEnumItemId(aplusItemId);
+    }
+
 }

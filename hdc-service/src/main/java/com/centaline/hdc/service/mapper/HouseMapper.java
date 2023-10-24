@@ -209,5 +209,13 @@ public interface HouseMapper {
       *  获取获取HouseID 删除关系
       */
      Integer deleteAPlusHouseTypeImgByHouseIds(@Param("houseIds") List<Long> houseIds);
+     /**
+      *  A+修改房间信息
+      */
+     Integer updateHouseAplus(UpdateHouseApulsPo updateHouseApulsPo);
 
+     /**
+      * 根据keyid 获取映射信息
+      */
+     ORMHouseIDPo getORMHouseIDByKeyId(Long houseId);
 }

@@ -169,4 +169,10 @@
           and O.ItemID =#{enumItemId};
     </select>
 
+    <select id="getOrmEnumItemId" parameterType="java.lang.String" resultType="com.centaline.hdc.entity.po.enumItem.ORMEnumItemIDPo">
+        SELECT TOP 1 [ItemID]
+                ,[APlusItemID]
+        FROM [dbo].[ORM_EnumItemID] WHERE APlusItemID = #{value};
+    </select>
+
 </mapper>

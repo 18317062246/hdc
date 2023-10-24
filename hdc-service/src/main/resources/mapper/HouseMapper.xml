@@ -880,4 +880,38 @@
             </foreach>
         </if>;
     </delete>
+    <update id="updateHouseAplus" parameterType="com.centaline.hdc.entity.po.house.UpdateHouseApulsPo">
+        UPDATE [EST_House] SET [UpdateTime] = GETDATE()
+        <if test="buildingArea!=null and buildingArea!=0">
+            ,[BuildingArea] = #{buildingArea}
+        </if>
+        <if test="actualArea!=null and actualArea!=0">
+            ,[ActualArea] = #{actualArea}
+        </if>
+        <if test="roomNumber!=null and roomNumber!=0">
+            ,[RoomNumber] = #{roomNumber}
+        </if>
+        <if test="hallNumber!=null and hallNumber!=0">
+            ,[HallNumber] = #{hallNumber}
+        </if>
+        <if test="toiletNumber!=null and toiletNumber!=0">
+            ,[ToiletNumber] = #{toiletNumber}
+        </if>
+        <if test="balconyNumber!=null and balconyNumber!=0">
+            ,[BalconyNumber] = #{balconyNumber}
+        </if>
+        <if test="direction!=null and direction!=0">
+            ,[Direction] = #{direction}
+        </if>
+        WHERE  [HouseID] =#{houseId}
+    </update>
+    <!--根据房间映射表查询映射信息-->
+    <select id="getORMHouseIDByKeyId"  resultType="com.centaline.hdc.entity.po.house.ORMHouseIDPo">
+        SELECT [HouseID]
+                ,[HouseCode]
+                ,[APlusID]
+                ,[CreateTime]
+                ,[UpdateTime]
+        FROM [ORM_HouseID]  WHERE [HouseID] = #{value}
+    </select>
 </mapper>
