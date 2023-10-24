@@ -327,9 +327,6 @@ public class HdcService {
         if (StringUtils.isEmpty(request.getHouseKeyId())) {
             return HdcApiDataResult.Fail(0x00000001, "房间标识不能为空！", false);
         }
-        if (StringUtils.isEmpty(request.getDirectionKeyId())) {
-            return HdcApiDataResult.Fail(0x00000002, "朝向标识不能为空！", false);
-        }
         if (StringUtils.isEmpty(request.getUpdateUserName())) {
             return HdcApiDataResult.Fail(0x00000003, "修改人不能为空！", false);
         }
@@ -349,13 +346,16 @@ public class HdcService {
         if (buildingPo == null) {
             return HdcApiDataResult.Fail(0x00000007, "找不到房间对应的栋座!", false);
         }
-        ORMEnumItemIDPo enumItemIDPo = enumItemDao.getOrmEnumItemId(request.getDirectionKeyId());
+
 
         UpdateHouseApulsPo updateHouseApulsPo = new UpdateHouseApulsPo();
         BeanUtils.copyProperties(request, updateHouseApulsPo);
         updateHouseApulsPo.setHouseId(housePo.getHouseID());
-        if (enumItemIDPo != null) {
-            updateHouseApulsPo.setDirection(enumItemIDPo.getItemID());
+        if(!StringUtils.isEmpty(request.getDirectionKeyId())) {
+            ORMEnumItemIDPo enumItemIDPo = enumItemDao.getOrmEnumItemId(request.getDirectionKeyId());
+            if (enumItemIDPo != null) {
+                updateHouseApulsPo.setDirection(enumItemIDPo.getItemID());
+            }
         }
         int result = houseDao.updateHouseAplus(updateHouseApulsPo);
         if (result > -1) {
@@ -458,9 +458,11 @@ public class HdcService {
                         , ResultCode.HouseUniqueHouseRightName.getMessage(), null);
             }
         }
-        ORMEnumItemIDPo directionOrm = enumItemDao.getOrmEnumItemId(request.getDirectionKeyId());
-        if (directionOrm != null) {
-            housePo.setDirection(directionOrm.getItemID());
+        if(!StringUtils.isEmpty(request.getDirectionKeyId())) {
+            ORMEnumItemIDPo directionOrm = enumItemDao.getOrmEnumItemId(request.getDirectionKeyId());
+            if (directionOrm != null) {
+                housePo.setDirection(directionOrm.getItemID());
+            }
         }
         housePo.setCreateUserNo(request.getCreateUserNo());
         housePo.setCreateUserName(request.getCreateUserName());
