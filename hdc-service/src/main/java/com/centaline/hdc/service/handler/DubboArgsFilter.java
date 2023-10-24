@@ -92,7 +92,7 @@ public class DubboArgsFilter implements Filter {
             //A+验证
             if (!StringUtils.isEmpty(atoken) && atoken.startsWith(jwtInitProperties.A_JWT_TOKEN_PREFIX)) {
                 log.info("A+ token:" + atoken);
-               if(authUserUtils.checkAplusUserInfo(atoken)) {
+               if(authUserUtils.checkAplusUserToken(atoken)) {
                    return invokerHandler(invoker.invoke(invocation), invoker, invocation);
                }
             }
