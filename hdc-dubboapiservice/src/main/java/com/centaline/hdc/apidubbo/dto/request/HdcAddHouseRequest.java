@@ -46,16 +46,12 @@ public class HdcAddHouseRequest {
     /**
      * 是否特殊房号
      **/
-    public Boolean isSpecialRoomNo;
-    /**
-     * 禁止发布
-     **/
-    public Boolean noPublic;
+    public Boolean isSpecialRoomNo = false;
 
     /**
      * 房号产证名
      **/
-    public Boolean houseRightName;
+    public String houseRightName;
 
     /**
      * 房间号
@@ -76,12 +72,12 @@ public class HdcAddHouseRequest {
     /**
      * 是否一手
      **/
-    public Boolean isNewHouse;
+    public Boolean isNewHouse = false;
 
     /**
      * 是否双拼
      **/
-    public Boolean isDuplexHouse;
+    public Boolean isDuplexHouse = false;
 
     /**
      * 房屋用途
@@ -91,7 +87,7 @@ public class HdcAddHouseRequest {
     /**
      * 户型图id
      **/
-    public Integer houseTypeImgID;
+    public Long houseTypeImgID;
 
     /**
      * 分摊面积
@@ -187,22 +183,21 @@ public class HdcAddHouseRequest {
     /**
      * 是否锁定
      **/
-    public Boolean isLock;
-
+    public Boolean isLock = false;
     /**
      * 是否回收站
      **/
-    public Boolean isRecycleBin;
+    public Boolean isRecycleBin = false;
 
     /**
      * 是否标记删除
      **/
-    public Boolean isDelete;
+    public Boolean isDelete = false;
 
     /**
      * 是否关联户型图
      **/
-    public Boolean isHouseTypeImgLinked;
+    public Boolean isHouseTypeImgLinked = false;
 
     /**
      * 创建用户
@@ -229,7 +224,7 @@ public class HdcAddHouseRequest {
     /**
      * 是否允许修改房号
      **/
-    public Boolean isNotUpdateRoomNo;
+    public Boolean isNotUpdateRoomNo = false;
 
     /**
      * 起始楼层
@@ -239,7 +234,7 @@ public class HdcAddHouseRequest {
     /**
      * 是否公租房
      **/
-    public Boolean isPublicHouse;
+    public Boolean isPublicHouse = false;
     /**
      * 禁止开售
      */
