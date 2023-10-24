@@ -33,7 +33,7 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     @Override
     public HousePo insert(HousePo t) {
         t.setUpdateTime(new Date());
-        if (StringUtils.isEmpty(t.getUpdateUserName())) {
+        if (StringUtils.isEmpty(t.getCreateUserName())) {
             AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
             //DB走下面的字段
             t.setUpdateUserName(authorizedUserPo.getUserName());

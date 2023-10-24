@@ -43,17 +43,10 @@ public class HouseController {
     }
     @RequestMapping("/addAHouse")
     public void addAHouse() {
-        HdcAddHouseRequest request = new HdcAddHouseRequest();
-        request.setBuildingKeyId("C395183F-9FD5-4B92-B95B-000188D3A358");
-        request.setRoomNo("A0016");
-        request.setCreateUserNo("system");
-        request.setCreateUserName("system");
-        request.setHouseRightName("A0016");
-        request.setUpdateUserNo("system");
-        request.setUpdateUserName("system");
-        request.setDirectionKeyId("42AF0269-AC4A-48F8-A330-BC122508BDB2");
+        HdcAddHouseRequest request = JSON.parseObject("{\"estateName\":\"测试楼盘01\",\"buildingName\":\"1号\",\"buildingKeyId\":\"7E144F25-AA77-42C3-BB19-E84EA578FEBC\",\"createUserName\":\"上海中原管理员\",\"createUserNo\":\"9999\",\"roomNameRule\":\"楼层（2位）+房间号(2位数字)\",\"floor\":\"12\",\"roomNo\":\"1212\",\"houseRoomNoRule\":\"^\\\\d{2}\\\\d{2}$\",\"directionKeyId\":\"F667ECAC-D0AB-49EA-959F-9C8E33B999B7\",\"buildingArea\":\"122\",\"actualArea\":\"222\",\"houseRightName\":\"\",\"roomNumber\":\"1\",\"hallNumber\":\"1\",\"kitchenNumber\":\"1\",\"toiletNumber\":\"1\",\"balconyNumber\":\"1\"}", HdcAddHouseRequest.class);
+
         HdcApiDataResult<String> result1 = iHdcDubboService.addHouse(request);
-        System.out.println("返回结果：" + result1.getResultNo() + result1.getResult());
+        System.out.println("返回结果：" + result1.getMessage() + result1.getResult());
     }
     @RequestMapping("/mergeHouse")
     public void mergeHouse() {
