@@ -350,13 +350,13 @@ public class HdcService {
             return HdcApiDataResult.Fail(0x00000007, "找不到房间对应的栋座!", false);
         }
         ORMEnumItemIDPo enumItemIDPo = enumItemDao.getOrmEnumItemId(request.getDirectionKeyId());
-        if (enumItemIDPo == null) {
-            return HdcApiDataResult.Fail(0x00000008, "找不到A+中对应的朝向!", false);
-        }
+
         UpdateHouseApulsPo updateHouseApulsPo = new UpdateHouseApulsPo();
         BeanUtils.copyProperties(request, updateHouseApulsPo);
         updateHouseApulsPo.setHouseId(housePo.getHouseID());
-        updateHouseApulsPo.setDirection(enumItemIDPo.getItemID());
+        if (enumItemIDPo != null) {
+            updateHouseApulsPo.setDirection(enumItemIDPo.getItemID());
+        }
         int result = houseDao.updateHouseAplus(updateHouseApulsPo);
         if (result > -1) {
             String log = String.format("A+编辑[%s]%s-%s 栋座下%s房面积信息回写。建筑面积:%s,%s室%s厅",
@@ -459,14 +459,13 @@ public class HdcService {
             }
         }
         ORMEnumItemIDPo directionOrm = enumItemDao.getOrmEnumItemId(request.getDirectionKeyId());
-        if (directionOrm == null) {
-            return HdcApiDataResult.Fail(0x00000006, "找不到A+中对应的朝向!", null);
+        if (directionOrm != null) {
+            housePo.setDirection(directionOrm.getItemID());
         }
         housePo.setCreateUserNo(request.getCreateUserNo());
         housePo.setCreateUserName(request.getCreateUserName());
         housePo.setUpdateUserNo(request.getUpdateUserNo());
         housePo.setUpdateUserName(request.getUpdateUserName());
-        housePo.setDirection(directionOrm.getItemID());
         housePo.setCreateTime(new Date());
         housePo.setUpdateTime(new Date());
         HousePo result = houseDao.insert(housePo);
