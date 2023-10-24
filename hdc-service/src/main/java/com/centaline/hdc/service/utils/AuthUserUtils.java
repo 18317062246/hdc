@@ -20,8 +20,8 @@ import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 
 /*
-* 获取当前用户
-* */
+ * 获取当前用户
+ * */
 @Component
 public class AuthUserUtils {
     @Autowired
@@ -121,36 +121,12 @@ public class AuthUserUtils {
     /**
      * 验证A+用户是否有效
      */
-    public boolean checkAplusUserInfo(String atoken) {
+    public boolean checkAplusUserToken(String atoken) {
         try {
-            if (!StringUtils.isEmpty(atoken)) {
-                LoginUserRpcDto loginUser = jwtAService.getUserFromToken(replaceAPlusToken(atoken));
-                if (loginUser != null && loginUser.getUserKeyId()!=null) {
-                    return true;
-                }
-                throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
-            }
+            return jwtAService.checkAplusUserToken(replaceAPlusToken(atoken));
         } catch (Exception ex) {
             throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
         }
-        throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
-    }
-    /**
-     * 验证A+用户是否有效
-     */
-    public LoginUserRpcDto getAplusUserInfo(String atoken) {
-        try {
-            if (!StringUtils.isEmpty(atoken)) {
-                LoginUserRpcDto loginUser = jwtAService.getUserFromToken(replaceAPlusToken(atoken));
-                if (loginUser != null && loginUser.getUserKeyId()!=null) {
-                    return loginUser;
-                }
-                throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
-            }
-        } catch (Exception ex) {
-            throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
-        }
-        throw new RuntimeException(ResultCode.Unauthorized.getCode().toString());
     }
     /**
      * 验证HDC用户是否有效
@@ -159,7 +135,7 @@ public class AuthUserUtils {
         try {
             if (!StringUtils.isEmpty(token)) {
                 AuthorizedUserPo infoFromToken = JwtUtils.getInfoFromToken(token, properties.getSecret());
-                if( infoFromToken != null)
+                if(infoFromToken != null)
                 {
                     return true;
                 }

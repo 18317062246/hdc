@@ -23,49 +23,19 @@ import java.util.Locale;
 @ToString
 @Slf4j
 public   class MyInterceptor implements HandlerInterceptor {
-    @Autowired
-    private JwtInitProperties properties;
-    @Autowired
-    private ServiceAppConfig serviceAppConfig;
-    @Autowired
-    private JwtAService jwtAService;
-    @Autowired
-    private AuthUserUtils authUserUtils;
-    //无需验证URL
-    private static List<String> returnUrl = Arrays.asList("/authorizeduser/login");
 
     /**
      * 在请求处理之前进行调用（Controller方法调用之前
      */
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse httpServletResponse, Object o) throws Exception {
-        //无需验证URL
-      for (String str : returnUrl) {
-          if (request.getRequestURI().toLowerCase(Locale.ROOT).contains(str)) {
-              return true;
-          }
-      }
-      //A+验证
-      String atoken = request.getHeader(ConstantUtils.A_TOKEN);
-      if (!StringUtils.isEmpty(atoken) && atoken.startsWith(properties.A_JWT_TOKEN_PREFIX)) {
-          log.info("A+ token:" + atoken);
-          return authUserUtils.checkAplusUserInfo(atoken);
-      }
-      //本项目验证
-      String token = request.getHeader(ConstantUtils.WEB_TOKEN);
-      String cityid = request.getHeader(ConstantUtils.CITYID);
-      if (StringUtils.isEmpty(token)) {
-          throw new RuntimeException(ResultCode.TokenIsNull.getCode().toString());
-      }
-      if (StringUtils.isEmpty(cityid)) {
-          throw new RuntimeException(ResultCode.CityIsNull.getCode().toString());
-      }
-      return authUserUtils.checkUserInfo(token);
+        //服务端调用使用dubbo rest请求全部拒绝
+        return false;
+
     }
 
     @Override
     public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) {
 
     }
-
 }
