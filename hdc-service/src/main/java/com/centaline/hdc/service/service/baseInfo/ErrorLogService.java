@@ -53,6 +53,7 @@ public class ErrorLogService {
                     || po.getMethodName().toLowerCase(Locale.ROOT).contains("query")
                     || po.getMethodName().toLowerCase(Locale.ROOT).startsWith("get")
                     || po.getMethodName().toLowerCase(Locale.ROOT).startsWith("exist")
+                    || po.getMethodName().toLowerCase(Locale.ROOT).startsWith("login")
             )
             {
                 po.setResponse("查询请求不记录结果");

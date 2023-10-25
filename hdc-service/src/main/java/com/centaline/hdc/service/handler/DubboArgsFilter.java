@@ -121,7 +121,7 @@ public class DubboArgsFilter implements Filter {
                 AuthorizedUserPo userInfo = null;
                 //非a+直接调用
                 if (!(serviceInterface.contains("IHdcDubboService") ||
-                        serviceInterface.contains("IHdcThirdDubboService"))) {
+                        serviceInterface.contains("IHdcThirdDubboService")|| methodName.equals("login"))) {
                     userInfo = authUserUtils.getCurrentUserInfo();
                 }
                 if (userInfo != null) {
