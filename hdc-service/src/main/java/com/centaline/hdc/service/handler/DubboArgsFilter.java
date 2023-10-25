@@ -29,7 +29,7 @@ import java.util.List;
 public class DubboArgsFilter implements Filter {
     /**
      * 无需验证URL
-     * */
+     */
     private static List<String> returnUrl = Arrays.asList("IAuthorizedUserDubboService.login");
     private static volatile JwtInitProperties jwtInitProperties;
     private static volatile ServiceAppConfig serviceAppConfig;
@@ -92,13 +92,13 @@ public class DubboArgsFilter implements Filter {
             //A+验证
             if (!StringUtils.isEmpty(atoken) && atoken.startsWith(jwtInitProperties.A_JWT_TOKEN_PREFIX)) {
                 log.info("A+ token:" + atoken);
-                if(authUserUtils.checkAplusUserToken(atoken)) {
+                if (authUserUtils.checkAplusUserToken(atoken)) {
                     return invokerHandler(invoker.invoke(invocation), invoker, invocation);
                 }
             }
             //本项目验证
             if (!StringUtils.isEmpty(token)) {
-                if(authUserUtils.checkUserInfo(token)) {
+                if (authUserUtils.checkUserInfo(token)) {
                     return invokerHandler(invoker.invoke(invocation), invoker, invocation);
                 }
             }
@@ -118,8 +118,13 @@ public class DubboArgsFilter implements Filter {
             visitPo.setMethodName(methodName);
             try {
                 visitPo.setRequest(JSON.toJSONString(invocation.getArguments()));
-                AuthorizedUserPo userInfo = authUserUtils.getCurrentUserInfo();
-                if(userInfo!=null) {
+                AuthorizedUserPo userInfo = null;
+                //非a+直接调用
+                if (!(serviceInterface.contains("IHdcDubboService") ||
+                        serviceInterface.contains("IHdcThirdDubboService")|| methodName.equals("login"))) {
+                    userInfo = authUserUtils.getCurrentUserInfo();
+                }
+                if (userInfo != null) {
                     visitPo.setCreateUserNo(userInfo.getUserNo());
                     visitPo.setCreateUserName(userInfo.getUserName());
                 }

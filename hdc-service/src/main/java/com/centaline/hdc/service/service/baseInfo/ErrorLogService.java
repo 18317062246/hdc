@@ -49,22 +49,25 @@ public class ErrorLogService {
         String ip = "";
         String machineName = "";
         try {
-            if(po.getMethodName().toLowerCase(Locale.ROOT).contains("search")
+            if (po.getMethodName().toLowerCase(Locale.ROOT).contains("search")
                     || po.getMethodName().toLowerCase(Locale.ROOT).contains("query")
-                    || po.getMethodName().toLowerCase(Locale.ROOT).startsWith("get"))
-            {
+                    || po.getMethodName().toLowerCase(Locale.ROOT).startsWith("get")
+                    || po.getMethodName().toLowerCase(Locale.ROOT).startsWith("exist")
+                    || po.getMethodName().toLowerCase(Locale.ROOT).startsWith("login")
+            ) {
                 po.setResponse("查询请求不记录结果");
+            } else {
+                InetAddress ip4 = Inet4Address.getLocalHost();
+                machineName = ip4.getHostName();
+                ip = ip4.getHostAddress();
+                po.setClientIP(ip);
+                po.setMachineName(machineName);
+                po.setCityCode(serviceAppConfig.cityId.toString());
+                return errorLogDao.addInterfaceVisit(po);
             }
-            InetAddress ip4 = Inet4Address.getLocalHost();
-            machineName = ip4.getHostName();
-            ip = ip4.getHostAddress();
         } catch (UnknownHostException e) {
 
         }
-        po.setClientIP(ip);
-        po.setMachineName(machineName);
-        po.setCityCode(serviceAppConfig.cityId.toString());
-        return errorLogDao.addInterfaceVisit(po);
+        return -1;
     }
-
 }
