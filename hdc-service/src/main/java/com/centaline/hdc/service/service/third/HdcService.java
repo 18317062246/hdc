@@ -58,15 +58,10 @@ public class HdcService {
     private BuildingFloorDao buildingFloorDao;
     @Autowired
     private EstateDao estateDao;
-
     @Autowired
     private OperationLogService operationLogService;
-
     @Autowired
     private RecycleBinDao recycleBinDao;
-
-
-
     /**
      * 根据楼盘Keyid或房间keyid获取户型图
      */

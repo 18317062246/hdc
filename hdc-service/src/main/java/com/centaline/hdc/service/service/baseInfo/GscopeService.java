@@ -25,9 +25,9 @@ import java.util.List;
 @Service
 public class GscopeService {
     @Autowired
-    GscopeDao gscopeDao;
+    private GscopeDao gscopeDao;
     @Autowired
-    OperationLogService operationLogService;
+    private OperationLogService operationLogService;
     @Autowired
     private DistrictDao districtDao;
     /**

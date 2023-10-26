@@ -21,10 +21,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class StreetService {
     @Autowired
-    StreetDao streetDao;
+    private StreetDao streetDao;
     @Autowired
-    OperationLogService operationLogService;
-
+    private OperationLogService operationLogService;
     @Autowired
     private ServiceAppConfig serviceAppConfig;
 
