@@ -27,9 +27,9 @@ import java.util.stream.Collectors;
 @Service
 public class RecycleBinService {
     @Autowired
-    RecycleBinDao recycleBinDao;
+    private RecycleBinDao recycleBinDao;
     @Autowired
-    OperationLogService operationLogService;
+    private OperationLogService operationLogService;
     /**
      * 回收站搜索
      */

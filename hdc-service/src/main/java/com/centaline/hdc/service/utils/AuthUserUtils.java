@@ -20,8 +20,8 @@ import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 
 /*
-* 获取当前用户
-* */
+ * 获取当前用户
+ * */
 @Component
 public class AuthUserUtils {
     @Autowired

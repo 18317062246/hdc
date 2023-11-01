@@ -32,9 +32,9 @@ import java.util.stream.Collectors;
 @Service
 public class StationService {
     @Autowired
-    StationDao stationDao;
+    private StationDao stationDao;
     @Autowired
-    OperationLogService operationLogService;
+    private OperationLogService operationLogService;
     @Autowired
     private ServiceAppConfig serviceAppConfig;
     @Autowired

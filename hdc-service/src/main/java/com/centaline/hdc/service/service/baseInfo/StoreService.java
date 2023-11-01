@@ -20,10 +20,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class StoreService {
     @Autowired
-    StoreDao storeDao;
+    private StoreDao storeDao;
     @Autowired
-    OperationLogService operationLogService;
-
+    private OperationLogService operationLogService;
     @Autowired
     private ServiceAppConfig serviceAppConfig;
     /**

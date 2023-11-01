@@ -22,13 +22,14 @@ import java.util.List;
 @Service
 public class CleanService {
     @Autowired
-   private CleanDao cleanDao;
+    private CleanDao cleanDao;
+
     /**
      * 搜索清洗工具列表
      */
     public PageInfo<CleanPo> searchClean(SearchCleanRequest request) {
         CleanCriteria cleanCriteria = new CleanCriteria();
-        BeanUtils.copyProperties(request,cleanCriteria);
+        BeanUtils.copyProperties(request, cleanCriteria);
         return cleanDao.searchClean(cleanCriteria);
     }
 
@@ -43,11 +44,11 @@ public class CleanService {
      * 对比结果
      */
     public List<CleanDataDifferentPo> cleanDataDifferent(CleanDataDifferentRequest request) {
-        if(request.getEstateCode() == null){
+        if (request.getEstateCode() == null) {
             throw new RuntimeException(ResultCode.CleanNotFoundError.getCode().toString());
         }
         CleanDataDifferentResultCriteria cleanDataDifferentResultCriteria = new CleanDataDifferentResultCriteria();
-        BeanUtils.copyProperties(request,cleanDataDifferentResultCriteria);
+        BeanUtils.copyProperties(request, cleanDataDifferentResultCriteria);
         return cleanDao.cleanDataDifferent(cleanDataDifferentResultCriteria);
     }
 
@@ -55,7 +56,7 @@ public class CleanService {
      * 获取单个清洗楼盘详情
      */
     public CleanPo getCleanEstateByEstateID(GetCleanEstateByEstateIDRequest request) {
-        if(request.getEstateId() == null){
+        if (request.getEstateId() == null) {
             throw new RuntimeException(ResultCode.CleanNotFoundError.getCode().toString());
         }
         return cleanDao.getCleanEstateByEstateID(request.getEstateId());
@@ -64,7 +65,7 @@ public class CleanService {
     /**
      * 导出清洗结果
      */
-    public CleanDataDifferentResultPo exportCleanDifferent(ExportCleanDifferentRequest request){
+    public CleanDataDifferentResultPo exportCleanDifferent(ExportCleanDifferentRequest request) {
         CleanDataDifferentResultPo result = new CleanDataDifferentResultPo();
         CleanPo estate = cleanDao.getCleanEstateByEstateID(request.getEstateId());
         CleanDataDifferentResultCriteria cleanDataDifferentResultCriteria = new CleanDataDifferentResultCriteria();

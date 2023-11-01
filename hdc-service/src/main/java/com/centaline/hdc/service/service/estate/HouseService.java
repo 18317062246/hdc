@@ -1273,6 +1273,7 @@ public class HouseService {
         return true;
     }
 
+
     public GetSimpleHouseResponse getAllSimpleHouseByBuildingId(GetAllSimpleHouseByBuildingIdRequest request) {
         if(request.getBuildingID()==null)
         {

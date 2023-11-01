@@ -26,9 +26,9 @@ import java.util.stream.Collectors;
 public class LineService {
 
     @Autowired
-    LineDao lineDao;
+    private LineDao lineDao;
     @Autowired
-    OperationLogService operationLogService;
+    private OperationLogService operationLogService;
 
     @Autowired
     private ServiceAppConfig serviceAppConfig;

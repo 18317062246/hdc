@@ -17,8 +17,6 @@ import org.springframework.stereotype.Component;
 public class BuildingDubboService implements IBuildingDubboService {
     @Autowired
     private BuildingService buildingService;
-    @Autowired
-    private APermissionService aPermissionService;
 
     /**
      * 栋座列表分页查询

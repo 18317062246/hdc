@@ -21,7 +21,7 @@ public class JwtAService {
     private String secret;
 
     @Autowired
-   private APermissionService aPermissionService;
+    private APermissionService aPermissionService;
 
     /**
      * 获取token中的用户信息
@@ -70,6 +70,27 @@ public class JwtAService {
         return false;
     }
     /**
+     * 验证a+ token 是否有效
+     *
+     * @param token
+     * @return
+     */
+    public boolean checkAplusUserToken(String token) {
+        try {
+            final Claims claims = getClaimsFromToken(token);
+            if (claims != null) {
+                String userKey = claims.get(CLAIM_KEY_USER_KEY).toString();
+                if (!StringUtils.isEmpty(userKey)) {
+                    return true;
+                }
+            }
+        } catch (Exception e) {
+            log.error("aPermissionService.queryLoginUserInfo 获取失败{}", e.getMessage().toString());
+        }
+        return false;
+    }
+
+    /**
      * 从token中取出jwt的负载信息
      *
      * @param
@@ -90,5 +111,4 @@ public class JwtAService {
         }
         return claims;
     }
-
 }
