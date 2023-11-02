@@ -1,9 +1,6 @@
 package com.centaline.hdc.service.dubbo.third;
 
-import com.centaline.hdc.apidubbo.dto.request.HdcAddHouseTypeImgBySurveyRequest;
-import com.centaline.hdc.apidubbo.dto.request.HdcHouseTypeImgReguest;
-import com.centaline.hdc.apidubbo.dto.request.HdcUpdateHouseInfoRequest;
-import com.centaline.hdc.apidubbo.dto.request.UpdateBuildingAndFloorByHouseAPlusIdRequest;
+import com.centaline.hdc.apidubbo.dto.request.*;
 import com.centaline.hdc.apidubbo.dto.response.HdcApiDataResult;
 import com.centaline.hdc.apidubbo.dto.response.HdcHouseTypeImgThirdResponse;
 import com.centaline.hdc.apidubbo.impl.IHdcDubboService;
@@ -51,5 +48,10 @@ public class HdcDubboService implements IHdcDubboService {
     @Override
     public HdcApiDataResult<Boolean> updateHouseInfo(HdcUpdateHouseInfoRequest request) {
         return hdcService.updateHouseInfoForAplus(request);
+    }
+
+    @Override
+    public HdcApiDataResult<String> addHouse(HdcAddHouseRequest request) {
+        return hdcService.addHouse(request);
     }
 }

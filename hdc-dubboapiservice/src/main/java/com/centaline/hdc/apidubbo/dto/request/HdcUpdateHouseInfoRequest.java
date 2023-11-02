@@ -46,5 +46,9 @@ public class HdcUpdateHouseInfoRequest implements Serializable {
     /**
      * ³¯ÏòKeyId
      **/
-    public String directionKeyId ;
+    public String directionKeyId;
+    /**
+     * ĞŞ¸ÄÈË
+     **/
+    public String UpdateUserName;
 }

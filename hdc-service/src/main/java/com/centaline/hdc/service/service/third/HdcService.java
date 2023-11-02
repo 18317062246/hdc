@@ -7,22 +7,28 @@ import com.centaline.hdc.apidubbo.dto.response.HdcApiDataResult;
 import com.centaline.hdc.apidubbo.dto.response.HdcHouseTypeImgThirdResponse;
 import com.centaline.hdc.entity.constants.HDCEnumConstants;
 import com.centaline.hdc.entity.constants.StringConstants;
+import com.centaline.hdc.entity.dto.ResultCode;
 import com.centaline.hdc.entity.enums.FunctionModuleEnum;
 import com.centaline.hdc.entity.enums.OperationItemEnum;
 import com.centaline.hdc.entity.enums.OpertionTypeEnum;
+import com.centaline.hdc.entity.po.building.BuildingFloorPo;
 import com.centaline.hdc.entity.po.building.BuildingPo;
+import com.centaline.hdc.entity.po.building.ORMBuildingID;
 import com.centaline.hdc.entity.po.criteria.EnumItemCriteria;
+import com.centaline.hdc.entity.po.criteria.UniqueHouseNoCriteria;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
 import com.centaline.hdc.entity.po.enumItem.ORMEnumItemIDPo;
 import com.centaline.hdc.entity.po.estate.EstateMappingPlusIDPo;
 import com.centaline.hdc.entity.po.estate.EstatePo;
 import com.centaline.hdc.entity.po.house.*;
 import com.centaline.hdc.service.dao.baseInfo.EnumItemDao;
+import com.centaline.hdc.service.dao.baseInfo.RecycleBinDao;
 import com.centaline.hdc.service.dao.estate.BuildingDao;
 import com.centaline.hdc.service.dao.estate.BuildingFloorDao;
 import com.centaline.hdc.service.dao.estate.EstateDao;
 import com.centaline.hdc.service.dao.estate.HouseDao;
 import com.centaline.hdc.service.service.baseInfo.OperationLogService;
+import com.centaline.hdc.utils.DataValidationUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
@@ -53,6 +59,8 @@ public class HdcService {
 
     @Autowired
     private OperationLogService operationLogService;
+    @Autowired
+    private RecycleBinDao recycleBinDao;
 
     /**
      * 根据楼盘Keyid或房间keyid获取户型图
@@ -319,12 +327,12 @@ public class HdcService {
         if (StringUtils.isEmpty(request.getHouseKeyId())) {
             return HdcApiDataResult.Fail(0x00000001, "房间标识不能为空！", false);
         }
-        if (StringUtils.isEmpty(request.getDirectionKeyId())) {
-            return HdcApiDataResult.Fail(0x00000002, "朝向标识不能为空！", false);
+        if (StringUtils.isEmpty(request.getUpdateUserName())) {
+            return HdcApiDataResult.Fail(0x00000003, "修改人不能为空！", false);
         }
         ORMHouseIDPo ormHouse = houseDao.getOrmHouseId(request.getHouseKeyId());
         if (ormHouse == null) {
-            return HdcApiDataResult.Fail(0x00000014, "找不到A+中对应的房源！", false);
+            return HdcApiDataResult.Fail(0x00000004, "找不到A+中对应的房源！", false);
         }
         HousePo housePo = houseDao.getById(ormHouse.getHouseID());
         if (housePo == null) {
@@ -332,27 +340,147 @@ public class HdcService {
         }
         EstatePo estatePo = estateDao.getById(housePo.getEstateID());
         if (estatePo == null) {
-            return HdcApiDataResult.Fail(0x00000004, "找不到房间对应的楼盘!", false);
+            return HdcApiDataResult.Fail(0x00000006, "找不到房间对应的楼盘!", false);
         }
         BuildingPo buildingPo = buildingDao.getById(housePo.getBuildingID());
         if (buildingPo == null) {
-            return HdcApiDataResult.Fail(0x00000003, "找不到房间对应的栋座!", false);
+            return HdcApiDataResult.Fail(0x00000007, "找不到房间对应的栋座!", false);
         }
-        ORMEnumItemIDPo enumItemIDPo = enumItemDao.getOrmEnumItemId(request.getDirectionKeyId());
-        if (enumItemIDPo == null) {
-            return HdcApiDataResult.Fail(0x00000003, "找不到A+中对应的朝向!", false);
-        }
+
+
         UpdateHouseApulsPo updateHouseApulsPo = new UpdateHouseApulsPo();
         BeanUtils.copyProperties(request, updateHouseApulsPo);
         updateHouseApulsPo.setHouseId(housePo.getHouseID());
-        updateHouseApulsPo.setDirection(enumItemIDPo.getItemID());
+        if(!StringUtils.isEmpty(request.getDirectionKeyId())) {
+            ORMEnumItemIDPo enumItemIDPo = enumItemDao.getOrmEnumItemId(request.getDirectionKeyId());
+            if (enumItemIDPo != null) {
+                updateHouseApulsPo.setDirection(enumItemIDPo.getItemID());
+            }
+        }
         int result = houseDao.updateHouseAplus(updateHouseApulsPo);
         if (result > -1) {
             String log = String.format("A+编辑[%s]%s-%s 栋座下%s房面积信息回写。建筑面积:%s,%s室%s厅",
                     estatePo.getEstateCode(), estatePo.getEstateName(), buildingPo.getBuildingName()
                     , housePo.getRoomNo(), updateHouseApulsPo.getBuildingArea(), updateHouseApulsPo.getRoomNumber(), updateHouseApulsPo.getHallNumber());
-            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Change, log);
+            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Change, request.getUpdateUserName(), log);
         }
         return HdcApiDataResult.Success(result > -1);
+    }
+
+
+    public HdcApiDataResult<String> addHouse(HdcAddHouseRequest request) {
+        if (StringUtils.isEmpty(request.getBuildingKeyId()) || StringUtils.isEmpty(request.getRoomNo()) || StringUtils.isEmpty(request.getCreateUserName())) {
+            return HdcApiDataResult.Fail(0x00000001, "栋座KeyId/房间号/创建人不能为空！", null);
+        }
+        ORMBuildingID ormBuildingID = buildingDao.getOrmBuildingId(request.getBuildingKeyId());
+        if (ormBuildingID == null) {
+            return HdcApiDataResult.Fail(0x00000002, "找不到A+中对应的栋座！", null);
+        }
+        EnumItemCriteria enumItemCriteria = new EnumItemCriteria();
+        enumItemCriteria.setEnumName(HDCEnumConstants.BUILDING_TYPE);
+        List<EnumItemPo> listEnumItem = enumItemDao.searchByCriteria(enumItemCriteria);
+        BuildingPo buildingPo = buildingDao.getById(ormBuildingID.getBuildingID());
+        if (buildingPo == null) {
+            return HdcApiDataResult.Fail(0x00000003, "栋座未找到!", null);
+        }
+        HousePo housePo = new HousePo();
+        BeanUtils.copyProperties(request, housePo);
+        EstatePo estatePo = estateDao.getById(buildingPo.getEstateID());
+        if (estatePo == null) {
+            return HdcApiDataResult.Fail(0x00000004, "获取楼盘对象失败!", null);
+        }
+        housePo.setBuildingID(buildingPo.getBuildingID());
+        housePo.setEstateID(estatePo.getEstateID());
+        Boolean recyclees = recycleBinDao.isHouseExitsRecycle(housePo.getBuildingID(), new ArrayList<String>() {{
+            add(housePo.getRoomNo());
+        }});
+        if (recyclees) {
+            return HdcApiDataResult.Fail(0x00000005, "当前房间已存在回收站当中，无法新增!", null);
+        }
+        //房号规则验证
+        List<EnumItemPo> filterEnum = listEnumItem.stream().filter(x -> x.getItemName().equals(StringConstants.ZHU_ZHAI)).collect(Collectors.toList())
+                .stream().filter(y -> y.getItemID().equals(buildingPo.getBuildingType())).collect(Collectors.toList());
+        if (!CollectionUtils.isEmpty(filterEnum)) {
+            {
+                Integer roomNoRule = buildingPo.getRoomNoRule();
+                if (housePo.getFloor() != null) {
+                    BuildingFloorPo buildingFloorPo = buildingFloorDao.getBuildingFloorByFloorName(buildingPo.getBuildingID(), housePo.getFloor().toString());
+                    if (buildingFloorPo != null && buildingFloorPo.getRoomNoRule() != null && buildingFloorPo.getRoomNoRule() > 0) {
+                        roomNoRule = buildingFloorPo.getRoomNoRule();
+                    }
+                }
+
+                //获取房号规则系统参数
+                EnumItemCriteria roomNoRuleCriteria = new EnumItemCriteria();
+                roomNoRuleCriteria.setEnumName(HDCEnumConstants.ROOMNO_RULE);
+                List<EnumItemPo> roomNoRuleListEnumItem = enumItemDao.searchByCriteria(roomNoRuleCriteria);
+                Integer finalRoomNoRule = roomNoRule;
+                List<EnumItemPo> roomNoRuleItems = roomNoRuleListEnumItem.stream().filter(x -> x.getItemID()
+                        .equals(finalRoomNoRule)).collect(Collectors.toList());
+
+                EnumItemPo roomNoRuleItem = null;
+                if (CollectionUtils.isEmpty(roomNoRuleItems)) {
+                    return HdcApiDataResult.Fail(ResultCode.BuildingRoomNoRuleNotExists.getCode()
+                            , ResultCode.BuildingRoomNoRuleNotExists.getMessage(), null);
+                }
+                roomNoRuleItem = roomNoRuleItems.get(0);
+                if ((housePo.getIsSpecialRoomNo() == null || housePo.getIsSpecialRoomNo() == false)
+                        && !StringUtils.isEmpty(roomNoRuleItem.getItemValue())
+                        && !DataValidationUtils.isMatch(housePo.getRoomNo(), roomNoRuleItem.getItemValue())) {
+                    return HdcApiDataResult.Fail(ResultCode.HouseNoError.getCode()
+                            , ResultCode.HouseNoError.getMessage(), null);
+                }
+            }
+        }
+        UniqueHouseNoCriteria uniqueHouse = new UniqueHouseNoCriteria();
+        uniqueHouse.setBuildingID(buildingPo.getBuildingID());
+        uniqueHouse.setIncludedRoomNos(new ArrayList<>());
+        uniqueHouse.getIncludedRoomNos().add(housePo.getRoomNo());
+        uniqueHouse.setUnitName(housePo.getUnitName());
+
+        Integer isExists = houseDao.isUniqueHouseNo(uniqueHouse);
+        if (isExists > 0) {
+            return HdcApiDataResult.Fail(ResultCode.HouseUniqueHouseNo.getCode()
+                    , ResultCode.HouseUniqueHouseNo.getMessage(), null);
+        }
+        if (!StringUtils.isEmpty(housePo.getHouseRightName())) {
+            //验证房间产证名是否唯一
+            UniqueHouseNoCriteria uniqueHouseRightName = new UniqueHouseNoCriteria();
+            uniqueHouseRightName.setBuildingID(buildingPo.getBuildingID());
+            uniqueHouseRightName.setIncludedHouseRightNames(new ArrayList<>());
+            String[] houseRightNameArray = housePo.getHouseRightName().split(",");
+            uniqueHouseRightName.setIncludedHouseRightNames(Arrays.asList(houseRightNameArray));
+            uniqueHouseRightName.setUnitName(housePo.getUnitName());
+
+            Integer isExistsHouseRightName = houseDao.isUniqueHouseNo(uniqueHouseRightName);
+            if (isExistsHouseRightName > 0) {
+                return HdcApiDataResult.Fail(ResultCode.HouseUniqueHouseRightName.getCode()
+                        , ResultCode.HouseUniqueHouseRightName.getMessage(), null);
+            }
+        }
+        if(!StringUtils.isEmpty(request.getDirectionKeyId())) {
+            ORMEnumItemIDPo directionOrm = enumItemDao.getOrmEnumItemId(request.getDirectionKeyId());
+            if (directionOrm != null) {
+                housePo.setDirection(directionOrm.getItemID());
+            }
+        }
+        housePo.setCreateUserNo(request.getCreateUserNo());
+        housePo.setCreateUserName(request.getCreateUserName());
+        housePo.setUpdateUserNo(request.getUpdateUserNo());
+        housePo.setUpdateUserName(request.getUpdateUserName());
+        housePo.setCreateTime(new Date());
+        housePo.setUpdateTime(new Date());
+        HousePo result = houseDao.insert(housePo);
+        if (result != null && result.getHouseID() > -1) {
+            String log = String.format("A+ 新增%s-%s-%s房间%s。",
+                    estatePo.getEstateCode(), estatePo.getEstateName(), buildingPo.getBuildingName()
+                    , housePo.getRoomNo());
+            operationLogService.insert(FunctionModuleEnum.EstateManager, OperationItemEnum.Room, OpertionTypeEnum.Add, request.getCreateUserName(), log);
+            ORMHouseIDPo ormHouseIDPo = houseDao.getORMHouseIDByKeyId(result.getHouseID());
+            if (ormHouseIDPo != null) {
+                return HdcApiDataResult.Success(ormHouseIDPo.getAPlusID());
+            }
+        }
+        return HdcApiDataResult.Fail(0x00000007, "新增房间失败!", null);
     }
 }

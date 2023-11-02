@@ -95,8 +95,8 @@ public class OperationLogDao implements IBaseDao<OperationLogPo, Integer> {
      */
     public OperationLogPo insert(OperationLogPo info) {
         info.setCreateTime(new Date());
-        AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
         if(StringUtils.isEmpty(info.getCreateUser())) {
+            AuthorizedUserPo authorizedUserPo= authUserUtils.getCurrentUserInfo();
             info.setCreateUser(authorizedUserPo.getUserName());
         }
         Integer result = operationLogMapper.insert(info);

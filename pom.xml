@@ -48,6 +48,7 @@
             <version>2.10.14</version>
         </dependency>
     </dependencies>
+
     <repositories>
         <repository>
             <id>nexus</id>

@@ -1,6 +1,7 @@
 package com.centaline.hdc.test.controller;
 
 import com.alibaba.fastjson.JSON;
+import com.centaline.hdc.apidubbo.dto.request.HdcAddHouseRequest;
 import com.centaline.hdc.apidubbo.dto.request.HdcUpdateHouseInfoRequest;
 import com.centaline.hdc.apidubbo.dto.response.HdcApiDataResult;
 import com.centaline.hdc.apidubbo.entity.Constants;
@@ -40,7 +41,13 @@ public class HouseController {
         DataResult<Boolean> result1 = iHouseDubboService.addHouse(request);
         System.out.println("返回结果：" + result1.getResultNo() + result1.getResult());
     }
+    @RequestMapping("/addAHouse")
+    public void addAHouse() {
+        HdcAddHouseRequest request = JSON.parseObject("{\"estateName\":\"测试楼盘01\",\"buildingName\":\"1号\",\"buildingKeyId\":\"7E144F25-AA77-42C3-BB19-E84EA578FEBC\",\"createUserName\":\"上海中原管理员\",\"createUserNo\":\"9999\",\"roomNameRule\":\"楼层（2位）+房间号(2位数字)\",\"floor\":\"12\",\"roomNo\":\"1212\",\"houseRoomNoRule\":\"^\\\\d{2}\\\\d{2}$\",\"directionKeyId\":\"F667ECAC-D0AB-49EA-959F-9C8E33B999B7\",\"buildingArea\":\"122\",\"actualArea\":\"222\",\"houseRightName\":\"\",\"roomNumber\":\"1\",\"hallNumber\":\"1\",\"kitchenNumber\":\"1\",\"toiletNumber\":\"1\",\"balconyNumber\":\"1\"}", HdcAddHouseRequest.class);
 
+        HdcApiDataResult<String> result1 = iHdcDubboService.addHouse(request);
+        System.out.println("返回结果：" + result1.getMessage() + result1.getResult());
+    }
     @RequestMapping("/mergeHouse")
     public void mergeHouse() {
 

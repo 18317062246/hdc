@@ -46,11 +46,8 @@
 		</dependency>
 	</dependencies>
 
+
 	<repositories>
-		<repository>
-			<id>Clojars</id>
-			<url>https://repo.clojars.org/</url>
-		</repository>
 		<repository>
 			<id>nexus</id>
 			<url>http://nexus.centaline.com.cn/repository/maven-public/</url>

@@ -22,9 +22,9 @@ import java.util.List;
 @Service
 public class DistrictService {
     @Autowired
-    DistrictDao districtDao;
+    private DistrictDao districtDao;
     @Autowired
-    OperationLogService operationLogService;
+    private OperationLogService operationLogService;
     @Autowired
     private ServiceAppConfig serviceAppConfig;
     /**

@@ -28,7 +28,7 @@ import java.util.stream.Collectors;
 @DS("hdc")
 public class CleanDao  implements IBaseDao<CleanPo, Long> {
     @Autowired
-    CleanMapper cleanMapper;
+    private CleanMapper cleanMapper;
 
     @Override
     public CleanPo insert(CleanPo t) {

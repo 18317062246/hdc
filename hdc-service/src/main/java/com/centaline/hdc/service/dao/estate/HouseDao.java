@@ -33,7 +33,7 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     @Override
     public HousePo insert(HousePo t) {
         t.setUpdateTime(new Date());
-        if (StringUtils.isEmpty(t.getUpdateUserName())) {
+        if (StringUtils.isEmpty(t.getCreateUserName())) {
             AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
             //DB走下面的字段
             t.setUpdateUserName(authorizedUserPo.getUserName());
@@ -329,5 +329,11 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
      */
     public Integer updateHouseAplus(UpdateHouseApulsPo updateHouseApulsPo) {
         return houseMapper.updateHouseAplus(updateHouseApulsPo);
+    }
+    /**
+     * 根据keyid 获取映射信息
+     */
+    public ORMHouseIDPo getORMHouseIDByKeyId(Long houseId){
+        return houseMapper.getORMHouseIDByKeyId(houseId);
     }
 }
