@@ -683,7 +683,7 @@ $(function () {
                     layer.close(index);
                 })
                 //bindEstate($(".estateSumo"));
-                bindEstate2($("#estateSumo2"),false,null);
+                bindEstate2($("#estateSumo2"),false,null,null,111);
                 //initBuildingSumo($(".buildingSumo"))
                 bindBuildingSumo2($('#buildingSumo2'),0, 0);
 
@@ -2603,7 +2603,7 @@ var transferbuilding=function (e) {
         layer.close(index);
     })
     //bindEstate($(".estateSumo"));
-    bindEstate2($("#estateSumo2"),false,null);
+    bindEstate2($("#estateSumo2"),false,null,null,111);
 
     layui.use('form', function () {
         var form = layui.form;
