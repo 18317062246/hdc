@@ -618,6 +618,27 @@ var bindEstate2=function(obj,isBigEstate,estates,max,type,tags) {
                     if(type==1){
                         name =  e.estateName;
                     }
+                    else if(type==11){
+                        name =  e.districtName + " " + e.gscopeName+" "+e.estateName;
+                    }
+                    else if(type==111){
+                        let temp="";
+                        if(e.businessDistrictName!='无'&&!!e.businessDistrictName){
+                            temp+="住宅/";
+                        }
+                        if(e.shopDistrictName!='无'&&!!e.shopDistrictName){
+                            temp+="商铺/";
+                        }
+                        if(e.officeDistrictName!='无'&&!!e.officeDistrictName){
+                            temp+="写字楼/";
+                        }
+                        if(!!temp){
+                            temp=temp.substring(0, temp.length - 1);
+                            temp="（"+temp+"）"
+                        }
+
+                        name = e.districtName + " " + e.gscopeName+" "+e.estateCode + " " + e.estateName+temp;
+                    }
                     else{
                         name = e.districtName + " " + e.gscopeName+" "+e.estateCode + " " + e.estateName;
                     }
