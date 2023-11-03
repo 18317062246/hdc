@@ -10,9 +10,7 @@
                     <td><a  class='edit' target=”_blank” href="/hdc/bigestate/manage/edit?estateID={{= parentEstateID}}">{{= parentEstateName}}</a></td>
                     <td><a  class='edit' target=”_blank” href="/hdc/estatemanage/estatedetail?estateId={{= estateID}}&isImage=0">查看</a></td>
                     <td>{{if districtName!='无'&&districtName!=''&&districtName!=null}}{{= districtName}}/{{= gscopeName}}{{/if}}</td>
-                    <td>{{if businessDistrictName!='无'&&businessDistrictName!=''&&businessDistrictName!=null}}住宅战区/住宅片区：{{= businessDistrictName}}/{{= businessZoneName}}{{/if}}<br>
-                        {{if shopDistrictName!='无'&&shopDistrictName!=''&&shopDistrictName!=null}}商铺战区/工商铺片区：{{= shopDistrictName}}/{{= shopZoneName}}<br>{{/if}}
-                        {{if officeDistrictName!='无'&&officeDistrictName!=''&&officeDistrictName!=null}}写字楼战区/写字楼片区：{{= officeDistrictName}}/{{= officeZoneName}}{{/if}}
+                    <td><jsp:include page="${cityShortEname}/managelist/part1.jsp"/>
                     </td>
 
 <%--                    <td>{{= businessDistrictName}}</td>

@@ -683,7 +683,8 @@ $(function () {
                     layer.close(index);
                 })
                 //bindEstate($(".estateSumo"));
-                bindEstate2($("#estateSumo2"),false,null,null,111);
+
+                bindEstate2($("#estateSumo2"),false,null,null,$('#cityName').val());
                 //initBuildingSumo($(".buildingSumo"))
                 bindBuildingSumo2($('#buildingSumo2'),0, 0);
 
@@ -755,7 +756,7 @@ $(function () {
                     layer.close(index);
                 })
                 //bindEstate($(".estateSumo"));
-                bindEstate2($("#estateSumo2"),false,null,null,111);
+                bindEstate2($("#estateSumo2"),false,null,null,$('#cityName').val());
                 //initBuildingSumo($(".buildingSumo"))
                 bindBuildingSumo2($('#buildingSumo2'),0, 0);
 
@@ -2603,7 +2604,7 @@ var transferbuilding=function (e) {
         layer.close(index);
     })
     //bindEstate($(".estateSumo"));
-    bindEstate2($("#estateSumo2"),false,null,null,111);
+    bindEstate2($("#estateSumo2"),false,null,null,$('#cityName').val());
 
     layui.use('form', function () {
         var form = layui.form;

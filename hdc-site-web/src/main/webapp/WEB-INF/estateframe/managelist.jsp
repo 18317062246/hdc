@@ -147,7 +147,7 @@
                                     <th style="width: 50px;">所属大盘</th>
                                     <th style="width: 50px;">楼盘管理页</th>
                                     <th style="width: 70px">行政区/板块</th>
-                                    <th style="width: 150px">战区/片区</th>
+                                    <th style="width: 150px"><jsp:include page="${cityShortEname}/managelist/part2.jsp"/></th>
 <%--                                    <th>住宅战区</th>
                                     <th>住宅片区</th>
                                     <th>工商铺战区</th>

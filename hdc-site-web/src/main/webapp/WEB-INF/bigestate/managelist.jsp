@@ -105,7 +105,7 @@
                                 <th>写字楼战区</th>
                                 <th>写字楼片区</th>--%>
                                 <th style="width: 70px">行政区/板块</th>
-                                <th style="width: 200px">战区/片区</th>
+                                <th style="width: 200px"><jsp:include page="${cityShortEname}/managelist/part2.jsp"/></th>
                                 <th style="width: 100px">大盘地址</th>
                                 <th style="width: 40px;">楼盘数</th>
                                 <th style="width: 40px;">栋座数</th>

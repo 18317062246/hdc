@@ -634,7 +634,7 @@ var bindEstate2=function(obj,isBigEstate,estates,max,type,tags) {
                     else if(type==11){
                         name =  e.districtName + " " + e.gscopeName+" "+e.estateName;
                     }
-                    else if(type==111){
+                    else if(type=='sz'){
                         let temp="";
                         if(e.businessDistrictName!='无'&&!!e.businessDistrictName){
                             temp+="住宅/";
