@@ -64,11 +64,11 @@ public class ImageService {
             }
 
             if (!ObjectUtils.isEmpty(imageIO)) {
-                if (imageIO.getWidth() < uploadFileConfig.getImageMinWidth()) {
+                if (imageIO != null && imageIO.getWidth() < uploadFileConfig.getImageMinWidth()) {
                     return DataResult.Fail(ResultCode.Fail.getCode(), "图片宽度不能小于" + uploadFileConfig.getImageMinWidth() + "px!");
                 }
 
-                if (imageIO.getHeight() < uploadFileConfig.getImageMinHeight()) {
+                if (imageIO != null && imageIO.getHeight() < uploadFileConfig.getImageMinHeight()) {
                     return DataResult.Fail(ResultCode.Fail.getCode(), "图片高度不能小于" + uploadFileConfig.getImageMinHeight() + "px!");
                 }
             }

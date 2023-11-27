@@ -10,7 +10,7 @@ import java.lang.reflect.Method;
 
 public class VerifyAPlusPermissionsInterceptor implements MethodBeforeAdvice {
 
-    private static volatile APermissionService aPermissionService;
+    private static APermissionService aPermissionService;
     private static Object object = new Object();
 
 
@@ -20,9 +20,7 @@ public class VerifyAPlusPermissionsInterceptor implements MethodBeforeAdvice {
         if (declaredMethod != null) {
             if (aPermissionService == null) {
                 synchronized (object) {
-                    if (aPermissionService == null) {
-                        aPermissionService = (APermissionService) SpringUtil.getBean(APermissionService.class);
-                    }
+                    aPermissionService = (APermissionService) SpringUtil.getBean(APermissionService.class);
                 }
             }
             if (aPermissionService.verifyPermissions(declaredMethod.code()) == false) {

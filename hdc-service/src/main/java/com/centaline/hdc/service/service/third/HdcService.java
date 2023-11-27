@@ -391,9 +391,9 @@ public class HdcService {
         }
         housePo.setBuildingID(buildingPo.getBuildingID());
         housePo.setEstateID(estatePo.getEstateID());
-        Boolean recyclees = recycleBinDao.isHouseExitsRecycle(housePo.getBuildingID(), new ArrayList<String>() {{
-            add(housePo.getRoomNo());
-        }});
+        ArrayList<String> roomNoTempArr=new ArrayList<String>();
+        roomNoTempArr.add(housePo.getRoomNo());
+        Boolean recyclees = recycleBinDao.isHouseExitsRecycle(housePo.getBuildingID(), roomNoTempArr);
         if (recyclees) {
             return HdcApiDataResult.Fail(0x00000005, "当前房间已存在回收站当中，无法新增!", null);
         }

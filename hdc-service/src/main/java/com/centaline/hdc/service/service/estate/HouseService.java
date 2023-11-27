@@ -1136,7 +1136,12 @@ public class HouseService {
         List<SimpleHousePo> updateInfos = new ArrayList<>();
         List<SimpleHousePo> oldInfos = new ArrayList<>();
         for (SimpleHousePo s : housePos) {
-            SimpleHousePo temp = request.getRoomNoPos().stream().filter(x -> x.houseID.equals(s.houseID)).findFirst().get();
+
+            List<SimpleHousePo> tempList = request.getRoomNoPos().stream().filter(x -> x.houseID.equals(s.houseID)).collect(Collectors.toList());
+            if (CollectionUtils.isEmpty(tempList)) {
+               continue;
+            }
+            SimpleHousePo temp = tempList.get(0);
             if (s.getHouseRightName() == null) {
                 s.setHouseRightName("");
             }

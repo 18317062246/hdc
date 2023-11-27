@@ -19,6 +19,7 @@ import java.io.InputStream;
 import java.io.PrintWriter;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 /**
  * @author wbfancy
@@ -33,13 +34,14 @@ public class UeditorConfigController {
    /* @DubboReference(interfaceClass = IImageDubboService.class, registry = ConstantUtils.DUBBO_HDC)
     private IImageDubboService imageDubboService;*/
 
+    private static String REPLACE_REGEX = "/\\*(.|[\\r\\n])*?\\*/";
     @Resource
     private ImageService imageService;
 
     @RequestMapping("/ueconfig")
     @ResponseBody
     public void getUEConfig(HttpServletRequest request, HttpServletResponse response, MultipartFile file, String action) throws IOException {
-        if("uploadimage".equals(action)){
+        if ("uploadimage".equals(action)) {
             DataResult<FileResponse> resultData = imageService.uploadImg(file);
             FileResponse result = resultData.getResult();
             Map<String, Object> map = new HashMap<String, Object>();
@@ -53,7 +55,7 @@ public class UeditorConfigController {
             out.print(JSON.toJSONString(map));
             out.flush();
             out.close();
-        }else{
+        } else {
             ClassPathResource classPathResource = new ClassPathResource("attachment/config.json");
             InputStream is = classPathResource.getInputStream();
             request.setCharacterEncoding("UTF-8");
@@ -65,7 +67,7 @@ public class UeditorConfigController {
                 while (-1 != (length = is.read(b))) {
                     sb.append(new String(b, 0, length, "utf-8"));
                 }
-                String result = sb.toString().replaceAll("/\\*(.|[\\r\\n])*?\\*/", "");
+                String result = sb.toString().replaceAll(REPLACE_REGEX, "");
                 JSONObject json = JSON.parseObject(result);
 
                 PrintWriter out = response.getWriter();
