@@ -31,10 +31,10 @@ public class DubboArgsFilter implements Filter {
      * 无需验证URL
      */
     private static List<String> returnUrl = Arrays.asList("IAuthorizedUserDubboService.login");
-    private static volatile JwtInitProperties jwtInitProperties;
-    private static volatile ServiceAppConfig serviceAppConfig;
-    private static volatile ErrorLogService errorLogService;
-    private static volatile AuthUserUtils authUserUtils;
+    private static JwtInitProperties jwtInitProperties;
+    private static ServiceAppConfig serviceAppConfig;
+    private static ErrorLogService errorLogService;
+    private static AuthUserUtils authUserUtils;
 
 
     private static Object object = new Object();
@@ -43,30 +43,22 @@ public class DubboArgsFilter implements Filter {
     public Result invoke(Invoker<?> invoker, Invocation invocation) throws RpcException {
         if (jwtInitProperties == null) {
             synchronized (object) {
-                if (jwtInitProperties == null) {
-                    jwtInitProperties = (JwtInitProperties) SpringUtil.getBean(JwtInitProperties.class);
-                }
+                jwtInitProperties = (JwtInitProperties) SpringUtil.getBean(JwtInitProperties.class);
             }
         }
         if (serviceAppConfig == null) {
             synchronized (object) {
-                if (serviceAppConfig == null) {
-                    serviceAppConfig = (ServiceAppConfig) SpringUtil.getBean(ServiceAppConfig.class);
-                }
+                serviceAppConfig = (ServiceAppConfig) SpringUtil.getBean(ServiceAppConfig.class);
             }
         }
         if (errorLogService == null) {
             synchronized (object) {
-                if (errorLogService == null) {
-                    errorLogService = (ErrorLogService) SpringUtil.getBean(ErrorLogService.class);
-                }
+                errorLogService = (ErrorLogService) SpringUtil.getBean(ErrorLogService.class);
             }
         }
         if (authUserUtils == null) {
             synchronized (object) {
-                if (authUserUtils == null) {
-                    authUserUtils = (AuthUserUtils) SpringUtil.getBean(AuthUserUtils.class);
-                }
+                authUserUtils = (AuthUserUtils) SpringUtil.getBean(AuthUserUtils.class);
             }
         }
         String serviceInterface = invoker.getUrl().getServiceInterface();
@@ -121,7 +113,7 @@ public class DubboArgsFilter implements Filter {
                 AuthorizedUserPo userInfo = null;
                 //非a+直接调用
                 if (!(serviceInterface.contains("IHdcDubboService") ||
-                        serviceInterface.contains("IHdcThirdDubboService")|| methodName.equals("login"))) {
+                        serviceInterface.contains("IHdcThirdDubboService") || methodName.equals("login"))) {
                     userInfo = authUserUtils.getCurrentUserInfo();
                 }
                 if (userInfo != null) {
