@@ -2627,7 +2627,7 @@ var addBuildingHtmlPic = function () {
     var roomNoRule=null;
     var roomNoRuleName="roomNoRule["+radioIndex+"]";
     var completeYearName='completeYear['+radioIndex+']';
-    if(estateID!=null&&estateID!==""&&estateID!==0){
+    if(estateID!=null&&estateID!==""&&estateID!=='0'){
         queryCommunityDetail(estateID, function (data) {
             completeYear=data.result.completeYear;
             roomNoRule=data.result.roomNoRule;
