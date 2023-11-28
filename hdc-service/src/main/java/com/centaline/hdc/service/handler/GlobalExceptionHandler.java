@@ -71,13 +71,22 @@ public class GlobalExceptionHandler {
     }
 
     public String json(HttpServletRequest request) throws IOException {
-        BufferedReader streamReader = new BufferedReader(new InputStreamReader(request.getInputStream(), "UTF-8"));
+        BufferedReader streamReader = null;
         StringBuilder sb = new StringBuilder();
-        String inputStr;
-        while ((inputStr = streamReader.readLine()) != null) {
-            sb.append(inputStr);
+        try {
+            streamReader = new BufferedReader(new InputStreamReader(request.getInputStream(), "UTF-8"));
+
+            String inputStr;
+            while ((inputStr = streamReader.readLine()) != null) {
+                sb.append(inputStr);
+            }
+        } catch (Exception exception) {
+
+        } finally {
+            if (streamReader != null) {
+                streamReader.close();
+            }
         }
-        streamReader.close();
         return sb.toString();
     }
 }
