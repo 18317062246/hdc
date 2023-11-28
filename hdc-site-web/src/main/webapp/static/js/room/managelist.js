@@ -24,7 +24,7 @@ $(function () {
         buildingName= data.result.buildingName;
         estateName= data.result.estateName
         renderEstateFrameBuildingDetail(data);
-    },true);
+    });
 
 
     queryRoomGroupByFloorList(null, null, renderRoomGroupByFloorList);
