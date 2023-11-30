@@ -15,6 +15,7 @@ import com.centaline.hdc.entity.po.building.BuildingFloorPo;
 import com.centaline.hdc.entity.po.building.BuildingPo;
 import com.centaline.hdc.entity.po.building.ORMBuildingID;
 import com.centaline.hdc.entity.po.criteria.EnumItemCriteria;
+import com.centaline.hdc.entity.po.criteria.HdcEstateHouseTypeImgCriteria;
 import com.centaline.hdc.entity.po.criteria.UniqueHouseNoCriteria;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
 import com.centaline.hdc.entity.po.enumItem.ORMEnumItemIDPo;
@@ -27,7 +28,6 @@ import com.centaline.hdc.service.dao.estate.BuildingDao;
 import com.centaline.hdc.service.dao.estate.BuildingFloorDao;
 import com.centaline.hdc.service.dao.estate.EstateDao;
 import com.centaline.hdc.service.dao.estate.HouseDao;
-import com.centaline.hdc.service.mapper.EnumItemMapper;
 import com.centaline.hdc.service.service.baseInfo.OperationLogService;
 import com.centaline.hdc.utils.DataValidationUtils;
 import lombok.extern.slf4j.Slf4j;
@@ -37,7 +37,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
-import javax.annotation.Resource;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -81,7 +80,11 @@ public class HdcService {
                 if (ormestate == null) {
                     return HdcApiDataResult.Fail(0x00000002, "获取楼盘对象失败!", result);
                 }
-                temp = estateDao.getHouseTypeImgByEstateId(ormestate.getEstateID());
+                HdcEstateHouseTypeImgCriteria criteria=new HdcEstateHouseTypeImgCriteria();
+                criteria.setEstateID(ormestate.getEstateID());
+                criteria.setHouseTypeName(request.getHouseTypeName());
+                criteria.setRoomNumber(request.getRoomNumber());
+                temp = estateDao.searchHouseTypeImgForEstate(criteria);
             }
             if (temp == null) {
                 return HdcApiDataResult.Success(result);

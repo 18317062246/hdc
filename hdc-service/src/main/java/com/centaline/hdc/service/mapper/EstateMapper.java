@@ -3,6 +3,7 @@ package com.centaline.hdc.service.mapper;
 import com.centaline.hdc.entity.dto.request.estate.GetEstateImgReguest;
 import com.centaline.hdc.entity.po.building.BatchBuildingFloorPo;
 import com.centaline.hdc.entity.po.criteria.EstateCriteria;
+import com.centaline.hdc.entity.po.criteria.HdcEstateHouseTypeImgCriteria;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
 import com.centaline.hdc.entity.po.estate.*;
 import com.centaline.hdc.entity.po.house.HouseTypeImgPo;
@@ -83,6 +84,10 @@ public interface EstateMapper {
      * 根据楼盘id获取户型图信息
      */
     List<HouseTypeImgPo> getHouseTypeImgByEstateId(Integer estateId);
+    /**
+     * 获取户型图信息 A+
+     */
+    List<HouseTypeImgPo> searchHouseTypeImgForEstate(HdcEstateHouseTypeImgCriteria search);
 
     /**
      * 查找正在使用的户型图

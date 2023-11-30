@@ -809,6 +809,36 @@
     ORDER BY HouseTypeName DESC
   </select>
 
+
+  <!--获取户型图信息 A+-->
+  <select id="searchHouseTypeImgForEstate"  parameterType="com.centaline.hdc.entity.po.criteria.HdcEstateHouseTypeImgCriteria"  resultType="com.centaline.hdc.entity.po.house.HouseTypeImgPo" >
+    SELECT [HouseTypeImgID]
+            ,[EstateID]
+            ,[HouseTypeName]
+            ,[RoomNumber]
+            ,[HallNumber]
+            ,[ToiletNumber]
+            ,[BalconyNumber]
+            ,[KitchenNumber]
+            ,[GardenNumber]
+            ,[BuildingArea]
+            ,[ActualArea]
+            ,[ShareArea]
+            ,[ImgPath]
+            ,[HouseTypeDESC]
+            ,[IsDelete]
+            ,[IsMain]
+            ,[CreateTime]
+            ,[UpdateTime]
+    FROM [dbo].[EST_HouseTypeImg] WITH (NOLOCK) WHERE [IsDelete] = 0 AND  EstateID = #{estateID}
+    <if test="roomNumber!=null and roomNumber!=0">
+      AND RoomNumber = #{roomNumber}
+    </if>
+    <if test="houseTypeName!=null ">
+      AND HouseTypeName LIKE '%'+ #{houseTypeName} + '%'
+    </if>
+    ORDER BY HouseTypeName DESC
+  </select>
   <!--查找正在使用的户型图-->
   <select id="getInUseHouseTypeImgByEstateId" parameterType="java.lang.Integer" resultType="java.lang.Long">
     SELECT O.HouseTypeImgID
