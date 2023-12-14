@@ -214,5 +214,18 @@ public interface EstateMapper {
      **/
     List<EstatePo> getByIds(@Param("estateIds") List<Integer> estateIds);
 
-    
+    /**
+     * 判断楼盘是否存在 - 住宅战区
+     */
+    Integer existsEstateBusinessDistrictID(@Param("cityId") Integer cityID, @Param("businessDistrictID") Integer businessDistrictID, @Param("estateName") String estateName, @Param("estateId") Integer estateId);
+
+    /**
+     * 判断楼盘是否存在 - 商铺战区
+     */
+    Integer existsEstateShopDistrictID(@Param("cityId") Integer cityID, @Param("shopDistrictID") Integer shopDistrictID, @Param("estateName") String estateName, @Param("estateId") Integer estateId);
+
+    /**
+     * 判断楼盘是否存在 - 写字楼战区
+     */
+    Integer existsEstateOfficeDistrictID(@Param("cityId") Integer cityID, @Param("officeDistrictID") Integer officeDistrictID, @Param("estateName") String estateName, @Param("estateId") Integer estateId);
 }

@@ -125,6 +125,26 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     }
 
     /**
+     * 判断楼盘是否存在 - 住宅战区
+     */
+    public Integer existsEstateBusinessDistrictID(Integer cityId, Integer businessDistrictID, String estateName, Integer estateId) {
+        return estateMapper.existsEstateBusinessDistrictID(cityId, businessDistrictID, estateName, estateId);
+    }
+
+    /**
+     * 判断楼盘是否存在 - 商铺战区
+     */
+    public Integer existsEstateShopDistrictID(Integer cityId, Integer shopDistrictID, String estateName, Integer estateId) {
+        return estateMapper.existsEstateShopDistrictID(cityId, shopDistrictID, estateName, estateId);
+    }
+
+    /**
+     * 判断楼盘是否存在 - 写字楼战区
+     */
+    public Integer existsEstateOfficeDistrictID(Integer cityId, Integer officeDistrictID, String estateName, Integer estateId) {
+        return estateMapper.existsEstateOfficeDistrictID(cityId, officeDistrictID, estateName, estateId);
+    }
+    /**
      * 分页查询
      */
     public PageInfo<EstatePo> searchByCriteria(EstateCriteria search) {
