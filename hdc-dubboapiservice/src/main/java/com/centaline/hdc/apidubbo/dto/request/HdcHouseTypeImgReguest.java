@@ -23,4 +23,12 @@ public class HdcHouseTypeImgReguest implements Serializable {
      * 房间keyid
      **/
     public String houseKeyId;
+    /**
+     * 户型图名称 模糊匹配
+     **/
+    public String houseTypeName;
+    /**
+     * 户型
+     **/
+    public Integer roomNumber;
 }
