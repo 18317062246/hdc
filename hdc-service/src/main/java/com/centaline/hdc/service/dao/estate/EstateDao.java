@@ -833,4 +833,5 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     public Integer checkHouseTypeImageUseHouse(Long houseTypeImgID) {
         return estateMapper.checkHouseTypeImageUseHouse(houseTypeImgID);
     }
+
 }

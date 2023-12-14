@@ -4,6 +4,7 @@ import com.centaline.hdc.entity.dto.request.estate.GetEstateImgReguest;
 import com.centaline.hdc.entity.po.building.BatchBuildingFloorPo;
 import com.centaline.hdc.entity.po.criteria.EstateAddressCriteria;
 import com.centaline.hdc.entity.po.criteria.EstateCriteria;
+import com.centaline.hdc.entity.po.criteria.HdcEstateHouseTypeImgCriteria;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
 import com.centaline.hdc.entity.po.estate.*;
 import com.centaline.hdc.entity.po.house.HouseTypeImgPo;
@@ -248,4 +249,25 @@ public interface EstateMapper {
      * 验证户型图是否被房间使用
      **/
     Integer checkHouseTypeImageUseHouse(Long houseTypeImgID);
+
+    /**
+     * 获取户型图信息 A+
+     */
+    List<HouseTypeImgPo> searchHouseTypeImgForEstate(HdcEstateHouseTypeImgCriteria search);
+
+    /**
+     * 判断楼盘是否存在 - 住宅战区
+     */
+    Integer existsEstateBusinessDistrictID(@Param("cityId") Integer cityID, @Param("businessDistrictID") Integer businessDistrictID, @Param("estateName") String estateName, @Param("estateId") Integer estateId);
+
+    /**
+     * 判断楼盘是否存在 - 商铺战区
+     */
+    Integer existsEstateShopDistrictID(@Param("cityId") Integer cityID, @Param("shopDistrictID") Integer shopDistrictID, @Param("estateName") String estateName, @Param("estateId") Integer estateId);
+
+    /**
+     * 判断楼盘是否存在 - 写字楼战区
+     */
+    Integer existsEstateOfficeDistrictID(@Param("cityId") Integer cityID, @Param("officeDistrictID") Integer officeDistrictID, @Param("estateName") String estateName, @Param("estateId") Integer estateId);
+
 }
