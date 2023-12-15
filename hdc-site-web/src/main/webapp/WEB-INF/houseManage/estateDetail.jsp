@@ -1262,7 +1262,7 @@
                 hallNumbers: [
                     {
                         value: 0,
-                        label: '0卫'
+                        label: '0厅'
                     },
                     {
                         value: 1,
