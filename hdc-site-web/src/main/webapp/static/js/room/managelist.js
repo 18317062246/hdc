@@ -122,14 +122,14 @@ $(function () {
 
             $('#layoutPicUploadBuildingName').text(estateName+" "+buildingName)
 
-/*            layui.use('form', function () {
-                var form = layui.form;
-                var $ = layui.jquery;
-                form.on("submit(btnlayoutPicUploadEdit)", function (data) {
-                    //alert(1)
-                })
+            /*            layui.use('form', function () {
+                            var form = layui.form;
+                            var $ = layui.jquery;
+                            form.on("submit(btnlayoutPicUploadEdit)", function (data) {
+                                //alert(1)
+                            })
 
-            })*/
+                        })*/
 
             layui.use('upload', function(){
                 var upload = layui.upload;
@@ -234,14 +234,14 @@ $(function () {
                 form = layui.form;
 
             form.on("submit(batchedit)", function (data) {
-/*                var roomCodes=[]
-                var child = $('body').find('.cellCheckRoom');
-                child.each(function (index, item) {
-                    if(item.checked==true){
-                        var roomCode = $(this).attr("roomCode");
-                        roomCodes.push(parseInt(roomCode))
-                    }
-                });*/
+                /*                var roomCodes=[]
+                                var child = $('body').find('.cellCheckRoom');
+                                child.each(function (index, item) {
+                                    if(item.checked==true){
+                                        var roomCode = $(this).attr("roomCode");
+                                        roomCodes.push(parseInt(roomCode))
+                                    }
+                                });*/
                 data.field["houseIds"]=roomCodes;
                 console.log( data.field)
                 buttonConfirmAjax($("#manageEdit"), function (callback) {
@@ -374,17 +374,17 @@ $(function () {
     //放大户型图
     $("body").on("click", ".imgBig", function (event) {
         event.stopPropagation();
-/*        var index = layer.open({
-            title: "查看户型图",
-            type: 1,
-            skin: 'layui-layer-demo', //样式类名
-            anim: 2,
-            scrollbar: false,
-            area: ['710px', '630px'],
-            content: $(".layoutPicViewHtml").html()
-        });
-        var path= $(this).attr("path");
-        $('#imgPicView').attr('src', path);*/
+        /*        var index = layer.open({
+                    title: "查看户型图",
+                    type: 1,
+                    skin: 'layui-layer-demo', //样式类名
+                    anim: 2,
+                    scrollbar: false,
+                    area: ['710px', '630px'],
+                    content: $(".layoutPicViewHtml").html()
+                });
+                var path= $(this).attr("path");
+                $('#imgPicView').attr('src', path);*/
         var path= $(this).attr("path");
         layer.photos({
             photos: { "data": [{"src": path}]}

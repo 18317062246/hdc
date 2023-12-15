@@ -15,6 +15,7 @@ import com.centaline.hdc.entity.po.building.BuildingFloorPo;
 import com.centaline.hdc.entity.po.building.BuildingPo;
 import com.centaline.hdc.entity.po.building.ORMBuildingID;
 import com.centaline.hdc.entity.po.criteria.EnumItemCriteria;
+import com.centaline.hdc.entity.po.criteria.HdcEstateHouseTypeImgCriteria;
 import com.centaline.hdc.entity.po.criteria.UniqueHouseNoCriteria;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
 import com.centaline.hdc.entity.po.enumItem.ORMEnumItemIDPo;
@@ -81,7 +82,11 @@ public class HdcService {
                 if (ormestate == null) {
                     return HdcApiDataResult.Fail(0x00000002, "获取楼盘对象失败!", result);
                 }
-                temp = estateDao.getHouseTypeImgByEstateId(ormestate.getEstateID());
+                HdcEstateHouseTypeImgCriteria criteria=new HdcEstateHouseTypeImgCriteria();
+                criteria.setEstateID(ormestate.getEstateID());
+                criteria.setHouseTypeName(request.getHouseTypeName());
+                criteria.setRoomNumber(request.getRoomNumber());
+                temp = estateDao.searchHouseTypeImgForEstate(criteria);
             }
             if (temp == null) {
                 return HdcApiDataResult.Success(result);
