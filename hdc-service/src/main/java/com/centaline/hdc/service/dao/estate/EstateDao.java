@@ -1,6 +1,7 @@
 package com.centaline.hdc.service.dao.estate;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
+import com.centaline.hdc.entity.po.criteria.*;
 import com.centaline.hdc.entity.po.estate.*;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
@@ -13,10 +14,6 @@ import com.centaline.hdc.entity.dto.ResultCode;
 import com.centaline.hdc.entity.po.building.BatchBuildingFloorPo;
 import com.centaline.hdc.entity.po.building.BuildingPo;
 import com.centaline.hdc.entity.po.building.ORMBuildingID;
-import com.centaline.hdc.entity.po.criteria.BuildingCriteria;
-import com.centaline.hdc.entity.po.criteria.EnumItemCriteria;
-import com.centaline.hdc.entity.po.criteria.EstateCriteria;
-import com.centaline.hdc.entity.po.criteria.HouseCriteria;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
 import com.centaline.hdc.entity.po.house.HousePo;
 import com.centaline.hdc.entity.po.house.HouseTypeImgPo;
@@ -127,6 +124,26 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         return estateMapper.existsEstate(cityId, districtID, estateName, estateId);
     }
 
+    /**
+     * 判断楼盘是否存在 - 住宅战区
+     */
+    public Integer existsEstateBusinessDistrictID(Integer cityId, Integer businessDistrictID, String estateName, Integer estateId) {
+        return estateMapper.existsEstateBusinessDistrictID(cityId, businessDistrictID, estateName, estateId);
+    }
+
+    /**
+     * 判断楼盘是否存在 - 商铺战区
+     */
+    public Integer existsEstateShopDistrictID(Integer cityId, Integer shopDistrictID, String estateName, Integer estateId) {
+        return estateMapper.existsEstateShopDistrictID(cityId, shopDistrictID, estateName, estateId);
+    }
+
+    /**
+     * 判断楼盘是否存在 - 写字楼战区
+     */
+    public Integer existsEstateOfficeDistrictID(Integer cityId, Integer officeDistrictID, String estateName, Integer estateId) {
+        return estateMapper.existsEstateOfficeDistrictID(cityId, officeDistrictID, estateName, estateId);
+    }
     /**
      * 分页查询
      */
@@ -277,6 +294,12 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
      */
     public List<HouseTypeImgPo> getHouseTypeImgByEstateId(Integer estateId) {
         return estateMapper.getHouseTypeImgByEstateId(estateId);
+    }
+    /**
+     * 获取户型图信息 A+
+     */
+    public List<HouseTypeImgPo> searchHouseTypeImgForEstate(HdcEstateHouseTypeImgCriteria search) {
+        return estateMapper.searchHouseTypeImgForEstate(search);
     }
 
     /**

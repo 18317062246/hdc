@@ -809,6 +809,36 @@
     ORDER BY HouseTypeName DESC
   </select>
 
+
+  <!--获取户型图信息 A+-->
+  <select id="searchHouseTypeImgForEstate"  parameterType="com.centaline.hdc.entity.po.criteria.HdcEstateHouseTypeImgCriteria"  resultType="com.centaline.hdc.entity.po.house.HouseTypeImgPo" >
+    SELECT [HouseTypeImgID]
+            ,[EstateID]
+            ,[HouseTypeName]
+            ,[RoomNumber]
+            ,[HallNumber]
+            ,[ToiletNumber]
+            ,[BalconyNumber]
+            ,[KitchenNumber]
+            ,[GardenNumber]
+            ,[BuildingArea]
+            ,[ActualArea]
+            ,[ShareArea]
+            ,[ImgPath]
+            ,[HouseTypeDESC]
+            ,[IsDelete]
+            ,[IsMain]
+            ,[CreateTime]
+            ,[UpdateTime]
+    FROM [dbo].[EST_HouseTypeImg] WITH (NOLOCK) WHERE [IsDelete] = 0 AND  EstateID = #{estateID}
+    <if test="roomNumber!=null and roomNumber!=0">
+      AND RoomNumber = #{roomNumber}
+    </if>
+    <if test="houseTypeName!=null ">
+      AND HouseTypeName LIKE '%'+ #{houseTypeName} + '%'
+    </if>
+    ORDER BY HouseTypeName DESC
+  </select>
   <!--查找正在使用的户型图-->
   <select id="getInUseHouseTypeImgByEstateId" parameterType="java.lang.Integer" resultType="java.lang.Long">
     SELECT O.HouseTypeImgID
@@ -1145,5 +1175,40 @@
     <foreach collection="estateIds" item="item" index="index" open="(" close=")" separator=",">
       #{item}
     </foreach>
+  </select>
+
+  <!--判断楼盘是否存在 - 住宅战区-->
+  <select id="existsEstateBusinessDistrictID" resultType="java.lang.Integer">
+    SELECT COUNT(0) FROM [dbo].[V_HDC_EST_Estate] AS E
+    WHERE E.CityID = #{cityId} AND E.IsDelete = 0
+    AND E.[IsRecycleBin] = 0
+    AND E.BusinessDistrictID = #{businessDistrictID}
+    AND E.EstateName = LTRIM(RTRIM(#{estateName}))
+    <if test="estateId!=null and estateId!=0">
+      AND EstateID != #{estateId}
+    </if>
+  </select>
+  <!--判断楼盘是否存在 - 商铺战区-->
+  <select id="existsEstateShopDistrictID" resultType="java.lang.Integer">
+    SELECT COUNT(0) FROM [dbo].[V_HDC_EST_Estate] AS E
+    WHERE E.CityID = #{cityId} AND E.IsDelete = 0
+    AND E.[IsRecycleBin] = 0
+    AND E.ShopDistrictID = #{shopDistrictID}
+    AND E.EstateName = LTRIM(RTRIM(#{estateName}))
+    <if test="estateId!=null and estateId!=0">
+      AND EstateID != #{estateId}
+    </if>
+  </select>
+
+  <!--判断楼盘是否存在 - 商铺战区-->
+  <select id="existsEstateOfficeDistrictID" resultType="java.lang.Integer">
+    SELECT COUNT(0) FROM [dbo].[V_HDC_EST_Estate] AS E
+    WHERE E.CityID = #{cityId} AND E.IsDelete = 0
+    AND E.[IsRecycleBin] = 0
+    AND E.OfficeDistrictID = #{officeDistrictID}
+    AND E.EstateName = LTRIM(RTRIM(#{estateName}))
+    <if test="estateId!=null and estateId!=0">
+      AND EstateID != #{estateId}
+    </if>
   </select>
 </mapper>
