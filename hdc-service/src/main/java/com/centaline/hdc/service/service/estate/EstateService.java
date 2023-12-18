@@ -174,7 +174,7 @@ public class EstateService {
             if (districtPo == null) {
                 throw new RuntimeException(ResultCode.BusinessDistrictNotFound.getCode().toString());
             }
-            if(!"无".equals(districtPo.getBusinessDistrictName())) {
+            if (!"无".equals(districtPo.getBusinessDistrictName())) {
                 Integer exists = estateDao.existsEstateBusinessDistrictID(estate.getCityID(), estate.getBusinessDistrictID(), estate.getEstateName(), null);
                 if (exists > 0) {
                     throw new RuntimeException(ResultCode.EstateExistsBusinessDistrict.getCode().toString());
@@ -183,11 +183,11 @@ public class EstateService {
             request.getModel().setBusinessDistrictName(districtPo.getBusinessDistrictName());
         }
         if (estate.getShopDistrictID() != null && estate.getShopDistrictID() != 0) {
-            ShopDistrictPo shopDistrictPo =shopDistrictDao.getById(estate.getShopDistrictID());
+            ShopDistrictPo shopDistrictPo = shopDistrictDao.getById(estate.getShopDistrictID());
             if (shopDistrictPo == null) {
                 throw new RuntimeException(ResultCode.ShopDistrictNotFound.getCode().toString());
             }
-            if(!"无".equals(shopDistrictPo.getShopDistrictName())) {
+            if (!"无".equals(shopDistrictPo.getShopDistrictName())) {
                 Integer exists = estateDao.existsEstateShopDistrictID(estate.getCityID(), estate.getShopDistrictID(), estate.getEstateName(), null);
                 if (exists > 0) {
                     throw new RuntimeException(ResultCode.EstateExistsShopDistrict.getCode().toString());
@@ -200,7 +200,7 @@ public class EstateService {
             if (officeDistrictPo == null) {
                 throw new RuntimeException(ResultCode.OfficeDistrictNotFound.getCode().toString());
             }
-            if(!"无".equals(officeDistrictPo.getOfficeDistrictName())) {
+            if (!"无".equals(officeDistrictPo.getOfficeDistrictName())) {
                 Integer exists = estateDao.existsEstateOfficeDistrictID(estate.getCityID(), estate.getOfficeDistrictID(), estate.getEstateName(), null);
                 if (exists > 0) {
                     throw new RuntimeException(ResultCode.EstateExistsOfficeDistrict.getCode().toString());
@@ -208,8 +208,8 @@ public class EstateService {
             }
             request.getModel().setOfficeDistrictName(officeDistrictPo.getOfficeDistrictName());
         }
-        if("无".equals(request.getModel().getBusinessDistrictName()) && "无".equals(request.getModel().getShopDistrictName())
-        && "无".equals(request.getModel().getOfficeDistrictName())&&estate.getDistrictID()>0) {
+        if ("无".equals(request.getModel().getBusinessDistrictName()) && "无".equals(request.getModel().getShopDistrictName())
+                && "无".equals(request.getModel().getOfficeDistrictName()) && estate.getDistrictID() > 0) {
             Integer exists = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), null);
             if (exists > 0) {
                 throw new RuntimeException(ResultCode.EstateExists.getCode().toString());
@@ -286,8 +286,8 @@ public class EstateService {
             if (districtPo == null) {
                 throw new RuntimeException(ResultCode.BusinessDistrictNotFound.getCode().toString());
             }
-            if(!"无".equals(districtPo.getBusinessDistrictName())) {
-                Integer exists = estateDao.existsEstateBusinessDistrictID(estate.getCityID(), estate.getBusinessDistrictID(), estate.getEstateName(),  estate.getEstateID());
+            if (!"无".equals(districtPo.getBusinessDistrictName())) {
+                Integer exists = estateDao.existsEstateBusinessDistrictID(estate.getCityID(), estate.getBusinessDistrictID(), estate.getEstateName(), estate.getEstateID());
                 if (exists > 0) {
                     throw new RuntimeException(ResultCode.EstateExistsBusinessDistrict.getCode().toString());
                 }
@@ -295,12 +295,12 @@ public class EstateService {
             request.getModel().setBusinessDistrictName(districtPo.getBusinessDistrictName());
         }
         if (estate.getShopDistrictID() != null && estate.getShopDistrictID() != 0) {
-            ShopDistrictPo shopDistrictPo =shopDistrictDao.getById(estate.getShopDistrictID());
+            ShopDistrictPo shopDistrictPo = shopDistrictDao.getById(estate.getShopDistrictID());
             if (shopDistrictPo == null) {
                 throw new RuntimeException(ResultCode.ShopDistrictNotFound.getCode().toString());
             }
-            if(!"无".equals(shopDistrictPo.getShopDistrictName())) {
-                Integer exists = estateDao.existsEstateShopDistrictID(estate.getCityID(), estate.getShopDistrictID(), estate.getEstateName(),  estate.getEstateID());
+            if (!"无".equals(shopDistrictPo.getShopDistrictName())) {
+                Integer exists = estateDao.existsEstateShopDistrictID(estate.getCityID(), estate.getShopDistrictID(), estate.getEstateName(), estate.getEstateID());
                 if (exists > 0) {
                     throw new RuntimeException(ResultCode.EstateExistsShopDistrict.getCode().toString());
                 }
@@ -312,17 +312,17 @@ public class EstateService {
             if (officeDistrictPo == null) {
                 throw new RuntimeException(ResultCode.OfficeDistrictNotFound.getCode().toString());
             }
-            if(!"无".equals(officeDistrictPo.getOfficeDistrictName())) {
-                Integer exists = estateDao.existsEstateOfficeDistrictID(estate.getCityID(), estate.getOfficeDistrictID(), estate.getEstateName(),  estate.getEstateID());
+            if (!"无".equals(officeDistrictPo.getOfficeDistrictName())) {
+                Integer exists = estateDao.existsEstateOfficeDistrictID(estate.getCityID(), estate.getOfficeDistrictID(), estate.getEstateName(), estate.getEstateID());
                 if (exists > 0) {
                     throw new RuntimeException(ResultCode.EstateExistsOfficeDistrict.getCode().toString());
                 }
             }
             request.getModel().setOfficeDistrictName(officeDistrictPo.getOfficeDistrictName());
         }
-        if("无".equals(request.getModel().getBusinessDistrictName()) && "无".equals(request.getModel().getShopDistrictName())
-                && "无".equals(request.getModel().getOfficeDistrictName())&&estate.getDistrictID()>0) {
-            Integer exists = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), null);
+        if ("无".equals(request.getModel().getBusinessDistrictName()) && "无".equals(request.getModel().getShopDistrictName())
+                && "无".equals(request.getModel().getOfficeDistrictName()) && estate.getDistrictID() > 0) {
+            Integer exists = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), estate.getEstateID());
             if (exists > 0) {
                 throw new RuntimeException(ResultCode.EstateExists.getCode().toString());
             }
