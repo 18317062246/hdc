@@ -227,6 +227,13 @@ public class EstateService {
                 estate.setBusinessDistrictName(districtPo.getBusinessDistrictName());
             }
         }
+        if("无".equals(request.getModel().getBusinessDistrictName()) && "无".equals(request.getModel().getShopDistrictName())
+        && "无".equals(request.getModel().getOfficeDistrictName())&&estate.getDistrictID()>0) {
+            Integer exists = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), null);
+            if (exists > 0) {
+                throw new RuntimeException(ResultCode.EstateExists.getCode().toString());
+            }
+        }
         CityPo cityPo = null;
         if (estate.getCityID() != null && estate.getCityID() != 0) {
             cityPo = cityDao.getByCityID(estate.getCityID());
@@ -352,6 +359,13 @@ public class EstateService {
                     }
                 }
                 request.getModel().setOfficeDistrictName(officeDistrictPo.getOfficeDistrictName());
+            }
+        }
+        if("无".equals(request.getModel().getBusinessDistrictName()) && "无".equals(request.getModel().getShopDistrictName())
+                && "无".equals(request.getModel().getOfficeDistrictName())&&estate.getDistrictID()>0) {
+            Integer exists = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), null);
+            if (exists > 0) {
+                throw new RuntimeException(ResultCode.EstateExists.getCode().toString());
             }
         }
         String logDetail = "";
