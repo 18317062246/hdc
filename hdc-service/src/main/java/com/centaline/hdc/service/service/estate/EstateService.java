@@ -189,6 +189,26 @@ public class EstateService {
                 }
                 request.getModel().setShopDistrictName(shopDistrictPo.getShopDistrictName());
             }
+            if (estate.getOfficeDistrictID() != null && estate.getOfficeDistrictID() != 0) {
+                OfficeDistrictPo officeDistrictPo = officeDistrictDao.getById(estate.getOfficeDistrictID());
+                if (officeDistrictPo == null) {
+                    throw new RuntimeException(ResultCode.OfficeDistrictNotFound.getCode().toString());
+                }
+                if (!"无".equals(officeDistrictPo.getOfficeDistrictName())) {
+                    Integer exists = estateDao.existsEstateOfficeDistrictID(estate.getCityID(), estate.getOfficeDistrictID(), estate.getEstateName(), null);
+                    if (exists > 0) {
+                        throw new RuntimeException(ResultCode.EstateExistsOfficeDistrict.getCode().toString());
+                    }
+                }
+                request.getModel().setOfficeDistrictName(officeDistrictPo.getOfficeDistrictName());
+            }
+            if ("无".equals(request.getModel().getBusinessDistrictName()) && "无".equals(request.getModel().getShopDistrictName())
+                    && "无".equals(request.getModel().getOfficeDistrictName()) && estate.getDistrictID() > 0) {
+                Integer exists = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), null);
+                if (exists > 0) {
+                    throw new RuntimeException(ResultCode.EstateExists.getCode().toString());
+                }
+            }
         }
         DistrictPo district = districtDao.getById(estate.getDistrictID());
         if (district == null) {
@@ -314,6 +334,7 @@ public class EstateService {
             }
         }
         if (serviceAppConfig.isShenZhen()) {
+            //深圳判断各个战区是否重复楼盘名称
             if (estate.getBusinessDistrictID() != null && estate.getBusinessDistrictID() != 0) {
                 BusinessDistrictPo districtPo = businessDistrictDao.getById(estate.getBusinessDistrictID());
                 if (districtPo == null) {
@@ -352,6 +373,13 @@ public class EstateService {
                     }
                 }
                 request.getModel().setOfficeDistrictName(officeDistrictPo.getOfficeDistrictName());
+            }
+            if ("无".equals(request.getModel().getBusinessDistrictName()) && "无".equals(request.getModel().getShopDistrictName())
+                    && "无".equals(request.getModel().getOfficeDistrictName()) && estate.getDistrictID() > 0) {
+                Integer exists = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), estate.getEstateID());
+                if (exists > 0) {
+                    throw new RuntimeException(ResultCode.EstateExists.getCode().toString());
+                }
             }
         }
         String logDetail = "";
