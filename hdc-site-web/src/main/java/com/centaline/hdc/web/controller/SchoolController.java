@@ -221,6 +221,8 @@ public class SchoolController {
         //学校等级
         Integer schoolGrade = schoolPo.getSchoolGrade() == null ? 0 : schoolPo.getSchoolGrade();
         schoolPo.setSchoolGrade(schoolGrade);
+        schoolPo.setSchoolInfo(schoolPo.getSchoolInfo().replace("\r","\\r"));
+        schoolPo.setSchoolInfo(schoolPo.getSchoolInfo().replace("\n","\\n"));
         output.addAttribute("data", schoolPo);
         GetSchoolImageBySchoolIdRequest getSchoolImageBySchoolIdRequest = new GetSchoolImageBySchoolIdRequest();
         getSchoolImageBySchoolIdRequest.setSchoolID(request.getSchoolId());
