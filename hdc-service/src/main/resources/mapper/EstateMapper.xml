@@ -481,7 +481,7 @@
         AND [CityId] = #{cityId}
          </if>
         <if test="estateName!=null and estateName!='' ">
-            AND ( EstateName LIKE '%'+ #{estateName} + '%' OR  [EstateNameFirstPY]  LIKE '%'+ LOWER(#{estateName}) + '%')
+            AND ( EstateName LIKE '%'+ #{estateName} + '%' OR [EstateAlias] LIKE '%' + #{estateName}+ '%' OR  [EstateNameFirstPY]  LIKE '%'+ LOWER(#{estateName}) + '%')
         </if>
         <if test="certName!=null and certName!='' ">
             AND ( CertName LIKE #{certName}+ '%'  OR  [CertNameFirstPY]  LIKE '%'+ LOWER(#{certName}) + '%')
