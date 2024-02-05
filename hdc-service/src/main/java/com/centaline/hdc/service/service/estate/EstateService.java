@@ -399,7 +399,9 @@ public class EstateService {
             logDetail3 = String.format("解锁：%s→%s", estate.getEstateCode(), estate.getEstateName());
         }
         // 记录地铁站点变更信息
-        estate.setStationIds(estate.getStationIds().stream().filter(x->(x!=null && x>0)).collect(Collectors.toList()));
+        if(estate.getStationIds()!=null) {
+            estate.setStationIds(estate.getStationIds().stream().filter(x -> (x != null && x > 0)).collect(Collectors.toList()));
+        }
         List<Integer> stationIds = estate.getStationIds();
         StringBuilder stationLog = new StringBuilder(200);
         if (CollectionUtil.isNotEmpty(stationIds)) {
