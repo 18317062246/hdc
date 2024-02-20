@@ -1,7 +1,7 @@
 
 GO
 
-/****** Object:  View [dbo].[V_HDC_EST_Building]    Script Date: 2023/10/17 16:29:49 ******/
+/****** Object:  View [dbo].[V_HDC_EST_Building]    Script Date: 2024/2/5 11:09:47 ******/
 SET ANSI_NULLS ON
 GO
 
@@ -12,8 +12,9 @@ GO
 
 
 
+
 -- V_HDC_EST_Building –ﬁ∏ƒ ”Õº
-ALTER VIEW [dbo].[V_HDC_EST_Building]
+alter VIEW [dbo].[V_HDC_EST_Building]
 AS
 
 SELECT
@@ -47,7 +48,7 @@ SELECT
         ,A.NoPublicSale
         ,A.NoPublicRent
         ,
-    stuff((select distinct '°¢'+ItemName from [dbo].[EST_BuildingFloor] ep WITH(NOLOCK) LEFT join [dbo].[CFG_EnumItem] cf WITH(NOLOCK) on cf.[ItemID]=ep.PropertyUsage WHERE  cf.IsDelete=0 and ep.[BuildingID]=A.BuildingID
+    stuff((select distinct '°¢'+ItemName from [dbo].[EST_BuildingFloor] ep WITH(NOLOCK) LEFT join [dbo].[CFG_EnumItem] cf WITH(NOLOCK) on cf.[ItemID]=ep.PropertyUsage WHERE  cf.IsDelete=0 and ep.IsDelete=0 and ep.[BuildingID]=A.BuildingID
         for xml path('')),1,1,'')   as PropertyUsagesStr
         ,
     stuff((select distinct '°¢'+EBF1.AirConditioningOpenTime from [dbo].[EST_BuildingFloor] EBF1 WITH(NOLOCK)  WHERE EBF1.IsDelete=0 and EBF1.[BuildingID]=A.BuildingID
@@ -67,6 +68,7 @@ FROM [dbo].[EST_Building] A WITH(NOLOCK)
     LEFT JOIN [dbo].[CFG_EnumItem] E WITH(NOLOCK) ON A.FloorHeightType=E.ItemID
     LEFT JOIN [dbo].[CFG_EnumItem] F WITH(NOLOCK) ON A.ArchitectureType=F.ItemID
     LEFT JOIN [dbo].[CFG_EnumItem] H WITH(NOLOCK) ON A.StairType=H.ItemID
+
 
 
 

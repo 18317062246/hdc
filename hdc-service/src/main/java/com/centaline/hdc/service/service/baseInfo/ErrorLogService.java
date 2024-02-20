@@ -49,16 +49,16 @@ public class ErrorLogService {
         String ip = "";
         String machineName = "";
         try {
-            if(po.getMethodName().toLowerCase(Locale.ROOT).contains("search")
+            if (po.getMethodName().toLowerCase(Locale.ROOT).contains("search")
                     || po.getMethodName().toLowerCase(Locale.ROOT).contains("query")
                     || po.getMethodName().toLowerCase(Locale.ROOT).startsWith("get")
                     || po.getMethodName().toLowerCase(Locale.ROOT).startsWith("exist")
                     || po.getMethodName().toLowerCase(Locale.ROOT).startsWith("login")
                     || po.getMethodName().toLowerCase(Locale.ROOT).contains("verifyPermissions")
-            )
-            {
+                    || po.getMethodName().toLowerCase(Locale.ROOT).contains("IAuthorizedUserDubboService")
+            ) {
                 po.setResponse("查询请求不记录结果");
-            }else {
+            } else {
                 InetAddress ip4 = Inet4Address.getLocalHost();
                 machineName = ip4.getHostName();
                 ip = ip4.getHostAddress();
@@ -72,5 +72,4 @@ public class ErrorLogService {
         }
         return -1;
     }
-
 }
