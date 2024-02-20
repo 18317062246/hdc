@@ -204,7 +204,7 @@
                                                         </el-option>
                                                     </el-select>--%>
                                                     <el-select v-model="estateFrom.propertyRightList" multiple
-                                                               collapse-tags placeholder="请选择">
+                                                                 placeholder="请选择">
                                                         <el-option
                                                                 v-for="item in propertyRights"
                                                                 :key="item.itemID"
