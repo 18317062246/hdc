@@ -107,6 +107,7 @@
                                         <el-tag style="margin-left: 10px" :type="estateFrom.isEstateImgLock ? 'warning' : 'info'">小区图锁定</el-tag>
                                         <el-tag style="margin-left: 10px" :type="estateFrom.isLock ? 'warning' : 'info'">清洗后锁定</el-tag>
                                         <el-tag style="margin-left: 10px" :type="estateFrom.isHouseTypeImgLock ? 'warning' : 'info'">户型图锁定</el-tag>
+                                        <jsp:include page="${cityShortEname}/estateDetail/part1.jsp"/>
                                     </div>
                                 </div>
                             </div>
