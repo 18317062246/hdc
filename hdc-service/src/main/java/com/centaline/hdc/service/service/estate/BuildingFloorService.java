@@ -182,20 +182,21 @@ public class BuildingFloorService {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
         }
         BuildingPo building = buildingDao.getById(request.getModel().getBuildingID());
-        Integer totalFloors=building==null?0:building.getTotalFloors();
-        List<BuildingFloorPo> buildingFloorPos= buildingFloorDao.getByBuildingId(request.getModel().getBuildingID());
-        Integer buildingFloorPosCount=buildingFloorPos==null?0:buildingFloorPos.size();
+        Integer totalFloors = building == null ? 0 : building.getTotalFloors();
+        List<BuildingFloorPo> buildingFloorPos = buildingFloorDao.getByBuildingId(request.getModel().getBuildingID());
+        Integer buildingFloorPosCount = buildingFloorPos == null ? 0
+                : buildingFloorPos.stream().filter(x -> Integer.parseInt(x.searchFloor) >= 0).collect(Collectors.toList()).size();
 
 
-        int num=0;
-        for(int i=request.getModel().getStartFloor();i<=request.getModel().getTotalFloors();i++){
+        int num = 0;
+        for (int i = request.getModel().getStartFloor(); i <= request.getModel().getTotalFloors(); i++) {
             String finalI = String.valueOf(i);
-            BuildingFloorPo buildingFloorPo=buildingFloorPos==null?null: buildingFloorPos.stream().filter(t-> Objects.equals(t.getFloorName(), finalI)).findFirst().orElse(null);
-            if(buildingFloorPo==null){
+            BuildingFloorPo buildingFloorPo = buildingFloorPos == null ? null : buildingFloorPos.stream().filter(t -> Objects.equals(t.getFloorName(), finalI)).findFirst().orElse(null);
+            if (buildingFloorPo == null) {
                 num++;
             }
         }
-        if(num+buildingFloorPosCount>totalFloors) {
+        if (num + buildingFloorPosCount > totalFloors) {
             throw new RuntimeException(ResultCode.BuildingFloorTotalFloorsLimit.getCode().toString());
         }
 
@@ -237,7 +238,7 @@ public class BuildingFloorService {
     public Boolean addBuildingFloor(AddBuildingFloorRequest request) {
         if (request.getModel() == null || request.getModel().getBuildingID() == null
                 || StringUtils.isEmpty(request.getModel().getFloorName())
-                || request.getModel().getMappingFloorID()==null) {
+                || request.getModel().getMappingFloorID() == null) {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
         }
 
@@ -251,14 +252,14 @@ public class BuildingFloorService {
                 }
             });
 
-            if(building.getTotalFloors()!=null && floorPos.size()>=building.getTotalFloors())
-            {
+            int floorSize = floorPos.stream().filter(x -> Integer.parseInt(x.searchFloor) >= 0).collect(Collectors.toList()).size();
+            if (building.getTotalFloors() != null && floorSize >= building.getTotalFloors()) {
                 throw new RuntimeException(ResultCode.BuildingFloorTotalFloorsLimit.getCode().toString());
             }
         }
         buildingFloorDao.insert(request.getModel());
         operationLogService.insert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildingFloor, OpertionTypeEnum.Add,
-                String.format("新增栋座楼层:栋座ID %s 楼层名称 %s", request.getModel().getBuildingID(),  request.getModel().getFloorName()));
+                String.format("新增栋座楼层:栋座ID %s 楼层名称 %s", request.getModel().getBuildingID(), request.getModel().getFloorName()));
 
         return true;
     }
