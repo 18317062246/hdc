@@ -21,6 +21,6 @@ public class BuildingByEstatePeerCompanyCriteria extends BaseCriteria implements
     public String orderBySQL=orderBySQL();
     @Override
     public String orderBySQL() {
-        return " LEFT (BuildingName, PATINDEX ( '%[0-9]%' ,BuildingName) - 1 ), STUFF (BuildingName, 1 , PATINDEX ( '%[0-9]%' ,BuildingName) - 1 , '' ) * 1  asc ,[BuildingName] ASC";
+        return "LEN(BuildingName) asc,[BuildingName] ASC";
     }
 }
