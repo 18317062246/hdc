@@ -43,6 +43,6 @@ public class BuildingCriteria extends BaseCriteria implements Serializable {
     private String estateName;
     @Override
     public String orderBySQL() {
-        return "[BuildingName] ASC";
+        return "LEN(BuildingName) asc,[BuildingName] ASC";
     }
 }
