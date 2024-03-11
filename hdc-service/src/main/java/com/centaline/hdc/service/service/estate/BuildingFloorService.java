@@ -182,20 +182,22 @@ public class BuildingFloorService {
             throw new RuntimeException(ResultCode.BuildingParameterError.getCode().toString());
         }
         BuildingPo building = buildingDao.getById(request.getModel().getBuildingID());
-        Integer totalFloors=building==null?0:building.getTotalFloors();
-        List<BuildingFloorPo> buildingFloorPos= buildingFloorDao.getByBuildingId(request.getModel().getBuildingID());
-        Integer buildingFloorPosCount=buildingFloorPos==null?0:buildingFloorPos.size();
+        Integer totalFloors = building == null ? 0 : building.getTotalFloors();
+        List<BuildingFloorPo> buildingFloorPos = buildingFloorDao.getByBuildingId(request.getModel().getBuildingID());
+        Integer buildingFloorPosCount = buildingFloorPos == null ? 0 :
+                buildingFloorPos.stream().filter(x -> Integer.parseInt(x.searchFloor) >= 0).collect(Collectors.toList()).size();
+        ;
 
 
-        int num=0;
-        for(int i=request.getModel().getStartFloor();i<=request.getModel().getTotalFloors();i++){
+        int num = 0;
+        for (int i = request.getModel().getStartFloor(); i <= request.getModel().getTotalFloors(); i++) {
             String finalI = String.valueOf(i);
-            BuildingFloorPo buildingFloorPo=buildingFloorPos==null?null: buildingFloorPos.stream().filter(t-> Objects.equals(t.getFloorName(), finalI)).findFirst().orElse(null);
-            if(buildingFloorPo==null){
+            BuildingFloorPo buildingFloorPo = buildingFloorPos == null ? null : buildingFloorPos.stream().filter(t -> Objects.equals(t.getFloorName(), finalI)).findFirst().orElse(null);
+            if (buildingFloorPo == null) {
                 num++;
             }
         }
-        if(num+buildingFloorPosCount>totalFloors) {
+        if (num + buildingFloorPosCount > totalFloors) {
             throw new RuntimeException(ResultCode.BuildingFloorTotalFloorsLimit.getCode().toString());
         }
 
@@ -250,9 +252,9 @@ public class BuildingFloorService {
                     throw new RuntimeException(throwable);
                 }
             });
-
-            if(building.getTotalFloors()!=null && floorPos.size()>=building.getTotalFloors())
-            {
+            //去掉地下室楼层
+            int floorSize = floorPos.stream().filter(x -> Integer.parseInt(x.searchFloor) >= 0).collect(Collectors.toList()).size();
+            if (building.getTotalFloors() != null && floorSize >= building.getTotalFloors()) {
                 throw new RuntimeException(ResultCode.BuildingFloorTotalFloorsLimit.getCode().toString());
             }
         }
