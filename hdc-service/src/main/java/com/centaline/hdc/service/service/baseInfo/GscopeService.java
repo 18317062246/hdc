@@ -156,8 +156,8 @@ public class GscopeService {
      * 通过坐标获取所属板块/行政区
      */
     public GscopePo getGscopeByLatLong(GetGscopeByLatLongRequest request) {
-        if (request.latitudes == null || request.latitudes.equals(BigDecimal.ZERO) ||
-                request.longitudes == null || request.longitudes.equals(BigDecimal.ZERO)
+        if (request.latitudes == null ||
+                request.longitudes == null
         ) {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }

@@ -274,7 +274,7 @@
 
                         <div class="main-content-down">
                             <span>端口房源对应名称</span>
-                            <a class="searchVillage" href="/hdc/estateframe/village/search" target="_blank">查询磐石小区</a>
+                            <jsp:include page="${cityShortEname}/manageedit/part5.jsp"/>
                             <hr>
                             <div id="portConfigurationHtml" class="layui-inline marginLeftTop">
 <%--                                <div class="layui-inline marginRight">

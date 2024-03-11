@@ -216,28 +216,41 @@ var latitudesOnkeyup=function (e) {
 }
 
 var change=function () {
-    latitudes=$('#latitudes').val().trim();
-    longitudes=$('#longitudes').val().trim();
-    if(latitudes.length>0&&longitudes.length>0){
-        queryBusinessZoneByLatLong(longitudes,latitudes,function (data1) {
-            queryGscopeByLatLong(longitudes,latitudes,function (data2) {
+    latitudes = $('#latitudes').val().trim();
+    longitudes = $('#longitudes').val().trim();
+    if (latitudes.length > 0 && longitudes.length > 0) {
+
+        var latreg = /^(\-|\+)?([0-8]?\d{1}\.\d{0,6}|90\.0{0,6}|[0-8]?\d{1}|90)$/;
+        if(!latreg.test(latitudes)){
+            console.log("纬度整数部分为0-90,小数部分为0到6位!");
+            return
+        }
+
+        var longrg = /^(\-|\+)?(((\d|[1-9]\d|1[0-7]\d|0{1,3})\.\d{0,6})|(\d|[1-9]\d|1[0-7]\d|0{1,3})|180\.0{0,6}|180)$/;
+        if(!longrg.test(longitudes)){
+            console.log("经度整数部分为0-180,小数部分为0到6位!");
+            return
+        }
+
+
+        queryBusinessZoneByLatLong(longitudes, latitudes, function (data1) {
+            queryGscopeByLatLong(longitudes, latitudes, function (data2) {
                 let result
-                let cityID=$('#cityID').attr('value');
-                if(data2.result!=null){
-                    data2.result.cityID=cityID;
-                    result=data2.result
+                let cityID = $('#cityID').attr('value');
+                if (data2.result != null) {
+                    data2.result.cityID = cityID;
+                    result = data2.result
                 }
-                if(data1.result!=null){
-                    result.businessDistrictID=data1.result.businessDistrictID
-                    result.zoneID=data1.result.zoneID
+                if (data1.result != null) {
+                    result.businessDistrictID = data1.result.businessDistrictID
+                    result.zoneID = data1.result.zoneID
                 }
-                if(result!=null){
-                    if(locationSelect2.tempCityID !== cityID){
-                        locationSelect2.bindCity(false,null,true,function () {
+                if (result != null) {
+                    if (locationSelect2.tempCityID !== cityID) {
+                        locationSelect2.bindCity(false, null, true, function () {
                             locationSelect2.renderSkip(result)
                         });
-                    }
-                    else{
+                    } else {
                         locationSelect2.renderSkip(result)
                     }
 
