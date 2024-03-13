@@ -23,4 +23,7 @@ public class AppConfig {
     private String loginUrl;
     @Value("${hdc.remove.cookieName}")
     private String cookieName;
+
+    @Value("${business.sensitive}")
+    private String sensitive;
 }
