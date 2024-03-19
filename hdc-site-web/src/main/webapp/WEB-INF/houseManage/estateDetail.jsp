@@ -344,6 +344,7 @@
                                             <el-col :span="20">
                                                 <el-form-item label="楼盘概况:">
                                                     <el-input
+                                                            @input="handleInput(1)"
                                                             type="textarea"
                                                             :rows="4"
                                                             maxlength="200"
@@ -358,6 +359,7 @@
                                             <el-col :span="20">
                                                 <el-form-item label="周边配套:">
                                                     <el-input
+                                                            @input="handleInput(2)"
                                                             type="textarea"
                                                             :rows="4"
                                                             maxlength="200"
@@ -1650,10 +1652,14 @@
                         {required: true, message: '土地用途为必填项', trigger: 'change'}
                     ]
                 },
+
+                badwords:'${sensitive}',
+                badwordsList:[],
             }
         },
 
         mounted() {
+            this.badwordsList = this.badwords.split(",")
             this.getEstateById();
             // 楼盘图片小区图id
             searchEnumByEnumName('EstateImgType').then(res=>{
@@ -1715,6 +1721,32 @@
         },
 
         methods: {
+            handleInput(index) {
+                console.log(this.badwordsList)
+                let filteredInput = ''
+                if (index === 1) {
+                    console.log(this.estateFrom.estateDESC)
+                    filteredInput = this.estateFrom.estateDESC
+                } else {
+                    console.log(this.estateFrom.aroundDESC)
+                    filteredInput = this.estateFrom.aroundDESC
+                }
+
+                for (let i = 0; i < this.badwordsList.length; i++) {
+                    const sensitiveWord = this.badwordsList[i]
+                    const regex = new RegExp(sensitiveWord, 'gi')
+                    filteredInput = filteredInput.replace(
+                        regex,
+                        '*'.repeat(sensitiveWord.length)
+                    )
+                }
+                if (index === 1) {
+                    this.estateFrom.estateDESC = filteredInput
+                } else {
+                    this.estateFrom.aroundDESC = filteredInput
+                }
+
+            },
             cancelEditEstate(type) {
                 switch (type) {
                     case 1:

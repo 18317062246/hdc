@@ -119,6 +119,7 @@ public class EstateController {
         }
         String inCentaSpace = request.getParameter("inCentaSpace");
         model.addAttribute("inCentaSpace", inCentaSpace);
+        model.addAttribute("sensitive", appConfig.getSensitive());
         return "houseManage/estateDetail";
     }
 
