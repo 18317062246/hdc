@@ -1659,7 +1659,7 @@
         },
 
         mounted() {
-            this.badwordsList = this.badwords.split(",")
+            this.badwordsList =this.badwords==''?[]: this.badwords.split(",")
             this.getEstateById();
             // 楼盘图片小区图id
             searchEnumByEnumName('EstateImgType').then(res=>{
@@ -1723,28 +1723,6 @@
         methods: {
             handleInput(index) {
                 console.log(this.badwordsList)
-                let filteredInput = ''
-                if (index === 1) {
-                    console.log(this.estateFrom.estateDESC)
-                    filteredInput = this.estateFrom.estateDESC
-                } else {
-                    console.log(this.estateFrom.aroundDESC)
-                    filteredInput = this.estateFrom.aroundDESC
-                }
-
-                for (let i = 0; i < this.badwordsList.length; i++) {
-                    const sensitiveWord = this.badwordsList[i]
-                    const regex = new RegExp(sensitiveWord, 'gi')
-                    filteredInput = filteredInput.replace(
-                        regex,
-                        '*'.repeat(sensitiveWord.length)
-                    )
-                }
-                if (index === 1) {
-                    this.estateFrom.estateDESC = filteredInput
-                } else {
-                    this.estateFrom.aroundDESC = filteredInput
-                }
 
             },
             cancelEditEstate(type) {
@@ -1794,6 +1772,23 @@
                 }
             },
             saveEstateGKXX(model) {
+                let str = ''
+                let filteredInput1 =this.estateFrom.estateDESC
+                let filteredInput2 =this.estateFrom.aroundDESC
+                for (let i = 0; i < this.badwordsList.length; i++) {
+                    const sensitiveWord = this.badwordsList[i]
+                    if (filteredInput1.includes(sensitiveWord)) {
+                        str += sensitiveWord + ' '
+                    }
+                    else if (filteredInput2.includes(sensitiveWord)) {
+                        str += sensitiveWord + ' '
+                    }
+                }
+                if(str!=='') {
+                    this.$message.error('楼盘概况和周边配套不能使用敏感词：' + str);
+                    return
+                }
+
                 this.$refs.estateGkxxFromRef.validate((valid) => {
                     if (valid) {
                         this.isGKXXDisabled = true;
