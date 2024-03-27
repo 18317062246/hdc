@@ -40,6 +40,10 @@ public interface IBuildingFloorDubboService {
      * 批量新增栋座楼层 按起始楼层来
      */
     DataResult<Boolean> batchGenerateBuildingFloor(BatchGenerateBuildingFloorRequest request);
+    /**
+     * 批量修改栋座楼层基本信息
+     */
+    DataResult<Boolean> batchGenerateBuildingFloorBase(BatchGenerateBuildingFloorBaseRequest request);
 
     /**
      * 新增栋座楼层

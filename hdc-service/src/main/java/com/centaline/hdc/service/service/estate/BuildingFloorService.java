@@ -9,12 +9,13 @@ import com.centaline.hdc.entity.enums.OpertionTypeEnum;
 import com.centaline.hdc.entity.po.building.BuildingFloorPo;
 import com.centaline.hdc.entity.po.building.BuildingMappingFloor;
 import com.centaline.hdc.entity.po.building.BuildingPo;
+import com.centaline.hdc.entity.po.building.GenerateBuildingFloorPo;
 import com.centaline.hdc.service.dao.estate.BuildingDao;
 import com.centaline.hdc.service.dao.estate.BuildingFloorDao;
 import com.centaline.hdc.service.utils.CompareUtils.CompareUtils;
-import com.centaline.hdc.service.dao.estate.*;
 import com.centaline.hdc.service.service.baseInfo.OperationLogService;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
@@ -206,6 +207,48 @@ public class BuildingFloorService {
                 String.format("批量新增栋座楼层:栋座ID %s 开始楼层 %s 结束楼层 %s", request.getModel().getBuildingID(), request.getModel().getStartFloor(), request.getModel().getTotalFloors()));
         return true;
     }
+
+    public Boolean batchUpdateBuildingFloorBase(BatchGenerateBuildingFloorBaseRequest request) {
+        if (CollectionUtils.isEmpty(request.getUpdateFloorIds()) || request.getBuildingID() == null) {
+            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
+        }
+        List<BuildingFloorPo> updateList = new ArrayList<>();
+        List<BuildingFloorPo> floorPos = buildingFloorDao.getByBuildingId(request.getBuildingID());
+        if (!CollectionUtils.isEmpty(floorPos)) {
+            floorPos.forEach(x -> {
+                request.getUpdateFloorIds().forEach(y -> {
+                    if (x.getFloorID().equals(y)) {
+                        updateList.add(x);
+                    }
+                });
+            });
+        }
+        if (CollectionUtils.isEmpty(updateList)) {
+            throw new RuntimeException(ResultCode.BuildingFloorNotExists.getCode().toString());
+        }
+        List<Long> updateFloorIds = updateList.stream().map(BuildingFloorPo::getFloorID).collect(Collectors.toList());
+        List<String> logEditList = new ArrayList<>();
+
+        BuildingPo buildingPo = buildingDao.getById(request.getBuildingID());
+        // 忽略比较的字段
+        List<String> ignoreCompareFields = Arrays.asList("floorName");
+        updateList.forEach(x -> {
+            BuildingFloorPo floorPo = new BuildingFloorPo();
+            BeanUtils.copyProperties(request, floorPo);
+            String compareLog = compareUtils.compare(floorPo, x, ignoreCompareFields);
+            String logDetail = String.format("修改栋座楼层%s-%s：<br/>%s",
+                    buildingPo.getBuildingName(), x.getFloorName(), compareLog);
+            logEditList.add(logDetail);
+        });
+        GenerateBuildingFloorPo floorPo = new GenerateBuildingFloorPo();
+        BeanUtils.copyProperties(request, floorPo);
+        buildingFloorDao.batchUpdateBuildingFloorBase(buildingPo.getBuildingID(), updateFloorIds, floorPo);
+        if (logEditList.size() > 0) {
+            operationLogService.batchInsert(FunctionModuleEnum.EstateFrame, OperationItemEnum.BuildingFloor, OpertionTypeEnum.Change, logEditList);
+        }
+        return true;
+    }
+
     /**
      * 批量新增栋座楼层 按起始楼层来
      */

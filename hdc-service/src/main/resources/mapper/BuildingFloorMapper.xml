@@ -197,7 +197,45 @@
         @FloorName=#{floorName},
         <include refid="spParams" />
     </select>
-
+    <select id="batchUpdateBuildingFloorBase" resultType="java.lang.Integer">
+        UPDATE [dbo].[EST_BuildingFloor] SET
+        <if test="t.elevatorNumber!=null">
+            ElevatorNumber=#{t.elevatorNumber},
+        </if>
+        <if test="t.elevatorRoomNumber!=null">
+            ElevatorRoomNumber=#{t.elevatorRoomNumber},
+        </if>
+        <if test="t.propertyManagementFeeDesc!=null">
+            PropertyManagementFeeDesc=#{t.propertyManagementFeeDesc},
+        </if>
+        <if test="t.floorHight!=null">
+            FloorHight=#{t.floorHight},
+        </if>
+        <if test="t.propertyRightYears!=null">
+            PropertyRightYears=#{t.propertyRightYears},
+        </if>
+        <if test="t.waterType!=null">
+            WaterType=#{t.waterType},
+        </if>
+        <if test="t.electricityType!=null">
+            ElectricityType=#{t.electricityType},
+        </if>
+        <if test="t.airConditioningOpenTime!=null">
+            AirConditioningOpenTime=#{t.airConditioningOpenTime},
+        </if>
+        <if test="t.airFeeDesc!=null">
+            AirFeeDesc=#{t.airFeeDesc},
+        </if>
+        <if test="t.airFeeType!=null">
+            AirFeeType=#{t.airFeeType},
+        </if>
+        FloorID=FloorID
+        WHERE  [FloorID] IN
+        <foreach item="item" collection="floorIds" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+        AND [BuildingID] = #{buildingID}
+    </select>
     <select id="updateBatchByIds"  resultType="java.lang.Integer">
         DECLARE @IDs [dbo].[TYPE_TABLE_intID]
         insert into @IDs values
