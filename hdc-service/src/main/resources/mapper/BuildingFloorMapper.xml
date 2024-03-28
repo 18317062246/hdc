@@ -229,7 +229,9 @@
         <if test="t.airFeeType!=null and t.airFeeType!=0 ">
             AirFeeType=#{t.airFeeType},
         </if>
-        FloorID=FloorID
+        [UpdateTime]=GETDATE(),
+        UpdateUserNo=#{t.updateUserNo},
+        UpdateUserName=#{t.updateUserName}
         WHERE  [FloorID] IN
         <foreach item="item" collection="floorIds" open="(" close=")" separator=",">
             #{item}

@@ -231,7 +231,7 @@ public class BuildingFloorService {
 
         BuildingPo buildingPo = buildingDao.getById(request.getBuildingID());
         // 忽略比较的字段
-        List<String> ignoreCompareFields = Arrays.asList("floorName");
+        List<String> ignoreCompareFields = Arrays.asList("floorName","estateBusinessType","noPublic","isOnlyRent","roomNoRule","propertyUsage");
         updateList.forEach(x -> {
             BuildingFloorPo floorPo = new BuildingFloorPo();
             BeanUtils.copyProperties(request, floorPo);
