@@ -131,7 +131,7 @@
                                              :disabled="isEstateFromGKXXDisabled"
                                              ref="estateGkxxFromRef"
                                              label-width="auto">
-                                        <el-row :gutter="20">
+                                        <el-row v-show="!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit']" :gutter="20">
                                             <el-col :span="6">
                                                 <el-form-item prop="architectureType" :show-message="false">
                                                     <span slot="label">
@@ -174,7 +174,7 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row :gutter="20">
+                                        <el-row v-show="!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit']"  :gutter="20">
                                             <el-col :span="6">
                                                 <el-form-item prop="propertyRightYears" :show-message="false">
                                                      <span slot="label">
@@ -217,7 +217,7 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row :gutter="20">
+                                        <el-row v-show="!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit']"  :gutter="20">
                                             <el-col :span="6">
                                                 <el-form-item label="房企名称:">
                                                     <el-input v-model="estateFrom.developer" placeholder="请输入内容"></el-input>
@@ -250,7 +250,7 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row :gutter="20">
+                                        <el-row v-show="!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit']"  :gutter="20">
                                             <el-col :span="6">
                                                 <el-form-item prop="propertyCompany" :show-message="false">
                                                     <span slot="label">
@@ -280,7 +280,7 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row :gutter="20">
+                                        <el-row v-show="!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit']"  :gutter="20">
                                             <el-col :span="6">
                                                 <el-form-item label="供暖类型:">
                                                     <el-select v-model="estateFrom.heatingType" clearable placeholder="请选择">
@@ -328,8 +328,8 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row>
-                                            <el-col :span="10">
+                                        <el-row v-show="!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit']"  :gutter="20">
+                                            <el-col :span="12">
                                                 <el-form-item label="产证地址:">
                                                     <el-input
                                                             type="textarea"
@@ -339,8 +339,27 @@
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
+                                            <el-col :span="6">
+                                                <el-form-item prop="electricityType" :show-message="false">
+                                                    <span slot="label">
+                                                        规划栋座数<%--<span style="color: red;">(必填):</span>--%>
+                                                    </span>
+                                                    <el-input type="number" min="0" v-model="estateFrom.buildingNumber" placeholder="请输入内容"></el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="6">
+                                                <el-form-item prop="electricityType" :show-message="false">
+                                                    <span slot="label">
+                                                        规划总户数<%--<span style="color: red;">(必填):</span>--%>
+                                                    </span>
+                                                    <el-input type="number" min="0" v-model="estateFrom.propertyNumber" placeholder="请输入
+                                                    内容"></el-input>
+                                                </el-form-item>
+                                            </el-col>
                                         </el-row>
-                                        <el-row>
+
+
+                                        <el-row v-show="(!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit'])||verifyPermissions['hdc.estate.manager.overview.edit']">
                                             <el-col :span="20">
                                                 <el-form-item label="楼盘概况:">
                                                     <el-input
@@ -355,7 +374,7 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row>
+                                        <el-row v-show="(!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit'])||verifyPermissions['hdc.estate.manager.assorted.edit']">
                                             <el-col :span="20">
                                                 <el-form-item label="周边配套:">
                                                     <el-input
@@ -1002,8 +1021,124 @@
                                 <el-button type="danger" @click="updateBuilding(buildingForm)">确定</el-button>
                             </div>
                         </el-dialog>
+
+                        <el-dialog :close-on-click-modal="false" title="批量编辑" :visible.sync="buildingFloorBatchUpdateVisible">
+                            <el-form :model="buildingFloorBatchUpdateForm" ref="buildingFloorBatchUpdateForm" :label-width="formLabelWidth" >
+
+
+
+                                <el-row type="flex">
+                                    <el-col>
+                                        <el-form-item label="产权年限">
+                                            <el-select v-model="buildingFloorBatchUpdateForm.propertyRightYears" clearable placeholder="请选择">
+                                                <el-option label=10 value=10></el-option>
+                                                <el-option label=15 value=15></el-option>
+                                                <el-option label=20 value=20></el-option>
+                                                <el-option label=40 value=40></el-option>
+                                                <el-option label=50 value=50></el-option>
+                                                <el-option label=70 value=70></el-option>
+                                            </el-select>
+                                        </el-form-item>
+                                    </el-col>
+                                    <el-col>
+                                        <el-form-item label="层高:">
+                                            <el-input type="number" min="0" v-model="buildingFloorBatchUpdateForm.floorHight">
+                                                <template slot="append">米</template>
+                                            </el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row type="flex">
+                                    <el-col>
+                                        <el-form-item label="用水类型">
+                                            <el-select v-model="buildingFloorBatchUpdateForm.waterType" placeholder="请选择">
+                                                <el-option label="民水" value="民水"></el-option>
+                                                <el-option label="商水" value="商水"></el-option>
+                                            </el-select>
+                                        </el-form-item>
+                                    </el-col>
+                                    <el-col>
+                                        <el-form-item label="用电类型">
+                                            <el-select v-model="buildingFloorBatchUpdateForm.electricityType" placeholder="请选择">
+                                                <el-option label="民电" value="民电"></el-option>
+                                                <el-option label="商电" value="商电"></el-option>
+                                            </el-select>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row type="flex">
+                                    <el-col>
+                                        <el-form-item label="管理费:">
+                                            <el-input type="number" min="0" v-model="buildingFloorBatchUpdateForm.propertyManagementFeeDesc">
+                                                <template slot="append">元/m²/月</template>
+                                            </el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                    <el-col>
+                                        <el-form-item label="梯户数">
+                                            <el-input onkeyup="value=value.replace(/\D|^0/g,'')"
+                                                      v-model="buildingFloorBatchUpdateForm.elevatorNumber"
+                                                      style="width: 110px;">
+                                                <template slot="append">梯</template>
+                                            </el-input>
+                                            <el-input onkeyup="value=value.replace(/\D|^0/g,'')"
+                                                      v-model="buildingFloorBatchUpdateForm.elevatorRoomNumber"
+                                                      style="width: 110px;">
+                                                <template slot="append">户</template>
+                                            </el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row type="flex">
+                                    <el-col>
+                                        <el-form-item label="空调开放时间">
+                                            <el-input v-model="buildingFloorBatchUpdateForm.airConditioningOpenTime"></el-input>
+                                        </el-form-item>
+                                    </el-col>
+                                    <el-col>
+                                        <el-form-item label="空调加班费">
+                                            <div style="display: flex">
+                                                <el-select v-model="buildingFloorBatchUpdateForm.airFeeType" clearable placeholder="请选择" style="width: 40%;margin-right: 5px">
+                                                    <el-option
+                                                            v-for="item in airFeeTypeOptions"
+                                                            :key="item.itemID"
+                                                            :label="item.itemName"
+                                                            :value="item.itemID">
+                                                    </el-option>
+                                                </el-select>
+                                                <el-input type="number" min="0" v-model="buildingFloorBatchUpdateForm.airFeeDesc" style="width: 60%">
+                                                    <template slot="append">元/度</template>
+                                                </el-input>
+                                            </div>
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                            </el-form>
+                            <div slot="footer" style="text-align: center">
+                                <el-button @click="buildingFloorBatchUpdateVisible = false">取消</el-button>
+                                <el-button type="danger" @click="batchGenerateBuildingFloorBase(buildingFloorBatchUpdateForm)">确定</el-button>
+                            </div>
+                        </el-dialog>
                         <el-dialog :close-on-click-modal="false" :title="buildingForm.buildingName" :visible.sync="buildingDetailInfoVisible" width="70%">
-                            <el-table fit :data="tableBuildingDetailData" stripe style="width: 100%" size="mini">
+                            <el-button   type="primary" size="mini" @click="buildingFloorBatchUpdateVisible=true">批量编辑</el-button>
+                            <el-table ref="tableBuildingDetailData" fit :data="tableBuildingDetailData" stripe style="width: 100%" size="mini">
+                                <el-table-column type="selection" width="55"></el-table-column>
                                 <el-table-column prop="floorName" label="楼层"></el-table-column>
                                 <el-table-column prop="propertyUsageStr" label="物业用途"></el-table-column>
                                 <el-table-column prop="floorDESC" label="描述"></el-table-column>
@@ -1188,6 +1323,7 @@
                 buildingInfoVisible: false,
                 buildingDetailInfoVisible: false,
                 buildingFloorInfoVisible: false,
+                buildingFloorBatchUpdateVisible: false,
                 estateSchoolVisible: false,
                 currentPage: 1,  // 当前页码
                 pageSize: 5,  // 每页显示的行数
@@ -1399,6 +1535,8 @@
                 estateSchools: [],
                 propertyRights: [],
                 estateFrom: {
+                    buildingNumber:'',
+                    propertyNumber:'',
                     estateID: '',
                     estateName: '',
                     architectureType: '',
@@ -1552,6 +1690,29 @@
                     waterType: ''
                 },
                 buildingFloorForm: {
+                    floorID: '',
+                    buildingID: '',
+                    floorName: '',
+                    noPublic: '',
+                    isOnlyRent: '',
+                    propertyUsage: '',
+                    roomNoRule: '',
+                    floorArea: '',
+                    airFeeType: '',
+                    floorDESC: '',
+                    propertyRightYears: '',
+                    estateBusinessType: '',
+                    floorHight: '',
+                    mappingFloorID: '',
+                    waterType: '',
+                    electricityType: '',
+                    propertyManagementFeeDesc: '',
+                    elevatorNumber: '',
+                    elevatorRoomNumber: '',
+                    airConditioningOpenTime: '',
+                    airFeeDesc: ''
+                },
+                buildingFloorBatchUpdateForm: {
                     floorID: '',
                     buildingID: '',
                     floorName: '',
@@ -2466,6 +2627,73 @@
                                     duration: 800,
                                     onClose:()=> {
                                         this.searchBuildingFloor(formName.buildingID, this.buildingForm.buildingName);
+                                    }
+                                });
+                            } else {
+                                this.$message({
+                                    type: 'error',
+                                    message: response.data.message
+                                });
+                            }
+                        }
+                    ).catch(
+                        response => {
+                            this.$message.error('请求失败');
+                        }
+                    )
+                })
+            },
+
+            batchGenerateBuildingFloorBase:function (formName) {
+                let selection=this.$refs.tableBuildingDetailData.selection
+                if (selection.length < 1) {
+                    this.$message({
+                        type: 'error',
+                        message: '必须勾选至少一个'
+                    });
+                    return;
+                }
+
+                let updateFloorIds= selection.map(function(item){
+                    return item.floorID
+                })
+                let buildingID=selection[0].buildingID
+                console.log(selection,updateFloorIds,buildingID)
+
+                let datas = {
+                    model: {
+                        buildingID: buildingID,
+                        updateFloorIds: updateFloorIds,
+                        elevatorNumber: formName.elevatorNumber,
+                        elevatorRoomNumber: formName.elevatorRoomNumber,
+                        propertyManagementFeeDesc: formName.propertyManagementFeeDesc,
+                        floorHight: formName.floorHight,
+                        propertyRightYears: formName.propertyRightYears,
+                        waterType: formName.waterType,
+                        electricityType: formName.electricityType,
+                        airConditioningOpenTime: formName.airConditioningOpenTime,
+                        airFeeDesc: formName.airFeeDesc,
+                        airFeeType: formName.airFeeType,
+                    }
+                }
+                this.$confirm('确定要修改当前信息吗?', '提示', {
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
+                }).then(() => {
+                    this.buildingFloorInfoVisible = false;
+                    const url = '/floor/detail/batch/generatebase';
+                    axios.post(url, datas.model).then(
+                        response => {
+                            const result = response.data.result;
+                            if (result == 1) {
+                                this.$message({
+                                    type: 'success',
+                                    message: '修改成功!',
+                                    duration: 800,
+                                    onClose:()=> {
+                                        this.searchBuildingFloor(buildingID, this.buildingForm.buildingName);
+                                        this.buildingFloorBatchUpdateVisible=false
                                     }
                                 });
                             } else {
