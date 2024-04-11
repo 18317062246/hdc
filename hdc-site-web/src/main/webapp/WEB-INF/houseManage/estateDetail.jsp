@@ -1135,7 +1135,7 @@
                             </div>
                         </el-dialog>
                         <el-dialog :close-on-click-modal="false" :title="buildingForm.buildingName" :visible.sync="buildingDetailInfoVisible" width="70%">
-                            <el-button   type="primary" size="mini" @click="buildingFloorBatchUpdateVisible=true">批量编辑</el-button>
+                            <el-button   type="primary" size="mini" @click="clickBatchGenerateBuildingFloorBase">批量编辑</el-button>
                             <el-table ref="tableBuildingDetailData" fit :data="tableBuildingDetailData" stripe style="width: 100%" size="mini">
                                 <el-table-column type="selection" width="55"></el-table-column>
                                 <el-table-column prop="floorName" label="楼层"></el-table-column>
@@ -2649,12 +2649,24 @@
                 })
             },
 
+            clickBatchGenerateBuildingFloorBase:function (formName) {
+                let selection=this.$refs.tableBuildingDetailData.selection
+                if (selection.length < 1) {
+                    this.$message({
+                        type: 'error',
+                        message: '请选择数据(最少勾选一条数据)!'
+                    });
+                    return;
+                }
+                this.buildingFloorBatchUpdateVisible=true
+            },
+
             batchGenerateBuildingFloorBase:function (formName) {
                 let selection=this.$refs.tableBuildingDetailData.selection
                 if (selection.length < 1) {
                     this.$message({
                         type: 'error',
-                        message: '必须勾选至少一个'
+                        message: '请选择数据(最少勾选一条数据)!'
                     });
                     return;
                 }
