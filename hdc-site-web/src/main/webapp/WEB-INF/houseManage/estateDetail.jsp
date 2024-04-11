@@ -340,20 +340,19 @@
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="6">
-                                                <el-form-item prop="electricityType" :show-message="false">
+                                                <el-form-item prop="buildingNumber"  >
                                                     <span slot="label">
                                                         规划栋座数<%--<span style="color: red;">(必填):</span>--%>
                                                     </span>
-                                                    <el-input type="number" min="0" v-model="estateFrom.buildingNumber" placeholder="请输入内容"></el-input>
+                                                    <el-input type="number"  v-model="estateFrom.buildingNumber" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="6">
-                                                <el-form-item prop="electricityType" :show-message="false">
+                                                <el-form-item  prop="propertyNumber" >
                                                     <span slot="label">
                                                         规划总户数<%--<span style="color: red;">(必填):</span>--%>
                                                     </span>
-                                                    <el-input type="number" min="0" v-model="estateFrom.propertyNumber" placeholder="请输入
-                                                    内容"></el-input>
+                                                    <el-input type="number" min="0"  v-model="estateFrom.propertyNumber" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
@@ -1767,14 +1766,14 @@
                 gkxxCheck: {
                     latitudes: [
                         {
-                            pattern:  new RegExp(/^[+]?((0|[1-8]?[0-9]?)(([.][0-9]{1,6})?)|90(([.][0]{1,6})?))$/,'g'),
+                            pattern: new RegExp(/^[+]?((0|[1-8]?[0-9]?)(([.][0-9]{1,6})?)|90(([.][0]{1,6})?))$/, 'g'),
                             message: "请输入正确的纬度",
                             trigger: "blur"
                         }
                     ],
                     longitudes: [
                         {
-                            pattern: new RegExp(/^[+]?(((\d|[1-9]\d|1[0-7]\d|0{1,3})\.\d{0,6})|(\d|[1-9]\d|1[0-7]\d|0{1,3})|180\.0{0,6}|180)$/,'g'),
+                            pattern: new RegExp(/^[+]?(((\d|[1-9]\d|1[0-7]\d|0{1,3})\.\d{0,6})|(\d|[1-9]\d|1[0-7]\d|0{1,3})|180\.0{0,6}|180)$/, 'g'),
                             message: "请输入正确的经度",
                             trigger: "blur"
                         }
@@ -1805,6 +1804,12 @@
                     ],
                     electricityType: [
                         {required: true, message: '用电类型为必填项', trigger: 'change'}
+                    ],
+                    buildingNumber: [
+                        {required: true, message: '最小值1，最大值99999', trigger: 'blur', pattern: /(^[1-9]\d{0,4}$)/ }
+                    ],
+                    propertyNumber: [
+                        {required: true, message: '最小值1，最大值99999', trigger: 'blur', pattern: /(^[1-9]\d{0,4}$)/ }
                     ]
                 },
 
