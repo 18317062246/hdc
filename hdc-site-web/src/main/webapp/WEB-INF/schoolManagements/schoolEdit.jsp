@@ -558,9 +558,10 @@
                     response => {
                         let data = response.data;
                         if (data.resultNo == 0) {
-
                             append_image(data.result.fileUrl);
                             this.$forceUpdate()
+                        } else {
+                            this.$message.error(data.message);
                         }
                     }
                 ).catch(
