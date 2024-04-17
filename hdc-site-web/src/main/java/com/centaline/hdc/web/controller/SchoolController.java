@@ -280,7 +280,7 @@ public class SchoolController {
         {
             fileName = "template/schoolOutTemplate_sh.xlsx";
         }
-        ClassPathResource file = new ClassPathResource("template/schoolOutTemplate.xlsx");
+        ClassPathResource file = new ClassPathResource(fileName);
         InputStream inputStream = file.getInputStream();
         //创建工作薄
         Workbook workbook = new XSSFWorkbook(inputStream);
