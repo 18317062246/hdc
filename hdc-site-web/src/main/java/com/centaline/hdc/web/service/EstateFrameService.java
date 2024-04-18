@@ -178,7 +178,7 @@ public class EstateFrameService {
                 result = estateDubboService.addEstate(request);
             }
             if (result.getResultNo() == 0) {
-                if (estatePo.getParentEstateID() != null) {
+                if (estatePo.getParentEstateID() != null&&estatePo.getParentEstateID() !=0) {
                     GetEstateByIdRequest getEstateByIdRequest = new GetEstateByIdRequest();
                     getEstateByIdRequest.setEstateId(estatePo.getParentEstateID());
                     DataResult<EstatePo> bigEstatePoDataResult = estateDubboService.getEstateById(getEstateByIdRequest);

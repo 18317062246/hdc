@@ -252,7 +252,7 @@ var renderCommunityDetail = function (data) {
     $("#completeYear").val(data.result.completeYear);
 
     $("#landNumber").val(data.result.landNumber);
-    locationSelect2.renderSkip(data.result)
+    locationSelect2.render(data.result)
     //locationSelect.render(data.result)
 
     bindPropertyUsageValue($(".propertyUsage"),data);

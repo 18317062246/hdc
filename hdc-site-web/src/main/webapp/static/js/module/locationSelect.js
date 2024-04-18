@@ -631,24 +631,33 @@ function LocationSelect2(isListPage) {
             this.tempOfficeDistrictID="";
         }
         if (obj === this.districtIDStr) {
-            gscopeID.value = "";
-            $("#"+this.gscopeIDStr+" option:gt(0)").remove();
+            if(gscopeID!=null){
+                gscopeID.value = "";
+                $("#"+this.gscopeIDStr+" option:gt(0)").remove();
+            }
             this.tempDistrictID = "";
         }
         if (obj === this.webDistrictIDStr) {
-            zoneID.value = "";
-            $("#"+this.zoneIDStr+" option:gt(0)").remove();
+            if(zoneID!=null){
+                zoneID.value = "";
+                $("#"+this.zoneIDStr+" option:gt(0)").remove();
+            }
             this.tempWebDistrictID = "";
         }
         if(obj===this.shopDistrictIDStr){
             console.log('jkjkjkjkjkjkjkj',shopZoneID)
-            shopZoneID.value = "";
-            $("#"+this.shopZoneIDStr+" option:gt(0)").remove();
+            if(shopZoneID!=null){
+                shopZoneID.value = "";
+                $("#"+this.shopZoneIDStr+" option:gt(0)").remove();
+            }
             this.tempShopDistrictID = "";
         }
         if(obj === this.officeDistrictIDStr){
-            officeZoneID.value = "";
-            $("#"+this.officeZoneIDStr+" option:gt(0)").remove();
+            if(officeZoneID!=null){
+                officeZoneID.value = "";
+                $("#"+this.officeZoneIDStr+" option:gt(0)").remove();
+            }
+
             this.tempOfficeDistrictID = "";
         }
 
@@ -698,7 +707,7 @@ function LocationSelect2(isListPage) {
     }
 
     this.render= function (dataResult) {
-        console.log("ssdadsadsadsa",dataResult)
+        console.log("renderrender",dataResult)
         let cityID=intToString(dataResult.cityID);
         let districtID=intToString(dataResult.districtID)
         let webDistrictID=intToString(dataResult.webDistrictID)
@@ -742,6 +751,7 @@ function LocationSelect2(isListPage) {
     }
 
     this.renderSkip= function (dataResult) {
+        console.log("renderSkiprenderSkip",dataResult)
         let cityID=intToString(dataResult.cityID);
         let districtID=intToString(dataResult.districtID)
         let webDistrictID=intToString(!dataResult.webDistrictID?dataResult.businessDistrictID:dataResult.webDistrictID)
