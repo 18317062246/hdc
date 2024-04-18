@@ -221,13 +221,18 @@ public class SchoolController {
         //学校等级
         Integer schoolGrade = schoolPo.getSchoolGrade() == null ? 0 : schoolPo.getSchoolGrade();
         schoolPo.setSchoolGrade(schoolGrade);
-        schoolPo.setSchoolInfo(schoolPo.getSchoolInfo().replace("\r","\\r"));
-        schoolPo.setSchoolInfo(schoolPo.getSchoolInfo().replace("\n","\\n"));
+        if (schoolPo.getSchoolInfo() != null) {
+            schoolPo.setSchoolInfo(schoolPo.getSchoolInfo().replace("\r", "\\r"));
+            schoolPo.setSchoolInfo(schoolPo.getSchoolInfo().replace("\n", "\\n"));
+        } else {
+            schoolPo.setSchoolInfo("");
+            schoolPo.setSchoolInfo("");
+        }
         output.addAttribute("data", schoolPo);
         GetSchoolImageBySchoolIdRequest getSchoolImageBySchoolIdRequest = new GetSchoolImageBySchoolIdRequest();
         getSchoolImageBySchoolIdRequest.setSchoolID(request.getSchoolId());
-        output.addAttribute("imgs",schoolDubboService.getSchoolImageBySchoolId(getSchoolImageBySchoolIdRequest).getResult());
-        output.addAttribute("cityID",appConfig.getCityInfoId());
+        output.addAttribute("imgs", schoolDubboService.getSchoolImageBySchoolId(getSchoolImageBySchoolIdRequest).getResult());
+        output.addAttribute("cityID", appConfig.getCityInfoId());
         return "schoolManagements/schoolEdit";
     }
 
@@ -269,6 +274,12 @@ public class SchoolController {
     @GetMapping("outSchoolExcel")
     @ResponseBody
     public void outSchoolExcel(HttpServletResponse response,SearchSchoolRequest request) throws IOException {
+        //获取要下载的模板名称
+        String fileName = "template/schoolOutTemplate.xlsx";
+        if(appConfig.isShangHai())
+        {
+            fileName = "template/schoolOutTemplate_sh.xlsx";
+        }
         ClassPathResource file = new ClassPathResource("template/schoolOutTemplate.xlsx");
         InputStream inputStream = file.getInputStream();
         //创建工作薄
@@ -362,6 +373,10 @@ public class SchoolController {
         try {
             //获取要下载的模板名称
             String fileName = "schoolTemplate.xlsx";
+            if(appConfig.isShangHai())
+            {
+                fileName = "schoolTemplate_sh.xlsx";
+            }
             //设置要下载的文件的名称
             res.setHeader("Content-disposition", "attachment;fileName=" + fileName);
             //通知客服文件的MIME类型
