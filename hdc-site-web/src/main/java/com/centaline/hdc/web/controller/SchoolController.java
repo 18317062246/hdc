@@ -276,11 +276,7 @@ public class SchoolController {
     public void outSchoolExcel(HttpServletResponse response,SearchSchoolRequest request) throws IOException {
         //获取要下载的模板名称
         String fileName = "template/schoolOutTemplate.xlsx";
-        if(appConfig.isShangHai())
-        {
-            fileName = "template/schoolOutTemplate_sh.xlsx";
-        }
-        ClassPathResource file = new ClassPathResource("template/schoolOutTemplate.xlsx");
+        ClassPathResource file = new ClassPathResource(fileName);
         InputStream inputStream = file.getInputStream();
         //创建工作薄
         Workbook workbook = new XSSFWorkbook(inputStream);
@@ -373,10 +369,6 @@ public class SchoolController {
         try {
             //获取要下载的模板名称
             String fileName = "schoolTemplate.xlsx";
-            if(appConfig.isShangHai())
-            {
-                fileName = "schoolTemplate_sh.xlsx";
-            }
             //设置要下载的文件的名称
             res.setHeader("Content-disposition", "attachment;fileName=" + fileName);
             //通知客服文件的MIME类型

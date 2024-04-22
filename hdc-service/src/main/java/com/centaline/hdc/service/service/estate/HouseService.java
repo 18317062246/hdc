@@ -466,6 +466,31 @@ public class HouseService {
         if (recyclees) {
             throw new RuntimeException(ResultCode.HouseInRecycle.getCode().toString());
         }
+
+        UniqueHouseNoCriteria uniqueHouse = new UniqueHouseNoCriteria();
+        uniqueHouse.setBuildingID(building.getBuildingID());
+        uniqueHouse.setIncludedRoomNos(new ArrayList<>());
+        uniqueHouse.getIncludedRoomNos().add(dto.getRoomNo());
+        uniqueHouse.setUnitName(dto.getUnitName());
+
+        Integer isExists = houseDao.isUniqueHouseNo(uniqueHouse);
+        if (isExists > 0) {
+            throw new RuntimeException(ResultCode.HouseUniqueHouseNo.getCode().toString());
+        }
+        if (!StringUtils.isEmpty(dto.getHouseRightName())) {
+            //验证房间产证名是否唯一
+            UniqueHouseNoCriteria uniqueHouseRightName = new UniqueHouseNoCriteria();
+            uniqueHouseRightName.setBuildingID(building.getBuildingID());
+            uniqueHouseRightName.setIncludedHouseRightNames(new ArrayList<>());
+            String[] houseRightNameArray = dto.getHouseRightName().split(",");
+            uniqueHouseRightName.setIncludedHouseRightNames(Arrays.asList(houseRightNameArray));
+            uniqueHouseRightName.setUnitName(dto.getUnitName());
+
+            Integer isExistsHouseRightName = houseDao.isUniqueHouseNo(uniqueHouseRightName);
+            if (isExistsHouseRightName > 0) {
+                throw new RuntimeException(ResultCode.HouseUniqueHouseRightName.getCode().toString());
+            }
+        }
         //房号规则验证
         List<EnumItemPo> filterEnum = listEnumItem.stream().filter(x -> x.getItemName().equals(StringConstants.ZHU_ZHAI)).collect(Collectors.toList())
                 .stream().filter(y -> y.getItemID().equals(building.getBuildingType())).collect(Collectors.toList());
@@ -498,30 +523,6 @@ public class HouseService {
                         && !StringUtils.isEmpty(roomNoRuleItem.getItemValue())
                         && !DataValidationUtils.isMatch(dto.getRoomNo(), roomNoRuleItem.getItemValue())) {
                     throw new RuntimeException(ResultCode.HouseNoError.getCode().toString());
-                }
-            }
-            UniqueHouseNoCriteria uniqueHouse = new UniqueHouseNoCriteria();
-            uniqueHouse.setBuildingID(building.getBuildingID());
-            uniqueHouse.setIncludedRoomNos(new ArrayList<>());
-            uniqueHouse.getIncludedRoomNos().add(dto.getRoomNo());
-            uniqueHouse.setUnitName(dto.getUnitName());
-
-            Integer isExists = houseDao.isUniqueHouseNo(uniqueHouse);
-            if (isExists > 0) {
-                throw new RuntimeException(ResultCode.HouseUniqueHouseNo.getCode().toString());
-            }
-            if (!StringUtils.isEmpty(dto.getHouseRightName())) {
-                //验证房间产证名是否唯一
-                UniqueHouseNoCriteria uniqueHouseRightName = new UniqueHouseNoCriteria();
-                uniqueHouseRightName.setBuildingID(building.getBuildingID());
-                uniqueHouseRightName.setIncludedHouseRightNames(new ArrayList<>());
-                String[] houseRightNameArray = dto.getHouseRightName().split(",");
-                uniqueHouseRightName.setIncludedHouseRightNames(Arrays.asList(houseRightNameArray));
-                uniqueHouseRightName.setUnitName(dto.getUnitName());
-
-                Integer isExistsHouseRightName = houseDao.isUniqueHouseNo(uniqueHouseRightName);
-                if (isExistsHouseRightName > 0) {
-                    throw new RuntimeException(ResultCode.HouseUniqueHouseRightName.getCode().toString());
                 }
             }
         }
