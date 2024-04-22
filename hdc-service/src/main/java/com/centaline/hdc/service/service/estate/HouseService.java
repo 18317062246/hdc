@@ -467,41 +467,41 @@ public class HouseService {
         if (recyclees) {
             throw new RuntimeException(ResultCode.HouseInRecycle.getCode().toString());
         }
+
         //房号规则验证
         List<EnumItemPo> filterEnum = listEnumItem.stream().filter(x -> x.getItemName().equals(StringConstants.ZHU_ZHAI)).collect(Collectors.toList())
                 .stream().filter(y -> y.getItemID().equals(building.getBuildingType())).collect(Collectors.toList());
 
 
         if (!CollectionUtils.isEmpty(filterEnum)) {
-            {
-                Integer roomNoRule = building.getRoomNoRule();
-                if (dto.getFloor() != null) {
-                    BuildingFloorPo buildingFloorPo = buildingFloorDao.getBuildingFloorByFloorName(building.getBuildingID(), dto.getFloor().toString());
-                    if (buildingFloorPo != null && buildingFloorPo.getRoomNoRule() != null && buildingFloorPo.getRoomNoRule() > 0) {
-                        roomNoRule = buildingFloorPo.getRoomNoRule();
-                    }
-                }
-
-                //获取房号规则系统参数
-                EnumItemCriteria roomNoRuleCriteria = new EnumItemCriteria();
-                roomNoRuleCriteria.setEnumName(HDCEnumConstants.ROOMNO_RULE);
-                List<EnumItemPo> roomNoRuleListEnumItem = enumItemDao.searchByCriteria(roomNoRuleCriteria);
-                Integer finalRoomNoRule = roomNoRule;
-                List<EnumItemPo> roomNoRuleItems = roomNoRuleListEnumItem.stream().filter(x -> x.getItemID()
-                        .equals(finalRoomNoRule)).collect(Collectors.toList());
-
-                EnumItemPo roomNoRuleItem = null;
-                if (CollectionUtils.isEmpty(roomNoRuleItems)) {
-                    throw new RuntimeException(ResultCode.BuildingRoomNoRuleNotExists.getCode().toString());
-                }
-                roomNoRuleItem = roomNoRuleItems.get(0);
-                if ((dto.getIsSpecialRoomNo() == null || dto.getIsSpecialRoomNo() == false)
-                        && !StringUtils.isEmpty(roomNoRuleItem.getItemValue())
-                        && !DataValidationUtils.isMatch(dto.getRoomNo(), roomNoRuleItem.getItemValue())) {
-                    throw new RuntimeException(ResultCode.HouseNoError.getCode().toString());
+            Integer roomNoRule = building.getRoomNoRule();
+            if (dto.getFloor() != null) {
+                BuildingFloorPo buildingFloorPo = buildingFloorDao.getBuildingFloorByFloorName(building.getBuildingID(), dto.getFloor().toString());
+                if (buildingFloorPo != null && buildingFloorPo.getRoomNoRule() != null && buildingFloorPo.getRoomNoRule() > 0) {
+                    roomNoRule = buildingFloorPo.getRoomNoRule();
                 }
             }
+
+            //获取房号规则系统参数
+            EnumItemCriteria roomNoRuleCriteria = new EnumItemCriteria();
+            roomNoRuleCriteria.setEnumName(HDCEnumConstants.ROOMNO_RULE);
+            List<EnumItemPo> roomNoRuleListEnumItem = enumItemDao.searchByCriteria(roomNoRuleCriteria);
+            Integer finalRoomNoRule = roomNoRule;
+            List<EnumItemPo> roomNoRuleItems = roomNoRuleListEnumItem.stream().filter(x -> x.getItemID()
+                    .equals(finalRoomNoRule)).collect(Collectors.toList());
+
+            EnumItemPo roomNoRuleItem = null;
+            if (CollectionUtils.isEmpty(roomNoRuleItems)) {
+                throw new RuntimeException(ResultCode.BuildingRoomNoRuleNotExists.getCode().toString());
+            }
+            roomNoRuleItem = roomNoRuleItems.get(0);
+            if ((dto.getIsSpecialRoomNo() == null || dto.getIsSpecialRoomNo() == false)
+                    && !StringUtils.isEmpty(roomNoRuleItem.getItemValue())
+                    && !DataValidationUtils.isMatch(dto.getRoomNo(), roomNoRuleItem.getItemValue())) {
+                throw new RuntimeException(ResultCode.HouseNoError.getCode().toString());
+            }
         }
+
         UniqueHouseNoCriteria uniqueHouse = new UniqueHouseNoCriteria();
         uniqueHouse.setBuildingID(building.getBuildingID());
         uniqueHouse.setIncludedRoomNos(new ArrayList<>());
