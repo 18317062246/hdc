@@ -54,8 +54,8 @@ public class ErrorLogService {
                     || po.getMethodName().toLowerCase(Locale.ROOT).startsWith("get")
                     || po.getMethodName().toLowerCase(Locale.ROOT).startsWith("exist")
                     || po.getMethodName().toLowerCase(Locale.ROOT).startsWith("login")
-                    || po.getMethodName().toLowerCase(Locale.ROOT).contains("verifyPermissions")
-                    || po.getMethodName().toLowerCase(Locale.ROOT).contains("IAuthorizedUserDubboService")
+                    || po.getMethodName().toLowerCase(Locale.ROOT).contains("verifypermissions")
+                    || po.getFullName().toLowerCase(Locale.ROOT).contains("iauthorizeduserdubboservice")
             ) {
                 po.setResponse("查询请求不记录结果");
             } else {
