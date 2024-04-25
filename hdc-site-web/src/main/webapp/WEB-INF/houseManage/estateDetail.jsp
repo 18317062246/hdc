@@ -131,7 +131,7 @@
                                              :disabled="isEstateFromGKXXDisabled"
                                              ref="estateGkxxFromRef"
                                              label-width="auto">
-                                        <el-row v-show="!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit']" :gutter="20">
+                                        <el-row v-show="verifyPermissions['hdc.estate.manager.information.edit']||(!verifyPermissions['hdc.estate.manager.information.edit']&&!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit'])" :gutter="20">
                                             <el-col :span="6">
                                                 <el-form-item prop="architectureType" :show-message="false">
                                                     <span slot="label">
@@ -174,7 +174,7 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row v-show="!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit']"  :gutter="20">
+                                        <el-row v-show="verifyPermissions['hdc.estate.manager.information.edit']||(!verifyPermissions['hdc.estate.manager.information.edit']&&!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit'])"  :gutter="20">
                                             <el-col :span="6">
                                                 <el-form-item prop="propertyRightYears" :show-message="false">
                                                      <span slot="label">
@@ -217,7 +217,7 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row v-show="!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit']"  :gutter="20">
+                                        <el-row v-show="verifyPermissions['hdc.estate.manager.information.edit']||(!verifyPermissions['hdc.estate.manager.information.edit']&&!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit'])"  :gutter="20">
                                             <el-col :span="6">
                                                 <el-form-item label="房企名称:">
                                                     <el-input v-model="estateFrom.developer" placeholder="请输入内容"></el-input>
@@ -250,7 +250,7 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row v-show="!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit']"  :gutter="20">
+                                        <el-row v-show="verifyPermissions['hdc.estate.manager.information.edit']||(!verifyPermissions['hdc.estate.manager.information.edit']&&!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit'])"  :gutter="20">
                                             <el-col :span="6">
                                                 <el-form-item prop="propertyCompany" :show-message="false">
                                                     <span slot="label">
@@ -280,7 +280,7 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row v-show="!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit']"  :gutter="20">
+                                        <el-row v-show="verifyPermissions['hdc.estate.manager.information.edit']||(!verifyPermissions['hdc.estate.manager.information.edit']&&!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit'])"  :gutter="20">
                                             <el-col :span="6">
                                                 <el-form-item label="供暖类型:">
                                                     <el-select v-model="estateFrom.heatingType" clearable placeholder="请选择">
@@ -328,7 +328,7 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row v-show="!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit']"  :gutter="20">
+                                        <el-row v-show="verifyPermissions['hdc.estate.manager.information.edit']||(!verifyPermissions['hdc.estate.manager.information.edit']&&!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit'])"  :gutter="20">
                                             <el-col :span="12">
                                                 <el-form-item label="产证地址:">
                                                     <el-input
@@ -358,7 +358,7 @@
                                         </el-row>
 
 
-                                        <el-row v-show="(!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit'])||verifyPermissions['hdc.estate.manager.overview.edit']">
+                                        <el-row v-show="verifyPermissions['hdc.estate.manager.information.edit']||verifyPermissions['hdc.estate.manager.overview.edit']||(!verifyPermissions['hdc.estate.manager.information.edit']&&!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit'])">
                                             <el-col :span="20">
                                                 <el-form-item label="楼盘概况:">
                                                     <el-input
@@ -373,7 +373,7 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row v-show="(!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit'])||verifyPermissions['hdc.estate.manager.assorted.edit']">
+                                        <el-row v-show="verifyPermissions['hdc.estate.manager.information.edit']||verifyPermissions['hdc.estate.manager.assorted.edit']||(!verifyPermissions['hdc.estate.manager.information.edit']&&!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit'])">
                                             <el-col :span="20">
                                                 <el-form-item label="周边配套:">
                                                     <el-input
