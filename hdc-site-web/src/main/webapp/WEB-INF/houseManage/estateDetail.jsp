@@ -122,7 +122,7 @@
                                                        @click="saveEstateGKXX(estateFrom)"
                                                        :disabled="isGKXXDisabled">保存</el-button>
                                             <el-button @click="cancelEditEstate(1)" v-if="!isEstateFromGKXXDisabled" size="mini">取消</el-button>
-                                            <el-button v-show="verifyPermissions['hdc.estate.manager.information.edit']" type="danger" size="mini" @click="editEstate(1)" v-else>编辑</el-button>
+                                            <el-button v-show="verifyPermissions['hdc.estate.manager.information.edit']||verifyPermissions['hdc.estate.manager.overview.edit']||verifyPermissions['hdc.estate.manager.assorted.edit']" type="danger" size="mini" @click="editEstate(1)" v-else>编辑</el-button>
                                         </el-col>
                                     </el-row>
                                     <el-form :model="estateFrom"
