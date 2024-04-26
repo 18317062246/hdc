@@ -1,0 +1,29 @@
+com.centaline.hdc.web.handler.MyInterceptor
+com.centaline.hdc.web.filter.DubboArgsFilter
+这两个文件修改
+   //A+ token
+        String atoken = "aplus%20eyJhbGciOiJIUzI1NiIsInppcCI6IkRFRiJ9.eNrEjjsOgzAQRO_impV2jT9rOrBxk0MgOxiJVFEAKVGUuyeRoEufV0zxipl5imXLohGRjTTkOohtZ8FrQsCWe0AOtQoymkA8uB34EQdDaxRjlBIIewTv0YPuTDyagvKtFpUo96toyJIip4htJea07gKt_YptKbdTefzj3GWdP7Mpy1xrU8DyaEAl5SAj1qB4JDxPU5psFq83AAAA__8.F5fSjtCWE1bqqWDktryayBST5IN37x11j1udH7KR6QM";
+
+        atoken = "aplus%20eyJhbGciOiJIUzI1NiIsInppcCI6IkRFRiJ9.eNrEjjsOgzAQRO_impV2jT9rOrBxk0MgOxiJVFEAKVGUuyeRoEufV0zxipl5imXLohGRjTTkOohtZ8FrQsCWe0AOtQoymkA8uB34EQdDaxRjlBIIewTv0YPuTDyagvKtFpUo96toyJIip4htJea07gKt_YptKbdTefzj3GWdP7Mpy1xrU8DyaEAl5SAj1qB4JDxPU5psFq83AAAA__8.F5fSjtCWE1bqqWDktryayBST5IN37x11j1udH7KR6QM";
+        RpcContext.getContext().setAttachment(ConstantUtils.ADUBBO_TOKEN, atoken);
+
+        token的值取自 test2下的cookie token属性
+
+修改服务端配置（具体看apollo配置）
+
+spring.datasource.dynamic.datasource.hdc.url = jdbc:jtds:sqlserver://10.6.1.168:1433;databaseName=HDC_MAX;
+spring.datasource.dynamic.datasource.hdc.username = max_for_hdc
+spring.datasource.dynamic.datasource.hdc.password = 12345^
+
+hdc.server.verifypermission = true
+
+dubbo.registries.securitycenter.address = zookeeper://10.7.19.81:2181?timeout=60000
+dubbo.registries.securitycenter.group = securitycenter-uat
+
+dubbo.registries.property.address = zookeeper://10.7.19.81:2181?timeout=60000
+dubbo.registries.property.group = property-uat
+
+修改完后启动项目直接访问  
+http://localhost:8189/estateframe/manage/list
+
+不要访问登录页
