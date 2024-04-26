@@ -98,6 +98,9 @@ public class EstateDubboService implements IEstateDubboService {
 
     /**
      * 修改楼盘信息
+     *
+     * hdc.estate.manager.overview.edit 楼盘管理.编辑.楼盘概况
+     * hdc.estate.manager.assorted.edit 楼盘管理.编辑.周边配套
      */
     @Override
     public DataResult<Boolean> editEstate(EditEstateRequest request) {
@@ -105,7 +108,9 @@ public class EstateDubboService implements IEstateDubboService {
             if (aPermissionService.verifyPermissions("hdc.estate-big.manager.edit") == false) {
                 throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
             }
-        } else if (aPermissionService.verifyPermissions("hdc.estate.manager.information.edit") == false) {
+        } else if (aPermissionService.verifyPermissions("hdc.estate.manager.information.edit") == false &&
+                aPermissionService.verifyPermissions("hdc.estate.manager.overview.edit") == false &&
+                aPermissionService.verifyPermissions("hdc.estate.manager.assorted.edit") == false) {
             throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
         }
         return DataResult.Success(estateService.editEstate(request));
