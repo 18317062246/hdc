@@ -207,7 +207,7 @@
                                             </el-col>
                                             <el-col :span="6">
                                                 <el-form-item label="车位数量:">
-                                                    <el-input type="number" min="0" v-model="estateFrom.parkingSpace" placeholder="请输入内容"></el-input>
+                                                    <el-input v-model="estateFrom.parkingSpace" placeholder="请输入内容"></el-input>
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="6">
