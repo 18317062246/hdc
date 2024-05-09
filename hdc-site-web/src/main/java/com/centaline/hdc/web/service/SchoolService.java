@@ -141,23 +141,23 @@ public class SchoolService {
                         // 经度
                         double longitudes = cell.getNumericCellValue();
                         if (longitudes > 180 || longitudes < 0) {
-                            return DataResult.Fail(-1, "第" + i + "行" + j + "列,请输入正确的经度（0-180）！", false);
+                            return DataResult.Fail(-1, "第" + i + "行,请输入正确的经度（0-180）！", false);
                         }
                     }
                     if (j == 8) {
                         // 纬度
                         double latitudes = cell.getNumericCellValue();
                         if (latitudes > 90 || latitudes < 0) {
-                            return DataResult.Fail(-1, "第" + i + "行" + j + "列,输入正确的纬度（0-90）！", false);
+                            return DataResult.Fail(-1, "第" + i + "行,输入正确的纬度（0-90）！", false);
                         }
                     }
                     if (j == 10) {
                         // 排序分
-                        if(StringUtils.isNotEmpty(cell.toString())) {
+                        if (StringUtils.isNotEmpty(cell.toString())) {
                             try {
                                 Double.parseDouble(cell.toString());
                             } catch (Exception ex1) {
-                                return DataResult.Fail(-1, "第" + i + "行" + j + "列,输入正确的排序分！", false);
+                                return DataResult.Fail(-1, "第" + i + "行,输入正确的排序分！", false);
                             }
                         }
                     }
@@ -166,7 +166,18 @@ public class SchoolService {
                         try {
                             Double.parseDouble(cell.toString());
                         } catch (Exception ex1) {
-                            return DataResult.Fail(-1, "第" + i + "行" + j + "列,输入正确的年份！", false);
+                            return DataResult.Fail(-1, "第" + i + "行,输入正确的年份！", false);
+                        }
+                    }
+                    if (j == 24) {
+                        // 年份
+                        try {
+                            if (StringUtils.isNotEmpty(cell.toString())) {
+                                String[] estateIds = cell.getStringCellValue().split(",");
+                                int[] estates = Arrays.asList(estateIds).stream().mapToInt(Integer::parseInt).toArray();
+                            }
+                        } catch (Exception ex1) {
+                            return DataResult.Fail(-1, "第" + i + "行,输入正确的对应小区（123,1234）/需设置为文本类型！", false);
                         }
                     }
                     cell.setCellType(1);
