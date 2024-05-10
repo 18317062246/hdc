@@ -1806,10 +1806,10 @@
                         {required: true, message: '用电类型为必填项', trigger: 'change'}
                     ],
                     buildingNumber: [
-                        {required: true, message: '最小值1，最大值99999', trigger: 'blur', pattern: /(^[1-9]\d{0,4}$)/ }
+                        {  message: '最小值1，最大值99999', trigger: 'blur', pattern: /(^[1-9]\d{0,4}$)/ }
                     ],
                     propertyNumber: [
-                        {required: true, message: '最小值1，最大值99999', trigger: 'blur', pattern: /(^[1-9]\d{0,4}$)/ }
+                        {  message: '最小值1，最大值99999', trigger: 'blur', pattern: /(^[1-9]\d{0,4}$)/ }
                     ]
                 },
 
