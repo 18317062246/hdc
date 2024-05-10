@@ -85,34 +85,99 @@ public class SchoolService {
         List<Integer> rowsList = Arrays.stream(rows).boxed().collect(Collectors.toList());
         InputStream inputStream = file.getInputStream();
         //创建工作薄
-        Workbook workbook = new XSSFWorkbook(inputStream);
+        Workbook workbook = null;
         //获得工作表
-        Sheet sheet = workbook.getSheetAt(1);
+        Sheet sheet = null;
         //获得行
         //先检查数据是否合法,必填数据是否填写
+        try {
+            workbook = new XSSFWorkbook(inputStream);
+            sheet = workbook.getSheetAt(1);
+            Row title = sheet.getRow(0);
+            if (!("学校名称".equals(title.getCell(0).getStringCellValue()) &&
+                    "学校别名".equals(title.getCell(1).getStringCellValue()) &&
+                    "学校地址".equals(title.getCell(2).getStringCellValue()) &&
+                    "学校等级".equals(title.getCell(3).getStringCellValue()) &&
+                    "官网行政区".equals(title.getCell(4).getStringCellValue()) &&
+                    "板块".equals(title.getCell(5).getStringCellValue()) &&
+                    "类型".equals(title.getCell(6).getStringCellValue()) &&
+                    "经度".equals(title.getCell(7).getStringCellValue()) &&
+                    "纬度".equals(title.getCell(8).getStringCellValue()) &&
+                    "公/私".equals(title.getCell(9).getStringCellValue()) &&
+                    "排序分".equals(title.getCell(10).getStringCellValue()) &&
+                    "推荐标签".equals(title.getCell(11).getStringCellValue()) &&
+                    "年份".equals(title.getCell(12).getStringCellValue()) &&
+                    "入学积分".equals(title.getCell(13).getStringCellValue()) &&
+                    "特色标签".equals(title.getCell(14).getStringCellValue()) &&
+                    "学校简介".equals(title.getCell(15).getStringCellValue()) &&
+                    "校长介绍".equals(title.getCell(16).getStringCellValue()) &&
+                    "师资力量".equals(title.getCell(17).getStringCellValue()) &&
+                    "硬件设施".equals(title.getCell(18).getStringCellValue()) &&
+                    "所获奖项".equals(title.getCell(19).getStringCellValue()) &&
+                    "学校特色".equals(title.getCell(20).getStringCellValue()) &&
+                    "交通情况".equals(title.getCell(21).getStringCellValue()) &&
+                    "招生电话".equals(title.getCell(22).getStringCellValue()) &&
+                    "招生简章".equals(title.getCell(23).getStringCellValue()) &&
+                    "对应小区".equals(title.getCell(24).getStringCellValue()))
+            ) {
+                return DataResult.Fail(-1, "请使用正确的模板！", false);
+            }
+        } catch (Exception ex) {
+            return DataResult.Fail(-1, "请使用正确的模板！", false);
+        }
         for (int i = 1; i <= sheet.getLastRowNum(); i++) {
             Row row = sheet.getRow(i);
             //获得单元格
             for (int j = 0; j < row.getLastCellNum(); j++) {
                 Cell cell = row.getCell(j);
                 if (cell == null) {
-                    if(rowsList.contains(j)){
-                        i++;j++;
-                        return DataResult.Fail(-1,"第"+ i +"行"+ j +"列为必填项不得为空！",false);
+                    if (rowsList.contains(j)) {
+                        i++;
+                        j++;
+                        return DataResult.Fail(-1, "第" + i + "行" + j + "列为必填项不得为空！", false);
                     }
                 } else {
                     if (j == 7) {
                         // 经度
                         double longitudes = cell.getNumericCellValue();
                         if (longitudes > 180 || longitudes < 0) {
-                            return DataResult.Fail(-1,"请输入正确的经度（0-180）！",false);
+                            return DataResult.Fail(-1, "第" + i + "行,请输入正确的经度（0-180）！", false);
                         }
                     }
                     if (j == 8) {
                         // 纬度
                         double latitudes = cell.getNumericCellValue();
                         if (latitudes > 90 || latitudes < 0) {
-                            return DataResult.Fail(-1,"请输入正确的纬度（0-90）！",false);
+                            return DataResult.Fail(-1, "第" + i + "行,输入正确的纬度（0-90）！", false);
+                        }
+                    }
+                    if (j == 10) {
+                        // 排序分
+                        if (StringUtils.isNotEmpty(cell.toString())) {
+                            try {
+                                Double.parseDouble(cell.toString());
+                            } catch (Exception ex1) {
+                                return DataResult.Fail(-1, "第" + i + "行,输入正确的排序分！", false);
+                            }
+                        }
+                    }
+                    if (j == 12) {
+                        // 年份
+                        try {
+                            Double.parseDouble(cell.toString());
+                        } catch (Exception ex1) {
+                            return DataResult.Fail(-1, "第" + i + "行,输入正确的年份！", false);
+                        }
+                    }
+                    if (j == 24) {
+                        // 年份
+                        try {
+                            if (StringUtils.isNotEmpty(cell.toString())) {
+                                String[] estateIds = cell.getStringCellValue().split(",");
+                                int[] estates = Arrays.asList(estateIds).stream().mapToInt(Integer::parseInt).toArray();
+                            }
+                        } catch (Exception ex1) {
+                            return DataResult.Fail(-1, "第" + i + "行,输入正确的对应小区（123,1234）/需设置为文本类型！", false);
                         }
                     }
                     cell.setCellType(1);
@@ -124,7 +189,7 @@ public class SchoolService {
             excelRowToSchool(sheet.getRow(i));
         }
         inputStream.close();
-        return DataResult.Success(true,"导入成功");
+        return DataResult.Success(true, "导入成功");
     }
 
 
@@ -149,7 +214,7 @@ public class SchoolService {
         schoolPo.setSchoolProperty(this.schooPropertysList.stream().filter(obj -> obj.getItemName().equals(row.getCell(9).getStringCellValue())).findAny().orElse(new EnumItemPo()).getItemID());
         schoolPo.setSequence(row.getCell(10) == null || "".equals(row.getCell(10).getStringCellValue())? null :Integer.parseInt(row.getCell(10).getStringCellValue()));
         schoolPo.setRecommendLabel(row.getCell(11) == null ? null : row.getCell(11).getStringCellValue());
-        Double v = Double.parseDouble(row.getCell(12).getStringCellValue());
+        Double v = Double.parseDouble(row.getCell(12).toString());
         schoolPo.setEnrollmentYear(v.intValue());
         schoolPo.setEnrollmentScore(row.getCell(13) == null || StringUtils.isEmpty(row.getCell(13).getStringCellValue()) ? null: row.getCell(13).getStringCellValue());
         schoolPo.setFeatureLabel(row.getCell(14) == null ? null :row.getCell(14) == null ? null :row.getCell(20).getStringCellValue());
