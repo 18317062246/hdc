@@ -1943,10 +1943,10 @@
                 let filteredInput2 =this.estateFrom.aroundDESC
                 for (let i = 0; i < this.badwordsList.length; i++) {
                     const sensitiveWord = this.badwordsList[i]
-                    if (filteredInput1.includes(sensitiveWord)) {
+                    if (filteredInput1!=null&& filteredInput1.includes(sensitiveWord)) {
                         str += sensitiveWord + ' '
                     }
-                    else if (filteredInput2.includes(sensitiveWord)) {
+                    else if (filteredInput2!=null&& filteredInput2.includes(sensitiveWord)) {
                         str += sensitiveWord + ' '
                     }
                 }
