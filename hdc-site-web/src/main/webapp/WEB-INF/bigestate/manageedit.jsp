@@ -125,7 +125,7 @@
                                 </div>
 
                             </div>
-                            <div class="saveBtnLarge" name="manageEdit" id="manageEdit" lay-submit lay-filter="manageEdit">保存</div>
+                            <div class="saveBtnLarge hdcestate-bigmanageradd hdcestate-bigmanageredit" name="manageEdit" id="manageEdit" lay-submit lay-filter="manageEdit">保存</div>
 
 
                         </div>
