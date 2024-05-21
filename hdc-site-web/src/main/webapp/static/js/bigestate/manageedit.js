@@ -17,6 +17,13 @@ $(function () {
         bindEstate2($(".estateSumo2"),false,null,100,1);
     }
 
+    if(!estateID){
+        verifypermissions.verifyButtonPermission("hdc.estate-big.manager.add");
+    }
+    else {
+        verifypermissions.verifyButtonPermission("hdc.estate-big.manager.edit");
+    }
+
 
     layui.use('form', function () {
         var form = layui.form;
