@@ -13,7 +13,7 @@
     </properties>
     <artifactId>hdc-base</artifactId>
     <groupId>com.centaline.hdc</groupId>
-    <version>1.0.2-SNAPSHOT</version>
+    <version>1.0.0-SNAPSHOT</version>
     <packaging>pom</packaging>
     <parent>
         <groupId>org.springframework.boot</groupId>
@@ -52,7 +52,7 @@
 <!--    <repositories>-->
 <!--        <repository>-->
 <!--            <id>nexus</id>-->
-<!--            <url>http://shnexus.centaline.com.cn/repository/maven-public/</url>-->
+<!--            <url>http://nexus.centaline.com.cn/repository/maven-public/</url>-->
 <!--            <releases>-->
 <!--                <enabled>true</enabled>-->
 <!--            </releases>-->
@@ -65,7 +65,7 @@
 <!--    <pluginRepositories>-->
 <!--        <pluginRepository>-->
 <!--            <id>nexus</id>-->
-<!--            <url>http://shnexus.centaline.com.cn/repository/maven-public/</url>-->
+<!--            <url>http://nexus.centaline.com.cn/repository/maven-public/</url>-->
 <!--            <releases>-->
 <!--                <enabled>true</enabled>-->
 <!--            </releases>-->
@@ -78,12 +78,12 @@
 <!--        <repository>-->
 <!--            <id>centaline.release</id>-->
 <!--            <name>Centaline Nexus Releases Repository</name>-->
-<!--            <url>http://shnexus.centaline.com.cn/repository/maven-releases/</url>-->
+<!--            <url>http://nexus.centaline.com.cn/repository/maven-releases/</url>-->
 <!--        </repository>-->
 <!--        <snapshotRepository>-->
 <!--            <id>centaline.snapshots</id>-->
 <!--            <name>Centaline Nexus Releases Repository</name>-->
-<!--            <url>http://shnexus.centaline.com.cn/repository/maven-snapshots/</url>-->
+<!--            <url>http://nexus.centaline.com.cn/repository/maven-snapshots/</url>-->
 <!--        </snapshotRepository>-->
 <!--    </distributionManagement>-->
     <modules>
