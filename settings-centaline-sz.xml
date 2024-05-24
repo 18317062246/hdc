@@ -64,13 +64,13 @@ under the License.
             </server> -->
         <server>
             <id>centaline.release</id>
-            <username>admin</username>
-            <password>admin123</password>
+            <username>nexususer</username>
+            <password>BJs1000</password>
         </server>
         <server>
             <id>centaline.snapshots</id>
-            <username>admin</username>
-            <password>admin123</password>
+            <username>nexususer</username>
+            <password>BJs1000</password>
         </server>
         <!-- Another sample, using keys to authenticate. <server> <id>siteServer</id>
             <privateKey>/path/to/private/key</privateKey> <passphrase>optional; leave
