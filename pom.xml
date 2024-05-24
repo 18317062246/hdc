@@ -48,43 +48,45 @@
             <version>2.10.14</version>
         </dependency>
     </dependencies>
-    <repositories>
-        <repository>
-            <id>nexus</id>
-            <url>http://shnexus.centaline.com.cn/repository/maven-public/</url>
-            <releases>
-                <enabled>true</enabled>
-            </releases>
-            <snapshots>
-                <enabled>true</enabled>
-                <updatePolicy>interval:1</updatePolicy>
-            </snapshots>
-        </repository>
-    </repositories>
-    <pluginRepositories>
-        <pluginRepository>
-            <id>nexus</id>
-            <url>http://shnexus.centaline.com.cn/repository/maven-public/</url>
-            <releases>
-                <enabled>true</enabled>
-            </releases>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
-        </pluginRepository>
-    </pluginRepositories>
-    <distributionManagement>
-        <repository>
-            <id>centaline.release</id>
-            <name>Centaline Nexus Releases Repository</name>
-            <url>http://shnexus.centaline.com.cn/repository/maven-releases/</url>
-        </repository>
-        <snapshotRepository>
-            <id>centaline.snapshots</id>
-            <name>Centaline Nexus Releases Repository</name>
-            <url>http://shnexus.centaline.com.cn/repository/maven-snapshots/</url>
-        </snapshotRepository>
-    </distributionManagement>
+
+<!--    <repositories>-->
+<!--        <repository>-->
+<!--            <id>nexus</id>-->
+<!--            <url>http://shnexus.centaline.com.cn/repository/maven-public/</url>-->
+<!--            <releases>-->
+<!--                <enabled>true</enabled>-->
+<!--            </releases>-->
+<!--            <snapshots>-->
+<!--                <enabled>true</enabled>-->
+<!--                <updatePolicy>interval:1</updatePolicy>-->
+<!--            </snapshots>-->
+<!--        </repository>-->
+<!--    </repositories>-->
+<!--    <pluginRepositories>-->
+<!--        <pluginRepository>-->
+<!--            <id>nexus</id>-->
+<!--            <url>http://shnexus.centaline.com.cn/repository/maven-public/</url>-->
+<!--            <releases>-->
+<!--                <enabled>true</enabled>-->
+<!--            </releases>-->
+<!--            <snapshots>-->
+<!--                <enabled>true</enabled>-->
+<!--            </snapshots>-->
+<!--        </pluginRepository>-->
+<!--    </pluginRepositories>-->
+<!--    <distributionManagement>-->
+<!--        <repository>-->
+<!--            <id>centaline.release</id>-->
+<!--            <name>Centaline Nexus Releases Repository</name>-->
+<!--            <url>http://shnexus.centaline.com.cn/repository/maven-releases/</url>-->
+<!--        </repository>-->
+<!--        <snapshotRepository>-->
+<!--            <id>centaline.snapshots</id>-->
+<!--            <name>Centaline Nexus Releases Repository</name>-->
+<!--            <url>http://shnexus.centaline.com.cn/repository/maven-snapshots/</url>-->
+<!--        </snapshotRepository>-->
+<!--    </distributionManagement>-->
+
     <build>
         <plugins>
             <plugin>
