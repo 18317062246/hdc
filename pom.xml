@@ -13,7 +13,7 @@
     </properties>
     <artifactId>hdc-base</artifactId>
     <groupId>com.centaline.hdc</groupId>
-    <version>1.0.1-SNAPSHOT</version>
+    <version>1.0.0-SNAPSHOT</version>
     <packaging>pom</packaging>
     <parent>
         <groupId>org.springframework.boot</groupId>
@@ -48,52 +48,44 @@
             <version>2.10.14</version>
         </dependency>
     </dependencies>
-    <repositories>
-        <repository>
-            <id>nexus</id>
-            <url>http://nexus.centaline.com.cn/repository/maven-public/</url>
-            <releases>
-                <enabled>true</enabled>
-            </releases>
-            <snapshots>
-                <enabled>true</enabled>
-                <updatePolicy>interval:1</updatePolicy>
-            </snapshots>
-        </repository>
-    </repositories>
-    <pluginRepositories>
-        <pluginRepository>
-            <id>nexus</id>
-            <url>http://nexus.centaline.com.cn/repository/maven-public/</url>
-            <releases>
-                <enabled>true</enabled>
-            </releases>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
-        </pluginRepository>
-    </pluginRepositories>
-    <distributionManagement>
-        <repository>
-            <id>centaline.release</id>
-            <name>Centaline Nexus Releases Repository</name>
-            <url>http://nexus.centaline.com.cn/repository/maven-releases/</url>
-        </repository>
-        <snapshotRepository>
-            <id>centaline.snapshots</id>
-            <name>Centaline Nexus Releases Repository</name>
-            <url>http://nexus.centaline.com.cn/repository/maven-snapshots/</url>
-        </snapshotRepository>
-    </distributionManagement>
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-deploy-plugin</artifactId>
-                <version>3.0.0-M2</version>
-            </plugin>
-        </plugins>
-    </build>
+<!--上传base时 注释 modules-->
+<!--    <repositories>-->
+<!--        <repository>-->
+<!--            <id>nexus</id>-->
+<!--            <url>http://shnexus.centaline.com.cn/repository/maven-public/</url>-->
+<!--            <releases>-->
+<!--                <enabled>true</enabled>-->
+<!--            </releases>-->
+<!--            <snapshots>-->
+<!--                <enabled>true</enabled>-->
+<!--                <updatePolicy>interval:1</updatePolicy>-->
+<!--            </snapshots>-->
+<!--        </repository>-->
+<!--    </repositories>-->
+<!--    <pluginRepositories>-->
+<!--        <pluginRepository>-->
+<!--            <id>nexus</id>-->
+<!--            <url>http://shnexus.centaline.com.cn/repository/maven-public/</url>-->
+<!--            <releases>-->
+<!--                <enabled>true</enabled>-->
+<!--            </releases>-->
+<!--            <snapshots>-->
+<!--                <enabled>true</enabled>-->
+<!--            </snapshots>-->
+<!--        </pluginRepository>-->
+<!--    </pluginRepositories>-->
+<!--    <distributionManagement>-->
+<!--        <repository>-->
+<!--            <id>centaline.release</id>-->
+<!--            <name>Centaline Nexus Releases Repository</name>-->
+<!--            <url>http://shnexus.centaline.com.cn/repository/maven-releases/</url>-->
+<!--        </repository>-->
+<!--        <snapshotRepository>-->
+<!--            <id>centaline.snapshots</id>-->
+<!--            <name>Centaline Nexus Releases Repository</name>-->
+<!--            <url>http://shnexus.centaline.com.cn/repository/maven-snapshots/</url>-->
+<!--        </snapshotRepository>-->
+<!--    </distributionManagement>-->
     <modules>
         <module>hdc-common</module>
         <module>hdc-entity</module>
@@ -104,4 +96,14 @@
         <module>hdc-site-web</module>
         <module>hdc-test</module>
     </modules>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-deploy-plugin</artifactId>
+                <version>3.0.0-M2</version>
+            </plugin>
+        </plugins>
+    </build>
+
 </project>
