@@ -48,7 +48,7 @@
             <version>2.10.14</version>
         </dependency>
     </dependencies>
-
+<!--上传base时 注释 modules-->
 <!--    <repositories>-->
 <!--        <repository>-->
 <!--            <id>nexus</id>-->
@@ -86,7 +86,16 @@
 <!--            <url>http://shnexus.centaline.com.cn/repository/maven-snapshots/</url>-->
 <!--        </snapshotRepository>-->
 <!--    </distributionManagement>-->
-
+    <modules>
+        <module>hdc-common</module>
+        <module>hdc-entity</module>
+        <module>hdc-sqlserver</module>
+        <module>hdc-dubboservice</module>
+        <module>hdc-dubboapiservice</module>
+        <module>hdc-service</module>
+        <module>hdc-site-web</module>
+        <module>hdc-test</module>
+    </modules>
     <build>
         <plugins>
             <plugin>
@@ -96,4 +105,5 @@
             </plugin>
         </plugins>
     </build>
+
 </project>
