@@ -1938,16 +1938,19 @@
                 }
             },
             saveEstateGKXX(model) {
+                //this.badwordsList.push('唯一')
                 let str = ''
-                let filteredInput1 =this.estateFrom.estateDESC
-                let filteredInput2 =this.estateFrom.aroundDESC
+                let filteredInput1 =this.estateFrom.estateDESC.replace('满五唯一')
+                let filteredInput2 =this.estateFrom.aroundDESC.replace('满五唯一')
                 for (let i = 0; i < this.badwordsList.length; i++) {
                     const sensitiveWord = this.badwordsList[i]
                     if (filteredInput1!=null&& filteredInput1.includes(sensitiveWord)) {
                         str += sensitiveWord + ' '
+                        console.log(str,sensitiveWord, this.badwordsList)
                     }
                     else if (filteredInput2!=null&& filteredInput2.includes(sensitiveWord)) {
                         str += sensitiveWord + ' '
+                        console.log(str,sensitiveWord, this.badwordsList)
                     }
                 }
                 if(str!=='') {
