@@ -5,11 +5,11 @@
 	<parent>
 		<artifactId>hdc-base</artifactId>
 		<groupId>com.centaline.hdc</groupId>
-		<version>1.0.1-SNAPSHOT</version>
+		<version>1.0.0-SNAPSHOT</version>
 	</parent>
 	<groupId>com.centaline.hdc</groupId>
 	<artifactId>hdc-service</artifactId>
-	<version>0.0.2</version>
+	<version>1.0.0-SNAPSHOT</version>
 	<name>hdc-service</name>
 	<description>hdc service</description>
 	<dependencies>
@@ -33,19 +33,19 @@
 		<dependency>
 			<groupId>com.centaline.hdc</groupId>
 			<artifactId>hdc-entity</artifactId>
-			<version>1.0.1-SNAPSHOT</version>
+			<version>1.0.0-SNAPSHOT</version>
 			<scope>compile</scope>
 		</dependency>
 		<dependency>
 			<groupId>com.centaline.hdc</groupId>
 			<artifactId>hdc-sqlserver</artifactId>
-			<version>1.0.1-SNAPSHOT</version>
+			<version>1.0.0-SNAPSHOT</version>
 			<scope>compile</scope>
 		</dependency>
 		<dependency>
 			<groupId>com.centaline.hdc</groupId>
 			<artifactId>hdc-common</artifactId>
-			<version>1.0.1-SNAPSHOT</version>
+			<version>1.0.0-SNAPSHOT</version>
 			<scope>compile</scope>
 			<exclusions>
 				<exclusion>
@@ -70,12 +70,12 @@
 		<dependency>
 			<groupId>com.centaline.aplus</groupId>
 			<artifactId>aplus-securitycenter-provider</artifactId>
-			<version>1.0.2-SNAPSHOT</version>
+			<version>1.0.0-SNAPSHOT</version>
 		</dependency>
 		<dependency>
 			<groupId>com.centaline.aplus</groupId>
 			<artifactId>aplus-property-provider</artifactId>
-			<version>1.0.2-SNAPSHOT</version>
+			<version>1.0.0-SNAPSHOT</version>
 		</dependency>
 		<!-- apache-dubbo -->
 		<dependency>
@@ -130,13 +130,13 @@
 		<dependency>
 			<groupId>com.centaline.hdc</groupId>
 			<artifactId>hdc-dubboservice</artifactId>
-			<version>1.0.1-SNAPSHOT</version>
+			<version>1.0.0-SNAPSHOT</version>
 			<scope>compile</scope>
 		</dependency>
 		<dependency>
 			<groupId>com.centaline.hdc</groupId>
 			<artifactId>hdc-dubboapiservice</artifactId>
-			<version>1.0.1-SNAPSHOT</version>
+			<version>1.0.0-SNAPSHOT</version>
 			<scope>compile</scope>
 		</dependency>
 		<dependency>
@@ -165,8 +165,6 @@
 			<artifactId>spring-boot-starter-actuator</artifactId>
 		</dependency>
 	</dependencies>
-
-
 	<build>
 		<plugins>
 			<plugin>
@@ -175,42 +173,4 @@
 			</plugin>
 		</plugins>
 	</build>
-
-	<repositories>
-		<repository>
-			<id>nexus</id>
-			<url>http://nexus.centaline.com.cn/repository/maven-public/</url>
-			<releases>
-				<enabled>true</enabled>
-			</releases>
-			<snapshots>
-				<enabled>true</enabled>
-				<updatePolicy>interval:1</updatePolicy>
-			</snapshots>
-		</repository>
-	</repositories>
-	<pluginRepositories>
-		<pluginRepository>
-			<id>nexus</id>
-			<url>http://nexus.centaline.com.cn/repository/maven-public/</url>
-			<releases>
-				<enabled>true</enabled>
-			</releases>
-			<snapshots>
-				<enabled>true</enabled>
-			</snapshots>
-		</pluginRepository>
-	</pluginRepositories>
-	<distributionManagement>
-		<repository>
-			<id>centaline.release</id>
-			<name>Centaline Nexus Releases Repository</name>
-			<url>http://nexus.centaline.com.cn/repository/maven-releases/</url>
-		</repository>
-		<snapshotRepository>
-			<id>centaline.snapshots</id>
-			<name>Centaline Nexus Releases Repository</name>
-			<url>http://nexus.centaline.com.cn/repository/maven-snapshots/</url>
-		</snapshotRepository>
-	</distributionManagement>
 </project>
