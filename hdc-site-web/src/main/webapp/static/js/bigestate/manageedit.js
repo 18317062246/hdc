@@ -41,6 +41,13 @@ $(function () {
         }
     });
 
+    if(!estateID){
+        verifypermissions.verifyButtonPermission("hdc.estate-big.manager.add");
+    }
+    else {
+        verifypermissions.verifyButtonPermission("hdc.estate-big.manager.edit");
+    }
+
     $("#addressSumo").on("select2:unselecting", function(e) {
         var data = e.params.args.data;
         console.log(data)

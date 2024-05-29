@@ -83,7 +83,7 @@
                     <!-- 下方表格 -->
                     <div class="main-bottom">
                         <div class="main-bottom-btns">
-                            <a  href="/hdc/bigestate/manage/edit" target="view_window"><div class="search-middle">新增</div> </a>
+                            <a class="hdcestate-bigmanageradd"   href="/hdc/bigestate/manage/edit" target="v iew_window"><div class="search-middle">新增</div> </a>
                             <%--<div id="main-bottom-btns-export" class="search-middle">导出</div>--%>
                             <div id="main-bottom-btns-del" class="search-middle">删除</div>
                         </div>
