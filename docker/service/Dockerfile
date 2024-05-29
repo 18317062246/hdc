@@ -1,7 +1,7 @@
 FROM openjdk:8
 ENV TZ=Asia/Shanghai
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
-ADD hdc-service-1.0.2-SNAPSHOT.jar hdc-service.jar
+ADD hdc-service-1.0.0-SNAPSHOT.jar hdc-service.jar
 ARG INSTALL_URL=https://static.centanet.com/pinpoint/pinpoint-agent-2.0.3.tar.gz
 
 ENV SAMPLING_RATE 1
