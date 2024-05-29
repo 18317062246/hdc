@@ -64,13 +64,13 @@ under the License.
             </server> -->
         <server>
             <id>centaline.release</id>
-            <username><nexus-username></username>
-            <password><nexus-password></password>
+            <username>nexususer</username>
+            <password>BJs1000</password>
         </server>
         <server>
             <id>centaline.snapshots</id>
-            <username><nexus-username></username>
-            <password><nexus-password></password>
+            <username>nexususer</username>
+            <password>BJs1000</password>
         </server>
         <!-- Another sample, using keys to authenticate. <server> <id>siteServer</id>
             <privateKey>/path/to/private/key</privateKey> <passphrase>optional; leave
@@ -165,7 +165,7 @@ under the License.
         <mirror>
             <id>Nexus</id>
             <name>Nexus Public Mirror</name>
-            <url><nexus-url>/repository/maven-public/</url>
+            <url>http://shnexus.centaline.com.cn/repository/maven-public/</url>
             <mirrorOf>central</mirrorOf>
         </mirror>
 
@@ -173,7 +173,7 @@ under the License.
             <id>centaline</id>
             <mirrorOf>central</mirrorOf>
             <name>Centaline mirror</name>
-            <url><nexus-url>/repository/maven-public/</url>
+            <url>http://shnexus.centaline.com.cn/repository/maven-public/</url>
         </mirror>
 
         <mirror>
