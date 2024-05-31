@@ -1940,8 +1940,8 @@
             saveEstateGKXX(model) {
                 //this.badwordsList.push('唯一')
                 let str = ''
-                let filteredInput1 =this.estateFrom.estateDESC.replace('满五唯一')
-                let filteredInput2 =this.estateFrom.aroundDESC.replace('满五唯一')
+                let filteredInput1 =this.estateFrom.estateDESC==null?this.estateFrom.estateDESC: this.estateFrom.estateDESC.replace('满五唯一')
+                let filteredInput2 =this.estateFrom.aroundDESC==null?this.estateFrom.aroundDESC: this.estateFrom.aroundDESC.replace('满五唯一')
                 for (let i = 0; i < this.badwordsList.length; i++) {
                     const sensitiveWord = this.badwordsList[i]
                     if (filteredInput1!=null&& filteredInput1.includes(sensitiveWord)) {
