@@ -1,12 +1,14 @@
-
+USE [hdc_max]
 GO
 
-/****** Object:  View [dbo].[V_HDC_EST_Estate]    Script Date: 2023/10/17 16:29:24 ******/
+/****** Object:  View [dbo].[V_HDC_EST_Estate]    Script Date: 2024/6/24 13:31:15 ******/
 SET ANSI_NULLS ON
 GO
 
 SET QUOTED_IDENTIFIER ON
 GO
+
+
 
 
 
@@ -49,7 +51,11 @@ SELECT
     A.BuildingArea,
     A.CertAddress,
     A.GeneralAddress,
-    A.DetailAddress,
+    stuff((select distinct ','+Address FROM [dbo].[ORM_EstateAddress] OEA WITH(NOLOCK)
+        INNER JOIN [dbo].[EST_EstateAddress] EEA WITH(NOLOCK)
+        ON OEA.AddressID=EEA.AddressID
+        WHERE OEA.EstateID=A.EstateID AND  OEA.IsDelete=0 and EEA.IsDelete=0
+        for xml path('')),1,1,'') AS DetailAddress,
     A.Developer,
     A.DeveloperOther,
     A.PropertyCompany,
@@ -179,6 +185,8 @@ FROM [dbo].[EST_Estate] A WITH(NOLOCK)
     LEFT JOIN [dbo].[GEO_ShopDistrict] SD WITH(NOLOCK) ON A.ShopDistrictID=SD.ShopDistrictID
     LEFT JOIN [dbo].[GEO_ShopZone] SZ WITH(NOLOCK) ON A.ShopZoneID=SZ.ShopZoneID
     LEFT JOIN [dbo].[EST_Estate] PAR WITH(NOLOCK) ON PAR.EstateID=A.[ParentEstateID]
+
+
 
 
 
