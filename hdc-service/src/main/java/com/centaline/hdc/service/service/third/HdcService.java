@@ -315,8 +315,8 @@ public class HdcService {
                 }
             }
             if (!CollectionUtils.isEmpty(canUpdateHouseIds)) {
-                //添加绑定ORM_House_HouseTypeImg
-                houseDao.setAPlusHouseTypeImgLink(canUpdateHouseIds, poList.get(0).getHouseTypeImgID());
+                //添加绑定ORM_House_HouseTypeImg 2024-06-25 仝告知上海删除该逻辑
+                //houseDao.setAPlusHouseTypeImgLink(canUpdateHouseIds, poList.get(0).getHouseTypeImgID());
             }
             //添加ORM_HouseTypeImgID
             houseDao.setAPlusHouseTypeImgID(addHouseTypeAPlusImgList.get(0).getHouseTypeImgID(), addHouseTypeAPlusImgList.get(0).getAPlusHouseTypeImgKeyID(), deleteHouseTypeImg);
