@@ -11,8 +11,8 @@
         <el-table :data="tableBusinessDistrictData" stripe style="width: 100%" size="mini">
             <el-table-column prop="businessDistrictID" label="编号"></el-table-column>
             <el-table-column prop="businessDistrictName" label="城区"></el-table-column>
-            <el-table-column prop="longitudes" label="经度"></el-table-column>
-            <el-table-column prop="latitudes" label="纬度"></el-table-column>
+<%--            <el-table-column prop="longitudes" label="经度"></el-table-column>
+            <el-table-column prop="latitudes" label="纬度"></el-table-column>--%>
             <el-table-column prop="sequence" label="显示顺序"></el-table-column>
             <el-table-column prop="updateTime" label="更新时间"></el-table-column>
             <el-table-column fixed="right" label="操作" width="100">
