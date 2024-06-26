@@ -210,7 +210,7 @@ public class EstateService {
         }
         if ("无".equals(request.getModel().getBusinessDistrictName()) && "无".equals(request.getModel().getShopDistrictName())
                 && "无".equals(request.getModel().getOfficeDistrictName()) && estate.getDistrictID() > 0) {
-            Integer exists = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), null);
+            Integer exists = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), null,estate.getIsBigEstate());
             if (exists > 0) {
                 throw new RuntimeException(ResultCode.EstateExists.getCode().toString());
             }
@@ -322,7 +322,7 @@ public class EstateService {
         }
         if ("无".equals(request.getModel().getBusinessDistrictName()) && "无".equals(request.getModel().getShopDistrictName())
                 && "无".equals(request.getModel().getOfficeDistrictName()) && estate.getDistrictID() > 0) {
-            Integer exists = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), estate.getEstateID());
+            Integer exists = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), estate.getEstateID(),estate.getIsBigEstate());
             if (exists > 0) {
                 throw new RuntimeException(ResultCode.EstateExists.getCode().toString());
             }
@@ -584,7 +584,7 @@ public class EstateService {
      * 判断楼盘是否存在 存在true  不存在false
      */
     public Boolean existsEstate(ExistsEstateRequest request) {
-        Integer result = estateDao.existsEstate(request.getCityID(), request.getDistrictID(), request.getEstateName(), request.getEstateID());
+        Integer result = estateDao.existsEstate(request.getCityID(), request.getDistrictID(), request.getEstateName(), request.getEstateID(),request.getIsBigEstate());
         return result > 0;
     }
 
@@ -1180,7 +1180,7 @@ public class EstateService {
         }
         return estateDao.getEstateAdvantage(request.getEstateId());
     }
-    
+
     /*
      * @Author huzq
      * @Description  数据对比，组装变更记录
