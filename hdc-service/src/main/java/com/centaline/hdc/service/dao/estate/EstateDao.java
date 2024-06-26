@@ -125,8 +125,8 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     /**
      * 判断楼盘是否存在
      */
-    public Integer existsEstate(Integer cityId, Integer districtID, String estateName, Integer estateId) {
-        return estateMapper.existsEstate(cityId, districtID, estateName, estateId);
+    public Integer existsEstate(Integer cityId, Integer districtID, String estateName, Integer estateId,Boolean isBigEstate) {
+        return estateMapper.existsEstate(cityId, districtID, estateName, estateId, isBigEstate);
     }
 
     /**

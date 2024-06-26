@@ -692,6 +692,7 @@
     WHERE E.CityID = #{cityId} AND E.IsDelete = 0
     AND E.[IsRecycleBin] = 0
     AND E.DistrictID = #{districtID}
+    AND E.IsBigEstate = #{isBigEstate}
     AND E.EstateName = LTRIM(RTRIM(#{estateName}))
     <if test="estateId!=null and estateId!=0">
         AND EstateID != #{estateId}
