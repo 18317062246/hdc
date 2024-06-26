@@ -131,7 +131,7 @@ public enum ResultCode  implements Serializable {
      * 行政区列表为空
      **/
     DistrictIdListEmpty(0x00000404, "行政区列表为空"),
-    DistrictNotDelete(0x00000405, "行政区不能删除，请删除对应版块再执行"),
+    DistrictNotDelete(0x00000405, "行政区不能删除，请删除对应板块再执行"),
 
     BusinessDistrictNotFound(0x00000406, "住宅战区未找到"),
     BusinessDistrictExists(0x00000407, "住宅战区已存在"),

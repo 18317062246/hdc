@@ -97,7 +97,7 @@ public class GscopeController {
     /**
      * 通过行政区ID查询版块信息
      */
-    @ApiOperation(value = "通过行政区ID查询版块信息")
+    @ApiOperation(value = "通过行政区ID查询板块信息")
     @PostMapping("getGScopeByDistrictId")
     @ResponseBody
     public DataResult<List<GscopePo>> getGScopeByDistrictId(@RequestBody GetGscopeByDistrictIdRequest request) {

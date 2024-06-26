@@ -44,7 +44,7 @@
                                 <el-tab-pane label="行政区" name="district">
                                     <jsp:include page="../dictionaryManage/district.jsp"/>
                                 </el-tab-pane>
-                                <el-tab-pane label="版块" name="block">
+                                <el-tab-pane label="板块" name="block">
                                     <jsp:include page="../dictionaryManage/block.jsp"/>
                                 </el-tab-pane>
                                 <el-tab-pane label="地铁线路" name="line">
@@ -411,7 +411,7 @@
                         }
                     ],
                     gscopeName: [
-                        { required: true, message: '请输入版块名称', trigger: 'blur' }
+                        { required: true, message: '请输入板块名称', trigger: 'blur' }
                     ],
                     sequence: [
                         { required: true, message: '请输入显示排序', trigger: 'blur' }
