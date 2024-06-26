@@ -47,7 +47,7 @@
                                     <el-select style="margin: 0 10px"
                                                size="mini"
                                                clearable
-                                               placeholder="版块"
+                                               placeholder="板块"
                                                v-model="gscopeID">
                                         <el-option v-for="item in gScopeOptions"
                                                    :key="item.gscopeID"
@@ -138,7 +138,7 @@
                                     </template>
                                 </el-table-column>
                                 <el-table-column prop="districtName" label="行政区"></el-table-column>
-                                <el-table-column prop="gscopeName" label="版块"></el-table-column>
+                                <el-table-column prop="gscopeName" label="板块"></el-table-column>
                                 <jsp:include page="${cityShortEname}/index/part1.jsp"/>
                                 <el-table-column prop="detailAddress" label="地址"></el-table-column>
                                 <el-table-column prop="propertyUsagesStr" label="物业用途"></el-table-column>

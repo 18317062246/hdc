@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<!-- 字典参数-版块 -->
+<!-- 字典参数-板块 -->
 <div>
     <!-- 各种表单选择框 -->
     <div class="app-main-head">
         <el-button v-show="verifyPermissions['hdc.sys-dictionary.geographical-plate.edit']" type="danger" size="mini" @click="addBlockFormVisible">新增</el-button>
         <div class="head-div">
             <el-select v-model="blockSelectQ" size="mini" class="head-div-select">
-                <el-option label="版块" value="bk"></el-option>
+                <el-option label="板块" value="bk"></el-option>
                 <el-option label="行政区" value="xzq"></el-option>
             </el-select>
             <el-input v-model="inputBlockContent" placeholder="请输入内容" size="mini" class="head-div-input"></el-input>
@@ -59,11 +59,11 @@
         </el-footer>
     </div>
 
-    <el-dialog :close-on-click-modal="false" title="查看版块详情" :visible.sync="blockDetail">
+    <el-dialog :close-on-click-modal="false" title="查看板块详情" :visible.sync="blockDetail">
         <el-form :model="blockForm">
             <el-descriptions :column="2" size="mini" border>
                 <el-descriptions-item>
-                    <template slot="label">版块</template>
+                    <template slot="label">板块</template>
                     {{blockForm.gscopeName}}
                 </el-descriptions-item>
                 <el-descriptions-item>
@@ -92,9 +92,9 @@
         </el-form>
     </el-dialog>
 
-    <el-dialog @close="$refs['blockForm'].resetFields()" :close-on-click-modal="false" :title="blockForm.gscopeID?'编辑版块':'新增版块'" :visible.sync="blockFormVisible">
+    <el-dialog @close="$refs['blockForm'].resetFields()" :close-on-click-modal="false" :title="blockForm.gscopeID?'编辑板块':'新增板块'" :visible.sync="blockFormVisible">
         <el-form :model="blockForm" ref="blockForm" :rules="blockCheck">
-            <el-form-item label="版块名称" :label-width="formLabelWidth" prop="gscopeName">
+            <el-form-item label="板块名称" :label-width="formLabelWidth" prop="gscopeName">
                 <el-input v-model="blockForm.gscopeName" class="width_input"></el-input>
             </el-form-item>
             <el-form-item label="行政区名称" :label-width="formLabelWidth" prop="districtID">

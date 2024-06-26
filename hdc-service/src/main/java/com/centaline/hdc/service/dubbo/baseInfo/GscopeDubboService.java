@@ -73,7 +73,7 @@ public class GscopeDubboService implements IGscopeDubboService {
     }
 
     /**
-     * 通过行政区ID查询版块信息
+     * 通过行政区ID查询板块信息
      */
     @Override
     public DataResult<List<GscopePo>> getGScopeByDistrictId(GetGscopeByDistrictIdRequest request) {

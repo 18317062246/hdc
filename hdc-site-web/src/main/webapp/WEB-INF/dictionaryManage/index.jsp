@@ -40,7 +40,7 @@
                                 <el-tab-pane label="行政区" name="district">
                                     <jsp:include page="../dictionaryManage/district.jsp"/>
                                 </el-tab-pane>
-                                <el-tab-pane label="版块" name="block">
+                                <el-tab-pane label="板块" name="block">
                                     <jsp:include page="../dictionaryManage/block.jsp"/>
                                 </el-tab-pane>
 <%--                                <el-tab-pane label="街道" name="street">
@@ -132,7 +132,7 @@
                 inputRegionsContent: '',
                 zoneNameMatch: '', // 住宅片区
                 districtNameMatch: '', // 行政区
-                gScopeNameMatch: '', // 版块
+                gScopeNameMatch: '', // 板块
                 storeNameMatch: '', // 门店
                 //街道
                 streetCurrentPage: 1,  // 当前页码
@@ -167,7 +167,7 @@
                 lineToCurrentPage: 1,  // 去往哪一页
                 linePageSize: 20,  // 地铁线路每页显示的行数
                 lineTotal: 0, // 地铁线路总数量
-                // 版块
+                // 板块
                 inputBlockContent: '',
                 // 门店
                 inputStoreContent: '',
@@ -443,7 +443,7 @@
                         }
                     ],
                     gscopeName: [
-                        { required: true, message: '请输入版块名称', trigger: 'blur' }
+                        { required: true, message: '请输入板块名称', trigger: 'blur' }
                     ],
                     sequence: [
                         { required: true, message: '请输入显示排序', trigger: 'blur' }
@@ -550,7 +550,7 @@
                     this.districtNameMatch = '';
                     this.searchStoreApi();
                 } else if (this.storeSelectQ == 'bk') {
-                    // 版块
+                    // 板块
                     this.storeNameMatch = '';
                     this.gScopeNameMatch = this.inputStoreContent;
                     this.districtNameMatch = '';

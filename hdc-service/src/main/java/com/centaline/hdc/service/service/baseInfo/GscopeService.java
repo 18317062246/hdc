@@ -74,7 +74,7 @@ public class GscopeService {
             throw new RuntimeException(ResultCode.GscopeNotDelete.getCode().toString(), throwable);
         }
         Integer result = gscopeDao.markForDelete(request.getGscopeId());
-        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Gscope, OpertionTypeEnum.Delete, String.format("删除版块：%s", gscopePo.getGscopeName()));
+        operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Gscope, OpertionTypeEnum.Delete, String.format("删除板块：%s", gscopePo.getGscopeName()));
 
         return result;
     }
