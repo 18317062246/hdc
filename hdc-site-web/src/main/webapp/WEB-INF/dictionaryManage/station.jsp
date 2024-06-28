@@ -82,7 +82,7 @@
                     </el-select>
                 </el-form-item>
                 <el-form-item label="板块" :label-width="formLabelWidth" prop="gscopeID">
-                    <el-select clearable placeholder="版块" v-model="stationForm.gscopeID">
+                    <el-select clearable placeholder="板块" v-model="stationForm.gscopeID">
                         <el-option v-for="item in gScopeOptions"
                                    :key="item.gscopeID"
                                    :label="item.gscopeName"
