@@ -244,7 +244,7 @@ public class HdcService {
         //栋座名称+房号位-后1/2位作为楼盘管理
         po.setHouseTypeName(buildingPo.getBuildingName() + mathRoom);
         //栋座名称+房号位-后1/2位作为楼盘管理-户型图-户型名称
-        po.setHouseTypePrimary(String.format("%s%s%s", buildingPo.getEstateID(), buildingPo.getBuildingID(), mathRoom));
+        po.setHouseTypePrimary(request.getHouseKeyId());
         po.setGrade(request.getGrade());
         po.setEstateID(buildingPo.getEstateID());
         po.setRoomNumber(request.getRoomNumber());
@@ -253,10 +253,10 @@ public class HdcService {
         po.setBalconyNumber(request.getBalconyNumber());
         po.setBuildingArea(request.getBuildingArea());
         po.setActualArea(request.getActualArea());
-        Integer count = houseDao.getHouseTypeByGradeCount(po.getGrade(), po.getHouseTypePrimary());
-        if (count > 0) {
-            return HdcApiDataResult.Fail(0x00000015, "已拥有更高的实勘优先级户型图！", false);
-        }
+//        Integer count = houseDao.getHouseTypeByGradeCount(po.getGrade(), po.getHouseTypePrimary());
+//        if (count > 0) {
+//            return HdcApiDataResult.Fail(0x00000015, "已拥有更高的实勘优先级户型图！", false);
+//        }
 //        List<HousePo> housePoList = houseDao.searchAPlusEstTypeImage(buildingPo.getBuildingID(), roomNoLength, mathRoom);
 //        if (CollectionUtils.isEmpty(housePoList)) {
 //            return HdcApiDataResult.Fail(0x00000021, "未找到符合的房间列表！", false);
@@ -280,11 +280,12 @@ public class HdcService {
             index++;
         }
 
-        if (poList.size() == 1) {
-            //删除历史户型图
-            houseDao.updateHouseTypeImageForAPlus(poList.get(0).getHouseTypePrimary());
-        }
+//        if (poList.size() == 1) {
+//            //删除历史户型图
+//            houseDao.updateHouseTypeImageForAPlus(poList.get(0).getHouseTypePrimary());
+//        }
         //获取aplusHouseTypeImgKey存在的数据
+        //此处理是防止同步户型图时 因重复key导致失败
         List<Long> aplusHouseTypeImgKeyList = houseDao.getHouseTypeImgIDByAplusHouseTypeImgKey(aplusHouseTypeImgKeys);
         if (!CollectionUtils.isEmpty(aplusHouseTypeImgKeyList)) {
             houseDao.deleteAPlusHouseTypeImg(aplusHouseTypeImgKeyList);
@@ -293,6 +294,8 @@ public class HdcService {
                 houseDao.deleteAPlusHouseTypeImgByHouseIds(houseIds);
             }
         }
+        //根据 HouseTypePrimary 删除 [dbo].[EST_HouseTypeImg],[dbo].[ORM_HouseTypeImgID]
+        houseDao.deleteHouseTypeImageForAPlusByhouseTypePrimary(po.getHouseTypePrimary());
         //添加户型图
         houseDao.addHouseTypeImageForAPlus(poList);
         houseDao.setAPlusHouseTypeImgIDList(addHouseTypeAPlusImgList);
