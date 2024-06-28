@@ -152,6 +152,10 @@ public interface HouseMapper {
       * 添加Aplus户型图
       */
      Integer addHouseTypeImageForAPlus(@Param("poList") List<HouseTypeImgPo> poList);
+     /**
+      * 根据HouseTypePrimary标识删除户型图
+      * */
+     Integer deleteHouseTypeImageForAPlusByhouseTypePrimary(String houseTypePrimary);
 
      /**
       * 更新Aplus户型图

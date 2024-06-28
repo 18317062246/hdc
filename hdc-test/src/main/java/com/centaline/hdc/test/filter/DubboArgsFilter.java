@@ -13,7 +13,7 @@ import org.apache.dubbo.rpc.*;
 public class DubboArgsFilter implements Filter {
     @Override
     public Result invoke(Invoker<?> invoker, Invocation invocation) throws RpcException {
-        RpcContext.getContext().setAttachment(ConstantUtils.WEB_TOKEN,  "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Im1hbmFnZXIiLCJ1c2Vybm8iOiI5OTk5IiwiZXhwIjoxNjg2MDQyNDc3fQ.N-4GwzQV1CEbagwW_W5yW2b0PXJzZ75AtMhqDbktitk");
+        RpcContext.getContext().setAttachment(ConstantUtils.WEB_TOKEN,  "eyJhbGciOiJIUzI1NiIsInppcCI6IkRFRiJ9.eNrEjjsOwjAQRO_iOit57V3Hm87EpuEQUT6OFCpEEgmEuDuJgI6eV0zxNNLMQ81rpyqFH-BHfGkCSm3dbkULEEsCCVRCDCzG-DJJ9I13tT0GNpDIeiCbDhAC1pBi4liL5qOgKlS-XVSFJYqzqI0u1NQub8FEbhfrnK-nfP_HufMybbPEzpkeaesNBoiyQDe2BHm0vfOjZh5QPV8AAAD__w.BlLVmJoB2HOrGEb4cYO9uEBgLe7N4ew1nPe8ZyywA-U");
         return invoker.invoke(invocation);
     }
 }

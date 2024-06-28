@@ -56,3 +56,8 @@ ALTER TABLE [dbo].[EST_Building] ADD NoPublicRent [bit] NULL DEFAULT(0)
     GO
 EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'楼盘类别  一手：2 二手：3' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'EST_Estate', @level2type=N'COLUMN',@level2name=N'MarketLevel'
     GO
+
+
+
+ALTER TABLE [dbo].[EST_HouseTypeImg]
+ALTER COLUMN  [HouseTypePrimary] NVARCHAR(50);

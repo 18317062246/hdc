@@ -858,6 +858,13 @@
             </foreach>
         </if>
     </select>
+    <update id="deleteHouseTypeImageForAPlusByhouseTypePrimary" parameterType="java.lang.String">
+        DELETE FROM [dbo].[ORM_HouseTypeImgID] WHERE [HouseTypeImgID] IN (
+            SELECT HouseTypeImgID  FROM [dbo].[EST_HouseTypeImg] WITH(NOLOCK) WHERE [HouseTypePrimary]= #{value}
+            );
+
+        UPDATE [dbo].[EST_HouseTypeImg] SET [IsDelete]=1, UpdateTime= GETDATE() WHERE [HouseTypePrimary]= #{value};
+    </update>
 
     <select id="getHouseIdByAplusHouseTypeImgKey" resultType="java.lang.Long">
         <if test="houseImgKeys!=null and houseImgKeys.size() >0">

@@ -245,6 +245,12 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     public Integer addHouseTypeImageForAPlus(List<HouseTypeImgPo> poList) {
         return houseMapper.addHouseTypeImageForAPlus(poList);
     }
+    /**
+     * 根据HouseTypePrimary标识删除户型图
+     * */
+    public Integer deleteHouseTypeImageForAPlusByhouseTypePrimary(String houseTypePrimary) {
+        return houseMapper.deleteHouseTypeImageForAPlusByhouseTypePrimary(houseTypePrimary);
+    }
 
     /**
      * 更新状态Aplus户型图
