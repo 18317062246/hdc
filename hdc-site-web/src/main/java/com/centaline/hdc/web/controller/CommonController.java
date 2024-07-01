@@ -15,6 +15,7 @@ import com.centaline.hdc.utils.ConstantUtils;
 import com.centaline.hdc.web.service.ImageService;
 import com.centaline.hdc.web.service.CommonService;
 import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
@@ -22,8 +23,11 @@ import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
 import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 
+@Slf4j
 @Controller
 public class CommonController {
 
@@ -51,6 +55,10 @@ public class CommonController {
         result.setFlag(true);
         result.setSystemException(null);
         result.setMessage("成功");
+
+        Date today = new Date();
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss ");
+        log.info(formatter.format(today) + "docker-service-status-check");
         return result;
     }
 

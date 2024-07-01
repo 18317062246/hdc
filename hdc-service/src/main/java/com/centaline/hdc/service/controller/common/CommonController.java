@@ -16,6 +16,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -39,6 +41,9 @@ public class CommonController {
         result.setFlag(true);
         result.setSystemException(null);
         result.setMessage("成功");
+        Date today = new Date();
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss ");
+        log.info(formatter.format(today) + "docker-service-status-check");
         return result;
     }
 }
