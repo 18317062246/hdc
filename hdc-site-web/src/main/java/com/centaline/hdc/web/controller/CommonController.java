@@ -3,6 +3,7 @@ package com.centaline.hdc.web.controller;
 import com.centaline.hdc.dubbo.impl.baseinfo.IAuthorizedUserDubboService;
 import com.centaline.hdc.dubbo.impl.baseinfo.IThirdBusinessDubboService;
 import com.centaline.hdc.entity.dto.DataResult;
+import com.centaline.hdc.entity.dto.DockerStatusResult;
 import com.centaline.hdc.entity.dto.PagingResult;
 import com.centaline.hdc.entity.dto.request.anjk.SearchCommunityRequest;
 import com.centaline.hdc.entity.dto.response.anjk.SearchCommunityResponse;
@@ -13,12 +14,10 @@ import com.centaline.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.centaline.hdc.utils.ConstantUtils;
 import com.centaline.hdc.web.service.ImageService;
 import com.centaline.hdc.web.service.CommonService;
+import io.swagger.annotations.ApiOperation;
 import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
@@ -33,12 +32,27 @@ public class CommonController {
 
     @Resource
     private ImageService imageService;
-
     @DubboReference(interfaceClass = IThirdBusinessDubboService.class, registry = ConstantUtils.DUBBO_HDC)
     private IThirdBusinessDubboService thirdBusinessDubboService;
 
     @DubboReference(interfaceClass = IAuthorizedUserDubboService.class, registry = ConstantUtils.DUBBO_HDC)
     private IAuthorizedUserDubboService authorizedUserDubboService;
+
+    /**
+     * docker check
+     */
+    @ApiOperation(value = "docker check")
+    @GetMapping("/common/docker-service-status-check")
+    @ResponseBody
+    public DockerStatusResult dockerStatusCheck() {
+        DockerStatusResult result = new DockerStatusResult();
+        result.setCode(200);
+        result.setData("hello A+ Max Hdc");
+        result.setFlag(true);
+        result.setSystemException(null);
+        result.setMessage("成功");
+        return result;
+    }
 
 
     @RequestMapping("/common/getHead")
