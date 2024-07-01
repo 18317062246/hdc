@@ -67,6 +67,14 @@ public class BuildingFloorDubboService implements  IBuildingFloorDubboService {
     }
 
     /**
+     * 批量修改栋座楼层 按起始楼层来
+     */
+    @Override
+    public DataResult<Boolean> batchGenerateBuildingFloorBase(BatchGenerateBuildingFloorBaseRequest request){
+        return DataResult.Success(buildingFloorService.batchUpdateBuildingFloorBase(request));
+    }
+
+    /**
      * 新增栋座楼层
      */
     @Override

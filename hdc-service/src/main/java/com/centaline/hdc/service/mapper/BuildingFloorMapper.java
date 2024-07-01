@@ -46,4 +46,7 @@ public interface BuildingFloorMapper {
     Integer batchAddByBuildingId(@Param("buildingID") Long buildingID);
 
     Integer  updateBuildingFloorElectricityAndWaterTypeForHouseId(UpdateBuildingAndFloorByHouseAPlusIdPo po);
+
+    Integer batchUpdateBuildingFloorBase(@Param("buildingID") Long buildingID,@Param("floorIds") List<Long> floorIds, @Param("t") GenerateBuildingFloorPo t);
+
 }
