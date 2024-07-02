@@ -74,6 +74,13 @@ public class FloorController {
         return dataResult;
     }
 
+    @PostMapping("/detail/batch/generatebase")
+    @ResponseBody
+    public DataResult<Boolean> batchGenerateBuildingFloorBase(@RequestBody BatchGenerateBuildingFloorBaseRequest request) {
+        DataResult<Boolean> dataResult = floorService.batchGenerateBuildingFloorBase(request);
+        return dataResult;
+    }
+
     /**
      * 删除楼层
      * @param request

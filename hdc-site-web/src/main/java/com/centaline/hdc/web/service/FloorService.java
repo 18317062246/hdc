@@ -78,6 +78,13 @@ public class FloorService {
         return result;
     }
 
+    public DataResult<Boolean> batchGenerateBuildingFloorBase(BatchGenerateBuildingFloorBaseRequest request){
+
+        DataResult<Boolean> result = new DataResult<>();
+        result= buildingFloorDubboService.batchGenerateBuildingFloorBase(request);
+        return result;
+    }
+
     public DataResult<Boolean> deleteBuildingFloor(DeleteBuildingFloorRequest request){
 
         DataResult<Boolean> result = new DataResult<>();
