@@ -23,7 +23,7 @@ public class DistrictDubboService  implements IDistrictDubboService {
      * 根据行政区ID查找行政区
      */
     @Override
-    public DataResult<DistrictPo> gtDistrictById(GetDistrictByIdRequest request) {
+    public DataResult<DistrictPo> getDistrictById(GetDistrictByIdRequest request) {
         return DataResult.Success(districtService.getDistrictById(request));
     }
 

@@ -51,6 +51,7 @@ public class ErrorLogService {
         try {
             if (po.getMethodName().toLowerCase(Locale.ROOT).contains("search")
                     || po.getMethodName().toLowerCase(Locale.ROOT).contains("query")
+                    || po.getMethodName().toLowerCase(Locale.ROOT).contains("select")
                     || po.getMethodName().toLowerCase(Locale.ROOT).startsWith("get")
                     || po.getMethodName().toLowerCase(Locale.ROOT).startsWith("exist")
                     || po.getMethodName().toLowerCase(Locale.ROOT).startsWith("login")
