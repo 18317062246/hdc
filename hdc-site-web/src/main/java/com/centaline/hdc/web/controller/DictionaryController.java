@@ -137,7 +137,7 @@ public class DictionaryController {
     @PostMapping("district/getDisInfoById")
     @ResponseBody
     public DataResult<DistrictPo> getDisInfoById(@RequestBody GetDistrictByIdRequest request) {
-        return districtDubboService.gtDistrictById(request);
+        return districtDubboService.getDistrictById(request);
     }
 
     @PostMapping("district/districtCheck")
