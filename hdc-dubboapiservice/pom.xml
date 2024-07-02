@@ -25,11 +25,11 @@
 		</dependency>
     </dependencies>
 	<groupId>com.centaline.hdc</groupId>
-	<version>1.0.0-SNAPSHOT</version>
+	<version>1.0.2-SNAPSHOT</version>
 	<name>hdc-dubboapiservice</name>
 	<packaging>jar</packaging>
 <!--	镜像上传 上海 http://shnexus.centaline.com.cn 深圳 http://nexus.centaline.com.cn-->
-<!--	测试环境版本 1.0.0-SNAPSHOT 生产环境 1.0.0-SNAPSHOT-->
+<!--	测试环境版本 1.0.2-SNAPSHOT 生产环境 1.0.2-SNAPSHOT-->
 <!--	<repositories>-->
 <!--		<repository>-->
 <!--			<id>nexus</id>-->
