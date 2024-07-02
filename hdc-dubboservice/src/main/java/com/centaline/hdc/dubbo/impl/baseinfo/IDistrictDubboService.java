@@ -14,7 +14,7 @@ public interface IDistrictDubboService {
     /**
      * 根据行政区ID查找行政区
      */
-    DataResult<DistrictPo> gtDistrictById(GetDistrictByIdRequest request);
+    DataResult<DistrictPo> getDistrictById(GetDistrictByIdRequest request);
 
     /**
      * 添加行政区
