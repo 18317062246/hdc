@@ -83,6 +83,8 @@ public class SchoolPo implements Serializable {
      * 学校等级
      **/
     public Integer schoolGrade;
+
+    public String schoolGradeStr;
     /**
      * 学校等级
      **/

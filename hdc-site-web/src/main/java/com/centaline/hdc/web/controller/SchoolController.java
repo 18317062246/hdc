@@ -219,8 +219,8 @@ public class SchoolController {
         Integer schoolType = schoolPo.getSchoolType() == null ? 0 : schoolPo.getSchoolType();
         schoolPo.setSchoolType(schoolType);
         //学校等级
-        Integer schoolGrade = schoolPo.getSchoolGrade() == null ? 0 : schoolPo.getSchoolGrade();
-        schoolPo.setSchoolGrade(schoolGrade);
+        String schoolGrade = schoolPo.getSchoolGrade() == null ? "''" : schoolPo.getSchoolGrade().toString();
+        schoolPo.setSchoolGradeStr(schoolGrade);
         if (schoolPo.getSchoolInfo() != null) {
             schoolPo.setSchoolInfo(schoolPo.getSchoolInfo().replace("\r", "\\r"));
             schoolPo.setSchoolInfo(schoolPo.getSchoolInfo().replace("\n", "\\n"));
