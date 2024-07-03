@@ -383,7 +383,7 @@
                 districtID:${data.districtID},
                 gscopeID:${data.gscopeID},
                 schoolProperty:${data.schoolProperty},
-                schoolGrade:${data.schoolGrade},
+                schoolGrade:${data.schoolGradeStr},
                 schoolAddress:'${data.schoolAddress}',
                 longitudes:'${data.longitudes}',
                 latitudes:'${data.latitudes}',
