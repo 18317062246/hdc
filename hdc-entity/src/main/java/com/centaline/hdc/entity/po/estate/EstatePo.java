@@ -712,7 +712,7 @@ public class EstatePo implements Serializable {
     /**
      * 楼盘介绍
      **/
-    @Compare("备注")
+    @Compare("楼盘概况")
     public String estateDESC;
 
     /**
@@ -728,6 +728,7 @@ public class EstatePo implements Serializable {
     /**
      * 周边配套
      **/
+    @Compare("周边配套")
     public String aroundFacilitie;
 
     /**
