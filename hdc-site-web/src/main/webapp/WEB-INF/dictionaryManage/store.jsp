@@ -180,7 +180,7 @@
                 {{storeForm.districtName}}
             </el-descriptions-item>
             <el-descriptions-item>
-                <template slot="label">版块</template>
+                <template slot="label">板块</template>
                 {{storeForm.gscopeName}}
             </el-descriptions-item>
             <el-descriptions-item>
