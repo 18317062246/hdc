@@ -124,7 +124,9 @@
                                     </el-select>
                                 </div>
                                 <div class="els sub">
-                                    <p style="font-size: 12px;">学校等级<span style="color: red;">(必填)</span></p>
+                                    <p style="font-size: 12px;">学校等级
+                                        <%--<span style="color: red;">(必填2)</span>--%>
+                                    </p>
                                     <el-select v-model="schoolGrade" placeholder="请选择" size="mini">
                                         <el-option
                                                 v-for="item in schoolGrades"
@@ -381,7 +383,7 @@
                 districtID:${data.districtID},
                 gscopeID:${data.gscopeID},
                 schoolProperty:${data.schoolProperty},
-                schoolGrade:${data.schoolGrade},
+                schoolGrade:${data.schoolGradeStr},
                 schoolAddress:'${data.schoolAddress}',
                 longitudes:'${data.longitudes}',
                 latitudes:'${data.latitudes}',
@@ -602,10 +604,10 @@
                     this.$message.error('学校公/私不得为空');
                     return
                 }
-                if(this.schoolGrade == '' || this.schoolGrade == null){
+/*                if(this.schoolGrade == '' || this.schoolGrade == null){
                     this.$message.error('学校等级不得为空');
                     return
-                }
+                }*/
                 if(this.schoolAddress == '' || this.schoolAddress == null){
                     this.$message.error('学校地址不得为空');
                     return
