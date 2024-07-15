@@ -105,6 +105,9 @@
     <select id="getCountByEstateId" parameterType="java.lang.Integer" resultType="java.lang.Integer">
         SELECT COUNT(1) FROM  [dbo].[EST_EstateUplinkInfo] S    WHERE S.EstateID = #{value}
     </select>
+    <select id="initUplinkInfo" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        insert [dbo].[EST_EstateUplinkInfo](EstateID) VALUES (#{value})
+    </select>
     <!--添加楼盘表附加工商写字楼信息-->
     <select id="insert" parameterType="com.centaline.hdc.entity.po.estate.EstateUplinkInfoPo" resultType="java.lang.Integer">
       EXEC	[dbo].[SP_HDC_EDIT_EST_EstateUplinkInfo]

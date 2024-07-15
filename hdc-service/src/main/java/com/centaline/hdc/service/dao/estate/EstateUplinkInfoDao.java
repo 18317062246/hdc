@@ -53,4 +53,11 @@ public class EstateUplinkInfoDao  implements IBaseDao<EstateUplinkInfoPo, Intege
     public Integer getCountByEstateId(Integer estateId) {
         return estateUplinkInfoMapper.getCountByEstateId(estateId);
     }
+
+    /**
+     * 初始化
+     * */
+    public  Integer  initUplinkInfo(Integer estateId) {
+        return estateUplinkInfoMapper.initUplinkInfo(estateId);
+    }
 }
