@@ -322,7 +322,7 @@ public class EstateService {
         }
         if ("无".equals(request.getModel().getBusinessDistrictName()) && "无".equals(request.getModel().getShopDistrictName())
                 && "无".equals(request.getModel().getOfficeDistrictName()) && estate.getDistrictID() > 0) {
-            Integer exists = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), estate.getEstateID(),estate.getIsBigEstate());
+            Integer exists = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), estate.getEstateID(), estate.getIsBigEstate());
             if (exists > 0) {
                 throw new RuntimeException(ResultCode.EstateExists.getCode().toString());
             }
@@ -344,7 +344,7 @@ public class EstateService {
             logDetail3 = String.format("解锁：%s→%s", estate.getEstateCode(), estate.getEstateName());
         }
         // 记录地铁站点变更信息
-        if(estate.getStationIds()!=null) {
+        if (estate.getStationIds() != null) {
             estate.setStationIds(estate.getStationIds().stream().filter(x -> (x != null && x > 0)).collect(Collectors.toList()));
         }
         List<Integer> stationIds = estate.getStationIds();
@@ -374,6 +374,9 @@ public class EstateService {
 
         Integer result = 0;
         try {
+            if (estateDao.containsEstateAdditionInfo(estate.getEstateID()) == 0) {
+                estateDao.addEstateAdvantage(estate.getEstateID(), null);
+            }
             result = estateDao.updateById(estate);
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());
@@ -409,27 +412,25 @@ public class EstateService {
         }
         request.getModel().getUplinkInfo().setEstateID(estate.getEstateID());
         Integer infoCount = estateUplinkInfoDao.getCountByEstateId(estate.getEstateID());
+
+        if (infoCount == 0) {
+            estateUplinkInfoDao.initUplinkInfo(estate.getEstateID());
+        }
         String logUplinkInfoDetail = "";
-        if (infoCount > 0) {
-            EstateUplinkInfoPo newUplinkInfo = request.getModel().getUplinkInfo();
-            EstateUplinkInfoPo oldEstateUplinkInfoPo = estateUplinkInfoDao.getByEstateId(oldEstate.getEstateID());
+        EstateUplinkInfoPo newUplinkInfo = request.getModel().getUplinkInfo();
+        EstateUplinkInfoPo oldEstateUplinkInfoPo = estateUplinkInfoDao.getByEstateId(oldEstate.getEstateID());
 
-            result = estateUplinkInfoDao.updateById(newUplinkInfo);
-            // 楼盘基础设施比较
-            String uplinkInfoResult = estateUplinkInfoPocompareUtils.compare(oldEstateUplinkInfoPo, newUplinkInfo);
-            if (StringUtils.isNotBlank(uplinkInfoResult)) {
-                logUplinkInfoDetail = String.format("%s修改楼盘附加工商写字楼信息：%s",
-                        estate.getEstateCode(), uplinkInfoResult);
-            }
-
-        } else {
-            logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息：%s", estate.getEstateCode());
+        result = estateUplinkInfoDao.updateById(newUplinkInfo);
+        // 楼盘基础设施比较
+        String uplinkInfoResult = estateUplinkInfoPocompareUtils.compare(oldEstateUplinkInfoPo, newUplinkInfo);
+        if (StringUtils.isNotBlank(uplinkInfoResult)) {
+            logUplinkInfoDetail = String.format("%s修改楼盘附加工商写字楼信息：%s",
+                    estate.getEstateCode(), uplinkInfoResult);
         }
         if (StringUtils.isNotBlank(logUplinkInfoDetail)) {
             operationLogService.insert(functionModuleEnum
                     , OperationItemEnum.Estate, OpertionTypeEnum.Add, logUplinkInfoDetail);
         }
-
         //ccai日志
         ccaiUpdateDao.addEstateChange(estate, oldEstate);
         return result > 0;
