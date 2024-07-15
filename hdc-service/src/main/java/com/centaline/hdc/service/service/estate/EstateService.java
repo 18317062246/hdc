@@ -399,7 +399,7 @@ public class EstateService {
             logDetail3 = String.format("解锁：%s→%s", estate.getEstateCode(), estate.getEstateName());
         }
         // 记录地铁站点变更信息
-        if(estate.getStationIds()!=null) {
+        if (estate.getStationIds() != null) {
             estate.setStationIds(estate.getStationIds().stream().filter(x -> (x != null && x > 0)).collect(Collectors.toList()));
         }
         List<Integer> stationIds = estate.getStationIds();
@@ -448,6 +448,9 @@ public class EstateService {
         }
         Integer result = 0;
         try {
+            if (estateDao.containsEstateAdditionInfo(estate.getEstateID()) == 0) {
+                estateDao.addEstateAdvantage(estate.getEstateID(), null);
+            }
             result = estateDao.updateById(estate);
         } catch (Exception ex) {
             Throwable throwable = new Throwable(ex.getMessage());
@@ -483,21 +486,21 @@ public class EstateService {
         }
         estate.getUplinkInfo().setEstateID(estate.getEstateID());
         Integer infoCount = estateUplinkInfoDao.getCountByEstateId(estate.getEstateID());
+
+        if (infoCount == 0) {
+            estateUplinkInfoDao.initUplinkInfo(estate.getEstateID());
+        }
         String logUplinkInfoDetail = "";
-        if (infoCount > 0) {
-            EstateUplinkInfoPo newUplinkInfo = estate.getUplinkInfo();
-            EstateUplinkInfoPo oldEstateUplinkInfoPo = estateUplinkInfoDao.getByEstateId(oldEstate.getEstateID());
 
-            result = estateUplinkInfoDao.updateById(newUplinkInfo);
-            // 楼盘基础设施比较
-            String uplinkInfoResult = estateUplinkInfoPocompareUtils.compare(oldEstateUplinkInfoPo, newUplinkInfo);
-            if (StringUtils.isNotBlank(uplinkInfoResult)) {
-                logUplinkInfoDetail = String.format("%s修改楼盘附加工商写字楼信息：%s",
-                        estate.getEstateCode(), uplinkInfoResult);
-            }
+        EstateUplinkInfoPo newUplinkInfo = estate.getUplinkInfo();
+        EstateUplinkInfoPo oldEstateUplinkInfoPo = estateUplinkInfoDao.getByEstateId(oldEstate.getEstateID());
 
-        } else {
-            logUplinkInfoDetail = String.format("新增楼盘附加工商写字楼信息：%s", estate.getEstateCode());
+        result = estateUplinkInfoDao.updateById(newUplinkInfo);
+        // 楼盘基础设施比较
+        String uplinkInfoResult = estateUplinkInfoPocompareUtils.compare(oldEstateUplinkInfoPo, newUplinkInfo);
+        if (StringUtils.isNotBlank(uplinkInfoResult)) {
+            logUplinkInfoDetail = String.format("%s修改楼盘附加工商写字楼信息：%s",
+                    estate.getEstateCode(), uplinkInfoResult);
         }
         if (StringUtils.isNotBlank(logUplinkInfoDetail)) {
             operationLogService.insert(functionModuleEnum
