@@ -3162,9 +3162,12 @@
                     let url="/estateframe/checkHouseTypeImageUseHouse"
                     axios.post(url, datas).then(
                         response => {
+                            console.log(2222)
                             let data = response.data;
                             if (data.resultNo == 0) {
-                                if(data.result==true){
+                                console.log(33333)
+                                if(data.result==false){
+                                    console.log(44444)
                                     this.$confirm('删除户型图，将解除该户型房间的关联关系', '提示', {
                                         confirmButtonText: '确定',
                                         cancelButtonText: '取消',
@@ -3186,12 +3189,20 @@
                                     });
                                 }
 
+                                else{
+                                    console.log(55555)
+                                    this.$message.error('户型图正在使用,无法删除!');
+                                }
+
                             } else {
                                 this.$message.error(data.message);
                             }
                         }
                     ).catch(
-                        console.log("checkHouseTypeImageUseHouse 请求err")
+
+                        error => {
+                            console.error(error);
+                        }
                     );
                 }
                 else{
