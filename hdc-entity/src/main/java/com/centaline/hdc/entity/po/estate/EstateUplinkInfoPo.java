@@ -70,6 +70,7 @@ public class EstateUplinkInfoPo implements Serializable {
     /**
      * 空调费
      **/
+    @Compare(value = "空调费")
     public String airFeeDesc;
     /**
      * 网络

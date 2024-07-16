@@ -504,7 +504,7 @@ public class EstateService {
         }
         if (StringUtils.isNotBlank(logUplinkInfoDetail)) {
             operationLogService.insert(functionModuleEnum
-                    , OperationItemEnum.Estate, OpertionTypeEnum.Add, logUplinkInfoDetail);
+                    , OperationItemEnum.Estate, OpertionTypeEnum.Change, logUplinkInfoDetail);
         }
 
         //ccai日志
