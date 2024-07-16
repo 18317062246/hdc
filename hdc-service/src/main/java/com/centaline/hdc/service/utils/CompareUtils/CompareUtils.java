@@ -119,44 +119,54 @@ public class CompareUtils<T> {
             // 变更后的值
             String tv = Optional.ofNullable(tn.getFieldValue()).orElse("").toString();
             // BigDecimal 特殊处理避免输出科学计数法  导致转换字符串后对比结果错误
-            if(sn.getFiledType().contains("java.math.BigDecimal")){
+            if (sn.getFiledType().contains("java.math.BigDecimal")) {
                 // 判空+ 避免输出科学计数法
-                if(StringUtils.isNotBlank(sv)){
-                    sv =new BigDecimal(sv).stripTrailingZeros().toPlainString();
+                if (StringUtils.isNotBlank(sv)) {
+                    sv = new BigDecimal(sv).stripTrailingZeros().toPlainString();
                 }
-                if(StringUtils.isNotBlank(tv)){
+                if (StringUtils.isNotBlank(tv)) {
                     tv = new BigDecimal(tv).stripTrailingZeros().toPlainString();
                 }
             }
             // Boolean类型处理
-            if(sn.getFiledType().contains("java.lang.Boolean")){
-                if(sn.getFieldValue()!=null){
-                    sv = ((Boolean)sn.getFieldValue()).booleanValue() ? "是":"否";
+            if (sn.getFiledType().contains("java.lang.Boolean")) {
+                if (sn.getFieldValue() != null) {
+                    sv = ((Boolean) sn.getFieldValue()).booleanValue() ? "是" : "否";
                 }
-                if(tn.getFieldValue()!=null){
-                    tv = ((Boolean)tn.getFieldValue()).booleanValue() ? "是":"否";
+                if (tn.getFieldValue() != null) {
+                    tv = ((Boolean) tn.getFieldValue()).booleanValue() ? "是" : "否";
                 }
 
             }
             // Date类型处理
-            if(sn.getFiledType().contains("java.util.Date")){
-                if(StringUtils.isNotBlank(sv) && StringUtils.isNotBlank(sn.getPattern())){
-                    sv = DateUtil.format((Date)sn.getFieldValue(), JwtConstants.DATE_YEAR_FORMAT);
+            if (sn.getFiledType().contains("java.util.Date")) {
+                if (StringUtils.isNotBlank(sv) && StringUtils.isNotBlank(sn.getPattern())) {
+                    sv = DateUtil.format((Date) sn.getFieldValue(), JwtConstants.DATE_YEAR_FORMAT);
                 }
-                if(StringUtils.isNotBlank(tv)&& StringUtils.isNotBlank(tn.getPattern())){
-                    tv = DateUtil.format((Date)tn.getFieldValue(), JwtConstants.DATE_YEAR_FORMAT);
+                if (StringUtils.isNotBlank(tv) && StringUtils.isNotBlank(tn.getPattern())) {
+                    tv = DateUtil.format((Date) tn.getFieldValue(), JwtConstants.DATE_YEAR_FORMAT);
                 }
             }
             // 只有两者属性值不一致时, 才显示变化情况
-            if (!sv.equals(tv)) {
+            if (!sv.equals(tv) ) {
                 // 如果注解中配置了字典名，则需要获取对应得字典值
-                if(StringUtils.isNotBlank(sn.getFileEnumName())){
-                    sv =   Optional.ofNullable(itemMap.get(sn.getFileEnumName()+sv)).orElse(sv).toString();
-                    tv = Optional.ofNullable(itemMap.get(sn.getFileEnumName()+tv)).orElse(tv).toString();
-                }
-                sb.append(String.format("%s：%s → %s", sn.getFieldName(), sv, tv));
-                if (current < size) {
-                    sb.append(BR);
+                if (StringUtils.isNotBlank(sn.getFileEnumName())
+                        &&
+                        !("".equals(tv) && "0".equals(sv))) {
+                    sv = Optional.ofNullable(itemMap.get(sn.getFileEnumName() + sv)).orElse(sv).toString();
+                    if ("0".equals(sv)) {
+                        sv = "";
+                    }
+                    tv = Optional.ofNullable(itemMap.get(sn.getFileEnumName() + tv)).orElse(tv).toString();
+                    sb.append(String.format("%s：%s → %s", sn.getFieldName(), sv, tv));
+                    if (current < size) {
+                        sb.append(BR);
+                    }
+                } else if (!StringUtils.isNotBlank(sn.getFileEnumName())) {
+                    sb.append(String.format("%s：%s → %s", sn.getFieldName(), sv, tv));
+                    if (current < size) {
+                        sb.append(BR);
+                    }
                 }
             }
         }
