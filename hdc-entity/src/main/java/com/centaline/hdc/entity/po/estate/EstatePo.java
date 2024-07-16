@@ -411,6 +411,7 @@ public class EstatePo implements Serializable {
     /**
      * 栋座总数
      **/
+    @Compare(value = "商业总层")
     public Integer buildingNumber;
 
     /**
@@ -744,8 +745,9 @@ public class EstatePo implements Serializable {
     public String estateDESC;
 
     /**
-     * 区域介绍
+     * 周边配套
      **/
+    @Compare("周边配套")
     public String aroundDESC;
 
     /**
@@ -753,10 +755,7 @@ public class EstatePo implements Serializable {
      **/
     public String aroundTraffic;
 
-    /**
-     * 周边配套
-     **/
-    @Compare("周边配套")
+    @Compare("备注")
     public String aroundFacilitie;
 
     /**
