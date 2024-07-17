@@ -27,4 +27,9 @@ public interface EstateUplinkInfoMapper {
       * 修改
       * */
      Integer updateById(EstateUplinkInfoPo po);
+
+     /**
+     * 初始化
+     * */
+     Integer  initUplinkInfo(Integer estateId);
 }
