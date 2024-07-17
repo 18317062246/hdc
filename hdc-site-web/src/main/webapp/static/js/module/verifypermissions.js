@@ -3,10 +3,6 @@ var verifypermissions={
         var result=false;
         ajaxDataResult($, "/authorizeduser/verifypermissions", {"codes": [code]}, function (data) {
             if(!!data.result[code]){
-                //data.result[code]=false
-                if(!data.result[code]){
-
-                }
                 result= data.result[code];
             }
         },false)
@@ -24,13 +20,12 @@ var verifypermissions={
         var result=false;
         ajaxDataResult($, "/authorizeduser/verifypermissions", {"codes": [code]}, function (data) {
             if(!!data.result[code]){
-                //data.result[code]=false
-                if(!data.result[code]){
-                    var loading = layer.msg(msg, { icon: 2, shade: 1, time: 5000 }, function(){
-                        winClose();
-                    });
-                }
                 result= data.result[code];
+            }
+            else{
+                var loading = layer.msg(msg, { icon: 2, shade: 1, time: 5000 }, function(){
+                    winClose();
+                });
             }
         },false)
         console.log("result",result)
@@ -41,11 +36,10 @@ var verifypermissions={
         var result=false;
         ajaxDataResult($, "/authorizeduser/verifypermissions", {"codes": [code]}, function (data) {
             if(!!data.result[code]){
-                //data.result[code]=false
-                if(!data.result[code]){
-                    layer.msg(msg, { icon: 2 });
-                }
                 result= data.result[code];
+            }
+            else{
+                layer.msg(msg, { icon: 2 });
             }
         },false)
         console.log("result",result)
@@ -56,10 +50,6 @@ var verifypermissions={
         var result=false;
         ajaxDataResult($, "/authorizeduser/verifypermissions", {"codes": [code]}, function (data) {
             if(!!data.result[code]){
-                //data.result[code]=false
-                if(!data.result[code]){
-                    //layer.msg('没有权限', { icon: 2 });
-                }
                 result= data.result[code];
             }
         },false)
