@@ -22,7 +22,7 @@ var verifypermissions={
             if(!!data.result[code]){
                 result= data.result[code];
             }
-            else{
+            else {
                 var loading = layer.msg(msg, { icon: 2, shade: 1, time: 5000 }, function(){
                     winClose();
                 });

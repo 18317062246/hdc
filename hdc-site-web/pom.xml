@@ -5,11 +5,11 @@
     <parent>
         <artifactId>hdc-base</artifactId>
         <groupId>com.centaline.hdc</groupId>
-        <version>1.0.0-SNAPSHOT</version>
+        <version>1.0.2-SNAPSHOT</version>
     </parent>
     <groupId>com.centaline.hdc</groupId>
     <artifactId>hdc-site-web</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>1.0.2-SNAPSHOT</version>
     <name>hdc-site-web</name>
     <packaging>jar</packaging>
     <description>hdc web project for Spring Boot</description>
@@ -26,7 +26,7 @@
         <dependency>
             <groupId>com.centaline.hdc</groupId>
             <artifactId>hdc-common</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <version>1.0.2-SNAPSHOT</version>
             <scope>compile</scope>
             <exclusions>
                 <exclusion>
@@ -93,7 +93,7 @@
         <dependency>
             <groupId>com.centaline.hdc</groupId>
             <artifactId>hdc-dubboservice</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <version>1.0.2-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
