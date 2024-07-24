@@ -400,7 +400,7 @@ public class EstateService {
         }
         // 记录地铁站点变更信息
         if (estate.getStationIds() != null) {
-            estate.setStationIds(estate.getStationIds().stream().filter(x -> (x != null && x > 0)).collect(Collectors.toList()));
+            estate.setStationIds(estate.getStationIds().stream().filter(x -> (x != null && x > 0)).distinct().collect(Collectors.toList()));
         }
         List<Integer> stationIds = estate.getStationIds();
         StringBuilder stationLog = new StringBuilder(200);
@@ -532,7 +532,7 @@ public class EstateService {
             estate.setEstateSchools(new ArrayList<>());
         }
         estate.setSchoolIds(estate.getEstateSchools().stream()
-                .map((x) -> x.getSchoolID())
+                .map((x) -> x.getSchoolID()).distinct()
                 .collect(Collectors.toList()));
         List<EstateStationPo> estateStationPos = estateDao.getEstateStationByEstateId(estate.getEstateID());
         // begin 需要知道地铁线路对应的所有站点信息
