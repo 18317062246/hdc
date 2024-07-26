@@ -64,23 +64,20 @@ public class DistrictService {
         checkDistrictNameRequest.setDistrictName(request.getModel().getDistrictName());
         checkDistrictNameRequest.setCityId(request.getModel().getCityID());
         Boolean checkName = districtDao.checkDistrictNameRequest(checkDistrictNameRequest);
-        if (!checkName){
+        if (!checkName) {
             throw new RuntimeException(ResultCode.DistrictExists.getCode().toString());
         }
 
         DistrictPo districtInDb = districtDao.getById(request.getModel().getDistrictID());
-        if (districtInDb == null)
-        {
+        if (districtInDb == null) {
             throw new RuntimeException(ResultCode.DistrictNotFound.getCode().toString());
         }
-        if (districtInDb.getUpdateTime().getTime() > request.getModel().getUpdateTime().getTime())
-        {
+        if (districtInDb.getUpdateTime() != null && districtInDb.getUpdateTime().getTime() > request.getModel().getUpdateTime().getTime()) {
             throw new RuntimeException(ResultCode.DistrictOutofDate.getCode().toString());
         }
         Integer result = districtDao.updateById(request.getModel());
-        if (!request.getModel().getDistrictName().equals(districtInDb.getDistrictName()))
-        {
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District, OpertionTypeEnum.Change, String.format("行政区名称：%s→%s", districtInDb.getDistrictName(),request.getModel().getDistrictName()));
+        if (!request.getModel().getDistrictName().equals(districtInDb.getDistrictName())) {
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.District, OpertionTypeEnum.Change, String.format("行政区名称：%s→%s", districtInDb.getDistrictName(), request.getModel().getDistrictName()));
         }
         return result;
     }

@@ -65,25 +65,21 @@ public class LineService {
      **/
     public Integer updateLine(UpdateLineRequest request) {
         LinePo line = new LinePo();
-        BeanUtils.copyProperties(request.getModel(),line);
+        BeanUtils.copyProperties(request.getModel(), line);
         Integer count = lineDao.getByCityAndLine(line);
-        if (count > 0 )
-        {
+        if (count > 0) {
             throw new RuntimeException(ResultCode.LineExists.getCode().toString());
         }
         LinePo lineInDb = lineDao.getById(line.getLineID());
-        if (lineInDb == null)
-        {
+        if (lineInDb == null) {
             throw new RuntimeException(ResultCode.LineNotFound.getCode().toString());
         }
-        if (lineInDb.getUpdateTime().getTime() > line.getUpdateTime().getTime())
-        {
+        if (lineInDb.getUpdateTime() != null && lineInDb.getUpdateTime().getTime() > line.getUpdateTime().getTime()) {
             throw new RuntimeException(ResultCode.LineOutofDate.getCode().toString());
         }
         Integer result = lineDao.updateById(line);
-        if (!line.getLineName().equals(lineInDb.getLineName()))
-        {
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Change, String.format("地铁线路名称：%s→%s", lineInDb.getLineName(),line.getLineName()));
+        if (!line.getLineName().equals(lineInDb.getLineName())) {
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Line, OpertionTypeEnum.Change, String.format("地铁线路名称：%s→%s", lineInDb.getLineName(), line.getLineName()));
         }
         return result;
     }
