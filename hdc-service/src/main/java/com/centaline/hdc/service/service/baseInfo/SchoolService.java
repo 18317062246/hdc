@@ -92,7 +92,7 @@ public class SchoolService {
         if (schoolInDB == null) {
             throw new RuntimeException(ResultCode.SchoolNotFound.getCode().toString());
         }
-        if (schoolInDB.getUpdateTime().getTime() > school.getUpdateTime().getTime()) {
+        if (schoolInDB.getUpdateTime() != null && schoolInDB.getUpdateTime().getTime() > school.getUpdateTime().getTime()) {
             throw new RuntimeException(ResultCode.SchoolOutofDate.getCode().toString());
         }
 

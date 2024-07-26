@@ -81,24 +81,20 @@ public class StoreService {
         checkStoreNameRequest.setStoreName(request.getModel().getStoreName());
         Boolean checkName = storeDao.checkStoreName(checkStoreNameRequest);
         checkStoreNameRequest.setCityID(request.getModel().getCityID());
-        if (!checkName)
-        {
+        if (!checkName) {
             throw new RuntimeException(ResultCode.StoreNotFound.getCode().toString());
         }
 
         StorePo storeInDb = storeDao.getById(request.getModel().getStoreID());
-        if (storeInDb == null)
-        {
+        if (storeInDb == null) {
             throw new RuntimeException(ResultCode.StoreExists.getCode().toString());
         }
-        if (storeInDb.getUpdateTime().getTime() > request.getModel().getUpdateTime().getTime())
-        {
+        if (storeInDb.getUpdateTime() != null && storeInDb.getUpdateTime().getTime() > request.getModel().getUpdateTime().getTime()) {
             throw new RuntimeException(ResultCode.StoreOutofDate.getCode().toString());
         }
         Integer integer = storeDao.updateById(request.getModel());
-        if (!request.getModel().getStoreName().equals(storeInDb.getStoreName()))
-        {
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Store, OpertionTypeEnum.Change,String.format("门店名:%->%s",storeInDb.getStoreName(),request.getModel().getStoreName()));
+        if (!request.getModel().getStoreName().equals(storeInDb.getStoreName())) {
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Store, OpertionTypeEnum.Change, String.format("门店名:%->%s", storeInDb.getStoreName(), request.getModel().getStoreName()));
         }
         return integer;
     }
