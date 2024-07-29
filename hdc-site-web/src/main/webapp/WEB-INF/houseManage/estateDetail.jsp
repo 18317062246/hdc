@@ -619,7 +619,7 @@
                                                type="danger"
                                                size="mini"
                                                @click="estateSchoolVisible = true">新增对口学校</el-button>
-                                    <el-descriptions v-for="school in schoolData" :key="school.schoolID" :title=school.schoolTypeName direction="vertical" :column="8" border size="mini" style="margin-top: 15px">
+<%--                                    <el-descriptions v-for="school in schoolData" :key="school.schoolID" :title=school.schoolTypeName direction="vertical" :column="8" border size="mini" style="margin-top: 15px">
                                         <el-descriptions-item label="学校名称">{{ school.schoolName }}</el-descriptions-item>
                                         <el-descriptions-item label="学校等级">{{ school.schoolGradeName }}</el-descriptions-item>
                                         <el-descriptions-item label="公/私">{{ school.schoolPropertyName }}</el-descriptions-item>
@@ -634,7 +634,34 @@
                                                        :disabled=!verifyPermissions['hdc.estate.manager.info-school.edit']
                                                        @click="deleteEstateSchool(school.schoolID)">删除</el-button>
                                         </el-descriptions-item>
-                                    </el-descriptions>
+                                    </el-descriptions>--%>
+                                    <div v-for="(school,index) in schoolData" :key="index"></div>
+
+                                    <div v-for="(schoolData, key, index) in schoolDataGroup" style="margin-top: 15px">
+                                        <div class="el-descriptions__header"><div class="el-descriptions__title">{{key}}</div><div class="el-descriptions__extra"></div></div>
+                                        <el-table :data="schoolData" border style="width: 100%" :header-cell-style="{background:'#DDDDDD'}">
+                                            <el-table-column prop="schoolName" label="学校名称" ></el-table-column>
+                                            <el-table-column prop="schoolGradeName" label="学校等级"></el-table-column>
+                                            <el-table-column prop="schoolPropertyName" label="公/私" ></el-table-column>
+                                            <el-table-column prop="featureLabel" label="特色标签" ></el-table-column>
+                                            <el-table-column prop="enrollmentScore" label="入学积分" ></el-table-column>
+                                            <el-table-column   label="招生简章" >
+                                                <template slot-scope="scope">
+                                                    <el-button type="text" size="mini" @click="seeEstateSchool(scope.row.schoolID, scope.row.schoolName)">查看</el-button>
+                                                </template>
+                                            </el-table-column>
+                                            <el-table-column prop="schoolAddress" label="学校地址" ></el-table-column>
+                                            <el-table-column   label="操作" width="180">
+                                                <template slot-scope="scope">
+                                                    <el-button type="text" size="mini"
+                                                               :disabled=!verifyPermissions['hdc.estate.manager.info-school.edit']
+                                                               @click="deleteEstateSchool(scope.row.schoolID)">删除</el-button>
+                                                </template>
+                                            </el-table-column>
+                                        </el-table>
+                                    </div>
+
+
                                 </el-tab-pane>
                                 <el-tab-pane label="地铁线路" name="dtxl">
                                     <el-row>
@@ -1710,6 +1737,7 @@
                 tableBuildingData: [],
                 tableBuildingDetailData: [],
                 schoolData: [],
+                schoolDataGroup: {},
                 srcList: [],
                 estateImageCheck: {
                     imgSubType: [
@@ -2950,6 +2978,85 @@
                         const data = response.data;
                         if (data.resultNo == 0) {
                             this.schoolData = data.result;
+                            this.schoolDataGroup={}
+                            this.schoolData.forEach((t) => {
+                                const schoolTypeName = t.schoolTypeName;
+                                if(schoolTypeName=="幼儿园"){
+                                    if (!this.schoolDataGroup[schoolTypeName]) {
+                                        this.schoolDataGroup[schoolTypeName] = [];
+                                    }
+                                    this.schoolDataGroup[schoolTypeName].push(t);
+                                }
+                            });
+
+                            this.schoolData.forEach((t) => {
+                                const schoolTypeName = t.schoolTypeName;
+                                if(schoolTypeName=="小学"){
+                                    if (!this.schoolDataGroup[schoolTypeName]) {
+                                        this.schoolDataGroup[schoolTypeName] = [];
+                                    }
+                                    this.schoolDataGroup[schoolTypeName].push(t);
+                                }
+                            });
+
+                            this.schoolData.forEach((t) => {
+                                const schoolTypeName = t.schoolTypeName;
+                                if(schoolTypeName=="初中"){
+                                    if (!this.schoolDataGroup[schoolTypeName]) {
+                                        this.schoolDataGroup[schoolTypeName] = [];
+                                    }
+                                    this.schoolDataGroup[schoolTypeName].push(t);
+                                }
+                            });
+
+                            this.schoolData.forEach((t) => {
+                                const schoolTypeName = t.schoolTypeName;
+                                if(schoolTypeName=="中小学"){
+                                    if (!this.schoolDataGroup[schoolTypeName]) {
+                                        this.schoolDataGroup[schoolTypeName] = [];
+                                    }
+                                    this.schoolDataGroup[schoolTypeName].push(t);
+                                }
+                            });
+
+                            this.schoolData.forEach((t) => {
+                                const schoolTypeName = t.schoolTypeName;
+                                if(schoolTypeName=="高中"){
+                                    if (!this.schoolDataGroup[schoolTypeName]) {
+                                        this.schoolDataGroup[schoolTypeName] = [];
+                                    }
+                                    this.schoolDataGroup[schoolTypeName].push(t);
+                                }
+                            });
+
+                            this.schoolData.forEach((t) => {
+                                const schoolTypeName = t.schoolTypeName;
+                                if(schoolTypeName=="大学"){
+                                    if (!this.schoolDataGroup[schoolTypeName]) {
+                                        this.schoolDataGroup[schoolTypeName] = [];
+                                    }
+                                    this.schoolDataGroup[schoolTypeName].push(t);
+                                }
+                            });
+
+                            this.schoolData.forEach((t) => {
+                                let schoolTypeName = t.schoolTypeName;
+                                if(schoolTypeName!="大学"&&schoolTypeName!="高中"&&schoolTypeName!="中小学"&&schoolTypeName!="初中"&&schoolTypeName!="小学"&&schoolTypeName!="幼儿园"){
+                                    schoolTypeName='其它'
+                                    if (!this.schoolDataGroup[schoolTypeName]) {
+                                        this.schoolDataGroup[schoolTypeName] = [];
+                                    }
+                                    this.schoolDataGroup[schoolTypeName].push(t);
+                                }
+                            });
+
+                            for(let item in this.schoolDataGroup){
+                                console.log(item,this.schoolDataGroup[item])
+                            }
+
+                            console.log('schoolData',this.schoolData)
+                            console.log('schoolDataGroup',this.schoolDataGroup)
+
                         } else {
                             this.$message.error(data.message);
                         }
