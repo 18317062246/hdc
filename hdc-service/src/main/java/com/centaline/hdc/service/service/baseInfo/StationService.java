@@ -82,45 +82,42 @@ public class StationService {
         checkStationNameRequest.setStationId(request.getModel().getStationID());
         checkStationNameRequest.setStationName(request.getModel().getStationName());
         Boolean checkName = stationDao.checkStationNameRequest(checkStationNameRequest);
-        if (!checkName)
-        {
+        if (!checkName) {
             throw new RuntimeException(ResultCode.StationExists.getCode().toString());
         }
 
         StationPo stationInDb = stationDao.getById(request.getModel().getStationID());
-        if (stationInDb == null)
-        {
+        if (stationInDb == null) {
             throw new RuntimeException(ResultCode.StationExists.getCode().toString());
         }
-        if (stationInDb.getUpdateTime().getTime() > request.getModel().getUpdateTime().getTime())
-        {
+        if (stationInDb.getUpdateTime() != null && stationInDb.getUpdateTime().getTime() > request.getModel().getUpdateTime().getTime()) {
             throw new RuntimeException(ResultCode.StationOutofDate.getCode().toString());
         }
         Integer integer = stationDao.updateById(request.getModel());
-        StringBuilder logdetail  = new StringBuilder();
+        StringBuilder logdetail = new StringBuilder();
 
         if (!request.getModel().getStationName().equals(stationInDb.getStationName())) {
-            logdetail.append(String.format("地铁站点名称：%s→%s<br/>",stationInDb.getStationName(),request.getModel().getStationName()));
+            logdetail.append(String.format("地铁站点名称：%s→%s<br/>", stationInDb.getStationName(), request.getModel().getStationName()));
         }
-        if(!ObjectUtils.comapreInteger(request.getModel().getLineID(),stationInDb.getLineID()) ){
+        if (!ObjectUtils.comapreInteger(request.getModel().getLineID(), stationInDb.getLineID())) {
             LinePo newLine = lineDao.getById(request.getModel().getLineID());
             LinePo oldLine = lineDao.getById(stationInDb.getLineID());
-            logdetail.append(String.format("地铁线路：%s→%s<br/>",oldLine!=null ? oldLine.getLineName():"无",newLine!=null ? newLine.getLineName():"无"));
+            logdetail.append(String.format("地铁线路：%s→%s<br/>", oldLine != null ? oldLine.getLineName() : "无", newLine != null ? newLine.getLineName() : "无"));
         }
-        if(!ObjectUtils.comapreInteger(request.getModel().getDistrictID(),stationInDb.getDistrictID()) ){
+        if (!ObjectUtils.comapreInteger(request.getModel().getDistrictID(), stationInDb.getDistrictID())) {
             DistrictPo olddistrict = districtDao.getById(stationInDb.getDistrictID());
             DistrictPo newdistrict = districtDao.getById(request.getModel().getDistrictID());
-            logdetail.append(String.format("行政区：%s→%s<br/>",olddistrict!=null ? olddistrict.getDistrictName():"无",newdistrict!=null ? newdistrict.getDistrictName():"无"));
+            logdetail.append(String.format("行政区：%s→%s<br/>", olddistrict != null ? olddistrict.getDistrictName() : "无", newdistrict != null ? newdistrict.getDistrictName() : "无"));
         }
-        if(!ObjectUtils.comapreInteger(request.getModel().getGscopeID(),stationInDb.getGscopeID())){
+        if (!ObjectUtils.comapreInteger(request.getModel().getGscopeID(), stationInDb.getGscopeID())) {
             GscopePo newgscope = gscopeDao.getById(request.getModel().getGscopeID());
             GscopePo oldgscope = gscopeDao.getById(stationInDb.getGscopeID());
-            logdetail.append(String.format("板块：%s→%s<br/>",oldgscope!=null ? oldgscope.getGscopeName():"无",newgscope!=null ? newgscope.getGscopeName():"无"));
+            logdetail.append(String.format("板块：%s→%s<br/>", oldgscope != null ? oldgscope.getGscopeName() : "无", newgscope != null ? newgscope.getGscopeName() : "无"));
 
         }
 
-        if(StringUtils.isNotBlank(logdetail.toString())){
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Change,String.format("地铁站点%s信息变更：<br/>%s",stationInDb.getStationName(),logdetail.toString()));
+        if (StringUtils.isNotBlank(logdetail.toString())) {
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Station, OpertionTypeEnum.Change, String.format("地铁站点%s信息变更：<br/>%s", stationInDb.getStationName(), logdetail.toString()));
         }
 
         return integer;
