@@ -420,6 +420,10 @@ public class EstateService {
         EstateUplinkInfoPo newUplinkInfo = request.getModel().getUplinkInfo();
         EstateUplinkInfoPo oldEstateUplinkInfoPo = estateUplinkInfoDao.getByEstateId(oldEstate.getEstateID());
 
+        if(newUplinkInfo.getNetworkArray()!=null) {
+            newUplinkInfo.setNetwork(newUplinkInfo.getNetworkArray().stream().map(String::valueOf).collect(Collectors.joining(",")));
+        }
+
         result = estateUplinkInfoDao.updateById(newUplinkInfo);
         // 楼盘基础设施比较
         String uplinkInfoResult = estateUplinkInfoPocompareUtils.compare(oldEstateUplinkInfoPo, newUplinkInfo);
