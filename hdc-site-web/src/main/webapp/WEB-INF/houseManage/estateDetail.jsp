@@ -440,7 +440,7 @@
                                         <el-row :gutter="20">
                                             <el-col :span="5">
                                                 <el-form-item label="网络:">
-                                                    <el-select v-model="estateFrom.uplinkInfo.network" clearable placeholder="请选择">
+                                                    <el-select v-model="estateFrom.uplinkInfo.networkArray" multiple clearable placeholder="请选择">
                                                         <el-option
                                                                 v-for="item in networks"
                                                                 :key="item.itemID"
@@ -1593,6 +1593,7 @@
                         propertyLevel: '',
                         elevatorBrand: '',
                         network: '',
+                        networkArray:[],
                         wallOut: '',
                         airFeeType: '',
                         airConditioningType: '',
@@ -2053,6 +2054,7 @@
                                     propertyLevel: '',
                                     elevatorBrand: '',
                                     network: '',
+                                    networkArray:[],
                                     wallOut: '',
                                     airConditioningType: '',
                                     airFeeDesc: '',
@@ -2084,6 +2086,12 @@
                                     stationOptions: []
                                 })
                             }
+
+                            if(data.result.uplinkInfo.network!=null&&data.result.uplinkInfo.network!='') {
+                                data.result.uplinkInfo.networkArray = data.result.uplinkInfo.network.split(',')
+                            }
+                            console.log('aaaaaaaaaaaaaa',data.result.uplinkInfo)
+
                             this.estateFrom = data.result;
                             this.estateFrom.heatingType = this.estateFrom.heatingType == 0 ? '' : this.estateFrom.heatingType;
                         } else {
