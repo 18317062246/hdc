@@ -5,6 +5,7 @@ import lombok.Data;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.util.List;
 
 /**
 *楼盘表附加工商写字楼信息 楼层表
@@ -77,6 +78,12 @@ public class EstateUplinkInfoPo implements Serializable {
      **/
     @Compare("网络")
     public String network;
+
+    /**
+     * 替代network
+     */
+    public List<String> networkArray;
+
     /**
      * 可注册公司
      **/
