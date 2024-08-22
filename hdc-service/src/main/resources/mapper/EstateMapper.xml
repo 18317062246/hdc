@@ -1263,7 +1263,7 @@
     WHERE OA.[IsDelete]=0 AND OE.[IsDelete]=0
     <if test="parentEstateID != null and parentEstateID!=0">
       AND OA.[EstateID] IN(
-        SELECT [EstateID] FROM  [dbo].[EST_Estate]  WITH(NOLOCK) WHERE [ParentEstateID]=#{parentEstateID}
+        SELECT [EstateID] FROM  [dbo].[EST_Estate]  WITH(NOLOCK) WHERE [ParentEstateID]=#{parentEstateID} OR [EstateID]=#{parentEstateID}
       )
     </if>
     <if test="estateIds!=null and estateIds.size() >0">

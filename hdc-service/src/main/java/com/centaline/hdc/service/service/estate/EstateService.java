@@ -1571,11 +1571,20 @@ public class EstateService {
      */
     public List<EstateAddressPo> searchEstateAddress(SearchEstateAddressRequest request) {
         if (request.count == null || request.count == 0) {
-            request.count = 10;
+            request.count = 50;
         }
         EstateAddressCriteria criteria = new EstateAddressCriteria();
         BeanUtils.copyProperties(request, criteria);
-        return estateDao.searchEstateAddress(criteria);
+        List<EstateAddressPo> poList = estateDao.searchEstateAddress(criteria);
+        List<EstateAddressPo> result = new ArrayList<>();
+        if (poList != null) {
+            for (EstateAddressPo po : poList) {
+                if (po.getAddress() != null && result.stream().filter(x -> x.getAddress().equals(po.getAddress())).count() == 0) {
+                    result.add(po);
+                }
+            }
+        }
+        return result;
     }
 
     /**
