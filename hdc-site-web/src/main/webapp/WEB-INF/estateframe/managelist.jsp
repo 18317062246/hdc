@@ -87,7 +87,7 @@
                             </select>
                         </div>
                         <div class="layui-inline">
-                            <input style="display: none" type="text" placeholder="楼盘名" id="communityName" class="layui-input input-height el-autocomplete" />
+                            <input style="display: none" type="text" placeholder="" id="communityName" class="layui-input input-height el-autocomplete" />
 
 <%--                            <select lay-ignore class="communityName" id="communityName" name="communityName" >
                                 <option>楼盘名称</option>
