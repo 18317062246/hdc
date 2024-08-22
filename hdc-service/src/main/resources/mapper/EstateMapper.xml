@@ -515,8 +515,8 @@
         </if>
         <if test="detailAddressForBig!=null and detailAddressForBig!='' ">
           AND ParentEstateID IN (
-            SELECT OE.[EstateID]  FROM [dbo].[ORM_EstateAddress] OE   WITH(NOLOCK)
-            INNER JOIN [dbo].[EST_EstateAddress] OA   WITH(NOLOCK)
+            SELECT OE.[EstateID]  FROM [dbo].[ORM_EstateAddress] OE
+            INNER JOIN [dbo].[EST_EstateAddress] OA
             ON OA.AddressID=OE.AddressID
             WHERE OA.[IsDelete]=0 AND OE.[IsDelete]=0 AND OA.Address  LIKE '%'+ #{detailAddressForBig} + '%'
           )
