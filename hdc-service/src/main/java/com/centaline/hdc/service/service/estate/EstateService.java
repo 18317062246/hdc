@@ -604,7 +604,7 @@ public class EstateService {
         searchBuilding.setEstateID(estate.getEstateID());
         List<BuildingPo> bulidings = buildingDao.searchBuildingByEstateId(searchBuilding);
         estate.setLockFlag(false);
-        //判断所有栋座（住宅）是否存在不为禁增、禁删、禁增的状态，存在则置null，便于前端清洗后锁定置不可用状态
+        //判断所有栋座（住宅）是否存在不能禁增、禁删、禁增的状态，存在则置null，便于前端清洗后锁定置不可用状态
         for (BuildingPo building : bulidings) {
             if (building.getDenyAdd() != null && building.getDenyDelete() != null) {
                 if (building.getBuildingType() != null &&

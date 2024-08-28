@@ -82,7 +82,7 @@ public class HdcService {
                 if (ormestate == null) {
                     return HdcApiDataResult.Fail(0x00000002, "获取楼盘对象失败!", result);
                 }
-                HdcEstateHouseTypeImgCriteria criteria=new HdcEstateHouseTypeImgCriteria();
+                HdcEstateHouseTypeImgCriteria criteria = new HdcEstateHouseTypeImgCriteria();
                 criteria.setEstateID(ormestate.getEstateID());
                 criteria.setHouseTypeName(request.getHouseTypeName());
                 criteria.setRoomNumber(request.getRoomNumber());
@@ -159,6 +159,29 @@ public class HdcService {
         }
         return HdcApiDataResult.Success(true);
     }
+    /**
+     * 判断房间标识，图片地址，房间号，实勘优先级
+     * 获取A+对应的房间
+     *         找房间对应的栋座
+     * 初始化户型图信息
+     * 根据A+图片标识 获取户型图ID  ------- [dbo].[ORM_HouseTypeImgID]  WHERE B.AplusHouseTypeImgKeyID
+     * 存在取消关联 -------DELETE FROM [dbo].[ORM_HouseTypeImgID] WHERE [HouseTypeImgID]
+     * 删除户型图  -------UPDATE [dbo].[EST_HouseTypeImg] SET [IsDelete]=1, UpdateTime= GETDATE() WHERE [HouseTypeImgID]
+     * 获取户型图关系------- B.[HouseID] FROM  [dbo].[ORM_House_HouseTypeImg] B WITH(NOLOCK)  WHERE B.[HouseTypeImgID]
+     * 删除户型图关系 ------- DELETE FROM [dbo].[ORM_House_HouseTypeImg] WHERE [HouseID] IN
+     * 取消是否关联户型图标识 -------UPDATE [EST_House] SET UpdateTime= GETDATE() ,[IsHouseTypeImgLinked] = 0 WHERE [HouseID] IN
+     * 根据 HouseTypePrimary 删除 -------[dbo].[EST_HouseTypeImg],[dbo].[ORM_HouseTypeImgID]
+     * DELETE FROM [dbo].[ORM_HouseTypeImgID] WHERE [HouseTypeImgID] IN (
+     *         SELECT HouseTypeImgID  FROM [dbo].[EST_HouseTypeImg] WITH(NOLOCK) WHERE [HouseTypePrimary]= #{value}
+     * 			);
+     * UPDATE [dbo].[EST_HouseTypeImg] SET [IsDelete]=1, UpdateTime= GETDATE() WHERE [HouseTypePrimary]= #{value};
+     * 添加户型图
+     * INSERT INTO [dbo].[EST_HouseTypeImg]
+     * 添加户型图关系
+     * INSERT INTO [dbo].[ORM_HouseTypeImgID]
+     *         ([HouseTypeImgID]
+     *         ,[AplusHouseTypeImgKeyID])
+     **/
 
     /**
      * 添加户型实勘图片，关联户型图
@@ -360,7 +383,7 @@ public class HdcService {
         UpdateHouseApulsPo updateHouseApulsPo = new UpdateHouseApulsPo();
         BeanUtils.copyProperties(request, updateHouseApulsPo);
         updateHouseApulsPo.setHouseId(housePo.getHouseID());
-        if(!StringUtils.isEmpty(request.getDirectionKeyId())) {
+        if (!StringUtils.isEmpty(request.getDirectionKeyId())) {
             ORMEnumItemIDPo enumItemIDPo = enumItemDao.getOrmEnumItemId(request.getDirectionKeyId());
             if (enumItemIDPo != null) {
                 updateHouseApulsPo.setDirection(enumItemIDPo.getItemID());
@@ -400,7 +423,7 @@ public class HdcService {
         }
         housePo.setBuildingID(buildingPo.getBuildingID());
         housePo.setEstateID(estatePo.getEstateID());
-        ArrayList<String> roomNoTempArr=new ArrayList<String>();
+        ArrayList<String> roomNoTempArr = new ArrayList<String>();
         roomNoTempArr.add(housePo.getRoomNo());
         Boolean recyclees = recycleBinDao.isHouseExitsRecycle(housePo.getBuildingID(), roomNoTempArr);
         if (recyclees) {
@@ -467,7 +490,7 @@ public class HdcService {
                         , ResultCode.HouseUniqueHouseRightName.getMessage(), null);
             }
         }
-        if(!StringUtils.isEmpty(request.getDirectionKeyId())) {
+        if (!StringUtils.isEmpty(request.getDirectionKeyId())) {
             ORMEnumItemIDPo directionOrm = enumItemDao.getOrmEnumItemId(request.getDirectionKeyId());
             if (directionOrm != null) {
                 housePo.setDirection(directionOrm.getItemID());
