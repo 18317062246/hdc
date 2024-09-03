@@ -9,4 +9,4 @@ ENV APOLLO_META ""
 ENV APP_PORT 0
 ENV APP_ID ""
 ENV APOLLO_SECRET ""
-ENTRYPOINT ["sh","-c","java $JAVA_OPTS -Dapollo.meta=${APOLLO_META} -Dapollo.bootstrap.enabled=true -Dapp.id=${APP_ID} -Dapollo.accesskey.secret=${APOLLO_SECRET} -Djava.security.egd=file:/dev/./urandom -jar /hdc-site-web.jar --server.port=${APP_PORT} -Dlogging.config=/logback-spring.xml"]
+ENTRYPOINT ["sh","-c","java $JAVA_OPTS -Dapollo.meta=${APOLLO_META} -Dapollo.bootstrap.enabled=true -Dapp.id=${APP_ID} -Dapollo.accesskey.secret=${APOLLO_SECRET} -Djava.security.egd=file:/dev/./urandom -Dlogging.config=/logback-spring.xml -jar /hdc-site-web.jar --server.port=${APP_PORT} "]
