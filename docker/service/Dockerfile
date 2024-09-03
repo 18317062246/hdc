@@ -10,6 +10,5 @@ ENV APOLLO_META ""
 ENV APOLLO_SECRET ""
 ENV APP_PORT 0
 ENV JAVA_OPTS ""
-ENV JMX_OPTS ""
 ENV DUBBO_PORT 0
-ENTRYPOINT ["sh","-c","java $JAVA_OPTS $JMX_OPTS -Dapollo.meta=${APOLLO_META} -Dapollo.accesskey.secret=${APOLLO_SECRET} -Dapollo.bootstrap.enabled=true -Dapp.id=${APP_ID} -Djava.security.egd=file:/dev/./urandom -jar /hdc-service.jar  --server.port=${APP_PORT} --dubbo.protocol.port=${DUBBO_PORT}  --logging.config=/logback-spring.xml"]
+ENTRYPOINT ["sh","-c","java $JAVA_OPTS -Dapollo.meta=${APOLLO_META} -Dapollo.accesskey.secret=${APOLLO_SECRET} -Dapollo.bootstrap.enabled=true -Dapp.id=${APP_ID} -Djava.security.egd=file:/dev/./urandom -jar /hdc-service.jar  --server.port=${APP_PORT} --dubbo.protocol.port=${DUBBO_PORT}  --logging.config=/logback-spring.xml"]
