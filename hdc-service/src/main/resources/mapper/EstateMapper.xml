@@ -507,7 +507,6 @@
           WHERE OA.[IsDelete]=0 AND OE.[IsDelete]=0 AND OA.Address  LIKE '%'+ #{detailAddress} + '%'
           )
         </if>
-
         <if test="bigEstateName!=null and bigEstateName!='' ">
           AND ParentEstateID IN (
           SELECT  [EstateID] FROM [dbo].[EST_Estate] WITH(NOLOCK) WHERE
@@ -516,8 +515,9 @@
         </if>
         <if test="detailAddressForBig!=null and detailAddressForBig!='' ">
           AND ParentEstateID IN (
-            SELECT OE.[EstateID]  FROM [dbo].[ORM_EstateAddress] OE  WITH(NOLOCK)
-            INNER JOIN [dbo].[EST_EstateAddress] OA  WITH(NOLOCK) ON OA.AddressID=OE.AddressID
+            SELECT OE.[EstateID]  FROM [dbo].[ORM_EstateAddress] OE
+            INNER JOIN [dbo].[EST_EstateAddress] OA
+            ON OA.AddressID=OE.AddressID
             WHERE OA.[IsDelete]=0 AND OE.[IsDelete]=0 AND OA.Address  LIKE '%'+ #{detailAddressForBig} + '%'
           )
         </if>
@@ -1263,7 +1263,7 @@
     WHERE OA.[IsDelete]=0 AND OE.[IsDelete]=0
     <if test="parentEstateID != null and parentEstateID!=0">
       AND OA.[EstateID] IN(
-        SELECT [EstateID] FROM  [dbo].[EST_Estate]  WITH(NOLOCK) WHERE [ParentEstateID]=#{parentEstateID}
+        SELECT [EstateID] FROM  [dbo].[EST_Estate]  WITH(NOLOCK) WHERE [ParentEstateID]=#{parentEstateID} OR [EstateID]=#{parentEstateID}
       )
     </if>
     <if test="estateIds!=null and estateIds.size() >0">

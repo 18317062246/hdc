@@ -38,8 +38,10 @@ var newPagelist=function(obj){
                 bigEstateName = v.bigEstateName;
             }
             if (selectSearchStr === "bigEstateAddress") {
-                detailAddressForBig = $("#bigEstateAddress").val();
+
+                detailAddressForBig = $("#communityName").val();
             }
+            console.log('ppppppppppppppppp',selectSearchStr)
             /*var propertyUsageID = $("#selectPropertyUsage").val();
 
             if(!!propertyUsageID){
