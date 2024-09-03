@@ -25,10 +25,6 @@ import java.io.File;
 @EnableDubbo
 public class ServiceApplication {
 	public static void main(String[] args) {
-		System.out.println("application.properties path: " +
-				ServiceApplication.class.getClassLoader().getResource("application.properties").getPath());
-		System.out.println("logback-spring.xml: " +
-				ServiceApplication.class.getClassLoader().getResource("logback-spring.xml").getPath());
 		SpringApplication.run(ServiceApplication.class, args);
 	}
 
