@@ -2,6 +2,7 @@ FROM openjdk:8
 ENV TZ=Asia/Shanghai
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 ADD hdc-site-web-1.0.0-SNAPSHOT.jar hdc-site-web.jar
+ADD logback-spring.xml logback-spring.xml
 
 ENV JAVA_OPTS ""
 ENV APOLLO_META ""
