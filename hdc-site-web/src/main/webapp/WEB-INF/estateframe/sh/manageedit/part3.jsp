@@ -3,7 +3,7 @@
 <select class="selects" name="zoneID" id="zoneID" lay-verify="required"    lay-filter="zoneID">
     <option value="">片区</option>
 </select>
-<div style="display: none">
+<div >
     <div class="flexStyle"><p class="lableTop">商铺片区：</p><p class="lableTop required-fields">（必填）</p></div>
     <select class="selects" name="shopZoneID" id="shopZoneID"     lay-filter="shopZoneID">
         <option value="">商铺片区</option>
