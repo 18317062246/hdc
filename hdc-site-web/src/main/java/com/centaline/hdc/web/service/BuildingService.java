@@ -110,7 +110,7 @@ public class BuildingService {
 
                 buildingPo.setBuildingName(view.getBuildingName()==null?buildingPo.getBuildingName():view.getBuildingName());
                 buildingPo.setCertName(view.getCertName()==null?buildingPo.getCertName():view.getCertName());
-                buildingPo.setStartFloor(view.getStartFloor()==null?buildingPo.getStartFloor():ConvertUtils.SetNull(view.getStartFloor()));
+                buildingPo.setStartFloor(view.getStartFloor()==null?buildingPo.getStartFloor():view.getStartFloor());
                 buildingPo.setTotalFloors(view.getTotalFloors()==null?buildingPo.getTotalFloors():ConvertUtils.SetNull(view.getTotalFloors()));
                 buildingPo.setCompleteYear(view.getCompleteYear()==null?buildingPo.getCompleteYear():ConvertUtils.SetNull(view.getCompleteYear()));
                 buildingPo.setRoomNoRule(view.getRoomNoRule()==null?buildingPo.getRoomNoRule():ConvertUtils.SetNull(view.getRoomNoRule()));
