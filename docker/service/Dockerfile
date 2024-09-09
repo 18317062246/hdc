@@ -1,4 +1,4 @@
-FROM openjdk:8
+FROM harbor.centaline.com.cn/library/java:8-alpine-pinpoint
 ENV TZ=Asia/Shanghai
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 ADD hdc-service-1.0.2-SNAPSHOT.jar hdc-service.jar
