@@ -234,7 +234,7 @@ public class HdcService {
             return HdcApiDataResult.Fail(0x00000020, "入参房间号不符合规则：" +
                     (roomNoLength == 4 ? "楼层（2位）+房间号(2位数字)" : "楼层（2位）+房间号(1位字母)") + "！", false);
         }
-        String mathRoom = request.getRoomNo().substring(2);
+        String mathRoom = request.getRoomNo().length() > 1 ? request.getRoomNo().substring(2) : request.getRoomNo();
         HouseTypeImgPo po = new HouseTypeImgPo();
         BeanUtils.copyProperties(housePo, po);
         po.setUserNo(request.getUserNo());
