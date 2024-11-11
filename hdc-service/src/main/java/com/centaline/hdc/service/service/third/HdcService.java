@@ -185,6 +185,8 @@ public class HdcService {
 
     /**
      * 添加户型实勘图片，关联户型图
+     *
+     * 上海添加户型图 ORM_House_HouseTypeImg 房间的户型图关系不绑定，他们再楼盘字典绑定，所以调用houseTypeImg接口查询时，只传递housekeyid是找不到的
      **/
     public HdcApiDataResult<Boolean> addHouseTypeImgBySurvey(HdcAddHouseTypeImgBySurveyRequest request) {
         if (StringUtils.isEmpty(request.getHouseKeyId())) {
