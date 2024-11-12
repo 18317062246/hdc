@@ -32,6 +32,9 @@ public class MyInterceptor implements HandlerInterceptor {
      */
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse httpServletResponse, Object o) throws Exception {
+        if (request.getRequestURI().equals("/common/docker-service-status-check")) {
+            return true;
+        }
 
         Cookie[] cookies = request.getCookies();
         if (request.getRequestURI().equals("/") ) {
