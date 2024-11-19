@@ -150,8 +150,8 @@
                                     <th style="width: 150px"><jsp:include page="${cityShortEname}/managelist/part2.jsp"/></th>
 <%--                                    <th>住宅战区</th>
                                     <th>住宅片区</th>
-                                    <th>工商铺战区</th>
-                                    <th>工商铺片区</th>--%>
+                                    <th>商铺战区</th>
+                                    <th>商铺片区</th>--%>
 <%--                                    <th>写字楼战区</th>
                                     <th>写字楼片区</th>--%>
                                     <th style="width: 100px">楼盘地址</th>

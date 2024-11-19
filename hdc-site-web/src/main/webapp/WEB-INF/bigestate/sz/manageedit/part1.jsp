@@ -17,11 +17,11 @@
 </div>
 <div class="layui-inline urbanRow">
     <div class="flexStyle widthLeft" >
-        <p id="lableTop" >工商铺战区：</p><p id="lableTop" class="required-fields">（必填）</p>
+        <p id="lableTop" >商铺战区：</p><p id="lableTop" class="required-fields">（必填）</p>
     </div>
     <select class="selects" name="shopDistrictID" id="shopDistrictID" lay-verify="required"
             lay-filter="shopDistrictID">
-        <option value="">工商铺战区</option>
+        <option value="">商铺战区</option>
     </select>
     <div class="flexStyle widthRight" >
         <p id="lableTop-two" >商铺片区：</p><p id="lableTop" class="required-fields">（必填）</p>
