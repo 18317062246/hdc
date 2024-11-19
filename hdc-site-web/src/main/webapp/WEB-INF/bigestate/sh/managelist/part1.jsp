@@ -13,7 +13,7 @@
 
 
 
-<div style="display: none">
+
     <div class="layui-inline selects-div-large" >
         <select  name="selectShopDistrict" id="selectShopDistrict" lay-verify="" lay-filter="selectShopDistrict">
             <option value="">工商铺战区</option>
@@ -34,4 +34,4 @@
             <option value="">写字楼片区</option>
         </select>
     </div>
-</div>
+
