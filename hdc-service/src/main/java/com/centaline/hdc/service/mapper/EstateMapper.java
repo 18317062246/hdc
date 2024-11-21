@@ -245,6 +245,7 @@ public interface EstateMapper {
      * 转移户型图
      */
     Integer transferEstateImagesForHouseType(@Param("sourceEstateId") Integer sourceEstateId, @Param("targetEstateId") Integer targetEstateId);
+
     /**
      * 验证户型图是否被房间使用
      **/
@@ -258,16 +259,16 @@ public interface EstateMapper {
     /**
      * 判断楼盘是否存在 - 住宅战区
      */
-    Integer existsEstateBusinessDistrictID(@Param("cityId") Integer cityID, @Param("businessDistrictID") Integer businessDistrictID, @Param("estateName") String estateName, @Param("estateId") Integer estateId);
+    Integer existsEstateBusinessDistrictID(@Param("cityId") Integer cityID, @Param("businessDistrictID") Integer businessDistrictID, @Param("estateName") String estateName, @Param("isBigEstate") Boolean isBigEstate, @Param("estateId") Integer estateId);
 
     /**
      * 判断楼盘是否存在 - 商铺战区
      */
-    Integer existsEstateShopDistrictID(@Param("cityId") Integer cityID, @Param("shopDistrictID") Integer shopDistrictID, @Param("estateName") String estateName, @Param("estateId") Integer estateId);
+    Integer existsEstateShopDistrictID(@Param("cityId") Integer cityID, @Param("shopDistrictID") Integer shopDistrictID, @Param("estateName") String estateName, @Param("isBigEstate") Boolean isBigEstate, @Param("estateId") Integer estateId);
 
     /**
      * 判断楼盘是否存在 - 写字楼战区
      */
-    Integer existsEstateOfficeDistrictID(@Param("cityId") Integer cityID, @Param("officeDistrictID") Integer officeDistrictID, @Param("estateName") String estateName, @Param("estateId") Integer estateId);
+    Integer existsEstateOfficeDistrictID(@Param("cityId") Integer cityID, @Param("officeDistrictID") Integer officeDistrictID, @Param("estateName") String estateName, @Param("isBigEstate") Boolean isBigEstate, @Param("estateId") Integer estateId);
 
 }
