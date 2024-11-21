@@ -125,30 +125,31 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     /**
      * 判断楼盘是否存在
      */
-    public Integer existsEstate(Integer cityId, Integer districtID, String estateName, Integer estateId,Boolean isBigEstate) {
+    public Integer existsEstate(Integer cityId, Integer districtID, String estateName, Integer estateId, Boolean isBigEstate) {
         return estateMapper.existsEstate(cityId, districtID, estateName, estateId, isBigEstate);
     }
 
     /**
      * 判断楼盘是否存在 - 住宅战区
      */
-    public Integer existsEstateBusinessDistrictID(Integer cityId, Integer businessDistrictID, String estateName, Integer estateId) {
-        return estateMapper.existsEstateBusinessDistrictID(cityId, businessDistrictID, estateName, estateId);
+    public Integer existsEstateBusinessDistrictID(Integer cityId, Integer businessDistrictID, String estateName, Boolean isBigEstate, Integer estateId) {
+        return estateMapper.existsEstateBusinessDistrictID(cityId, businessDistrictID, estateName, isBigEstate, estateId);
     }
 
     /**
      * 判断楼盘是否存在 - 商铺战区
      */
-    public Integer existsEstateShopDistrictID(Integer cityId, Integer shopDistrictID, String estateName, Integer estateId) {
-        return estateMapper.existsEstateShopDistrictID(cityId, shopDistrictID, estateName, estateId);
+    public Integer existsEstateShopDistrictID(Integer cityId, Integer shopDistrictID, String estateName, Boolean isBigEstate, Integer estateId) {
+        return estateMapper.existsEstateShopDistrictID(cityId, shopDistrictID, estateName, isBigEstate, estateId);
     }
 
     /**
      * 判断楼盘是否存在 - 写字楼战区
      */
-    public Integer existsEstateOfficeDistrictID(Integer cityId, Integer officeDistrictID, String estateName, Integer estateId) {
-        return estateMapper.existsEstateOfficeDistrictID(cityId, officeDistrictID, estateName, estateId);
+    public Integer existsEstateOfficeDistrictID(Integer cityId, Integer officeDistrictID, String estateName, Boolean isBigEstate, Integer estateId) {
+        return estateMapper.existsEstateOfficeDistrictID(cityId, officeDistrictID, estateName, isBigEstate, estateId);
     }
+
     /**
      * 分页查询
      */
@@ -300,6 +301,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     public List<HouseTypeImgPo> getHouseTypeImgByEstateId(Integer estateId) {
         return estateMapper.getHouseTypeImgByEstateId(estateId);
     }
+
     /**
      * 获取户型图信息 A+
      */
@@ -827,6 +829,7 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     public Integer transferEstateImagesForHouseType(Integer sourceEstateId, Integer targetEstateId) {
         return estateMapper.transferEstateImagesForHouseType(sourceEstateId, targetEstateId);
     }
+
     /**
      * 验证户型图是否被房间使用
      **/

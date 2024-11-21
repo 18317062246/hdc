@@ -1338,6 +1338,7 @@
     AND E.[IsRecycleBin] = 0
     AND E.BusinessDistrictID = #{businessDistrictID}
     AND E.EstateName = LTRIM(RTRIM(#{estateName}))
+    AND E.IsBigEstate =#{isBigEstate}
     <if test="estateId!=null and estateId!=0">
       AND EstateID != #{estateId}
     </if>
@@ -1349,6 +1350,7 @@
     AND E.[IsRecycleBin] = 0
     AND E.ShopDistrictID = #{shopDistrictID}
     AND E.EstateName = LTRIM(RTRIM(#{estateName}))
+    AND E.IsBigEstate =#{isBigEstate}
     <if test="estateId!=null and estateId!=0">
       AND EstateID != #{estateId}
     </if>
@@ -1361,6 +1363,7 @@
     AND E.[IsRecycleBin] = 0
     AND E.OfficeDistrictID = #{officeDistrictID}
     AND E.EstateName = LTRIM(RTRIM(#{estateName}))
+    AND E.IsBigEstate =#{isBigEstate}
     <if test="estateId!=null and estateId!=0">
       AND EstateID != #{estateId}
     </if>
