@@ -21,7 +21,7 @@
         </plugins>
     </build>
 	<groupId>com.centaline.hdc</groupId>
-	<version>2.0.0-SNAPSHOT</version>
+	<version>1.0.0-SNAPSHOT</version>
 	<name>hdc-common</name>
 	<packaging>jar</packaging>
 	<dependencies>
@@ -33,7 +33,7 @@
 		<dependency>
 			<groupId>com.centaline.hdc</groupId>
 			<artifactId>hdc-entity</artifactId>
-			<version>2.0.0-SNAPSHOT</version>
+			<version>1.0.0-SNAPSHOT</version>
 			<scope>compile</scope>
 		</dependency>
         <dependency>
