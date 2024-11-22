@@ -156,6 +156,7 @@ var bindSelectAddress=function (detailAddressList,name) {
         console.log("select[name='"+name+"']")
         $(selectAddress).html("<option value=''>栋座地址</opton>");
         $(detailAddressList).each(function (i, e) {
+            console.log(666666666,e.address)
             $(selectAddress).append("<option value='" + e.addressID + "'>" +e.address + "</option>");
         });
     })

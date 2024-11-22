@@ -2642,7 +2642,12 @@ var renderEstateFrameBuildingDetail = function (data) {
     $("#certName").val(data.result.certName);
 
     if($("#address").is("select")){
-        $('#address option:contains('+data.result.address+')').attr("selected",true);
+        console.log(111,$("#address"),data.result.address)
+        //$('select#address').val(data.result.address);
+        //$('#address option:contains('+data.result.address+')').attr("selected",true);
+        $('#address option').filter(function() {
+            return $(this).text().indexOf(data.result.address) !== -1;
+        }).attr("selected",true);
     }
     else {
         $("#address").val(data.result.address);
