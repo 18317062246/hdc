@@ -24,6 +24,8 @@ public class EstateFrameBuildingDetailView {
 
     private String zoneName;
 
+    private String gscopeName;
+
     private String estateName;
 
     private Integer estateID;
