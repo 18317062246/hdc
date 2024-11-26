@@ -933,7 +933,7 @@
                                             :show-file-list="false"
                                             accept="application/pdf">
                                         <el-button type="primary" size="mini">上传文件<i class="el-icon-upload el-icon--right"></i></el-button>
-                                        <span style="font-size: 12px;color: #F56C6C">（说明：只能上传pdf文件，不超过6M）</span>
+                                        <span style="font-size: 12px;color: #F56C6C">（说明：只能上传pdf文件，不超过30M）</span>
                                     </el-upload>
                                     <div style="margin-top: 15px">
                                         <el-table fit :data="tableEstateFileData" style="width: 100%">
@@ -3320,9 +3320,9 @@
                 if (!isPDF) {
                     this.$message.error('上传文件只能是 PDF 格式!');
                 }
-                const isLt6M = file.size / 1024 / 1024 <= 6
+                const isLt6M = file.size / 1024 / 1024 <= 30
                 if (!isLt6M) {
-                    this.$message.error('上传文件大小不能超过 6MB!');
+                    this.$message.error('上传文件大小不能超过 30MB!');
                 }
                 return isLt6M && isPDF && isData
             },
