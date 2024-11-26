@@ -198,6 +198,8 @@ public class BuildingService {
                 estateFrameBuildingDetailViewDataResult.getResult().setEstateName(estateFrameDetailViewDataResult.getResult().getEstateName());
                 estateFrameBuildingDetailViewDataResult.getResult().setDistrictName(estateFrameDetailViewDataResult.getResult().getDistrictName());
                 estateFrameBuildingDetailViewDataResult.getResult().setZoneName(estateFrameDetailViewDataResult.getResult().getZoneName());
+                estateFrameBuildingDetailViewDataResult.getResult().setGscopeName(estateFrameDetailViewDataResult.getResult().getGscopeName());
+
             }
             else{
                 estateFrameBuildingDetailViewDataResult.setResultNo(estateFrameDetailViewDataResult.getResultNo());

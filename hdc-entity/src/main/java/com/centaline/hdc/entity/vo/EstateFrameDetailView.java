@@ -54,6 +54,7 @@ public class EstateFrameDetailView {
     private Integer districtID;
     private Integer zoneID;
     private Integer gscopeID;
+    private String gscopeName;
     private Integer cityID;
     private Integer webDistrictID;
 
