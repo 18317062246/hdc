@@ -304,6 +304,7 @@ public class ConvertUtils {
             view.setDistrictID(model.getDistrictID());
             view.setZoneID(model.getZoneID());
             view.setGscopeID(model.getGscopeID());
+            view.setGscopeName(model.getGscopeName());
             view.setCityID(model.getCityID());
             view.setBusinessDistrictID(model.getBusinessDistrictID());
             view.setWebDistrictID(model.getBusinessDistrictID());

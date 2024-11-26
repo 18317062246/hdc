@@ -22,7 +22,7 @@
                             <p>框架列表</p>
                         </div>
                         <div class="main-top-single">
-                            <p class="main-top-one"><span id="districtName"></span> - <span id="zoneName"></span> - <span id="estateName"></span> - <span id="buildingName"></span></p>
+                            <p class="main-top-one"><span id="districtName"></span> - <span id="gscopeName"></span> - <span id="estateName"></span> - <span id="buildingName"></span></p>
                             <p class="main-top-two" >共<span id="roomCount"></span>间房间</p>
                         </div>
 
