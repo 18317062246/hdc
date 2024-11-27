@@ -748,7 +748,7 @@
                                                         :before-upload="beforeImgUpload"
                                                         :file-list="imageFileList"
                                                         :show-file-list="false">
-                                                    <el-button type="danger"
+                                                    <el-button v-loading.fullscreen.lock="isShowJinDuTiao" type="danger"
                                                                :disabled="isAddLPTPDisabled"
                                                                size="mini"
                                                                @click="addUploadImage">{{isShowJinDuTiao==true?'上传中':'新增'}}</el-button>
@@ -932,7 +932,7 @@
                                             :before-upload="beforeFileUpload"
                                             :show-file-list="false"
                                             accept="application/pdf">
-                                        <el-button type="primary" size="mini">{{isShowJinDuTiao==true?'上传中':'上传文件'}}<i class="el-icon-upload el-icon--right"></i></el-button>
+                                        <el-button v-loading.fullscreen.lock="isShowJinDuTiao" type="primary" size="mini">{{isShowJinDuTiao==true?'上传中':'上传文件'}}<i class="el-icon-upload el-icon--right"></i></el-button>
                                         <span style="font-size: 12px;color: #F56C6C">（说明：只能上传pdf文件，不超过30M）</span>
                                     </el-upload>
                                     <div style="margin-top: 15px">
