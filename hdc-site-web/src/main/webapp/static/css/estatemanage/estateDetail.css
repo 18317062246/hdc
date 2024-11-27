@@ -4,6 +4,11 @@
     src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot');
     src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot?#iefix') format('embedded-opentype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.woff') format('woff'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.ttf') format('truetype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.svg#iconfont') format('svg');
 }
+
+.el-loading-mask{
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
 .middle {
     display: flex;
     width: auto;
