@@ -748,10 +748,12 @@
                                                         :before-upload="beforeImgUpload"
                                                         :file-list="imageFileList"
                                                         :show-file-list="false">
-                                                    <el-button v-loading.fullscreen.lock="isShowJinDuTiao" type="danger"
+                                                    <el-button v-loading.fullscreen.lock="isShowJinDuTiaoImage"
+                                                               element-loading-text="图片上传中"
+                                                               type="danger"
                                                                :disabled="isAddLPTPDisabled"
                                                                size="mini"
-                                                               @click="addUploadImage">{{isShowJinDuTiao==true?'上传中':'新增'}}</el-button>
+                                                               @click="addUploadImage">{{isShowJinDuTiaoImage==true?'上传中':'新增'}}</el-button>
                                                 </el-upload>
                                             </div>
                                             <el-button v-show="verifyPermissions['hdc.estate.manager.images.edit']"
@@ -932,7 +934,9 @@
                                             :before-upload="beforeFileUpload"
                                             :show-file-list="false"
                                             accept="application/pdf">
-                                        <el-button v-loading.fullscreen.lock="isShowJinDuTiao" type="primary" size="mini">{{isShowJinDuTiao==true?'上传中':'上传文件'}}<i class="el-icon-upload el-icon--right"></i></el-button>
+                                        <el-button v-loading.fullscreen.lock="isShowJinDuTiao"
+                                                   element-loading-text="文件上传中"
+                                                   type="primary" size="mini">{{isShowJinDuTiao==true?'上传中':'上传文件'}}<i class="el-icon-upload el-icon--right"></i></el-button>
                                         <span style="font-size: 12px;color: #F56C6C">（说明：只能上传pdf文件，不超过30M）</span>
                                     </el-upload>
                                     <div style="margin-top: 15px">
@@ -1848,7 +1852,8 @@
 
                 badwords:'${sensitive}',
                 badwordsList:[],
-                isShowJinDuTiao:false
+                isShowJinDuTiao:false,
+                isShowJinDuTiaoImage:false
             }
         },
 
@@ -2257,7 +2262,7 @@
                 params.append('file', data.file)
                 axios.post('/common/uploadImg', params, {headers: {'Content-Type': 'multipart/form-data'}}).then(
                     response => {
-                        this.isShowJinDuTiao = false;
+                        this.isShowJinDuTiaoImage = false;
                         let data = response.data;
                         if (data.resultNo == 0) {
                             let imgPath = data.result.fileUrl;
@@ -2271,7 +2276,7 @@
                     }
                 ).catch(
                     response => {
-                        this.isShowJinDuTiao = false;
+                        this.isShowJinDuTiaoImage = false;
                         this.$message.error('请求失败');
                     }
                 )
@@ -2281,7 +2286,7 @@
                 params.append('file', data.file)
                 axios.post('/common/uploadImg', params, {headers: {'Content-Type': 'multipart/form-data'}}).then(
                     response => {
-                        this.isShowJinDuTiao = false;
+                        this.isShowJinDuTiaoImage = false;
                         let data = response.data;
                         if (data.resultNo == 0) {
                             let imgPath = data.result.fileUrl;
@@ -2295,7 +2300,7 @@
                     }
                 ).catch(
                     response => {
-                        this.isShowJinDuTiao = false;
+                        this.isShowJinDuTiaoImage = false;
                         this.$message.error('请求失败');
                     }
                 )
@@ -3317,7 +3322,7 @@
                     this.$message.error('上传图片文件大小不能超过 5MB!');
                 }
                 if(isLt5M){
-                    this.isShowJinDuTiao=true
+                    this.isShowJinDuTiaoImage=true
                 }
                 return isLt5M
             },
