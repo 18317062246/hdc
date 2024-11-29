@@ -147,7 +147,7 @@
                                     <th style="width: 50px;">所属大盘</th>
                                     <th style="width: 50px;">楼盘管理页</th>
                                     <th style="width: 70px">行政区/板块</th>
-                                    <th style="width: 150px"><jsp:include page="${cityShortEname}/managelist/part2.jsp"/></th>
+                                    <th style="width: 200px;"><jsp:include page="${cityShortEname}/managelist/part2.jsp"/></th>
 <%--                                    <th>住宅战区</th>
                                     <th>住宅片区</th>
                                     <th>商铺战区</th>
@@ -156,12 +156,12 @@
                                     <th>写字楼片区</th>--%>
                                     <th style="width: 100px">楼盘地址</th>
                                     <th style="width: 50px">物业用途</th>
-                                    <th style="width: 40px;">栋座数</th>
+                                    <th style="width: 30px;">栋座数</th>
 <%--                                    <th style="width: 40px;">房间数</th>--%>
                                     <th style="width: 25px">锁定</th>
                                     <th style="width: 40px">图片数</th>
                                     <th style="width: 50px">竣工年代</th>
-                                    <th style="width: 50px">新增时间</th>
+                                    <th style="width: 60px">新增时间</th>
                                     <th style="width: 25px">操作</th>
                                 </tr>
                                 </thead>

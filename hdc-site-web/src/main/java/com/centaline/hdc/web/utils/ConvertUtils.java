@@ -299,20 +299,46 @@ public class ConvertUtils {
             view.setCertName(model.getCertName());
             view.setDistrictName(model.getDistrictName());
             view.setCompleteYear(model.getCompletedYear());
-            view.setBusinessDistrictName(model.getBusinessDistrictName());
-            view.setZoneName(model.getZoneName());
+
+
             view.setEstateCode(model.getEstateCode());
             view.setEstateAlias(model.getEstateAlias());
             view.setCompleteYear(model.getCompletedYear());
             view.setDetailAddress(model.getDetailAddress());
             view.setLandNumber(model.getLandNumber());
+
+            view.setCityID(model.getCityID());
+
+            //行政区
             view.setDistrictID(model.getDistrictID());
-            view.setZoneID(model.getZoneID());
+            view.setDistrictName(model.getDistrictName());
+            //板块
             view.setGscopeID(model.getGscopeID());
             view.setGscopeName(model.getGscopeName());
-            view.setCityID(model.getCityID());
+
+            //城区
             view.setBusinessDistrictID(model.getBusinessDistrictID());
+            view.setBusinessDistrictName(model.getBusinessDistrictName());
+            //片区
+            view.setZoneID(model.getZoneID());
+            view.setZoneName(model.getZoneName());
+
+
+
+
+            view.setShopDistrictID(model.getShopDistrictID());
+            view.setShopDistrictName(model.getShopDistrictName());
+            view.setShopZoneID(model.getShopZoneID());
+            view.setShopZoneName(model.getShopZoneName());
+
+            view.setOfficeDistrictID(model.getOfficeDistrictID());
+            view.setOfficeDistrictName(model.getOfficeDistrictName());
+            view.setOfficeZoneID(model.getOfficeZoneID());
+            view.setOfficeZoneName(model.getOfficeZoneName());
+
+            //老字段
             view.setWebDistrictID(model.getBusinessDistrictID());
+
             view.setPropertyUsageObjects(model.getPropertyUsages());
             view.setParentEstateID(model.getParentEstateID());
             view.setIsLock(BoolToCheckBoxString(model.getIsLock()) );
@@ -328,6 +354,7 @@ public class ConvertUtils {
             view.setAnjukeName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"安居客"));*/
             view.setStreetID(model.getStreetID());
             view.setStreetName(model.getStreetName());
+
 
             List<EstateFrameDetailView.portConfiguration> portConfigurationlist=new ArrayList<>();
             String estateExpert="";
@@ -353,10 +380,7 @@ public class ConvertUtils {
             view.setSubEstateInfo(model.getSubEstateInfo());
             view.setFloorHeightType(model.getFloorHeightType());
 
-            view.setOfficeDistrictID(model.getOfficeDistrictID());
-            view.setOfficeZoneID(model.getOfficeZoneID());
-            view.setShopDistrictID(model.getShopDistrictID());
-            view.setShopZoneID(model.getShopZoneID());
+
             view.setParentEstateID(model.getParentEstateID());
 
             view.setLockFlag(model.getLockFlag());
