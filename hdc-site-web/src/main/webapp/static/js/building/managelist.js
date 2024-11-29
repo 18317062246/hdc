@@ -2772,14 +2772,15 @@ var renderEstateFrameDetail = function (data) {
             $("#districtName").text(data.result.shopDistrictName==null?"":data.result.shopDistrictName);
             $("#zoneName").text(data.result.shopZoneName==null?"":data.result.shopZoneName);
         }
-        else if(e.itemName=='住宅'){
-            $("#districtName").text(data.result.businessDistrictName==null?"":data.result.businessDistrictName);
-            $("#zoneName").text(data.result.zoneName==null?"":data.result.zoneName);
-        }
         else if(e.itemName=='写字楼'){
             $("#districtName").text(data.result.officeDistrictName==null?"":data.result.officeDistrictName);
             $("#zoneName").text(data.result.officeZoneName==null?"":data.result.officeZoneName);
         }
+        else{
+            $("#districtName").text(data.result.businessDistrictName==null?"":data.result.businessDistrictName);
+            $("#zoneName").text(data.result.zoneName==null?"":data.result.zoneName);
+        }
+
         console.log(444,e.itemName)
     })
 
