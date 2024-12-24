@@ -1141,7 +1141,7 @@ public class HouseService {
             throw new RuntimeException(ResultCode.HouseParameterError.getCode().toString());
         }
         List<SimpleHousePo> housePos = houseDao.getSimpleHouseByBuildingId(request.getBuildingID());
-        List<BuildingMappingFloor> mappingFloors=  buildingFloorDao.getAllMappingFloor();
+        List<BuildingFloorPo> mappingFloors= buildingFloorDao.getByBuildingId(request.getBuildingID());
         List<SimpleHousePo> updateInfos = new ArrayList<>();
         List<SimpleHousePo> oldInfos = new ArrayList<>();
         for (SimpleHousePo s : housePos) {
@@ -1171,9 +1171,9 @@ public class HouseService {
             }
             if (!temp.getRoomNo().equals(s.getRoomNo()) || !temp.getHouseRightName().equals(s.getHouseRightName())
                     || !temp.getFloor().equals(s.getFloor())) {
-                BuildingMappingFloor mappingFloor = mappingFloors.stream().filter(x -> x.FloorName.equals(temp.getFloor().toString())).findFirst().get();
+                BuildingFloorPo mappingFloor = mappingFloors.stream().filter(x -> x.floorName.equals(temp.getFloor().toString())).findFirst().get();
                 if (mappingFloor != null) {
-                    temp.setFloorId(mappingFloor.getMappingFloorID());
+                    temp.setFloorId(mappingFloor.getFloorID());
                 }
                 updateInfos.add(temp);
                 oldInfos.add(s);
