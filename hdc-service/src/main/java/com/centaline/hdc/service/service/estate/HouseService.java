@@ -1165,7 +1165,7 @@ public class HouseService {
                     || !temp.getFloor().equals(s.getFloor())) {
                 BuildingFloorPo mappingFloor = mappingFloors.stream().filter(x -> x.floorName.equals(temp.getFloor().toString())).findFirst().get();
                 if (mappingFloor != null) {
-                    temp.setFloorId(mappingFloor.getMappingFloorID());
+                    temp.setFloorId(mappingFloor.getFloorID());
                 }
                 updateInfos.add(temp);
                 oldInfos.add(s);
