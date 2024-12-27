@@ -390,7 +390,7 @@ public class EstateDubboService implements IEstateDubboService {
      * 编辑行家楼盘
      */
     @Override
-    @VerifyAPlusPermissions(code = "nav.hdc.estate.frame")
+    @VerifyAPlusPermissions(code = "hdc.estate.manager.port-property.edit")
     public DataResult<Boolean> EditPeerCompanyEstateById(EditPeerCompanyEstateRequest request) {
         return DataResult.Success(estateService.EditPeerCompanyEstateById(request));
     }
