@@ -270,5 +270,8 @@ public interface EstateMapper {
      * 判断楼盘是否存在 - 写字楼战区
      */
     Integer existsEstateOfficeDistrictID(@Param("cityId") Integer cityID, @Param("officeDistrictID") Integer officeDistrictID, @Param("estateName") String estateName, @Param("isBigEstate") Boolean isBigEstate, @Param("estateId") Integer estateId);
-
+    /**
+     * 修改端口房源
+     */
+    Integer updatePeerCompanyEstateById(@Param("estateID") Integer estateID, @Param("estatePeerCompanyEstates") List<EstatePeerCompanyEstatePo> estatePeerCompanyEstates);
 }

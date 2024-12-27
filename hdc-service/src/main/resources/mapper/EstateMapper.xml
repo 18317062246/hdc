@@ -886,12 +886,6 @@
           INSERT INTO @AddressIds VALUES(#{item.addressID});
         </foreach>
       </if>
-      DECLARE @PeerCompanyEstates [dbo].[TYPE_TABLE_PeerCompanyEstate]
-      <if test="estatePeerCompanyEstates!=null and estatePeerCompanyEstates.size()>0">
-          <foreach collection="estatePeerCompanyEstates" item="item" index="index" open="" close="" separator="">
-              INSERT INTO @PeerCompanyEstates (EnumItemID, PeerEstate) VALUES(#{item.enumItemID},#{item.peerEstate});
-          </foreach>
-      </if>
       DECLARE @EstatePropertyUsages [dbo].[TYPE_TABLE_intID]
       <if test="propertyUsages!=null and propertyUsages.size()>0">
           <foreach collection="propertyUsages" item="item" index="index" open="" close="" separator="">
@@ -915,7 +909,6 @@
             @SchoolIDs=@SchoolIds,
             @StationIDs=@StationIds,
             @AddressIds=@AddressIds,
-            @PeerCompanyEstates=@PeerCompanyEstates,
             @EstatePropertyUsages =@EstatePropertyUsages,
             @MappingEstateIds =@MappingEstateIds,
             @PropertyRightIds =@PropertyRightIds,
@@ -1040,12 +1033,6 @@
           INSERT INTO @AddressIds VALUES(#{item.addressID});
         </foreach>
       </if>
-        DECLARE @PeerCompanyEstates [dbo].[TYPE_TABLE_PeerCompanyEstate]
-        <if test="estatePeerCompanyEstates!=null and estatePeerCompanyEstates.size() >0">
-            <foreach collection="estatePeerCompanyEstates" item="item" index="index" open="" close="" separator="">
-                INSERT INTO @PeerCompanyEstates (EnumItemID, PeerEstate) VALUES(#{item.enumItemID},#{item.peerEstate});
-            </foreach>
-        </if>
         DECLARE @EstatePropertyUsages [dbo].[TYPE_TABLE_intID]
         <if test="propertyUsages!=null and propertyUsages.size()>0">
             <foreach collection="propertyUsages" item="item" index="index" open="" close="" separator="">
@@ -1072,7 +1059,6 @@
             @SchoolIDs = @SchoolIds,
             @AddressIds = @AddressIds,
             @StationIDs = @StationIds,
-            @PeerCompanyEstates = @PeerCompanyEstates,
             @EstatePropertyUsages = @EstatePropertyUsages,
             @MappingEstateIds = @MappingEstateIds,
             @PropertyRightIds = @PropertyRightIds,
@@ -1368,4 +1354,19 @@
       AND EstateID != #{estateId}
     </if>
   </select>
+
+  <!--根据楼盘id 修改楼盘信息 UPDATE-->
+  <update id="updatePeerCompanyEstateById" >
+    DECLARE @PeerCompanyEstates [dbo].[TYPE_TABLE_PeerCompanyEstate]
+    <if test="estatePeerCompanyEstates!=null and estatePeerCompanyEstates.size() >0">
+      <foreach collection="estatePeerCompanyEstates" item="item" index="index" open="" close="" separator="">
+        INSERT INTO @PeerCompanyEstates (EnumItemID, PeerEstate) VALUES(#{item.enumItemID},#{item.peerEstate});
+      </foreach>
+    </if>
+    EXEC [dbo].[SP_HDC_EDIT_EST_PeerCompanyEstate]
+    @OperationType = 'UPDATE',
+    @EstateID =  #{estateID},
+    @PeerCompanyEstates = @PeerCompanyEstates
+  </update>
+
 </mapper>

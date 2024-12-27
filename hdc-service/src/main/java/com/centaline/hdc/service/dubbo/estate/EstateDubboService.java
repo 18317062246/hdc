@@ -386,4 +386,12 @@ public class EstateDubboService implements IEstateDubboService {
         Boolean response = estateService.checkHouseTypeImageUseHouse(request);
         return DataResult.Success(response);
     }
+    /**
+     * 编辑行家楼盘
+     */
+    @Override
+    @VerifyAPlusPermissions(code = "nav.hdc.estate.frame")
+    public DataResult<Boolean> EditPeerCompanyEstateById(EditPeerCompanyEstateRequest request) {
+        return DataResult.Success(estateService.EditPeerCompanyEstateById(request));
+    }
 }
