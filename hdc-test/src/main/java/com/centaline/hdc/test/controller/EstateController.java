@@ -7,12 +7,14 @@ import com.centaline.hdc.dubbo.impl.estate.IHouseDubboService;
 import com.centaline.hdc.entity.constants.StringConstants;
 import com.centaline.hdc.entity.dto.DataResult;
 import com.centaline.hdc.entity.dto.request.estate.AddEstateRequest;
+import com.centaline.hdc.entity.dto.request.estate.EditPeerCompanyEstateRequest;
 import com.centaline.hdc.entity.dto.request.house.BatchUpdateHouseRoomNoRequest;
 import com.centaline.hdc.entity.dto.request.house.GetAllSimpleHouseByBuildingIdRequest;
 import com.centaline.hdc.entity.dto.response.aplus.AplusDataResult;
 import com.centaline.hdc.entity.dto.response.aplus.NavigationResponse;
 import com.centaline.hdc.entity.dto.response.house.GetSimpleHouseResponse;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
+import com.centaline.hdc.entity.po.estate.EstatePeerCompanyEstatePo;
 import com.centaline.hdc.entity.po.estate.EstatePo;
 import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.stereotype.Controller;
@@ -94,7 +96,7 @@ public class EstateController {
         po.setPropertyUsages(enumItemPos);
         po.setDistrictID(75576);
         po.setEstateAlias(name);
-       // po.setEstateID(22323);
+        // po.setEstateID(22323);
         po.setZoneID(212);
         po.setIsNewEstate(false);
         po.setIsBigEstate(true);
@@ -107,5 +109,27 @@ public class EstateController {
         DataResult<Boolean>  result1=iEstateDubboService.addEstate(request);
         System.out.println("返回结果：" + result.getResultNo() + result.getResult());
         System.out.println("返回结果：" + result1.getResultNo() + result1.getResult());
+    }
+    @RequestMapping("/editPeerCompanyEstate")
+    public void editEstate() {
+        EditPeerCompanyEstateRequest request = new EditPeerCompanyEstateRequest();
+        request.setEstateID(3175);
+        List<EstatePeerCompanyEstatePo> list = new ArrayList<>();
+        EstatePeerCompanyEstatePo estatePeerCompanyEstatePo = new EstatePeerCompanyEstatePo();
+        estatePeerCompanyEstatePo.setEstateID(3175);
+        estatePeerCompanyEstatePo.setEnumItemID(154);
+        estatePeerCompanyEstatePo.setItemName("新浪");
+        estatePeerCompanyEstatePo.setPeerEstate("蛇口东角头地皮1");
+        list.add(estatePeerCompanyEstatePo);
+
+        EstatePeerCompanyEstatePo estatePeerCompanyEstatePo1 = new EstatePeerCompanyEstatePo();
+        estatePeerCompanyEstatePo1.setEstateID(3175);
+        estatePeerCompanyEstatePo1.setEnumItemID(216);
+        estatePeerCompanyEstatePo.setItemName("搜房");
+        estatePeerCompanyEstatePo1.setPeerEstate("蛇口东角头地皮3");
+        list.add(estatePeerCompanyEstatePo1);
+        request.setEstatePeerCompanyEstates(list);
+        DataResult<Boolean> result = iEstateDubboService.EditPeerCompanyEstateById(request);
+        System.out.println("返回结果：" + result.getResultNo() + result.getResult());
     }
 }

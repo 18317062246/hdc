@@ -341,4 +341,14 @@ public class EstateDubboService implements IEstateDubboService {
     public DataResult<String> getEstateAdvantage(GetEstateAdvantageRequest request) {
         return DataResult.Success(estateService.getEstateAdvantage(request));
     }
+
+
+    /**
+     * 编辑行家楼盘
+     */
+    @Override
+    @VerifyAPlusPermissions(code = "nav.hdc.estate.frame")
+    public DataResult<Boolean> EditPeerCompanyEstateById(EditPeerCompanyEstateRequest request) {
+        return DataResult.Success(estateService.EditPeerCompanyEstateById(request));
+    }
 }
