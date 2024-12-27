@@ -174,4 +174,9 @@ public interface IEstateDubboService {
      * 获取楼盘优势
      */
     DataResult<String> getEstateAdvantage(GetEstateAdvantageRequest request);
+
+    /**
+     * 编辑行家楼盘
+     */
+    DataResult<Boolean> EditPeerCompanyEstateById(EditPeerCompanyEstateRequest request);
 }

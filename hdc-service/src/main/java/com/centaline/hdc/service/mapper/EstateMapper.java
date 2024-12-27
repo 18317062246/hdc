@@ -84,6 +84,7 @@ public interface EstateMapper {
      * 根据楼盘id获取户型图信息
      */
     List<HouseTypeImgPo> getHouseTypeImgByEstateId(Integer estateId);
+
     /**
      * 获取户型图信息 A+
      */
@@ -119,7 +120,6 @@ public interface EstateMapper {
     List<EstatePo> searchByCriteriaByZoneId(EstateCriteria criteria);
 
     List<EstatePo> searchByCriteriaByOfficeZoneId(EstateCriteria criteria);
-
 
 
     /**
@@ -204,7 +204,7 @@ public interface EstateMapper {
      * 获取关联楼盘
      */
     List<SimpleEstatePo> getSubEstateByParentId(@Param("estateId") Integer estateId, @Param("parentEstateId") Integer parentEstateId, @Param("isBigEstate") Integer isBigEstate);
-    
+
     /*
      * @Author huzq
      * @Description  根据id批量获取
@@ -228,4 +228,9 @@ public interface EstateMapper {
      * 判断楼盘是否存在 - 写字楼战区
      */
     Integer existsEstateOfficeDistrictID(@Param("cityId") Integer cityID, @Param("officeDistrictID") Integer officeDistrictID, @Param("estateName") String estateName, @Param("estateId") Integer estateId);
+
+    /**
+     * 修改端口房源
+     */
+    Integer updatePeerCompanyEstateById(@Param("estateID") Integer estateID, @Param("estatePeerCompanyEstates") List<EstatePeerCompanyEstatePo> estatePeerCompanyEstates);
 }
