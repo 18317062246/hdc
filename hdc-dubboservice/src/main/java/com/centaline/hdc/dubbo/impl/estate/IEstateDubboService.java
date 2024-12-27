@@ -200,4 +200,10 @@ public interface IEstateDubboService {
      * 验证户型图是否有房间使用
      */
     DataResult<Boolean> checkHouseTypeImageUseHouse(CheckHouseTypeImageUseHouseRequest request);
+    /**
+     * 编辑行家楼盘
+     */
+    DataResult<Boolean> EditPeerCompanyEstateById(EditPeerCompanyEstateRequest request);
+
+
 }

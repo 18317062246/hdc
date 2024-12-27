@@ -837,4 +837,10 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         return estateMapper.checkHouseTypeImageUseHouse(houseTypeImgID);
     }
 
+    /**
+     * 修改端口房源
+     */
+    public Integer updatePeerCompanyEstateById(Integer estateId, List<EstatePeerCompanyEstatePo> estatePeerCompanyEstates) {
+        return estateMapper.updatePeerCompanyEstateById(estateId, estatePeerCompanyEstates);
+    }
 }

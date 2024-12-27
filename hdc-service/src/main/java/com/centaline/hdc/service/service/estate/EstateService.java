@@ -322,6 +322,9 @@ public class EstateService {
         if (oldEstate == null) {
             throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
         }
+        //端口房源对应名称 独立处理
+        estate.setEstatePeerCompanyEstates(null);
+
         //上海判断区域板块是否重复楼盘名称
         Integer i = estateDao.existsEstate(estate.getCityID(), estate.getDistrictID(), estate.getEstateName(), estate.getEstateID(), estate.getIsBigEstate());
         if (i > 0) {
@@ -1259,6 +1262,41 @@ public class EstateService {
         return estateDao.getEstateAdvantage(request.getEstateId());
     }
 
+    /**
+     * 编辑行家楼盘
+     */
+    public Boolean EditPeerCompanyEstateById(EditPeerCompanyEstateRequest request) {
+        if (request == null || request.getEstateID() <= 0) {
+            throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
+        }
+        EstatePo oldEstate = estateDao.getById(request.getEstateID());
+        if (oldEstate == null) {
+            throw new RuntimeException(ResultCode.EstateNotFound.getCode().toString());
+        }
+        String logDetail = "";
+        // 改为StringBuilder 避免String字符串频繁拼接浪费内存空间
+        StringBuilder logDetailBuilder = new StringBuilder(400);
+        // 获取其他变更日志
+        this.getPeerCompanyEstateChangeLog(request.getEstatePeerCompanyEstates(), request.getEstateID(), logDetailBuilder);
+        Integer result = 0;
+        try {
+            result = estateDao.updatePeerCompanyEstateById(request.getEstateID(), request.getEstatePeerCompanyEstates());
+        } catch (Exception ex) {
+            Throwable throwable = new Throwable(ex.getMessage());
+            throw new RuntimeException(throwable);
+        }
+        logDetail = logDetailBuilder.toString();
+        // 判断功能模块
+        FunctionModuleEnum functionModuleEnum = FunctionModuleEnum.EstateFrame;
+        if (!StringUtils.isEmpty(logDetail)) {
+            operationLogService.insert(functionModuleEnum
+                    , OperationItemEnum.EstateBaseInfo, OpertionTypeEnum.Change,
+                    String.format("%s-%s信息变更:<br/>%s", oldEstate.getEstateCode(), oldEstate.getEstateName(), logDetail));
+        }
+
+        return result > 0;
+    }
+
     /*
      * @Author huzq
      * @Description  数据对比，组装变更记录
@@ -1399,62 +1437,8 @@ public class EstateService {
 
         // 楼盘框架
         if (FunctionModuleEnum.EstateFrame.getKey().equals(newEstate.getOperationSource())) {
-
             // 比较物业用途
             this.comparePropertyUsages(estateID, newEstate, logDetailBuilder);
-            //  行家对应楼盘+端口房源
-            List<EstatePeerCompanyEstatePo> oldPeerCompanyByEstates = estateDao.getPeerCompanyByEstateId(estateID);
-            // 行家对应楼盘
-            String oldEstateExpert = "";
-            // 端口房源集合
-            List<EstatePeerCompanyEstatePo> oldPortConfigurationlist = new ArrayList<>();
-            if (CollectionUtil.isNotEmpty(oldPeerCompanyByEstates)) {
-                for (EstatePeerCompanyEstatePo estatePeerCompanyEstatePo : oldPeerCompanyByEstates) {
-                    if ("链家".equals(estatePeerCompanyEstatePo.getItemName())) {
-                        oldEstateExpert = estatePeerCompanyEstatePo.getPeerEstate();
-                    } else {
-                        oldPortConfigurationlist.add(estatePeerCompanyEstatePo);
-                    }
-                }
-            }
-
-            List<EstatePeerCompanyEstatePo> newPeerCompanyEstates = newEstate.getEstatePeerCompanyEstates();
-            // 行家对应楼盘
-            String newEstateExpert = "";
-            // 端口房源集合
-            List<EstatePeerCompanyEstatePo> newPortConfigurationlist = new ArrayList<>();
-            if (CollectionUtil.isNotEmpty(newPeerCompanyEstates)) {
-                for (EstatePeerCompanyEstatePo estatePeerCompanyEstatePo : newPeerCompanyEstates) {
-                    if ("链家".equals(estatePeerCompanyEstatePo.getItemName())) {
-                        newEstateExpert = estatePeerCompanyEstatePo.getPeerEstate();
-                    } else {
-                        newPortConfigurationlist.add(estatePeerCompanyEstatePo);
-                    }
-                }
-            }
-            // 行家对应楼盘日志
-            if (!newEstateExpert.equals(oldEstateExpert)) {
-                logDetailBuilder.append(String.format("行家对应楼盘：%s→%s<br/>", oldEstateExpert, newEstateExpert));
-            }
-            // 端口房源名称日志
-            if (CollectionUtil.isNotEmpty(newPortConfigurationlist)) {
-                for (EstatePeerCompanyEstatePo newPortConfiguration : newPortConfigurationlist) {
-                    String newPeerEstate = newPortConfiguration.getPeerEstate();
-                    String oldPeerEstate = "";
-
-                    if (CollectionUtil.isNotEmpty(oldPortConfigurationlist)) {
-                        for (EstatePeerCompanyEstatePo oldPortConfiguration : oldPortConfigurationlist) {
-                            if (newPortConfiguration.getEnumItemID().equals(oldPortConfiguration.getEnumItemID())) {
-                                oldPeerEstate = oldPortConfiguration.getPeerEstate();
-                                continue;
-                            }
-                        }
-                    }
-                    if (!newPeerEstate.equals(oldPeerEstate)) {
-                        logDetailBuilder.append(String.format("%s端口房源名称：%s→%s<br/>", newPortConfiguration.getItemName(), oldPeerEstate, newPeerEstate));
-                    }
-                }
-            }
         }
         // 大盘
         else if (FunctionModuleEnum.BigEstateManager.getKey().equals(newEstate.getOperationSource())) {
@@ -1479,6 +1463,61 @@ public class EstateService {
         // 进行数据比较
         String result = compareUtils.compare(oldEstate, newEstate);
         logDetailBuilder.append(result);
+    }
+
+    private void getPeerCompanyEstateChangeLog(List<EstatePeerCompanyEstatePo> newPeerCompanyEstates, Integer estateID, StringBuilder logDetailBuilder) {
+        //  行家对应楼盘+端口房源
+        List<EstatePeerCompanyEstatePo> oldPeerCompanyByEstates = estateDao.getPeerCompanyByEstateId(estateID);
+        // 行家对应楼盘
+        String oldEstateExpert = "";
+        // 端口房源集合
+        List<EstatePeerCompanyEstatePo> oldPortConfigurationlist = new ArrayList<>();
+        if (CollectionUtil.isNotEmpty(oldPeerCompanyByEstates)) {
+            for (EstatePeerCompanyEstatePo estatePeerCompanyEstatePo : oldPeerCompanyByEstates) {
+                if ("链家".equals(estatePeerCompanyEstatePo.getItemName())) {
+                    oldEstateExpert = estatePeerCompanyEstatePo.getPeerEstate();
+                } else {
+                    oldPortConfigurationlist.add(estatePeerCompanyEstatePo);
+                }
+            }
+        }
+
+        // 行家对应楼盘
+        String newEstateExpert = "";
+        // 端口房源集合
+        List<EstatePeerCompanyEstatePo> newPortConfigurationlist = new ArrayList<>();
+        if (CollectionUtil.isNotEmpty(newPeerCompanyEstates)) {
+            for (EstatePeerCompanyEstatePo estatePeerCompanyEstatePo : newPeerCompanyEstates) {
+                if ("链家".equals(estatePeerCompanyEstatePo.getItemName())) {
+                    newEstateExpert = estatePeerCompanyEstatePo.getPeerEstate();
+                } else {
+                    newPortConfigurationlist.add(estatePeerCompanyEstatePo);
+                }
+            }
+        }
+        // 行家对应楼盘日志
+        if (!newEstateExpert.equals(oldEstateExpert)) {
+            logDetailBuilder.append(String.format("行家对应楼盘：%s→%s<br/>", oldEstateExpert, newEstateExpert));
+        }
+        // 端口房源名称日志
+        if (CollectionUtil.isNotEmpty(newPortConfigurationlist)) {
+            for (EstatePeerCompanyEstatePo newPortConfiguration : newPortConfigurationlist) {
+                String newPeerEstate = newPortConfiguration.getPeerEstate();
+                String oldPeerEstate = "";
+
+                if (CollectionUtil.isNotEmpty(oldPortConfigurationlist)) {
+                    for (EstatePeerCompanyEstatePo oldPortConfiguration : oldPortConfigurationlist) {
+                        if (newPortConfiguration.getEnumItemID() != null && newPortConfiguration.getEnumItemID().equals(oldPortConfiguration.getEnumItemID())) {
+                            oldPeerEstate = oldPortConfiguration.getPeerEstate();
+                            continue;
+                        }
+                    }
+                }
+                if (!newPeerEstate.equals(oldPeerEstate)) {
+                    logDetailBuilder.append(String.format("%s端口房源名称：%s→%s<br/>", newPortConfiguration.getItemName(), oldPeerEstate, newPeerEstate));
+                }
+            }
+        }
     }
 
     /**
@@ -1632,4 +1671,6 @@ public class EstateService {
         Integer count = estateDao.checkHouseTypeImageUseHouse(request.getHouseTypeImgID());
         return count > 0;
     }
+
+
 }
