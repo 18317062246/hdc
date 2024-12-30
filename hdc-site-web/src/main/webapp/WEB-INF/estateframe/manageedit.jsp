@@ -187,9 +187,14 @@
                                                    class="layui-input block-input"/>
                                             <p class="square">元/平</p>
 
-                                            <p class="lableTop">行家对应楼盘：</p>
+<%--                                            <p class="lableTop">行家对应楼盘：</p>
                                             <input type="text" id="estateExpert" name="estateExpert" placeholder=""
-                                                   class="layui-input block-input"/>
+                                                   class="layui-input block-input"/>--%>
+
+                                            <p class="lableTop" style="visibility: hidden">占位：</p>
+                                            <input type="text" style="visibility: hidden" class="layui-input block-input"/>
+
+
                                             <div class="flexStyle">
                                             <p class="lableTop">物业类型：</p><p class="lableTop required-fields">（必填）</p>
                                             </div>
@@ -243,14 +248,16 @@
                                 </div>
 
                             </div>
+                            <div class="saveBtnLarge" name="manageEdit" id="manageEdit" lay-submit lay-filter="manageEdit">保存</div>
+
                         </div>
 
-                        <div class="main-content-down">
+<%--                        <div class="main-content-down">
                             <span>端口房源对应名称</span>
                             <a class="searchVillage" href="/hdc/estateframe/village/search" target="_blank">查询磐石小区</a>
                             <hr>
                             <div id="portConfigurationHtml" class="layui-inline marginLeftTop">
-<%--                                <div class="layui-inline marginRight">
+&lt;%&ndash;                                <div class="layui-inline marginRight">
                                     <p>新浪</p>
                                     <input id="sinaName" name="sinaName" type="text" placeholder="" class="layui-input inputWidth"/>
                                 </div>
@@ -261,10 +268,10 @@
                                 <div class="layui-inline marginRight">
                                     <p>安居客</p>
                                     <input id="anjukeName" name="anjukeName" type="text" placeholder="" class="layui-input inputWidth"/>
-                                </div>--%>
+                                </div>&ndash;%&gt;
                             </div>
                             <div class="saveBtnLarge" name="manageEdit" id="manageEdit" lay-submit lay-filter="manageEdit">保存</div>
-                        </div>
+                        </div>--%>
 
                     </form>
                 </div>
