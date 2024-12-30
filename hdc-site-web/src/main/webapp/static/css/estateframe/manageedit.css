@@ -249,6 +249,8 @@ body {
     border-radius: 6px;
     margin-top: 10px;
     margin-left: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
 }
 #selectStyle {
     width: 245px;

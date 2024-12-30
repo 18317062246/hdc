@@ -971,6 +971,32 @@
                                     </div>
                                     <script id="editor" type="text/plain" style="width:1024px;height:500px;"></script>
                                 </el-tab-pane>
+                                <el-tab-pane label="端口房源对应名称" name="dkfy">
+                                    <el-row style="margin-bottom: 10px">
+                                        <el-col :span="12" >
+                                            <el-link type="primary" target="_blank" href="/hdc/estateframe/village/search">查询磐石小区</el-link>
+                                        </el-col>
+                                        <el-col :span="12" :push="8">
+                                            <el-button type="danger"
+                                                       v-if="!isEstateFromDKFYDisabled"
+                                                       size="mini"
+                                                       @click="saveEstateDKFY()"
+                                                       :disabled="isDKFYDisabled">保存</el-button>
+                                            <el-button @click="cancelEditEstate(10)" v-if="!isEstateFromDKFYDisabled" size="mini">取消</el-button>
+                                            <el-button v-show="verifyPermissions['hdc.estate.manager.port-property.edit']" type="danger" size="mini" @click="editEstate(10)" v-else>编辑</el-button>
+
+                                        </el-col>
+                                    </el-row>
+                                    <el-row style="margin-bottom: 10px">
+
+                                        <el-form :disabled="isEstateFromDKFYDisabled" :inline="true" label-position="top" label-width="80px" >
+                                            <el-form-item v-for='(item,index) in portConfigurationlist' :key="index" :label="item.enumItemName">
+                                                <el-input v-model="item.peerEstate"></el-input>
+                                            </el-form-item>
+                                        </el-form>
+                                    </el-row>
+
+                                </el-tab-pane>
                             </el-tabs>
                         </div>
                         <el-dialog :close-on-click-modal="false" :title="buildingForm.buildingName" :visible.sync="buildingInfoVisible">
@@ -1335,6 +1361,7 @@
                 isAddOrUpdateEstateAdvantage: false,
                 uploadImageVisible: false,
                 isEstateFromGKXXDisabled: true,
+                isEstateFromDKFYDisabled: true,
                 sampleImgHeight: '',
                 isEstateFromJCSSDisabled: true,
                 isEstateFromDTXLDisabled: true,
@@ -1342,6 +1369,7 @@
                 cancelLPTPButton:true,
                 isJJSSDisabled: false,
                 isGKXXDisabled: false,
+                isDKFYDisabled: false,
                 isDTXLDisabled: false,
                 isLPTPDisabled: false,
                 loading: false,
@@ -1853,7 +1881,8 @@
                 badwords:'${sensitive}',
                 badwordsList:[],
                 isShowJinDuTiao:false,
-                isShowJinDuTiaoImage:false
+                isShowJinDuTiaoImage:false,
+                portConfigurationlist:[]
             }
         },
 
@@ -1946,6 +1975,9 @@
                         //设置当前编辑区域不可编辑
                         ue.setDisabled();
                         break;
+                    case 10:
+                        this.isEstateFromDKFYDisabled = true
+                        break;
                 }
             },
             editEstate(type) {
@@ -1968,7 +2000,48 @@
                         UE.getEditor('editor').setEnabled();
                         this.isAddOrUpdateEstateAdvantage = true;
                         break;
+                    case 10:
+                        this.isEstateFromDKFYDisabled = false
+                        break;
                 }
+            },
+            saveEstateDKFY() {
+                console.log(this.portConfigurationlist, this.estateFrom)
+                this.isDKFYDisabled = false;
+                this.isEstateFromDKFYDisabled = true;
+
+
+                let temp=this.portConfigurationlist.map(obj => {
+                    obj.estateID = this.estateFrom.estateID;
+                    return obj;
+                })
+                let datas = {
+                    estateID: this.estateFrom.estateID,
+                    estatePeerCompanyEstates: temp
+                }
+                const url = '/estatemanage/editPeerCompanyEstateById';
+                axios.post(url, datas).then(
+                    response => {
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+
+                            this.$message({
+                                message: '保存成功!',
+                                type: 'success',
+                                duration: 800,
+                                onClose: () => {
+                                    this.getEstateById();
+                                }
+                            });
+                        } else {
+                            this.$message.error(data.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    }
+                );
             },
             saveEstateGKXX(model) {
                 //this.badwordsList.push('唯一')
@@ -3020,6 +3093,9 @@
                         this.initUEditor();
                         this.getEstateAdvantage();
                         break;
+                    case 'dkfy':
+                        this.searchDKFY();
+                        break;
                 }
             },
             searchBuildingApi() {
@@ -3045,6 +3121,47 @@
                         this.$message.error('请求失败');
                     }
                 );
+            },
+            searchDKFY(){
+/*                this.verifyPermissions['hdc.estate.manager.port-property.edit']=true
+                console.log('aaaaaaaaaaaaaa',this.verifyPermissions)*/
+                axios.post("/dictionarymanage/enumitem/list", {enumName: "PeerCompanyEstate", isShow: true}).then(
+                    response1 => {
+                        const datalj = response1.data.data.find(obj => obj.enumItemName == '链家');
+                        axios.post("/dictionarymanage/enumitem/list", {enumName: "PortConfiguration", isShow: true}).then(
+                            response => {
+                                const data = response.data;
+
+                                let portConfigurationlist=data.data
+                                if(datalj){
+                                    datalj.enumItemName = '行家对应楼盘'
+                                    portConfigurationlist.push(datalj)
+                                }
+
+                                for (let i in portConfigurationlist){
+                                    for (let j in this.estateFrom.estatePeerCompanyEstates) {
+                                        if (portConfigurationlist[i].enumItemID == this.estateFrom.estatePeerCompanyEstates[j].enumItemID) {
+                                            portConfigurationlist[i].peerEstate = this.estateFrom.estatePeerCompanyEstates[j].peerEstate
+                                            break;
+                                        }
+                                    }
+                                }
+                                this.portConfigurationlist=portConfigurationlist
+                                console.log(3333,datalj,this.portConfigurationlist,this.estateFrom.estatePeerCompanyEstates)
+                                //this.$set(this, 'portConfigurationlist', data.data)
+                            }
+                        ).catch(
+                            response => {
+                                this.$message.error('请求失败');
+                            }
+                        );
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    }
+                );
+                console.log(1111)
             },
             searchEstateSchoolApi() {
                 let datas = {

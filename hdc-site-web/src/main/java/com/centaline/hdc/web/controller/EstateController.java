@@ -3,6 +3,7 @@ package com.centaline.hdc.web.controller;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.centaline.hdc.entity.dto.request.estate.*;
+import com.centaline.hdc.entity.vo.EstateFrameDetailView;
 import com.github.pagehelper.PageInfo;
 import com.centaline.hdc.dubbo.impl.baseinfo.IAuthorizedUserDubboService;
 import com.centaline.hdc.dubbo.impl.baseinfo.IDistrictDubboService;
@@ -153,6 +154,13 @@ public class EstateController {
     @ResponseBody
     public DataResult<Boolean> editBuilding(@RequestBody EditBuildingRequest request) {
         return buildingDubboService.editBuilding(request);
+    }
+
+    @PostMapping("editPeerCompanyEstateById")
+    @ResponseBody
+    public DataResult<Boolean> editPeerCompanyEstateById(@RequestBody EditPeerCompanyEstateRequest editPeerCompanyEstateRequest) {
+        DataResult<Boolean> dataResult = estateDubboService.EditPeerCompanyEstateById(editPeerCompanyEstateRequest);
+        return dataResult;
     }
 
     @PostMapping("getEstateSchoolByEstateId")
