@@ -29,8 +29,7 @@ public   class MyInterceptor implements HandlerInterceptor {
      */
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse httpServletResponse, Object o) throws Exception {
-        if (request.getRequestURI().equals("/common/docker-service-status-check"))
-        {
+        if (request.getRequestURI().equals("/common/docker-service-status-check") || request.getRequestURI().equals("/common/checkPermission")) {
             return true;
         }
         //服务端调用使用dubbo rest请求全部拒绝
