@@ -70,7 +70,7 @@ public class CommonController {
     /**
      * docker check
      */
-    @ApiOperation(value = "docker check")
+    @ApiOperation(value = "checkPermission")
     @GetMapping("/common/checkPermission")
     @ResponseBody
     public DataResult<HashMap<String, Boolean>> checkPermission(String code) {
