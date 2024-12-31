@@ -1,11 +1,9 @@
 package com.centaline.hdc.service.controller.common;
 
 import com.centaline.hdc.entity.dto.DockerStatusResult;
-import com.centaline.hdc.service.service.dubbo.APermissionService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,8 +19,6 @@ import java.util.Date;
 @Api(tags="公共方法")
 public class CommonController {
 
-    @Autowired
-    private APermissionService aPermissionService;
     /**
      * docker check
      */
@@ -42,16 +38,4 @@ public class CommonController {
         return result;
     }
 
-    /**
-     * docker check
-     */
-    @ApiOperation(value = "docker check")
-    @GetMapping("checkPermission")
-    @ResponseBody
-    public DockerStatusResult checkPermission(String code) {
-        DockerStatusResult result = new DockerStatusResult();
-        boolean res = aPermissionService.verifyPermissions(code);
-        result.setData(String.valueOf(res));
-        return result;
-    }
 }
