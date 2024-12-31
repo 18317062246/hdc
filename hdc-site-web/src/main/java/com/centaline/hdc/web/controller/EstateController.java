@@ -112,7 +112,8 @@ public class EstateController {
                 "hdc.estate.manager.into-advantage.edit," +
                 "hdc.estate.manager.info-subway.edit,"+
                 "hdc.estate.manager.overview.edit,"+
-                "hdc.estate.manager.assorted.edit";
+                "hdc.estate.manager.assorted.edit,"+
+                "hdc.estate.manager.port-property.edit";
         verifyPermissionsRequest.setCodes(Arrays.asList(codes.split(",")));
         DataResult<HashMap<String, Boolean>> dataResult = authorizedUserDubboService.verifyPermissions(verifyPermissionsRequest);
         model.addAttribute("estateId", estateId);
