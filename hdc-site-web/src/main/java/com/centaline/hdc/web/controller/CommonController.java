@@ -6,6 +6,7 @@ import com.centaline.hdc.entity.dto.DataResult;
 import com.centaline.hdc.entity.dto.DockerStatusResult;
 import com.centaline.hdc.entity.dto.PagingResult;
 import com.centaline.hdc.entity.dto.request.anjk.SearchCommunityRequest;
+import com.centaline.hdc.entity.dto.request.authorizedUser.VerifyPermissionsRequest;
 import com.centaline.hdc.entity.dto.response.anjk.SearchCommunityResponse;
 import com.centaline.hdc.entity.dto.response.aplus.AplusDataResult;
 import com.centaline.hdc.entity.dto.response.aplus.NavigationResponse;
@@ -24,7 +25,9 @@ import org.springframework.web.multipart.MultipartFile;
 import javax.annotation.Resource;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
+import java.util.Arrays;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 
 @Slf4j
@@ -62,6 +65,18 @@ public class CommonController {
         return result;
     }
 
+    /**
+     * docker check
+     */
+    @ApiOperation(value = "checkPermission")
+    @GetMapping("/common/checkPermission")
+    @ResponseBody
+    public DataResult<HashMap<String, Boolean>> checkPermission(String code) {
+        VerifyPermissionsRequest verifyPermissionsRequest = new VerifyPermissionsRequest();
+        verifyPermissionsRequest.setCodes(Arrays.asList(code));
+        DataResult<HashMap<String, Boolean>> dataResult = authorizedUserDubboService.verifyPermissions(verifyPermissionsRequest);
+        return dataResult;
+    }
 
     @RequestMapping("/common/getHead")
     @ResponseBody
