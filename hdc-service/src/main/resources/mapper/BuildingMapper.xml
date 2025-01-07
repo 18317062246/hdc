@@ -373,9 +373,11 @@
         DECLARE @PeerCompanyEstates [dbo].[TYPE_TABLE_PeerCompanyEstate]
         <if test="buildingPeerCompanyEstates!=null and buildingPeerCompanyEstates.size() >0">
             <foreach collection="buildingPeerCompanyEstates" item="item" index="index" open="" close="" separator="">
-                INSERT INTO @PeerCompanyEstates (EnumItemID, PeerEstate) VALUES(
-                #{item.enumItemID},#{item.peerEstate}
-                );
+                 <if test="item.peerEstate!=null">
+                    INSERT INTO @PeerCompanyEstates (EnumItemID, PeerEstate) VALUES(
+                    #{item.enumItemID},#{item.peerEstate}
+                    );
+                 </if>
             </foreach>
         </if>
         DECLARE @SchoolIds [dbo].[TYPE_TABLE_intID]
