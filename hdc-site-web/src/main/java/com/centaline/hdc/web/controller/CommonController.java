@@ -78,7 +78,6 @@ public class CommonController {
         return dataResult;
     }
 
-
     @RequestMapping("/common/getHead")
     @ResponseBody
     public DataResult<AuthorizedUserPo> GetHead() {

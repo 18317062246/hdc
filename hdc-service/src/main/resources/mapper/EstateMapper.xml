@@ -1360,7 +1360,9 @@
     DECLARE @PeerCompanyEstates [dbo].[TYPE_TABLE_PeerCompanyEstate]
     <if test="estatePeerCompanyEstates!=null and estatePeerCompanyEstates.size() >0">
       <foreach collection="estatePeerCompanyEstates" item="item" index="index" open="" close="" separator="">
-        INSERT INTO @PeerCompanyEstates (EnumItemID, PeerEstate) VALUES(#{item.enumItemID},#{item.peerEstate});
+        <if test="item.peerEstate!=null and item.peerEstate!='' ">
+            INSERT INTO @PeerCompanyEstates (EnumItemID, PeerEstate) VALUES(#{item.enumItemID},#{item.peerEstate});
+        </if>
       </foreach>
     </if>
     EXEC [dbo].[SP_HDC_EDIT_EST_PeerCompanyEstate]
