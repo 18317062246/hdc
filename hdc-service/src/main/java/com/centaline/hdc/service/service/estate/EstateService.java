@@ -1503,8 +1503,11 @@ public class EstateService {
         if (CollectionUtil.isNotEmpty(newPortConfigurationlist)) {
             for (EstatePeerCompanyEstatePo newPortConfiguration : newPortConfigurationlist) {
                 String newPeerEstate = newPortConfiguration.getPeerEstate();
+                if(newPeerEstate==null)
+                {
+                    newPeerEstate="";
+                }
                 String oldPeerEstate = "";
-
                 if (CollectionUtil.isNotEmpty(oldPortConfigurationlist)) {
                     for (EstatePeerCompanyEstatePo oldPortConfiguration : oldPortConfigurationlist) {
                         if (newPortConfiguration.getEnumItemID() != null && newPortConfiguration.getEnumItemID().equals(oldPortConfiguration.getEnumItemID())) {
