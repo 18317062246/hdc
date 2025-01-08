@@ -874,12 +874,6 @@
               INSERT INTO @StationIds VALUES(#{item});
           </foreach>
       </if>
-      DECLARE @PeerCompanyEstates [dbo].[TYPE_TABLE_PeerCompanyEstate]
-      <if test="estatePeerCompanyEstates!=null and estatePeerCompanyEstates.size()>0">
-          <foreach collection="estatePeerCompanyEstates" item="item" index="index" open="" close="" separator="">
-              INSERT INTO @PeerCompanyEstates (EnumItemID, PeerEstate) VALUES(#{item.enumItemID},#{item.peerEstate});
-          </foreach>
-      </if>
       DECLARE @EstatePropertyUsages [dbo].[TYPE_TABLE_intID]
       <if test="propertyUsages!=null and propertyUsages.size()>0">
           <foreach collection="propertyUsages" item="item" index="index" open="" close="" separator="">
@@ -1028,12 +1022,12 @@
       DECLARE @IDs [dbo].[TYPE_TABLE_intID]
       INSERT INTO @IDs VALUES(#{estateID})
       EXEC [dbo].[SP_HDC_EDIT_EST_Estate]
-		       @OperationType = 'UPDATE',
+		   @OperationType = 'UPDATE',
            @EstateIDs = @IDs,
            @SchoolIDs = @SchoolIds,
-          @StationIDs = @StationIds,
-      @EstatePropertyUsages = @EstatePropertyUsages,
-      @MappingEstateIds = @MappingEstateIds,
+           @StationIDs = @StationIds,
+           @EstatePropertyUsages = @EstatePropertyUsages,
+           @MappingEstateIds = @MappingEstateIds,
         <include refid="spParams" />
     </update>
 
@@ -1209,7 +1203,9 @@
     DECLARE @PeerCompanyEstates [dbo].[TYPE_TABLE_PeerCompanyEstate]
     <if test="estatePeerCompanyEstates!=null and estatePeerCompanyEstates.size() >0">
       <foreach collection="estatePeerCompanyEstates" item="item" index="index" open="" close="" separator="">
-        INSERT INTO @PeerCompanyEstates (EnumItemID, PeerEstate) VALUES(#{item.enumItemID},#{item.peerEstate});
+        <if test="item.peerEstate!=null and item.peerEstate!='' ">
+            INSERT INTO @PeerCompanyEstates (EnumItemID, PeerEstate) VALUES(#{item.enumItemID},#{item.peerEstate});
+        </if>
       </foreach>
     </if>
     EXEC [dbo].[SP_HDC_EDIT_EST_PeerCompanyEstate]
