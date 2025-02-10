@@ -631,6 +631,11 @@ public class EstatePo implements Serializable {
     public Boolean isNewEstate = false;
 
     /**
+     * 是否主营楼盘
+     **/
+    public Boolean isMainEstate = false;
+
+    /**
      * 代理开始时间
      **/
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
