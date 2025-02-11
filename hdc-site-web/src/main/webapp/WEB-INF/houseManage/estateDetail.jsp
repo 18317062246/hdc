@@ -107,6 +107,7 @@
                                         <el-tag style="margin-left: 10px" :type="estateFrom.isEstateImgLock ? 'warning' : 'info'">小区图锁定</el-tag>
                                         <el-tag style="margin-left: 10px" :type="estateFrom.isLock ? 'warning' : 'info'">清洗后锁定</el-tag>
                                         <el-tag style="margin-left: 10px" :type="estateFrom.isHouseTypeImgLock ? 'warning' : 'info'">户型图锁定</el-tag>
+                                        <el-tag style="margin-left: 10px" :type="estateFrom.isMainEstate ? 'warning' : 'info'">主营楼盘</el-tag>
                                     </div>
                                 </div>
                             </div>
@@ -3123,8 +3124,6 @@
                 );
             },
             searchDKFY(){
-/*                this.verifyPermissions['hdc.estate.manager.port-property.edit']=true
-                console.log('aaaaaaaaaaaaaa',this.verifyPermissions)*/
                 axios.post("/dictionarymanage/enumitem/list", {enumName: "PeerCompanyEstate", isShow: true}).then(
                     response1 => {
                         const datalj = response1.data.data.find(obj => obj.enumItemName == '链家');
@@ -3161,7 +3160,6 @@
                         this.$message.error('请求失败');
                     }
                 );
-                console.log(1111)
             },
             searchEstateSchoolApi() {
                 let datas = {

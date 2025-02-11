@@ -240,6 +240,9 @@
                                         <div class="CheckBox-five">
                                             <input id="showInWeb" name="showInWeb" type="checkbox" name="" title="官网显示" lay-skin="primary">
                                         </div>
+                                        <div class="CheckBox-five">
+                                            <input id="isMainEstate" name="isMainEstate" type="checkbox" name="" title="主营楼盘" lay-skin="primary">
+                                        </div>
 
 <%--                                        <div class="CheckBox-five">
                                             <input id="cbx6" name="cbx6" type="checkbox" name="" title="禁止放盘" lay-skin="primary">

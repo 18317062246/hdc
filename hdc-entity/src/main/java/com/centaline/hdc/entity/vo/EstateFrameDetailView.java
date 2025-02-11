@@ -128,6 +128,7 @@ public class EstateFrameDetailView {
     private String isEstateImgLock;
     private String isOnlyRent;
     private String showInWeb;
+    private String isMainEstate;
     private String cbx6;
 
     public List<Integer> subEstateIds;
