@@ -105,6 +105,7 @@
       ,E.[Sync_FangYouQuan] AS SyncFangYouQuan
       ,E.[PlanHouseNumber]
       ,E.[IsNewEstate]
+      ,E.[IsMainEstate]
       ,E.[ProxyBeginTime]
       ,E.[ProxyEndTime]
       ,E.[ElectricityType]
@@ -404,9 +405,12 @@
         <if test="planHouseNumber!=null">
       @PlanHouseNumber=#{planHouseNumber},
         </if>
-        <if test="isNewEstate!=null">
-      @IsNewEstate=#{isNewEstate},
-        </if>
+      <if test="isNewEstate!=null">
+        @IsNewEstate=#{isNewEstate},
+      </if>
+      <if test="isMainEstate!=null">
+        @IsMainEstate=#{isMainEstate},
+      </if>
       <if test="proxyBeginTime!=null">
          @ProxyBeginTime=#{proxyBeginTime},
       </if>

@@ -147,6 +147,7 @@ public class EstateFrameService {
             estatePo.setIsEstateImgLock(view.getIsEstateImgLock() == null ? estatePo.getIsEstateImgLock() : ConvertUtils.StringToBool(view.getIsEstateImgLock()));
             estatePo.setIsOnlyRent(view.getIsOnlyRent() == null ? estatePo.getIsOnlyRent() : ConvertUtils.StringToBool(view.getIsOnlyRent()));
             estatePo.setShowInWeb(view.getShowInWeb() == null ? estatePo.getShowInWeb() : ConvertUtils.StringToBool(view.getShowInWeb()));
+            estatePo.setIsMainEstate(view.getIsMainEstate() == null ? estatePo.getIsMainEstate() : ConvertUtils.StringToBool(view.getIsMainEstate()));
             //estatePo.setNoPublic(view.getCbx6()==null?estatePo.getNoPublic():ConvertUtils.StringToBool(view.getCbx6()));
 
             List<EstatePeerCompanyEstatePo> estatePeerCompanyEstatePos = ConvertUtils.toEstatePeerCompanyEstatePos(portConfigurationEnumItemPosDataResult.getData(), peerCompanyEstateEnumItemPosDataResult.getData(), view.getPortConfigurationlist(), view.getEstateExpert());

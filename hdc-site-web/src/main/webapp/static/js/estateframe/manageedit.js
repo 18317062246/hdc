@@ -88,7 +88,7 @@ $(function () {
             data.field["estateAlias"]=estateAlias;
 
             checkDataFiledNumber(data,["parentEstateID","avgPrice","floorHeightType","districtType"])
-            checkDataFiledBool(data,["isLock","isHouseTypeImgLock","isEstateImgLock","isOnlyRent","showInWeb"])
+            checkDataFiledBool(data,["isLock","isHouseTypeImgLock","isEstateImgLock","isOnlyRent","showInWeb","isMainEstate"])
             checkDataFiledDate(data,["completeYear"])
 
             console.log(data.field);
@@ -229,6 +229,7 @@ var render=function (dataEstateFrameDetail,dataCommunityDetail){
     $('#isEstateImgLock').prop("checked", dataEstateFrameDetail.result.isEstateImgLock);
     $('#isOnlyRent').prop("checked", dataEstateFrameDetail.result.isOnlyRent);
     $('#showInWeb').prop("checked", dataEstateFrameDetail.result.showInWeb);
+    $('#isMainEstate').prop("checked", dataEstateFrameDetail.result.isMainEstate);
     //$('#cbx6').prop("checked", dataEstateFrameDetail.result.cbx6);
 
     bindFloorHeightType("floorHeightType",dataEstateFrameDetail.result.floorHeightType);
