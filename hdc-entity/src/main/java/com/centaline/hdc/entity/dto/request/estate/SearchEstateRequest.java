@@ -134,4 +134,8 @@ public class SearchEstateRequest extends BaseSearch {
      * 是否是楼盘管理
      **/
     public Boolean isEstateManage = false;
+    /**
+     * 是否主营楼盘
+     **/
+    public Boolean isMainEstate = false;
 }
