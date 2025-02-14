@@ -264,7 +264,7 @@
                 gScopeOptions: [],
                 estateImgTypeOptions: [],
                 serchLoading: true,
-                isMainEstate:'',
+                isMainEstate:false,
                 isMainEstateOptions:[{value:true,text:'是'},{value:false,text:'否'}]
             }
         },
@@ -484,7 +484,7 @@
                 this.propertyUsageValue = '';
                 this.gscopeID = '';
                 this.schoolID = '';
-                this.isMainEstate='';
+                this.isMainEstate=false;
                 this.searchEstateApi();
             },
             searchEstateApi() {

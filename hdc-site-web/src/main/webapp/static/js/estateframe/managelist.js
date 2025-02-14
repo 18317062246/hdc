@@ -125,7 +125,7 @@ $(function () {
     $("#btnReset").click(function () {
         $("#selectLock").val("");
         $("#selectPropertyUsage").val("");
-        $("#selectMainEstate").val("");
+        $("#selectMainEstate").val('false');
         locationSelect2.clearSelectAll();
         //locationSelect.clearSelectAll();
         v.estateName="";
