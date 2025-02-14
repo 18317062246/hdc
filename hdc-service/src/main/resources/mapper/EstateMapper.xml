@@ -517,8 +517,11 @@
         <if test="isBigEstate!=null">
             AND IsBigEstate =#{isBigEstate}
         </if>
-        <if test="isMainEstate!=null">
+        <if test="isMainEstate!=null  and isMainEstate==true">
           AND IsMainEstate =#{isMainEstate}
+        </if>
+        <if test="isMainEstate!=null and isMainEstate==false">
+          AND (IsMainEstate =#{isMainEstate} OR IsMainEstate IS NULL )
         </if>
         <if test="parentEstateID!=null and parentEstateID!=0 ">
             AND ParentEstateID =#{parentEstateID}
