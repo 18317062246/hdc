@@ -137,5 +137,5 @@ public class SearchEstateRequest extends BaseSearch {
     /**
      * 是否主营楼盘
      **/
-    public Boolean isMainEstate = false;
+    public Boolean isMainEstate = null;
 }

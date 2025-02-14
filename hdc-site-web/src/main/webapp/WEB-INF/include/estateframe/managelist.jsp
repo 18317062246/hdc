@@ -21,6 +21,7 @@
                     <td>{{= officeZoneName}}</td>--%>
                 <td>{{= detailAddress}}</td>
                 <td>{{= propertyUsage}}</td>
+                <td>{{= isMainEstate}}</td>
                 <td><a  class='edit' target=”_blank” href="/hdc/building/manage/list?estateID={{= estateID}}">{{= buildingNum}}</a></td>
 <%--                <td>{{= roomNum}}</td>--%>
                 <td>{{= isLock}}</td>

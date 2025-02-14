@@ -74,6 +74,18 @@
                                                 :value="item.enumItemID">
                                         </el-option>
                                     </el-select>
+                                    <el-select size="mini"
+                                               style="margin: 0 10px"
+                                               clearable
+                                               placeholder="主营楼盘"
+                                               v-model="isMainEstate">
+                                        <el-option
+                                                v-for="item in isMainEstateOptions"
+                                                :key="item.value"
+                                                :label="item.text"
+                                                :value="item.value">
+                                        </el-option>
+                                    </el-select>
                                     <el-select style="margin: 0 10px"
                                                size="mini"
                                                clearable
@@ -131,6 +143,11 @@
                                 <el-table-column prop="gscopeName" label="板块"></el-table-column>
                                 <el-table-column prop="detailAddress" label="地址"></el-table-column>
                                 <el-table-column prop="propertyUsagesStr" label="物业用途"></el-table-column>
+                                <el-table-column prop="isMainEstate" label="主营楼盘">
+                                    <template slot-scope="scope">
+                                        {{ (scope.row.isMainEstate==null)?scope.row.isMainEstate:(scope.row.isMainEstate==true?"是":"否")}}
+                                    </template>
+                                </el-table-column>
                                 <el-table-column prop="buildingNum" label="栋座数"></el-table-column>
                                 <el-table-column prop="houseNum" label="总户数"></el-table-column>
                                 <el-table-column prop="imgNum" label="照片">
@@ -247,6 +264,8 @@
                 gScopeOptions: [],
                 estateImgTypeOptions: [],
                 serchLoading: true,
+                isMainEstate:'',
+                isMainEstateOptions:[{value:true,text:'是'},{value:false,text:'否'}]
             }
         },
 
@@ -465,6 +484,7 @@
                 this.propertyUsageValue = '';
                 this.gscopeID = '';
                 this.schoolID = '';
+                this.isMainEstate='';
                 this.searchEstateApi();
             },
             searchEstateApi() {
@@ -479,7 +499,8 @@
                     estateName: this.estateName.trim(),
                     marketLevel: this.marketLevel,
                     pageIndex: this.currentPage,
-                    pageSize: this.pageSize
+                    pageSize: this.pageSize,
+                    isMainEstate:this.isMainEstate
                 }
                 // 发ajax请求，用以获取数据
                 const url = '/estatemanage/searchEstate';
