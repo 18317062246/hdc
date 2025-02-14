@@ -73,6 +73,11 @@ public class CommunityInfoView {
      **/
     public String isLock;
 
+    /**
+     * 是否主营楼盘
+     **/
+    public String isMainEstate;
+
     private Integer propertyNumber;
 
 

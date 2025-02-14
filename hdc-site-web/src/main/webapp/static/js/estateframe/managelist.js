@@ -34,6 +34,8 @@ var newPagelist=function(obj){
             }
             var propertyUsageID = $("#selectPropertyUsage").val();
 
+            var isMainEstate= $("#selectMainEstate").val()==""?null:$("#selectMainEstate").val();
+
             var propertyUsages=[];
             if(!!propertyUsageID){
                 propertyUsages.push(propertyUsageID)
@@ -62,7 +64,8 @@ var newPagelist=function(obj){
                 "officeDistrictID": selectOfficeDistrict,
                 "officeZoneID": selectOfficeZone,
                 "isBigEstate": false,
-                "schoolID": schoolID == null ? null : parseInt(schoolID)
+                "schoolID": schoolID == null ? null : parseInt(schoolID),
+                "isMainEstate":isMainEstate
             };
             var selectLock = $("#selectLock").val();
             if(!!selectLock){
@@ -122,6 +125,7 @@ $(function () {
     $("#btnReset").click(function () {
         $("#selectLock").val("");
         $("#selectPropertyUsage").val("");
+        $("#selectMainEstate").val('false');
         locationSelect2.clearSelectAll();
         //locationSelect.clearSelectAll();
         v.estateName="";
