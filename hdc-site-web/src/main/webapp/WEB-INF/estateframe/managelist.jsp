@@ -96,7 +96,7 @@
                             <select class="selects" name="selectMainEstate" id="selectMainEstate" lay-verify="" lay-filter="selectMainEstate">
                                 <option value="">主营楼盘</option>
                                 <option value="true">是</option>
-                                <option selected value="false">否</option>
+                                <option value="false">否</option>
                             </select>
                         </div>
                         <div class="layui-inline selects-div-middle"  >

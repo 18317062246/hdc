@@ -264,7 +264,7 @@
                 gScopeOptions: [],
                 estateImgTypeOptions: [],
                 serchLoading: true,
-                isMainEstate:false,
+                isMainEstate:'',
                 isMainEstateOptions:[{value:true,text:'是'},{value:false,text:'否'}]
             }
         },
