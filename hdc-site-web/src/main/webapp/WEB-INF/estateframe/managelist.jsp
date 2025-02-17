@@ -92,6 +92,13 @@
                                 <option value="">物业用途</option>
                             </select>
                         </div>
+                        <div class="layui-inline selects-div-middle" >
+                            <select class="selects" name="selectMainEstate" id="selectMainEstate" lay-verify="" lay-filter="selectMainEstate">
+                                <option value="">主营楼盘</option>
+                                <option value="true">是</option>
+                                <option value="false">否</option>
+                            </select>
+                        </div>
                         <div class="layui-inline selects-div-middle"  >
                             <select class="selects" name="selectSearchStr" id="selectSearchStr" lay-verify="" lay-filter="selectSearchStr">
                                 <option value="estateName">楼盘名</option>
@@ -156,6 +163,7 @@
                                     <th>写字楼片区</th>--%>
                                     <th style="width: 100px">楼盘地址</th>
                                     <th style="width: 50px">物业用途</th>
+                                    <th style="width: 50px">主营楼盘</th>
                                     <th style="width: 40px;">栋座数</th>
 <%--                                    <th style="width: 40px;">房间数</th>--%>
                                     <th style="width: 25px">锁定</th>

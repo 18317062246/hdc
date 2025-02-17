@@ -78,7 +78,8 @@ public class EstateDubboService implements IEstateDubboService {
                 throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
             }
         }
-        return DataResult.Success(estateService.searchEstate(request));
+        PageInfo<EstatePo> eps= estateService.searchEstate(request);
+        return DataResult.Success(eps);
     }
 
     /**

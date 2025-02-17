@@ -167,6 +167,7 @@ public class ConvertUtils {
             view.setBuildingNum(model.getBuildingNum());
             view.setRoomNum(model.getHouseNum());
             view.setIsLock(BoolToCString(model.getIsLock()));
+            view.setIsMainEstate(BoolToCString(model.getIsMainEstate()));
             view.setPropertyNumber(model.getPropertyNumber());
             view.setImgNum(model.getImgNum());
             view.setType(model.getIsNewEstate()!=null&& model.getIsNewEstate()?"一手":"二手");

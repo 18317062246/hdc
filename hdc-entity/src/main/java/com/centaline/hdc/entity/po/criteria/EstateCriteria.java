@@ -133,6 +133,11 @@ public class EstateCriteria extends  BaseCriteria implements Serializable {
      * 物业用途
      **/
     public List<Integer> propertyUsages;
+
+    /**
+     * 是否主营楼盘
+     **/
+    public Boolean isMainEstate = false;
     public String orderBySQL=orderBySQL();
 
     @Override
