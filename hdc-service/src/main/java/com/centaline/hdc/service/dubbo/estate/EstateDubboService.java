@@ -106,11 +106,12 @@ public class EstateDubboService implements IEstateDubboService {
             if (aPermissionService.verifyPermissions("hdc.estate-big.manager.edit") == false) {
                 throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
             }
-        } else if (aPermissionService.verifyPermissions("hdc.estate.manager.information.edit") == false &&
-                aPermissionService.verifyPermissions("hdc.estate.manager.overview.edit") == false &&
-                aPermissionService.verifyPermissions("hdc.estate.manager.assorted.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
         }
+//        else if (aPermissionService.verifyPermissions("hdc.estate.manager.information.edit") == false &&
+//                aPermissionService.verifyPermissions("hdc.estate.manager.overview.edit") == false &&
+//                aPermissionService.verifyPermissions("hdc.estate.manager.assorted.edit") == false) {
+//            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+//        }
         return DataResult.Success(estateService.editEstate(request));
     }
 
