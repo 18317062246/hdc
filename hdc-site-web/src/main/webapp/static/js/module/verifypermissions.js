@@ -24,7 +24,7 @@ var verifypermissions={
             }
             else {
                 var loading = layer.msg(msg, { icon: 2, shade: 1, time: 5000 }, function(){
-                    winClose();
+                    //winClose(); 多次同时关闭可能有问题
                 });
             }
         },false)
