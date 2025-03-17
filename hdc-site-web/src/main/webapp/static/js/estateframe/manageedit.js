@@ -6,7 +6,9 @@ $(function () {
 
 
     var isFirstChange=true;
-    verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
+    if(!verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限")){
+        return
+    }
     bindPropertyUsage($(".propertyUsage"));
     bindFloorHeightType("floorHeightType");
     bindDate("#completeYear");
