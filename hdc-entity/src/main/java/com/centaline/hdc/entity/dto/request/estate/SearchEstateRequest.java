@@ -138,4 +138,9 @@ public class SearchEstateRequest extends BaseSearch {
      * 是否主营楼盘
      **/
     public Boolean isMainEstate = null;
+
+    /**
+     * 【未出证】选项，是/否；默认值给“是”
+     **/
+    public Boolean isCertificate = null;
 }

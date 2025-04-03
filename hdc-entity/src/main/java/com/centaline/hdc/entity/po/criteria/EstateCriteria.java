@@ -138,6 +138,12 @@ public class EstateCriteria extends  BaseCriteria implements Serializable {
      * 是否主营楼盘
      **/
     public Boolean isMainEstate = false;
+
+    /**
+     * 【未出证】选项，是/否；默认值给“是”
+     **/
+    public Boolean isCertificate;
+
     public String orderBySQL=orderBySQL();
 
     @Override

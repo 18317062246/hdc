@@ -267,6 +267,7 @@ public class EstateService {
     public Boolean editEstate(EditEstateRequest request) {
 
         EstatePo estate = request.getModel();
+
         if (estate == null || estate.getEstateID() <= 0 || StringUtils.isEmpty(estate.getEstateName())) {
             throw new RuntimeException(ResultCode.EstateParameterError.getCode().toString());
         }

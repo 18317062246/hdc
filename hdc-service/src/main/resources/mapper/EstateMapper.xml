@@ -106,6 +106,7 @@
       ,E.[PlanHouseNumber]
       ,E.[IsNewEstate]
       ,E.[IsMainEstate]
+      ,E.[IsCertificate]
       ,E.[ProxyBeginTime]
       ,E.[ProxyEndTime]
       ,E.[ElectricityType]
@@ -411,6 +412,9 @@
       <if test="isMainEstate!=null">
         @IsMainEstate=#{isMainEstate},
       </if>
+      <if test="isCertificate!=null">
+        @IsCertificate=#{isCertificate},
+      </if>
       <if test="proxyBeginTime!=null">
          @ProxyBeginTime=#{proxyBeginTime},
       </if>
@@ -522,6 +526,12 @@
         </if>
         <if test="isMainEstate!=null and isMainEstate==false">
           AND (IsMainEstate =#{isMainEstate} OR IsMainEstate IS NULL )
+        </if>
+        <if test="isCertificate!=null and isCertificate==false">
+          AND IsCertificate =#{isCertificate}
+        </if>
+        <if test="isCertificate!=null and isCertificate==true">
+          AND (IsCertificate =#{isCertificate} OR IsCertificate IS NULL )
         </if>
         <if test="parentEstateID!=null and parentEstateID!=0 ">
             AND ParentEstateID =#{parentEstateID}

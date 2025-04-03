@@ -805,4 +805,9 @@ public class EstatePo implements Serializable {
      **/
     @Compare(value = "房源类型",enumName = "DistrictType")
     public Integer districtType;
+
+    /**
+     * 【未出证】选项，是/否；默认值给“是”
+     **/
+    public Boolean isCertificate = true;
 }
