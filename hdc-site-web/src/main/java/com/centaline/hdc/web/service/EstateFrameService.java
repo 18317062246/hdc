@@ -149,7 +149,7 @@ public class EstateFrameService {
             estatePo.setShowInWeb(view.getShowInWeb() == null ? estatePo.getShowInWeb() : ConvertUtils.StringToBool(view.getShowInWeb()));
             estatePo.setIsMainEstate(view.getIsMainEstate() == null ? estatePo.getIsMainEstate() : ConvertUtils.StringToBool(view.getIsMainEstate()));
             //estatePo.setNoPublic(view.getCbx6()==null?estatePo.getNoPublic():ConvertUtils.StringToBool(view.getCbx6()));
-
+            estatePo.setIsCertificate(view.getIsCertificate()== null ? estatePo.getIsCertificate() : Boolean.valueOf(view.getIsCertificate()));
             List<EstatePeerCompanyEstatePo> estatePeerCompanyEstatePos = ConvertUtils.toEstatePeerCompanyEstatePos(portConfigurationEnumItemPosDataResult.getData(), peerCompanyEstateEnumItemPosDataResult.getData(), view.getPortConfigurationlist(), view.getEstateExpert());
             estatePo.setEstatePeerCompanyEstates((view.getPortConfigurationlist() == null) ? estatePo.getEstatePeerCompanyEstates() : estatePeerCompanyEstatePos);
             estatePo.setDetailAddress(view.getDetailAddress() == null ? estatePo.getDetailAddress() : view.getDetailAddress());

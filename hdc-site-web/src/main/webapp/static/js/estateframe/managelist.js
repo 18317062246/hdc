@@ -35,6 +35,7 @@ var newPagelist=function(obj){
             var propertyUsageID = $("#selectPropertyUsage").val();
 
             var isMainEstate= $("#selectMainEstate").val()==""?null:$("#selectMainEstate").val();
+            var isCertificate= $("#isCertificate").val()==""?null:$("#isCertificate").val();
 
             var propertyUsages=[];
             if(!!propertyUsageID){
@@ -65,7 +66,8 @@ var newPagelist=function(obj){
                 "officeZoneID": selectOfficeZone,
                 "isBigEstate": false,
                 "schoolID": schoolID == null ? null : parseInt(schoolID),
-                "isMainEstate":isMainEstate
+                "isMainEstate":isMainEstate,
+                "isCertificate":isCertificate
             };
             var selectLock = $("#selectLock").val();
             if(!!selectLock){
