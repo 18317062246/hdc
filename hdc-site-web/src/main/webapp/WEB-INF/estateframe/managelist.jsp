@@ -129,6 +129,13 @@
                                 <option></option>
                             </select>
                         </div>
+                        <div class="layui-inline selects-div-middle" >
+                            <select class="selects" name="isCertificate" id="isCertificate" lay-verify="" lay-filter="isCertificate">
+                                <option value="">请选择</option>
+                                <option value="true">已出证</option>
+                                <option value="false">未出证</option>
+                            </select>
+                        </div>
                         <!-- 2个按钮 -->
                         <div class="layui-inline">
                             <input type="button" class="search-middle" id="btnSearch"  value="搜索"/>

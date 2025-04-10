@@ -527,11 +527,8 @@
         <if test="isMainEstate!=null and isMainEstate==false">
           AND (IsMainEstate =#{isMainEstate} OR IsMainEstate IS NULL )
         </if>
-        <if test="isCertificate!=null and isCertificate==false">
+        <if test="isCertificate!=null">
           AND IsCertificate =#{isCertificate}
-        </if>
-        <if test="isCertificate!=null and isCertificate==true">
-          AND (IsCertificate =#{isCertificate} OR IsCertificate IS NULL )
         </if>
         <if test="parentEstateID!=null and parentEstateID!=0 ">
             AND ParentEstateID =#{parentEstateID}

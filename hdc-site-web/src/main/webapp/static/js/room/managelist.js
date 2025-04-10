@@ -6,7 +6,9 @@ $(function () {
     window.onresize = resetWidth;
     resetWidth();
 
-    verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
+    if(!verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限")){
+        return;
+    }
     layui.use(['laypage', 'layer'], function() {
         var laypage = layui.laypage,
             layer = layui.layer;

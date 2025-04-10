@@ -17,7 +17,9 @@ var pageEstateFrameBuildingInfoList=new pagelist({
     }
 });
 $(function () {
-    verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
+    if(!verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限")){
+        return
+    }
 
     layui.use(['laypage', 'layer'], function () {
         var laypage = layui.laypage,

@@ -35,6 +35,7 @@ var newPagelist=function(obj){
             var propertyUsageID = $("#selectPropertyUsage").val();
 
             var isMainEstate= $("#selectMainEstate").val()==""?null:$("#selectMainEstate").val();
+            var isCertificate= $("#isCertificate").val()==""?null:$("#isCertificate").val();
 
             var propertyUsages=[];
             if(!!propertyUsageID){
@@ -65,7 +66,8 @@ var newPagelist=function(obj){
                 "officeZoneID": selectOfficeZone,
                 "isBigEstate": false,
                 "schoolID": schoolID == null ? null : parseInt(schoolID),
-                "isMainEstate":isMainEstate
+                "isMainEstate":isMainEstate,
+                "isCertificate":isCertificate
             };
             var selectLock = $("#selectLock").val();
             if(!!selectLock){
@@ -95,7 +97,9 @@ $(function () {
     resetWidth();*/
     //bindEstateName($("#communityName"),false,null,null,1,true);
     bindSchoolName($("#schoolName"))
-    verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
+    if(!verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限")){
+        return
+    }
     var estateID = getQueryString("estateID");
     bindSelectPropertyUsage("selectPropertyUsage");
     locationSelect2.bindCity(false,null,true,function () {

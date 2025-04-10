@@ -6,7 +6,9 @@ $(function () {
 
 
     var isFirstChange=true;
-    verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
+    if(!verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限")){
+        return
+    }
     bindPropertyUsage($(".propertyUsage"));
     bindFloorHeightType("floorHeightType");
     bindDate("#completeYear");
@@ -194,6 +196,7 @@ var render=function (dataEstateFrameDetail,dataCommunityDetail){
     $("#landNumber").val(dataEstateFrameDetail.result.landNumber);
     $("#avgPrice").val(dataEstateFrameDetail.result.avgPrice);
     $("#roomNoRule").val(dataEstateFrameDetail.result.roomNoRule);
+    $("#isCertificate").val(dataEstateFrameDetail.result.isCertificate);
     $("#estateExpert").val(dataEstateFrameDetail.result.estateExpert);
     $("#sinaName").val(dataEstateFrameDetail.result.sinaName);
     $("#sofangName").val(dataEstateFrameDetail.result.sofangName);

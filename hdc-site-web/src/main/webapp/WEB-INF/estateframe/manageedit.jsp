@@ -191,8 +191,12 @@
                                             <input type="text" id="estateExpert" name="estateExpert" placeholder=""
                                                    class="layui-input block-input"/>--%>
 
-                                            <p class="lableTop" style="visibility: hidden">占位：</p>
-                                            <input type="text" style="visibility: hidden" class="layui-input block-input"/>
+                                            <p class="lableTop" style="">已出房产证：</p>
+                                            <select class="selects" name="isCertificate" lay-verify="required"  id="isCertificate" lay-verify=""
+                                                    lay-filter="isCertificate">
+                                                <option selected value="true">是</option>
+                                                <option value="false">否</option>
+                                            </select>
 
 
                                             <div class="flexStyle">

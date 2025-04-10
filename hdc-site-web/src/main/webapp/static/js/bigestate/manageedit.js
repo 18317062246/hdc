@@ -1,6 +1,8 @@
 var locationSelect2 = new LocationSelect2(false);
 $(function () {
-    verifypermissions.verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限");
+    if(!verifypermissions.verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限")){
+        return
+    }
     bindPropertyUsage($(".propertyUsage"));
     bindDate("#completeYear");
     //locationSelect.infoInit()

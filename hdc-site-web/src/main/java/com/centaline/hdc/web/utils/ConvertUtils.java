@@ -317,6 +317,7 @@ public class ConvertUtils {
             view.setIsOnlyRent(BoolToCheckBoxString(model.getIsOnlyRent()) );
             view.setShowInWeb(BoolToCheckBoxString(model.getShowInWeb()) );
             view.setIsMainEstate(BoolToCheckBoxString(model.getIsMainEstate()) );
+            view.setIsCertificate(BoolToString(model.getIsCertificate()) );
             //view.setCbx6(BoolToCheckBoxString(model.getNoPublic()) );
             view.setDistrictType(model.getDistrictType());
 /*            view.setSinaName(EstatePeerCompanyEstateToString(model.getEstatePeerCompanyEstates(),"新浪"));
