@@ -154,6 +154,12 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
      * 分页查询
      */
     public PageInfo<EstatePo> searchByCriteria(EstateCriteria search) {
+        if (search.getPageIndex() == null) {
+            search.setPageIndex(1);
+        }
+        if (search.getPageSize() == null) {
+            search.setPageSize(20);
+        }
         PageHelper.startPage(search.getPageIndex(), search.getPageSize());
         List<EstatePo> resultList = estateMapper.searchByCriteria(search);
         PageInfo<EstatePo> pageResult = new PageInfo<EstatePo>(resultList);
