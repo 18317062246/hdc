@@ -57,8 +57,7 @@ public enum OpertionTypeEnum implements Serializable {
      * 编辑
      */
     Edit("Edit", "编辑", 140),
-
-
+    View("View", "查看", 150),
     ;
 
     private Integer value;

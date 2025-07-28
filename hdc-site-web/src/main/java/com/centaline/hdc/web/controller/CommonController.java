@@ -1,16 +1,21 @@
 package com.centaline.hdc.web.controller;
 
 import com.centaline.hdc.dubbo.impl.baseinfo.IAuthorizedUserDubboService;
+import com.centaline.hdc.dubbo.impl.baseinfo.IOperationLogDubboService;
 import com.centaline.hdc.dubbo.impl.baseinfo.IThirdBusinessDubboService;
 import com.centaline.hdc.entity.dto.DataResult;
 import com.centaline.hdc.entity.dto.DockerStatusResult;
 import com.centaline.hdc.entity.dto.PagingResult;
 import com.centaline.hdc.entity.dto.request.anjk.SearchCommunityRequest;
 import com.centaline.hdc.entity.dto.request.authorizedUser.VerifyPermissionsRequest;
+import com.centaline.hdc.entity.dto.request.operationLog.AddOperationLogRequest;
 import com.centaline.hdc.entity.dto.response.anjk.SearchCommunityResponse;
 import com.centaline.hdc.entity.dto.response.aplus.AplusDataResult;
 import com.centaline.hdc.entity.dto.response.aplus.NavigationResponse;
 import com.centaline.hdc.entity.dto.response.file.FileResponse;
+import com.centaline.hdc.entity.enums.FunctionModuleEnum;
+import com.centaline.hdc.entity.enums.OperationItemEnum;
+import com.centaline.hdc.entity.enums.OpertionTypeEnum;
 import com.centaline.hdc.entity.po.baseInfo.AuthorizedUserPo;
 import com.centaline.hdc.utils.ConstantUtils;
 import com.centaline.hdc.web.service.ImageService;
@@ -47,6 +52,14 @@ public class CommonController {
     private IAuthorizedUserDubboService authorizedUserDubboService;
 
 
+    @DubboReference(interfaceClass = IOperationLogDubboService.class, registry = ConstantUtils.DUBBO_HDC)
+    private IOperationLogDubboService operationLogDubboService;
+
+    @PostMapping("/common/addOperationLog")
+    @ResponseBody
+    public DataResult<Boolean> addOperationLog(@RequestBody AddOperationLogRequest request) {
+        return operationLogDubboService.addOperationLog(request);
+    }
     /**
      * docker check
      */
