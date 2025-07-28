@@ -15,4 +15,4 @@ SELECT TOP 1000 [EnumID]
   SELECT * FROM [HDC_MAX].[dbo].[CFG_EnumItem] WHERE [EnumID]=13
 
  INSERT INTO [HDC_MAX].[dbo].[CFG_EnumItem]( EnumID	,ItemName	,ItemValue,	ItemNo	,Sequence	,IsDelete	)
- VALUES(13,'ÏÂÔØ','',150,1,0)
+ VALUES(13,'²é¿´','',150,1,0)
