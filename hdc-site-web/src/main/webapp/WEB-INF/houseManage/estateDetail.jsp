@@ -945,7 +945,7 @@
                                             <el-table-column prop="EstateFileID" label="楼盘文书编号" width="180"></el-table-column>
                                             <el-table-column prop="fileTitle" label="文件名称" width="280">
                                                 <template slot-scope="scope">
-                                                    <el-button type="text" size="mini" @click="openFilePath(scope.row.filePath)">
+                                                    <el-button type="text" size="mini" @click="openFilePath(scope.row.filePath,scope.row.fileTitle)">
                                                         {{scope.row.fileTitle}}
                                                     </el-button>
                                                 </template>
@@ -3374,6 +3374,29 @@
                     )
                 })
             },
+            addOperationLog(fileTitle) {
+                const url = '/common/addOperationLog';
+                data = {
+                    "moduleType": "EstateManager",
+                    "operationItem": "EstateFile",
+                    "operationType": "Download",
+                    "operationContent": "[楼盘名称]：" + this.estateFrom.estateName + "，[楼书名称]：" + fileTitle
+                }
+                axios.post(url, data).then(
+                    response => {
+                        const data = response.data;
+                        if (data.result == true) {
+                            console.log("addOperationLog succuss")
+                        } else {
+                            this.$message.error(data.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    },
+                );
+            },
             //学校信息 下拉使用，只显示20条
             remoteSchoolMethod(query) {
                 if (query !== '') {
@@ -3428,7 +3451,9 @@
                     window.location.href = menuUrl
                 }
             },
-            openFilePath(filePath) {
+            openFilePath(filePath,fileTitle) {
+                console.log("openFilePath")
+                this.addOperationLog(fileTitle);
                 window.open(filePath);
             },
             beforeImgUpload(file) {
