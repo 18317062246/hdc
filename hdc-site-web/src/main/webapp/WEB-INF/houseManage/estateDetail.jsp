@@ -3210,7 +3210,7 @@
                 data = {
                     "moduleType": "EstateManager",
                     "operationItem": "EstateFile",
-                    "operationType": "Download",
+                    "operationType": "View",
                     "operationContent": "[楼盘名称]：" + this.estateFrom.estateName + "，[楼书名称]：" + fileTitle
                 }
                 axios.post(url, data).then(
